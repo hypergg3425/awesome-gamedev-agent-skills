@@ -100,15 +100,25 @@ static func invalidate(s: Dictionary) -> void:
 	GS.invalidate_mods(s)
 
 ## --- province-local building modifiers -----------------------------------------------------
+## Cached per province and re-validated on every call against the building set and development it was computed from, so direct
+## edits to a province (editor, tests, events) can never leave a stale entry. Callers must treat the result as read-only.
 static func province(s: Dictionary, pid: String) -> Dictionary:
 	var p: Dictionary = s["provinces"][pid]
+	var cache: Dictionary = s["_c"].get("pmods", {})
+	var buildings: Dictionary = p.get("buildings", {})
+	var dev := float(p.get("dev", 1.0))
+	var hit: Variant = cache.get(pid)
+	if hit != null and float(hit["dev"]) == dev and (hit["b"] as Dictionary) == buildings:
+		return hit["m"]
 	var m := {}
-	for bid in p.get("buildings", {}):
-		var lv := int(p["buildings"][bid])
+	for bid in buildings:
+		var lv := int(buildings[bid])
 		var b: Dictionary = Defs.buildings.get(bid, {})
 		_add(m, b.get("effects", {}), float(lv))
 	# dev gives a small base
-	m["infra"] = float(m.get("infra", 0.0)) + float(p.get("dev", 1.0)) * 0.15
+	m["infra"] = float(m.get("infra", 0.0)) + dev * 0.15
+	cache[pid] = {"b": buildings.duplicate(), "dev": dev, "m": m}
+	s["_c"]["pmods"] = cache
 	return m
 
 static func building_slots(p: Dictionary) -> int:
