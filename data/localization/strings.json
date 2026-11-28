@@ -3908,8 +3908,8 @@
 "tr": "İstikrar"
 },
 "MOVE_TAP_TARGET": {
-"en": "Tap a destination province.",
-"tr": "Bir hedef eyalete dokunun."
+"en": "Unit selected. Tap a destination to move it — or tap its own land again to select the land.",
+"tr": "Birim seçildi. Taşımak için hedefe dokunun — ya da araziyi seçmek için birimin bulunduğu araziye tekrar dokunun."
 },
 "MOVE_UNREST": {
 "en": "Unrest",

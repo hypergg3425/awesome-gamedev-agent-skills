@@ -395,11 +395,32 @@ func _on_province_tapped(pid: String) -> void:
 	hud.close_detail()
 	ContextPopup.close_all(self)
 	var a: Dictionary = Game.state["armies"].get(Game.selected_army, {})
-	if not a.is_empty() and a["owner"] == Game.active_player and a["loc"] != pid and a["loc"] != "" and not move_bar.visible and Game.selected_army != "":
+	var has_sel := not a.is_empty() and a["owner"] == Game.active_player and a["loc"] != ""
+	# 1) tapping the land of the selected unit again: leave unit mode and select the land
+	if has_sel and a["loc"] == pid:
+		if move_bar.visible:
+			_cancel_move_preview()
+		Game.select_army("")
+		select_province(pid)
+		return
+	# 2) a unit is selected and another land is tapped: preview its move there
+	if has_sel and not move_bar.visible:
 		_preview_move(Game.selected_army, pid)
 		return
 	if move_bar.visible:
 		_cancel_move_preview()
+	# 3) first tap on land holding one of your units selects the unit (a second tap selects the land, see 1)
+	var own: Array = []
+	for aid in GS.armies_at(Game.state, pid):
+		if Game.state["armies"][aid]["owner"] == Game.active_player:
+			own.append(aid)
+	if not own.is_empty():
+		own.sort()
+		select_army(str(own[0]))
+		cmap.select(pid)
+		fx.select_burst(pid)
+		return
+	Game.select_army("")
 	select_province(pid)
 
 func _on_long_pressed(kind: String, pid: String, at: Vector2) -> void:
