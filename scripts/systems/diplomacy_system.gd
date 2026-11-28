@@ -945,6 +945,9 @@ static func make_peace(s: Dictionary, wid: String, proposer: String, receiver: S
 
 ## --- per-turn upkeep -------------------------------------------------------------------------------------------------
 static func target_opinion(s: Dictionary, a: String, b: String) -> float:
+	return _target_opinion_r(s, a, b, GS.rel(s, a, b))
+
+static func _target_opinion_r(s: Dictionary, a: String, b: String, r: Dictionary) -> float:
 	var ca: Dictionary = s["countries"][a]
 	var cb: Dictionary = s["countries"][b]
 	var t := 0.0
@@ -954,7 +957,6 @@ static func target_opinion(s: Dictionary, a: String, b: String) -> float:
 		t -= 10.0
 	if ca["culture"] == cb["culture"]:
 		t += 6.0
-	var r := GS.rel(s, a, b)
 	if r["alliance"]:
 		t += 40.0
 	if r["trade"]:
@@ -977,38 +979,62 @@ static func target_opinion(s: Dictionary, a: String, b: String) -> float:
 		t -= 25.0
 	return t
 
+## Sorted relation keys and their split pairs, cached until a relation record is added (records are never removed).
+static func _sorted_rel_keys(s: Dictionary) -> Array:
+	var c: Dictionary = s["_c"]
+	var cached: Variant = c.get("rel_keys")
+	if cached != null and (cached as Array).size() == (s["relations"] as Dictionary).size():
+		return cached
+	var keys: Array = s["relations"].keys()
+	keys.sort()
+	c["rel_keys"] = keys
+	c["rel_pairs"] = {}
+	return keys
+
+static func _rel_pair(s: Dictionary, k: String) -> PackedStringArray:
+	var pairs: Dictionary = s["_c"].get("rel_pairs", {})
+	s["_c"]["rel_pairs"] = pairs
+	var p: Variant = pairs.get(k)
+	if p == null:
+		p = k.split("|")
+		pairs[k] = p
+	return p
+
+static func _drift_opinion(s: Dictionary, r: Dictionary, x: String, y: String) -> void:
+	var op: Dictionary = r["op"]
+	var cur := float(op.get(x, 0.0))
+	cur += clampf((_target_opinion_r(s, x, y, r) - cur) * 0.12, -8.0, 8.0)
+	var imp: Dictionary = r["improving"]
+	if int(imp.get(x, 0)) > 0:
+		cur += 5.0
+		imp[x] = int(imp[x]) - 1
+	if GS.at_war(s, x, y):
+		cur -= 1.5
+	op[x] = clampf(cur, Const.OPINION_MIN, Const.OPINION_MAX)
+
 static func process_turn(s: Dictionary) -> void:
 	var alive := GS.alive_countries(s)
 	# opinions drift toward targets only for pairs that already have a relation record or share a border
-	var keys: Array = s["relations"].keys()
-	keys.sort()
+	var rels: Dictionary = s["relations"]
 	var half := int(s["turn"]) % 2
+	var cs: Dictionary = s["countries"]
 	var ki := -1
-	for k in keys:
+	for k in _sorted_rel_keys(s):
 		ki += 1
 		if ki % 2 != half:
 			continue
-		var r: Dictionary = s["relations"][k]
-		var parts: PackedStringArray = k.split("|")
-		var a: String = parts[0]
-		var b: String = parts[1]
-		if not s["countries"].get(a, {}).get("alive", false) or not s["countries"].get(b, {}).get("alive", false):
+		var r: Dictionary = rels[k]
+		var ab: PackedStringArray = _rel_pair(s, k)
+		var a: String = ab[0]
+		var b: String = ab[1]
+		if not cs.get(a, {}).get("alive", false) or not cs.get(b, {}).get("alive", false):
 			continue
-		for pair in [[a, b], [b, a]]:
-			var x: String = pair[0]
-			var y: String = pair[1]
-			var cur := float(r["op"].get(x, 0.0))
-			var tgt := target_opinion(s, x, y)
-			cur += clampf((tgt - cur) * 0.12, -8.0, 8.0)
-			if int(r["improving"].get(x, 0)) > 0:
-				cur += 5.0
-				r["improving"][x] = int(r["improving"][x]) - 1
-			if GS.at_war(s, x, y):
-				cur -= 1.5
-			r["op"][x] = clampf(cur, Const.OPINION_MIN, Const.OPINION_MAX)
-		r["trust"] = clampf(float(r["trust"]) + (0.5 if r["alliance"] else (-0.2 if GS.at_war(s, a, b) else 0.0)), 0.0, 100.0)
+		_drift_opinion(s, r, a, b)
+		_drift_opinion(s, r, b, a)
+		var warring := GS.at_war(s, a, b)
+		r["trust"] = clampf(float(r["trust"]) + (0.5 if r["alliance"] else (-0.2 if warring else 0.0)), 0.0, 100.0)
 		# allies at war with each other break up
-		if r["alliance"] and GS.at_war(s, a, b):
+		if r["alliance"] and warring:
 			r["alliance"] = false
 	# first contact: make sure bordering countries have relation records
 	if int(s["turn"]) % 4 == 0:

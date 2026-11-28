@@ -52,10 +52,12 @@ static func rebuild_caches(s: Dictionary) -> void:
 		if not armies_at.has(loc):
 			armies_at[loc] = []
 		armies_at[loc].append(aid)
-	var old_rng: Variant = s["_c"].get("rng") if s.has("_c") else null
+	var old: Dictionary = s["_c"] if s.has("_c") else {}
 	s["_c"] = {"owned": owned, "controlled": ctrl, "armies_at": armies_at, "mods": {}, "mods_turn": -1}
-	if old_rng != null:
-		s["_c"]["rng"] = old_rng
+	# caches that only depend on data which never changes during a game session survive a rebuild
+	for keep in ["rng", "rel_keys", "rel_pairs"]:
+		if old.has(keep):
+			s["_c"][keep] = old[keep]
 
 static func owned(s: Dictionary, cid: String) -> Array:
 	var c: Dictionary = s["_c"]
@@ -299,7 +301,9 @@ static func quantize(v: Variant) -> Variant:
 				if q != x:
 					d[k] = q
 			elif x is Dictionary or x is Array:
-				if k != "_c":
+				if k == "relations" and d.has("countries"):
+					_quantize_relations(x)
+				elif k != "_c":
 					quantize(x)
 		return d
 	if v is Array:
@@ -314,3 +318,33 @@ static func quantize(v: Variant) -> Variant:
 				quantize(x)
 		return a
 	return v
+
+## Relation records are ~9k small dictionaries on the extended map; their layout is fixed (floats only in op/trust/gifted), so
+## they get a specialised pass. A record with extra fields falls back to the generic walk.
+const _REL_FIELDS := 16
+
+static func _quantize_relations(rels: Dictionary) -> void:
+	for k in rels:
+		var r: Dictionary = rels[k]
+		if r.size() != _REL_FIELDS:
+			quantize(r)
+			continue
+		var op: Dictionary = r["op"]
+		for x in op:
+			var v: Variant = op[x]
+			if v is float:
+				var q := snappedf(v, 0.000001)
+				if q != v:
+					op[x] = q
+			else:
+				quantize(v)
+		var tr: Variant = r["trust"]
+		if tr is float:
+			var q2 := snappedf(tr, 0.000001)
+			if q2 != tr:
+				r["trust"] = q2
+		var gf: Variant = r["gifted"]
+		if gf is float:
+			var q3 := snappedf(gf, 0.000001)
+			if q3 != gf:
+				r["gifted"] = q3

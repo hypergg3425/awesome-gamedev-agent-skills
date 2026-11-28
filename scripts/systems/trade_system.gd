@@ -9,8 +9,10 @@ const LOSS_PER_HOP := 0.03
 const BASE_TARIFF := 0.02
 
 class MinHeap:
-	var keys: Array = []
-	var vals: Array = []
+	var keys := PackedFloat64Array()
+	var vals := PackedInt32Array()
+	var top_key := 0.0
+	var top_val := 0
 	func push(k: float, v: int) -> void:
 		keys.append(k)
 		vals.append(v)
@@ -19,33 +21,43 @@ class MinHeap:
 			var par := (i - 1) / 2
 			if keys[par] <= keys[i]:
 				break
-			var tk = keys[par]; keys[par] = keys[i]; keys[i] = tk
-			var tv = vals[par]; vals[par] = vals[i]; vals[i] = tv
+			var tk := keys[par]
+			keys[par] = keys[i]
+			keys[i] = tk
+			var tv := vals[par]
+			vals[par] = vals[i]
+			vals[i] = tv
 			i = par
-	func pop() -> Array:
-		var rk = keys[0]
-		var rv = vals[0]
-		var lk = keys.pop_back()
-		var lv = vals.pop_back()
-		if keys.size() > 0:
+	## Removes the smallest entry; read it from top_key / top_val.
+	func pop() -> void:
+		top_key = keys[0]
+		top_val = vals[0]
+		var last := keys.size() - 1
+		var lk := keys[last]
+		var lv := vals[last]
+		keys.resize(last)
+		vals.resize(last)
+		if last > 0:
 			keys[0] = lk
 			vals[0] = lv
 			var i := 0
-			var n := keys.size()
 			while true:
 				var l := 2 * i + 1
 				var r := l + 1
 				var m := i
-				if l < n and keys[l] < keys[m]:
+				if l < last and keys[l] < keys[m]:
 					m = l
-				if r < n and keys[r] < keys[m]:
+				if r < last and keys[r] < keys[m]:
 					m = r
 				if m == i:
 					break
-				var tk = keys[m]; keys[m] = keys[i]; keys[i] = tk
-				var tv = vals[m]; vals[m] = vals[i]; vals[i] = tv
+				var tk := keys[m]
+				keys[m] = keys[i]
+				keys[i] = tk
+				var tv := vals[m]
+				vals[m] = vals[i]
+				vals[i] = tv
 				i = m
-		return [rk, rv]
 	func is_empty() -> bool:
 		return keys.is_empty()
 
@@ -88,10 +100,10 @@ static func _edges_of(pid: String) -> Array:
 		return cached
 	var edges: Array = []
 	for nb in Defs.neighbors(pid):
-		edges.append([nb, "land", 1.0])
+		edges.append([Defs.province_index[nb], "land", 1.0, nb])
 	for sl in Defs.sea_links(pid):
 		var cost := 1.0 + float(sl[2]) / 900.0 if sl[1] == "lane" else 1.6
-		edges.append([sl[0], str(sl[1]), cost])
+		edges.append([Defs.province_index[sl[0]], str(sl[1]), cost, sl[0]])
 	_edge_cache[pid] = edges
 	return edges
 
@@ -110,9 +122,15 @@ static func compute(s: Dictionary) -> Dictionary:
 	hub_of.fill(-1)
 	var heap := MinHeap.new()
 	var power := {}
+	var own: Array = []
+	var ctl: Array = []
+	own.resize(n)
+	ctl.resize(n)
 	for i in n:
 		var pid: String = ids[i]
 		var p: Dictionary = s["provinces"][pid]
+		own[i] = p["owner"]
+		ctl[i] = p["controller"]
 		if p["owner"] == "":
 			continue
 		var pm := Mods.province(s, pid)
@@ -127,21 +145,25 @@ static func compute(s: Dictionary) -> Dictionary:
 			hub_of[i] = i
 			heap.push(d0, i)
 	while not heap.is_empty():
-		var top := heap.pop()
-		var du: float = top[0]
-		var u: int = top[1]
+		heap.pop()
+		var du := heap.top_key
+		var u := heap.top_val
 		if du > dist[u]:
 			continue
 		var upid: String = ids[u]
-		var edges: Array = _edges_of(upid)
 		var infra := float(Mods.province(s, upid).get("infra", 0.0))
-		for e in edges:
-			var v: int = idx[e[0]]
-			if s["provinces"][e[0]]["owner"] == "":
+		var step := 1.0 - clampf(infra * 0.05, 0.0, 0.3)
+		var cu: String = ctl[u]
+		var ou: String = own[u]
+		for e in _edges_of(upid):
+			var v: int = e[0]
+			if own[v] == "":
 				continue
-			if not edge_ok(s, upid, e[0], e[1]):
-				continue
-			var nd := du + float(e[2]) * (1.0 - clampf(infra * 0.05, 0.0, 0.3))
+			var cv: String = ctl[v]
+			if not (cu == "" or cv == "" or (cu == cv and ou == own[v] and e[1] == "land")):
+				if not edge_ok(s, upid, e[3], e[1]):
+					continue
+			var nd := du + float(e[2]) * step
 			if nd < dist[v]:
 				dist[v] = nd
 				pred[v] = u

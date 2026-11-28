@@ -315,9 +315,9 @@ static func find_path(s: Dictionary, aid: String, target: String) -> Dictionary:
 	var names: Array = [start]
 	var idxmap := {start: 0}
 	while not heap.is_empty():
-		var top := heap.pop()
-		var du: float = top[0]
-		var u: String = names[top[1]]
+		heap.pop()
+		var du: float = heap.top_key
+		var u: String = names[heap.top_val]
 		if du > float(dist.get(u, 1e18)) + 0.0001:
 			continue
 		if u == target:
