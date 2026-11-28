@@ -44,6 +44,7 @@ static func _idx(s: Dictionary) -> Dictionary:
 	if c.has("dipl_idx"):
 		return c["dipl_idx"]
 	var touch := {}
+	var nbrs := {}
 	var claims := {}
 	for pid in Defs.province_ids:
 		var p: Dictionary = s["provinces"][pid]
@@ -54,11 +55,17 @@ static func _idx(s: Dictionary) -> Dictionary:
 			var o2: String = s["provinces"][nb]["owner"]
 			if o2 != o and o2 != "":
 				touch[o + ">" + o2] = true
+				if not nbrs.has(o):
+					nbrs[o] = {}
+				nbrs[o][o2] = true
 		for sl in Defs.sea_links(pid):
 			if sl[1] == "strait":
 				var o3: String = s["provinces"][sl[0]]["owner"]
 				if o3 != o and o3 != "":
 					touch[o + ">" + o3] = true
+					if not nbrs.has(o):
+						nbrs[o] = {}
+					nbrs[o][o3] = true
 		var seen := {}
 		for cl in p["claims"]:
 			seen[cl] = true
@@ -68,9 +75,13 @@ static func _idx(s: Dictionary) -> Dictionary:
 			if cl != o:
 				var k: String = cl + ">" + o
 				claims[k] = int(claims.get(k, 0)) + 1
-	var idx := {"touch": touch, "claims": claims}
+	var idx := {"touch": touch, "nbrs": nbrs, "claims": claims}
 	c["dipl_idx"] = idx
 	return idx
+
+## Countries `cid` borders by land or strait ({other: true}); the same relation `borders` answers for one pair.
+static func bordering(s: Dictionary, cid: String) -> Dictionary:
+	return _idx(s)["nbrs"].get(cid, {})
 
 static func borders(s: Dictionary, a: String, b: String) -> bool:
 	return _idx(s)["touch"].has(a + ">" + b)

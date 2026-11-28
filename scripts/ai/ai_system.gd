@@ -43,11 +43,23 @@ static func params(s: Dictionary) -> Dictionary:
 	return DIFF.get(str(s["difficulty"]), DIFF["normal"])
 
 ## --- visible information --------------------------------------------------------------------------
-static func visible_strength(s: Dictionary, observer: String, target: String) -> float:
+static func visible_strength(s: Dictionary, observer: String, target: String, near: Dictionary = {}) -> float:
 	var P := params(s)
 	if bool(P["full_info"]):
 		return UnitUtil.country_regiments(s, target)
+	if near.is_empty():
+		near = near_set(s, observer)
 	var seen := 0.0
+	for aid in GS.armies_by_owner(s).get(target, []):
+		var a: Dictionary = s["armies"][aid]
+		if not a.get("naval", false) and a["loc"] in near:
+			seen += UnitUtil.army_size(a)
+	# rumour: a rough estimate from the target's size (not its actual army); spy networks sharpen it
+	var rumour := DiplomacySystem.total_pop(s, target) * 0.0013
+	return EspionageSystem.refine_strength(s, observer, target, maxf(seen, rumour * 0.7))
+
+## Provinces within two steps of anything the observer owns (what its scouts can see).
+static func near_set(s: Dictionary, observer: String) -> Dictionary:
 	var near := {}
 	for pid in GS.owned(s, observer):
 		near[pid] = true
@@ -55,13 +67,7 @@ static func visible_strength(s: Dictionary, observer: String, target: String) ->
 			near[nb] = true
 			for nb2 in Defs.neighbors(nb):
 				near[nb2] = true
-	for aid in s["armies"]:
-		var a: Dictionary = s["armies"][aid]
-		if a["owner"] == target and not a.get("naval", false) and a["loc"] in near:
-			seen += UnitUtil.army_size(a)
-	# rumour: a rough estimate from the target's size (not its actual army); spy networks sharpen it
-	var rumour := DiplomacySystem.total_pop(s, target) * 0.0013
-	return EspionageSystem.refine_strength(s, observer, target, maxf(seen, rumour * 0.7))
+	return near
 
 static func my_regiments(s: Dictionary, cid: String) -> float:
 	return UnitUtil.country_regiments(s, cid)
@@ -336,12 +342,13 @@ static func desired_regiments(s: Dictionary, cid: String, W: Dictionary, P: Dict
 	# threat awareness: neighbours' visible strength
 	var threat := 0.0
 	var seen := {}
+	var near := near_set(s, cid)
 	for pid in GS.owned(s, cid):
 		for nb in Defs.neighbors(pid):
 			var o: String = s["provinces"][nb]["owner"]
 			if o != cid and o != "" and not seen.has(o) and not s["countries"][o].get("native", false):
 				seen[o] = true
-				threat += visible_strength(s, cid, o) * (0.25 if GS.allied(s, cid, o) else (0.55 if GS.opinion(s, cid, o) > 20.0 else 0.8))
+				threat += visible_strength(s, cid, o, near) * (0.25 if GS.allied(s, cid, o) else (0.55 if GS.opinion(s, cid, o) > 20.0 else 0.8))
 	base = maxf(base, threat * 0.6)
 	return clampf(base, 3.0, 90.0)
 
