@@ -91,6 +91,7 @@ static func spawn_country(s: Dictionary, parent: String, pids: Array, gov: Strin
 		var a: Dictionary = s["armies"][aid]
 		if a["loc"] in pids and (a["owner"] == parent and not a.get("naval", false) or a["owner"] == "REB"):
 			a["owner"] = tag
+	GS.armies_dirty(s)
 	if GS.armies_of(s, tag).is_empty():
 		var size := clampf(roundf(part_pop / 120.0), 1.0, 8.0)
 		MilitarySystem.create_army(s, tag, cap, {UnitUtil.best_of(s, tag, "infantry"): size}, MilitarySystem.make_general(s, tag, int(nc["ruler"]["mil"])))

@@ -74,11 +74,27 @@ static func armies_at(s: Dictionary, pid: String) -> Array:
 		rebuild_caches(s)
 	return s["_c"]["armies_at"].get(pid, [])
 
+## Army ids per owner in dict-insertion order (cached in `_c`; call `armies_dirty` after creating, removing or re-owning armies).
+static func armies_by_owner(s: Dictionary) -> Dictionary:
+	var c: Dictionary = s["_c"]
+	if c.has("army_idx"):
+		return c["army_idx"]
+	var idx := {}
+	var armies: Dictionary = s["armies"]
+	for aid in armies:
+		var o: String = armies[aid]["owner"]
+		if idx.has(o):
+			(idx[o] as Array).append(aid)
+		else:
+			idx[o] = [aid]
+	c["army_idx"] = idx
+	return idx
+
+static func armies_dirty(s: Dictionary) -> void:
+	(s["_c"] as Dictionary).erase("army_idx")
+
 static func armies_of(s: Dictionary, cid: String) -> Array:
-	var out: Array = []
-	for aid in s["armies"]:
-		if s["armies"][aid]["owner"] == cid:
-			out.append(aid)
+	var out: Array = (armies_by_owner(s).get(cid, []) as Array).duplicate()
 	out.sort()
 	return out
 
@@ -179,26 +195,50 @@ static func save_rng(s: Dictionary) -> void:
 		s["rng"] = (s["_c"]["rng"] as GameRng).get_state()
 
 ## War helpers ------------------------------------------------------------------------------
+## Active-war index cached in `_c`: {"foes": {cid: {foe: true}}, "wars": {cid: [wid]}}. Call `wars_dirty` whenever a war is
+## created, ended or its sides change (all such sites live in DiplomacySystem).
+static func war_index(s: Dictionary) -> Dictionary:
+	var c: Dictionary = s["_c"]
+	if c.has("war_idx"):
+		return c["war_idx"]
+	var foes := {}
+	var wars_by := {}
+	for wid in s["wars"]:
+		var w: Dictionary = s["wars"][wid]
+		if w.get("ended", false):
+			continue
+		var att: Array = w["attackers"]
+		var dfn: Array = w["defenders"]
+		for x in att:
+			if not foes.has(x):
+				foes[x] = {}
+			for y in dfn:
+				if not foes.has(y):
+					foes[y] = {}
+				foes[x][y] = true
+				foes[y][x] = true
+		for x in att + dfn:
+			if not wars_by.has(x):
+				wars_by[x] = [wid]
+			elif not (wars_by[x] as Array).has(wid):
+				(wars_by[x] as Array).append(wid)
+	var idx := {"foes": foes, "wars": wars_by}
+	c["war_idx"] = idx
+	return idx
+
+static func wars_dirty(s: Dictionary) -> void:
+	(s["_c"] as Dictionary).erase("war_idx")
+
 static func at_war(s: Dictionary, a: String, b: String) -> bool:
 	if a == b:
 		return false
 	if a == "REB" or b == "REB":
 		return true
-	for wid in s["wars"]:
-		var w: Dictionary = s["wars"][wid]
-		if w.get("ended", false):
-			continue
-		if (a in w["attackers"] and b in w["defenders"]) or (b in w["attackers"] and a in w["defenders"]):
-			return true
-	return false
+	var f: Dictionary = war_index(s)["foes"]
+	return f.has(a) and (f[a] as Dictionary).has(b)
 
 static func wars_of(s: Dictionary, cid: String) -> Array:
-	var out: Array = []
-	for wid in s["wars"]:
-		var w: Dictionary = s["wars"][wid]
-		if not w.get("ended", false) and (cid in w["attackers"] or cid in w["defenders"]):
-			out.append(wid)
-	return out
+	return (war_index(s)["wars"].get(cid, []) as Array).duplicate()
 
 static func enemies_of(s: Dictionary, cid: String) -> Array:
 	var out: Array = []

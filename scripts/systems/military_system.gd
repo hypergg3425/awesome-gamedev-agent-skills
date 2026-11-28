@@ -22,6 +22,7 @@ static func create_army(s: Dictionary, cid: String, loc: String, units: Dictiona
 	if general == null and cid != "REB" and UnitUtil.army_size(a) >= (3.0 if naval else 6.0):
 		a["general"] = Commanders.make(s, cid, int(s["countries"][cid]["ruler"]["mil"]), naval)
 	s["armies"][aid] = a
+	GS.armies_dirty(s)
 	GS.move_army_cache(s, aid, "", loc)
 	return aid
 
@@ -38,6 +39,7 @@ static func disband_army(s: Dictionary, aid: String, refund_manpower: bool = fal
 	if a["loc"] != "":
 		GS.move_army_cache(s, aid, a["loc"], "")
 	s["armies"].erase(aid)
+	GS.armies_dirty(s)
 
 static func spawn_rebels(s: Dictionary, pid: String, size: float) -> String:
 	var aid := create_army(s, "REB", pid, {"spearmen": size}, null)

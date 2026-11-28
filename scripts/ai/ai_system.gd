@@ -297,12 +297,17 @@ static func _research(s: Dictionary, cid: String, ai: Dictionary, W: Dictionary,
 	var pref: Array = {"aggressive": ["military", "administration"], "defensive": ["military", "economic"], "expansionist": ["military", "administration"],
 		"diplomatic": ["society", "administration"], "economic": ["economic", "society"], "opportunistic": ["economic", "military"],
 		"isolationist": ["economic", "society"], "naval_trade": ["economic", "administration"], "coalition_builder": ["administration", "society"]}.get(pers, ["economic", "military"])
+	var avail: Array = []
+	var avail_ready := false
 	for b in Const.BRANCHES:
 		if str(c["research"]["current"].get(b, "")) != "":
 			continue
+		if not avail_ready:
+			avail = TechSystem.available(s, cid)
+			avail_ready = true
 		var best := ""
 		var bs := 1e9
-		for tid in TechSystem.available(s, cid):
+		for tid in avail:
 			var t: Dictionary = Defs.techs[tid]
 			if t["branch"] != b:
 				continue

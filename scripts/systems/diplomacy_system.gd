@@ -573,6 +573,7 @@ static func _kill_country(s: Dictionary, cid: String, by: String) -> void:
 		if w["attackers"].is_empty() or w["defenders"].is_empty():
 			w["ended"] = true
 			w["end_turn"] = s["turn"]
+	GS.wars_dirty(s)
 	for k in s["relations"].keys():
 		var rr: Dictionary = s["relations"][k]
 		if cid in k.split("|"):
@@ -667,6 +668,7 @@ static func start_war(s: Dictionary, attackers: Array, defenders: Array, cb: Str
 	var w := {"id": wid, "attackers": attackers.duplicate(), "defenders": defenders.duplicate(), "leader_a": attackers[0], "leader_d": defenders[0],
 		"start_turn": s["turn"], "cb": cb, "goals": goals, "score": 0.0, "ended": false, "battles": 0, "occupied": {}}
 	s["wars"][wid] = w
+	GS.wars_dirty(s)
 	for x in attackers + defenders:
 		GS.rel(s, attackers[0], x)
 	# vassals follow overlords; allies are called
@@ -696,6 +698,7 @@ static func _summon(s: Dictionary, wid: String, member: String, side: String) ->
 	for v in GS.vassals_of(s, member):
 		if v not in w["attackers"] and v not in w["defenders"] and not _on_other_side(w, v, side):
 			(w[side] as Array).append(v)
+			GS.wars_dirty(s)
 	# allies
 	for oid in GS.alive_countries(s):
 		if oid == member or oid in w["attackers"] or oid in w["defenders"]:
@@ -713,9 +716,11 @@ static func _summon(s: Dictionary, wid: String, member: String, side: String) ->
 		if joins and not _on_other_side(w, oid, side):
 			if int(GS.rel(s, oid, leader)["truce_until"]) <= int(s["turn"]) or side == "defenders":
 				(w[side] as Array).append(oid)
+				GS.wars_dirty(s)
 				for v in GS.vassals_of(s, oid):
 					if v not in w["attackers"] and v not in w["defenders"]:
 						(w[side] as Array).append(v)
+						GS.wars_dirty(s)
 				GS.note(s, oid, "diplomacy", "NOTE_ALLY_JOINED", {"other": member}, "")
 				GS.stat_add(s, oid, "wars", 1.0)
 
@@ -749,6 +754,7 @@ static func join_war(s: Dictionary, cid: String, wid: String, ally_of: String) -
 		if int(GS.rel(s, cid, e)["truce_until"]) > int(s["turn"]):
 			return false
 	(w[side] as Array).append(cid)
+	GS.wars_dirty(s)
 	GS.stat_add(s, cid, "wars", 1.0)
 	TradeSystem.invalidate(s)
 	return true
@@ -922,6 +928,7 @@ static func make_peace(s: Dictionary, wid: String, proposer: String, receiver: S
 		var leaver := receiver if receiver not in [w["leader_a"], w["leader_d"]] else proposer
 		w["attackers"].erase(leaver)
 		w["defenders"].erase(leaver)
+	GS.wars_dirty(s)
 	if not terms.get("white", false):
 		GS.stat_add(s, winner, "wars_won", 1.0)
 		GS.stat_add(s, loser, "wars_lost", 1.0)
