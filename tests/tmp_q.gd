@@ -7,57 +7,49 @@ func _ready() -> void:
 		TurnManager.end_turn(s)
 	GS.rebuild_caches(s)
 	Mods.invalidate(s)
-	TradeSystem.compute(s)
-	var ids: Array = []
-	for pid in Defs.province_ids:
-		if s["provinces"][pid]["owner"] != "":
-			ids.append(pid)
-	var bases := {}
-	for pid in ids:
-		var o: String = s["provinces"][pid]["owner"]
-		if not bases.has(o):
-			bases[o] = PopulationSystem.unrest_base(s, o)
-	var t := Time.get_ticks_usec()
-	for pid in ids:
-		PopulationSystem.unrest_target(s, pid, bases[s["provinces"][pid]["owner"]])
-	print("Q full %d (n=%d)" % [Time.get_ticks_usec() - t, ids.size()])
-	t = Time.get_ticks_usec()
-	for pid in ids:
-		Mods.province(s, pid)
-	print("Q mods.province hit %d" % (Time.get_ticks_usec() - t))
-	t = Time.get_ticks_usec()
-	for pid in ids:
-		EconomySystem.province_calc(s, pid).get("emp", 1.0)
-	print("Q pcalc hit %d" % (Time.get_ticks_usec() - t))
-	t = Time.get_ticks_usec()
-	for pid in ids:
-		GS.armies_at(s, pid)
-	print("Q armies_at %d" % (Time.get_ticks_usec() - t))
-	t = Time.get_ticks_usec()
-	for pid in ids:
-		var parts := {}
-		parts["A"] = 1.0
-		parts["B"] = 1.0
-		parts["C"] = 1.0
-		parts["D"] = 1.0
-		parts["E"] = 1.0
-		parts["F"] = 1.0
-		parts["G"] = 1.0
-		parts["H"] = 1.0
-		var tot := 0.0
-		for k in parts:
-			tot += float(parts[k])
-	print("Q 8-part dict %d" % (Time.get_ticks_usec() - t))
-	t = Time.get_ticks_usec()
-	for pid in ids:
-		var p: Dictionary = s["provinces"][pid]
-		var cs := 0.0
-		var wsum := 0.0
-		var pcl: Dictionary = p["classes"]
-		var sat: Dictionary = bases[p["owner"]]["sat"]
-		for cls in Const.CLASSES:
-			var pw := float(pcl.get(cls, 0.0)) * float(PopulationSystem.CLASS_WEIGHT.get(cls, 1.0))
-			cs += pw * float(sat[cls])
-			wsum += pw
-	print("Q class loop %d" % (Time.get_ticks_usec() - t))
+	var P := AISystem.params(s)
+	var acc := {}
+	var nn := 0
+	for cid in GS.alive_countries(s):
+		if s["countries"][cid].get("native", false):
+			continue
+		var W: Dictionary = AISystem.PERS_W.get(str(s["ai"][cid]["personality"]), AISystem.PERS_W["opportunistic"])
+		var t := Time.get_ticks_usec()
+		AISystem.near_set(s, cid)
+		_add(acc, "near", t)
+		t = Time.get_ticks_usec()
+		var seen := {}
+		for pid in GS.owned(s, cid):
+			for nb in Defs.neighbors(pid):
+				var o: String = s["provinces"][nb]["owner"]
+				if o != cid and o != "" and not seen.has(o) and not s["countries"][o].get("native", false):
+					seen[o] = true
+		_add(acc, "neigh scan", t)
+		t = Time.get_ticks_usec()
+		var near := AISystem.near_set(s, cid)
+		for o in seen:
+			AISystem.visible_strength(s, cid, o, near)
+		_add(acc, "visible x%d" % 1, t)
+		nn += seen.size()
+		t = Time.get_ticks_usec()
+		for o in seen:
+			GS.allied(s, cid, o)
+			GS.opinion(s, cid, o)
+		_add(acc, "allied+opinion", t)
+		t = Time.get_ticks_usec()
+		for o in seen:
+			EspionageSystem.refine_strength(s, cid, o, 1.0)
+		_add(acc, "refine", t)
+		t = Time.get_ticks_usec()
+		for o in seen:
+			DiplomacySystem.total_pop(s, o)
+		_add(acc, "total_pop", t)
+		t = Time.get_ticks_usec()
+		AISystem.desired_regiments(s, cid, W, P, false)
+		_add(acc, "desired(all)", t)
+	print("Q neighbors total ", nn)
+	for k in acc:
+		print("Q %s %d us" % [k, acc[k]])
 	get_tree().quit()
+func _add(acc: Dictionary, k: String, t: int) -> void:
+	acc[k] = int(acc.get(k, 0)) + Time.get_ticks_usec() - t

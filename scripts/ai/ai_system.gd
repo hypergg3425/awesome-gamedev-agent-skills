@@ -58,8 +58,11 @@ static func visible_strength(s: Dictionary, observer: String, target: String, ne
 	var rumour := DiplomacySystem.total_pop(s, target) * 0.0013
 	return EspionageSystem.refine_strength(s, observer, target, maxf(seen, rumour * 0.7))
 
-## Provinces within two steps of anything the observer owns (what its scouts can see).
+## Provinces within two steps of anything the observer owns (what its scouts can see). Cached next to the ownership cache it derives from.
 static func near_set(s: Dictionary, observer: String) -> Dictionary:
+	var cache: Dictionary = s["_c"].get("near", {})
+	if cache.has(observer):
+		return cache[observer]
 	var near := {}
 	for pid in GS.owned(s, observer):
 		near[pid] = true
@@ -67,6 +70,8 @@ static func near_set(s: Dictionary, observer: String) -> Dictionary:
 			near[nb] = true
 			for nb2 in Defs.neighbors(nb):
 				near[nb2] = true
+	cache[observer] = near
+	s["_c"]["near"] = cache
 	return near
 
 static func my_regiments(s: Dictionary, cid: String) -> float:
