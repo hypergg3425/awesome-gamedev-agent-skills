@@ -26,3 +26,19 @@ ENTRIES = [
     ('FLAG_CHG_KEYS', 'Keys', 'Anahtarlar'),
     ('FLAG_CHG_ROSE', 'Rose', 'Gül'),
 ]
+
+ENTRIES += [
+    ('LOAD_TITLE', 'Gathering the court...', 'Saray toplanıyor...'),
+    ('LOAD_TIP_1', 'Keep stability above zero: unrest, rebels and civil war follow a neglected realm.', 'İstikrarı sıfırın üzerinde tutun: ihmal edilen bir devleti isyan, ayaklanma ve iç savaş bekler.'),
+    ('LOAD_TIP_2', 'Armies eat manpower and gold: disband idle regiments before the treasury runs dry.', 'Ordular insan gücü ve altın yer: hazine bitmeden boştaki alayları dağıtın.'),
+    ('LOAD_TIP_3', 'A granary and a port near a famine province can save a harvest.', 'Kıtlık yaşayan bir eyaletin yakınındaki ambar ve liman, bir hasadı kurtarabilir.'),
+    ('LOAD_TIP_4', 'Marriage and alliance keep powerful neighbours from becoming enemies.', 'Evlilik ve ittifak, güçlü komşuların düşmana dönüşmesini önler.'),
+    ('LOAD_TIP_5', 'Sieges take time: bring engineers and artillery for fortified cities.', 'Kuşatmalar zaman alır: surlu şehirler için mühendis ve topçu getirin.'),
+    ('LOAD_TIP_6', 'Terrain matters: hills and forests favour defenders, open plains favour cavalry.', 'Arazi önemlidir: tepeler ve ormanlar savunana, açık ovalar süvariye avantaj sağlar.'),
+    ('LOAD_TIP_7', 'Research doctrines early; a tech lead wins wars before they begin.', 'Doktrinleri erken araştırın; teknoloji üstünlüğü savaşı başlamadan kazandırır.'),
+    ('LOAD_TIP_8', 'Overextension angers neighbours: a coalition forms against the aggressor.', 'Aşırı genişleme komşuları kızdırır: saldırgana karşı koalisyon kurulur.'),
+    ('LOAD_TIP_9', 'Every ruler ages: prepare an heir before the succession crisis.', 'Her hükümdar yaşlanır: veraset krizinden önce bir varis hazırlayın.'),
+    ('LOAD_TIP_10', 'Trade routes and ports turn a poor coast into a rich one.', 'Ticaret yolları ve limanlar, yoksul bir kıyıyı zengin kıldırır.'),
+    ('LOAD_TIP_11', 'Spies can reveal armies and sow unrest, but a caught spy is a diplomatic incident.', 'Casuslar orduları ortaya çıkarabilir ve huzursuzluk yayabilir, ama yakalanan casus diplomatik olaya yol açar.'),
+    ('LOAD_TIP_12', 'Peace is also a strategy: a rested treasury funds the next campaign.', 'Barış da bir stratejidir: dinlenmiş bir hazine bir sonraki seferi finanse eder.'),
+]

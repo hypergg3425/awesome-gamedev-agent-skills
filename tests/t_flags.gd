@@ -75,3 +75,12 @@ func test_legacy_and_generic_specs() -> void:
 func test_charge_library() -> void:
 	for n in FlagCharges.names():
 		ok(not FlagCharges.layers(str(n)).is_empty(), "charge %s has geometry" % n)
+
+func test_unit_art_and_portraits() -> void:
+	for uid in Defs.units:
+		ok(UnitArt.texture(str(uid)) != null, "unit %s has an illustration" % uid)
+	var a := PortraitPaint.render("Test|House", "latin", "feudal_kingdom", 40, false)
+	var b := PortraitPaint.render("Other|House", "arabic", "absolute_monarchy", 60, false)
+	eq(a.get_size(), Vector2i(96, 120), "portrait size")
+	ok(a.get_data() != b.get_data(), "portraits differ by culture/name")
+	ok(PortraitPaint.render("Test|House", "latin", "feudal_kingdom", 40, false).get_data() == a.get_data(), "portrait deterministic")

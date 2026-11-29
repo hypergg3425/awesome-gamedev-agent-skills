@@ -3339,6 +3339,58 @@
 "en": "Local unrest. Rebels rise when it stays high.",
 "tr": "Yerel huzursuzluk. Yüksek kalırsa isyancılar ortaya çıkar."
 },
+"LOAD_TIP_1": {
+"en": "Keep stability above zero: unrest, rebels and civil war follow a neglected realm.",
+"tr": "İstikrarı sıfırın üzerinde tutun: ihmal edilen bir devleti isyan, ayaklanma ve iç savaş bekler."
+},
+"LOAD_TIP_10": {
+"en": "Trade routes and ports turn a poor coast into a rich one.",
+"tr": "Ticaret yolları ve limanlar, yoksul bir kıyıyı zengin kıldırır."
+},
+"LOAD_TIP_11": {
+"en": "Spies can reveal armies and sow unrest, but a caught spy is a diplomatic incident.",
+"tr": "Casuslar orduları ortaya çıkarabilir ve huzursuzluk yayabilir, ama yakalanan casus diplomatik olaya yol açar."
+},
+"LOAD_TIP_12": {
+"en": "Peace is also a strategy: a rested treasury funds the next campaign.",
+"tr": "Barış da bir stratejidir: dinlenmiş bir hazine bir sonraki seferi finanse eder."
+},
+"LOAD_TIP_2": {
+"en": "Armies eat manpower and gold: disband idle regiments before the treasury runs dry.",
+"tr": "Ordular insan gücü ve altın yer: hazine bitmeden boştaki alayları dağıtın."
+},
+"LOAD_TIP_3": {
+"en": "A granary and a port near a famine province can save a harvest.",
+"tr": "Kıtlık yaşayan bir eyaletin yakınındaki ambar ve liman, bir hasadı kurtarabilir."
+},
+"LOAD_TIP_4": {
+"en": "Marriage and alliance keep powerful neighbours from becoming enemies.",
+"tr": "Evlilik ve ittifak, güçlü komşuların düşmana dönüşmesini önler."
+},
+"LOAD_TIP_5": {
+"en": "Sieges take time: bring engineers and artillery for fortified cities.",
+"tr": "Kuşatmalar zaman alır: surlu şehirler için mühendis ve topçu getirin."
+},
+"LOAD_TIP_6": {
+"en": "Terrain matters: hills and forests favour defenders, open plains favour cavalry.",
+"tr": "Arazi önemlidir: tepeler ve ormanlar savunana, açık ovalar süvariye avantaj sağlar."
+},
+"LOAD_TIP_7": {
+"en": "Research doctrines early; a tech lead wins wars before they begin.",
+"tr": "Doktrinleri erken araştırın; teknoloji üstünlüğü savaşı başlamadan kazandırır."
+},
+"LOAD_TIP_8": {
+"en": "Overextension angers neighbours: a coalition forms against the aggressor.",
+"tr": "Aşırı genişleme komşuları kızdırır: saldırgana karşı koalisyon kurulur."
+},
+"LOAD_TIP_9": {
+"en": "Every ruler ages: prepare an heir before the succession crisis.",
+"tr": "Her hükümdar yaşlanır: veraset krizinden önce bir varis hazırlayın."
+},
+"LOAD_TITLE": {
+"en": "Gathering the court...",
+"tr": "Saray toplanıyor..."
+},
 "LOG_EMPTY": {
 "en": "No notifications yet.",
 "tr": "Henüz bildirim yok."
