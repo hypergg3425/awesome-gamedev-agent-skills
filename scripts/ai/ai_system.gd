@@ -81,6 +81,9 @@ static func run(s: Dictionary, cid: String) -> void:
 		return
 	if rng.chance(float(P["skip"])) and int(s["turn"]) % 2 == 0:
 		return
+	# micro states (<= 2 provinces) at peace act every third turn, staggered by tag: keeps 170-country scenarios fast
+	if (int(s["turn"]) + hash(cid)) % 3 != 0 and GS.owned(s, cid).size() <= 2 and GS.wars_of(s, cid).is_empty():
+		return
 	_economy(s, cid, ai, P, W, rng)
 	_research(s, cid, ai, W, rng)
 	_military(s, cid, ai, P, W, rng)

@@ -1,0 +1,615 @@
+{
+ "techs": {
+  "infantry_tactics_5": {
+   "id": "infantry_tactics_5",
+   "line": "infantry_tactics",
+   "branch": "military",
+   "level": 5,
+   "name": {
+    "en": "Combined-Arms Infantry",
+    "tr": "Birleşik Silah Piyadesi"
+   },
+   "line_name": {
+    "en": "Infantry Tactics",
+    "tr": "Piyade Taktikleri"
+   },
+   "cost_rp": 2700,
+   "cost_gold": 675,
+   "prereq": [
+    "infantry_tactics_4"
+   ],
+   "effects": {
+    "inf_atk": 0.115,
+    "inf_def": 0.086
+   },
+   "era": 5,
+   "era_year": 1980,
+   "approximate": true
+  },
+  "cavalry_doctrine_5": {
+   "id": "cavalry_doctrine_5",
+   "line": "cavalry_doctrine",
+   "branch": "military",
+   "level": 5,
+   "name": {
+    "en": "Armoured Manoeuvre Warfare",
+    "tr": "Zırhlı Manevra Harbi"
+   },
+   "line_name": {
+    "en": "Cavalry Doctrine",
+    "tr": "Süvari Doktrini"
+   },
+   "cost_rp": 2700,
+   "cost_gold": 675,
+   "prereq": [
+    "cavalry_doctrine_4",
+    "infantry_tactics_4"
+   ],
+   "effects": {
+    "cav_atk": 0.144,
+    "move": 0.058
+   },
+   "era": 5,
+   "era_year": 1980,
+   "approximate": true
+  },
+  "artillery_5": {
+   "id": "artillery_5",
+   "line": "artillery",
+   "branch": "military",
+   "level": 5,
+   "name": {
+    "en": "Precision Fires",
+    "tr": "Hassas Ateş Desteği"
+   },
+   "line_name": {
+    "en": "Artillery",
+    "tr": "Topçuluk"
+   },
+   "cost_rp": 2700,
+   "cost_gold": 675,
+   "prereq": [
+    "artillery_4",
+    "fortification_4"
+   ],
+   "effects": {
+    "art_atk": 0.144,
+    "siege": 0.144
+   },
+   "era": 5,
+   "era_year": 2000,
+   "approximate": true
+  },
+  "logistics_5": {
+   "id": "logistics_5",
+   "line": "logistics",
+   "branch": "military",
+   "level": 5,
+   "name": {
+    "en": "Containerised Logistics",
+    "tr": "Konteyner Lojistiği"
+   },
+   "line_name": {
+    "en": "Logistics",
+    "tr": "Lojistik"
+   },
+   "cost_rp": 2700,
+   "cost_gold": 675,
+   "prereq": [
+    "logistics_4",
+    "infrastructure_4"
+   ],
+   "effects": {
+    "supply": 0.215,
+    "attrition": -0.144
+   },
+   "era": 5,
+   "era_year": 1970,
+   "approximate": true
+  },
+  "fortification_5": {
+   "id": "fortification_5",
+   "line": "fortification",
+   "branch": "military",
+   "level": 5,
+   "name": {
+    "en": "Integrated Air Defence",
+    "tr": "Entegre Hava Savunması"
+   },
+   "line_name": {
+    "en": "Fortification",
+    "tr": "Tahkimat"
+   },
+   "cost_rp": 2700,
+   "cost_gold": 675,
+   "prereq": [
+    "fortification_4"
+   ],
+   "effects": {
+    "fort_def": 0.215,
+    "siege_def": 0.144
+   },
+   "era": 5,
+   "era_year": 1990,
+   "approximate": true
+  },
+  "naval_warfare_5": {
+   "id": "naval_warfare_5",
+   "line": "naval_warfare",
+   "branch": "military",
+   "level": 5,
+   "name": {
+    "en": "Missile Fleets",
+    "tr": "Füze Donanmaları"
+   },
+   "line_name": {
+    "en": "Naval Warfare",
+    "tr": "Deniz Harbi"
+   },
+   "cost_rp": 2700,
+   "cost_gold": 675,
+   "prereq": [
+    "naval_warfare_4",
+    "logistics_4"
+   ],
+   "effects": {
+    "naval_atk": 0.173,
+    "naval_transport": 0.144
+   },
+   "era": 5,
+   "era_year": 1970,
+   "approximate": true
+  },
+  "agriculture_5": {
+   "id": "agriculture_5",
+   "line": "agriculture",
+   "branch": "economic",
+   "level": 5,
+   "name": {
+    "en": "Green Revolution",
+    "tr": "Yeşil Devrim"
+   },
+   "line_name": {
+    "en": "Agriculture",
+    "tr": "Tarım"
+   },
+   "cost_rp": 2700,
+   "cost_gold": 675,
+   "prereq": [
+    "agriculture_4"
+   ],
+   "effects": {
+    "food": 0.173,
+    "pop_growth": 0.043
+   },
+   "era": 5,
+   "era_year": 1960,
+   "approximate": true
+  },
+  "trade_5": {
+   "id": "trade_5",
+   "line": "trade",
+   "branch": "economic",
+   "level": 5,
+   "name": {
+    "en": "Containerised Global Trade",
+    "tr": "Konteynerli Küresel Ticaret"
+   },
+   "line_name": {
+    "en": "Trade",
+    "tr": "Ticaret"
+   },
+   "cost_rp": 2700,
+   "cost_gold": 675,
+   "prereq": [
+    "trade_4",
+    "banking_4"
+   ],
+   "effects": {
+    "trade": 0.173,
+    "tariff": 0.029
+   },
+   "era": 5,
+   "era_year": 1970,
+   "approximate": true
+  },
+  "banking_5": {
+   "id": "banking_5",
+   "line": "banking",
+   "branch": "economic",
+   "level": 5,
+   "name": {
+    "en": "Digital Finance",
+    "tr": "Dijital Finans"
+   },
+   "line_name": {
+    "en": "Banking",
+    "tr": "Bankacılık"
+   },
+   "cost_rp": 2700,
+   "cost_gold": 675,
+   "prereq": [
+    "banking_4",
+    "trade_4"
+   ],
+   "effects": {
+    "interest": -0.173,
+    "credit": 0.215
+   },
+   "era": 5,
+   "era_year": 2000,
+   "approximate": true
+  },
+  "industry_5": {
+   "id": "industry_5",
+   "line": "industry",
+   "branch": "economic",
+   "level": 5,
+   "name": {
+    "en": "Automated Production",
+    "tr": "Otomatik Üretim"
+   },
+   "line_name": {
+    "en": "Industrial Production",
+    "tr": "Sanayi Üretimi"
+   },
+   "cost_rp": 2700,
+   "cost_gold": 675,
+   "prereq": [
+    "industry_4",
+    "resource_extraction_4"
+   ],
+   "effects": {
+    "prod": 0.144,
+    "build_cost": -0.058
+   },
+   "era": 5,
+   "era_year": 1980,
+   "approximate": true
+  },
+  "infrastructure_5": {
+   "id": "infrastructure_5",
+   "line": "infrastructure",
+   "branch": "economic",
+   "level": 5,
+   "name": {
+    "en": "Motorways and High-Speed Rail",
+    "tr": "Otoyollar ve Hızlı Tren"
+   },
+   "line_name": {
+    "en": "Infrastructure",
+    "tr": "Altyapı"
+   },
+   "cost_rp": 2700,
+   "cost_gold": 675,
+   "prereq": [
+    "infrastructure_4"
+   ],
+   "effects": {
+    "infra": 0.215,
+    "build_speed": 0.072
+   },
+   "era": 5,
+   "era_year": 1970,
+   "approximate": true
+  },
+  "resource_extraction_5": {
+   "id": "resource_extraction_5",
+   "line": "resource_extraction",
+   "branch": "economic",
+   "level": 5,
+   "name": {
+    "en": "Deep-Water and Shale Extraction",
+    "tr": "Derin Deniz ve Kaya Gazı Çıkarımı"
+   },
+   "line_name": {
+    "en": "Resource Extraction",
+    "tr": "Kaynak Çıkarımı"
+   },
+   "cost_rp": 2700,
+   "cost_gold": 675,
+   "prereq": [
+    "resource_extraction_4"
+   ],
+   "effects": {
+    "mine": 0.215
+   },
+   "era": 5,
+   "era_year": 2000,
+   "approximate": true
+  },
+  "bureaucracy_5": {
+   "id": "bureaucracy_5",
+   "line": "bureaucracy",
+   "branch": "administration",
+   "level": 5,
+   "name": {
+    "en": "E-Government",
+    "tr": "E-Devlet"
+   },
+   "line_name": {
+    "en": "Bureaucracy",
+    "tr": "Bürokrasi"
+   },
+   "cost_rp": 2700,
+   "cost_gold": 675,
+   "prereq": [
+    "bureaucracy_4"
+   ],
+   "effects": {
+    "admin_cap": 0.215,
+    "corruption": -0.115
+   },
+   "era": 5,
+   "era_year": 2005,
+   "approximate": true
+  },
+  "taxation_5": {
+   "id": "taxation_5",
+   "line": "taxation",
+   "branch": "administration",
+   "level": 5,
+   "name": {
+    "en": "Digital Revenue Service",
+    "tr": "Dijital Gelir İdaresi"
+   },
+   "line_name": {
+    "en": "Taxation",
+    "tr": "Vergilendirme"
+   },
+   "cost_rp": 2700,
+   "cost_gold": 675,
+   "prereq": [
+    "taxation_4",
+    "bureaucracy_4"
+   ],
+   "effects": {
+    "tax": 0.144
+   },
+   "era": 5,
+   "era_year": 2000,
+   "approximate": true
+  },
+  "public_admin_5": {
+   "id": "public_admin_5",
+   "line": "public_admin",
+   "branch": "administration",
+   "level": 5,
+   "name": {
+    "en": "Welfare-State Administration",
+    "tr": "Sosyal Devlet İdaresi"
+   },
+   "line_name": {
+    "en": "Public Administration",
+    "tr": "Kamu İdaresi"
+   },
+   "cost_rp": 2700,
+   "cost_gold": 675,
+   "prereq": [
+    "public_admin_4",
+    "bureaucracy_4"
+   ],
+   "effects": {
+    "stability": 1.44,
+    "unrest": -0.115
+   },
+   "era": 5,
+   "era_year": 1960,
+   "approximate": true
+  },
+  "centralization_5": {
+   "id": "centralization_5",
+   "line": "centralization",
+   "branch": "administration",
+   "level": 5,
+   "name": {
+    "en": "Whole-of-Government Coordination",
+    "tr": "Bütüncül Devlet Koordinasyonu"
+   },
+   "line_name": {
+    "en": "Centralization",
+    "tr": "Merkezileşme"
+   },
+   "cost_rp": 2700,
+   "cost_gold": 675,
+   "prereq": [
+    "centralization_4",
+    "bureaucracy_4"
+   ],
+   "effects": {
+    "legit": 0.58,
+    "reform_cost": -0.115
+   },
+   "era": 5,
+   "era_year": 1990,
+   "approximate": true
+  },
+  "legal_reform_5": {
+   "id": "legal_reform_5",
+   "line": "legal_reform",
+   "branch": "administration",
+   "level": 5,
+   "name": {
+    "en": "International Legal Order",
+    "tr": "Uluslararası Hukuk Düzeni"
+   },
+   "line_name": {
+    "en": "Legal Reform",
+    "tr": "Hukuk Reformu"
+   },
+   "cost_rp": 2700,
+   "cost_gold": 675,
+   "prereq": [
+    "legal_reform_4",
+    "public_admin_4"
+   ],
+   "effects": {
+    "stability": 1.44,
+    "diplo": 0.115
+   },
+   "era": 5,
+   "era_year": 1950,
+   "approximate": true
+  },
+  "education_5": {
+   "id": "education_5",
+   "line": "education",
+   "branch": "society",
+   "level": 5,
+   "name": {
+    "en": "Universal Higher Education",
+    "tr": "Evrensel Yükseköğretim"
+   },
+   "line_name": {
+    "en": "Education",
+    "tr": "Eğitim"
+   },
+   "cost_rp": 2700,
+   "cost_gold": 675,
+   "prereq": [
+    "education_4"
+   ],
+   "effects": {
+    "research": 0.173,
+    "literacy": 0.043
+   },
+   "era": 5,
+   "era_year": 1980,
+   "approximate": true
+  },
+  "medicine_5": {
+   "id": "medicine_5",
+   "line": "medicine",
+   "branch": "society",
+   "level": 5,
+   "name": {
+    "en": "Vaccines and Antibiotics",
+    "tr": "Aşılar ve Antibiyotikler"
+   },
+   "line_name": {
+    "en": "Medicine",
+    "tr": "Tıp"
+   },
+   "cost_rp": 2700,
+   "cost_gold": 675,
+   "prereq": [
+    "medicine_4",
+    "education_4"
+   ],
+   "effects": {
+    "disease": -0.215,
+    "pop_growth": 0.029
+   },
+   "era": 5,
+   "era_year": 1950,
+   "approximate": true
+  },
+  "printing_5": {
+   "id": "printing_5",
+   "line": "printing",
+   "branch": "society",
+   "level": 5,
+   "name": {
+    "en": "Internet and Mass Media",
+    "tr": "İnternet ve Kitle İletişimi"
+   },
+   "line_name": {
+    "en": "Printing",
+    "tr": "Matbaa"
+   },
+   "cost_rp": 2700,
+   "cost_gold": 675,
+   "prereq": [
+    "printing_4",
+    "education_4"
+   ],
+   "effects": {
+    "literacy": 0.058,
+    "prestige": 0.072
+   },
+   "era": 5,
+   "era_year": 1995,
+   "approximate": true
+  },
+  "engineering_5": {
+   "id": "engineering_5",
+   "line": "engineering",
+   "branch": "society",
+   "level": 5,
+   "name": {
+    "en": "Computer-Aided Engineering",
+    "tr": "Bilgisayar Destekli Mühendislik"
+   },
+   "line_name": {
+    "en": "Engineering",
+    "tr": "Mühendislik"
+   },
+   "cost_rp": 2700,
+   "cost_gold": 675,
+   "prereq": [
+    "engineering_4",
+    "education_4"
+   ],
+   "effects": {
+    "build_cost": -0.086,
+    "build_speed": 0.086
+   },
+   "era": 5,
+   "era_year": 1990,
+   "approximate": true
+  },
+  "science_5": {
+   "id": "science_5",
+   "line": "science",
+   "branch": "society",
+   "level": 5,
+   "name": {
+    "en": "Information-Age Research",
+    "tr": "Bilgi Çağı Araştırması"
+   },
+   "line_name": {
+    "en": "Scientific Development",
+    "tr": "Bilimsel Gelişme"
+   },
+   "cost_rp": 2700,
+   "cost_gold": 675,
+   "prereq": [
+    "science_4",
+    "printing_4"
+   ],
+   "effects": {
+    "research": 0.215
+   },
+   "era": 5,
+   "era_year": 1995,
+   "approximate": true
+  },
+  "culture_5": {
+   "id": "culture_5",
+   "line": "culture",
+   "branch": "society",
+   "level": 5,
+   "name": {
+    "en": "Global Media and Soft Power",
+    "tr": "Küresel Medya ve Yumuşak Güç"
+   },
+   "line_name": {
+    "en": "Cultural Advancement",
+    "tr": "Kültürel Gelişim"
+   },
+   "cost_rp": 2700,
+   "cost_gold": 675,
+   "prereq": [
+    "culture_4",
+    "education_4"
+   ],
+   "effects": {
+    "prestige": 0.115,
+    "happiness": 2.9
+   },
+   "era": 5,
+   "era_year": 1990,
+   "approximate": true
+  }
+ }
+}

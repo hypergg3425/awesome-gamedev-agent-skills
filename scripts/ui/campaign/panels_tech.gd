@@ -1,6 +1,6 @@
 class_name PanelsTech
 extends RefCounted
-## Technology sheet: one tab per branch, lines as rows of four level cards.
+## Technology sheet: one tab per branch, lines as rows of level cards (four, five with the era-5 additions).
 
 static func build(sheet: Sheet, screen: CampaignScreen) -> void:
 	for br in Const.BRANCHES:
@@ -47,8 +47,10 @@ static func _branch(b: VBoxContainer, screen: CampaignScreen, branch: String) ->
 		box.add_child(UI.label(Loc.tx(Defs.tech_lines[lid]["name"]), "Sub"))
 		var row := HBoxContainer.new()
 		row.add_theme_constant_override("separation", 6)
-		for lv in range(1, 5):
+		for lv in range(1, 6):
 			var tid := "%s_%d" % [lid, lv]
+			if not Defs.techs.has(tid):
+				continue
 			var t: Dictionary = Defs.techs[tid]
 			var done: bool = c["researched"].has(tid)
 			var chk := TechSystem.can_research(s, cid, tid)

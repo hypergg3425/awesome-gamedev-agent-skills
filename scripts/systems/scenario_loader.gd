@@ -4,18 +4,18 @@ extends RefCounted
 ## All population/density/building numbers produced here are MODELLED approximations, not
 ## historical statistics, and are labelled as such in the UI.
 
-const ERA_YEARS: Array[int] = [1066, 1337, 1453, 1519, 1789, 1871, 1900]
+const ERA_YEARS: Array[int] = [1066, 1337, 1453, 1519, 1789, 1871, 1900, 1950, 2026]
 # people per km2 by region class at ERA_YEARS (modelled)
 const DENSITY := {
-	"europe": [9.0, 24.0, 15.0, 19.0, 36.0, 52.0, 60.0],
-	"mena": [5.0, 6.0, 5.0, 6.0, 8.0, 10.0, 12.0],
-	"south_asia": [8.0, 10.0, 10.0, 11.0, 20.0, 28.0, 34.0],
-	"east_asia": [10.0, 14.0, 14.0, 17.0, 35.0, 40.0, 45.0],
-	"se_asia": [4.0, 5.0, 5.0, 6.0, 10.0, 14.0, 18.0],
-	"central_asia": [0.8, 0.9, 0.9, 1.0, 1.4, 2.0, 3.0],
-	"africa": [2.0, 2.5, 2.5, 3.0, 4.0, 5.0, 7.0],
-	"americas": [1.6, 1.8, 1.8, 1.7, 1.6, 4.0, 9.0],
-	"oceania": [0.5, 0.5, 0.5, 0.5, 0.5, 1.0, 2.0],
+	"europe": [9.0, 24.0, 15.0, 19.0, 36.0, 52.0, 60.0, 75.0, 96.0],
+	"mena": [5.0, 6.0, 5.0, 6.0, 8.0, 10.0, 12.0, 18.0, 66.0],
+	"south_asia": [8.0, 10.0, 10.0, 11.0, 20.0, 28.0, 34.0, 48.0, 130.0],
+	"east_asia": [10.0, 14.0, 14.0, 17.0, 35.0, 40.0, 45.0, 65.0, 130.0],
+	"se_asia": [4.0, 5.0, 5.0, 6.0, 10.0, 14.0, 18.0, 28.0, 90.0],
+	"central_asia": [0.8, 0.9, 0.9, 1.0, 1.4, 2.0, 3.0, 4.0, 9.0],
+	"africa": [2.0, 2.5, 2.5, 3.0, 4.0, 5.0, 7.0, 11.0, 50.0],
+	"americas": [1.6, 1.8, 1.8, 1.7, 1.6, 4.0, 9.0, 17.0, 45.0],
+	"oceania": [0.5, 0.5, 0.5, 0.5, 0.5, 1.0, 2.0, 3.0, 6.0],
 }
 const TERRAIN_POP := {"plains": 1.1, "steppe": 0.5, "forest": 0.7, "hills": 0.75, "marsh": 0.6, "mountains": 0.35,
 	"desert": 0.12, "jungle": 0.6, "arctic": 0.06}
@@ -219,6 +219,7 @@ static func build(def_in: Dictionary, player: String, difficulty: String = "norm
 	var rel_over: Dictionary = def.get("religion_overrides", {})
 	var cul_over: Dictionary = def.get("culture_overrides", {})
 	var dev_over: Dictionary = def.get("province_dev", {})
+	var pop_modern_scale := float(def.get("pop_modern_scale", 0.0))
 	for pid in Defs.province_ids:
 		var owner: String = owner_of.get(pid, "")
 		var pd: Dictionary = Defs.provinces[pid]
@@ -233,7 +234,9 @@ static func build(def_in: Dictionary, player: String, difficulty: String = "norm
 				dens *= 1.15
 		var fert := float(pd["fert"])
 		var pop: float = float(pd["area_km2"]) * dens * TERRAIN_POP.get(pd["terrain"], 0.7) * (0.55 + 0.9 * fert) / 1000.0
-		pop = maxf(pop, 6.0)
+		if pop_modern_scale > 0.0:
+			pop = maxf(float(pd.get("pop_modern_m", 0.0)) * 1000.0 * pop_modern_scale, pop * 0.1)   # modern-day scenarios: real population layer, scaled
+		pop = maxf(pop * float(cdefs.get(owner, {}).get("pop_mult", 1.0)), 6.0)   # optional per-country gameplay scaling (modern-day scenario)
 		var civ: String = str(cstate.get("civ", "average"))
 		var dev := clampf(log(maxf(pop, 20.0) / 25.0) / log(2.1), 0.0, 9.0)
 		dev += {"advanced": 0.8, "average": 0.0, "backward": -0.7}.get(civ, 0.0)
@@ -407,16 +410,18 @@ static func _finish_country(s: Dictionary, cid: String, cd: Dictionary) -> void:
 	# technology by era and civilisation level
 	# Start levels are compressed (era 0..4 -> 0,1,2,2,3) so that level 4 of every line is
 	# always left to research, even in the late scenarios (no instant technological victory).
-	var era_base: int = [0, 1, 2, 2, 3][clampi(int(s["era"]), 0, 4)]
+	# era 5 (modern day): base 3 like era 4, but the start cap is 4 so advanced states begin at 4 and level 5 stays to be researched
+	var era_base: int = [0, 1, 2, 2, 3, 3][clampi(int(s["era"]), 0, 5)]
+	var start_cap := Const.START_TECH_CAP + (1 if int(s["era"]) >= 5 else 0)
 	var era := era_base + int(cd.get("tech_mod", 0))
 	if bool(cd.get("native", false)):
 		era -= 1
 	else:
 		era += {"advanced": 1, "average": 0, "backward": -1}.get(c["civ"], 0)
 	for line in Defs.tech_lines:
-		var lv := clampi(era, 0, Const.START_TECH_CAP)
+		var lv := clampi(era, 0, start_cap)
 		if cd.has("tech"):
-			lv = clampi(int(cd["tech"].get(line, lv)), 0, Const.START_TECH_CAP)
+			lv = clampi(int(cd["tech"].get(line, lv)), 0, start_cap)
 		TechSystem.grant_line_to(s, cid, line, lv)
 	# buildings
 	var civlv := clampi(int(c["tech_level"].get("infrastructure", 0)), 0, 4)
@@ -508,8 +513,8 @@ static func _make_armies(s: Dictionary, cid: String, cd: Dictionary) -> void:
 				gen["xp"] = float(gen.get("xp", 0.0))
 			MilitarySystem.create_army(s, cid, loc, units, gen)
 		return
-	var level: String = str(cd.get("military", "medium"))
-	var factor: float = {"low": 0.6, "medium": 1.0, "high": 1.6}.get(level, 1.0)
+	var level: Variant = cd.get("military", "medium")   # "low" | "medium" | "high", or a number (explicit factor)
+	var factor: float = float(level) if (level is float or level is int) else float({"low": 0.6, "medium": 1.0, "high": 1.6}.get(str(level), 1.0))
 	if bool(cd.get("native", false)):
 		factor = 0.7
 	var total_pop := 0.0

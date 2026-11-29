@@ -1,0 +1,1395 @@
+[
+ {
+  "id": "mw_cyber_attack",
+  "category": "military",
+  "historical": false,
+  "title": {
+   "en": "Cyber Attack on Critical Infrastructure",
+   "tr": "Kritik Altyapıya Siber Saldırı"
+  },
+  "text": {
+   "en": "A coordinated cyber attack has knocked out parts of the power grid and the payment system of {country}. Officials suspect a foreign state or a criminal group and the public wants answers.",
+   "tr": "Siber saldırı {country} elektrik şebekesinin ve ödeme sisteminin bir kısmını devre dışı bıraktı. Yetkililer yabancı bir devletten ya da suç örgütünden şüpheleniyor ve kamuoyu cevap bekliyor."
+  },
+  "image": "spy",
+  "trigger": {
+   "date_from": {
+    "year": 2026,
+    "month": 1
+   },
+   "scenarios": [
+    "modern_world"
+   ],
+   "min_turn": 2,
+   "conds": [
+    {
+     "type": "tech_avg_above",
+     "value": 2.5
+    }
+   ]
+  },
+  "mtth": 90,
+  "cooldown": 40,
+  "options": [
+   {
+    "id": "harden",
+    "name": {
+     "en": "Fund a national cyber-defence programme",
+     "tr": "Ulusal siber savunma programı kur"
+    },
+    "tip": {
+     "en": "-70 gold, +2 counter-intelligence level, +1 stability",
+     "tr": "-70 altın, +2 karşı istihbarat seviyesi, +1 istikrar"
+    },
+    "effects": [
+     {
+      "type": "gold",
+      "value": -70
+     },
+     {
+      "type": "ci_level",
+      "value": 2
+     },
+     {
+      "type": "stability",
+      "value": 1
+     }
+    ],
+    "ai_weight": 3,
+    "requires": [
+     {
+      "type": "treasury_above",
+      "value": 70
+     }
+    ]
+   },
+   {
+    "id": "retaliate",
+    "name": {
+     "en": "Name the culprit and retaliate in kind",
+     "tr": "Suçluyu açıkla ve karşılık ver"
+    },
+    "tip": {
+     "en": "+4 prestige, -2 stability, relations with the nearest rival -15",
+     "tr": "+4 prestij, -2 istikrar, en yakın rakiple ilişkiler -15"
+    },
+    "effects": [
+     {
+      "type": "prestige",
+      "value": 4
+     },
+     {
+      "type": "stability",
+      "value": -2
+     },
+     {
+      "type": "relation",
+      "value": -15,
+      "target": "random_neighbor"
+     }
+    ],
+    "ai_weight": 1
+   },
+   {
+    "id": "absorb",
+    "name": {
+     "en": "Restore services quietly and move on",
+     "tr": "Hizmetleri sessizce onar ve devam et"
+    },
+    "tip": {
+     "en": "-30 gold, -3 stability",
+     "tr": "-30 altın, -3 istikrar"
+    },
+    "effects": [
+     {
+      "type": "gold",
+      "value": -30
+     },
+     {
+      "type": "stability",
+      "value": -3
+     }
+    ],
+    "ai_weight": 1
+   }
+  ]
+ },
+ {
+  "id": "mw_pandemic_wave",
+  "category": "disaster",
+  "historical": false,
+  "title": {
+   "en": "A New Respiratory Virus",
+   "tr": "Yeni Bir Solunum Virüsü"
+  },
+  "text": {
+   "en": "Hospitals in {country} report a fast-spreading respiratory virus. Airlines are asking for guidance and the health ministry wants to know how hard the government will act.",
+   "tr": "{country} hastaneleri hızla yayılan bir solunum virüsü bildiriyor. Havayolları yönlendirme istiyor, sağlık bakanlığı hükûmetin ne kadar sert davranacağını soruyor."
+  },
+  "image": "plague",
+  "trigger": {
+   "date_from": {
+    "year": 2026,
+    "month": 1
+   },
+   "scenarios": [
+    "modern_world"
+   ],
+   "min_turn": 2
+  },
+  "mtth": 110,
+  "cooldown": 40,
+  "options": [
+   {
+    "id": "lockdown",
+    "name": {
+     "en": "Impose strict restrictions",
+     "tr": "Sıkı kısıtlamalar uygula"
+    },
+    "tip": {
+     "en": "-60 gold, for 4 turns: -2 stability and -20% disease",
+     "tr": "-60 altın, 4 tur boyunca: -2 istikrar ve %-20 hastalık"
+    },
+    "effects": [
+     {
+      "type": "gold",
+      "value": -60
+     },
+     {
+      "type": "temp_mod",
+      "mods": {
+       "stability": -2,
+       "disease": -0.2
+      },
+      "turns": 4
+     }
+    ],
+    "ai_weight": 2,
+    "requires": [
+     {
+      "type": "treasury_above",
+      "value": 60
+     }
+    ]
+   },
+   {
+    "id": "vaccines",
+    "name": {
+     "en": "Fund a rapid vaccine campaign",
+     "tr": "Hızlı aşı kampanyası yürüt"
+    },
+    "tip": {
+     "en": "-90 gold, +20 research points, population -1%",
+     "tr": "-90 altın, +20 araştırma puanı, nüfus %-1"
+    },
+    "effects": [
+     {
+      "type": "gold",
+      "value": -90
+     },
+     {
+      "type": "research_points",
+      "value": 20
+     },
+     {
+      "type": "pop_pct",
+      "value": -1
+     }
+    ],
+    "ai_weight": 3,
+    "requires": [
+     {
+      "type": "treasury_above",
+      "value": 90
+     }
+    ]
+   },
+   {
+    "id": "open",
+    "name": {
+     "en": "Keep the economy open",
+     "tr": "Ekonomiyi açık tut"
+    },
+    "tip": {
+     "en": "population -4%, +30 gold, -1 stability",
+     "tr": "nüfus %-4, +30 altın, -1 istikrar"
+    },
+    "effects": [
+     {
+      "type": "pop_pct",
+      "value": -4
+     },
+     {
+      "type": "gold",
+      "value": 30
+     },
+     {
+      "type": "stability",
+      "value": -1
+     }
+    ],
+    "ai_weight": 1
+   }
+  ]
+ },
+ {
+  "id": "mw_energy_shock",
+  "category": "economic",
+  "historical": false,
+  "title": {
+   "en": "Energy Price Shock",
+   "tr": "Enerji Fiyatı Şoku"
+  },
+  "text": {
+   "en": "A supply disruption sends oil and gas prices soaring. Factories in {country} cut shifts and households face higher bills.",
+   "tr": "Bir arz kesintisi petrol ve doğal gaz fiyatlarını uçuruyor. {country} fabrikaları vardiya azaltıyor, haneler daha yüksek faturalarla karşılaşıyor."
+  },
+  "image": "trade",
+  "trigger": {
+   "date_from": {
+    "year": 2026,
+    "month": 1
+   },
+   "scenarios": [
+    "modern_world"
+   ],
+   "min_turn": 2
+  },
+  "mtth": 100,
+  "cooldown": 40,
+  "options": [
+   {
+    "id": "subsidy",
+    "name": {
+     "en": "Subsidise household energy bills",
+     "tr": "Hane enerji faturalarına sübvansiyon ver"
+    },
+    "tip": {
+     "en": "-100 gold, +3 stability",
+     "tr": "-100 altın, +3 istikrar"
+    },
+    "effects": [
+     {
+      "type": "gold",
+      "value": -100
+     },
+     {
+      "type": "stability",
+      "value": 3
+     }
+    ],
+    "ai_weight": 2,
+    "requires": [
+     {
+      "type": "treasury_above",
+      "value": 100
+     }
+    ]
+   },
+   {
+    "id": "renewables",
+    "name": {
+     "en": "Accelerate the shift to domestic energy",
+     "tr": "Yerli enerjiye geçişi hızlandır"
+    },
+    "tip": {
+     "en": "-60 gold, economic slump for 3 turns, +10 research points",
+     "tr": "-60 altın, 3 tur ekonomik durgunluk, +10 araştırma puanı"
+    },
+    "effects": [
+     {
+      "type": "gold",
+      "value": -60
+     },
+     {
+      "type": "eco_phase",
+      "phase": "slump",
+      "turns": 3
+     },
+     {
+      "type": "research_points",
+      "value": 10
+     }
+    ],
+    "ai_weight": 2,
+    "requires": [
+     {
+      "type": "treasury_above",
+      "value": 60
+     }
+    ]
+   },
+   {
+    "id": "endure",
+    "name": {
+     "en": "Let the market adjust",
+     "tr": "Piyasanın ayarlanmasına izin ver"
+    },
+    "tip": {
+     "en": "-4 stability, +1 prestige",
+     "tr": "-4 istikrar, +1 prestij"
+    },
+    "effects": [
+     {
+      "type": "stability",
+      "value": -4
+     },
+     {
+      "type": "prestige",
+      "value": 1
+     }
+    ],
+    "ai_weight": 1
+   }
+  ]
+ },
+ {
+  "id": "mw_ai_boom",
+  "category": "tech",
+  "historical": false,
+  "title": {
+   "en": "The Artificial Intelligence Boom",
+   "tr": "Yapay Zekâ Patlaması"
+  },
+  "text": {
+   "en": "Start-ups and laboratories in {country} race to build ever larger AI systems. Investors promise a productivity miracle while unions and regulators ask for limits.",
+   "tr": "{country} girişimleri ve laboratuvarları gitgide büyük yapay zekâ sistemleri kurmak için yarışıyor. Yatırımcılar verimlilik mucizesi vaat ederken sendikalar ve düzenleyiciler sınır istiyor."
+  },
+  "image": "science",
+  "trigger": {
+   "date_from": {
+    "year": 2026,
+    "month": 1
+   },
+   "scenarios": [
+    "modern_world"
+   ],
+   "min_turn": 2,
+   "conds": [
+    {
+     "type": "tech_avg_above",
+     "value": 3.0
+    }
+   ]
+  },
+  "mtth": 80,
+  "cooldown": 40,
+  "options": [
+   {
+    "id": "invest",
+    "name": {
+     "en": "Back the champions with public money",
+     "tr": "Öncü şirketlere kamu parası ver"
+    },
+    "tip": {
+     "en": "-120 gold, +40 research points, +5% research for 8 turns",
+     "tr": "-120 altın, +40 araştırma puanı, 8 tur %+5 araştırma"
+    },
+    "effects": [
+     {
+      "type": "gold",
+      "value": -120
+     },
+     {
+      "type": "research_points",
+      "value": 40
+     },
+     {
+      "type": "temp_mod",
+      "mods": {
+       "research": 0.05
+      },
+      "turns": 8
+     }
+    ],
+    "ai_weight": 3,
+    "requires": [
+     {
+      "type": "treasury_above",
+      "value": 120
+     }
+    ]
+   },
+   {
+    "id": "regulate",
+    "name": {
+     "en": "Pass strict safety rules",
+     "tr": "Sıkı güvenlik kuralları çıkar"
+    },
+    "tip": {
+     "en": "+3 stability, +2 prestige, +10 research points",
+     "tr": "+3 istikrar, +2 prestij, +10 araştırma puanı"
+    },
+    "effects": [
+     {
+      "type": "stability",
+      "value": 3
+     },
+     {
+      "type": "prestige",
+      "value": 2
+     },
+     {
+      "type": "research_points",
+      "value": 10
+     }
+    ],
+    "ai_weight": 2
+   },
+   {
+    "id": "ignore",
+    "name": {
+     "en": "Leave it to the market",
+     "tr": "Piyasaya bırak"
+    },
+    "tip": {
+     "en": "+60 gold, -2 stability",
+     "tr": "+60 altın, -2 istikrar"
+    },
+    "effects": [
+     {
+      "type": "gold",
+      "value": 60
+     },
+     {
+      "type": "stability",
+      "value": -2
+     }
+    ],
+    "ai_weight": 1
+   }
+  ]
+ },
+ {
+  "id": "mw_heatwave",
+  "category": "food",
+  "historical": false,
+  "title": {
+   "en": "Heatwave and Drought",
+   "tr": "Sıcak Hava Dalgası ve Kuraklık"
+  },
+  "text": {
+   "en": "A record heatwave and months without rain scorch the fields of {country}. Reservoirs fall and farmers ask the government what it will do.",
+   "tr": "Rekor bir sıcak hava dalgası ve aylarca süren yağışsızlık {country} tarlalarını kavuruyor. Barajlar azalıyor ve çiftçiler hükûmetin ne yapacağını soruyor."
+  },
+  "image": "famine",
+  "trigger": {
+   "date_from": {
+    "year": 2026,
+    "month": 1
+   },
+   "scenarios": [
+    "modern_world"
+   ],
+   "min_turn": 2
+  },
+  "mtth": 70,
+  "cooldown": 40,
+  "options": [
+   {
+    "id": "import",
+    "name": {
+     "en": "Import grain and water",
+     "tr": "Tahıl ve su ithal et"
+    },
+    "tip": {
+     "en": "-80 gold, +25 food",
+     "tr": "-80 altın, +25 yiyecek"
+    },
+    "effects": [
+     {
+      "type": "gold",
+      "value": -80
+     },
+     {
+      "type": "stock",
+      "value": 25,
+      "res": "food"
+     }
+    ],
+    "ai_weight": 3,
+    "requires": [
+     {
+      "type": "treasury_above",
+      "value": 80
+     }
+    ]
+   },
+   {
+    "id": "irrigate",
+    "name": {
+     "en": "Emergency irrigation works",
+     "tr": "Acil sulama çalışmaları"
+    },
+    "tip": {
+     "en": "-50 gold, +1 province development, +10 food",
+     "tr": "-50 altın, +1 eyalet gelişimi, +10 yiyecek"
+    },
+    "effects": [
+     {
+      "type": "gold",
+      "value": -50
+     },
+     {
+      "type": "province_dev",
+      "value": 1
+     },
+     {
+      "type": "stock",
+      "value": 10,
+      "res": "food"
+     }
+    ],
+    "ai_weight": 2,
+    "requires": [
+     {
+      "type": "treasury_above",
+      "value": 50
+     }
+    ]
+   },
+   {
+    "id": "ration",
+    "name": {
+     "en": "Ration supplies and wait",
+     "tr": "Erzakı karneye bağla ve bekle"
+    },
+    "tip": {
+     "en": "-3 stability, province unrest +8",
+     "tr": "-3 istikrar, eyalet huzursuzluğu +8"
+    },
+    "effects": [
+     {
+      "type": "stability",
+      "value": -3
+     },
+     {
+      "type": "province_unrest",
+      "value": 8
+     }
+    ],
+    "ai_weight": 1
+   }
+  ],
+  "pconds": [
+   {
+    "type": "terrain_is",
+    "value": "plains"
+   }
+  ]
+ },
+ {
+  "id": "mw_migration",
+  "category": "political",
+  "historical": false,
+  "title": {
+   "en": "Migration Pressure at the Border",
+   "tr": "Sınırda Göç Baskısı"
+  },
+  "text": {
+   "en": "Thousands of people are heading towards the borders of {country}, fleeing conflict and hardship. The government is pressed from two sides: humanitarian groups and border-security hardliners.",
+   "tr": "Binlerce kişi çatışma ve yoksulluktan kaçarak {country} sınırlarına yöneliyor. Hükûmet iki yönden sıkışıyor: insani yardım kuruluşları ve sınır güvenliği yanlıları."
+  },
+  "image": "refugees",
+  "trigger": {
+   "date_from": {
+    "year": 2026,
+    "month": 1
+   },
+   "scenarios": [
+    "modern_world"
+   ],
+   "min_turn": 2
+  },
+  "mtth": 90,
+  "cooldown": 40,
+  "options": [
+   {
+    "id": "welcome",
+    "name": {
+     "en": "Open reception centres and share the burden",
+     "tr": "Kabul merkezleri aç ve yükü paylaş"
+    },
+    "tip": {
+     "en": "-50 gold, +3 prestige, population +1%, -1 stability",
+     "tr": "-50 altın, +3 prestij, nüfus %+1, -1 istikrar"
+    },
+    "effects": [
+     {
+      "type": "gold",
+      "value": -50
+     },
+     {
+      "type": "prestige",
+      "value": 3
+     },
+     {
+      "type": "pop_pct",
+      "value": 1
+     },
+     {
+      "type": "stability",
+      "value": -1
+     }
+    ],
+    "ai_weight": 2,
+    "requires": [
+     {
+      "type": "treasury_above",
+      "value": 50
+     }
+    ]
+   },
+   {
+    "id": "deal",
+    "name": {
+     "en": "Strike a deal with the neighbouring country",
+     "tr": "Komşu ülkeyle anlaşma yap"
+    },
+    "tip": {
+     "en": "-40 gold, relations with a neighbour +20",
+     "tr": "-40 altın, bir komşuyla ilişkiler +20"
+    },
+    "effects": [
+     {
+      "type": "gold",
+      "value": -40
+     },
+     {
+      "type": "relation",
+      "value": 20,
+      "target": "random_neighbor"
+     }
+    ],
+    "ai_weight": 2,
+    "requires": [
+     {
+      "type": "treasury_above",
+      "value": 40
+     }
+    ]
+   },
+   {
+    "id": "close",
+    "name": {
+     "en": "Close the border and reinforce it",
+     "tr": "Sınırı kapat ve takviye et"
+    },
+    "tip": {
+     "en": "+2 stability, -3 prestige, -1 manpower",
+     "tr": "+2 istikrar, -3 prestij, -1 insan gücü"
+    },
+    "effects": [
+     {
+      "type": "stability",
+      "value": 2
+     },
+     {
+      "type": "prestige",
+      "value": -3
+     },
+     {
+      "type": "manpower",
+      "value": -1
+     }
+    ],
+    "ai_weight": 1
+   }
+  ]
+ },
+ {
+  "id": "mw_protest_wave",
+  "category": "uprising",
+  "historical": false,
+  "title": {
+   "en": "Online-Organised Protests",
+   "tr": "Çevrimiçi Örgütlenen Protestolar"
+  },
+  "text": {
+   "en": "A hashtag turns into mass demonstrations across the cities of {country}. Demands range from jobs and prices to political reform.",
+   "tr": "Bir etiket {country} şehirlerinde kitlesel gösterilere dönüşüyor. Talepler iş ve fiyatlardan siyasi reforma uzanıyor."
+  },
+  "image": "riot",
+  "trigger": {
+   "date_from": {
+    "year": 2026,
+    "month": 1
+   },
+   "scenarios": [
+    "modern_world"
+   ],
+   "min_turn": 2
+  },
+  "mtth": 70,
+  "cooldown": 50,
+  "options": [
+   {
+    "id": "concede",
+    "name": {
+     "en": "Meet some demands and reshuffle ministers",
+     "tr": "Bazı talepleri karşıla ve bakanları değiştir"
+    },
+    "tip": {
+     "en": "-60 gold, +3 stability, province unrest -10",
+     "tr": "-60 altın, +3 istikrar, eyalet huzursuzluğu -10"
+    },
+    "effects": [
+     {
+      "type": "gold",
+      "value": -60
+     },
+     {
+      "type": "stability",
+      "value": 3
+     },
+     {
+      "type": "province_unrest",
+      "value": -10
+     }
+    ],
+    "ai_weight": 2,
+    "requires": [
+     {
+      "type": "treasury_above",
+      "value": 60
+     }
+    ]
+   },
+   {
+    "id": "dialogue",
+    "name": {
+     "en": "Open a national dialogue",
+     "tr": "Ulusal bir diyalog başlat"
+    },
+    "tip": {
+     "en": "+2 legitimacy, -1 stability, +10 research points",
+     "tr": "+2 meşruiyet, -1 istikrar, +10 araştırma puanı"
+    },
+    "effects": [
+     {
+      "type": "legitimacy",
+      "value": 2
+     },
+     {
+      "type": "stability",
+      "value": -1
+     },
+     {
+      "type": "research_points",
+      "value": 10
+     }
+    ],
+    "ai_weight": 2
+   },
+   {
+    "id": "crack",
+    "name": {
+     "en": "Restrict gatherings and the internet",
+     "tr": "Toplanmaları ve interneti kısıtla"
+    },
+    "tip": {
+     "en": "-3 legitimacy, -2 prestige, province unrest -4",
+     "tr": "-3 meşruiyet, -2 prestij, eyalet huzursuzluğu -4"
+    },
+    "effects": [
+     {
+      "type": "legitimacy",
+      "value": -3
+     },
+     {
+      "type": "prestige",
+      "value": -2
+     },
+     {
+      "type": "province_unrest",
+      "value": -4
+     }
+    ],
+    "ai_weight": 1
+   }
+  ]
+ },
+ {
+  "id": "mw_chip_shortage",
+  "category": "economic",
+  "historical": false,
+  "title": {
+   "en": "Semiconductor Shortage",
+   "tr": "Yarı İletken Kıtlığı"
+  },
+  "text": {
+   "en": "A shortage of advanced chips halts assembly lines in {country}. Carmakers, hospitals and the defence ministry compete for scarce supplies.",
+   "tr": "Gelişmiş çip kıtlığı {country} montaj hatlarını durduruyor. Otomobil üreticileri, hastaneler ve savunma bakanlığı kıt tedarik için yarışıyor."
+  },
+  "image": "trade",
+  "trigger": {
+   "date_from": {
+    "year": 2026,
+    "month": 1
+   },
+   "scenarios": [
+    "modern_world"
+   ],
+   "min_turn": 2,
+   "conds": [
+    {
+     "type": "tech_avg_above",
+     "value": 3.0
+    }
+   ]
+  },
+  "mtth": 100,
+  "cooldown": 40,
+  "options": [
+   {
+    "id": "fab",
+    "name": {
+     "en": "Build a domestic fabrication plant",
+     "tr": "Yerli üretim tesisi kur"
+    },
+    "tip": {
+     "en": "-110 gold, +1 province development, +15 research points",
+     "tr": "-110 altın, +1 eyalet gelişimi, +15 araştırma puanı"
+    },
+    "effects": [
+     {
+      "type": "gold",
+      "value": -110
+     },
+     {
+      "type": "province_dev",
+      "value": 1
+     },
+     {
+      "type": "research_points",
+      "value": 15
+     }
+    ],
+    "ai_weight": 2,
+    "requires": [
+     {
+      "type": "treasury_above",
+      "value": 110
+     }
+    ]
+   },
+   {
+    "id": "stockpile",
+    "name": {
+     "en": "Pay a premium on the spot market",
+     "tr": "Spot piyasada prim öde"
+    },
+    "tip": {
+     "en": "-70 gold, +2 stability",
+     "tr": "-70 altın, +2 istikrar"
+    },
+    "effects": [
+     {
+      "type": "gold",
+      "value": -70
+     },
+     {
+      "type": "stability",
+      "value": 2
+     }
+    ],
+    "ai_weight": 2,
+    "requires": [
+     {
+      "type": "treasury_above",
+      "value": 70
+     }
+    ]
+   },
+   {
+    "id": "wait",
+    "name": {
+     "en": "Wait it out",
+     "tr": "Bekle"
+    },
+    "tip": {
+     "en": "-3 stability, economic slump for 2 turns",
+     "tr": "-3 istikrar, 2 tur ekonomik durgunluk"
+    },
+    "effects": [
+     {
+      "type": "stability",
+      "value": -3
+     },
+     {
+      "type": "eco_phase",
+      "phase": "slump",
+      "turns": 2
+     }
+    ],
+    "ai_weight": 1
+   }
+  ]
+ },
+ {
+  "id": "mw_election_swing",
+  "category": "political",
+  "historical": false,
+  "title": {
+   "en": "A Shock at the Ballot Box",
+   "tr": "Sandıktan Sürpriz Çıktı"
+  },
+  "text": {
+   "en": "Voters in {country} have punished the establishment. The new mood favours outsiders and the old parties are scrambling.",
+   "tr": "{country} seçmenleri mevcut düzeni cezalandırdı. Yeni hava dışarıdan gelenleri kayırıyor, eski partiler telaşta."
+  },
+  "image": "council",
+  "trigger": {
+   "date_from": {
+    "year": 2026,
+    "month": 1
+   },
+   "scenarios": [
+    "modern_world"
+   ],
+   "min_turn": 2,
+   "conds": [
+    {
+     "type": "gov_in",
+     "values": [
+      "republic",
+      "constitutional_monarchy"
+     ]
+    }
+   ]
+  },
+  "mtth": 90,
+  "cooldown": 40,
+  "options": [
+   {
+    "id": "adapt",
+    "name": {
+     "en": "Adopt the winners' popular proposals",
+     "tr": "Kazananların popüler tekliflerini benimse"
+    },
+    "tip": {
+     "en": "+2 stability, -40 gold",
+     "tr": "+2 istikrar, -40 altın"
+    },
+    "effects": [
+     {
+      "type": "stability",
+      "value": 2
+     },
+     {
+      "type": "gold",
+      "value": -40
+     }
+    ],
+    "ai_weight": 2,
+    "requires": [
+     {
+      "type": "treasury_above",
+      "value": 40
+     }
+    ]
+   },
+   {
+    "id": "coalition",
+    "name": {
+     "en": "Build a broad coalition",
+     "tr": "Geniş bir koalisyon kur"
+    },
+    "tip": {
+     "en": "+3 legitimacy, -1 stability",
+     "tr": "+3 meşruiyet, -1 istikrar"
+    },
+    "effects": [
+     {
+      "type": "legitimacy",
+      "value": 3
+     },
+     {
+      "type": "stability",
+      "value": -1
+     }
+    ],
+    "ai_weight": 2
+   },
+   {
+    "id": "resist",
+    "name": {
+     "en": "Defend the institutions",
+     "tr": "Kurumları savun"
+    },
+    "tip": {
+     "en": "+4 prestige, -2 legitimacy",
+     "tr": "+4 prestij, -2 meşruiyet"
+    },
+    "effects": [
+     {
+      "type": "prestige",
+      "value": 4
+     },
+     {
+      "type": "legitimacy",
+      "value": -2
+     }
+    ],
+    "ai_weight": 1
+   }
+  ]
+ },
+ {
+  "id": "mw_sanctions_round",
+  "category": "diplomatic",
+  "historical": false,
+  "title": {
+   "en": "A New Round of Sanctions",
+   "tr": "Yeni Bir Yaptırım Turu"
+  },
+  "text": {
+   "en": "Rival powers announce a new package of economic sanctions against {country} and its partners. Banks and shipping firms are already reacting.",
+   "tr": "Rakip güçler {country} ve ortaklarına karşı yeni bir ekonomik yaptırım paketi açıkladı. Bankalar ve nakliye şirketleri şimdiden tepki veriyor."
+  },
+  "image": "treaty",
+  "trigger": {
+   "date_from": {
+    "year": 2026,
+    "month": 1
+   },
+   "scenarios": [
+    "modern_world"
+   ],
+   "min_turn": 2,
+   "conds": [
+    {
+     "type": "at_war"
+    }
+   ]
+  },
+  "mtth": 90,
+  "cooldown": 40,
+  "options": [
+   {
+    "id": "workaround",
+    "name": {
+     "en": "Reroute trade through third countries",
+     "tr": "Ticareti üçüncü ülkeler üzerinden yönlendir"
+    },
+    "tip": {
+     "en": "-40 gold, relations with a neighbour +10, -1 prestige",
+     "tr": "-40 altın, bir komşuyla ilişkiler +10, -1 prestij"
+    },
+    "effects": [
+     {
+      "type": "gold",
+      "value": -40
+     },
+     {
+      "type": "relation",
+      "value": 10,
+      "target": "random_neighbor"
+     },
+     {
+      "type": "prestige",
+      "value": -1
+     }
+    ],
+    "ai_weight": 2,
+    "requires": [
+     {
+      "type": "treasury_above",
+      "value": 40
+     }
+    ]
+   },
+   {
+    "id": "protest",
+    "name": {
+     "en": "Protest and rally partners",
+     "tr": "Protesto et ve ortakları topla"
+    },
+    "tip": {
+     "en": "+3 prestige, -2 stability",
+     "tr": "+3 prestij, -2 istikrar"
+    },
+    "effects": [
+     {
+      "type": "prestige",
+      "value": 3
+     },
+     {
+      "type": "stability",
+      "value": -2
+     }
+    ],
+    "ai_weight": 1
+   },
+   {
+    "id": "negotiate",
+    "name": {
+     "en": "Open talks to ease the measures",
+     "tr": "Önlemleri hafifletmek için görüşme başlat"
+    },
+    "tip": {
+     "en": "-60 gold, +2 stability, relations with the rival +15",
+     "tr": "-60 altın, +2 istikrar, rakiple ilişkiler +15"
+    },
+    "effects": [
+     {
+      "type": "gold",
+      "value": -60
+     },
+     {
+      "type": "stability",
+      "value": 2
+     },
+     {
+      "type": "relation",
+      "value": 15,
+      "target": "enemy"
+     }
+    ],
+    "ai_weight": 1,
+    "requires": [
+     {
+      "type": "treasury_above",
+      "value": 60
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "id": "mw_drone_doctrine",
+  "category": "military",
+  "historical": false,
+  "title": {
+   "en": "The Drone Revolution",
+   "tr": "Dron Devrimi"
+  },
+  "text": {
+   "en": "Cheap drones have changed the battlefield. The general staff of {country} asks whether to reorganise the army around drones and mechanised units or to keep the current force structure.",
+   "tr": "Ucuz dronlar savaş alanını değiştirdi. {country} genelkurmayı orduyu dronlar ve mekanize birimler etrafında yeniden düzenleyip düzenlemeyeceğini ya da mevcut yapıyı koruyup korumayacağını soruyor."
+  },
+  "image": "battle",
+  "trigger": {
+   "date_from": {
+    "year": 2026,
+    "month": 1
+   },
+   "scenarios": [
+    "modern_world"
+   ],
+   "min_turn": 2,
+   "conds": [
+    {
+     "type": "tech_avg_above",
+     "value": 2.5
+    }
+   ]
+  },
+  "mtth": 80,
+  "cooldown": 40,
+  "options": [
+   {
+    "id": "reform",
+    "name": {
+     "en": "Reform the army around drones and mechanised units",
+     "tr": "Orduyu dronlar ve mekanize birimler etrafında yeniden yapılandır"
+    },
+    "tip": {
+     "en": "-100 gold, +2 mechanised infantry regiments, +4% morale for 6 turns",
+     "tr": "-100 altın, +2 mekanize piyade alayı, 6 tur %+4 moral"
+    },
+    "effects": [
+     {
+      "type": "gold",
+      "value": -100
+     },
+     {
+      "type": "add_regiments",
+      "unit": "mechanized_infantry",
+      "n": 2
+     },
+     {
+      "type": "temp_mod",
+      "mods": {
+       "morale": 0.04
+      },
+      "turns": 6
+     }
+    ],
+    "ai_weight": 3,
+    "requires": [
+     {
+      "type": "treasury_above",
+      "value": 100
+     },
+     {
+      "type": "has_tech",
+      "line": "infantry_tactics",
+      "level": 4
+     }
+    ]
+   },
+   {
+    "id": "cheap",
+    "name": {
+     "en": "Buy cheap drones in bulk",
+     "tr": "Ucuz dronları toplu satın al"
+    },
+    "tip": {
+     "en": "-40 gold, +2 prestige, army upkeep -2% for 6 turns",
+     "tr": "-40 altın, +2 prestij, 6 tur ordu gideri %-2"
+    },
+    "effects": [
+     {
+      "type": "gold",
+      "value": -40
+     },
+     {
+      "type": "prestige",
+      "value": 2
+     },
+     {
+      "type": "temp_mod",
+      "mods": {
+       "army_upkeep": -0.02
+      },
+      "turns": 6
+     }
+    ],
+    "ai_weight": 2,
+    "requires": [
+     {
+      "type": "treasury_above",
+      "value": 40
+     }
+    ]
+   },
+   {
+    "id": "keep",
+    "name": {
+     "en": "Keep the current force structure",
+     "tr": "Mevcut yapıyı koru"
+    },
+    "tip": {
+     "en": "+1 stability, -1 prestige",
+     "tr": "+1 istikrar, -1 prestij"
+    },
+    "effects": [
+     {
+      "type": "stability",
+      "value": 1
+     },
+     {
+      "type": "prestige",
+      "value": -1
+     }
+    ],
+    "ai_weight": 1
+   }
+  ]
+ },
+ {
+  "id": "mw_climate_summit",
+  "category": "diplomatic",
+  "historical": false,
+  "title": {
+   "en": "A Climate Summit",
+   "tr": "İklim Zirvesi"
+  },
+  "text": {
+   "en": "World leaders gather for a climate summit. {country} is expected to announce new targets, and every pledge will be compared with what neighbours promise.",
+   "tr": "Dünya liderleri bir iklim zirvesi için toplanıyor. {country}'nin yeni hedefler açıklaması bekleniyor ve her taahhüt komşuların verdikleriyle kıyaslanacak."
+  },
+  "image": "diplomacy",
+  "trigger": {
+   "date_from": {
+    "year": 2026,
+    "month": 1
+   },
+   "scenarios": [
+    "modern_world"
+   ],
+   "min_turn": 2
+  },
+  "mtth": 100,
+  "cooldown": 40,
+  "options": [
+   {
+    "id": "ambitious",
+    "name": {
+     "en": "Announce ambitious targets",
+     "tr": "İddialı hedefler açıkla"
+    },
+    "tip": {
+     "en": "-60 gold, +5 prestige, +10 research points",
+     "tr": "-60 altın, +5 prestij, +10 araştırma puanı"
+    },
+    "effects": [
+     {
+      "type": "gold",
+      "value": -60
+     },
+     {
+      "type": "prestige",
+      "value": 5
+     },
+     {
+      "type": "research_points",
+      "value": 10
+     }
+    ],
+    "ai_weight": 2,
+    "requires": [
+     {
+      "type": "treasury_above",
+      "value": 60
+     }
+    ]
+   },
+   {
+    "id": "modest",
+    "name": {
+     "en": "Offer modest, achievable pledges",
+     "tr": "Mütevazı, ulaşılabilir taahhütler ver"
+    },
+    "tip": {
+     "en": "+1 prestige, +1 stability",
+     "tr": "+1 prestij, +1 istikrar"
+    },
+    "effects": [
+     {
+      "type": "prestige",
+      "value": 1
+     },
+     {
+      "type": "stability",
+      "value": 1
+     }
+    ],
+    "ai_weight": 2
+   },
+   {
+    "id": "skip",
+    "name": {
+     "en": "Stay away and protect industry",
+     "tr": "Uzak dur ve sanayiyi koru"
+    },
+    "tip": {
+     "en": "+40 gold, -3 prestige",
+     "tr": "+40 altın, -3 prestij"
+    },
+    "effects": [
+     {
+      "type": "gold",
+      "value": 40
+     },
+     {
+      "type": "prestige",
+      "value": -3
+     }
+    ],
+    "ai_weight": 1
+   }
+  ]
+ }
+]
