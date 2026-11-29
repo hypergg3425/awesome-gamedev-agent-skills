@@ -29,8 +29,11 @@ jobs:
           unzip -q godot.zip && sudo install -m755 Godot_v${GODOT_VERSION}-stable_linux.x86_64 /usr/local/bin/godot
       - name: Import
         run: godot --headless --path . --import || true
-      - name: Content validation
-        run: python3 tools/validate_content.py
+      - name: Content and map validation
+        run: |
+          python3 tools/validate_content.py
+          python3 tools/validate_map.py
+          KEYS_JSON="$RUNNER_TEMP/keys.json" python3 tools/scan_keys.py
       - name: Test suites
         run: |
           godot --headless --path . res://tests/test_runner.tscn 2>&1 | tee test.log
@@ -39,11 +42,37 @@ jobs:
         if: always()
         with: { name: test-log, path: test.log }
 
-  android:
+  ui:
     needs: tests
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@v4
+      - name: Install Godot and Xvfb
+        run: |
+          sudo apt-get update && sudo apt-get install -y xvfb libgl1 libxcursor1 libxinerama1 libxi6 libxrandr2
+          curl -fL -o godot.zip "https://github.com/godotengine/godot/releases/download/${GODOT_VERSION}-stable/Godot_v${GODOT_VERSION}-stable_linux.x86_64.zip"
+          unzip -q godot.zip && sudo install -m755 Godot_v${GODOT_VERSION}-stable_linux.x86_64 /usr/local/bin/godot
+      - run: godot --headless --path . --import || true
+      - name: Layout assertions (EN and TR, touch + notch)
+        run: |
+          for lang in en tr; do
+            xvfb-run -a -s "-screen 0 2560x1440x24" godot --path . --rendering-driver opengl3 res://tests/ui_layout_check.tscn -- sizes=800x360,854x393,1280x720,1600x900,1920x1080,1024x768,2400x1080,2160x1080,1920x864 touch=1 notch=1 lang=$lang 2>&1 | tee layout_$lang.log
+          done
+          ! grep -E "^FAIL|SCRIPT ERROR" layout_*.log
+      - name: Real-input interaction test
+        run: |
+          xvfb-run -a -s "-screen 0 2560x1440x24" godot --path . --rendering-driver opengl3 --resolution 854x393 res://tests/ui_interaction.tscn 2>&1 | tee interaction.log
+          ! grep -E "^FAIL|SCRIPT ERROR" interaction.log
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with: { name: ui-logs, path: "*.log" }
+
+  android:
+    needs: [tests, ui]
     runs-on: ubuntu-24.04
     env:
       HAS_KEYSTORE: ${{ secrets.ANDROID_KEYSTORE_BASE64 != '' }}
+      ANDROID_KEYSTORE_BASE64: ${{ secrets.ANDROID_KEYSTORE_BASE64 }}
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-java@v4
@@ -85,10 +114,11 @@ jobs:
           GODOT_ANDROID_KEYSTORE_RELEASE_USER: ${{ secrets.ANDROID_KEY_ALIAS }}
           GODOT_ANDROID_KEYSTORE_RELEASE_PASSWORD: ${{ secrets.ANDROID_KEYSTORE_PASSWORD }}
         run: |
-          echo "${{ secrets.ANDROID_KEYSTORE_BASE64 }}" | base64 -d > "$RUNNER_TEMP/release.keystore"
+          echo "$ANDROID_KEYSTORE_BASE64" | base64 -d > "$RUNNER_TEMP/release.keystore"
           export GODOT_ANDROID_KEYSTORE_RELEASE_PATH="$RUNNER_TEMP/release.keystore"
           godot --headless --path . --export-release "Android Release (AAB)" build/android/imperium-release.aab
           test -s build/android/imperium-release.aab
+          jarsigner -verify build/android/imperium-release.aab
       - uses: actions/upload-artifact@v4
         with:
           name: android-builds
