@@ -147,6 +147,7 @@ func _option(parent: Control, label_key: String, items: Array, current: String, 
 	parent.add_child(h)
 
 func _tab_info(b: VBoxContainer) -> void:
+	MapImportPanel.build(b, self)
 	_line(b, "ED_NAME_EN", str(def["name"]["en"]), func(t: String) -> void: def["name"]["en"] = t)
 	_line(b, "ED_NAME_TR", str(def["name"]["tr"]), func(t: String) -> void: def["name"]["tr"] = t)
 	_line(b, "ED_DESC_EN", str(def["desc"]["en"]), func(t: String) -> void: def["desc"]["en"] = t)

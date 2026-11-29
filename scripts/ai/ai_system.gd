@@ -623,7 +623,41 @@ static func _best_target(s: Dictionary, cid: String, a: Dictionary, enemy_set: D
 					if v2 > bs and MilitarySystem._find_escort(s, a) != "":
 						bs = v2
 						best = tp
+	# multi-hop landing: rare (one turn in four per army, large stacks only) and only through friendly ports
+	if (best == "" or bs < 0.0) and bool(P["plan"]) and UnitUtil.army_size(a) >= 6.0 and Defs.provinces[loc]["coastal"] \
+			and (int(s["turn"]) + hash(str(a["id"]))) % 4 == 0 and MilitarySystem._find_escort(s, a) != "":
+		var hop_target := _multi_hop_target(s, cid, loc, enemy_set)
+		if hop_target != "":
+			best = hop_target
+			bs = 0.0
 	return best if bs > -1e8 else ""
+
+## Best enemy-held coast reachable by 2..MAX_SEA_HOPS sea crossings through ports we control (or an ally does).
+static func _multi_hop_target(s: Dictionary, cid: String, from: String, enemy_set: Dictionary) -> String:
+	var depth := {from: 0}
+	var frontier: Array = [from]
+	var best := ""
+	var bv := 0.0
+	while not frontier.is_empty():
+		var u: String = frontier.pop_front()
+		var d: int = depth[u]
+		if d >= MilitarySystem.MAX_SEA_HOPS:
+			continue
+		for sl in Defs.sea_links(u):
+			var v: String = sl[0]
+			if sl[1] != "lane" or depth.has(v):
+				continue
+			depth[v] = d + 1
+			var ctrl: String = s["provinces"][v]["controller"]
+			if ctrl in enemy_set:
+				if d + 1 >= 2:
+					var val := DiplomacySystem.prov_value(s, v) / float(d + 1)
+					if val > bv:
+						bv = val
+						best = v
+			elif ctrl == cid or GS.allied(s, cid, ctrl):
+				frontier.append(v)
+	return best
 
 static func _peace_posture(s: Dictionary, cid: String, ai: Dictionary, P: Dictionary, rng: GameRng) -> void:
 	if int(s["turn"]) % 3 != (hash(cid) % 3 + 3) % 3:

@@ -888,6 +888,9 @@ static func make_peace(s: Dictionary, wid: String, proposer: String, receiver: S
 		transfer_province(s, pid, from, to_c)
 		GS.stat_add(s, to_c, "provinces_conquered", 1.0)
 		s["provinces"][pid]["conquered_turn"] = s["turn"]
+		var lc := Mods.get_mod(s, to_c, "legit_conquest")
+		if lc > 0.0:
+			s["countries"][to_c]["legitimacy"] = minf(100.0, float(s["countries"][to_c]["legitimacy"]) + lc * 2.0)   # imperial states gain standing from conquest
 		if to_c == s["player"]:
 			GS.note(s, to_c, "diplomacy", "NOTE_PROVINCE_GAINED", {"province": pid}, pid)
 	if float(terms.get("gold", 0.0)) > 0.0:

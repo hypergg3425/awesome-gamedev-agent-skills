@@ -25,8 +25,9 @@ static func blank() -> ScenarioModel:
 		if Defs.provinces.has(pid):
 			b.append(pid)
 	if a.is_empty() or b.is_empty():
-		a = ids.slice(0, 4)
-		b = ids.slice(4, 7)
+		var half := maxi(1, ids.size() / 2)
+		a = ids.slice(0, mini(4, half))
+		b = ids.slice(half, half + mini(3, ids.size() - half))
 	m.add_country("Kingdom A", "A Krallığı", Color("b8242b"), a, a[0])
 	m.add_country("Kingdom B", "B Krallığı", Color("2b5fb8"), b, b[0])
 	m.def["default_player"] = m.def["countries"].keys()[0]

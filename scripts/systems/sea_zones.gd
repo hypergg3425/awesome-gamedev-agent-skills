@@ -40,6 +40,7 @@ static func _ensure() -> void:
 		for pid in Defs.province_ids:
 			if bool(Defs.provinces[pid]["coastal"]) and not _zone.has(pid) and not _names.is_empty():
 				_assign(pid, str(_names.keys()[0]))
+	_apply_assignments()
 	for zid in _names:
 		if not _members.has(zid):
 			_members[zid] = []
@@ -52,6 +53,28 @@ static func _ensure() -> void:
 			var zo: String = _zone.get(str(sl[0]), "")
 			if zo != "" and zo != _zone[pid] and zo not in _adj[_zone[pid]]:
 				(_adj[_zone[pid]] as Array).append(zo)
+
+## Per-province corrections on top of the nearest-sea assignment: <map dir>/sea_zones.json {"assign": {"<pid>": "<zone id or sea name>"}}.
+## Needed where the nearest sea centre is wrong (e.g. Venice is nearer the Tyrrhenian centre than the Adriatic one).
+static func _apply_assignments() -> void:
+	var path := GeoFeatures.map_dir() + "/sea_zones.json"
+	if not FileAccess.file_exists(path):
+		return
+	var parsed: Variant = JSON.parse_string(FileAccess.get_file_as_string(path))
+	if not (parsed is Dictionary and (parsed as Dictionary).get("assign") is Dictionary):
+		return
+	var by_name := {}
+	for zid in _names:
+		by_name[str(_names[zid].get("en", ""))] = zid
+	var assign: Dictionary = parsed["assign"]
+	for pid in assign:
+		var want := str(assign[pid])
+		var zid: String = want if _names.has(want) else str(by_name.get(want, ""))
+		if zid == "" or not Defs.provinces.has(pid) or not bool(Defs.provinces[pid]["coastal"]):
+			continue
+		if _zone.has(pid):
+			(_members[_zone[pid]] as Array).erase(pid)
+		_assign(str(pid), zid)
 
 static func _load_override() -> Dictionary:
 	var path := GeoFeatures.map_dir() + "/sea_zones.json"
