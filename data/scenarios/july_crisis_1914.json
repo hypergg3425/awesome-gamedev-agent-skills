@@ -1,0 +1,4379 @@
+{
+ "id": "july_crisis_1914",
+ "name": {
+  "en": "The July Crisis, 1914",
+  "tr": "Temmuz Krizi, 1914"
+ },
+ "desc": {
+  "en": "July 1914. An archduke is dead at Sarajevo, Vienna weighs an ultimatum, and every capital has a mobilisation plan in its drawer. Triple Alliance against Triple Entente, empires on the brink: decide whether the system holds or Europe goes to war.",
+  "tr": "Temmuz 1914. Saraybosna'da bir arşidük öldü, Viyana bir ültimatomu tartıyor ve her başkentin çekmecesinde bir seferberlik planı var. Üçlü İttifak'a karşı Üçlü Antant, kıyıdaki imparatorluklar: sistemin ayakta kalıp kalmayacağına ya da Avrupa'nın savaşa girip girmeyeceğine siz karar verin."
+ },
+ "note": {
+  "en": "Borders are approximated on the modern 410-region layer: each region goes to the realm that held most of it in July 1914, so e.g. \"Congress Poland\", Galicia or Alsace-Lorraine are only roughly drawn. Rulers and ages follow standard references and are marked approximate where unsure; abilities, treasuries, army sizes and every number are gameplay estimates, not statistics. Colonial empires are folded into the metropolitan power except India, the dominions, Egypt and protectorates (shown as vassals). Mobilisation plans appear as optional objectives. Mexico is split between the Huerta government and the Constitutionalists. Warlord China, the Balkan irredentisms and many local polities are simplified. Historical events carry sources; all others are labelled random.",
+  "tr": "Sınırlar modern 410 bölgeli katmanda yaklaşıktır: her bölge Temmuz 1914'te çoğunu elinde tutan devlete verilmiştir; örneğin \"Kongre Polonyası\", Galiçya ya da Alsas-Loren ancak kabaca çizilir. Hükümdarlar ve yaşlar standart kaynakları izler, emin olunmayanlar yaklaşık işaretlidir; yetenekler, hazineler, ordu büyüklükleri ve tüm sayılar istatistik değil oyun tahminidir. Sömürge imparatorlukları, Hindistan, dominyonlar, Mısır ve himaye altındaki devletler (vasal olarak gösterilir) dışında ana devlete katılmıştır. Seferberlik planları isteğe bağlı hedefler olarak görünür. Meksika, Huerta hükümeti ile Anayasacılar arasında bölünmüştür. Savaş ağaları Çin'i, Balkan irredentizmleri ve birçok yerel yapı basitleştirilmiştir. Tarihî olayların kaynağı vardır; diğerleri rastgele olarak etiketlidir."
+ },
+ "start": {
+  "year": 1914,
+  "month": 7
+ },
+ "turn_limit": 120,
+ "era": 4,
+ "approximate": true,
+ "default_player": "GBR",
+ "native_fallback": false,
+ "countries": {
+  "GBR": {
+   "name": {
+    "en": "British Empire",
+    "tr": "Britanya İmparatorluğu"
+   },
+   "short": {
+    "en": "British Empire",
+    "tr": "Britanya İmparatorluğu"
+   },
+   "color": "#2c8c74",
+   "flag": {
+    "p": "bend",
+    "c": [
+     "#2c8c74",
+     "#f2efe4"
+    ],
+    "charge": "lion"
+   },
+   "religion": "protestant",
+   "gov": "constitutional_monarchy",
+   "ruler": {
+    "name": "George V (PM Asquith)",
+    "adm": 5,
+    "dip": 6,
+    "mil": 4,
+    "age": 48,
+    "dynasty": "Windsor (Saxe-Coburg-Gotha)"
+   },
+   "capital": "gbr_home_counties",
+   "provinces": [
+    "gbr_*",
+    "irl_*",
+    "isl_mediterranean",
+    "cyp_cyprus",
+    "isl_caribbean",
+    "isl_indian_ocean",
+    "jam_jamaica",
+    "bhs_bahamas",
+    "tto_trinidad_and_tobago",
+    "blz_belize",
+    "guy_guyana",
+    "flk_falkland_is",
+    "kwt_kuwait",
+    "are_united_arab_emirates",
+    "mys_pahang",
+    "mys_sabah",
+    "brn_brunei",
+    "fji_fiji",
+    "slb_solomon_is",
+    "vut_vanuatu",
+    "sdn_*",
+    "sds_s_sudan",
+    "uga_uganda",
+    "ken_kenya",
+    "mwi_malawi",
+    "zmb_zambia",
+    "zwe_zimbabwe",
+    "bwa_botswana",
+    "lso_lesotho",
+    "swz_eswatini",
+    "nga_*",
+    "gha_ghana",
+    "gmb_gambia",
+    "sle_sierra_leone",
+    "som_somalia"
+   ],
+   "civ": "advanced",
+   "military": "high",
+   "ai": "expansionist",
+   "stability": 55,
+   "approximate": true,
+   "heir": {
+    "name": "Edward, Prince of Wales",
+    "age": 20,
+    "adm": 7,
+    "dip": 4,
+    "mil": 6
+   }
+  },
+  "FRA": {
+   "name": {
+    "en": "French Republic",
+    "tr": "Fransa Cumhuriyeti"
+   },
+   "short": {
+    "en": "French Republic",
+    "tr": "Fransa Cumhuriyeti"
+   },
+   "color": "#db99db",
+   "flag": {
+    "p": "hstripes",
+    "c": [
+     "#db99db",
+     "#f2efe4",
+     "#6b356b"
+    ],
+    "charge": "star"
+   },
+   "religion": "catholic",
+   "gov": "republic",
+   "ruler": {
+    "name": "President Raymond Poincaré",
+    "adm": 7,
+    "dip": 7,
+    "mil": 4,
+    "age": 54
+   },
+   "capital": "fra_ile_de_france",
+   "provinces": [
+    "fra_*",
+    "-fra_alsace",
+    "-fra_lorraine",
+    "dza_*",
+    "mrt_*",
+    "sen_senegal",
+    "mli_*",
+    "bfa_burkina_faso",
+    "civ_cote_d_ivoire",
+    "gin_guinea",
+    "ben_benin",
+    "ner_*",
+    "tcd_*",
+    "caf_central_african_rep",
+    "gab_gabon",
+    "cog_congo",
+    "mdg_madagascar",
+    "dji_djibouti",
+    "vnm_*",
+    "khm_cambodia",
+    "lao_laos",
+    "ncl_new_caledonia"
+   ],
+   "civ": "advanced",
+   "military": "high",
+   "ai": "defensive",
+   "stability": 55,
+   "approximate": true
+  },
+  "RUS": {
+   "name": {
+    "en": "Russian Empire",
+    "tr": "Rus İmparatorluğu"
+   },
+   "short": {
+    "en": "Russian Empire",
+    "tr": "Rus İmparatorluğu"
+   },
+   "color": "#99dbdb",
+   "flag": {
+    "p": "border",
+    "c": [
+     "#99dbdb",
+     "#d85656"
+    ],
+    "charge": "crown"
+   },
+   "religion": "orthodox",
+   "gov": "absolute_monarchy",
+   "ruler": {
+    "name": "Nicholas II",
+    "adm": 3,
+    "dip": 5,
+    "mil": 3,
+    "age": 46,
+    "dynasty": "Romanov"
+   },
+   "capital": "rus_novgorod",
+   "provinces": [
+    "rus_*",
+    "-rus_koenigsberg",
+    "est_estonia",
+    "lva_latvia",
+    "ltu_lithuania",
+    "blr_belarus",
+    "pol_masovia",
+    "pol_podlasie",
+    "ukr_*",
+    "-ukr_galicia_volhynia",
+    "mda_moldova",
+    "geo_georgia",
+    "arm_armenia",
+    "aze_azerbaijan",
+    "kaz_*",
+    "uzb_*",
+    "tkm_turkmenistan",
+    "kgz_kyrgyzstan",
+    "tjk_tajikistan"
+   ],
+   "civ": "average",
+   "military": "high",
+   "ai": "expansionist",
+   "stability": 55,
+   "approximate": true,
+   "heir": {
+    "name": "Tsarevich Alexei",
+    "age": 9,
+    "adm": 4,
+    "dip": 7,
+    "mil": 6
+   }
+  },
+  "ITA": {
+   "name": {
+    "en": "Kingdom of Italy",
+    "tr": "İtalya Krallığı"
+   },
+   "short": {
+    "en": "Kingdom of Italy",
+    "tr": "İtalya Krallığı"
+   },
+   "color": "#8c2c44",
+   "flag": {
+    "p": "pale",
+    "c": [
+     "#6b0c23",
+     "#f2efe4",
+     "#8c2c44"
+    ],
+    "charge": "crown"
+   },
+   "religion": "catholic",
+   "gov": "constitutional_monarchy",
+   "ruler": {
+    "name": "Victor Emmanuel III (PM Salandra)",
+    "adm": 5,
+    "dip": 5,
+    "mil": 4,
+    "age": 44,
+    "dynasty": "Savoy"
+   },
+   "capital": "ita_lazio",
+   "provinces": [
+    "ita_*",
+    "eri_eritrea",
+    "lby_tripolitania",
+    "lby_cyrenaica"
+   ],
+   "civ": "average",
+   "military": "high",
+   "ai": "opportunistic",
+   "stability": 55,
+   "approximate": true,
+   "heir": {
+    "name": "Prince Umberto",
+    "age": 10,
+    "adm": 5,
+    "dip": 7,
+    "mil": 5
+   }
+  },
+  "OTT": {
+   "name": {
+    "en": "Ottoman Empire",
+    "tr": "Osmanlı İmparatorluğu"
+   },
+   "short": {
+    "en": "Ottoman Empire",
+    "tr": "Osmanlı İmparatorluğu"
+   },
+   "color": "#c65974",
+   "flag": {
+    "p": "vstripes",
+    "c": [
+     "#c65974",
+     "#f2efe4",
+     "#6b1a2e"
+    ],
+    "charge": "lion"
+   },
+   "religion": "sunni",
+   "gov": "absolute_monarchy",
+   "ruler": {
+    "name": "Mehmed V (CUP triumvirate Enver, Talat, Djemal)",
+    "adm": 3,
+    "dip": 4,
+    "mil": 3,
+    "age": 69,
+    "dynasty": "Osman"
+   },
+   "capital": "tur_constantinople",
+   "provinces": [
+    "tur_*",
+    "syr_*",
+    "lbn_lebanon",
+    "isr_*",
+    "jor_jordan",
+    "irq_*",
+    "qat_qatar"
+   ],
+   "civ": "average",
+   "military": "medium",
+   "ai": "opportunistic",
+   "stability": 55,
+   "approximate": true,
+   "heir": {
+    "name": "Yusuf Izzeddin",
+    "age": 56,
+    "adm": 7,
+    "dip": 5,
+    "mil": 5
+   }
+  },
+  "QAJ": {
+   "name": {
+    "en": "Qajar Persia",
+    "tr": "Kaçar İranı"
+   },
+   "short": {
+    "en": "Qajar Persia",
+    "tr": "Kaçar İranı"
+   },
+   "color": "#442c8c",
+   "flag": {
+    "p": "vstripes",
+    "c": [
+     "#442c8c",
+     "#f2efe4",
+     "#230c6b"
+    ],
+    "charge": "lion"
+   },
+   "religion": "shia",
+   "gov": "absolute_monarchy",
+   "ruler": {
+    "name": "Ahmad Shah Qajar",
+    "adm": 8,
+    "dip": 7,
+    "mil": 4,
+    "age": 16,
+    "dynasty": "Qajar"
+   },
+   "capital": "irn_jibal",
+   "provinces": [
+    "irn_*"
+   ],
+   "civ": "backward",
+   "military": "low",
+   "ai": "isolationist",
+   "stability": 55,
+   "approximate": true
+  },
+  "AFG": {
+   "name": {
+    "en": "Emirate of Afghanistan",
+    "tr": "Afganistan Emirliği"
+   },
+   "short": {
+    "en": "Emirate of Afghanistan",
+    "tr": "Afganistan Emirliği"
+   },
+   "color": "#c6ab59",
+   "flag": {
+    "p": "pale",
+    "c": [
+     "#6b571a",
+     "#f2efe4",
+     "#c6ab59"
+    ],
+    "charge": "crown"
+   },
+   "religion": "sunni",
+   "gov": "absolute_monarchy",
+   "ruler": {
+    "name": "Habibullah Khan",
+    "adm": 5,
+    "dip": 7,
+    "mil": 6,
+    "age": 42,
+    "dynasty": "Barakzai"
+   },
+   "capital": "afg_badakhshan",
+   "provinces": [
+    "afg_*"
+   ],
+   "civ": "backward",
+   "military": "medium",
+   "ai": "isolationist",
+   "stability": 55,
+   "approximate": true
+  },
+  "NPL": {
+   "name": {
+    "en": "Kingdom of Nepal",
+    "tr": "Nepal Krallığı"
+   },
+   "short": {
+    "en": "Kingdom of Nepal",
+    "tr": "Nepal Krallığı"
+   },
+   "color": "#5974c6",
+   "flag": {
+    "p": "canton",
+    "c": [
+     "#5974c6",
+     "#1a2e6b"
+    ],
+    "charge": "none"
+   },
+   "religion": "hindu",
+   "gov": "military_government",
+   "ruler": {
+    "name": "PM Chandra Shumsher Rana",
+    "adm": 6,
+    "dip": 5,
+    "mil": 3,
+    "age": 49,
+    "dynasty": "Rana"
+   },
+   "capital": "npl_nepal",
+   "provinces": [
+    "npl_nepal"
+   ],
+   "civ": "backward",
+   "military": "medium",
+   "ai": "isolationist",
+   "stability": 55,
+   "approximate": true
+  },
+  "BTN": {
+   "name": {
+    "en": "Kingdom of Bhutan",
+    "tr": "Butan Krallığı"
+   },
+   "short": {
+    "en": "Kingdom of Bhutan",
+    "tr": "Butan Krallığı"
+   },
+   "color": "#742c8c",
+   "flag": {
+    "p": "bend",
+    "c": [
+     "#742c8c",
+     "#f2efe4"
+    ],
+    "charge": "eagle"
+   },
+   "religion": "buddhist",
+   "gov": "absolute_monarchy",
+   "ruler": {
+    "name": "Ugyen Wangchuck",
+    "adm": 4,
+    "dip": 3,
+    "mil": 5,
+    "age": 52,
+    "dynasty": "Wangchuck"
+   },
+   "capital": "btn_bhutan",
+   "provinces": [
+    "btn_bhutan"
+   ],
+   "civ": "backward",
+   "military": "low",
+   "ai": "isolationist",
+   "stability": 55,
+   "approximate": true
+  },
+  "MNG": {
+   "name": {
+    "en": "Mongolia (autonomous)",
+    "tr": "Moğolistan (özerk)"
+   },
+   "short": {
+    "en": "Mongolia (autonomous)",
+    "tr": "Moğolistan (özerk)"
+   },
+   "color": "#448c2c",
+   "flag": {
+    "p": "vstripes",
+    "c": [
+     "#448c2c",
+     "#f2efe4",
+     "#236b0c"
+    ],
+    "charge": "sun"
+   },
+   "religion": "buddhist",
+   "gov": "theocracy",
+   "ruler": {
+    "name": "Bogd Khan",
+    "adm": 5,
+    "dip": 6,
+    "mil": 5,
+    "age": 45
+   },
+   "capital": "mng_omnogovi",
+   "provinces": [
+    "mng_*"
+   ],
+   "civ": "backward",
+   "military": "low",
+   "ai": "isolationist",
+   "stability": 55,
+   "approximate": true
+  },
+  "CHN": {
+   "name": {
+    "en": "Republic of China",
+    "tr": "Çin Cumhuriyeti"
+   },
+   "short": {
+    "en": "Republic of China",
+    "tr": "Çin Cumhuriyeti"
+   },
+   "color": "#8c2c8c",
+   "flag": {
+    "p": "vstripes",
+    "c": [
+     "#8c2c8c",
+     "#f2efe4",
+     "#6b0c6b"
+    ],
+    "charge": "star"
+   },
+   "religion": "eastern_faiths",
+   "gov": "republic",
+   "ruler": {
+    "name": "President Yuan Shikai",
+    "adm": 7,
+    "dip": 3,
+    "mil": 4,
+    "age": 54
+   },
+   "capital": "chn_jilin",
+   "provinces": [
+    "chn_*",
+    "-chn_xizang"
+   ],
+   "civ": "average",
+   "military": "medium",
+   "ai": "defensive",
+   "stability": 55,
+   "approximate": true
+  },
+  "JPN": {
+   "name": {
+    "en": "Empire of Japan",
+    "tr": "Japonya İmparatorluğu"
+   },
+   "short": {
+    "en": "Empire of Japan",
+    "tr": "Japonya İmparatorluğu"
+   },
+   "color": "#2c8c2c",
+   "flag": {
+    "p": "hstripes",
+    "c": [
+     "#2c8c2c",
+     "#f2efe4",
+     "#0c6b0c"
+    ],
+    "charge": "crown"
+   },
+   "religion": "shinto",
+   "gov": "empire",
+   "ruler": {
+    "name": "Emperor Taishō (PM Ōkuma)",
+    "adm": 5,
+    "dip": 5,
+    "mil": 6,
+    "age": 34,
+    "dynasty": "Yamato"
+   },
+   "capital": "jpn_nagano",
+   "provinces": [
+    "jpn_*",
+    "kor_*",
+    "prk_north_korea",
+    "twn_taiwan"
+   ],
+   "civ": "average",
+   "military": "high",
+   "ai": "expansionist",
+   "stability": 55,
+   "approximate": true,
+   "heir": {
+    "name": "Hirohito, Crown Prince",
+    "age": 13,
+    "adm": 5,
+    "dip": 5,
+    "mil": 6
+   }
+  },
+  "SIA": {
+   "name": {
+    "en": "Kingdom of Siam",
+    "tr": "Siyam Krallığı"
+   },
+   "short": {
+    "en": "Kingdom of Siam",
+    "tr": "Siyam Krallığı"
+   },
+   "color": "#c67459",
+   "flag": {
+    "p": "canton",
+    "c": [
+     "#c67459",
+     "#6b2e1a"
+    ],
+    "charge": "crown"
+   },
+   "religion": "buddhist",
+   "gov": "absolute_monarchy",
+   "ruler": {
+    "name": "Vajiravudh (Rama VI)",
+    "adm": 7,
+    "dip": 4,
+    "mil": 3,
+    "age": 33,
+    "dynasty": "Chakri"
+   },
+   "capital": "tha_chiang_mai",
+   "provinces": [
+    "tha_*"
+   ],
+   "civ": "average",
+   "military": "medium",
+   "ai": "defensive",
+   "stability": 55,
+   "approximate": true
+  },
+  "IND": {
+   "name": {
+    "en": "British India",
+    "tr": "Britanya Hindistanı"
+   },
+   "short": {
+    "en": "British India",
+    "tr": "Britanya Hindistanı"
+   },
+   "color": "#2c8c2c",
+   "flag": {
+    "p": "chevron",
+    "c": [
+     "#2c8c2c",
+     "#f2efe4"
+    ],
+    "charge": "lion"
+   },
+   "religion": "hindu",
+   "gov": "absolute_monarchy",
+   "ruler": {
+    "name": "Viceroy Lord Hardinge",
+    "adm": 4,
+    "dip": 6,
+    "mil": 7,
+    "age": 54
+   },
+   "capital": "ind_ladakh",
+   "provinces": [
+    "ind_*",
+    "bgd_bangladesh",
+    "pak_*",
+    "lka_sri_lanka",
+    "mmr_*"
+   ],
+   "civ": "average",
+   "military": "medium",
+   "ai": "defensive",
+   "stability": 55,
+   "approximate": true
+  },
+  "CAN": {
+   "name": {
+    "en": "Dominion of Canada",
+    "tr": "Kanada Dominyonu"
+   },
+   "short": {
+    "en": "Dominion of Canada",
+    "tr": "Kanada Dominyonu"
+   },
+   "color": "#748c2c",
+   "flag": {
+    "p": "pale",
+    "c": [
+     "#536b0c",
+     "#f2efe4",
+     "#748c2c"
+    ],
+    "charge": "crown"
+   },
+   "religion": "protestant",
+   "gov": "constitutional_monarchy",
+   "ruler": {
+    "name": "PM Robert Borden",
+    "adm": 4,
+    "dip": 7,
+    "mil": 7,
+    "age": 59
+   },
+   "capital": "can_ontario",
+   "provinces": [
+    "can_*",
+    "-can_newfoundland_and_labrador"
+   ],
+   "civ": "advanced",
+   "military": "low",
+   "ai": "defensive",
+   "stability": 55,
+   "approximate": true
+  },
+  "ESP": {
+   "name": {
+    "en": "Kingdom of Spain",
+    "tr": "İspanya Krallığı"
+   },
+   "short": {
+    "en": "Kingdom of Spain",
+    "tr": "İspanya Krallığı"
+   },
+   "color": "#8d5b9e",
+   "flag": {
+    "p": "bend",
+    "c": [
+     "#8d5b9e",
+     "#f2efe4"
+    ],
+    "charge": "eagle"
+   },
+   "religion": "catholic",
+   "gov": "constitutional_monarchy",
+   "ruler": {
+    "name": "Alfonso XIII (PM Dato)",
+    "adm": 4,
+    "dip": 4,
+    "mil": 3,
+    "age": 28,
+    "dynasty": "Bourbon"
+   },
+   "capital": "esp_new_castile",
+   "provinces": [
+    "esp_*",
+    "sah_w_sahara",
+    "gnq_eq_guinea"
+   ],
+   "civ": "average",
+   "military": "medium",
+   "ai": "defensive",
+   "stability": 55,
+   "approximate": true,
+   "heir": {
+    "name": "Alfonso, Prince of Asturias",
+    "age": 7,
+    "adm": 6,
+    "dip": 4,
+    "mil": 6
+   }
+  },
+  "POR": {
+   "name": {
+    "en": "Portuguese Republic",
+    "tr": "Portekiz Cumhuriyeti"
+   },
+   "short": {
+    "en": "Portuguese Republic",
+    "tr": "Portekiz Cumhuriyeti"
+   },
+   "color": "#abc659",
+   "flag": {
+    "p": "canton",
+    "c": [
+     "#abc659",
+     "#576b1a"
+    ],
+    "charge": "sun"
+   },
+   "religion": "catholic",
+   "gov": "republic",
+   "ruler": {
+    "name": "President Manuel de Arriaga",
+    "adm": 5,
+    "dip": 5,
+    "mil": 6,
+    "age": 74
+   },
+   "capital": "prt_south_portugal",
+   "provinces": [
+    "prt_*",
+    "isl_atlantic",
+    "ago_*",
+    "moz_*",
+    "gnb_guinea_bissau",
+    "tls_timor_leste"
+   ],
+   "civ": "average",
+   "military": "low",
+   "ai": "defensive",
+   "stability": 55,
+   "approximate": true
+  },
+  "BEL": {
+   "name": {
+    "en": "Kingdom of Belgium",
+    "tr": "Belçika Krallığı"
+   },
+   "short": {
+    "en": "Kingdom of Belgium",
+    "tr": "Belçika Krallığı"
+   },
+   "color": "#59c6c6",
+   "flag": {
+    "p": "chevron",
+    "c": [
+     "#59c6c6",
+     "#f2efe4"
+    ],
+    "charge": "eagle"
+   },
+   "religion": "catholic",
+   "gov": "constitutional_monarchy",
+   "ruler": {
+    "name": "Albert I (PM de Broqueville)",
+    "adm": 5,
+    "dip": 6,
+    "mil": 5,
+    "age": 39,
+    "dynasty": "Saxe-Coburg and Gotha (Belgium)"
+   },
+   "capital": "bel_flanders",
+   "provinces": [
+    "bel_*",
+    "cod_*"
+   ],
+   "civ": "advanced",
+   "military": "medium",
+   "ai": "defensive",
+   "stability": 55,
+   "approximate": true,
+   "heir": {
+    "name": "Leopold, Duke of Brabant",
+    "age": 13,
+    "adm": 5,
+    "dip": 7,
+    "mil": 6
+   }
+  },
+  "NLD": {
+   "name": {
+    "en": "Kingdom of the Netherlands",
+    "tr": "Hollanda Krallığı"
+   },
+   "short": {
+    "en": "Kingdom of the Netherlands",
+    "tr": "Hollanda Krallığı"
+   },
+   "color": "#7459c6",
+   "flag": {
+    "p": "disc",
+    "c": [
+     "#f2efe4",
+     "#7459c6"
+    ],
+    "charge": "lion"
+   },
+   "religion": "protestant",
+   "gov": "constitutional_monarchy",
+   "ruler": {
+    "name": "Wilhelmina (PM Cort van der Linden)",
+    "adm": 3,
+    "dip": 7,
+    "mil": 8,
+    "age": 34,
+    "dynasty": "Orange-Nassau"
+   },
+   "capital": "nld_holland",
+   "provinces": [
+    "nld_*",
+    "sur_suriname",
+    "idn_*"
+   ],
+   "civ": "advanced",
+   "military": "medium",
+   "ai": "isolationist",
+   "stability": 55,
+   "approximate": true
+  },
+  "CHE": {
+   "name": {
+    "en": "Swiss Confederation",
+    "tr": "İsviçre Konfederasyonu"
+   },
+   "short": {
+    "en": "Swiss Confederation",
+    "tr": "İsviçre Konfederasyonu"
+   },
+   "color": "#c6c659",
+   "flag": {
+    "p": "hstripes",
+    "c": [
+     "#c6c659",
+     "#f2efe4",
+     "#6b6b1a"
+    ],
+    "charge": "eagle"
+   },
+   "religion": "protestant",
+   "gov": "republic",
+   "ruler": {
+    "name": "Federal Council (President Arthur Hoffmann)",
+    "adm": 6,
+    "dip": 5,
+    "mil": 6,
+    "age": 56
+   },
+   "capital": "che_switzerland",
+   "provinces": [
+    "che_switzerland"
+   ],
+   "civ": "advanced",
+   "military": "medium",
+   "ai": "isolationist",
+   "stability": 55,
+   "approximate": true
+  },
+  "DNK": {
+   "name": {
+    "en": "Kingdom of Denmark",
+    "tr": "Danimarka Krallığı"
+   },
+   "short": {
+    "en": "Kingdom of Denmark",
+    "tr": "Danimarka Krallığı"
+   },
+   "color": "#99dbdb",
+   "flag": {
+    "p": "canton",
+    "c": [
+     "#99dbdb",
+     "#356b6b"
+    ],
+    "charge": "crown"
+   },
+   "religion": "protestant",
+   "gov": "constitutional_monarchy",
+   "ruler": {
+    "name": "Christian X (PM Zahle)",
+    "adm": 4,
+    "dip": 6,
+    "mil": 8,
+    "age": 44,
+    "dynasty": "Glücksburg"
+   },
+   "capital": "dnk_zealand",
+   "provinces": [
+    "dnk_*",
+    "isl_iceland",
+    "grl_greenland"
+   ],
+   "civ": "advanced",
+   "military": "low",
+   "ai": "isolationist",
+   "stability": 55,
+   "approximate": true,
+   "heir": {
+    "name": "Frederik, Prince",
+    "age": 15,
+    "adm": 4,
+    "dip": 7,
+    "mil": 6
+   }
+  },
+  "NOR": {
+   "name": {
+    "en": "Kingdom of Norway",
+    "tr": "Norveç Krallığı"
+   },
+   "short": {
+    "en": "Kingdom of Norway",
+    "tr": "Norveç Krallığı"
+   },
+   "color": "#5959c6",
+   "flag": {
+    "p": "disc",
+    "c": [
+     "#f2efe4",
+     "#5959c6"
+    ],
+    "charge": "lion"
+   },
+   "religion": "protestant",
+   "gov": "constitutional_monarchy",
+   "ruler": {
+    "name": "Haakon VII (PM Knudsen)",
+    "adm": 5,
+    "dip": 4,
+    "mil": 5,
+    "age": 41,
+    "dynasty": "Glücksburg"
+   },
+   "capital": "nor_south_norway",
+   "provinces": [
+    "nor_*"
+   ],
+   "civ": "advanced",
+   "military": "low",
+   "ai": "isolationist",
+   "stability": 55,
+   "approximate": true,
+   "heir": {
+    "name": "Olav, Crown Prince",
+    "age": 11,
+    "adm": 6,
+    "dip": 4,
+    "mil": 4
+   }
+  },
+  "SWE": {
+   "name": {
+    "en": "Kingdom of Sweden",
+    "tr": "İsveç Krallığı"
+   },
+   "short": {
+    "en": "Kingdom of Sweden",
+    "tr": "İsveç Krallığı"
+   },
+   "color": "#dbdb99",
+   "flag": {
+    "p": "vstripes",
+    "c": [
+     "#dbdb99",
+     "#f2efe4",
+     "#6b6b35"
+    ],
+    "charge": "lion"
+   },
+   "religion": "protestant",
+   "gov": "constitutional_monarchy",
+   "ruler": {
+    "name": "Gustaf V (PM Hammarskjöld)",
+    "adm": 3,
+    "dip": 4,
+    "mil": 6,
+    "age": 55,
+    "dynasty": "Bernadotte"
+   },
+   "capital": "swe_svealand",
+   "provinces": [
+    "swe_*"
+   ],
+   "civ": "advanced",
+   "military": "medium",
+   "ai": "isolationist",
+   "stability": 55,
+   "approximate": true,
+   "heir": {
+    "name": "Gustaf Adolf, Crown Prince",
+    "age": 31,
+    "adm": 5,
+    "dip": 7,
+    "mil": 4
+   }
+  },
+  "GRE": {
+   "name": {
+    "en": "Kingdom of Greece",
+    "tr": "Yunanistan Krallığı"
+   },
+   "short": {
+    "en": "Kingdom of Greece",
+    "tr": "Yunanistan Krallığı"
+   },
+   "color": "#9059c6",
+   "flag": {
+    "p": "bend",
+    "c": [
+     "#9059c6",
+     "#f2efe4"
+    ],
+    "charge": "lion"
+   },
+   "religion": "orthodox",
+   "gov": "constitutional_monarchy",
+   "ruler": {
+    "name": "Constantine I (PM Venizelos)",
+    "adm": 5,
+    "dip": 4,
+    "mil": 8,
+    "age": 46,
+    "dynasty": "Glücksburg"
+   },
+   "capital": "grc_morea",
+   "provinces": [
+    "grc_*",
+    "-grc_thrace_greece"
+   ],
+   "civ": "average",
+   "military": "medium",
+   "ai": "expansionist",
+   "stability": 55,
+   "approximate": true,
+   "heir": {
+    "name": "George, Crown Prince",
+    "age": 24,
+    "adm": 5,
+    "dip": 5,
+    "mil": 5
+   }
+  },
+  "MNE": {
+   "name": {
+    "en": "Kingdom of Montenegro",
+    "tr": "Karadağ Krallığı"
+   },
+   "short": {
+    "en": "Kingdom of Montenegro",
+    "tr": "Karadağ Krallığı"
+   },
+   "color": "#8c442c",
+   "flag": {
+    "p": "chevron",
+    "c": [
+     "#8c442c",
+     "#f2efe4"
+    ],
+    "charge": "eagle"
+   },
+   "religion": "orthodox",
+   "gov": "absolute_monarchy",
+   "ruler": {
+    "name": "Nikola I",
+    "adm": 5,
+    "dip": 8,
+    "mil": 3,
+    "age": 72,
+    "dynasty": "Petrović-Njegoš"
+   },
+   "capital": "mne_montenegro",
+   "provinces": [
+    "mne_montenegro"
+   ],
+   "civ": "backward",
+   "military": "low",
+   "ai": "defensive",
+   "stability": 55,
+   "approximate": true,
+   "heir": {
+    "name": "Danilo, Crown Prince",
+    "age": 43,
+    "adm": 7,
+    "dip": 4,
+    "mil": 6
+   }
+  },
+  "ROU": {
+   "name": {
+    "en": "Kingdom of Romania",
+    "tr": "Romanya Krallığı"
+   },
+   "short": {
+    "en": "Kingdom of Romania",
+    "tr": "Romanya Krallığı"
+   },
+   "color": "#8c2c5c",
+   "flag": {
+    "p": "bend",
+    "c": [
+     "#8c2c5c",
+     "#f2efe4"
+    ],
+    "charge": "eagle"
+   },
+   "religion": "orthodox",
+   "gov": "constitutional_monarchy",
+   "ruler": {
+    "name": "Carol I (PM Brătianu)",
+    "adm": 3,
+    "dip": 5,
+    "mil": 7,
+    "age": 75,
+    "dynasty": "Hohenzollern-Sigmaringen"
+   },
+   "capital": "rou_wallachia",
+   "provinces": [
+    "rou_wallachia",
+    "rou_moldavia"
+   ],
+   "civ": "average",
+   "military": "medium",
+   "ai": "defensive",
+   "stability": 55,
+   "approximate": true,
+   "heir": {
+    "name": "Ferdinand, Crown Prince",
+    "age": 49,
+    "adm": 5,
+    "dip": 6,
+    "mil": 5
+   }
+  },
+  "USA": {
+   "name": {
+    "en": "United States of America",
+    "tr": "Amerika Birleşik Devletleri"
+   },
+   "short": {
+    "en": "United States of America",
+    "tr": "Amerika Birleşik Devletleri"
+   },
+   "color": "#ca99db",
+   "flag": {
+    "p": "pale",
+    "c": [
+     "#5d356b",
+     "#f2efe4",
+     "#ca99db"
+    ],
+    "charge": "star"
+   },
+   "religion": "protestant",
+   "gov": "republic",
+   "ruler": {
+    "name": "President Woodrow Wilson",
+    "adm": 7,
+    "dip": 6,
+    "mil": 4,
+    "age": 57
+   },
+   "capital": "usa_michigan",
+   "provinces": [
+    "usa_*",
+    "pri_puerto_rico",
+    "phl_*",
+    "isl_polynesia"
+   ],
+   "civ": "advanced",
+   "military": "medium",
+   "ai": "isolationist",
+   "stability": 55,
+   "approximate": true
+  },
+  "MEX": {
+   "name": {
+    "en": "Mexico (Huerta government)",
+    "tr": "Meksika (Huerta hükümeti)"
+   },
+   "short": {
+    "en": "Mexico (Huerta government)",
+    "tr": "Meksika (Huerta hükümeti)"
+   },
+   "color": "#8c2c2c",
+   "flag": {
+    "p": "hstripes",
+    "c": [
+     "#8c2c2c",
+     "#f2efe4",
+     "#6b0c0c"
+    ],
+    "charge": "star"
+   },
+   "religion": "catholic",
+   "gov": "military_government",
+   "ruler": {
+    "name": "President Victoriano Huerta",
+    "adm": 7,
+    "dip": 3,
+    "mil": 6,
+    "age": 63
+   },
+   "capital": "mex_jalisco",
+   "provinces": [
+    "mex_*",
+    "-mex_sonora",
+    "-mex_chihuahua"
+   ],
+   "civ": "average",
+   "military": "medium",
+   "ai": "defensive",
+   "stability": 55,
+   "approximate": true
+  },
+  "GTM": {
+   "name": {
+    "en": "Republic of Guatemala",
+    "tr": "Guatemala Cumhuriyeti"
+   },
+   "short": {
+    "en": "Republic of Guatemala",
+    "tr": "Guatemala Cumhuriyeti"
+   },
+   "color": "#db99ca",
+   "flag": {
+    "p": "hstripes",
+    "c": [
+     "#db99ca",
+     "#f2efe4",
+     "#6b355d"
+    ],
+    "charge": "sun"
+   },
+   "religion": "catholic",
+   "gov": "military_government",
+   "ruler": {
+    "name": "Manuel Estrada Cabrera",
+    "adm": 7,
+    "dip": 6,
+    "mil": 3,
+    "age": 57
+   },
+   "capital": "gtm_guatemala",
+   "provinces": [
+    "gtm_guatemala"
+   ],
+   "civ": "backward",
+   "military": "low",
+   "ai": "isolationist",
+   "stability": 55,
+   "approximate": true
+  },
+  "HND": {
+   "name": {
+    "en": "Republic of Honduras",
+    "tr": "Honduras Cumhuriyeti"
+   },
+   "short": {
+    "en": "Republic of Honduras",
+    "tr": "Honduras Cumhuriyeti"
+   },
+   "color": "#2c8c2c",
+   "flag": {
+    "p": "vstripes",
+    "c": [
+     "#2c8c2c",
+     "#f2efe4",
+     "#0c6b0c"
+    ],
+    "charge": "star"
+   },
+   "religion": "catholic",
+   "gov": "military_government",
+   "ruler": {
+    "name": "Francisco Bertrand",
+    "adm": 7,
+    "dip": 5,
+    "mil": 3,
+    "age": 48
+   },
+   "capital": "hnd_honduras",
+   "provinces": [
+    "hnd_honduras"
+   ],
+   "civ": "backward",
+   "military": "low",
+   "ai": "isolationist",
+   "stability": 55,
+   "approximate": true
+  },
+  "SLV": {
+   "name": {
+    "en": "Republic of El Salvador",
+    "tr": "El Salvador Cumhuriyeti"
+   },
+   "short": {
+    "en": "Republic of El Salvador",
+    "tr": "El Salvador Cumhuriyeti"
+   },
+   "color": "#8c2c74",
+   "flag": {
+    "p": "canton",
+    "c": [
+     "#8c2c74",
+     "#6b0c53"
+    ],
+    "charge": "star"
+   },
+   "religion": "catholic",
+   "gov": "military_government",
+   "ruler": {
+    "name": "Carlos Meléndez",
+    "adm": 5,
+    "dip": 6,
+    "mil": 5,
+    "age": 53
+   },
+   "capital": "slv_el_salvador",
+   "provinces": [
+    "slv_el_salvador"
+   ],
+   "civ": "backward",
+   "military": "low",
+   "ai": "isolationist",
+   "stability": 55,
+   "approximate": true
+  },
+  "NIC": {
+   "name": {
+    "en": "Republic of Nicaragua",
+    "tr": "Nikaragua Cumhuriyeti"
+   },
+   "short": {
+    "en": "Republic of Nicaragua",
+    "tr": "Nikaragua Cumhuriyeti"
+   },
+   "color": "#db99db",
+   "flag": {
+    "p": "vstripes",
+    "c": [
+     "#db99db",
+     "#f2efe4",
+     "#6b356b"
+    ],
+    "charge": "eagle"
+   },
+   "religion": "catholic",
+   "gov": "military_government",
+   "ruler": {
+    "name": "Adolfo Díaz (US-backed)",
+    "adm": 4,
+    "dip": 4,
+    "mil": 6,
+    "age": 40
+   },
+   "capital": "nic_nicaragua",
+   "provinces": [
+    "nic_nicaragua"
+   ],
+   "civ": "backward",
+   "military": "low",
+   "ai": "isolationist",
+   "stability": 55,
+   "approximate": true
+  },
+  "CRI": {
+   "name": {
+    "en": "Republic of Costa Rica",
+    "tr": "Kosta Rika Cumhuriyeti"
+   },
+   "short": {
+    "en": "Republic of Costa Rica",
+    "tr": "Kosta Rika Cumhuriyeti"
+   },
+   "color": "#2c8c2c",
+   "flag": {
+    "p": "pale",
+    "c": [
+     "#0c6b0c",
+     "#f2efe4",
+     "#2c8c2c"
+    ],
+    "charge": "star"
+   },
+   "religion": "catholic",
+   "gov": "republic",
+   "ruler": {
+    "name": "Alfredo González Flores",
+    "adm": 8,
+    "dip": 4,
+    "mil": 7,
+    "age": 37
+   },
+   "capital": "cri_costa_rica",
+   "provinces": [
+    "cri_costa_rica"
+   ],
+   "civ": "backward",
+   "military": "low",
+   "ai": "isolationist",
+   "stability": 55,
+   "approximate": true
+  },
+  "PAN": {
+   "name": {
+    "en": "Republic of Panama",
+    "tr": "Panama Cumhuriyeti"
+   },
+   "short": {
+    "en": "Republic of Panama",
+    "tr": "Panama Cumhuriyeti"
+   },
+   "color": "#c65959",
+   "flag": {
+    "p": "hstripes",
+    "c": [
+     "#c65959",
+     "#f2efe4",
+     "#6b1a1a"
+    ],
+    "charge": "star"
+   },
+   "religion": "catholic",
+   "gov": "republic",
+   "ruler": {
+    "name": "Belisario Porras",
+    "adm": 3,
+    "dip": 4,
+    "mil": 4,
+    "age": 58
+   },
+   "capital": "pan_panama",
+   "provinces": [
+    "pan_panama"
+   ],
+   "civ": "backward",
+   "military": "low",
+   "ai": "isolationist",
+   "stability": 55,
+   "approximate": true
+  },
+  "CUB": {
+   "name": {
+    "en": "Republic of Cuba",
+    "tr": "Küba Cumhuriyeti"
+   },
+   "short": {
+    "en": "Republic of Cuba",
+    "tr": "Küba Cumhuriyeti"
+   },
+   "color": "#db99db",
+   "flag": {
+    "p": "hstripes",
+    "c": [
+     "#db99db",
+     "#f2efe4",
+     "#6b356b"
+    ],
+    "charge": "star"
+   },
+   "religion": "catholic",
+   "gov": "republic",
+   "ruler": {
+    "name": "President Mario García Menocal",
+    "adm": 5,
+    "dip": 6,
+    "mil": 4,
+    "age": 48
+   },
+   "capital": "cub_cuba",
+   "provinces": [
+    "cub_cuba"
+   ],
+   "civ": "average",
+   "military": "low",
+   "ai": "isolationist",
+   "stability": 55,
+   "approximate": true
+  },
+  "HTI": {
+   "name": {
+    "en": "Republic of Haiti",
+    "tr": "Haiti Cumhuriyeti"
+   },
+   "short": {
+    "en": "Republic of Haiti",
+    "tr": "Haiti Cumhuriyeti"
+   },
+   "color": "#ba99db",
+   "flag": {
+    "p": "border",
+    "c": [
+     "#ba99db",
+     "#97d856"
+    ],
+    "charge": "star"
+   },
+   "religion": "catholic",
+   "gov": "military_government",
+   "ruler": {
+    "name": "President Oreste Zamor",
+    "adm": 4,
+    "dip": 8,
+    "mil": 5,
+    "age": 53
+   },
+   "capital": "hti_haiti",
+   "provinces": [
+    "hti_haiti"
+   ],
+   "civ": "backward",
+   "military": "low",
+   "ai": "isolationist",
+   "stability": 55,
+   "approximate": true
+  },
+  "DOM": {
+   "name": {
+    "en": "Dominican Republic",
+    "tr": "Dominik Cumhuriyeti"
+   },
+   "short": {
+    "en": "Dominican Republic",
+    "tr": "Dominik Cumhuriyeti"
+   },
+   "color": "#2c8c2c",
+   "flag": {
+    "p": "disc",
+    "c": [
+     "#f2efe4",
+     "#2c8c2c"
+    ],
+    "charge": "sun"
+   },
+   "religion": "catholic",
+   "gov": "republic",
+   "ruler": {
+    "name": "President José Bordas Valdez (approximate)",
+    "adm": 6,
+    "dip": 7,
+    "mil": 5,
+    "age": 40
+   },
+   "capital": "dom_dominican_rep",
+   "provinces": [
+    "dom_dominican_rep"
+   ],
+   "civ": "backward",
+   "military": "low",
+   "ai": "isolationist",
+   "stability": 55,
+   "approximate": true
+  },
+  "COL": {
+   "name": {
+    "en": "Republic of Colombia",
+    "tr": "Kolombiya Cumhuriyeti"
+   },
+   "short": {
+    "en": "Republic of Colombia",
+    "tr": "Kolombiya Cumhuriyeti"
+   },
+   "color": "#99dbca",
+   "flag": {
+    "p": "hstripes",
+    "c": [
+     "#99dbca",
+     "#f2efe4",
+     "#356b5d"
+    ],
+    "charge": "sun"
+   },
+   "religion": "catholic",
+   "gov": "republic",
+   "ruler": {
+    "name": "President Carlos E. Restrepo",
+    "adm": 6,
+    "dip": 3,
+    "mil": 7,
+    "age": 47
+   },
+   "capital": "col_amazonas",
+   "provinces": [
+    "col_*"
+   ],
+   "civ": "backward",
+   "military": "low",
+   "ai": "isolationist",
+   "stability": 55,
+   "approximate": true
+  },
+  "VEN": {
+   "name": {
+    "en": "Republic of Venezuela",
+    "tr": "Venezuela Cumhuriyeti"
+   },
+   "short": {
+    "en": "Republic of Venezuela",
+    "tr": "Venezuela Cumhuriyeti"
+   },
+   "color": "#90c659",
+   "flag": {
+    "p": "disc",
+    "c": [
+     "#f2efe4",
+     "#90c659"
+    ],
+    "charge": "star"
+   },
+   "religion": "catholic",
+   "gov": "military_government",
+   "ruler": {
+    "name": "Juan Vicente Gómez",
+    "adm": 4,
+    "dip": 7,
+    "mil": 5,
+    "age": 57
+   },
+   "capital": "ven_venezuela",
+   "provinces": [
+    "ven_venezuela"
+   ],
+   "civ": "backward",
+   "military": "low",
+   "ai": "isolationist",
+   "stability": 55,
+   "approximate": true
+  },
+  "ECU": {
+   "name": {
+    "en": "Republic of Ecuador",
+    "tr": "Ekvador Cumhuriyeti"
+   },
+   "short": {
+    "en": "Republic of Ecuador",
+    "tr": "Ekvador Cumhuriyeti"
+   },
+   "color": "#8c8c2c",
+   "flag": {
+    "p": "disc",
+    "c": [
+     "#f2efe4",
+     "#8c8c2c"
+    ],
+    "charge": "sun"
+   },
+   "religion": "catholic",
+   "gov": "republic",
+   "ruler": {
+    "name": "President Leónidas Plaza",
+    "adm": 4,
+    "dip": 4,
+    "mil": 4,
+    "age": 49
+   },
+   "capital": "ecu_ecuador",
+   "provinces": [
+    "ecu_ecuador"
+   ],
+   "civ": "backward",
+   "military": "low",
+   "ai": "isolationist",
+   "stability": 55,
+   "approximate": true
+  },
+  "PER": {
+   "name": {
+    "en": "Republic of Peru",
+    "tr": "Peru Cumhuriyeti"
+   },
+   "short": {
+    "en": "Republic of Peru",
+    "tr": "Peru Cumhuriyeti"
+   },
+   "color": "#2c2c8c",
+   "flag": {
+    "p": "bend",
+    "c": [
+     "#2c2c8c",
+     "#f2efe4"
+    ],
+    "charge": "none"
+   },
+   "religion": "catholic",
+   "gov": "military_government",
+   "ruler": {
+    "name": "Provisional President Óscar Benavides",
+    "adm": 4,
+    "dip": 7,
+    "mil": 4,
+    "age": 38
+   },
+   "capital": "per_madre_de_dios",
+   "provinces": [
+    "per_*"
+   ],
+   "civ": "backward",
+   "military": "medium",
+   "ai": "defensive",
+   "stability": 55,
+   "approximate": true
+  },
+  "BRA": {
+   "name": {
+    "en": "United States of Brazil",
+    "tr": "Brezilya Birleşik Devletleri"
+   },
+   "short": {
+    "en": "United States of Brazil",
+    "tr": "Brezilya Birleşik Devletleri"
+   },
+   "color": "#c65959",
+   "flag": {
+    "p": "canton",
+    "c": [
+     "#c65959",
+     "#6b1a1a"
+    ],
+    "charge": "none"
+   },
+   "religion": "catholic",
+   "gov": "republic",
+   "ruler": {
+    "name": "President Hermes da Fonseca",
+    "adm": 4,
+    "dip": 7,
+    "mil": 7,
+    "age": 59
+   },
+   "capital": "bra_minas_gerais",
+   "provinces": [
+    "bra_*"
+   ],
+   "civ": "average",
+   "military": "medium",
+   "ai": "defensive",
+   "stability": 55,
+   "approximate": true
+  },
+  "BOL": {
+   "name": {
+    "en": "Republic of Bolivia",
+    "tr": "Bolivya Cumhuriyeti"
+   },
+   "short": {
+    "en": "Republic of Bolivia",
+    "tr": "Bolivya Cumhuriyeti"
+   },
+   "color": "#99dbdb",
+   "flag": {
+    "p": "hstripes",
+    "c": [
+     "#99dbdb",
+     "#f2efe4",
+     "#356b6b"
+    ],
+    "charge": "sun"
+   },
+   "religion": "catholic",
+   "gov": "republic",
+   "ruler": {
+    "name": "President Ismael Montes",
+    "adm": 5,
+    "dip": 4,
+    "mil": 5,
+    "age": 53
+   },
+   "capital": "bol_bolivia",
+   "provinces": [
+    "bol_bolivia"
+   ],
+   "civ": "backward",
+   "military": "low",
+   "ai": "isolationist",
+   "stability": 55,
+   "approximate": true
+  },
+  "PRY": {
+   "name": {
+    "en": "Republic of Paraguay",
+    "tr": "Paraguay Cumhuriyeti"
+   },
+   "short": {
+    "en": "Republic of Paraguay",
+    "tr": "Paraguay Cumhuriyeti"
+   },
+   "color": "#74c659",
+   "flag": {
+    "p": "chevron",
+    "c": [
+     "#74c659",
+     "#f2efe4"
+    ],
+    "charge": "star"
+   },
+   "religion": "catholic",
+   "gov": "republic",
+   "ruler": {
+    "name": "President Eduardo Schaerer",
+    "adm": 5,
+    "dip": 4,
+    "mil": 6,
+    "age": 41
+   },
+   "capital": "pry_paraguay",
+   "provinces": [
+    "pry_paraguay"
+   ],
+   "civ": "backward",
+   "military": "low",
+   "ai": "isolationist",
+   "stability": 55,
+   "approximate": true
+  },
+  "URY": {
+   "name": {
+    "en": "Oriental Republic of Uruguay",
+    "tr": "Uruguay Doğu Cumhuriyeti"
+   },
+   "short": {
+    "en": "Oriental Republic of Uruguay",
+    "tr": "Uruguay Doğu Cumhuriyeti"
+   },
+   "color": "#99dbba",
+   "flag": {
+    "p": "border",
+    "c": [
+     "#99dbba",
+     "#d85697"
+    ],
+    "charge": "none"
+   },
+   "religion": "catholic",
+   "gov": "republic",
+   "ruler": {
+    "name": "President José Batlle y Ordóñez",
+    "adm": 6,
+    "dip": 4,
+    "mil": 5,
+    "age": 57
+   },
+   "capital": "ury_uruguay",
+   "provinces": [
+    "ury_uruguay"
+   ],
+   "civ": "average",
+   "military": "low",
+   "ai": "isolationist",
+   "stability": 55,
+   "approximate": true
+  },
+  "ARG": {
+   "name": {
+    "en": "Argentine Republic",
+    "tr": "Arjantin Cumhuriyeti"
+   },
+   "short": {
+    "en": "Argentine Republic",
+    "tr": "Arjantin Cumhuriyeti"
+   },
+   "color": "#2c748c",
+   "flag": {
+    "p": "border",
+    "c": [
+     "#2c748c",
+     "#d87756"
+    ],
+    "charge": "sun"
+   },
+   "religion": "catholic",
+   "gov": "republic",
+   "ruler": {
+    "name": "President Roque Sáenz Peña (ill; approximate)",
+    "adm": 6,
+    "dip": 7,
+    "mil": 5,
+    "age": 63
+   },
+   "capital": "arg_buenos_aires",
+   "provinces": [
+    "arg_*"
+   ],
+   "civ": "average",
+   "military": "medium",
+   "ai": "defensive",
+   "stability": 55,
+   "approximate": true
+  },
+  "CHL": {
+   "name": {
+    "en": "Republic of Chile",
+    "tr": "Şili Cumhuriyeti"
+   },
+   "short": {
+    "en": "Republic of Chile",
+    "tr": "Şili Cumhuriyeti"
+   },
+   "color": "#c69059",
+   "flag": {
+    "p": "pale",
+    "c": [
+     "#6b431a",
+     "#f2efe4",
+     "#c69059"
+    ],
+    "charge": "eagle"
+   },
+   "religion": "catholic",
+   "gov": "republic",
+   "ruler": {
+    "name": "President Ramón Barros Luco",
+    "adm": 7,
+    "dip": 6,
+    "mil": 7,
+    "age": 78
+   },
+   "capital": "chl_antofagasta",
+   "provinces": [
+    "chl_*"
+   ],
+   "civ": "average",
+   "military": "medium",
+   "ai": "defensive",
+   "stability": 55,
+   "approximate": true
+  },
+  "ETH": {
+   "name": {
+    "en": "Ethiopian Empire",
+    "tr": "Etiyopya İmparatorluğu"
+   },
+   "short": {
+    "en": "Ethiopian Empire",
+    "tr": "Etiyopya İmparatorluğu"
+   },
+   "color": "#abc659",
+   "flag": {
+    "p": "bend",
+    "c": [
+     "#abc659",
+     "#f2efe4"
+    ],
+    "charge": "eagle"
+   },
+   "religion": "orthodox",
+   "gov": "absolute_monarchy",
+   "ruler": {
+    "name": "Lij Iyasu (Menelik II died Dec 1913)",
+    "adm": 3,
+    "dip": 6,
+    "mil": 6,
+    "age": 18,
+    "dynasty": "Solomonic"
+   },
+   "capital": "eth_oromiya",
+   "provinces": [
+    "eth_*"
+   ],
+   "civ": "backward",
+   "military": "medium",
+   "ai": "defensive",
+   "stability": 55,
+   "approximate": true
+  },
+  "LBR": {
+   "name": {
+    "en": "Republic of Liberia",
+    "tr": "Liberya Cumhuriyeti"
+   },
+   "short": {
+    "en": "Republic of Liberia",
+    "tr": "Liberya Cumhuriyeti"
+   },
+   "color": "#8c2c2c",
+   "flag": {
+    "p": "pale",
+    "c": [
+     "#6b0c0c",
+     "#f2efe4",
+     "#8c2c2c"
+    ],
+    "charge": "star"
+   },
+   "religion": "protestant",
+   "gov": "republic",
+   "ruler": {
+    "name": "President Daniel E. Howard",
+    "adm": 7,
+    "dip": 4,
+    "mil": 4,
+    "age": 53
+   },
+   "capital": "lbr_liberia",
+   "provinces": [
+    "lbr_liberia"
+   ],
+   "civ": "backward",
+   "military": "low",
+   "ai": "isolationist",
+   "stability": 55,
+   "approximate": true
+  },
+  "GER": {
+   "name": {
+    "en": "German Empire",
+    "tr": "Alman İmparatorluğu"
+   },
+   "short": {
+    "en": "German Empire",
+    "tr": "Alman İmparatorluğu"
+   },
+   "color": "#8c2c2c",
+   "flag": {
+    "p": "vstripes",
+    "c": [
+     "#8c2c2c",
+     "#f2efe4",
+     "#6b0c0c"
+    ],
+    "charge": "lion"
+   },
+   "religion": "protestant",
+   "gov": "constitutional_monarchy",
+   "ruler": {
+    "name": "Wilhelm II (Chancellor Bethmann Hollweg)",
+    "adm": 5,
+    "dip": 4,
+    "mil": 6,
+    "age": 55,
+    "dynasty": "Hohenzollern"
+   },
+   "capital": "deu_brandenburg",
+   "provinces": [
+    "deu_*",
+    "pol_silesia",
+    "pol_pomerania",
+    "pol_greater_poland",
+    "rus_koenigsberg",
+    "fra_alsace",
+    "fra_lorraine",
+    "cmr_cameroon",
+    "tgo_togo",
+    "nam_namibia",
+    "tza_*",
+    "rwa_rwanda",
+    "bdi_burundi",
+    "png_west_new_britain",
+    "isl_micronesia",
+    "isl_melanesia"
+   ],
+   "civ": "advanced",
+   "military": "high",
+   "ai": "aggressive",
+   "stability": 55,
+   "approximate": true,
+   "heir": {
+    "name": "Crown Prince Wilhelm",
+    "age": 32,
+    "adm": 4,
+    "dip": 4,
+    "mil": 6
+   }
+  },
+  "AUH": {
+   "name": {
+    "en": "Austria-Hungary",
+    "tr": "Avusturya-Macaristan"
+   },
+   "short": {
+    "en": "Austria-Hungary",
+    "tr": "Avusturya-Macaristan"
+   },
+   "color": "#2c8c8c",
+   "flag": {
+    "p": "chevron",
+    "c": [
+     "#2c8c8c",
+     "#f2efe4"
+    ],
+    "charge": "eagle"
+   },
+   "religion": "catholic",
+   "gov": "constitutional_monarchy",
+   "ruler": {
+    "name": "Franz Joseph I",
+    "adm": 6,
+    "dip": 5,
+    "mil": 4,
+    "age": 83,
+    "dynasty": "Habsburg-Lorraine"
+   },
+   "capital": "aut_austria",
+   "provinces": [
+    "aut_*",
+    "cze_*",
+    "svk_slovakia",
+    "hun_*",
+    "hrv_*",
+    "svn_slovenia",
+    "bih_bosnia_and_herz",
+    "rou_transylvania",
+    "ukr_galicia_volhynia",
+    "pol_lesser_poland"
+   ],
+   "civ": "average",
+   "military": "high",
+   "ai": "aggressive",
+   "stability": 55,
+   "approximate": true,
+   "heir": {
+    "name": "Archduke Karl",
+    "age": 26,
+    "adm": 6,
+    "dip": 6,
+    "mil": 6
+   }
+  },
+  "FIN": {
+   "name": {
+    "en": "Grand Duchy of Finland",
+    "tr": "Finlandiya Büyük Dukalığı"
+   },
+   "short": {
+    "en": "Grand Duchy of Finland",
+    "tr": "Finlandiya Büyük Dukalığı"
+   },
+   "color": "#8c2c2c",
+   "flag": {
+    "p": "border",
+    "c": [
+     "#8c2c2c",
+     "#56d8d8"
+    ],
+    "charge": "crown"
+   },
+   "religion": "protestant",
+   "gov": "constitutional_monarchy",
+   "ruler": {
+    "name": "Nicholas II as Grand Duke (Governor-General Seyn)",
+    "adm": 6,
+    "dip": 5,
+    "mil": 4,
+    "age": 46,
+    "dynasty": "Romanov"
+   },
+   "capital": "fin_south_finland",
+   "provinces": [
+    "fin_*",
+    "isl_arctic"
+   ],
+   "civ": "advanced",
+   "military": "low",
+   "ai": "isolationist",
+   "stability": 55,
+   "approximate": true
+  },
+  "SNS": {
+   "name": {
+    "en": "Senussi Order (Libyan interior)",
+    "tr": "Senûsî Tarikatı (Libya içi)"
+   },
+   "short": {
+    "en": "Senussi Order (Libyan interior)",
+    "tr": "Senûsî Tarikatı (Libya içi)"
+   },
+   "color": "#59c674",
+   "flag": {
+    "p": "canton",
+    "c": [
+     "#59c674",
+     "#1a6b2e"
+    ],
+    "charge": "crescent"
+   },
+   "religion": "sunni",
+   "gov": "theocracy",
+   "ruler": {
+    "name": "Ahmed al-Sharif as-Senussi",
+    "adm": 5,
+    "dip": 5,
+    "mil": 3,
+    "age": 41
+   },
+   "capital": "lby_fezzan",
+   "provinces": [
+    "lby_fezzan"
+   ],
+   "civ": "backward",
+   "military": "low",
+   "ai": "defensive",
+   "stability": 55,
+   "approximate": true
+  },
+  "HEJ": {
+   "name": {
+    "en": "Emirate of Mecca (Hejaz)",
+    "tr": "Mekke Emirliği (Hicaz)"
+   },
+   "short": {
+    "en": "Emirate of Mecca (Hejaz)",
+    "tr": "Mekke Emirliği (Hicaz)"
+   },
+   "color": "#2c8c5c",
+   "flag": {
+    "p": "hstripes",
+    "c": [
+     "#2c8c5c",
+     "#f2efe4",
+     "#0c6b3b"
+    ],
+    "charge": "crescent"
+   },
+   "religion": "sunni",
+   "gov": "theocracy",
+   "ruler": {
+    "name": "Sharif Hussein bin Ali",
+    "adm": 6,
+    "dip": 7,
+    "mil": 7,
+    "age": 59,
+    "dynasty": "Hashemite"
+   },
+   "capital": "sau_hejaz",
+   "provinces": [
+    "sau_hejaz"
+   ],
+   "civ": "backward",
+   "military": "low",
+   "ai": "defensive",
+   "stability": 55,
+   "approximate": true
+  },
+  "NEJ": {
+   "name": {
+    "en": "Emirate of Nejd and Hasa",
+    "tr": "Necid ve Hasa Emirliği"
+   },
+   "short": {
+    "en": "Emirate of Nejd and Hasa",
+    "tr": "Necid ve Hasa Emirliği"
+   },
+   "color": "#99cadb",
+   "flag": {
+    "p": "disc",
+    "c": [
+     "#f2efe4",
+     "#99cadb"
+    ],
+    "charge": "eagle"
+   },
+   "religion": "sunni",
+   "gov": "absolute_monarchy",
+   "ruler": {
+    "name": "Abdulaziz Ibn Saud",
+    "adm": 7,
+    "dip": 6,
+    "mil": 5,
+    "age": 34,
+    "dynasty": "Al Saud"
+   },
+   "capital": "sau_najd",
+   "provinces": [
+    "sau_najd",
+    "sau_al_hasa"
+   ],
+   "civ": "backward",
+   "military": "medium",
+   "ai": "expansionist",
+   "stability": 55,
+   "approximate": true
+  },
+  "YEM": {
+   "name": {
+    "en": "Imamate of Yemen",
+    "tr": "Yemen İmamlığı"
+   },
+   "short": {
+    "en": "Imamate of Yemen",
+    "tr": "Yemen İmamlığı"
+   },
+   "color": "#8c2c2c",
+   "flag": {
+    "p": "bend",
+    "c": [
+     "#8c2c2c",
+     "#f2efe4"
+    ],
+    "charge": "crescent"
+   },
+   "religion": "shia",
+   "gov": "theocracy",
+   "ruler": {
+    "name": "Imam Yahya Muhammad Hamid ed-Din",
+    "adm": 7,
+    "dip": 5,
+    "mil": 6,
+    "age": 45
+   },
+   "capital": "yem_yemen",
+   "provinces": [
+    "yem_yemen"
+   ],
+   "civ": "backward",
+   "military": "low",
+   "ai": "isolationist",
+   "stability": 55,
+   "approximate": true
+  },
+  "OMN": {
+   "name": {
+    "en": "Sultanate of Muscat and Oman",
+    "tr": "Maskat ve Umman Sultanlığı"
+   },
+   "short": {
+    "en": "Sultanate of Muscat and Oman",
+    "tr": "Maskat ve Umman Sultanlığı"
+   },
+   "color": "#c659ab",
+   "flag": {
+    "p": "chevron",
+    "c": [
+     "#c659ab",
+     "#f2efe4"
+    ],
+    "charge": "lion"
+   },
+   "religion": "sunni",
+   "gov": "absolute_monarchy",
+   "ruler": {
+    "name": "Sultan Faisal bin Turki",
+    "adm": 7,
+    "dip": 6,
+    "mil": 4,
+    "age": 44,
+    "dynasty": "Al Said"
+   },
+   "capital": "omn_oman",
+   "provinces": [
+    "omn_oman"
+   ],
+   "civ": "backward",
+   "military": "low",
+   "ai": "isolationist",
+   "stability": 55,
+   "approximate": true
+  },
+  "EGY": {
+   "name": {
+    "en": "Egypt (Khedivate under British occupation)",
+    "tr": "Mısır (İngiliz işgali altında Hidivlik)"
+   },
+   "short": {
+    "en": "Egypt (Khedivate under British occupation)",
+    "tr": "Mısır (İngiliz işgali altında Hidivlik)"
+   },
+   "color": "#99dbdb",
+   "flag": {
+    "p": "border",
+    "c": [
+     "#99dbdb",
+     "#d85656"
+    ],
+    "charge": "crown"
+   },
+   "religion": "sunni",
+   "gov": "absolute_monarchy",
+   "ruler": {
+    "name": "Khedive Abbas II Hilmi (absent; consul-general Kitchener)",
+    "adm": 5,
+    "dip": 4,
+    "mil": 7,
+    "age": 40,
+    "dynasty": "Muhammad Ali"
+   },
+   "capital": "egy_cairo",
+   "provinces": [
+    "egy_*"
+   ],
+   "civ": "backward",
+   "military": "low",
+   "ai": "defensive",
+   "stability": 55,
+   "approximate": true
+  },
+  "TIB": {
+   "name": {
+    "en": "Tibet",
+    "tr": "Tibet"
+   },
+   "short": {
+    "en": "Tibet",
+    "tr": "Tibet"
+   },
+   "color": "#cadb99",
+   "flag": {
+    "p": "disc",
+    "c": [
+     "#f2efe4",
+     "#cadb99"
+    ],
+    "charge": "sun"
+   },
+   "religion": "buddhist",
+   "gov": "theocracy",
+   "ruler": {
+    "name": "13th Dalai Lama",
+    "adm": 5,
+    "dip": 7,
+    "mil": 7,
+    "age": 38
+   },
+   "capital": "chn_xizang",
+   "provinces": [
+    "chn_xizang"
+   ],
+   "civ": "backward",
+   "military": "low",
+   "ai": "isolationist",
+   "stability": 55,
+   "approximate": true
+  },
+  "SRW": {
+   "name": {
+    "en": "Raj of Sarawak",
+    "tr": "Sarawak Racalığı"
+   },
+   "short": {
+    "en": "Raj of Sarawak",
+    "tr": "Sarawak Racalığı"
+   },
+   "color": "#dbca99",
+   "flag": {
+    "p": "border",
+    "c": [
+     "#dbca99",
+     "#5678d8"
+    ],
+    "charge": "crown"
+   },
+   "religion": "sunni",
+   "gov": "absolute_monarchy",
+   "ruler": {
+    "name": "Rajah Charles Brooke",
+    "adm": 4,
+    "dip": 8,
+    "mil": 3,
+    "age": 85,
+    "dynasty": "Brooke"
+   },
+   "capital": "mys_sarawak",
+   "provinces": [
+    "mys_sarawak"
+   ],
+   "civ": "backward",
+   "military": "low",
+   "ai": "isolationist",
+   "stability": 55,
+   "approximate": true
+  },
+  "NFL": {
+   "name": {
+    "en": "Dominion of Newfoundland",
+    "tr": "Newfoundland Dominyonu"
+   },
+   "short": {
+    "en": "Dominion of Newfoundland",
+    "tr": "Newfoundland Dominyonu"
+   },
+   "color": "#db99db",
+   "flag": {
+    "p": "hstripes",
+    "c": [
+     "#db99db",
+     "#f2efe4",
+     "#6b356b"
+    ],
+    "charge": "crown"
+   },
+   "religion": "protestant",
+   "gov": "constitutional_monarchy",
+   "ruler": {
+    "name": "PM Edward Morris (Sir Richard Squires from Dec 1919; approx)",
+    "adm": 6,
+    "dip": 7,
+    "mil": 7,
+    "age": 55
+   },
+   "capital": "can_newfoundland_and_labrador",
+   "provinces": [
+    "can_newfoundland_and_labrador"
+   ],
+   "civ": "average",
+   "military": "low",
+   "ai": "isolationist",
+   "stability": 55,
+   "approximate": true
+  },
+  "AUS": {
+   "name": {
+    "en": "Commonwealth of Australia",
+    "tr": "Avustralya Topluluğu"
+   },
+   "short": {
+    "en": "Commonwealth of Australia",
+    "tr": "Avustralya Topluluğu"
+   },
+   "color": "#dbdb99",
+   "flag": {
+    "p": "bend",
+    "c": [
+     "#dbdb99",
+     "#f2efe4"
+    ],
+    "charge": "lion"
+   },
+   "religion": "protestant",
+   "gov": "constitutional_monarchy",
+   "ruler": {
+    "name": "PM Joseph Cook",
+    "adm": 3,
+    "dip": 5,
+    "mil": 8,
+    "age": 55
+   },
+   "capital": "aus_new_south_wales",
+   "provinces": [
+    "aus_*",
+    "png_western"
+   ],
+   "civ": "advanced",
+   "military": "low",
+   "ai": "defensive",
+   "stability": 55,
+   "approximate": true
+  },
+  "NZL": {
+   "name": {
+    "en": "Dominion of New Zealand",
+    "tr": "Yeni Zelanda Dominyonu"
+   },
+   "short": {
+    "en": "Dominion of New Zealand",
+    "tr": "Yeni Zelanda Dominyonu"
+   },
+   "color": "#5990c6",
+   "flag": {
+    "p": "pale",
+    "c": [
+     "#1a436b",
+     "#f2efe4",
+     "#5990c6"
+    ],
+    "charge": "crown"
+   },
+   "religion": "protestant",
+   "gov": "constitutional_monarchy",
+   "ruler": {
+    "name": "PM William Massey",
+    "adm": 4,
+    "dip": 5,
+    "mil": 7,
+    "age": 58
+   },
+   "capital": "nzl_waikato",
+   "provinces": [
+    "nzl_*"
+   ],
+   "civ": "advanced",
+   "military": "low",
+   "ai": "defensive",
+   "stability": 55,
+   "approximate": true
+  },
+  "ZAF": {
+   "name": {
+    "en": "Union of South Africa",
+    "tr": "Güney Afrika Birliği"
+   },
+   "short": {
+    "en": "Union of South Africa",
+    "tr": "Güney Afrika Birliği"
+   },
+   "color": "#c659c6",
+   "flag": {
+    "p": "pale",
+    "c": [
+     "#6b1a6b",
+     "#f2efe4",
+     "#c659c6"
+    ],
+    "charge": "crown"
+   },
+   "religion": "protestant",
+   "gov": "constitutional_monarchy",
+   "ruler": {
+    "name": "PM Louis Botha",
+    "adm": 7,
+    "dip": 3,
+    "mil": 3,
+    "age": 52
+   },
+   "capital": "zaf_limpopo",
+   "provinces": [
+    "zaf_*"
+   ],
+   "civ": "average",
+   "military": "low",
+   "ai": "defensive",
+   "stability": 55,
+   "approximate": true
+  },
+  "MAR": {
+   "name": {
+    "en": "Sultanate of Morocco (French protectorate)",
+    "tr": "Fas Sultanlığı (Fransız himayesi)"
+   },
+   "short": {
+    "en": "Sultanate of Morocco (French protectorate)",
+    "tr": "Fas Sultanlığı (Fransız himayesi)"
+   },
+   "color": "#2c8c2c",
+   "flag": {
+    "p": "pale",
+    "c": [
+     "#0c6b0c",
+     "#f2efe4",
+     "#2c8c2c"
+    ],
+    "charge": "crown"
+   },
+   "religion": "sunni",
+   "gov": "absolute_monarchy",
+   "ruler": {
+    "name": "Sultan Yusef",
+    "adm": 7,
+    "dip": 5,
+    "mil": 4,
+    "age": 32,
+    "dynasty": "Alaouite"
+   },
+   "capital": "mar_fez",
+   "provinces": [
+    "mar_*"
+   ],
+   "civ": "backward",
+   "military": "low",
+   "ai": "isolationist",
+   "stability": 55,
+   "approximate": true
+  },
+  "TUN": {
+   "name": {
+    "en": "Beylik of Tunis (French protectorate)",
+    "tr": "Tunus Beyliği (Fransız himayesi)"
+   },
+   "short": {
+    "en": "Beylik of Tunis (French protectorate)",
+    "tr": "Tunus Beyliği (Fransız himayesi)"
+   },
+   "color": "#59c690",
+   "flag": {
+    "p": "bend",
+    "c": [
+     "#59c690",
+     "#f2efe4"
+    ],
+    "charge": "lion"
+   },
+   "religion": "sunni",
+   "gov": "absolute_monarchy",
+   "ruler": {
+    "name": "Bey Naceur",
+    "adm": 7,
+    "dip": 5,
+    "mil": 4,
+    "age": 59,
+    "dynasty": "Husainid"
+   },
+   "capital": "tun_tunisia",
+   "provinces": [
+    "tun_tunisia"
+   ],
+   "civ": "backward",
+   "military": "low",
+   "ai": "isolationist",
+   "stability": 55,
+   "approximate": true
+  },
+  "LUX": {
+   "name": {
+    "en": "Grand Duchy of Luxembourg",
+    "tr": "Lüksemburg Büyük Dukalığı"
+   },
+   "short": {
+    "en": "Grand Duchy of Luxembourg",
+    "tr": "Lüksemburg Büyük Dukalığı"
+   },
+   "color": "#db9999",
+   "flag": {
+    "p": "hstripes",
+    "c": [
+     "#db9999",
+     "#f2efe4",
+     "#6b3535"
+    ],
+    "charge": "crown"
+   },
+   "religion": "catholic",
+   "gov": "constitutional_monarchy",
+   "ruler": {
+    "name": "Grand Duchess Marie-Adélaïde",
+    "adm": 6,
+    "dip": 4,
+    "mil": 4,
+    "age": 20,
+    "dynasty": "Nassau-Weilburg"
+   },
+   "capital": "lux_luxembourg",
+   "provinces": [
+    "lux_luxembourg"
+   ],
+   "civ": "advanced",
+   "military": "low",
+   "ai": "isolationist",
+   "stability": 55,
+   "approximate": true
+  },
+  "SRB": {
+   "name": {
+    "en": "Kingdom of Serbia",
+    "tr": "Sırbistan Krallığı"
+   },
+   "short": {
+    "en": "Kingdom of Serbia",
+    "tr": "Sırbistan Krallığı"
+   },
+   "color": "#dbdb99",
+   "flag": {
+    "p": "hstripes",
+    "c": [
+     "#dbdb99",
+     "#f2efe4",
+     "#6b6b35"
+    ],
+    "charge": "crown"
+   },
+   "religion": "orthodox",
+   "gov": "constitutional_monarchy",
+   "ruler": {
+    "name": "Peter I (Regent Alexander; PM Pašić)",
+    "adm": 5,
+    "dip": 6,
+    "mil": 6,
+    "age": 69,
+    "dynasty": "Karađorđević"
+   },
+   "capital": "srb_serbia",
+   "provinces": [
+    "srb_serbia",
+    "mkd_north_macedonia",
+    "kos_kosovo"
+   ],
+   "civ": "average",
+   "military": "medium",
+   "ai": "expansionist",
+   "stability": 55,
+   "approximate": true,
+   "heir": {
+    "name": "Alexander, Crown Prince Regent",
+    "age": 25,
+    "adm": 7,
+    "dip": 5,
+    "mil": 7
+   }
+  },
+  "ALB": {
+   "name": {
+    "en": "Principality of Albania",
+    "tr": "Arnavutluk Prensliği"
+   },
+   "short": {
+    "en": "Principality of Albania",
+    "tr": "Arnavutluk Prensliği"
+   },
+   "color": "#59c659",
+   "flag": {
+    "p": "bend",
+    "c": [
+     "#59c659",
+     "#f2efe4"
+    ],
+    "charge": "lion"
+   },
+   "religion": "sunni",
+   "gov": "constitutional_monarchy",
+   "ruler": {
+    "name": "Prince Wilhelm of Wied",
+    "adm": 7,
+    "dip": 3,
+    "mil": 8,
+    "age": 38,
+    "dynasty": "Wied"
+   },
+   "capital": "alb_albania",
+   "provinces": [
+    "alb_albania"
+   ],
+   "civ": "backward",
+   "military": "low",
+   "ai": "isolationist",
+   "stability": 55,
+   "approximate": true
+  },
+  "BUL": {
+   "name": {
+    "en": "Kingdom of Bulgaria",
+    "tr": "Bulgaristan Krallığı"
+   },
+   "short": {
+    "en": "Kingdom of Bulgaria",
+    "tr": "Bulgaristan Krallığı"
+   },
+   "color": "#2c8c44",
+   "flag": {
+    "p": "hstripes",
+    "c": [
+     "#2c8c44",
+     "#f2efe4",
+     "#0c6b23"
+    ],
+    "charge": "crown"
+   },
+   "religion": "orthodox",
+   "gov": "constitutional_monarchy",
+   "ruler": {
+    "name": "Tsar Ferdinand I (PM Radoslavov)",
+    "adm": 7,
+    "dip": 7,
+    "mil": 7,
+    "age": 53,
+    "dynasty": "Saxe-Coburg and Gotha (Bulgaria)"
+   },
+   "capital": "bgr_moesia",
+   "provinces": [
+    "bgr_*",
+    "grc_thrace_greece"
+   ],
+   "civ": "average",
+   "military": "medium",
+   "ai": "opportunistic",
+   "stability": 55,
+   "approximate": true,
+   "heir": {
+    "name": "Boris, Crown Prince",
+    "age": 20,
+    "adm": 7,
+    "dip": 5,
+    "mil": 7
+   }
+  },
+  "CON": {
+   "name": {
+    "en": "Constitutionalists (Carranza)",
+    "tr": "Anayasacılar (Carranza)"
+   },
+   "short": {
+    "en": "Constitutionalists (Carranza)",
+    "tr": "Anayasacılar (Carranza)"
+   },
+   "color": "#59c659",
+   "flag": {
+    "p": "vstripes",
+    "c": [
+     "#59c659",
+     "#f2efe4",
+     "#1a6b1a"
+    ],
+    "charge": "none"
+   },
+   "religion": "catholic",
+   "gov": "military_government",
+   "ruler": {
+    "name": "Venustiano Carranza",
+    "adm": 6,
+    "dip": 3,
+    "mil": 4,
+    "age": 54
+   },
+   "capital": "mex_chihuahua",
+   "provinces": [
+    "mex_sonora",
+    "mex_chihuahua"
+   ],
+   "civ": "backward",
+   "military": "medium",
+   "ai": "aggressive",
+   "stability": 55,
+   "approximate": true
+  }
+ },
+ "religion_overrides": {
+  "sunni": [
+   "irq_mosul",
+   "chn_xinjiang",
+   "rus_north_caucasus",
+   "alb_albania",
+   "bih_bosnia_and_herz",
+   "tur_*"
+  ],
+  "shia": [
+   "irq_basra",
+   "irq_baghdad",
+   "irn_*"
+  ],
+  "hindu": [
+   "ind_*"
+  ],
+  "buddhist": [
+   "mmr_*",
+   "lka_sri_lanka"
+  ]
+ },
+ "culture_overrides": {},
+ "province_dev": {},
+ "victory": {
+  "territory_pct": 0.2
+ },
+ "events": [
+  "jc_blank_cheque",
+  "jc_ultimatum",
+  "jc_serbian_reply",
+  "jc_russian_mobilisation",
+  "jc_german_ultimatums",
+  "jc_belgium",
+  "jc_italy_neutral",
+  "jc_ottoman_alliance",
+  "jc_ulster_conference",
+  "jc_marne",
+  "jc_japan_ultimatum",
+  "jc_christmas_truce",
+  "jc_press_agitation",
+  "jc_naval_scare",
+  "jc_strike_wave",
+  "jc_anarchist_plot"
+ ],
+ "claims": {
+  "FRA": [
+   "fra_alsace",
+   "fra_lorraine"
+  ],
+  "ITA": [
+   "aut_tyrol",
+   "hrv_dalmatia"
+  ],
+  "SRB": [
+   "bih_bosnia_and_herz",
+   "hrv_*",
+   "svn_slovenia"
+  ],
+  "AUH": [
+   "srb_serbia"
+  ],
+  "RUS": [
+   "tur_constantinople",
+   "tur_eastern_thrace",
+   "tur_armenia_highlands"
+  ],
+  "GRE": [
+   "tur_aegean_anatolia",
+   "tur_eastern_thrace"
+  ],
+  "BUL": [
+   "grc_macedonia",
+   "mkd_north_macedonia"
+  ],
+  "ROU": [
+   "rou_transylvania",
+   "mda_moldova"
+  ],
+  "MNE": [
+   "alb_albania"
+  ],
+  "ALB": [
+   "kos_kosovo"
+  ],
+  "OTT": [
+   "grc_aegean_isles"
+  ]
+ },
+ "relations": {
+  "alliances": [
+   [
+    "GER",
+    "AUH"
+   ],
+   [
+    "FRA",
+    "RUS"
+   ],
+   [
+    "GBR",
+    "JPN"
+   ],
+   [
+    "GBR",
+    "POR"
+   ],
+   [
+    "SRB",
+    "GRE"
+   ]
+  ],
+  "defensive": [
+   [
+    "GER",
+    "ITA"
+   ],
+   [
+    "AUH",
+    "ITA"
+   ],
+   [
+    "ROU",
+    "AUH"
+   ],
+   [
+    "ROU",
+    "GER"
+   ],
+   [
+    "SRB",
+    "MNE"
+   ],
+   [
+    "GBR",
+    "FRA"
+   ],
+   [
+    "GBR",
+    "RUS"
+   ]
+  ],
+  "nap": [],
+  "access": [
+   [
+    "GBR",
+    "FRA"
+   ]
+  ],
+  "trade": [
+   [
+    "GBR",
+    "USA"
+   ],
+   [
+    "GER",
+    "NLD"
+   ],
+   [
+    "FRA",
+    "RUS"
+   ],
+   [
+    "GER",
+    "AUH"
+   ]
+  ],
+  "guarantees": [
+   [
+    "GBR",
+    "BEL"
+   ],
+   [
+    "FRA",
+    "BEL"
+   ],
+   [
+    "GER",
+    "BEL"
+   ],
+   [
+    "RUS",
+    "SRB"
+   ],
+   [
+    "GBR",
+    "NOR"
+   ],
+   [
+    "GBR",
+    "LUX"
+   ]
+  ],
+  "vassals": [
+   [
+    "GBR",
+    "IND"
+   ],
+   [
+    "GBR",
+    "CAN"
+   ],
+   [
+    "GBR",
+    "AUS"
+   ],
+   [
+    "GBR",
+    "NZL"
+   ],
+   [
+    "GBR",
+    "ZAF"
+   ],
+   [
+    "GBR",
+    "NFL"
+   ],
+   [
+    "GBR",
+    "EGY"
+   ],
+   [
+    "GBR",
+    "BTN"
+   ],
+   [
+    "GBR",
+    "SRW"
+   ],
+   [
+    "FRA",
+    "MAR"
+   ],
+   [
+    "FRA",
+    "TUN"
+   ],
+   [
+    "RUS",
+    "FIN"
+   ],
+   [
+    "RUS",
+    "MNG"
+   ],
+   [
+    "OTT",
+    "HEJ"
+   ]
+  ],
+  "opinions": [
+   [
+    "FRA",
+    "GER",
+    -100
+   ],
+   [
+    "GER",
+    "FRA",
+    -100
+   ],
+   [
+    "GER",
+    "GBR",
+    -35
+   ],
+   [
+    "GBR",
+    "GER",
+    -35
+   ],
+   [
+    "RUS",
+    "AUH",
+    -60
+   ],
+   [
+    "AUH",
+    "RUS",
+    -60
+   ],
+   [
+    "AUH",
+    "SRB",
+    -90
+   ],
+   [
+    "SRB",
+    "AUH",
+    -90
+   ],
+   [
+    "ITA",
+    "AUH",
+    -40
+   ],
+   [
+    "AUH",
+    "ITA",
+    -30
+   ],
+   [
+    "BUL",
+    "SRB",
+    -70
+   ],
+   [
+    "SRB",
+    "BUL",
+    -70
+   ],
+   [
+    "BUL",
+    "GRE",
+    -50
+   ],
+   [
+    "GRE",
+    "BUL",
+    -50
+   ],
+   [
+    "GRE",
+    "OTT",
+    -50
+   ],
+   [
+    "OTT",
+    "GRE",
+    -50
+   ],
+   [
+    "RUS",
+    "OTT",
+    -50
+   ],
+   [
+    "OTT",
+    "RUS",
+    -50
+   ],
+   [
+    "GER",
+    "RUS",
+    -40
+   ],
+   [
+    "RUS",
+    "GER",
+    -40
+   ],
+   [
+    "ROU",
+    "BUL",
+    -50
+   ],
+   [
+    "ROU",
+    "AUH",
+    -20
+   ],
+   [
+    "JPN",
+    "CHN",
+    -30
+   ],
+   [
+    "USA",
+    "MEX",
+    -40
+   ],
+   [
+    "GBR",
+    "FRA",
+    30
+   ],
+   [
+    "FRA",
+    "GBR",
+    30
+   ],
+   [
+    "GBR",
+    "RUS",
+    20
+   ],
+   [
+    "RUS",
+    "GBR",
+    20
+   ],
+   [
+    "GER",
+    "AUH",
+    70
+   ],
+   [
+    "AUH",
+    "GER",
+    70
+   ],
+   [
+    "FRA",
+    "RUS",
+    60
+   ],
+   [
+    "RUS",
+    "FRA",
+    60
+   ],
+   [
+    "GBR",
+    "JPN",
+    50
+   ],
+   [
+    "JPN",
+    "GBR",
+    50
+   ],
+   [
+    "ALB",
+    "SRB",
+    -50
+   ],
+   [
+    "MNE",
+    "AUH",
+    -30
+   ],
+   [
+    "PER",
+    "CHL",
+    -40
+   ],
+   [
+    "BOL",
+    "CHL",
+    -60
+   ]
+  ],
+  "wars": [
+   {
+    "attackers": [
+     "ITA"
+    ],
+    "defenders": [
+     "SNS"
+    ],
+    "cb": "conquest",
+    "goals": [
+     "lby_fezzan"
+    ]
+   },
+   {
+    "attackers": [
+     "CON"
+    ],
+    "defenders": [
+     "MEX"
+    ],
+    "cb": "conquest",
+    "goals": [
+     "mex_jalisco"
+    ]
+   }
+  ],
+  "truces": []
+ },
+ "objectives": [
+  {
+   "id": "jc_schlieffen",
+   "type": "own_provinces",
+   "name": {
+    "en": "The Schlieffen Plan",
+    "tr": "Schlieffen Planı"
+   },
+   "desc": {
+    "en": "Hold eight French or Belgian provinces within a year (Germany's plan to beat France in weeks).",
+    "tr": "Bir yıl içinde sekiz Fransız veya Belçika eyaletini elinizde tutun (Almanya'nın Fransa'yı haftalarda yenme planı)."
+   },
+   "score": 300,
+   "provinces": [
+    "fra_*",
+    "bel_*"
+   ],
+   "count": 8,
+   "by_turn": 4
+  },
+  {
+   "id": "jc_plan17",
+   "type": "own_all",
+   "name": {
+    "en": "Plan XVII: the Lost Provinces",
+    "tr": "XVII. Plan: Kayıp Eyaletler"
+   },
+   "desc": {
+    "en": "Recover Alsace and Lorraine.",
+    "tr": "Alsas ve Loren'i geri alın."
+   },
+   "score": 300,
+   "provinces": [
+    "fra_alsace",
+    "fra_lorraine"
+   ],
+   "by_turn": 8
+  },
+  {
+   "id": "jc_plan19",
+   "type": "own_provinces",
+   "name": {
+    "en": "Russian Mobilisation Plan 19",
+    "tr": "Rus Seferberlik Planı 19"
+   },
+   "desc": {
+    "en": "Take two of East Prussia, Galicia and Western Galicia.",
+    "tr": "Doğu Prusya, Galiçya ve Batı Galiçya'dan ikisini alın."
+   },
+   "score": 250,
+   "provinces": [
+    "rus_koenigsberg",
+    "ukr_galicia_volhynia",
+    "pol_lesser_poland"
+   ],
+   "count": 2,
+   "by_turn": 8
+  },
+  {
+   "id": "jc_serbia",
+   "type": "destroy",
+   "name": {
+    "en": "Austria-Hungary: Settle with Serbia",
+    "tr": "Avusturya-Macaristan: Sırbistan'la Hesaplaşma"
+   },
+   "desc": {
+    "en": "Eliminate the Kingdom of Serbia.",
+    "tr": "Sırbistan Krallığı'nı ortadan kaldırın."
+   },
+   "score": 250,
+   "target": "SRB",
+   "by_turn": 6
+  },
+  {
+   "id": "jc_yugoslav",
+   "type": "own_provinces",
+   "name": {
+    "en": "Greater Serbia",
+    "tr": "Büyük Sırbistan"
+   },
+   "desc": {
+    "en": "Hold three provinces of the South Slav lands.",
+    "tr": "Güney Slav topraklarından üç eyaleti elinizde tutun."
+   },
+   "score": 250,
+   "provinces": [
+    "bih_*",
+    "hrv_*",
+    "svn_*",
+    "mne_*",
+    "alb_*"
+   ],
+   "count": 3,
+   "by_turn": 20
+  },
+  {
+   "id": "jc_straits",
+   "type": "own_provinces",
+   "name": {
+    "en": "The Straits",
+    "tr": "Boğazlar"
+   },
+   "desc": {
+    "en": "Take Constantinople and the Straits provinces.",
+    "tr": "İstanbul'u ve Boğazlar eyaletlerini alın."
+   },
+   "score": 300,
+   "provinces": [
+    "tur_constantinople",
+    "tur_eastern_thrace",
+    "tur_bithynia"
+   ],
+   "count": 2,
+   "by_turn": 24
+  },
+  {
+   "id": "jc_navy",
+   "type": "income",
+   "name": {
+    "en": "Command of the Seas",
+    "tr": "Denizlerin Hâkimiyeti"
+   },
+   "desc": {
+    "en": "Reach a monthly income of 600 gold to pay for dreadnoughts.",
+    "tr": "Dretnotları finanse etmek için aylık 600 altın gelire ulaşın."
+   },
+   "score": 200,
+   "amount": 600,
+   "by_turn": 30
+  },
+  {
+   "id": "jc_peace",
+   "type": "survive_until",
+   "name": {
+    "en": "Surviving the Great War",
+    "tr": "Büyük Savaştan Sağ Çıkmak"
+   },
+   "desc": {
+    "en": "Still stand in autumn 1918 (turn 18).",
+    "tr": "1918 sonbaharında hâlâ ayakta olun (18. tur)."
+   },
+   "score": 200,
+   "turn": 18
+  },
+  {
+   "id": "jc_wars",
+   "type": "wars_won",
+   "name": {
+    "en": "Victorious Arms",
+    "tr": "Zaferle Biten Savaşlar"
+   },
+   "desc": {
+    "en": "Win three wars.",
+    "tr": "Üç savaş kazanın."
+   },
+   "score": 250,
+   "count": 3,
+   "by_turn": 60
+  },
+  {
+   "id": "jc_tech",
+   "type": "tech_avg",
+   "name": {
+    "en": "Arsenal of the Age",
+    "tr": "Çağın Cephaneliği"
+   },
+   "desc": {
+    "en": "Raise average technology to 3.5.",
+    "tr": "Ortalama teknolojiyi 3,5'e çıkarın."
+   },
+   "score": 250,
+   "level": 3.5,
+   "by_turn": 60
+  },
+  {
+   "id": "jc_italy",
+   "type": "own_provinces",
+   "name": {
+    "en": "Irredenta",
+    "tr": "İrredenta"
+   },
+   "desc": {
+    "en": "Hold Trentino or Dalmatia.",
+    "tr": "Trentino'yu ya da Dalmaçya'yı elinizde tutun."
+   },
+   "score": 200,
+   "provinces": [
+    "aut_tyrol",
+    "hrv_dalmatia"
+   ],
+   "count": 1,
+   "by_turn": 20
+  }
+ ],
+ "province_names": {
+  "rus_novgorod": {
+   "en": "St Petersburg (Russian capital)",
+   "tr": "St. Petersburg (Rus başkenti)"
+  },
+  "rus_moscow": {
+   "en": "Moscow Governorate",
+   "tr": "Moskova Valiliği"
+  },
+  "ukr_kyiv": {
+   "en": "Kiev Governorate",
+   "tr": "Kiev Valiliği"
+  },
+  "ukr_galicia_volhynia": {
+   "en": "Galicia (Austrian Crownland) and Volhynia",
+   "tr": "Galiçya (Avusturya) ve Volinya"
+  },
+  "ukr_pontic_steppe": {
+   "en": "New Russia (Odessa)",
+   "tr": "Yeni Rusya (Odessa)"
+  },
+  "ukr_sloboda": {
+   "en": "Kharkov and Yekaterinoslav",
+   "tr": "Harkov ve Yekaterinoslav"
+  },
+  "ukr_podolia": {
+   "en": "Podolia Governorate",
+   "tr": "Podolya Valiliği"
+  },
+  "pol_masovia": {
+   "en": "Congress Poland (Warsaw)",
+   "tr": "Kongre Polonyası (Varşova)"
+  },
+  "pol_podlasie": {
+   "en": "Congress Poland (Siedlce, Lomza)",
+   "tr": "Kongre Polonyası (Siedlce, Lomza)"
+  },
+  "pol_lesser_poland": {
+   "en": "Western Galicia (Cracow)",
+   "tr": "Batı Galiçya (Krakov)"
+  },
+  "pol_silesia": {
+   "en": "Prussian Silesia",
+   "tr": "Prusya Silezyası"
+  },
+  "pol_pomerania": {
+   "en": "Prussian Pomerania",
+   "tr": "Prusya Pomeranyası"
+  },
+  "pol_greater_poland": {
+   "en": "Province of Posen",
+   "tr": "Posen Eyaleti"
+  },
+  "rus_koenigsberg": {
+   "en": "East Prussia (Königsberg)",
+   "tr": "Doğu Prusya (Königsberg)"
+  },
+  "deu_brandenburg": {
+   "en": "Berlin and Brandenburg",
+   "tr": "Berlin ve Brandenburg"
+  },
+  "fra_alsace": {
+   "en": "Alsace (Reichsland Elsass-Lothringen)",
+   "tr": "Alsas (Elsass-Lothringen Reichsland)"
+  },
+  "fra_lorraine": {
+   "en": "Lorraine (Reichsland Elsass-Lothringen)",
+   "tr": "Loren (Elsass-Lothringen Reichsland)"
+  },
+  "tur_constantinople": {
+   "en": "Constantinople",
+   "tr": "Konstantiniyye (İstanbul)"
+  },
+  "tur_eastern_thrace": {
+   "en": "Adrianople and Eastern Thrace",
+   "tr": "Edirne ve Doğu Trakya"
+  },
+  "tur_aegean_anatolia": {
+   "en": "Smyrna and Aydin Vilayets",
+   "tr": "İzmir ve Aydın Vilayetleri"
+  },
+  "tur_central_anatolia": {
+   "en": "Angora Vilayet",
+   "tr": "Ankara Vilayeti"
+  },
+  "tur_armenia_highlands": {
+   "en": "Erzurum and Van (Armenian Vilayets)",
+   "tr": "Erzurum ve Van (Ermeni Vilayetleri)"
+  },
+  "syr_damascus": {
+   "en": "Syria Vilayet (Damascus)",
+   "tr": "Suriye Vilayeti (Şam)"
+  },
+  "syr_aleppo": {
+   "en": "Aleppo Vilayet",
+   "tr": "Halep Vilayeti"
+  },
+  "lbn_lebanon": {
+   "en": "Mount Lebanon Mutasarrifate",
+   "tr": "Cebelilübnan Mutasarrıflığı"
+  },
+  "isr_judea": {
+   "en": "Jerusalem Sanjak",
+   "tr": "Kudüs Sancağı"
+  },
+  "irq_baghdad": {
+   "en": "Baghdad Vilayet",
+   "tr": "Bağdat Vilayeti"
+  },
+  "irq_basra": {
+   "en": "Basra Vilayet",
+   "tr": "Basra Vilayeti"
+  },
+  "irq_mosul": {
+   "en": "Mosul Vilayet",
+   "tr": "Musul Vilayeti"
+  },
+  "sau_hejaz": {
+   "en": "Hejaz (Emirate of Mecca)",
+   "tr": "Hicaz (Mekke Emirliği)"
+  },
+  "sau_najd": {
+   "en": "Nejd",
+   "tr": "Necid"
+  },
+  "sau_al_hasa": {
+   "en": "Hasa (taken by Ibn Saud 1913)",
+   "tr": "Hasa (1913'te İbn Suud aldı)"
+  },
+  "yem_yemen": {
+   "en": "Yemen (Imamate and Aden Protectorate)",
+   "tr": "Yemen (İmamlık ve Aden Himayesi)"
+  },
+  "egy_cairo": {
+   "en": "Cairo and the Canal",
+   "tr": "Kahire ve Kanal"
+  },
+  "egy_sinai": {
+   "en": "Sinai",
+   "tr": "Sina"
+  },
+  "sdn_northern": {
+   "en": "Anglo-Egyptian Sudan (north)",
+   "tr": "İngiliz-Mısır Sudanı (kuzey)"
+  },
+  "sdn_north_kordufan": {
+   "en": "Anglo-Egyptian Sudan (Kordofan, Darfur)",
+   "tr": "İngiliz-Mısır Sudanı (Kordofan, Darfur)"
+  },
+  "sds_s_sudan": {
+   "en": "Anglo-Egyptian Sudan (south)",
+   "tr": "İngiliz-Mısır Sudanı (güney)"
+  },
+  "lby_tripolitania": {
+   "en": "Italian Tripolitania",
+   "tr": "İtalyan Trablusgarp"
+  },
+  "lby_cyrenaica": {
+   "en": "Italian Cyrenaica",
+   "tr": "İtalyan Bingazi"
+  },
+  "lby_fezzan": {
+   "en": "Fezzan (Senussi)",
+   "tr": "Fizan (Senûsî)"
+  },
+  "dza_algiers": {
+   "en": "French Algeria (Algiers)",
+   "tr": "Fransız Cezayiri (Cezayir)"
+  },
+  "dza_oran": {
+   "en": "French Algeria (Oran)",
+   "tr": "Fransız Cezayiri (Vahran)"
+  },
+  "dza_constantine": {
+   "en": "French Algeria (Constantine)",
+   "tr": "Fransız Cezayiri (Konstantin)"
+  },
+  "tun_tunisia": {
+   "en": "Regency of Tunis",
+   "tr": "Tunus Beyliği"
+  },
+  "mar_fez": {
+   "en": "Sultanate of Morocco and Spanish zone",
+   "tr": "Fas Sultanlığı ve İspanyol bölgesi"
+  },
+  "mar_marrakesh": {
+   "en": "Morocco (Marrakesh)",
+   "tr": "Fas (Marakeş)"
+  },
+  "cod_bandundu": {
+   "en": "Belgian Congo",
+   "tr": "Belçika Kongosu"
+  },
+  "cod_katanga": {
+   "en": "Belgian Congo (Katanga)",
+   "tr": "Belçika Kongosu (Katanga)"
+  },
+  "cod_orientale": {
+   "en": "Belgian Congo (Orientale)",
+   "tr": "Belçika Kongosu (Doğu)"
+  },
+  "tza_morogoro": {
+   "en": "German East Africa",
+   "tr": "Alman Doğu Afrikası"
+  },
+  "tza_tabora": {
+   "en": "German East Africa (Tabora)",
+   "tr": "Alman Doğu Afrikası (Tabora)"
+  },
+  "nam_namibia": {
+   "en": "German South West Africa",
+   "tr": "Alman Güneybatı Afrikası"
+  },
+  "cmr_cameroon": {
+   "en": "Kamerun",
+   "tr": "Kamerun"
+  },
+  "tgo_togo": {
+   "en": "Togoland",
+   "tr": "Togoland"
+  },
+  "rwa_rwanda": {
+   "en": "Ruanda (German East Africa)",
+   "tr": "Ruanda (Alman Doğu Afrikası)"
+  },
+  "bdi_burundi": {
+   "en": "Urundi (German East Africa)",
+   "tr": "Urundi (Alman Doğu Afrikası)"
+  },
+  "moz_gaza": {
+   "en": "Portuguese East Africa (Lourenço Marques)",
+   "tr": "Portekiz Doğu Afrikası (Lourenço Marques)"
+  },
+  "moz_niassa": {
+   "en": "Portuguese East Africa (Niassa)",
+   "tr": "Portekiz Doğu Afrikası (Niassa)"
+  },
+  "ago_malanje": {
+   "en": "Portuguese West Africa (Angola)",
+   "tr": "Portekiz Batı Afrikası (Angola)"
+  },
+  "ago_moxico": {
+   "en": "Portuguese West Africa (Angola, east)",
+   "tr": "Portekiz Batı Afrikası (Angola, doğu)"
+  },
+  "gnb_guinea_bissau": {
+   "en": "Portuguese Guinea",
+   "tr": "Portekiz Ginesi"
+  },
+  "gnq_eq_guinea": {
+   "en": "Spanish Guinea",
+   "tr": "İspanyol Ginesi"
+  },
+  "sah_w_sahara": {
+   "en": "Spanish Sahara (Rio de Oro)",
+   "tr": "İspanyol Sahrası (Rio de Oro)"
+  },
+  "zaf_limpopo": {
+   "en": "Transvaal",
+   "tr": "Transvaal"
+  },
+  "zaf_eastern_cape": {
+   "en": "Cape Province and Natal",
+   "tr": "Kap ve Natal"
+  },
+  "zaf_northern_cape": {
+   "en": "Cape Province (north)",
+   "tr": "Kap (kuzey)"
+  },
+  "zwe_zimbabwe": {
+   "en": "Southern Rhodesia",
+   "tr": "Güney Rodezya"
+  },
+  "zmb_zambia": {
+   "en": "Northern Rhodesia",
+   "tr": "Kuzey Rodezya"
+  },
+  "mwi_malawi": {
+   "en": "Nyasaland",
+   "tr": "Nyasaland"
+  },
+  "bwa_botswana": {
+   "en": "Bechuanaland Protectorate",
+   "tr": "Bechuanaland Himayesi"
+  },
+  "lso_lesotho": {
+   "en": "Basutoland",
+   "tr": "Basutoland"
+  },
+  "swz_eswatini": {
+   "en": "Swaziland",
+   "tr": "Svaziland"
+  },
+  "uga_uganda": {
+   "en": "Uganda Protectorate",
+   "tr": "Uganda Himayesi"
+  },
+  "ken_kenya": {
+   "en": "British East Africa Protectorate",
+   "tr": "İngiliz Doğu Afrikası Himayesi"
+  },
+  "som_somalia": {
+   "en": "Italian and British Somaliland",
+   "tr": "İtalyan ve İngiliz Somalisi"
+  },
+  "eri_eritrea": {
+   "en": "Italian Eritrea",
+   "tr": "İtalyan Eritresi"
+  },
+  "dji_djibouti": {
+   "en": "French Somaliland",
+   "tr": "Fransız Somalisi"
+  },
+  "nga_niger": {
+   "en": "Nigeria (Protectorate)",
+   "tr": "Nijerya (Himaye)"
+  },
+  "nga_borno": {
+   "en": "Nigeria (Northern Protectorate)",
+   "tr": "Nijerya (Kuzey Himayesi)"
+  },
+  "nga_taraba": {
+   "en": "Nigeria (Southern Protectorate)",
+   "tr": "Nijerya (Güney Himayesi)"
+  },
+  "gha_ghana": {
+   "en": "Gold Coast",
+   "tr": "Altın Sahil"
+  },
+  "sle_sierra_leone": {
+   "en": "Sierra Leone Colony",
+   "tr": "Sierra Leone Kolonisi"
+  },
+  "gmb_gambia": {
+   "en": "Gambia Colony",
+   "tr": "Gambiya Kolonisi"
+  },
+  "sen_senegal": {
+   "en": "Senegal (French West Africa)",
+   "tr": "Senegal (Fransız Batı Afrikası)"
+  },
+  "mli_kayes": {
+   "en": "French Sudan (Upper Senegal-Niger)",
+   "tr": "Fransız Sudanı"
+  },
+  "mli_timbuktu": {
+   "en": "French Sudan (Timbuktu)",
+   "tr": "Fransız Sudanı (Timbuktu)"
+  },
+  "bfa_burkina_faso": {
+   "en": "Upper Volta region (French West Africa)",
+   "tr": "Yukarı Volta bölgesi (Fransız Batı Afrikası)"
+  },
+  "civ_cote_d_ivoire": {
+   "en": "Ivory Coast",
+   "tr": "Fildişi Kıyısı"
+  },
+  "gin_guinea": {
+   "en": "French Guinea",
+   "tr": "Fransız Ginesi"
+  },
+  "ben_benin": {
+   "en": "Dahomey",
+   "tr": "Dahomey"
+  },
+  "ner_agadez": {
+   "en": "Niger Territory",
+   "tr": "Nijer Toprağı"
+  },
+  "ner_tahoua": {
+   "en": "Niger Territory (south)",
+   "tr": "Nijer Toprağı (güney)"
+  },
+  "tcd_batha": {
+   "en": "Chad Territory",
+   "tr": "Çad Toprağı"
+  },
+  "tcd_borkou": {
+   "en": "Chad Territory (Borkou)",
+   "tr": "Çad Toprağı (Borku)"
+  },
+  "caf_central_african_rep": {
+   "en": "Ubangi-Shari",
+   "tr": "Ubangi-Şari"
+  },
+  "gab_gabon": {
+   "en": "Gabon",
+   "tr": "Gabon"
+  },
+  "cog_congo": {
+   "en": "Middle Congo",
+   "tr": "Orta Kongo"
+  },
+  "mdg_madagascar": {
+   "en": "Madagascar (French colony)",
+   "tr": "Madagaskar (Fransız kolonisi)"
+  },
+  "vnm_nghe_an": {
+   "en": "Tonkin and Annam",
+   "tr": "Tonkin ve Annam"
+  },
+  "vnm_gia_lai": {
+   "en": "Cochinchina and Annam",
+   "tr": "Cochinchina ve Annam"
+  },
+  "khm_cambodia": {
+   "en": "Cambodia (French protectorate)",
+   "tr": "Kamboçya (Fransız himayesi)"
+  },
+  "lao_laos": {
+   "en": "Laos (French protectorate)",
+   "tr": "Laos (Fransız himayesi)"
+  },
+  "mmr_shan": {
+   "en": "Burma (Province of British India)",
+   "tr": "Burma (Britanya Hindistanı eyaleti)"
+  },
+  "mmr_tanintharyi": {
+   "en": "Lower Burma",
+   "tr": "Aşağı Burma"
+  },
+  "lka_sri_lanka": {
+   "en": "Ceylon",
+   "tr": "Seylan"
+  },
+  "bgd_bangladesh": {
+   "en": "Eastern Bengal (Dacca)",
+   "tr": "Doğu Bengal (Dakka)"
+  },
+  "ind_ladakh": {
+   "en": "Punjab and Delhi",
+   "tr": "Pencap ve Delhi"
+  },
+  "ind_bihar": {
+   "en": "Bengal Presidency (Calcutta)",
+   "tr": "Bengal Başkanlığı (Kalküta)"
+  },
+  "ind_maharashtra": {
+   "en": "Bombay Presidency",
+   "tr": "Bombay Başkanlığı"
+  },
+  "ind_tamil_nadu": {
+   "en": "Madras Presidency",
+   "tr": "Madras Başkanlığı"
+  },
+  "pak_punjab": {
+   "en": "Punjab (Lahore)",
+   "tr": "Pencap (Lahor)"
+  },
+  "pak_baluchistan": {
+   "en": "Sind and Baluchistan",
+   "tr": "Sind ve Belucistan"
+  },
+  "pak_k_p": {
+   "en": "North-West Frontier Province",
+   "tr": "Kuzeybatı Sınır Eyaleti"
+  },
+  "idn_jawa_timur": {
+   "en": "Java (Dutch East Indies)",
+   "tr": "Cava (Hollanda Doğu Hint Adaları)"
+  },
+  "idn_sumatera_utara": {
+   "en": "Sumatra (Dutch East Indies)",
+   "tr": "Sumatra (Hollanda Doğu Hint Adaları)"
+  },
+  "idn_kalimantan_tengah": {
+   "en": "Dutch Borneo",
+   "tr": "Hollanda Borneosu"
+  },
+  "idn_papua": {
+   "en": "Dutch New Guinea",
+   "tr": "Hollanda Yeni Ginesi"
+  },
+  "phl_isabela": {
+   "en": "Luzon (Philippine Islands)",
+   "tr": "Luzon (Filipinler)"
+  },
+  "phl_palawan": {
+   "en": "Mindanao and Palawan",
+   "tr": "Mindanao ve Palawan"
+  },
+  "twn_taiwan": {
+   "en": "Formosa (Taiwan)",
+   "tr": "Formosa (Tayvan)"
+  },
+  "kor_gangwon": {
+   "en": "Chōsen (Seoul)",
+   "tr": "Chōsen (Seul)"
+  },
+  "kor_north_gyeongsang": {
+   "en": "Chōsen (south)",
+   "tr": "Chōsen (güney)"
+  },
+  "prk_north_korea": {
+   "en": "Chōsen (north)",
+   "tr": "Chōsen (kuzey)"
+  },
+  "chn_jilin": {
+   "en": "Chihli (Peking)",
+   "tr": "Çili (Pekin)"
+  },
+  "chn_heilongjiang": {
+   "en": "Manchuria (Heilungkiang)",
+   "tr": "Mançurya (Heilongjiang)"
+  },
+  "chn_xinjiang": {
+   "en": "Sinkiang",
+   "tr": "Sinkiang"
+  },
+  "chn_xizang": {
+   "en": "Tibet",
+   "tr": "Tibet"
+  },
+  "mng_omnogovi": {
+   "en": "Outer Mongolia (Urga)",
+   "tr": "Dış Moğolistan (Urga)"
+  },
+  "tha_chiang_mai": {
+   "en": "Siam (Bangkok)",
+   "tr": "Siyam (Bangkok)"
+  },
+  "png_west_new_britain": {
+   "en": "German New Guinea",
+   "tr": "Alman Yeni Ginesi"
+  },
+  "png_western": {
+   "en": "Territory of Papua",
+   "tr": "Papua Toprağı"
+  },
+  "isl_micronesia": {
+   "en": "German Micronesia",
+   "tr": "Alman Mikronezyası"
+  },
+  "isl_polynesia": {
+   "en": "Hawaii and Pacific islands",
+   "tr": "Hawaii ve Pasifik adaları"
+  },
+  "kwt_kuwait": {
+   "en": "Kuwait (British protectorate)",
+   "tr": "Kuveyt (İngiliz himayesi)"
+  },
+  "are_united_arab_emirates": {
+   "en": "Trucial Coast",
+   "tr": "Mütareke Sahili"
+  },
+  "qat_qatar": {
+   "en": "Qatar (Ottoman Qatif Sanjak)",
+   "tr": "Katar (Osmanlı Katar Kazası)"
+  },
+  "jam_jamaica": {
+   "en": "Colony of Jamaica",
+   "tr": "Jamaika Kolonisi"
+  },
+  "guy_guyana": {
+   "en": "British Guiana",
+   "tr": "İngiliz Guyanası"
+  },
+  "sur_suriname": {
+   "en": "Dutch Guiana (Surinam)",
+   "tr": "Hollanda Guyanası (Surinam)"
+  },
+  "fra_guyane_francaise": {
+   "en": "French Guiana",
+   "tr": "Fransız Guyanası"
+  },
+  "blz_belize": {
+   "en": "British Honduras",
+   "tr": "İngiliz Hondurası"
+  },
+  "dom_dominican_rep": {
+   "en": "Dominican Republic (under US customs receivership)",
+   "tr": "Dominik Cumhuriyeti (ABD gümrük vesayeti)"
+  },
+  "pri_puerto_rico": {
+   "en": "Porto Rico",
+   "tr": "Porto Riko"
+  },
+  "can_newfoundland_and_labrador": {
+   "en": "Newfoundland",
+   "tr": "Newfoundland"
+  },
+  "can_ontario": {
+   "en": "Ontario and Ottawa",
+   "tr": "Ontario ve Ottawa"
+  },
+  "aus_new_south_wales": {
+   "en": "New South Wales (Federal Territory)",
+   "tr": "Yeni Güney Galler (Federal Bölge)"
+  },
+  "nzl_waikato": {
+   "en": "North Island (Wellington)",
+   "tr": "Kuzey Ada (Wellington)"
+  },
+  "mex_chihuahua": {
+   "en": "Chihuahua (Villa's north)",
+   "tr": "Chihuahua (Villa'nın kuzeyi)"
+  },
+  "mex_sonora": {
+   "en": "Sonora",
+   "tr": "Sonora"
+  },
+  "mex_jalisco": {
+   "en": "Mexico City and the centre",
+   "tr": "Meksika şehri ve merkez"
+  },
+  "bih_bosnia_and_herz": {
+   "en": "Bosnia and Herzegovina (annexed 1908)",
+   "tr": "Bosna-Hersek (1908'de ilhak)"
+  },
+  "hrv_croatia": {
+   "en": "Croatia-Slavonia",
+   "tr": "Hırvatistan-Slavonya"
+  },
+  "hrv_dalmatia": {
+   "en": "Dalmatia",
+   "tr": "Dalmaçya"
+  },
+  "svn_slovenia": {
+   "en": "Carniola and Styria (Slovene lands)",
+   "tr": "Kranj ve Štajerska (Sloven toprakları)"
+  },
+  "srb_serbia": {
+   "en": "Kingdom of Serbia",
+   "tr": "Sırbistan Krallığı"
+  },
+  "kos_kosovo": {
+   "en": "Kosovo Vilayet (Serbian since 1913)",
+   "tr": "Kosova Vilayeti (1913'ten beri Sırp)"
+  },
+  "mkd_north_macedonia": {
+   "en": "Vardar Macedonia (Serbian since 1913)",
+   "tr": "Vardar Makedonyası (1913'ten beri Sırp)"
+  },
+  "grc_macedonia": {
+   "en": "Greek Macedonia (Salonica)",
+   "tr": "Yunan Makedonyası (Selanik)"
+  },
+  "grc_thrace_greece": {
+   "en": "Western Thrace (Bulgarian)",
+   "tr": "Batı Trakya (Bulgar)"
+  },
+  "grc_crete": {
+   "en": "Crete (united with Greece 1913)",
+   "tr": "Girit (1913'te Yunanistan'a katıldı)"
+  },
+  "alb_albania": {
+   "en": "Principality of Albania",
+   "tr": "Arnavutluk Prensliği"
+  },
+  "bgr_moesia": {
+   "en": "Northern Bulgaria",
+   "tr": "Kuzey Bulgaristan"
+  },
+  "rou_wallachia": {
+   "en": "Wallachia and Dobruja",
+   "tr": "Eflak ve Dobruca"
+  },
+  "rou_moldavia": {
+   "en": "Romanian Moldavia",
+   "tr": "Romanya Boğdanı"
+  },
+  "rou_transylvania": {
+   "en": "Transylvania (Hungarian)",
+   "tr": "Transilvanya (Macar)"
+  },
+  "mda_moldova": {
+   "en": "Bessarabia",
+   "tr": "Besarabya"
+  },
+  "est_estonia": {
+   "en": "Governorate of Estonia",
+   "tr": "Estonya Valiliği"
+  },
+  "lva_latvia": {
+   "en": "Livonia and Courland",
+   "tr": "Livonya ve Kurlandiya"
+  },
+  "ltu_lithuania": {
+   "en": "Vilna and Kovno Governorates",
+   "tr": "Vilna ve Kovno Valilikleri"
+  },
+  "blr_belarus": {
+   "en": "Northwestern Territory (Minsk)",
+   "tr": "Kuzeybatı Bölgesi (Minsk)"
+  },
+  "fin_south_finland": {
+   "en": "Grand Duchy of Finland (Helsingfors)",
+   "tr": "Finlandiya Büyük Dukalığı (Helsingfors)"
+  },
+  "isl_iceland": {
+   "en": "Iceland (Danish home rule)",
+   "tr": "İzlanda (Danimarka özerkliği)"
+  },
+  "cyp_cyprus": {
+   "en": "Cyprus (British administration)",
+   "tr": "Kıbrıs (İngiliz idaresi)"
+  },
+  "isl_mediterranean": {
+   "en": "Malta",
+   "tr": "Malta"
+  },
+  "irl_leinster": {
+   "en": "Ireland (Dublin; Home Rule crisis)",
+   "tr": "İrlanda (Dublin; Home Rule krizi)"
+  },
+  "gbr_ulster": {
+   "en": "Ulster",
+   "tr": "Ulster"
+  },
+  "gbr_home_counties": {
+   "en": "London and the Home Counties",
+   "tr": "Londra ve çevresi"
+  },
+  "ita_lazio": {
+   "en": "Rome and Lazio",
+   "tr": "Roma ve Lazio"
+  },
+  "aut_austria": {
+   "en": "Archduchy of Austria (Vienna)",
+   "tr": "Avusturya Arşidüklüğü (Viyana)"
+  },
+  "cze_bohemia": {
+   "en": "Kingdom of Bohemia",
+   "tr": "Bohemya Krallığı"
+  },
+  "cze_moravia": {
+   "en": "Margraviate of Moravia",
+   "tr": "Moravya Marki"
+  },
+  "hun_great_plain": {
+   "en": "Kingdom of Hungary (Great Plain)",
+   "tr": "Macaristan Krallığı (Büyük Ova)"
+  }
+ }
+}

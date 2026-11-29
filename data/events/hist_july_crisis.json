@@ -1,0 +1,1388 @@
+[
+ {
+  "id": "jc_blank_cheque",
+  "category": "diplomatic",
+  "historical": true,
+  "source": "Clark, The Sleepwalkers (2012); Hoyos mission, 5-6 July 1914",
+  "title": {
+   "en": "The \"Blank Cheque\"",
+   "tr": "\"Açık Çek\""
+  },
+  "text": {
+   "en": "On 5-6 July 1914 Count Hoyos brings Vienna's letter to Berlin. The Kaiser and Chancellor promise to back Austria-Hungary whatever it decides against Serbia. How far should your government commit?",
+   "tr": "5-6 Temmuz 1914'te Kont Hoyos Viyana'nın mektubunu Berlin'e getirir. Kayzer ve şansölye Avusturya-Macaristan'ın Sırbistan'a karşı vereceği her karara destek sözü verir. Hükûmetiniz ne kadar taahhüt vermeli?"
+  },
+  "image": "diplomacy",
+  "trigger": {
+   "date_from": {
+    "year": 1914,
+    "month": 7
+   },
+   "date_to": {
+    "year": 1914,
+    "month": 9
+   },
+   "scenarios": [
+    "july_crisis_1914"
+   ],
+   "countries": [
+    "AUH",
+    "GER"
+   ]
+  },
+  "mtth": 1,
+  "once": true,
+  "options": [
+   {
+    "id": "full",
+    "name": {
+     "en": "Promise full support",
+     "tr": "Tam destek sözü ver"
+    },
+    "tip": {
+     "en": "+10 prestige, -3 stability, relations with Russia -20",
+     "tr": "+10 prestij, -3 istikrar, Rusya ile ilişkiler -20"
+    },
+    "effects": [
+     {
+      "type": "prestige",
+      "value": 10
+     },
+     {
+      "type": "stability",
+      "value": -3
+     },
+     {
+      "type": "relation",
+      "value": -20,
+      "target": "RUS"
+     }
+    ],
+    "ai_weight": 2
+   },
+   {
+    "id": "limit",
+    "name": {
+     "en": "Support but urge speed and restraint",
+     "tr": "Destekle ama hız ve ölçülülük iste"
+    },
+    "tip": {
+     "en": "+3 prestige, -40 gold",
+     "tr": "+3 prestij, -40 altın"
+    },
+    "effects": [
+     {
+      "type": "prestige",
+      "value": 3
+     },
+     {
+      "type": "gold",
+      "value": -40
+     }
+    ],
+    "ai_weight": 1,
+    "requires": [
+     {
+      "type": "treasury_above",
+      "value": 40
+     }
+    ]
+   },
+   {
+    "id": "mediate",
+    "name": {
+     "en": "Propose a conference instead",
+     "tr": "Bunun yerine konferans öner"
+    },
+    "tip": {
+     "en": "+2 stability, -5 prestige",
+     "tr": "+2 istikrar, -5 prestij"
+    },
+    "effects": [
+     {
+      "type": "stability",
+      "value": 2
+     },
+     {
+      "type": "prestige",
+      "value": -5
+     }
+    ],
+    "ai_weight": 1
+   }
+  ]
+ },
+ {
+  "id": "jc_ultimatum",
+  "category": "diplomatic",
+  "historical": true,
+  "source": "Clark, The Sleepwalkers (2012); Austro-Hungarian ultimatum, 23 July 1914",
+  "title": {
+   "en": "The Ultimatum to Serbia",
+   "tr": "Sırbistan'a Ültimatom"
+  },
+  "text": {
+   "en": "On 23 July 1914, after the French president has left St Petersburg, Austria-Hungary delivers a ten-point ultimatum to Belgrade with a 48-hour limit. Will you press it, soften it or hold it back?",
+   "tr": "23 Temmuz 1914'te, Fransa cumhurbaşkanı St. Petersburg'dan ayrıldıktan sonra Avusturya-Macaristan Belgrad'a 48 saat süreli on maddelik bir ültimatom verir. Bastıracak, yumuşatacak ya da geciktirecek misiniz?"
+  },
+  "image": "treaty",
+  "trigger": {
+   "date_from": {
+    "year": 1914,
+    "month": 7
+   },
+   "date_to": {
+    "year": 1914,
+    "month": 9
+   },
+   "scenarios": [
+    "july_crisis_1914"
+   ],
+   "countries": [
+    "AUH"
+   ]
+  },
+  "mtth": 1,
+  "once": true,
+  "options": [
+   {
+    "id": "harsh",
+    "name": {
+     "en": "Deliver it as drafted",
+     "tr": "Taslağa uygun ver"
+    },
+    "tip": {
+     "en": "+8 prestige, relations with Serbia -30, -2 stability",
+     "tr": "+8 prestij, Sırbistan ile ilişkiler -30, -2 istikrar"
+    },
+    "effects": [
+     {
+      "type": "prestige",
+      "value": 8
+     },
+     {
+      "type": "relation",
+      "value": -30,
+      "target": "SRB"
+     },
+     {
+      "type": "stability",
+      "value": -2
+     }
+    ],
+    "ai_weight": 3
+   },
+   {
+    "id": "soften",
+    "name": {
+     "en": "Soften the demands",
+     "tr": "Talepleri yumuşat"
+    },
+    "tip": {
+     "en": "+2 stability, -2 prestige",
+     "tr": "+2 istikrar, -2 prestij"
+    },
+    "effects": [
+     {
+      "type": "stability",
+      "value": 2
+     },
+     {
+      "type": "prestige",
+      "value": -2
+     }
+    ],
+    "ai_weight": 1
+   },
+   {
+    "id": "delay",
+    "name": {
+     "en": "Delay and consult Berlin again",
+     "tr": "Ertele ve Berlin'e yeniden danış"
+    },
+    "tip": {
+     "en": "-30 gold, +1 stability",
+     "tr": "-30 altın, +1 istikrar"
+    },
+    "effects": [
+     {
+      "type": "gold",
+      "value": -30
+     },
+     {
+      "type": "stability",
+      "value": 1
+     }
+    ],
+    "ai_weight": 1,
+    "requires": [
+     {
+      "type": "treasury_above",
+      "value": 30
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "id": "jc_serbian_reply",
+  "category": "diplomatic",
+  "historical": true,
+  "source": "Clark, The Sleepwalkers (2012); Serbian reply, 25 July 1914",
+  "title": {
+   "en": "The Serbian Reply",
+   "tr": "Sırbistan'ın Yanıtı"
+  },
+  "text": {
+   "en": "On 25 July 1914 Serbia accepts almost all of the ultimatum yet reserves on the participation of Austrian officials in the inquiry, and orders mobilisation. Vienna breaks relations the same evening. How do you answer?",
+   "tr": "25 Temmuz 1914'te Sırbistan ültimatomun neredeyse tamamını kabul eder ancak soruşturmaya Avusturyalı memurların katılımına çekince koyar ve seferberlik emri verir. Viyana aynı akşam ilişkileri keser. Nasıl karşılık verirsiniz?"
+  },
+  "image": "council",
+  "trigger": {
+   "date_from": {
+    "year": 1914,
+    "month": 7
+   },
+   "date_to": {
+    "year": 1914,
+    "month": 9
+   },
+   "scenarios": [
+    "july_crisis_1914"
+   ],
+   "countries": [
+    "SRB"
+   ]
+  },
+  "mtth": 1,
+  "once": true,
+  "options": [
+   {
+    "id": "accept",
+    "name": {
+     "en": "Offer arbitration at The Hague",
+     "tr": "Lahey tahkimi teklif et"
+    },
+    "tip": {
+     "en": "+5 prestige, relations with Austria +10",
+     "tr": "+5 prestij, Avusturya ile ilişkiler +10"
+    },
+    "effects": [
+     {
+      "type": "prestige",
+      "value": 5
+     },
+     {
+      "type": "relation",
+      "value": 10,
+      "target": "AUH"
+     }
+    ],
+    "ai_weight": 1
+   },
+   {
+    "id": "mobilise",
+    "name": {
+     "en": "Mobilise and appeal to Russia",
+     "tr": "Seferberlik yap, Rusya'ya başvur"
+    },
+    "tip": {
+     "en": "-40 gold, +4 prestige, relations with Russia +20",
+     "tr": "-40 altın, +4 prestij, Rusya ile ilişkiler +20"
+    },
+    "effects": [
+     {
+      "type": "gold",
+      "value": -40
+     },
+     {
+      "type": "prestige",
+      "value": 4
+     },
+     {
+      "type": "relation",
+      "value": 20,
+      "target": "RUS"
+     }
+    ],
+    "ai_weight": 3,
+    "requires": [
+     {
+      "type": "treasury_above",
+      "value": 40
+     }
+    ]
+   },
+   {
+    "id": "retreat",
+    "name": {
+     "en": "Withdraw the army from the border",
+     "tr": "Ordu sınırdan çekilsin"
+    },
+    "tip": {
+     "en": "+2 stability, -4 prestige",
+     "tr": "+2 istikrar, -4 prestij"
+    },
+    "effects": [
+     {
+      "type": "stability",
+      "value": 2
+     },
+     {
+      "type": "prestige",
+      "value": -4
+     }
+    ],
+    "ai_weight": 1
+   }
+  ]
+ },
+ {
+  "id": "jc_russian_mobilisation",
+  "category": "military",
+  "historical": true,
+  "source": "Clark, The Sleepwalkers (2012); Russian general mobilisation, 30-31 July 1914",
+  "title": {
+   "en": "Russian Mobilisation",
+   "tr": "Rus Seferberliği"
+  },
+  "text": {
+   "en": "On 30-31 July 1914 Tsar Nicholas II orders general mobilisation, first against Austria-Hungary alone and then, as the staff insists a partial plan is impossible, along the whole frontier. Berlin has said that mobilisation means war.",
+   "tr": "30-31 Temmuz 1914'te Çar II. Nikolay önce yalnız Avusturya-Macaristan'a karşı, sonra kurmay kısmî planın uygulanamayacağını söyleyince bütün cephe boyunca genel seferberlik emri verir. Berlin seferberliğin savaş demek olduğunu bildirmiştir."
+  },
+  "image": "battle",
+  "trigger": {
+   "date_from": {
+    "year": 1914,
+    "month": 7
+   },
+   "date_to": {
+    "year": 1914,
+    "month": 9
+   },
+   "scenarios": [
+    "july_crisis_1914"
+   ],
+   "countries": [
+    "RUS"
+   ]
+  },
+  "mtth": 1,
+  "once": true,
+  "options": [
+   {
+    "id": "general",
+    "name": {
+     "en": "Order general mobilisation",
+     "tr": "Genel seferberlik emri ver"
+    },
+    "tip": {
+     "en": "-80 gold, +4 manpower, +4% morale for 4 turns",
+     "tr": "-80 altın, +4 insan gücü, 4 tur %+4 moral"
+    },
+    "effects": [
+     {
+      "type": "gold",
+      "value": -80
+     },
+     {
+      "type": "manpower",
+      "value": 4
+     },
+     {
+      "type": "temp_mod",
+      "mods": {
+       "morale": 0.04
+      },
+      "turns": 4
+     }
+    ],
+    "ai_weight": 3,
+    "requires": [
+     {
+      "type": "treasury_above",
+      "value": 80
+     }
+    ]
+   },
+   {
+    "id": "partial",
+    "name": {
+     "en": "Mobilise only against Austria-Hungary",
+     "tr": "Yalnız Avusturya-Macaristan'a karşı seferberlik yap"
+    },
+    "tip": {
+     "en": "-40 gold, +2 manpower",
+     "tr": "-40 altın, +2 insan gücü"
+    },
+    "effects": [
+     {
+      "type": "gold",
+      "value": -40
+     },
+     {
+      "type": "manpower",
+      "value": 2
+     }
+    ],
+    "ai_weight": 2,
+    "requires": [
+     {
+      "type": "treasury_above",
+      "value": 40
+     }
+    ]
+   },
+   {
+    "id": "wait",
+    "name": {
+     "en": "Wait for the Kaiser's reply",
+     "tr": "Kayzer'in yanıtını bekle"
+    },
+    "tip": {
+     "en": "-3 prestige, +1 stability",
+     "tr": "-3 prestij, +1 istikrar"
+    },
+    "effects": [
+     {
+      "type": "prestige",
+      "value": -3
+     },
+     {
+      "type": "stability",
+      "value": 1
+     }
+    ],
+    "ai_weight": 1
+   }
+  ]
+ },
+ {
+  "id": "jc_german_ultimatums",
+  "category": "military",
+  "historical": true,
+  "source": "Clark, The Sleepwalkers (2012); German ultimatums, 31 July-3 August 1914",
+  "title": {
+   "en": "Ultimatums to St Petersburg and Paris",
+   "tr": "St. Petersburg'a ve Paris'e Ültimatomlar"
+  },
+  "text": {
+   "en": "On 31 July 1914 Germany declares \"imminent danger of war\" and demands that Russia stop mobilising within twelve hours and that France state its neutrality. The war plan, drawn up years before, leaves little room for waiting.",
+   "tr": "31 Temmuz 1914'te Almanya \"yakın savaş tehlikesi\" ilan eder; Rusya'dan on iki saat içinde seferberliği durdurmasını, Fransa'dan tarafsızlığını bildirmesini ister. Yıllar önce hazırlanan savaş planı beklemeye pek yer bırakmaz."
+  },
+  "image": "treaty",
+  "trigger": {
+   "date_from": {
+    "year": 1914,
+    "month": 7
+   },
+   "date_to": {
+    "year": 1914,
+    "month": 9
+   },
+   "scenarios": [
+    "july_crisis_1914"
+   ],
+   "countries": [
+    "GER"
+   ]
+  },
+  "mtth": 1,
+  "once": true,
+  "options": [
+   {
+    "id": "mobilise",
+    "name": {
+     "en": "Mobilise and execute the plan",
+     "tr": "Seferberlik yap ve planı uygula"
+    },
+    "tip": {
+     "en": "-90 gold, +4 manpower, relations with France -20",
+     "tr": "-90 altın, +4 insan gücü, Fransa ile ilişkiler -20"
+    },
+    "effects": [
+     {
+      "type": "gold",
+      "value": -90
+     },
+     {
+      "type": "manpower",
+      "value": 4
+     },
+     {
+      "type": "relation",
+      "value": -20,
+      "target": "FRA"
+     }
+    ],
+    "ai_weight": 3,
+    "requires": [
+     {
+      "type": "treasury_above",
+      "value": 90
+     }
+    ]
+   },
+   {
+    "id": "extend",
+    "name": {
+     "en": "Extend the deadline and keep talking",
+     "tr": "Süreyi uzat ve görüşmeye devam et"
+    },
+    "tip": {
+     "en": "-30 gold, +2 stability",
+     "tr": "-30 altın, +2 istikrar"
+    },
+    "effects": [
+     {
+      "type": "gold",
+      "value": -30
+     },
+     {
+      "type": "stability",
+      "value": 2
+     }
+    ],
+    "ai_weight": 1,
+    "requires": [
+     {
+      "type": "treasury_above",
+      "value": 30
+     }
+    ]
+   },
+   {
+    "id": "halt",
+    "name": {
+     "en": "Halt in Belgrade and mediate",
+     "tr": "Belgrad'da dur ve arabuluculuk yap"
+    },
+    "tip": {
+     "en": "+3 prestige, -3 stability",
+     "tr": "+3 prestij, -3 istikrar"
+    },
+    "effects": [
+     {
+      "type": "prestige",
+      "value": 3
+     },
+     {
+      "type": "stability",
+      "value": -3
+     }
+    ],
+    "ai_weight": 1
+   }
+  ]
+ },
+ {
+  "id": "jc_belgium",
+  "category": "diplomatic",
+  "historical": true,
+  "source": "Treaty of London 1839; British ultimatum, 4 August 1914 (Clark, The Sleepwalkers (2012))",
+  "title": {
+   "en": "The Neutrality of Belgium",
+   "tr": "Belçika'nın Tarafsızlığı"
+  },
+  "text": {
+   "en": "On 4 August 1914 German troops cross the Belgian frontier. Britain, a guarantor of Belgian neutrality under the 1839 Treaty of London, sends an ultimatum to Berlin that expires at midnight. Belgium must decide whether to resist.",
+   "tr": "4 Ağustos 1914'te Alman birlikleri Belçika sınırını geçer. 1839 Londra Antlaşması'yla Belçika'nın tarafsızlığının garantörü olan Britanya Berlin'e gece yarısı sona eren bir ültimatom gönderir. Belçika direnip direnmeyeceğine karar vermelidir."
+  },
+  "image": "treaty",
+  "trigger": {
+   "date_from": {
+    "year": 1914,
+    "month": 7
+   },
+   "date_to": {
+    "year": 1914,
+    "month": 9
+   },
+   "scenarios": [
+    "july_crisis_1914"
+   ],
+   "countries": [
+    "GBR",
+    "BEL"
+   ]
+  },
+  "mtth": 1,
+  "once": true,
+  "options": [
+   {
+    "id": "honour",
+    "name": {
+     "en": "Honour the guarantee and resist",
+     "tr": "Garantiye sadık kal ve diren"
+    },
+    "tip": {
+     "en": "-70 gold, +6 prestige, relations with Germany -30",
+     "tr": "-70 altın, +6 prestij, Almanya ile ilişkiler -30"
+    },
+    "effects": [
+     {
+      "type": "gold",
+      "value": -70
+     },
+     {
+      "type": "prestige",
+      "value": 6
+     },
+     {
+      "type": "relation",
+      "value": -30,
+      "target": "GER"
+     }
+    ],
+    "ai_weight": 3,
+    "requires": [
+     {
+      "type": "treasury_above",
+      "value": 70
+     }
+    ]
+   },
+   {
+    "id": "protest",
+    "name": {
+     "en": "Protest and mobilise only the home fleet",
+     "tr": "Protesto et, yalnız ana filoyu seferber et"
+    },
+    "tip": {
+     "en": "-30 gold, -2 prestige",
+     "tr": "-30 altın, -2 prestij"
+    },
+    "effects": [
+     {
+      "type": "gold",
+      "value": -30
+     },
+     {
+      "type": "prestige",
+      "value": -2
+     }
+    ],
+    "ai_weight": 1,
+    "requires": [
+     {
+      "type": "treasury_above",
+      "value": 30
+     }
+    ]
+   },
+   {
+    "id": "neutral",
+    "name": {
+     "en": "Accept German assurances",
+     "tr": "Alman güvencelerini kabul et"
+    },
+    "tip": {
+     "en": "+2 stability, -8 prestige",
+     "tr": "+2 istikrar, -8 prestij"
+    },
+    "effects": [
+     {
+      "type": "stability",
+      "value": 2
+     },
+     {
+      "type": "prestige",
+      "value": -8
+     }
+    ],
+    "ai_weight": 1
+   }
+  ]
+ },
+ {
+  "id": "jc_italy_neutral",
+  "category": "diplomatic",
+  "historical": true,
+  "source": "Italian declaration of neutrality, 2-3 August 1914 (Clark, The Sleepwalkers (2012))",
+  "title": {
+   "en": "Italy Declares Neutrality",
+   "tr": "İtalya Tarafsızlığını İlan Eder"
+  },
+  "text": {
+   "en": "Rome argues that the Triple Alliance is purely defensive and that Austria-Hungary, the aggressor against Serbia, has not consulted it. In early August 1914 the government declares neutrality while both camps court it.",
+   "tr": "Roma, Üçlü İttifak'ın tamamen savunmaya dönük olduğunu ve Sırbistan'a saldıran Avusturya-Macaristan'ın kendisine danışmadığını savunur. Ağustos 1914 başında hükûmet tarafsızlık ilan eder, iki kamp da onu kazanmaya çalışır."
+  },
+  "image": "council",
+  "trigger": {
+   "date_from": {
+    "year": 1914,
+    "month": 7
+   },
+   "date_to": {
+    "year": 1914,
+    "month": 9
+   },
+   "scenarios": [
+    "july_crisis_1914"
+   ],
+   "countries": [
+    "ITA"
+   ]
+  },
+  "mtth": 1,
+  "once": true,
+  "options": [
+   {
+    "id": "neutral",
+    "name": {
+     "en": "Declare neutrality and bargain",
+     "tr": "Tarafsızlık ilan et ve pazarlık yap"
+    },
+    "tip": {
+     "en": "+30 gold, +2 stability",
+     "tr": "+30 altın, +2 istikrar"
+    },
+    "effects": [
+     {
+      "type": "gold",
+      "value": 30
+     },
+     {
+      "type": "stability",
+      "value": 2
+     }
+    ],
+    "ai_weight": 3
+   },
+   {
+    "id": "allies",
+    "name": {
+     "en": "Stand by Germany and Austria",
+     "tr": "Almanya ve Avusturya'nın yanında dur"
+    },
+    "tip": {
+     "en": "-50 gold, relations with Germany +20, relations with France -20",
+     "tr": "-50 altın, Almanya ile ilişkiler +20, Fransa ile ilişkiler -20"
+    },
+    "effects": [
+     {
+      "type": "gold",
+      "value": -50
+     },
+     {
+      "type": "relation",
+      "value": 20,
+      "target": "GER"
+     },
+     {
+      "type": "relation",
+      "value": -20,
+      "target": "FRA"
+     }
+    ],
+    "ai_weight": 1,
+    "requires": [
+     {
+      "type": "treasury_above",
+      "value": 50
+     }
+    ]
+   },
+   {
+    "id": "entente",
+    "name": {
+     "en": "Open talks with the Entente",
+     "tr": "Antant ile görüşme başlat"
+    },
+    "tip": {
+     "en": "relations with France +20, relations with Austria -20",
+     "tr": "Fransa ile ilişkiler +20, Avusturya ile ilişkiler -20"
+    },
+    "effects": [
+     {
+      "type": "relation",
+      "value": 20,
+      "target": "FRA"
+     },
+     {
+      "type": "relation",
+      "value": -20,
+      "target": "AUH"
+     }
+    ],
+    "ai_weight": 1
+   }
+  ]
+ },
+ {
+  "id": "jc_ottoman_alliance",
+  "category": "diplomatic",
+  "historical": true,
+  "source": "Ottoman-German alliance treaty, 2 August 1914 (Clark, The Sleepwalkers (2012))",
+  "title": {
+   "en": "The Secret Ottoman-German Treaty",
+   "tr": "Gizli Osmanlı-Alman Antlaşması"
+  },
+  "text": {
+   "en": "On 2 August 1914 the Grand Vizier Said Halim and Enver Pasha sign a secret defensive alliance with Germany, hidden from most of the cabinet. The empire is officially neutral while its leaders weigh the cost of joining a war.",
+   "tr": "2 Ağustos 1914'te Sadrazam Said Halim ve Enver Paşa, kabinenin çoğundan gizli olarak Almanya ile savunma ittifakı imzalar. İmparatorluk resmen tarafsızdır, liderleri savaşa girmenin bedelini tartar."
+  },
+  "image": "treaty",
+  "trigger": {
+   "date_from": {
+    "year": 1914,
+    "month": 7
+   },
+   "date_to": {
+    "year": 1914,
+    "month": 9
+   },
+   "scenarios": [
+    "july_crisis_1914"
+   ],
+   "countries": [
+    "OTT"
+   ]
+  },
+  "mtth": 1,
+  "once": true,
+  "options": [
+   {
+    "id": "sign",
+    "name": {
+     "en": "Keep the alliance and stay neutral for now",
+     "tr": "İttifakı sürdür, şimdilik tarafsız kal"
+    },
+    "tip": {
+     "en": "+40 gold, relations with Germany +25, relations with Russia -15",
+     "tr": "+40 altın, Almanya ile ilişkiler +25, Rusya ile ilişkiler -15"
+    },
+    "effects": [
+     {
+      "type": "gold",
+      "value": 40
+     },
+     {
+      "type": "relation",
+      "value": 25,
+      "target": "GER"
+     },
+     {
+      "type": "relation",
+      "value": -15,
+      "target": "RUS"
+     }
+    ],
+    "ai_weight": 3
+   },
+   {
+    "id": "entente",
+    "name": {
+     "en": "Sound out Britain and France",
+     "tr": "Britanya ve Fransa'yı yokla"
+    },
+    "tip": {
+     "en": "relations with Britain +20, relations with Germany -15",
+     "tr": "Britanya ile ilişkiler +20, Almanya ile ilişkiler -15"
+    },
+    "effects": [
+     {
+      "type": "relation",
+      "value": 20,
+      "target": "GBR"
+     },
+     {
+      "type": "relation",
+      "value": -15,
+      "target": "GER"
+     }
+    ],
+    "ai_weight": 1
+   },
+   {
+    "id": "alone",
+    "name": {
+     "en": "Stay strictly neutral",
+     "tr": "Kesin tarafsız kal"
+    },
+    "tip": {
+     "en": "+2 stability, -3 prestige",
+     "tr": "+2 istikrar, -3 prestij"
+    },
+    "effects": [
+     {
+      "type": "stability",
+      "value": 2
+     },
+     {
+      "type": "prestige",
+      "value": -3
+     }
+    ],
+    "ai_weight": 1
+   }
+  ]
+ },
+ {
+  "id": "jc_ulster_conference",
+  "category": "political",
+  "historical": true,
+  "source": "Buckingham Palace Conference, 21-24 July 1914 (Jackson, Home Rule: An Irish History)",
+  "title": {
+   "en": "The Buckingham Palace Conference",
+   "tr": "Buckingham Sarayı Konferansı"
+  },
+  "text": {
+   "en": "From 21 to 24 July 1914 the King convenes Liberal, Conservative, Nationalist and Unionist leaders at Buckingham Palace to settle the Home Rule and Ulster dispute. Talks stall over the boundaries of the excluded counties, with armed volunteers on both sides.",
+   "tr": "21-24 Temmuz 1914'te Kral, Home Rule ve Ulster anlaşmazlığını çözmek için Liberal, Muhafazakâr, Milliyetçi ve Birlikçi liderleri Buckingham Sarayı'nda toplar. Görüşmeler dışarıda bırakılacak ilçelerin sınırlarında tıkanır, iki tarafta da silahlı gönüllüler vardır."
+  },
+  "image": "council",
+  "trigger": {
+   "date_from": {
+    "year": 1914,
+    "month": 7
+   },
+   "date_to": {
+    "year": 1914,
+    "month": 9
+   },
+   "scenarios": [
+    "july_crisis_1914"
+   ],
+   "countries": [
+    "GBR"
+   ]
+  },
+  "mtth": 1,
+  "once": true,
+  "options": [
+   {
+    "id": "exclude",
+    "name": {
+     "en": "Propose temporary exclusion of Ulster",
+     "tr": "Ulster'ın geçici dışlanmasını öner"
+    },
+    "tip": {
+     "en": "+2 stability, province unrest +4",
+     "tr": "+2 istikrar, eyalet huzursuzluğu +4"
+    },
+    "effects": [
+     {
+      "type": "stability",
+      "value": 2
+     },
+     {
+      "type": "province_unrest",
+      "value": 4
+     }
+    ],
+    "ai_weight": 2
+   },
+   {
+    "id": "coerce",
+    "name": {
+     "en": "Pass Home Rule and enforce it",
+     "tr": "Home Rule'u geçir ve uygula"
+    },
+    "tip": {
+     "en": "-3 stability, +3 prestige, province unrest +10",
+     "tr": "-3 istikrar, +3 prestij, eyalet huzursuzluğu +10"
+    },
+    "effects": [
+     {
+      "type": "stability",
+      "value": -3
+     },
+     {
+      "type": "prestige",
+      "value": 3
+     },
+     {
+      "type": "province_unrest",
+      "value": 10
+     }
+    ],
+    "ai_weight": 1
+   },
+   {
+    "id": "postpone",
+    "name": {
+     "en": "Postpone: Europe is the greater worry",
+     "tr": "Ertele: asıl dert Avrupa"
+    },
+    "tip": {
+     "en": "+1 stability, -30 gold",
+     "tr": "+1 istikrar, -30 altın"
+    },
+    "effects": [
+     {
+      "type": "stability",
+      "value": 1
+     },
+     {
+      "type": "gold",
+      "value": -30
+     }
+    ],
+    "ai_weight": 2,
+    "requires": [
+     {
+      "type": "treasury_above",
+      "value": 30
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "id": "jc_marne",
+  "category": "military",
+  "historical": true,
+  "source": "First Battle of the Marne, 6-12 September 1914 (Clark, The Sleepwalkers (2012))",
+  "title": {
+   "en": "The Marne",
+   "tr": "Marne"
+  },
+  "text": {
+   "en": "In the first days of September 1914 the German right wing swings east of Paris. Between 6 and 12 September the French and British armies counter-attack along the Marne and the advance stops. The generals must decide what to do with the pause.",
+   "tr": "Eylül 1914'ün ilk günlerinde Alman sağ kanadı Paris'in doğusuna sapar. 6-12 Eylül arasında Fransız ve İngiliz orduları Marne boyunca karşı saldırıya geçer ve ilerleme durur. Komutanlar duraklamayı nasıl değerlendireceklerine karar vermelidir."
+  },
+  "image": "battle",
+  "trigger": {
+   "date_from": {
+    "year": 1914,
+    "month": 7
+   },
+   "date_to": {
+    "year": 1914,
+    "month": 12
+   },
+   "scenarios": [
+    "july_crisis_1914"
+   ],
+   "countries": [
+    "FRA",
+    "GER"
+   ]
+  },
+  "mtth": 1,
+  "once": true,
+  "options": [
+   {
+    "id": "press",
+    "name": {
+     "en": "Press the attack",
+     "tr": "Saldırıyı sürdür"
+    },
+    "tip": {
+     "en": "-60 gold, -3 manpower, +6 prestige",
+     "tr": "-60 altın, -3 insan gücü, +6 prestij"
+    },
+    "effects": [
+     {
+      "type": "gold",
+      "value": -60
+     },
+     {
+      "type": "manpower",
+      "value": -3
+     },
+     {
+      "type": "prestige",
+      "value": 6
+     }
+    ],
+    "ai_weight": 2,
+    "requires": [
+     {
+      "type": "treasury_above",
+      "value": 60
+     }
+    ]
+   },
+   {
+    "id": "dig",
+    "name": {
+     "en": "Dig in and rebuild",
+     "tr": "Siper kaz ve yeniden kur"
+    },
+    "tip": {
+     "en": "-30 gold, +2 stability, +4% morale for 4 turns",
+     "tr": "-30 altın, +2 istikrar, 4 tur %+4 moral"
+    },
+    "effects": [
+     {
+      "type": "gold",
+      "value": -30
+     },
+     {
+      "type": "stability",
+      "value": 2
+     },
+     {
+      "type": "temp_mod",
+      "mods": {
+       "morale": 0.04
+      },
+      "turns": 4
+     }
+    ],
+    "ai_weight": 2,
+    "requires": [
+     {
+      "type": "treasury_above",
+      "value": 30
+     }
+    ]
+   },
+   {
+    "id": "reinforce",
+    "name": {
+     "en": "Bring in reserves",
+     "tr": "Yedekleri getir"
+    },
+    "tip": {
+     "en": "-3 manpower, +2 prestige",
+     "tr": "-3 insan gücü, +2 prestij"
+    },
+    "effects": [
+     {
+      "type": "manpower",
+      "value": -3
+     },
+     {
+      "type": "prestige",
+      "value": 2
+     }
+    ],
+    "ai_weight": 1
+   }
+  ]
+ },
+ {
+  "id": "jc_japan_ultimatum",
+  "category": "diplomatic",
+  "historical": true,
+  "source": "Japanese ultimatum, 15 August 1914 (Nish, Alliance in Decline)",
+  "title": {
+   "en": "The Japanese Ultimatum to Germany",
+   "tr": "Japonya'nın Almanya'ya Ültimatomu"
+  },
+  "text": {
+   "en": "On 15 August 1914 Japan, citing the Anglo-Japanese alliance, demands that Germany withdraw its warships from Chinese and Japanese waters and surrender Kiaochow. The deadline is a week. Tokyo sees an opportunity in the Pacific.",
+   "tr": "15 Ağustos 1914'te Japonya, İngiliz-Japon ittifakına dayanarak Almanya'dan savaş gemilerini Çin ve Japon sularından çekmesini ve Kiaochow'u teslim etmesini ister. Süre bir haftadır. Tokyo Pasifik'te bir fırsat görür."
+  },
+  "image": "treaty",
+  "trigger": {
+   "date_from": {
+    "year": 1914,
+    "month": 7
+   },
+   "date_to": {
+    "year": 1914,
+    "month": 12
+   },
+   "scenarios": [
+    "july_crisis_1914"
+   ],
+   "countries": [
+    "JPN"
+   ]
+  },
+  "mtth": 1,
+  "once": true,
+  "options": [
+   {
+    "id": "join",
+    "name": {
+     "en": "Enter the war and seize German Pacific holdings",
+     "tr": "Savaşa gir ve Alman Pasifik topraklarını ele geçir"
+    },
+    "tip": {
+     "en": "-60 gold, +6 prestige, relations with Germany -30",
+     "tr": "-60 altın, +6 prestij, Almanya ile ilişkiler -30"
+    },
+    "effects": [
+     {
+      "type": "gold",
+      "value": -60
+     },
+     {
+      "type": "prestige",
+      "value": 6
+     },
+     {
+      "type": "relation",
+      "value": -30,
+      "target": "GER"
+     }
+    ],
+    "ai_weight": 3,
+    "requires": [
+     {
+      "type": "treasury_above",
+      "value": 60
+     }
+    ]
+   },
+   {
+    "id": "limited",
+    "name": {
+     "en": "Limit action to naval escort",
+     "tr": "Eylemi deniz refakatiyle sınırla"
+    },
+    "tip": {
+     "en": "-20 gold, relations with Britain +10",
+     "tr": "-20 altın, Britanya ile ilişkiler +10"
+    },
+    "effects": [
+     {
+      "type": "gold",
+      "value": -20
+     },
+     {
+      "type": "relation",
+      "value": 10,
+      "target": "GBR"
+     }
+    ],
+    "ai_weight": 1,
+    "requires": [
+     {
+      "type": "treasury_above",
+      "value": 20
+     }
+    ]
+   },
+   {
+    "id": "abstain",
+    "name": {
+     "en": "Stay out",
+     "tr": "Dışarıda kal"
+    },
+    "tip": {
+     "en": "+2 stability, -3 prestige",
+     "tr": "+2 istikrar, -3 prestij"
+    },
+    "effects": [
+     {
+      "type": "stability",
+      "value": 2
+     },
+     {
+      "type": "prestige",
+      "value": -3
+     }
+    ],
+    "ai_weight": 1
+   }
+  ]
+ },
+ {
+  "id": "jc_christmas_truce",
+  "category": "military",
+  "historical": true,
+  "source": "Christmas truce of 24-25 December 1914 (Brown and Seaton, Christmas Truce)",
+  "title": {
+   "en": "The Christmas Truce",
+   "tr": "Noel Ateşkesi"
+  },
+  "text": {
+   "en": "On Christmas Eve 1914 soldiers along parts of the Western Front stop firing, exchange greetings and meet in no man's land. The high command forbids it for the future. How does your government respond?",
+   "tr": "1914 Noel arifesinde Batı Cephesi'nin bazı kesimlerinde askerler ateşi keser, selamlaşır ve kimsenin olmadığı toprakta buluşur. Yüksek komuta bunu bir daha yasaklar. Hükûmetiniz nasıl karşılık verir?"
+  },
+  "image": "diplomacy",
+  "trigger": {
+   "date_from": {
+    "year": 1914,
+    "month": 10
+   },
+   "date_to": {
+    "year": 1914,
+    "month": 12
+   },
+   "scenarios": [
+    "july_crisis_1914"
+   ],
+   "countries": [
+    "GBR",
+    "GER",
+    "FRA"
+   ]
+  },
+  "mtth": 1,
+  "once": true,
+  "options": [
+   {
+    "id": "forbid",
+    "name": {
+     "en": "Forbid fraternisation under penalty",
+     "tr": "Kardeşleşmeyi cezayla yasakla"
+    },
+    "tip": {
+     "en": "+4% morale for 4 turns, -1 stability",
+     "tr": "4 tur %+4 moral, -1 istikrar"
+    },
+    "effects": [
+     {
+      "type": "temp_mod",
+      "mods": {
+       "morale": 0.04
+      },
+      "turns": 4
+     },
+     {
+      "type": "stability",
+      "value": -1
+     }
+    ],
+    "ai_weight": 2
+   },
+   {
+    "id": "tolerate",
+    "name": {
+     "en": "Look the other way",
+     "tr": "Görmezden gel"
+    },
+    "tip": {
+     "en": "+2 stability, -2 prestige",
+     "tr": "+2 istikrar, -2 prestij"
+    },
+    "effects": [
+     {
+      "type": "stability",
+      "value": 2
+     },
+     {
+      "type": "prestige",
+      "value": -2
+     }
+    ],
+    "ai_weight": 1
+   },
+   {
+    "id": "rotate",
+    "name": {
+     "en": "Rotate the troops and send parcels",
+     "tr": "Birlikleri değiştir ve paket gönder"
+    },
+    "tip": {
+     "en": "-40 gold, +3 stability",
+     "tr": "-40 altın, +3 istikrar"
+    },
+    "effects": [
+     {
+      "type": "gold",
+      "value": -40
+     },
+     {
+      "type": "stability",
+      "value": 3
+     }
+    ],
+    "ai_weight": 1,
+    "requires": [
+     {
+      "type": "treasury_above",
+      "value": 40
+     }
+    ]
+   }
+  ]
+ }
+]
