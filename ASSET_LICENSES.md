@@ -13,3 +13,8 @@
 | Google Mobile Ads SDK / UMP SDK | Pulled by the plugin at export time | Google terms |
 
 Historical data (rulers, borders, dates) is the author's approximation compiled for gameplay and labelled as such in each scenario's `note`/`approximate` fields; it is not a scholarly source.
+
+## v2.1 additions (workstream H)
+All new flags (`data/flags.json`, `scripts/ui/flag_*.gd`), unit roundels, portraits, loading cover, store graphics and refreshed icons are
+original code-generated works of the project (Pillow/numpy/GDScript), released with the project licence. Flags depict historical public
+symbols; every design is drawn from scratch (no copied artwork). Store screenshots are renders of the game itself. No third-party assets added.
