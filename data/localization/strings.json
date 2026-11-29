@@ -1763,6 +1763,14 @@
 "en": "Existing relations",
 "tr": "Mevcut ilişkiler"
 },
+"ED_FLAG_CHG": {
+"en": "Flag emblem",
+"tr": "Bayrak amblemi"
+},
+"ED_FLAG_TPL": {
+"en": "Flag layout",
+"tr": "Bayrak düzeni"
+},
 "ED_GOV": {
 "en": "Government",
 "tr": "Hükûmet"
@@ -2850,6 +2858,94 @@
 "FEAT_VASSALS": {
 "en": "Powerful vassal lords.",
 "tr": "Güçlü tâbi beyler."
+},
+"FLAG_CHG_CASTLE": {
+"en": "Castle",
+"tr": "Kale"
+},
+"FLAG_CHG_CRESCENT": {
+"en": "Crescent",
+"tr": "Hilal"
+},
+"FLAG_CHG_CROSS": {
+"en": "Cross",
+"tr": "Haç"
+},
+"FLAG_CHG_CROWN": {
+"en": "Crown",
+"tr": "Taç"
+},
+"FLAG_CHG_DRAGON": {
+"en": "Dragon",
+"tr": "Ejderha"
+},
+"FLAG_CHG_EAGLE": {
+"en": "Eagle",
+"tr": "Kartal"
+},
+"FLAG_CHG_FLEUR": {
+"en": "Fleur-de-lis",
+"tr": "Zambak"
+},
+"FLAG_CHG_KEYS": {
+"en": "Keys",
+"tr": "Anahtarlar"
+},
+"FLAG_CHG_LION": {
+"en": "Lion",
+"tr": "Aslan"
+},
+"FLAG_CHG_NONE": {
+"en": "None",
+"tr": "Yok"
+},
+"FLAG_CHG_ROSE": {
+"en": "Rose",
+"tr": "Gül"
+},
+"FLAG_CHG_SHIP": {
+"en": "Ship",
+"tr": "Gemi"
+},
+"FLAG_CHG_STAR5": {
+"en": "Star",
+"tr": "Yıldız"
+},
+"FLAG_CHG_SUN16": {
+"en": "Sun",
+"tr": "Güneş"
+},
+"FLAG_TPL_BEND": {
+"en": "Diagonal band",
+"tr": "Çapraz şerit"
+},
+"FLAG_TPL_BORDURE": {
+"en": "Bordered",
+"tr": "Çerçeveli"
+},
+"FLAG_TPL_CHEVRON": {
+"en": "Triangle",
+"tr": "Üçgen"
+},
+"FLAG_TPL_CROSS": {
+"en": "Cross",
+"tr": "Haç"
+},
+"FLAG_TPL_FESS": {
+"en": "Horizontal bar",
+"tr": "Yatay şerit"
+},
+"FLAG_TPL_PALE": {
+"en": "Vertical bar",
+"tr": "Dikey şerit"
+},
+"FLAG_TPL_PLAIN": {
+"en": "Plain",
+"tr": "Düz"
+},
+"FLAG_TPL_SALTIRE": {
+"en": "Saltire",
+"tr": "Çapraz haç"
 },
 "GAME_OVER": {
 "en": "The campaign is over.",

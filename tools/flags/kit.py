@@ -49,7 +49,7 @@ def rot_rect(cx, cy, length, thick, ang_deg, ar):
     return pts
 
 
-def raguly_saltire(col, ar=1.5, thick=0.17):
+def raguly_saltire(col, ar=1.5, thick=0.12):
     ops = []
     for ang in (45, -45):
         ops.append(["poly", col, rot_rect(0.5, 0.5, 2.6, thick, ang, ar)])

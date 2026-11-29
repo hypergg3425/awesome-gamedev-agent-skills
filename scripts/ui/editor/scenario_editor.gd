@@ -209,11 +209,20 @@ func _tab_countries(b: VBoxContainer) -> void:
 		cp.edit_alpha = false
 		cp.color_changed.connect(func(col: Color) -> void:
 			c["color"] = "#" + col.to_html(false)
-			if c["flag"].get("c") is Array and (c["flag"]["c"] as Array).size() > 0:
-				c["flag"]["c"][0] = c["color"]
+			if c["flag"].has("tpl"):
+				c["flag"] = FlagLib.generic(col, str(c["flag"]["tpl"]), str(c["flag"].get("chg", "none")))
 			_refresh_map())
 		ch.add_child(cp)
 		box.add_child(ch)
+		if c["flag"].has("tpl") or not c["flag"].has("ref"):
+			var fl: Dictionary = c["flag"]
+			var col_now := Util.color_from(c["color"])
+			_option(box, "ED_FLAG_TPL", FlagLib.TEMPLATES, str(fl.get("tpl", "bordure")), func(x: Variant) -> void:
+				c["flag"] = FlagLib.generic(col_now, str(x), str(fl.get("chg", "star5")))
+				sheet.refresh(), func(x: Variant) -> String: return Loc.t("FLAG_TPL_" + str(x).to_upper()))
+			_option(box, "ED_FLAG_CHG", FlagLib.EDITOR_CHARGES, str(fl.get("chg", "star5")), func(x: Variant) -> void:
+				c["flag"] = FlagLib.generic(col_now, str(fl.get("tpl", "bordure")), str(x))
+				sheet.refresh(), func(x: Variant) -> String: return Loc.t("FLAG_CHG_" + str(x).to_upper()))
 		_option(box, "ED_GOV", Const.GOV_IDS, str(c["gov"]), func(x: Variant) -> void: c["gov"] = str(x), func(x: Variant) -> String: return Defs.gov_name(str(x)))
 		_option(box, "C_RELIGION", Const.RELIGIONS, str(c["religion"]), func(x: Variant) -> void: c["religion"] = str(x), func(x: Variant) -> String: return Fmt.religion_name(str(x)))
 		_option(box, "ED_AI", Const.PERSONALITIES, str(c.get("ai", "opportunistic")), func(x: Variant) -> void: c["ai"] = str(x), func(x: Variant) -> String: return Loc.t("AI_" + str(x).to_upper()))

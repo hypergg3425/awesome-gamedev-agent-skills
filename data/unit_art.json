@@ -1,0 +1,89 @@
+{
+ "groups": {
+  "spear": [
+   "spearmen",
+   "pikemen",
+   "halberdiers",
+   "swiss_pikemen",
+   "hoplites_phalanx",
+   "housecarls",
+   "ashigaru"
+  ],
+  "heavy_foot": [
+   "men_at_arms",
+   "guard_infantry",
+   "grenadiers",
+   "janissaries",
+   "samurai",
+   "tercios",
+   "landsknechts",
+   "streltsy"
+  ],
+  "musket": [
+   "musketeers",
+   "line_infantry",
+   "riflemen",
+   "skirmishers",
+   "sharpshooters",
+   "jaegers",
+   "mountain_troops"
+  ],
+  "archer": [
+   "archers",
+   "longbowmen",
+   "crossbowmen"
+  ],
+  "light_cav": [
+   "light_cavalry",
+   "hussars",
+   "lancers",
+   "mounted_rifles",
+   "cossacks",
+   "dragoons",
+   "horse_archers"
+  ],
+  "heavy_cav": [
+   "knights",
+   "gendarmes",
+   "cuirassiers",
+   "mamluks",
+   "sipahis"
+  ],
+  "elephant": [
+   "war_elephants"
+  ],
+  "artillery": [
+   "bombards",
+   "cannons",
+   "field_guns",
+   "rifled_artillery",
+   "horse_artillery",
+   "rocket_corps"
+  ],
+  "engineer": [
+   "sappers",
+   "field_engineers",
+   "pontonniers"
+  ],
+  "galley": [
+   "galley",
+   "dromon",
+   "longship",
+   "war_junk",
+   "xebec"
+  ],
+  "sail": [
+   "cog",
+   "carrack",
+   "galleon",
+   "fluyt",
+   "ship_of_the_line",
+   "frigate"
+  ],
+  "steam": [
+   "ironclad",
+   "steam_cruiser",
+   "steam_transport"
+  ]
+ }
+}

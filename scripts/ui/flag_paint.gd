@@ -297,7 +297,7 @@ static func _lozy(r: FlagRaster, f: Rect2, op: Array) -> void:
 			var d := PackedVector2Array([Vector2(0, -cell * 0.5), Vector2(cell * 0.6, 0), Vector2(0, cell * 0.5), Vector2(-cell * 0.6, 0)])
 			var q := PackedVector2Array()
 			for v in d:
-				q.append(cen + (p + v * 0.62).rotated(rot))
+				q.append(cen + (p + v * 0.95).rotated(rot))
 			r.fill_poly(q, colr)
 
 static func _semy(r: FlagRaster, f: Rect2, op: Array) -> void:

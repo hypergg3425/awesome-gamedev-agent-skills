@@ -42,6 +42,9 @@ static func kind_of(flag: Dictionary) -> String:
 			return str((e as Dictionary).get("kind", "generic"))
 	return str(flag.get("kind", "generic"))
 
+const TEMPLATES: Array = ["plain", "pale", "fess", "cross", "saltire", "bend", "chevron", "bordure"]
+const EDITOR_CHARGES: Array = ["none", "star5", "crescent", "lion", "eagle", "fleur", "castle", "crown", "sun16", "ship", "cross", "dragon", "keys", "rose"]
+
 static func _hex(c: Color) -> String:
 	return "#" + c.to_html(false)
 
@@ -69,7 +72,7 @@ static func generic(color: Color, template: String, charge: String) -> Dictionar
 	if charge != "" and charge != "none":
 		var cx := 0.4 if template == "cross" else 0.5
 		ops.append(["ch", charge, cx, 0.5, 0.42, trim if template == "plain" or template == "bordure" else main])
-	return {"kind": "generic", "ar": 1.5, "ops": ops}
+	return {"kind": "generic", "ar": 1.5, "ops": ops, "tpl": template, "chg": charge}
 
 static func from_legacy(flag: Dictionary, fallback: Color) -> Dictionary:
 	var cs: Array = flag.get("c", [])

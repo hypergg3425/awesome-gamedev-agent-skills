@@ -1,11 +1,12 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" width="64" height="64">
 <g fill="none" stroke="#ffffff" stroke-width="4" stroke-linecap="round" stroke-linejoin="round">
-<path d="M8 52 Q16 46 24 52 T40 52 T56 52"/>
-<polyline points="18,46 18,28"/>
-<ellipse cx="18" cy="22" rx="3" ry="7" fill="#ffffff"/>
-<polyline points="32,46 32,22"/>
-<ellipse cx="32" cy="16" rx="3" ry="7" fill="#ffffff"/>
-<polyline points="46,46 46,30"/>
+<path d="M6 52 Q14 46 22 52 T38 52 T58 52"/>
+<path d="M6 58 Q14 52 22 58 T38 58 T58 58"/>
+<polyline points="20,46 20,22"/>
+<ellipse cx="20" cy="20" rx="3" ry="7" fill="#ffffff"/>
+<polyline points="34,46 34,14"/>
+<ellipse cx="34" cy="12" rx="3" ry="7" fill="#ffffff"/>
+<polyline points="46,46 46,26"/>
 <ellipse cx="46" cy="24" rx="3" ry="7" fill="#ffffff"/>
 </g>
 </svg>

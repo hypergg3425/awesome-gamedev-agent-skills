@@ -1,0 +1,28 @@
+# -*- coding: utf-8 -*-
+"""Workstream H (flags + art) strings."""
+ENTRIES = [
+    ('ED_FLAG_TPL', 'Flag layout', 'Bayrak düzeni'),
+    ('ED_FLAG_CHG', 'Flag emblem', 'Bayrak amblemi'),
+    ('FLAG_TPL_PLAIN', 'Plain', 'Düz'),
+    ('FLAG_TPL_PALE', 'Vertical bar', 'Dikey şerit'),
+    ('FLAG_TPL_FESS', 'Horizontal bar', 'Yatay şerit'),
+    ('FLAG_TPL_CROSS', 'Cross', 'Haç'),
+    ('FLAG_TPL_SALTIRE', 'Saltire', 'Çapraz haç'),
+    ('FLAG_TPL_BEND', 'Diagonal band', 'Çapraz şerit'),
+    ('FLAG_TPL_CHEVRON', 'Triangle', 'Üçgen'),
+    ('FLAG_TPL_BORDURE', 'Bordered', 'Çerçeveli'),
+    ('FLAG_CHG_NONE', 'None', 'Yok'),
+    ('FLAG_CHG_STAR5', 'Star', 'Yıldız'),
+    ('FLAG_CHG_CRESCENT', 'Crescent', 'Hilal'),
+    ('FLAG_CHG_LION', 'Lion', 'Aslan'),
+    ('FLAG_CHG_EAGLE', 'Eagle', 'Kartal'),
+    ('FLAG_CHG_FLEUR', 'Fleur-de-lis', 'Zambak'),
+    ('FLAG_CHG_CASTLE', 'Castle', 'Kale'),
+    ('FLAG_CHG_CROWN', 'Crown', 'Taç'),
+    ('FLAG_CHG_SUN16', 'Sun', 'Güneş'),
+    ('FLAG_CHG_SHIP', 'Ship', 'Gemi'),
+    ('FLAG_CHG_CROSS', 'Cross', 'Haç'),
+    ('FLAG_CHG_DRAGON', 'Dragon', 'Ejderha'),
+    ('FLAG_CHG_KEYS', 'Keys', 'Anahtarlar'),
+    ('FLAG_CHG_ROSE', 'Rose', 'Gül'),
+]
