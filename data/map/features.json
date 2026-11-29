@@ -1425,6 +1425,33 @@
 }
 ],
 [
+"che_switzerland",
+"fra_dauphine",
+{
+"name": "Little St Bernard",
+"name_tr": "Küçük Saint Bernard Geçidi",
+"approximate": true
+}
+],
+[
+"ita_lombardy",
+"ita_piedmont",
+{
+"name": "St Gotthard",
+"name_tr": "Saint Gotthard Geçidi",
+"approximate": true
+}
+],
+[
+"aut_tyrol",
+"che_switzerland",
+{
+"name": "Splugen",
+"name_tr": "Splügen Geçidi",
+"approximate": true
+}
+],
+[
 "fra_provence",
 "ita_piedmont",
 {
@@ -1623,6 +1650,15 @@
 }
 ],
 [
+"hrv_croatia",
+"svn_slovenia",
+{
+"name": "Vrata",
+"name_tr": "Vratnik Geçidi",
+"approximate": true
+}
+],
+[
 "tur_central_anatolia",
 "tur_cilicia",
 {
@@ -1655,6 +1691,15 @@
 {
 "name": "Zigana",
 "name_tr": "Zigana Geçidi",
+"approximate": true
+}
+],
+[
+"tur_armenia_highlands",
+"tur_upper_mesopotamia",
+{
+"name": "Kop",
+"name_tr": "Kop Geçidi",
 "approximate": true
 }
 ],
@@ -1713,6 +1758,24 @@
 }
 ],
 [
+"afg_badakhshan",
+"afg_hilmand",
+{
+"name": "Shibar",
+"name_tr": "Şibar Geçidi",
+"approximate": true
+}
+],
+[
+"afg_badakhshan",
+"tjk_tajikistan",
+{
+"name": "Baroghil",
+"name_tr": "Baroğil Geçidi",
+"approximate": true
+}
+],
+[
 "chn_xinjiang",
 "ind_ladakh",
 {
@@ -1740,6 +1803,15 @@
 }
 ],
 [
+"tkm_turkmenistan",
+"uzb_bukhoro",
+{
+"name": "Iron Gate (Derbent Uzbek)",
+"name_tr": "Demir Kapı (Buzgala)",
+"approximate": true
+}
+],
+[
 "chn_hunan",
 "chn_sichuan",
 {
@@ -1758,11 +1830,29 @@
 }
 ],
 [
+"chn_inner_mongol",
+"chn_qinghai",
+{
+"name": "Jiayu Pass",
+"name_tr": "Cia Yu Geçidi",
+"approximate": true
+}
+],
+[
 "chn_guangxi",
 "chn_hunan",
 {
 "name": "Meiling Pass",
 "name_tr": "Meiling Geçidi",
+"approximate": true
+}
+],
+[
+"chn_qinghai",
+"chn_sichuan",
+{
+"name": "Shu Plank Roads",
+"name_tr": "Şu Yolları",
 "approximate": true
 }
 ],
@@ -1790,6 +1880,24 @@
 {
 "name": "Mu Gia",
 "name_tr": "Mu Gia Geçidi",
+"approximate": true
+}
+],
+[
+"lao_laos",
+"vnm_gia_lai",
+{
+"name": "Hai Van",
+"name_tr": "Hay Van Geçidi",
+"approximate": true
+}
+],
+[
+"dza_algiers",
+"dza_oran",
+{
+"name": "Gorges of Zahrez",
+"name_tr": "Zahrez Geçidi",
 "approximate": true
 }
 ],
@@ -1839,11 +1947,20 @@
 }
 ],
 [
-"ita_lombardy",
-"ita_piedmont",
+"fra_dauphine",
+"fra_provence",
 {
-"name": "Sempione-Ossola",
-"name_tr": "Ossola Geçidi",
+"name": "Mt Cenis east",
+"name_tr": "Montgenèvre Geçidi",
+"approximate": true
+}
+],
+[
+"fra_provence",
+"ita_liguria",
+{
+"name": "Larche",
+"name_tr": "Larche Geçidi",
 "approximate": true
 }
 ],
@@ -1853,6 +1970,15 @@
 {
 "name": "Sandomierz Gap",
 "name_tr": "Sandomierz Geçidi",
+"approximate": true
+}
+],
+[
+"cze_moravia",
+"pol_silesia",
+{
+"name": "Moravian Gate",
+"name_tr": "Moravya Kapısı",
 "approximate": true
 }
 ],
@@ -3599,42 +3725,92 @@
 }
 ],
 "meta": {
-"passes_unmatched": [
-"Little St Bernard",
-"St Gotthard",
-"Splugen",
-"Trajan Gate",
-"Red Tower",
-"Pyhrn",
-"Vrata",
-"Kop",
-"Rokisy Roki",
-"Caspian Gates (Sirdara)",
-"Bolan",
-"Salang",
-"Khawak",
-"Shibar",
-"Baroghil",
-"Torugart",
-"Iron Gate (Derbent Uzbek)",
-"Hexi (Jade Gate)",
-"Shanhai Pass",
-"Jiayu Pass",
-"Zhuge Qinling (Baoxie)",
-"Shu Plank Roads",
-"Juyong Pass",
-"Gubeikou",
-"Yanmen",
-"Hakone",
-"Sekigahara",
-"Hai Van",
-"Tizi n'Tichka",
-"Tazzeka",
-"Gorges of Zahrez",
-"Mt Cenis east",
-"Larche",
-"Moravian Gate",
-"Bavarian Forest Cham"
+"passes_unmatched": [],
+"passes_dropped": [
+{
+"name": "Trajan Gate",
+"reason": "nearest border bgr_moesia / bgr_thrace_bg already carries the pass Shipka"
+},
+{
+"name": "Red Tower",
+"reason": "nearest border rou_transylvania / rou_wallachia already carries the pass Predeal"
+},
+{
+"name": "Pyhrn",
+"reason": "nearest border aut_austria / aut_styria already carries the pass Semmering"
+},
+{
+"name": "Rokisy Roki",
+"reason": "nearest border geo_georgia / rus_north_caucasus already carries the pass Dariel"
+},
+{
+"name": "Caspian Gates (Sirdara)",
+"reason": "no province border within 0.9 deg (nearest 1.05 deg: irn_isfahan / irn_jibal)"
+},
+{
+"name": "Bolan",
+"reason": "no province border within 0.9 deg (nearest 1.07 deg: afg_hilmand / pak_baluchistan)"
+},
+{
+"name": "Salang",
+"reason": "no province border within 0.9 deg (nearest 1.49 deg: afg_badakhshan / afg_hilmand)"
+},
+{
+"name": "Khawak",
+"reason": "no province border within 0.9 deg (nearest 1.54 deg: afg_badakhshan / tjk_tajikistan)"
+},
+{
+"name": "Torugart",
+"reason": "nearest border chn_xinjiang / kgz_kyrgyzstan already carries the pass Terek (Fergana-Kashgar)"
+},
+{
+"name": "Hexi (Jade Gate)",
+"reason": "no province border within 0.9 deg (nearest 1.24 deg: chn_inner_mongol / chn_qinghai)"
+},
+{
+"name": "Shanhai Pass",
+"reason": "no province border within 0.9 deg (nearest 1.38 deg: chn_inner_mongol / chn_jilin)"
+},
+{
+"name": "Zhuge Qinling (Baoxie)",
+"reason": "no province border within 0.9 deg (nearest 0.95 deg: chn_qinghai / chn_sichuan)"
+},
+{
+"name": "Juyong Pass",
+"reason": "no province border within 0.9 deg (nearest 1.50 deg: chn_inner_mongol / chn_jilin)"
+},
+{
+"name": "Gubeikou",
+"reason": "no province border within 0.9 deg (nearest 1.33 deg: chn_inner_mongol / chn_jilin)"
+},
+{
+"name": "Yanmen",
+"reason": "no province border within 0.9 deg (nearest 0.98 deg: chn_inner_mongol / chn_jilin)"
+},
+{
+"name": "Hakone",
+"reason": "no province border within 0.9 deg (nearest 1.56 deg: jpn_iwate / jpn_nagano)"
+},
+{
+"name": "Sekigahara",
+"reason": "nearest border jpn_iwate / jpn_nagano already carries the pass Usui"
+},
+{
+"name": "Tizi n'Tichka",
+"reason": "no province border within 0.9 deg (nearest 1.65 deg: mar_fez / mar_marrakesh)"
+},
+{
+"name": "Tazzeka",
+"reason": "no province border within 0.9 deg (nearest 1.58 deg: esp_andalusia / mar_fez)"
+},
+{
+"name": "Sempione-Ossola",
+"reason": "nearest border ita_lombardy / ita_piedmont already carries the pass St Gotthard"
+},
+{
+"name": "Bavarian Forest Cham",
+"reason": "nearest border cze_bohemia / deu_bavaria already carries the pass Bohemian Forest Gate"
+}
 ],
 "note": "classic 410-province map; see docs/MAP_DATA_SOURCES.md"
 }

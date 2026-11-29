@@ -18,6 +18,7 @@ from shapely.strtree import STRtree
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 from map600_common import *
 from map600_splits import SPLITS
+import map600_refine
 
 OUT = ROOT + '/data/map600/'
 
@@ -51,23 +52,6 @@ def make_pieces(units):
             pieces.append(dict(unit=u, geom=g, name=u['name'], name_tr=u['name_tr'], cx=c.x, cy=c.y, rx=r.x, ry=r.y,
                                area=km2(g), part=k))
     return pieces
-
-
-def voronoi_cut(geom, seeds):
-    """Split a polygon between seed points (lon/lat) with the Voronoi cells of the seeds."""
-    k = cos_lat(geom.centroid.y)
-    pts = MultiPoint([(x * k, y) for x, y in seeds])
-    env = Polygon([(-400, -100), (400, -100), (400, 100), (-400, 100)])
-    cells = list(voronoi_diagram(pts, envelope=env).geoms)
-    out = {}
-    for i, (x, y) in enumerate(seeds):
-        p = Point(x * k, y)
-        cell = min(cells, key=lambda c: 0 if c.contains(p) else c.distance(p))
-        cell_ll = Polygon([(cx / k, cy) for cx, cy in cell.exterior.coords])
-        part = geom.intersection(cell_ll)
-        if not part.is_empty:
-            out[i] = part
-    return out
 
 
 def assign_children(kids, pieces):
@@ -157,6 +141,11 @@ def main():
         if abs(tot - p['area']) > 0.01 * p['area'] + 50:
             print('WARN partition area mismatch', p['id'], int(p['area']), int(tot))
         parent_map[p['id']] = ids
+    children = map600_refine.refine_all(children, by_parent, classic['countries'], parent_map, used)
+    import map_names
+    map_names.apply_fixes(children, map_names.EXTENDED_NAME_FIX)
+    auto_ids = {c['id'] for c in children if c.get('refined') or c.get('name_auto')}
+    map_names.uniquify_labels(children, auto_ids, {a3: (c['name'], c['name_tr']) for a3, c in classic['countries'].items()})
     # pop share by area within parent
     sib = collections.defaultdict(float)
     for c in children:

@@ -2,6 +2,7 @@
 import math, os, re, unicodedata
 import numpy as np
 from shapely.geometry import Polygon, MultiPolygon, LineString, MultiLineString, GeometryCollection
+from shapely.ops import unary_union
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 NE = '/tmp/claude-0/ne/'
@@ -86,6 +87,27 @@ def kmeans(items, k, iters=40):
     return [[i for i in range(n) if lab[i] == j] for j in range(k) if (lab == j).any()]
 
 
+from shapely.geometry import Point, MultiPoint
+from shapely.ops import voronoi_diagram
+
+
+def voronoi_cut(geom, seeds):
+    """Split a polygon between seed points (lon/lat) with the Voronoi cells of the seeds."""
+    k = cos_lat(geom.centroid.y)
+    pts = MultiPoint([(x * k, y) for x, y in seeds])
+    env = Polygon([(-400, -100), (400, -100), (400, 100), (-400, 100)])
+    cells = list(voronoi_diagram(pts, envelope=env).geoms)
+    out = {}
+    for i, (x, y) in enumerate(seeds):
+        p = Point(x * k, y)
+        cell = min(cells, key=lambda c: 0 if c.contains(p) else c.distance(p))
+        cell_ll = Polygon([(cx / k, cy) for cx, cy in cell.exterior.coords])
+        part = geom.intersection(cell_ll)
+        if not part.is_empty:
+            out[i] = part
+    return out
+
+
 def snap_simplify(geoms, tol=0.035):
     """Same recipe as gen_map_step2: drop holes/slivers, snap to 0.0005 deg, coverage-simplify (shared borders stay
     identical), drop holes/slivers again. Input/Output: lists of shapely geometries."""
@@ -112,3 +134,15 @@ def snap_simplify(geoms, tol=0.035):
 def shared_border(ga, gb):
     """Border lines of ga that lie against gb (same recipe as step 2)."""
     return lines(ga.boundary.intersection(gb.buffer(0.02)))
+
+
+def wrapped_centroid(g):
+    """Centroid that is correct for geometries crossing the antimeridian (parts at -180..-170 and 170..180)."""
+    from shapely.affinity import translate
+    b = g.bounds
+    if b[2] - b[0] <= 340:
+        return g.centroid
+    parts = [translate(p, xoff=360) if p.centroid.x < 0 else p for p in polys(g)]
+    cen = unary_union(parts).centroid
+    x = cen.x - 360 if cen.x > 180 else cen.x
+    return Point(x, cen.y)

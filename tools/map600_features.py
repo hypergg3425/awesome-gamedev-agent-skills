@@ -71,28 +71,41 @@ def river_pairs(ids, geoms, pairs, rivers):
     return out
 
 
+PASS_TOL = 0.45         # deg: pass point to the shared border (strict match)
+PASS_TOL_RELAXED = 0.9  # deg: accepted when the pair is still free (large provinces, modern borders are not the historic frontier)
+
+
 def pass_pairs(ids, geoms, pairs):
-    """For every curated pass find the adjacent pair whose shared border is nearest to the pass point."""
+    """For every curated pass find the adjacent pair whose shared border is nearest to the pass point.
+    One pass per pair. Returns (passes, dropped); dropped = [{name, reason}] for passes that cannot be placed."""
     border = {}
     for i, j in pairs:
         sh = shared_border(geoms[i], geoms[j])
         if sh:
             border[(i, j)] = unary_union(sh)
-    out, miss = [], []
-    used = set()
+    out, dropped = [], []
+    used = {}
     for nm, nm_tr, lon, lat in PASSES:
         p = Point(lon, lat)
-        best = None
-        for (i, j), b in border.items():
-            d = b.distance(p)
-            if best is None or d < best[0]:
-                best = (d, i, j)
-        if best and best[0] <= 0.45 and (best[1], best[2]) not in used:
-            used.add((best[1], best[2]))
-            out.append([ids[best[1]], ids[best[2]], {'name': nm, 'name_tr': nm_tr, 'approximate': True}])
-        else:
-            miss.append(nm)
-    return out, miss
+        cand = sorted(((b.distance(p), i, j) for (i, j), b in border.items()))[:6]
+        placed = False
+        for tol in (PASS_TOL, PASS_TOL_RELAXED):
+            for d, i, j in cand:
+                if d <= tol and (i, j) not in used:
+                    used[(i, j)] = nm
+                    out.append([ids[i], ids[j], {'name': nm, 'name_tr': nm_tr, 'approximate': True}])
+                    placed = True
+                    break
+            if placed:
+                break
+        if not placed:
+            d, i, j = cand[0]
+            if d <= PASS_TOL_RELAXED:
+                reason = f'nearest border {ids[i]} / {ids[j]} already carries the pass {used[(i, j)]}'
+            else:
+                reason = f'no province border within {PASS_TOL_RELAXED} deg (nearest {d:.2f} deg: {ids[i]} / {ids[j]})'
+            dropped.append({'name': nm, 'reason': reason})
+    return out, dropped
 
 
 def nearest_province(geoms, tree, lon, lat, maxd=0.8):

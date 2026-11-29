@@ -1,7 +1,7 @@
 [
 {
 "name": "Arctic Ocean",
-"name_tr": "Kuzey Buz Denizi",
+"name_tr": "Arktik Okyanusu",
 "pos": [
 -1626.9,
 -1065.8
@@ -340,8 +340,48 @@
 "size": 10.16
 },
 {
+"name": "Beaufort Sea",
+"name_tr": "Beaufort Denizi",
+"pos": [
+-1335.5,
+-887.6
+],
+"rank": 4,
+"size": 10.62
+},
+{
+"name": "Hudson Bay",
+"name_tr": "Hudson Körfezi",
+"pos": [
+-865.3,
+-681.5
+],
+"rank": 4,
+"size": 11.08
+},
+{
+"name": "Baffin Bay",
+"name_tr": "Baffin Körfezi",
+"pos": [
+-661.0,
+-901.7
+],
+"rank": 4,
+"size": 11.32
+},
+{
+"name": "Gulf of Alaska",
+"name_tr": "Alaska Körfezi",
+"pos": [
+-1488.4,
+-657.6
+],
+"rank": 4,
+"size": 7.94
+},
+{
 "name": "Sea of Okhotsk",
-"name_tr": "Okhotsk Denizi",
+"name_tr": "Ohotsk Denizi",
 "pos": [
 1495.1,
 -585.3
@@ -351,7 +391,7 @@
 },
 {
 "name": "Celebes Sea",
-"name_tr": "Selebes Denizi",
+"name_tr": "Celebes Denizi",
 "pos": [
 1228.2,
 -36.7
@@ -368,6 +408,16 @@
 ],
 "rank": 4,
 "size": 5.18
+},
+{
+"name": "Greenland Sea",
+"name_tr": "Grönland Denizi",
+"pos": [
+-119.2,
+-956.1
+],
+"rank": 4,
+"size": 19.44
 },
 {
 "name": "Banda Sea",
@@ -410,6 +460,16 @@
 "size": 7.16
 },
 {
+"name": "Chukchi Sea",
+"name_tr": "Çukçi Denizi",
+"pos": [
+-1695.2,
+-826.1
+],
+"rank": 4,
+"size": 8.54
+},
+{
 "name": "Arafura Sea",
 "name_tr": "Arafura Denizi",
 "pos": [
@@ -438,6 +498,36 @@
 ],
 "rank": 4,
 "size": 4.96
+},
+{
+"name": "Kara Sea",
+"name_tr": "Kara Denizi",
+"pos": [
+730.2,
+-986.2
+],
+"rank": 4,
+"size": 16.6
+},
+{
+"name": "Laptev Sea",
+"name_tr": "Laptev Denizi",
+"pos": [
+1314.3,
+-931.7
+],
+"rank": 4,
+"size": 12.08
+},
+{
+"name": "Great Australian Bight",
+"name_tr": "Büyük Avustralya Körfezi",
+"pos": [
+1307.0,
+366.5
+],
+"rank": 4,
+"size": 11.17
 },
 {
 "name": "Gulf of Aden",
@@ -470,6 +560,16 @@
 "size": 4.79
 },
 {
+"name": "White Sea",
+"name_tr": "Beyazdeniz",
+"pos": [
+426.2,
+-805.5
+],
+"rank": 4,
+"size": 4.29
+},
+{
 "name": "Sea of Azov",
 "name_tr": "Azak Denizi",
 "pos": [
@@ -478,6 +578,26 @@
 ],
 "rank": 5,
 "size": 2.09
+},
+{
+"name": "Gulf of Carpentaria",
+"name_tr": "Carpentaria Körfezi",
+"pos": [
+1392.8,
+144.5
+],
+"rank": 4,
+"size": 4.94
+},
+{
+"name": "Gulf of California",
+"name_tr": "California Körfezi",
+"pos": [
+-1089.0,
+-249.7
+],
+"rank": 4,
+"size": 3.96
 },
 {
 "name": "Gulf of Finland",
@@ -491,7 +611,7 @@
 },
 {
 "name": "Gulf of Bothnia",
-"name_tr": "Botna Körfezi",
+"name_tr": "Botni Körfezi",
 "pos": [
 195.8,
 -714.0
@@ -540,6 +660,16 @@
 "size": 2.08
 },
 {
+"name": "Balearic Sea",
+"name_tr": "Balear Denizi",
+"pos": [
+16.2,
+-423.7
+],
+"rank": 4,
+"size": 2.89
+},
+{
 "name": "Bohai Sea",
 "name_tr": "Bohai Denizi",
 "pos": [
@@ -548,6 +678,26 @@
 ],
 "rank": 4,
 "size": 2.85
+},
+{
+"name": "Bering Sea",
+"name_tr": "Bering Denizi",
+"pos": [
+-1755.0,
+-637.4
+],
+"rank": 4,
+"size": 14.13
+},
+{
+"name": "East Siberian Sea",
+"name_tr": "Doğu Sibirya Denizi",
+"pos": [
+1539.4,
+-925.7
+],
+"rank": 5,
+"size": 13.12
 },
 {
 "name": "Skagerrak",
