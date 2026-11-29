@@ -76,7 +76,9 @@ static func touch_min(window: Window = null) -> float:
 	if not is_touch_device() or window == null:
 		return 44.0
 	var win := Vector2(window.size)
-	return clampf(MIN_TOUCH_DP * (dpi() / 160.0) / target_scale(win), 44.0, 72.0)
+	# on very short windows (landscape phones, ~360 virtual px) a 72 px button would leave no room for the map: cap by height
+	var cap := clampf(virtual_size(window).y * 0.14, 44.0, 72.0)
+	return clampf(MIN_TOUCH_DP * (dpi() / 160.0) / target_scale(win), 44.0, cap)
 
 ## Usable width of a side panel (province panel, sheets) for a given available width.
 static func panel_width(avail_w: float, want: float, min_w: float = 320.0) -> float:

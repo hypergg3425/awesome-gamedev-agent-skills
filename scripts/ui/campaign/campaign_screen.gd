@@ -179,11 +179,11 @@ func _fill_mode_strip() -> void:
 		var name := Loc.t("MODE_" + mm.to_upper())
 		var b: Button
 		if _mode_compact:
-			b = UI.icon_button("mode_" + mm, func() -> void: set_map_mode(mm), name, _tb(), sel)
+			b = UI.icon_button("mode_" + mm, func() -> void: set_map_mode(mm), name, float(layout.get("tb", _tb())), sel)
 		else:
 			b = UI.button(name, func() -> void: set_map_mode(mm), sel, "mode_" + mm)
 			b.tooltip_text = name
-			b.custom_minimum_size = Vector2(CampaignLayout.MODE_BTN_W, _tb())
+			b.custom_minimum_size = Vector2(CampaignLayout.MODE_BTN_W, float(layout.get("tb", _tb())))
 			b.add_theme_font_size_override("font_size", UI.fs(12))
 			b.add_theme_constant_override("icon_max_width", 20)
 			b.add_theme_constant_override("h_separation", 4)

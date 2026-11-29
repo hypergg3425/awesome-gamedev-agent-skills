@@ -54,6 +54,8 @@ func _init(p_screen: CampaignScreen = null) -> void:
 	_step_lbl.size_flags_horizontal = Control.SIZE_EXPAND_FILL
 	top.add_child(_step_lbl)
 	top.add_child(UI.button(Loc.t("TUT_SKIP"), func() -> void: finish(true), "Tab"))
+	_top = top
+	_vbox = v
 	v.add_child(top)
 	_title = UI.label("", "Sub")
 	_title.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
@@ -153,6 +155,10 @@ func _condition_met(cond: String) -> bool:
 
 ## Compact (phone) variant: smaller type, Skip inline with the step counter, shorter buttons.
 func _apply_density(compact: bool) -> void:
+	# phones: the Next button joins the step counter row (a short landscape screen has no room for a fifth row)
+	var want: Node = _top if compact else _vbox
+	if _next.get_parent() != want:
+		_next.reparent(want)
 	_body.theme_type_variation = "Tiny" if compact else "Small"
 	_title.theme_type_variation = "Small" if compact else "Sub"
 	_next.custom_minimum_size = Vector2(0, 44 if compact else 48)
@@ -217,6 +223,8 @@ static func choose_rect(card: Vector2, area: Rect2, focus: Rect2, avoid: Array) 
 		y -= step
 	return best
 
+var _top: HBoxContainer
+var _vbox: VBoxContainer
 var _sig := ""
 var _target := Rect2()
 
@@ -235,8 +243,11 @@ func _place() -> void:
 		if fr.size.x > 0.0 and fr.get_center().x > area.get_center().x:
 			w = clampf(fr.position.x - area.position.x - 16.0, 300.0, w)
 	custom_minimum_size = Vector2(w, 0)
+	# wrapped labels report their height for the width they have *now*: give them the card's text width up front
+	for lb: Label in [_title, _body, _hint]:
+		lb.custom_minimum_size = Vector2(maxf(w - 48.0, 120.0), 0)
 	size = Vector2(w, 10)
-	var h := minf(size.y, area.size.y)
+	var h := minf(maxf(size.y, get_combined_minimum_size().y), area.size.y)
 	var focus := _focus_rect(str(STEPS[step]["focus"]))
 	var avoid := _avoid_rects()
 	var sig := "%s|%s|%s|%s|%s" % [step, str(focus), str(area), str(Vector2(w, h)), str(avoid)]

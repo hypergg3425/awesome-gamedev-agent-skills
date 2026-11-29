@@ -12,6 +12,7 @@ var owners: Dictionary = {}          # province id -> country tag (explicit, edi
 var brush := ""
 var selected_province := ""
 var mapview: MapView
+var gestures: GestureLayer
 var cmap: CampaignMap
 var preview_state: Dictionary = {}
 var side: VBoxContainer
@@ -29,7 +30,9 @@ func _ready() -> void:
 	mapview.setup(Defs.load_geometry(), Defs.map_meta)
 	cmap = CampaignMap.new()
 	cmap.attach(mapview, Defs.load_geometry())
-	mapview.province_tapped.connect(_on_province)
+	gestures = GestureLayer.attach(mapview, self)   # pan / pinch / long-press, same input layer as the campaign map
+	gestures.province_tapped.connect(_on_province)
+	gestures.long_pressed.connect(_on_long_press)
 	_build_ui()
 	_refresh_map()
 	await get_tree().process_frame
@@ -63,8 +66,13 @@ func _build_ui() -> void:
 	var bh := HBoxContainer.new()
 	bar.add_child(bh)
 	bh.add_child(UI.icon_button("back", func() -> void: on_back_requested(), Loc.t("UI_BACK"), 52.0))
-	bh.add_child(UI.label(Loc.t("MENU_EDITOR"), "Heading"))
+	var title := UI.label(Loc.t("MENU_EDITOR"), "Heading")
+	title.clip_text = true
+	title.text_overrun_behavior = TextServer.OVERRUN_TRIM_ELLIPSIS
+	bh.add_child(title)
 	status = UI.label("", "Small")
+	status.clip_text = true
+	status.text_overrun_behavior = TextServer.OVERRUN_TRIM_ELLIPSIS
 	status.size_flags_horizontal = Control.SIZE_EXPAND_FILL
 	status.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
 	bh.add_child(status)
@@ -407,6 +415,14 @@ func _on_province(pid: String) -> void:
 		# quick paint: tapping assigns immediately while the Map tab is open
 		_assign(pid, brush)
 	cmap.select(pid)
+	sheet.refresh()
+
+## Long press: inspect the province without painting it (name, current owner) in the status line.
+func _on_long_press(_kind: String, pid: String, _pos: Vector2) -> void:
+	selected_province = pid
+	cmap.select(pid)
+	var owner_tag: String = str(owners.get(pid, ""))
+	_set_status("%s: %s" % [Defs.province_name(pid), owner_tag if owner_tag != "" else Loc.t("ED_UNOWNED")])
 	sheet.refresh()
 
 func _assign(pid: String, tag: String, refresh: bool = true) -> void:

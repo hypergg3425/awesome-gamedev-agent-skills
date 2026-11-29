@@ -7,6 +7,8 @@ pat = re.compile(r'"([A-Z][A-Z0-9]*(?:_[A-Z0-9]+)+)"')
 skip_prefix = ('res://',)
 for f in glob.glob(ROOT + '/scripts/**/*.gd', recursive=True):
     src = open(f, encoding='utf-8').read()
+    # environment variable names and similar non-localisation constants look like keys but are not
+    src = re.sub(r'(?:get_environment|has_feature|get_setting|get_meta|is_action_pressed)\(\s*"[A-Z0-9_]+"', '', src)
     for m in pat.finditer(src):
         keys.add(m.group(1))
 # concatenated families: "PREFIX_" + something

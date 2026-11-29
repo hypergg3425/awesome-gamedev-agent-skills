@@ -1895,6 +1895,10 @@
 "en": "Unclaimed (becomes tribal land)",
 "tr": "Sahipsiz (kabile toprağı olur)"
 },
+"ED_UNOWNED": {
+"en": "unowned",
+"tr": "sahipsiz"
+},
 "ED_VALIDATE": {
 "en": "Validate",
 "tr": "Doğrula"

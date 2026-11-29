@@ -10,6 +10,8 @@ const MODE_COLUMNS := 5
 const MODE_COLUMNS_MAX := 8
 const MODE_BTN_W := 146.0
 const LEGEND_W := 190.0
+const SHORT_H := 420.0
+const SHORT_TB := 56.0
 
 ## Width of one map-mode button: icon + name on roomy screens, icon only (touch size) on phones.
 static func mode_button_width(btn: float, compact: bool) -> float:
@@ -20,11 +22,18 @@ static func compute(vs: Vector2, ins: Dictionary, banner: float, tool_count: int
 	var a := Rect2(float(ins["left"]), float(ins["top"]), vs.x - float(ins["left"]) - float(ins["right"]),
 			vs.y - float(ins["top"]) - float(ins["bottom"]) - banner)
 	var compact := Layout.compact(vs)
+	if vs.y < SHORT_H:
+		tb = minf(tb, SHORT_TB)   # landscape phones: chrome must leave room for the map
 	var hud_h := tb + 10.0
 	var hud := Rect2(a.position, Vector2(a.size.x, hud_h))
 	var btn := tb + (0.0 if compact else 4.0)
+	var end_w := clampf(a.size.x * 0.2, 150.0, 230.0)
+	if compact and vs.y < SHORT_H:
+		# a horizontal toolbar must end before the End-turn button: shrink the buttons (never below 44) to fit
+		var room := a.size.x - 2.0 * MARGIN - end_w - MARGIN
+		btn = clampf((room + GAP) / float(maxi(tool_count, 1)) - GAP, 44.0, btn)
 	var tool_need := float(tool_count) * (btn + GAP)
-	var end_size := Vector2(clampf(a.size.x * 0.2, 150.0, 230.0), btn + 6.0)
+	var end_size := Vector2(end_w, btn + 6.0)
 	var end := Rect2(a.end - end_size - Vector2(MARGIN, MARGIN), end_size)
 	var free_h := end.position.y - hud.end.y - 2.0 * MARGIN
 	var vertical := (tool_need <= free_h) and not compact
@@ -34,6 +43,8 @@ static func compute(vs: Vector2, ins: Dictionary, banner: float, tool_count: int
 	# right-hand province panel
 	var pw := Layout.panel_width(a.size.x * 0.34, 400.0, 300.0)
 	var pbottom := end.position.y - MARGIN
+	if not vertical:
+		pbottom = minf(pbottom, tool_pos.y - MARGIN)
 	var province := Rect2(a.end.x - pw - MARGIN, hud.end.y + MARGIN, pw, maxf(120.0, pbottom - hud.end.y - MARGIN))
 	# sheets
 	var sx := toolbar.end.x + MARGIN if vertical else a.position.x + MARGIN
