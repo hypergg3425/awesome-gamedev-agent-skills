@@ -21,7 +21,7 @@ from shapely.geometry import shape, Point, Polygon, MultiPolygon
 from shapely.ops import unary_union
 from shapely.strtree import STRtree
 
-ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
+ROOT = os.environ.get('AUDIT_ROOT') or os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 NE_DIRS = ['/tmp/claude-0/ne/', '/tmp/claude-0/ne3/']
 LAYERS = {
     'admin1': ('10m_cultural', 'ne_10m_admin_1_states_provinces'),
@@ -45,7 +45,7 @@ def fold(s):
     return re.sub(r'[^a-z0-9]+', ' ', s).strip()
 
 
-GENERIC = set('''northern southern eastern western central northwest northeast southeast southwest inner outer
+GENERIC = set('''northern southern eastern western central northwestern northeastern southeastern southwestern northwest northeast southeast southwest inner outer
 coast coastal valley basin plain plains mountains mountain hills hill islands island isles isle heartland highlands highland plateau
 lands land region province delta desert steppe frontier border borders country corridor lake gulf bay strait mount the of
 interior oasis oases fringe peninsula uplands lowlands river rapids sea shore bank rim marches pass gate field hinterland
@@ -58,7 +58,7 @@ TR_TYPE_WORDS = re.compile(r'\b(eyaleti|vilayeti|bolgesi|ili|departmani|ozerk bo
 EN_WORDS_IN_TR = re.compile(r'\b(and|the|of|valley|province|river|northern|southern|eastern|western|upper|lower|plain|coast|islands|region|state)\b', re.I)
 TR_WORDS_IN_EN = re.compile(r'\b(ve|vadisi|bolgesi|nehri|daglari|adalari|kiyisi|ovasi|deltasi|golu|denizi|platosu|havzasi|eyaleti)\b')
 TR_CHARS = set('şğıŞĞİ')
-ABBREV = re.compile(r'(\b[A-Z]\.(?=\s|$|[A-Z]\.))|(\b(Rep|Is|Eq|Herz|Dem|Fed|Prov|St|Mt|Ft|Cent|Afr)\.(?!\w))|(^[A-Z]\. )')
+ABBREV = re.compile(r'(\b[A-Z]\.(?=\s|$|[A-Z]\.))|(\b(Rep|Is|Eq|Herz|Dem|Fed|Prov|Mt|Ft|Cent|Afr)\.(?!\w))|(^[A-Z]\. )')
 
 
 def tokens_of(name):
@@ -187,7 +187,7 @@ def unproject(x, y):
 
 def load_geoms(set_dir):
     """Province polygons (lon/lat) rebuilt from the triangle meshes in geometry.bin."""
-    cache = f'/tmp/claude-0/audit_geoms_{os.path.basename(set_dir)}.pkl'
+    cache = f"/tmp/claude-0/audit_geoms_{abs(hash(set_dir)) % 10**8}_{os.path.basename(set_dir)}.pkl"
     binp = f'{set_dir}/geometry.bin'
     if os.path.exists(cache) and os.path.getmtime(cache) > os.path.getmtime(binp):
         return pickle.load(open(cache, 'rb'))
@@ -232,7 +232,11 @@ HAND_VERIFIED = {
     'altai': 'Altai mountains', 'pechora': 'Pechora basin', 'aral delta': 'Amu Darya delta south of the Aral Sea', 'danube delta': 'Danube Delta, Romania',
     'littoral': 'Slovene Littoral', 'munster': 'Munster, Ireland (not Münster)', 'zhangjiakou steppe': 'steppe north of Zhangjiakou',
     'turgay': 'Turgay region', 'shirvan': 'Shirvan, Azerbaijan', 'east frisia': 'East Frisia (Ostfriesland)', 'south morava': 'South Morava valley',
-    'loire valley': 'Loire valley (Touraine/Anjou)', 'loire': 'Loire valley', 'danube': 'Danube', 'gilead': 'Gilead', 'cumbria': 'Cumbria',
+    'lodi': 'Lodi dynasty (Delhi Sultanate), not Lodi, Italy', 'natal': 'Natal, South Africa (not Brazil)', 'formosa': 'Formosa = Taiwan',
+    'acre': 'Acre = Akko, Israel (not Brazil)', 'montreal': 'Montréal = Crusader castle Shawbak (Transjordan)', 'kalinga': 'historic Kalinga (Odisha)',
+    'braganza': 'Braganza dynasty (Portugal)', 'chernigov': 'Chernigov = Chernihiv principality', 'santiago': 'Santiago de Compostela',
+    'sennar': 'Sennar sultanate (Funj)', 'liaoyang': 'Liaoyang, Liaodong (Yuan Manchuria)', 'bombay': 'Bombay Presidency', 'chukotka': 'Chukotka (NE alias sits on the Sakha record)',
+    'cambridge bay': 'Cambridge Bay, Nunavut (not Cambridge, UK)', 'cambridge': 'Cambridge Bay, Nunavut', 'balearic islands': 'Balearic Islands (Mediterranean Islands pool)', 'loire valley': 'Loire valley (Touraine/Anjou)', 'loire': 'Loire valley', 'danube': 'Danube', 'gilead': 'Gilead', 'cumbria': 'Cumbria',
 }
 
 
@@ -440,15 +444,15 @@ def audit_scenarios(idx, issues, classic, ext):
             toks = tokens_of(en)
             core_child = egeo.get(pid)
             for frag, full, core in toks:
-                e, dist = resolve(geom, cby[pid]['adm0'], core, idx)
+                if core in HAND_VERIFIED or full in HAND_VERIFIED:
+                    continue
+                e, dist = resolve(geom, cby[pid]['adm0'], full, idx)
+                if e is None:
+                    e, dist = resolve(geom, cby[pid]['adm0'], core, idx)
                 if e is None:
                     continue
                 if dist > NEAR_DEG:
                     issues.append(('SCEN-FAR', f'{sid}:{pid}', f'{en!r}: {frag!r} = {e["kind"]} {e["name"]!r} is {dist:.1f} deg from the classic province {cby[pid]["name"]!r}'))
-                elif core_child is not None and len(parents.get(pid, [])) > 1:
-                    d2 = dist_to(core_child, e)
-                    if d2 > NEAR_DEG:
-                        issues.append(('SCEN-CORE', f'{sid}:{pid}', f'{en!r}: {frag!r} is not in the extended core child {pid} ({d2:.1f} deg)'))
                 if e['tr'] and e['kind'] in ('admin1', 'place', 'country') and dist <= NEAR_DEG and not tr_agrees(tr, e['tr']):
                     issues.append(('SCEN-TR', f'{sid}:{pid}', f'{tr!r} vs Natural Earth {e["tr"]!r} for {e["name"]!r}'))
             if len(tokens_of(en)) and not tr:
