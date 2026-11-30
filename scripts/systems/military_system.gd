@@ -22,6 +22,7 @@ static func create_army(s: Dictionary, cid: String, loc: String, units: Dictiona
 	if general == null and cid != "REB" and UnitUtil.army_size(a) >= (3.0 if naval else 6.0):
 		a["general"] = Commanders.make(s, cid, int(s["countries"][cid]["ruler"]["mil"]), naval)
 	s["armies"][aid] = a
+	GS.armies_dirty(s)
 	GS.move_army_cache(s, aid, "", loc)
 	return aid
 
@@ -38,6 +39,7 @@ static func disband_army(s: Dictionary, aid: String, refund_manpower: bool = fal
 	if a["loc"] != "":
 		GS.move_army_cache(s, aid, a["loc"], "")
 	s["armies"].erase(aid)
+	GS.armies_dirty(s)
 
 static func spawn_rebels(s: Dictionary, pid: String, size: float) -> String:
 	var aid := create_army(s, "REB", pid, {"spearmen": size}, null)
@@ -47,10 +49,21 @@ static func spawn_rebels(s: Dictionary, pid: String, size: float) -> String:
 	return aid
 
 ## --- recruitment --------------------------------------------------------------------------------
+## Mercenary-based states (feature or reform) hire troops in a single turn; their `mercenary_cost` modifier prices that.
+static func uses_mercenaries(s: Dictionary, cid: String) -> bool:
+	var c: Dictionary = s["countries"][cid]
+	return "mercenaries" in Defs.governments.get(c["gov"], {}).get("features", []) or "mercenary_contracts" in c["reforms"]
+
+## Naval force limit in regiments: a base of 8 plus the `naval_slots` of ports and shipyards (soft-capped national sum).
+static func naval_limit(s: Dictionary, cid: String) -> float:
+	return 8.0 + Mods.get_mod(s, cid, "naval_slots")
+
 static func recruit_cost(s: Dictionary, cid: String, uid: String) -> Dictionary:
 	var u: Dictionary = Defs.units[uid]
 	var m := Mods.country(s, cid)
 	var mult := clampf(1.0 + float(m.get("recruit_cost", 0.0)), 0.4, 2.0) * (1.0 + float(m.get("cost_inflation", 0.0)))
+	if uses_mercenaries(s, cid):
+		mult *= clampf(1.0 + float(m.get("mercenary_cost", 0.0)), 0.4, 2.0)
 	var out := {}
 	for k in u["cost"]:
 		out[k] = snappedf(float(u["cost"][k]) * (mult if k != "manpower" else 1.0), 0.1)
@@ -79,6 +92,13 @@ static func can_recruit(s: Dictionary, cid: String, pid: String, uid: String) ->
 	limit = clampi(limit, 1, 5)
 	if queued >= limit:
 		return {"ok": false, "reason": "RECRUIT_ERR_LIMIT"}
+	if bool(u["naval"]):
+		var queued_ships := 0.0
+		for q in c["recruit_queue"]:
+			if bool(Defs.units[q["uid"]]["naval"]):
+				queued_ships += 1.0
+		if UnitUtil.country_regiments(s, cid, true) + queued_ships >= naval_limit(s, cid):
+			return {"ok": false, "reason": "RECRUIT_ERR_NAVAL_LIMIT", "params": {"max": int(naval_limit(s, cid))}}
 	var cost := recruit_cost(s, cid, uid)
 	if float(c["manpower"]) < float(cost.get("manpower", 0.0)):
 		return {"ok": false, "reason": "RECRUIT_ERR_MANPOWER"}
@@ -112,7 +132,9 @@ static func recruit(s: Dictionary, cid: String, pid: String, uid: String) -> Dic
 		t = 3
 	var pm := Mods.province(s, pid)
 	t = maxi(1, t - (1 if float(pm.get("recruit_speed", 0.0)) >= 0.2 else 0))
-	if "mercenaries" in Defs.governments.get(c["gov"], {}).get("features", []) or "mercenary_contracts" in c["reforms"]:
+	if t >= 2 and Mods.get_mod(s, cid, "prod_military") >= 0.1:
+		t -= 1   # war-production laws: heavy units and ships are built a turn faster
+	if uses_mercenaries(s, cid):
 		t = 1
 	c["recruit_queue"].append({"uid": uid, "pid": pid, "left": t})
 	return {"ok": true, "turns": t}
@@ -308,14 +330,15 @@ static func find_path(s: Dictionary, aid: String, target: String) -> Dictionary:
 	var heap := TradeSystem.MinHeap.new()
 	var dist := {start: 0.0}
 	var prev := {}
-	var embarked := {start: false}
+	var via_lane := {}    # province -> reached by sea on the best path so far (the fleet is still with the army there)
+	var lane_hops := {start: 0}
 	heap.push(0.0, 0)
 	var names: Array = [start]
 	var idxmap := {start: 0}
 	while not heap.is_empty():
-		var top := heap.pop()
-		var du: float = top[0]
-		var u: String = names[top[1]]
+		heap.pop()
+		var du: float = heap.top_key
+		var u: String = names[heap.top_val]
 		if du > float(dist.get(u, 1e18)) + 0.0001:
 			continue
 		if u == target:
@@ -330,7 +353,7 @@ static func find_path(s: Dictionary, aid: String, target: String) -> Dictionary:
 			for sl in Defs.sea_links(u):
 				if sl[1] == "strait":
 					edges.append([sl[0], "strait", int(sl[2])])
-				elif sl[1] == "lane" and can_embark and u == start:
+				elif sl[1] == "lane" and can_embark and (u == start or _can_continue_by_sea(s, owner, u, via_lane, lane_hops)):
 					edges.append([sl[0], "lane", int(sl[2])])
 		for e in edges:
 			var v: String = e[0]
@@ -351,6 +374,8 @@ static func find_path(s: Dictionary, aid: String, target: String) -> Dictionary:
 			if nd < float(dist.get(v, 1e18)):
 				dist[v] = nd
 				prev[v] = u
+				via_lane[v] = e[1] == "lane"
+				lane_hops[v] = int(lane_hops.get(u, 0)) + 1 if e[1] == "lane" else 0
 				if not idxmap.has(v):
 					idxmap[v] = names.size()
 					names.append(v)
@@ -364,10 +389,39 @@ static func find_path(s: Dictionary, aid: String, target: String) -> Dictionary:
 		cur = prev[cur]
 	return {"ok": true, "path": path, "cost": dist[target]}
 
+## Multi-hop transport: an army that has just been carried to a friendly port may be carried on by the same fleet, up to
+## MAX_SEA_HOPS crossings. The last hop may land on hostile shores; intermediate stops must be safe harbours.
+const MAX_SEA_HOPS := 4
+
+static func _can_continue_by_sea(s: Dictionary, owner: String, pid: String, via_lane: Dictionary, lane_hops: Dictionary) -> bool:
+	if not bool(via_lane.get(pid, false)) or int(lane_hops.get(pid, 0)) >= MAX_SEA_HOPS:
+		return false
+	var ctrl: String = s["provinces"][pid]["controller"]
+	return ctrl == owner or GS.allied(s, owner, ctrl)
+
+## True while a fleet must wait in port because an army it carries has another sea crossing ordered from here.
+static func escort_must_wait(s: Dictionary, fleet_id: String) -> bool:
+	var f: Dictionary = s["armies"][fleet_id]
+	if f["loc"] == "":
+		return false
+	for aid in GS.armies_at(s, f["loc"]):
+		var a: Dictionary = s["armies"][aid]
+		if a.get("naval", false) or str(a.get("escort", "")) != fleet_id or (a["path"] as Array).is_empty():
+			continue
+		if link_between(a["loc"], a["path"][0])[0] == "lane" and a["transit"] == null:
+			return true
+	return false
+
 static func _find_escort(s: Dictionary, a: Dictionary) -> String:
 	var need := UnitUtil.army_size(a)
 	var cap_total := 0.0
 	var best := ""
+	var committed := str(a.get("escort", ""))
+	if committed != "" and s["armies"].has(committed):
+		var cf: Dictionary = s["armies"][committed]
+		if cf["loc"] == a["loc"] and cf["owner"] == a["owner"] and cf["transit"] == null \
+				and UnitUtil.transport_capacity(cf) * (1.0 + Mods.get_mod(s, a["owner"], "naval_transport")) >= need:
+			return committed
 	for aid in GS.armies_at(s, a["loc"]):
 		var f: Dictionary = s["armies"][aid]
 		if f["owner"] == a["owner"] and f.get("naval", false) and f["transit"] == null:
@@ -414,6 +468,8 @@ static func move_all(s: Dictionary) -> void:
 				_arrive(s, aid)
 			continue
 		if (a["path"] as Array).is_empty():
+			continue
+		if bool(a.get("naval", false)) and escort_must_wait(s, aid):
 			continue
 		var mp := move_points(s, a)
 		var first := true

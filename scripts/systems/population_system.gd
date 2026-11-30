@@ -16,36 +16,55 @@ static func pop_cap(s: Dictionary, pid: String) -> float:
 	var cap := float(p["cap"]) * (1.0 + float(m.get("food", 0.0)) * 0.8 + float(pm.get("pop_cap", 0.0)) + float(p["dev"]) * 0.02)
 	return cap
 
+const CLASS_WEIGHT := {"nobility": 8.0, "clergy": 5.0, "merchants": 5.0, "military": 4.0, "artisans": 2.0, "peasants": 0.7}
+
+## Country-wide inputs of the unrest target (identical for every province of the owner). `unrest_target` computes them on demand;
+## the population turn passes one cached copy per owner.
+static func unrest_base(s: Dictionary, owner: String) -> Dictionary:
+	var c: Dictionary = s["countries"].get(owner, {})
+	if c.is_empty():
+		return {}
+	var m := Mods.country(s, owner)
+	var hunger := (1.0 - float(c.get("food_ratio", 1.0))) * 60.0
+	var sat := {}
+	for cls in Const.CLASSES:
+		sat[cls] = 50.0 - float(c["classes"][cls]["sat"])
+	return {"c": c, "m": m, "tax": (float(c["tax_rate"]) - 0.25) * 150.0, "stab": (50.0 - float(c["stability"])) * 0.35,
+		"over": float(EconomySystem.admin_capacity(s, owner)["overextension"]) * 30.0,
+		"rel_mult": 6.0 * (1.0 + float(m.get("unrest_minority", 0.0)) * 5.0) * clampf(1.0 - float(m.get("religion_unity", 0.0)), 0.3, 1.0),
+		"hunger": hunger, "war": float(c.get("war_exhaustion", 0.0)) * 0.3, "sat": sat, "gov": float(m.get("unrest", 0.0)) * 100.0}
+
 ## Target unrest of a province and the breakdown (for the UI).
-static func unrest_target(s: Dictionary, pid: String) -> Dictionary:
+static func unrest_target(s: Dictionary, pid: String, base: Dictionary = {}) -> Dictionary:
 	var p: Dictionary = s["provinces"][pid]
 	var owner: String = p["owner"]
-	var c: Dictionary = s["countries"].get(owner, {})
 	var parts := {}
-	if c.is_empty():
-		return {"total": 0.0, "parts": parts}
-	var m := Mods.country(s, owner)
+	if base.is_empty():
+		base = unrest_base(s, owner)
+		if base.is_empty():
+			return {"total": 0.0, "parts": parts}
+	var c: Dictionary = base["c"]
 	var pm := Mods.province(s, pid)
-	parts["UNREST_TAX"] = (float(c["tax_rate"]) - 0.25) * 150.0
-	parts["UNREST_STABILITY"] = (50.0 - float(c["stability"])) * 0.35
-	var over := float(EconomySystem.admin_capacity(s, owner)["overextension"])
-	parts["UNREST_OVEREXT"] = over * 30.0
+	parts["UNREST_TAX"] = base["tax"]
+	parts["UNREST_STABILITY"] = base["stab"]
+	parts["UNREST_OVEREXT"] = base["over"]
 	if p["culture"] != c["culture"]:
 		parts["UNREST_CULTURE"] = 8.0
 	if p["religion"] != c["religion"]:
-		parts["UNREST_RELIGION"] = 6.0 * (1.0 + float(m.get("unrest_minority", 0.0)) * 5.0) * clampf(1.0 - float(m.get("religion_unity", 0.0)), 0.3, 1.0)
+		parts["UNREST_RELIGION"] = base["rel_mult"]
 	var conq := int(s["turn"]) - int(p.get("conquered_turn", -999))
 	if conq < 24:
 		parts["UNREST_CONQUEST"] = 10.0 * (1.0 - float(conq) / 24.0)
-	var hunger := (1.0 - float(c.get("food_ratio", 1.0))) * 60.0
-	if hunger > 0.0:
-		parts["UNREST_HUNGER"] = hunger
-	parts["UNREST_WAR"] = float(c.get("war_exhaustion", 0.0)) * 0.3
+	if float(base["hunger"]) > 0.0:
+		parts["UNREST_HUNGER"] = base["hunger"]
+	parts["UNREST_WAR"] = base["war"]
 	var cs := 0.0
 	var wsum := 0.0
+	var pcl: Dictionary = p["classes"]
+	var sat: Dictionary = base["sat"]
 	for cls in Const.CLASSES:
-		var pw := float(p["classes"].get(cls, 0.0)) * _class_weight(cls)
-		cs += pw * (50.0 - float(c["classes"][cls]["sat"]))
+		var pw := float(pcl.get(cls, 0.0)) * float(CLASS_WEIGHT.get(cls, 1.0))
+		cs += pw * float(sat[cls])
 		wsum += pw
 	parts["UNREST_CLASSES"] = cs / maxf(wsum, 0.001) * 0.45
 	parts["UNREST_BUILDINGS"] = -float(pm.get("stability_local", 0.0)) * 2.0 - float(pm.get("happiness_local", 0.0)) * 1.5
@@ -58,7 +77,7 @@ static func unrest_target(s: Dictionary, pid: String) -> Dictionary:
 		if a["owner"] == owner and not a.get("naval", false):
 			garrison += UnitUtil.army_size(a)
 	parts["UNREST_GARRISON"] = -minf(garrison * 1.6, 8.0)
-	parts["UNREST_GOV"] = float(m.get("unrest", 0.0)) * 100.0
+	parts["UNREST_GOV"] = base["gov"]
 	if p["controller"] != owner:
 		parts["UNREST_OCCUPIED"] = 15.0
 	var total := 0.0
@@ -67,10 +86,11 @@ static func unrest_target(s: Dictionary, pid: String) -> Dictionary:
 	return {"total": clampf(total, 0.0, 100.0), "parts": parts}
 
 static func _class_weight(cls: String) -> float:
-	return {"nobility": 8.0, "clergy": 5.0, "merchants": 5.0, "military": 4.0, "artisans": 2.0, "peasants": 0.7}.get(cls, 1.0)
+	return float(CLASS_WEIGHT.get(cls, 1.0))
 
 static func process_turn(s: Dictionary) -> void:
 	var rng := GS.rng_of(s)
+	var unrest_bases := {}
 	# first pass: growth, hunger, disease, classes, unrest
 	for pid in Defs.province_ids:
 		var p: Dictionary = s["provinces"][pid]
@@ -132,7 +152,9 @@ static func process_turn(s: Dictionary) -> void:
 		cl["peasants"] = maxf(0.2, rest)
 		# unrest moves towards target
 		if (int(Defs.province_index[pid]) + int(s["turn"])) % 2 == 0:
-			var ut := unrest_target(s, pid)
+			if not unrest_bases.has(owner):
+				unrest_bases[owner] = unrest_base(s, owner)
+			var ut := unrest_target(s, pid, unrest_bases[owner])
 			p["unrest"] = clampf(lerpf(float(p["unrest"]), float(ut["total"]), 0.4), 0.0, 100.0)
 			p["stab"] = clampf(100.0 - float(p["unrest"]), 0.0, 100.0)
 	# second pass: migration between provinces of the same owner

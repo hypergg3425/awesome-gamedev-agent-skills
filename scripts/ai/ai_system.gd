@@ -43,11 +43,26 @@ static func params(s: Dictionary) -> Dictionary:
 	return DIFF.get(str(s["difficulty"]), DIFF["normal"])
 
 ## --- visible information --------------------------------------------------------------------------
-static func visible_strength(s: Dictionary, observer: String, target: String) -> float:
+static func visible_strength(s: Dictionary, observer: String, target: String, near: Dictionary = {}) -> float:
 	var P := params(s)
 	if bool(P["full_info"]):
 		return UnitUtil.country_regiments(s, target)
+	if near.is_empty():
+		near = near_set(s, observer)
 	var seen := 0.0
+	for aid in GS.armies_by_owner(s).get(target, []):
+		var a: Dictionary = s["armies"][aid]
+		if not a.get("naval", false) and a["loc"] in near:
+			seen += UnitUtil.army_size(a)
+	# rumour: a rough estimate from the target's size (not its actual army); spy networks sharpen it
+	var rumour := DiplomacySystem.total_pop(s, target) * 0.0013
+	return EspionageSystem.refine_strength(s, observer, target, maxf(seen, rumour * 0.7))
+
+## Provinces within two steps of anything the observer owns (what its scouts can see). Cached next to the ownership cache it derives from.
+static func near_set(s: Dictionary, observer: String) -> Dictionary:
+	var cache: Dictionary = s["_c"].get("near", {})
+	if cache.has(observer):
+		return cache[observer]
 	var near := {}
 	for pid in GS.owned(s, observer):
 		near[pid] = true
@@ -55,13 +70,9 @@ static func visible_strength(s: Dictionary, observer: String, target: String) ->
 			near[nb] = true
 			for nb2 in Defs.neighbors(nb):
 				near[nb2] = true
-	for aid in s["armies"]:
-		var a: Dictionary = s["armies"][aid]
-		if a["owner"] == target and not a.get("naval", false) and a["loc"] in near:
-			seen += UnitUtil.army_size(a)
-	# rumour: a rough estimate from the target's size (not its actual army); spy networks sharpen it
-	var rumour := DiplomacySystem.total_pop(s, target) * 0.0013
-	return EspionageSystem.refine_strength(s, observer, target, maxf(seen, rumour * 0.7))
+	cache[observer] = near
+	s["_c"]["near"] = cache
+	return near
 
 static func my_regiments(s: Dictionary, cid: String) -> float:
 	return UnitUtil.country_regiments(s, cid)
@@ -300,12 +311,17 @@ static func _research(s: Dictionary, cid: String, ai: Dictionary, W: Dictionary,
 	var pref: Array = {"aggressive": ["military", "administration"], "defensive": ["military", "economic"], "expansionist": ["military", "administration"],
 		"diplomatic": ["society", "administration"], "economic": ["economic", "society"], "opportunistic": ["economic", "military"],
 		"isolationist": ["economic", "society"], "naval_trade": ["economic", "administration"], "coalition_builder": ["administration", "society"]}.get(pers, ["economic", "military"])
+	var avail: Array = []
+	var avail_ready := false
 	for b in Const.BRANCHES:
 		if str(c["research"]["current"].get(b, "")) != "":
 			continue
+		if not avail_ready:
+			avail = TechSystem.available(s, cid)
+			avail_ready = true
 		var best := ""
 		var bs := 1e9
-		for tid in TechSystem.available(s, cid):
+		for tid in avail:
 			var t: Dictionary = Defs.techs[tid]
 			if t["branch"] != b:
 				continue
@@ -334,12 +350,13 @@ static func desired_regiments(s: Dictionary, cid: String, W: Dictionary, P: Dict
 	# threat awareness: neighbours' visible strength
 	var threat := 0.0
 	var seen := {}
+	var near := near_set(s, cid)
 	for pid in GS.owned(s, cid):
 		for nb in Defs.neighbors(pid):
 			var o: String = s["provinces"][nb]["owner"]
 			if o != cid and o != "" and not seen.has(o) and not s["countries"][o].get("native", false):
 				seen[o] = true
-				threat += visible_strength(s, cid, o) * (0.25 if GS.allied(s, cid, o) else (0.55 if GS.opinion(s, cid, o) > 20.0 else 0.8))
+				threat += visible_strength(s, cid, o, near) * (0.25 if GS.allied(s, cid, o) else (0.55 if GS.opinion(s, cid, o) > 20.0 else 0.8))
 	base = maxf(base, threat * 0.6)
 	return clampf(base, 3.0, 90.0)
 
@@ -609,7 +626,41 @@ static func _best_target(s: Dictionary, cid: String, a: Dictionary, enemy_set: D
 					if v2 > bs and MilitarySystem._find_escort(s, a) != "":
 						bs = v2
 						best = tp
+	# multi-hop landing: rare (one turn in four per army, large stacks only) and only through friendly ports
+	if (best == "" or bs < 0.0) and bool(P["plan"]) and UnitUtil.army_size(a) >= 6.0 and Defs.provinces[loc]["coastal"] \
+			and (int(s["turn"]) + hash(str(a["id"]))) % 4 == 0 and MilitarySystem._find_escort(s, a) != "":
+		var hop_target := _multi_hop_target(s, cid, loc, enemy_set)
+		if hop_target != "":
+			best = hop_target
+			bs = 0.0
 	return best if bs > -1e8 else ""
+
+## Best enemy-held coast reachable by 2..MAX_SEA_HOPS sea crossings through ports we control (or an ally does).
+static func _multi_hop_target(s: Dictionary, cid: String, from: String, enemy_set: Dictionary) -> String:
+	var depth := {from: 0}
+	var frontier: Array = [from]
+	var best := ""
+	var bv := 0.0
+	while not frontier.is_empty():
+		var u: String = frontier.pop_front()
+		var d: int = depth[u]
+		if d >= MilitarySystem.MAX_SEA_HOPS:
+			continue
+		for sl in Defs.sea_links(u):
+			var v: String = sl[0]
+			if sl[1] != "lane" or depth.has(v):
+				continue
+			depth[v] = d + 1
+			var ctrl: String = s["provinces"][v]["controller"]
+			if ctrl in enemy_set:
+				if d + 1 >= 2:
+					var val := DiplomacySystem.prov_value(s, v) / float(d + 1)
+					if val > bv:
+						bv = val
+						best = v
+			elif ctrl == cid or GS.allied(s, cid, ctrl):
+				frontier.append(v)
+	return best
 
 static func _peace_posture(s: Dictionary, cid: String, ai: Dictionary, P: Dictionary, rng: GameRng) -> void:
 	if int(s["turn"]) % 3 != (hash(cid) % 3 + 3) % 3:

@@ -1779,6 +1779,26 @@
 "en": "Historical name at the start date",
 "tr": "Başlangıç tarihindeki tarihî ad"
 },
+"ED_IMPORT_DONE": {
+"en": "Imported map set '{id}' with {n} provinces.",
+"tr": "'{id}' harita kümesi {n} eyaletle içe aktarıldı."
+},
+"ED_IMPORT_FAILED": {
+"en": "Import failed",
+"tr": "İçe aktarma başarısız"
+},
+"ED_IMPORT_HINT": {
+"en": "Import a GeoJSON FeatureCollection of polygons (properties: id, name_en, name_tr, terrain). It becomes a selectable map set.",
+"tr": "Çokgenlerden oluşan bir GeoJSON FeatureCollection içe aktarın (özellikler: id, name_en, name_tr, terrain). Seçilebilir bir harita kümesi olur."
+},
+"ED_IMPORT_MAP": {
+"en": "Import map (GeoJSON)",
+"tr": "Harita içe aktar (GeoJSON)"
+},
+"ED_IMPORT_USE_Q": {
+"en": "Start a new scenario on this map now?",
+"tr": "Şimdi bu harita üzerinde yeni bir senaryo başlatılsın mı?"
+},
 "ED_LEAVE": {
 "en": "Leave the editor",
 "tr": "Düzenleyiciden çık"
@@ -1790,6 +1810,18 @@
 "ED_MAP_HINT": {
 "en": "While this tab is open, tapping a province gives it to the brush nation.",
 "tr": "Bu sekme açıkken bir eyalete dokunmak onu fırça devletine verir."
+},
+"ED_MAP_SET": {
+"en": "Map set",
+"tr": "Harita kümesi"
+},
+"ED_MAP_SET_CURRENT": {
+"en": "Map set of this scenario",
+"tr": "Bu senaryonun harita kümesi"
+},
+"ED_MAP_SET_Q": {
+"en": "Switching the map set starts a new, empty scenario. Unsaved changes are lost.",
+"tr": "Harita kümesini değiştirmek yeni, boş bir senaryo başlatır. Kaydedilmemiş değişiklikler kaybolur."
 },
 "ED_MILITARY": {
 "en": "Army size",
@@ -1902,6 +1934,10 @@
 "ED_UNCLAIMED": {
 "en": "Unclaimed (becomes tribal land)",
 "tr": "Sahipsiz (kabile toprağı olur)"
+},
+"ED_UNOWNED": {
+"en": "unowned",
+"tr": "sahipsiz"
 },
 "ED_VALIDATE": {
 "en": "Validate",
@@ -3206,6 +3242,82 @@
 "HUD_STABILITY": {
 "en": "Stability",
 "tr": "İstikrar"
+},
+"IMP_ERR_BAD_SET_ID": {
+"en": "Invalid or reserved map set id",
+"tr": "Geçersiz veya ayrılmış harita kümesi kimliği"
+},
+"IMP_ERR_DUP_ID": {
+"en": "Duplicate province id",
+"tr": "Yinelenen eyalet kimliği"
+},
+"IMP_ERR_EMPTY": {
+"en": "Province has no usable area",
+"tr": "Eyaletin kullanılabilir alanı yok"
+},
+"IMP_ERR_GEOMETRY_TYPE": {
+"en": "Only Polygon and MultiPolygon are supported",
+"tr": "Yalnızca Polygon ve MultiPolygon desteklenir"
+},
+"IMP_ERR_JSON": {
+"en": "The file is not valid JSON",
+"tr": "Dosya geçerli bir JSON değil"
+},
+"IMP_ERR_NOT_COLLECTION": {
+"en": "Not a GeoJSON FeatureCollection",
+"tr": "GeoJSON FeatureCollection değil"
+},
+"IMP_ERR_NO_FILE": {
+"en": "File not found",
+"tr": "Dosya bulunamadı"
+},
+"IMP_ERR_NO_GEOMETRY": {
+"en": "Feature without geometry",
+"tr": "Geometrisi olmayan öğe"
+},
+"IMP_ERR_NO_ID": {
+"en": "Province without an id property",
+"tr": "id özelliği olmayan eyalet"
+},
+"IMP_ERR_RING": {
+"en": "Polygon ring with fewer than 3 valid points or coordinates out of range",
+"tr": "3'ten az geçerli noktası olan veya koordinatı aralık dışında olan halka"
+},
+"IMP_ERR_TOO_FEW": {
+"en": "At least two provinces are required",
+"tr": "En az iki eyalet gerekir"
+},
+"IMP_ERR_TOO_MANY": {
+"en": "Too many provinces (limit 1500)",
+"tr": "Çok fazla eyalet (sınır 1500)"
+},
+"IMP_ERR_TRIANGULATE": {
+"en": "Polygon cannot be triangulated (self-intersecting?)",
+"tr": "Çokgen üçgenlenemedi (kendini kesiyor olabilir)"
+},
+"IMP_ERR_WRITE": {
+"en": "Could not write the map files",
+"tr": "Harita dosyaları yazılamadı"
+},
+"IMP_WARN_CULTURE": {
+"en": "Unknown culture, latin used",
+"tr": "Bilinmeyen kültür, latin kullanıldı"
+},
+"IMP_WARN_HOLES": {
+"en": "Polygon holes are ignored",
+"tr": "Çokgen delikleri yok sayılır"
+},
+"IMP_WARN_ID_CLEANED": {
+"en": "Province id was cleaned to lowercase letters, digits and underscores",
+"tr": "Eyalet kimliği küçük harf, rakam ve alt çizgiye dönüştürüldü"
+},
+"IMP_WARN_SLIVER": {
+"en": "Tiny polygon part dropped",
+"tr": "Çok küçük çokgen parçası atıldı"
+},
+"IMP_WARN_TERRAIN": {
+"en": "Unknown terrain, plains used",
+"tr": "Bilinmeyen arazi, ova kullanıldı"
 },
 "ISL_POOL": {
 "en": "Island peoples",
@@ -4694,6 +4806,10 @@
 "RECRUIT_ERR_MATERIAL": {
 "en": "Not enough {what}.",
 "tr": "{what} yetersiz."
+},
+"RECRUIT_ERR_NAVAL_LIMIT": {
+"en": "Naval limit reached ({max} regiments). Build ports and shipyards to raise it.",
+"tr": "Donanma sınırına ulaşıldı ({max} alay). Sınırı artırmak için liman ve tersane inşa edin."
 },
 "RECRUIT_ERR_PORT": {
 "en": "Ships need a province with a port.",

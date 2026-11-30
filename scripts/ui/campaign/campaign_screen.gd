@@ -14,7 +14,7 @@ var cmap: CampaignMap
 var ui_root: Control
 var hud: CampaignHud
 var hud_box: HBoxContainer
-var toolbar: BoxContainer
+var toolbar: FlowContainer
 var layout := {}
 var gestures: GestureLayer
 var fx: MapFx
@@ -132,8 +132,9 @@ func _build_hud() -> void:
 	ui_root.add_child(hud.detail)
 
 func _build_toolbar() -> void:
-	toolbar = BoxContainer.new()
-	toolbar.add_theme_constant_override("separation", 6)
+	toolbar = FlowContainer.new()   # wraps into two rows on very short landscape screens (CampaignLayout decides the rect)
+	toolbar.add_theme_constant_override("h_separation", 6)
+	toolbar.add_theme_constant_override("v_separation", 6)
 	ui_root.add_child(toolbar)
 	_fill_toolbar()
 
@@ -179,11 +180,11 @@ func _fill_mode_strip() -> void:
 		var name := Loc.t("MODE_" + mm.to_upper())
 		var b: Button
 		if _mode_compact:
-			b = UI.icon_button("mode_" + mm, func() -> void: set_map_mode(mm), name, _tb(), sel)
+			b = UI.icon_button("mode_" + mm, func() -> void: set_map_mode(mm), name, float(layout.get("tb", _tb())), sel)
 		else:
 			b = UI.button(name, func() -> void: set_map_mode(mm), sel, "mode_" + mm)
 			b.tooltip_text = name
-			b.custom_minimum_size = Vector2(CampaignLayout.MODE_BTN_W, _tb())
+			b.custom_minimum_size = Vector2(CampaignLayout.MODE_BTN_W, float(layout.get("tb", _tb())))
 			b.add_theme_font_size_override("font_size", UI.fs(12))
 			b.add_theme_constant_override("icon_max_width", 20)
 			b.add_theme_constant_override("h_separation", 4)
@@ -247,6 +248,7 @@ func _apply_layout() -> void:
 	_place(toolbar, layout["toolbar"])
 	for b in toolbar.get_children():
 		(b as Control).custom_minimum_size = Vector2(tb, tb)
+	end_btn.add_theme_font_size_override("font_size", UI.fs(16 if bool(layout["compact"]) else 22))   # the label must fit the layout height on phones
 	_place(end_btn, layout["end"])
 	if _mode_compact != bool(layout["compact"]):
 		UI.clear(mode_row)

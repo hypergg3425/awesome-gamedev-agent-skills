@@ -55,16 +55,16 @@ func _draw() -> void:
 			draw_string(font, Vector2(-tw * 0.5, fs * 0.35), txt, HORIZONTAL_ALIGNMENT_LEFT, -1, fs, Color(0.97, 0.93, 0.82, 0.88))
 			draw_set_transform(Vector2.ZERO, 0.0, Vector2.ONE)
 	# province labels
-	if show_province_labels and z > MapZoom.PROVINCE_LABEL_MIN:
+	if show_province_labels and z > MapZoom.PROVINCE_LABEL_MIN and not view.moving:
 		for pi in view.n_prov:
 			var r: Rect2 = view.prov_bbox[pi]
-			if Defs.provinces[Defs.province_ids[pi]].get("archipelago", false) and z < 5.0:
-				continue
 			var wpx := r.size.x * z
 			if wpx < 70.0:
 				continue
 			var sp: Vector2 = view.world_to_screen(view.prov_center[pi])
 			if not vr.has_point(sp):
+				continue
+			if z < 5.0 and Defs.provinces[Defs.province_ids[pi]].get("archipelago", false):
 				continue
 			var fs := int(clampf(wpx * 0.075, 10, 17))
 			var txt: String = Defs.province_name(Defs.province_ids[pi]).split(" (")[0]   # long scenario names: short form on the map, full name in panels

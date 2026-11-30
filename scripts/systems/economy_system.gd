@@ -156,10 +156,8 @@ static func budget(s: Dictionary, cid: String) -> Dictionary:
 	# army upkeep
 	var fund := float(c["army_funding"])
 	var upm := 1.0 + float(m.get("army_upkeep", 0.0))
-	for aid in s["armies"]:
+	for aid in GS.armies_by_owner(s).get(cid, []):
 		var a: Dictionary = s["armies"][aid]
-		if a["owner"] != cid:
-			continue
 		var u := UnitUtil.army_upkeep(s, a) * upm * fund
 		if a.get("naval", false):
 			b["navy"] += u * (1.0 + float(m.get("navy_upkeep", 0.0)))

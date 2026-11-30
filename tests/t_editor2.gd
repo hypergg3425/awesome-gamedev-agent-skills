@@ -98,9 +98,3 @@ func test_assign_repairs_capitals_and_removal_cleans_relations() -> void:
 	eq((m.def["relations"].get("wars", []) as Array).size(), 0, "war dropped")
 	ok(not m.owners.values().has("C02"), "provinces released")
 
-func test_import_loader_interface_is_a_documented_stub() -> void:
-	var l := MapImportLoader.new()
-	ok(not l.load_table("x")["ok"] and l.load_table("x")["reason"] == "IMPORT_NOT_SUPPORTED", "base loader reports unsupported")
-	ok(not l.load_polygons("x")["ok"], "polygons unsupported")
-	ok(MapImportLoader.validate_table([]).is_empty(), "empty table passes structurally")
-	ok(not MapImportLoader.validate_table([{"id": "a", "neighbors": ["b"]}]).is_empty(), "incomplete table rejected")

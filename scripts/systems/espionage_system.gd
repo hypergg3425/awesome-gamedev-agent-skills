@@ -474,9 +474,12 @@ static func ai_turn(s: Dictionary, cid: String, personality: String, rng: GameRn
 	if float(style["spy"]) < 0.3 and not rng.chance(0.2):
 		return
 	# candidates: neighbours, enemies and rivals
+	var pool: Dictionary = DiplomacySystem.bordering(s, cid).duplicate()
+	for tid in e["net"]:
+		pool[tid] = true
 	var cands: Array = []
-	for oid in GS.alive_countries(s):
-		if oid != cid and (DiplomacySystem.borders(s, cid, oid) or level(s, cid, oid) > 0) and can_target(s, cid, oid)["ok"]:
+	for oid in pool:
+		if oid != cid and oid != "REB" and s["countries"].get(oid, {}).get("alive", false) and (DiplomacySystem.borders(s, cid, oid) or level(s, cid, oid) > 0) and can_target(s, cid, oid)["ok"]:
 			cands.append(oid)
 	if cands.is_empty():
 		return

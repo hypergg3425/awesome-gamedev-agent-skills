@@ -27,6 +27,8 @@ var map_set := "classic"                 # active map set: "classic" (data/map) 
 const DEFAULT_MAP_SET := "extended"   # 1062 provinces; "classic" (410) remains the validated fallback
 const MAP_DIRS := {"classic": "res://data/map", "extended": "res://data/map600"}
 var default_map_set := DEFAULT_MAP_SET
+## Imported (user) map sets: id -> directory under user://maps (see MapImportLoader). Registered on startup and after an import.
+var user_map_dirs: Dictionary = {}
 signal map_set_changed(set_id: String)
 var load_errors: Array[String] = []
 var loaded := false
@@ -40,12 +42,31 @@ func _ready() -> void:
 	load_all()
 
 func map_dir() -> String:
-	return MAP_DIRS[map_set]
+	return MAP_DIRS[map_set] if MAP_DIRS.has(map_set) else str(user_map_dirs.get(map_set, MAP_DIRS[default_map_set]))
+
+func has_map_set(set_id: String) -> bool:
+	return MAP_DIRS.has(set_id) or user_map_dirs.has(set_id)
+
+## Makes the map set in `dir` (provinces.json, geometry.bin, seas.json, map_meta.json) selectable by `id`.
+func register_user_map_set(id: String, dir: String) -> void:
+	user_map_dirs[id] = dir
+	if map_set == id:
+		_load_map()
+
+## Registers every valid directory under user://maps (called once at startup).
+func scan_user_map_sets() -> void:
+	var d := DirAccess.open(MapImportLoader.USER_DIR)
+	if d == null:
+		return
+	for sub in d.get_directories():
+		var dir := "%s/%s" % [MapImportLoader.USER_DIR, sub]
+		if FileAccess.file_exists(dir + "/provinces.json") and FileAccess.file_exists(dir + "/geometry.bin") and FileAccess.file_exists(dir + "/map_meta.json"):
+			user_map_dirs[sub] = dir
 
 ## Switches the active map set (provinces, geometry, seas, features). Scenario state built on another set
 ## must not be used afterwards: ScenarioLoader/SaveManager call this before touching province ids.
 func use_map_set(set_id: String) -> void:
-	if not MAP_DIRS.has(set_id):
+	if not has_map_set(set_id):
 		load_errors.append("unknown map set: " + set_id)
 		return
 	if set_id == map_set and not provinces.is_empty():
@@ -93,6 +114,7 @@ func load_all() -> void:
 	gov_transitions = _read_dict("res://data/government_transitions.json")
 	_load_dir_json("res://data/events", events, true)
 	_load_dir_json("res://data/scenarios", scenarios, false)
+	scan_user_map_sets()
 	loaded = true
 
 func _read_json(path: String) -> Variant:

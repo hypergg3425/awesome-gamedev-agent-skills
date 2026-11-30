@@ -147,7 +147,8 @@
   "effects": {
    "trade_power": 1.5,
    "naval_transport": 0.03,
-   "tax_mult": 0.05
+   "tax_mult": 0.05,
+   "naval_slots": 1.5
   },
   "requires": {
    "coastal": true
@@ -815,7 +816,8 @@
   "effects": {
    "naval_transport": 0.06,
    "recruit_speed": 0.1,
-   "recruit_cost": -0.03
+   "recruit_cost": -0.03,
+   "naval_slots": 2.0
   },
   "requires": {
    "tech": [

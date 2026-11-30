@@ -28,6 +28,8 @@ func _init(p_title_key: String = "", p_icon: String = "") -> void:
 		head.add_child(UI.icon_rect(p_icon, 34, UI.GOLD_LIGHT))
 	title_label = UI.label(Loc.t(p_title_key) if p_title_key != "" else "", "Heading")
 	title_label.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+	title_label.clip_text = true   # a long (Turkish) title must never widen the whole sheet past the screen
+	title_label.text_overrun_behavior = TextServer.OVERRUN_TRIM_ELLIPSIS
 	head.add_child(title_label)
 	var close_btn := UI.icon_button("close", func() -> void: close(), Loc.t("UI_CLOSE"), 48.0)
 	close_btn.name = "CloseButton"

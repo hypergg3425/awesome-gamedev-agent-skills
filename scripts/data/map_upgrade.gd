@@ -18,7 +18,7 @@ static func prepare(def: Dictionary) -> Dictionary:
 		Defs.use_map_set(str(def[MARK]))
 		return def
 	var target := str(def.get(MAP_SET_FIELD, Defs.default_map_set))
-	if not Defs.MAP_DIRS.has(target):
+	if not Defs.has_map_set(target):
 		target = Defs.default_map_set
 	Defs.use_map_set(target)
 	var authored := str(def.get(MAP_SET_FIELD, "classic"))

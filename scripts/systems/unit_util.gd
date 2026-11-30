@@ -99,16 +99,14 @@ static func transport_capacity(a: Dictionary) -> float:
 
 static func country_military_strength(s: Dictionary, cid: String) -> float:
 	var v := 0.0
-	for aid in s["armies"]:
-		var a: Dictionary = s["armies"][aid]
-		if a["owner"] == cid:
-			v += army_strength_points(a)
+	for aid in GS.armies_by_owner(s).get(cid, []):
+		v += army_strength_points(s["armies"][aid])
 	return v
 
 static func country_regiments(s: Dictionary, cid: String, naval: bool = false) -> float:
 	var n := 0.0
-	for aid in s["armies"]:
+	for aid in GS.armies_by_owner(s).get(cid, []):
 		var a: Dictionary = s["armies"][aid]
-		if a["owner"] == cid and bool(a.get("naval", false)) == naval:
+		if bool(a.get("naval", false)) == naval:
 			n += army_size(a)
 	return n

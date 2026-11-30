@@ -50,6 +50,11 @@ var press_time := 0
 var press_moved := false
 var pinch_dist := 0.0
 var velocity := Vector2.ZERO
+## True while the camera is being dragged, pinched or coasting: the overlay then redraws at a bounded rate and skips its densest pass.
+var moving := false
+var _overlay_last_msec := 0
+var _overlay_pending := false
+const OVERLAY_MOVING_MSEC := 33
 var _lp_fired := false
 var focus_tween: Tween
 
@@ -324,8 +329,7 @@ func _apply_camera() -> void:
 	if world:
 		world.scale = Vector2(zoom, zoom)
 		world.position = size * 0.5 - center * zoom
-	if overlay:
-		overlay.queue_redraw()
+	_request_overlay_redraw()
 	var tier := int(floor(log(zoom) / log(1.35)))
 	if tier != _last_border_zoom_tier:
 		_last_border_zoom_tier = tier
@@ -335,6 +339,18 @@ func _apply_camera() -> void:
 		(province_mesh.material as ShaderMaterial).set_shader_parameter("zoom", zoom)
 		ocean_mat.set_shader_parameter("zoom", zoom)
 	view_changed.emit()
+
+## Overlay redraws are coalesced to ~30 Hz while the camera moves (a redraw walks every label and marker); otherwise immediate.
+func _request_overlay_redraw() -> void:
+	if overlay == null:
+		return
+	var now := Time.get_ticks_msec()
+	if not moving or now - _overlay_last_msec >= OVERLAY_MOVING_MSEC:
+		_overlay_last_msec = now
+		_overlay_pending = false
+		overlay.queue_redraw()
+	else:
+		_overlay_pending = true
 
 ## Layers whose line widths / visibility depend on the zoom tier (redrawn rarely, never per frame).
 func _update_zoom_layers() -> void:
@@ -495,6 +511,12 @@ func _gui_input(event: InputEvent) -> void:
 		accept_event()
 
 func _process(delta: float) -> void:
+	var was_moving := moving
+	moving = (touches.size() > 0 and press_moved) or velocity.length() > 0.05 / maxf(zoom, 0.01)
+	if _overlay_pending and (not moving or Time.get_ticks_msec() - _overlay_last_msec >= OVERLAY_MOVING_MSEC):
+		_request_overlay_redraw()
+	elif was_moving and not moving and overlay:
+		overlay.queue_redraw()   # settle: draw the full detail once movement stops
 	if touches.size() == 1 and not press_moved and not _lp_fired:
 		if Time.get_ticks_msec() - press_time > LONG_PRESS_MS:
 			_lp_fired = true
