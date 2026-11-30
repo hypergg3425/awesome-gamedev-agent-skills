@@ -28,3 +28,7 @@ Frame rate, touch latency, map redraw cost on a phone, label overlay cost, save 
 * Mean turn time, `docs/PERFORMANCE_NOTES.md`: world_conquest classic 0.49 s, extended 0.77 s; medieval_europe (136 countries) classic 0.55 s, extended 0.78 s. **Target <0.6 s is met only on the classic map.** The default is now the extended map (feature requirement); phone speed is unknown.
 * Map: mesh vertices 173,844 (extended) vs 142,738 (classic); colour refresh ≈26 ms and overlay draw 4.5–13 ms on extended (software GL, desktop); relief build ≈170 ms.
 * APK 119.6 MB (debug) / AAB 64.1 MB (release).
+
+
+## Workstream K update
+Turn time on the extended map, same-session A/B (loaded machine): world_conquest 1031 -> 741 ms, medieval_europe (136 countries) 1015 -> 707 ms (about -30%, state hash unchanged); 587 / 578 ms were measured when the machine was less loaded (baseline then 777-806 ms). Details, phone-speed proxy (estimate only) and overlay throttling: docs/PERFORMANCE_NOTES.md.
