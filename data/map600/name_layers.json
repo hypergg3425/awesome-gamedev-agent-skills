@@ -9,44 +9,55 @@
 "afg_herat"
 ],
 "arg_buenos_aires": [
+"arg_buenos_aires",
 "arg_southern_buenos_aires"
 ],
 "aus_new_south_wales": [
+"aus_new_south_wales",
 "aus_northwestern_new_south_wales",
-"aus_northeastern_new_south_wales"
+"aus_northeastern_new_south_wales",
+"aus_southern_new_south_wales"
 ],
 "aut_austria": [
-"aut_austria"
+"aut_austria",
+"aut_upper_austria"
 ],
 "bgd_bangladesh": [
 "bgd_bangladesh"
 ],
 "bra_minas_gerais": [
-"bra_minas_gerais"
+"bra_minas_gerais",
+"bra_southern_minas_gerais",
+"bra_western_minas_gerais"
 ],
 "can_british_columbia": [
 "can_british_columbia"
 ],
 "can_newfoundland_and_labrador": [
-"can_newfoundland_and_labrador"
+"can_newfoundland_and_labrador",
+"can_st_john_s_region"
 ],
 "can_ontario": [
 "can_eastern_ontario"
 ],
 "can_quebec": [
-"can_north_quebec"
+"can_quebec"
 ],
 "chn_jilin": [
 "chn_beijing"
 ],
 "cod_katanga": [
-"cod_katanga"
+"cod_katanga",
+"cod_western_katanga",
+"cod_southeastern_katanga"
 ],
 "col_antioquia": [
 "col_antioquia"
 ],
 "deu_bavaria": [
-"deu_franconia"
+"deu_bavaria",
+"deu_franconia",
+"deu_danube_bavaria"
 ],
 "deu_brandenburg": [
 "deu_brandenburg"
@@ -55,16 +66,21 @@
 "egy_cairo"
 ],
 "eth_oromiya": [
-"eth_amhara_afar"
+"eth_oromiya",
+"eth_amhara_afar",
+"eth_southeastern_oromia"
 ],
 "idn_jawa_timur": [
-"idn_jawa_timur"
+"idn_jawa_timur",
+"idn_central_java",
+"idn_west_java"
 ],
 "ind_bihar": [
 "ind_bihar"
 ],
 "ind_karnataka": [
 "ind_karnataka",
+"ind_north_karnataka",
 "ind_telangana"
 ],
 "ind_ladakh": [
@@ -81,13 +97,15 @@
 "ind_tondaimandalam"
 ],
 "irn_fars": [
-"irn_fars"
+"irn_fars",
+"irn_larestan"
 ],
 "irn_jibal": [
 "irn_jibal"
 ],
 "jpn_hokkaido": [
-"jpn_hokkaido"
+"jpn_hokkaido",
+"jpn_east_hokkaido"
 ],
 "jpn_iwate": [
 "jpn_iwate"
@@ -106,7 +124,9 @@
 "nga_niger"
 ],
 "omn_oman": [
+"omn_interior",
 "omn_dhofar",
+"omn_wusta",
 "omn_oman"
 ],
 "per_loreto": [
@@ -132,7 +152,8 @@
 "tha_chao_phraya"
 ],
 "tur_constantinople": [
-"tur_constantinople"
+"tur_constantinople",
+"tur_scutari"
 ],
 "ukr_podolia": [
 "ukr_podolia"
@@ -167,14 +188,17 @@
 },
 "austerlitz": {
 "aus_new_south_wales": [
+"aus_new_south_wales",
 "aus_northwestern_new_south_wales",
-"aus_northeastern_new_south_wales"
+"aus_northeastern_new_south_wales",
+"aus_southern_new_south_wales"
 ],
 "aut_austria": [
 "aut_austria"
 ],
 "aut_styria": [
 "aut_styria",
+"aut_salzburg",
 "aut_carinthia"
 ],
 "aut_tyrol": [
@@ -198,13 +222,15 @@
 "bgr_moesia"
 ],
 "bra_minas_gerais": [
-"bra_minas_gerais"
+"bra_minas_gerais",
+"bra_southern_minas_gerais",
+"bra_western_minas_gerais"
 ],
 "can_ontario": [
 "can_eastern_ontario"
 ],
 "can_quebec": [
-"can_north_quebec"
+"can_quebec"
 ],
 "che_switzerland": [
 "che_switzerland"
@@ -247,7 +273,9 @@
 "dza_algiers"
 ],
 "egy_cairo": [
+"egy_isthmus",
 "egy_giza",
+"egy_minya",
 "egy_cairo"
 ],
 "esp_andalusia": [
@@ -257,13 +285,16 @@
 "esp_new_castile"
 ],
 "fin_south_finland": [
+"fin_south_finland",
+"fin_hame",
 "fin_savonia"
 ],
 "fra_dauphine": [
 "fra_dauphine"
 ],
 "fra_normandy": [
-"fra_normandy"
+"fra_normandy",
+"fra_upper_normandy"
 ],
 "fra_picardy": [
 "fra_picardy"
@@ -278,7 +309,8 @@
 "gbr_cornwall_devon"
 ],
 "geo_georgia": [
-"geo_georgia"
+"geo_georgia",
+"geo_colchis"
 ],
 "hun_great_plain": [
 "hun_great_plain"
@@ -290,7 +322,8 @@
 "ind_bihar"
 ],
 "ind_karnataka": [
-"ind_karnataka"
+"ind_karnataka",
+"ind_north_karnataka"
 ],
 "ind_madhya_pradesh": [
 "ind_doab"
@@ -302,7 +335,8 @@
 "ind_odisha"
 ],
 "ind_rajasthan": [
-"ind_rajasthan"
+"ind_rajasthan",
+"ind_marwar"
 ],
 "ind_tamil_nadu": [
 "ind_tamil_nadu"
@@ -329,9 +363,11 @@
 "ita_piedmont"
 ],
 "ita_sardinia": [
-"ita_sardinia"
+"ita_sardinia",
+"ita_northern_sardinia"
 ],
 "ita_sicily": [
+"ita_sicily",
 "ita_eastern_sicily"
 ],
 "ita_tuscany": [
@@ -341,6 +377,7 @@
 "ita_veneto"
 ],
 "jpn_nagano": [
+"jpn_nagano",
 "jpn_kanto",
 "jpn_kinai"
 ],
@@ -358,6 +395,7 @@
 ],
 "mar_fez": [
 "mar_fez",
+"mar_tangier",
 "mar_rif"
 ],
 "mex_oaxaca": [
@@ -367,21 +405,27 @@
 "mmr_shan"
 ],
 "mne_montenegro": [
-"mne_montenegro_highlands",
-"mne_montenegro"
+"mne_montenegro",
+"mne_montenegro_highlands"
 ],
 "nld_holland": [
 "nld_holland"
 ],
 "nor_south_norway": [
+"nor_south_norway",
+"nor_hedmark",
 "nor_sorlandet"
 ],
 "omn_oman": [
 "omn_oman",
-"omn_dhofar"
+"omn_interior",
+"omn_dhofar",
+"omn_wusta"
 ],
 "pak_punjab": [
 "pak_multan",
+"pak_salt_range",
+"pak_bahawalpur",
 "pak_punjab"
 ],
 "per_loreto": [
@@ -444,7 +488,8 @@
 "tun_tunisia"
 ],
 "tur_constantinople": [
-"tur_constantinople"
+"tur_constantinople",
+"tur_scutari"
 ],
 "ukr_galicia_volhynia": [
 "ukr_galicia_volhynia"
@@ -459,12 +504,15 @@
 "usa_alaska"
 ],
 "usa_new_york": [
-"usa_new_york"
+"usa_new_york",
+"usa_maine"
 ],
 "usa_south_dakota": [
 "usa_south_dakota"
 ],
 "vnm_nghe_an": [
+"vnm_nghe_an",
+"vnm_viet_bac",
 "vnm_tay_bac",
 "vnm_tonkin_delta"
 ],
@@ -487,6 +535,7 @@
 "bra_minas_gerais"
 ],
 "chn_guangxi": [
+"chn_guangxi",
 "chn_jiangxi",
 "chn_guangdong"
 ],
@@ -500,10 +549,15 @@
 "chn_beijing"
 ],
 "chn_qinghai": [
+"chn_qinghai",
+"chn_hexi",
 "chn_longyou"
 ],
 "chn_sichuan": [
+"chn_sichuan",
 "chn_western_sichuan",
+"chn_guanzhong",
+"chn_hanzhong",
 "chn_north_shaanxi"
 ],
 "chn_xinjiang": [
@@ -540,7 +594,9 @@
 "esp_murcia"
 ],
 "est_estonia": [
-"est_estonia"
+"est_estonia",
+"est_tartu",
+"est_virumaa"
 ],
 "hun_transdanubia": [
 "hun_transdanubia"
@@ -562,20 +618,26 @@
 "ind_maharashtra"
 ],
 "ind_odisha": [
+"ind_odisha",
 "ind_sambalpur"
 ],
 "ind_rajasthan": [
-"ind_gujarat"
+"ind_rajasthan",
+"ind_gujarat",
+"ind_saurashtra",
+"ind_kutch"
 ],
 "irn_azerbaijan_persia": [
 "irn_ardabil",
 "irn_azerbaijan_persia"
 ],
 "irn_isfahan": [
-"irn_isfahan"
+"irn_isfahan",
+"irn_kashan"
 ],
 "irn_khorasan": [
 "irn_torbat",
+"irn_quhistan",
 "irn_khorasan"
 ],
 "irq_baghdad": [
@@ -600,7 +662,8 @@
 "ita_piedmont"
 ],
 "jpn_hokkaido": [
-"jpn_hokkaido"
+"jpn_hokkaido",
+"jpn_east_hokkaido"
 ],
 "jpn_iwate": [
 "jpn_iwate"
@@ -609,7 +672,10 @@
 "jpn_kinai"
 ],
 "khm_cambodia": [
-"khm_angkor"
+"khm_cambodia",
+"khm_angkor",
+"khm_tonle_sap",
+"khm_northeast_cambodia"
 ],
 "kor_gangwon": [
 "kor_hanseong"
@@ -631,6 +697,8 @@
 ],
 "mli_timbuktu": [
 "mli_timbuktu",
+"mli_northeastern_tombouctou",
+"mli_northern_tombouctou",
 "mli_gao_kidal"
 ],
 "mmr_shan": [
@@ -649,14 +717,22 @@
 "nld_holland"
 ],
 "omn_oman": [
-"omn_dhofar"
+"omn_oman",
+"omn_interior",
+"omn_dhofar",
+"omn_wusta"
 ],
 "pak_baluchistan": [
-"pak_upper_sindh"
+"pak_baluchistan",
+"pak_lower_sindh",
+"pak_upper_sindh",
+"pak_tharparkar"
 ],
 "pak_punjab": [
 "pak_punjab",
-"pak_multan"
+"pak_multan",
+"pak_salt_range",
+"pak_bahawalpur"
 ],
 "per_loreto": [
 "per_loreto"
@@ -687,13 +763,15 @@
 "tur_armenia_highlands"
 ],
 "tur_bithynia": [
-"tur_bithynia"
+"tur_bithynia",
+"tur_phrygia"
 ],
 "tur_central_anatolia": [
 "tur_konya"
 ],
 "tur_constantinople": [
-"tur_constantinople"
+"tur_constantinople",
+"tur_scutari"
 ],
 "tur_eastern_thrace": [
 "tur_eastern_thrace"
@@ -721,7 +799,9 @@
 "vnm_nghe_an"
 ],
 "yem_yemen": [
-"yem_hadramawt"
+"yem_yemen",
+"yem_hadramawt",
+"yem_marib"
 ]
 },
 "fall_of_constantinople": {
@@ -732,12 +812,15 @@
 "ago_malanje"
 ],
 "alb_albania": [
-"alb_north_albania"
+"alb_albania",
+"alb_north_albania",
+"alb_south_albania"
 ],
 "bih_bosnia_and_herz": [
 "bih_bosnia_and_herz"
 ],
 "chn_guangxi": [
+"chn_guangxi",
 "chn_jiangxi",
 "chn_guangdong"
 ],
@@ -755,20 +838,29 @@
 "chn_beijing"
 ],
 "chn_qinghai": [
+"chn_qinghai",
+"chn_hexi",
 "chn_longyou"
 ],
 "chn_sichuan": [
+"chn_sichuan",
 "chn_western_sichuan",
+"chn_guanzhong",
+"chn_hanzhong",
 "chn_north_shaanxi"
 ],
 "chn_xinjiang": [
+"chn_xinjiang",
+"chn_tarim_north",
+"chn_tarim_south",
 "chn_lop_nur"
 ],
 "chn_xizang": [
 "chn_xizang"
 ],
 "chn_yunnan": [
-"chn_yunnan"
+"chn_yunnan",
+"chn_dali"
 ],
 "dza_algiers": [
 "dza_algiers"
@@ -781,7 +873,9 @@
 "egy_cairo"
 ],
 "eth_oromiya": [
-"eth_amhara_afar"
+"eth_oromiya",
+"eth_amhara_afar",
+"eth_southeastern_oromia"
 ],
 "fra_picardy": [
 "fra_picardy"
@@ -815,7 +909,10 @@
 "ind_odisha"
 ],
 "ind_rajasthan": [
-"ind_gujarat"
+"ind_rajasthan",
+"ind_gujarat",
+"ind_saurashtra",
+"ind_kutch"
 ],
 "ind_tamil_nadu": [
 "ind_kerala"
@@ -824,7 +921,9 @@
 "irn_azerbaijan_persia"
 ],
 "irn_khorasan": [
-"irn_torbat"
+"irn_khorasan",
+"irn_torbat",
+"irn_quhistan"
 ],
 "irq_baghdad": [
 "irq_baghdad"
@@ -836,10 +935,12 @@
 "jpn_iwate"
 ],
 "jpn_nagano": [
-"jpn_kinai"
+"jpn_nagano"
 ],
 "khm_cambodia": [
 "khm_angkor",
+"khm_tonle_sap",
+"khm_northeast_cambodia",
 "khm_cambodia"
 ],
 "kor_gangwon": [
@@ -859,7 +960,9 @@
 ],
 "mli_timbuktu": [
 "mli_gao_kidal",
-"mli_timbuktu"
+"mli_timbuktu",
+"mli_northeastern_tombouctou",
+"mli_northern_tombouctou"
 ],
 "mmr_shan": [
 "mmr_shan"
@@ -872,20 +975,30 @@
 ],
 "mys_pahang": [
 "mys_pahang",
+"mys_east_coast_my",
 "mys_malacca"
 ],
 "nga_niger": [
-"nga_niger"
+"nga_niger",
+"nga_kogi_oyo"
 ],
 "omn_oman": [
-"omn_dhofar"
+"omn_oman",
+"omn_interior",
+"omn_dhofar",
+"omn_wusta"
 ],
 "pak_baluchistan": [
-"pak_upper_sindh"
+"pak_baluchistan",
+"pak_lower_sindh",
+"pak_upper_sindh",
+"pak_tharparkar"
 ],
 "pak_punjab": [
 "pak_punjab",
-"pak_multan"
+"pak_multan",
+"pak_salt_range",
+"pak_bahawalpur"
 ],
 "per_loreto": [
 "per_loreto"
@@ -919,7 +1032,8 @@
 "tur_armenia_highlands"
 ],
 "tur_bithynia": [
-"tur_bithynia"
+"tur_bithynia",
+"tur_phrygia"
 ],
 "tur_central_anatolia": [
 "tur_konya"
@@ -928,7 +1042,8 @@
 "tur_cilicia"
 ],
 "tur_constantinople": [
-"tur_constantinople"
+"tur_constantinople",
+"tur_scutari"
 ],
 "tur_eastern_thrace": [
 "tur_eastern_thrace"
@@ -962,7 +1077,9 @@
 "vnm_nghe_an"
 ],
 "yem_yemen": [
-"yem_hadramawt"
+"yem_yemen",
+"yem_hadramawt",
+"yem_marib"
 ],
 "zwe_zimbabwe": [
 "zwe_zimbabwe"
@@ -995,14 +1112,20 @@
 "chn_hulunbuir"
 ],
 "chn_jilin": [
-"chn_liaoning"
+"chn_jilin"
 ],
 "chn_qinghai": [
+"chn_hexi",
 "chn_longyou",
+"chn_qinghai",
+"chn_southeastern_qaidam_basin",
 "chn_yushu"
 ],
 "chn_sichuan": [
+"chn_sichuan",
 "chn_western_sichuan",
+"chn_guanzhong",
+"chn_hanzhong",
 "chn_north_shaanxi"
 ],
 "chn_xinjiang": [
@@ -1012,7 +1135,8 @@
 "chn_changtang"
 ],
 "chn_yunnan": [
-"chn_yunnan"
+"chn_yunnan",
+"chn_dali"
 ],
 "deu_mecklenburg": [
 "deu_mecklenburg"
@@ -1039,10 +1163,14 @@
 "esp_murcia"
 ],
 "est_estonia": [
-"est_estonia"
+"est_estonia",
+"est_tartu",
+"est_virumaa"
 ],
 "eth_oromiya": [
-"eth_amhara_afar"
+"eth_oromiya",
+"eth_amhara_afar",
+"eth_southeastern_oromia"
 ],
 "eth_somali": [
 "eth_somali"
@@ -1051,13 +1179,16 @@
 "fra_provence"
 ],
 "hrv_croatia": [
-"hrv_slavonia"
+"hrv_croatia",
+"hrv_slavonia",
+"hrv_lika"
 ],
 "idn_jawa_timur": [
 "idn_jawa_timur"
 ],
 "idn_sumatera_utara": [
-"idn_sumatera_utara"
+"idn_sumatera_utara",
+"idn_aceh"
 ],
 "ind_bihar": [
 "ind_bihar"
@@ -1081,9 +1212,13 @@
 ],
 "ind_rajasthan": [
 "ind_rajasthan",
-"ind_gujarat"
+"ind_marwar",
+"ind_gujarat",
+"ind_saurashtra",
+"ind_kutch"
 ],
 "ind_tamil_nadu": [
+"ind_tamil_nadu",
 "ind_pandya",
 "ind_kerala"
 ],
@@ -1091,16 +1226,19 @@
 "irn_azerbaijan_persia"
 ],
 "irn_fars": [
-"irn_fars"
+"irn_fars",
+"irn_larestan"
 ],
 "irn_isfahan": [
-"irn_isfahan"
+"irn_isfahan",
+"irn_kashan"
 ],
 "irn_jibal": [
 "irn_hamadan"
 ],
 "irn_kerman": [
-"irn_kerman"
+"irn_kerman",
+"irn_jiroft"
 ],
 "irn_khorasan": [
 "irn_nishapur"
@@ -1118,6 +1256,7 @@
 "ita_piedmont"
 ],
 "ita_sicily": [
+"ita_sicily",
 "ita_eastern_sicily"
 ],
 "jpn_iwate": [
@@ -1143,6 +1282,7 @@
 ],
 "mar_fez": [
 "mar_fez",
+"mar_tangier",
 "mar_rif"
 ],
 "mex_jalisco": [
@@ -1153,6 +1293,8 @@
 ],
 "mli_timbuktu": [
 "mli_timbuktu",
+"mli_northeastern_tombouctou",
+"mli_northern_tombouctou",
 "mli_gao_kidal"
 ],
 "mmr_shan": [
@@ -1163,7 +1305,9 @@
 "mmr_martaban"
 ],
 "mng_govi_altay": [
-"mng_govi_altay"
+"mng_govi_altay",
+"mng_uvs",
+"mng_orkhon"
 ],
 "mng_omnogovi": [
 "mng_omnogovi"
@@ -1172,14 +1316,22 @@
 "nld_holland"
 ],
 "omn_oman": [
-"omn_dhofar"
+"omn_oman",
+"omn_interior",
+"omn_dhofar",
+"omn_wusta"
 ],
 "pak_baluchistan": [
-"pak_upper_sindh"
+"pak_baluchistan",
+"pak_lower_sindh",
+"pak_upper_sindh",
+"pak_tharparkar"
 ],
 "pak_punjab": [
 "pak_punjab",
-"pak_multan"
+"pak_multan",
+"pak_salt_range",
+"pak_bahawalpur"
 ],
 "per_loreto": [
 "per_loreto"
@@ -1219,14 +1371,17 @@
 "sau_medina"
 ],
 "svn_slovenia": [
-"svn_slovenia"
+"svn_slovenia",
+"svn_littoral"
 ],
 "syr_damascus": [
 "syr_damascus"
 ],
 "tcd_batha": [
 "tcd_kanem_bahr_el_gazel",
-"tcd_batha"
+"tcd_batha",
+"tcd_batha_wadi_fira",
+"tcd_chari_baguirmi"
 ],
 "tha_chiang_mai": [
 "tha_sukhothai"
@@ -1242,7 +1397,8 @@
 "tur_armenia_highlands"
 ],
 "tur_bithynia": [
-"tur_bithynia"
+"tur_bithynia",
+"tur_phrygia"
 ],
 "tur_central_anatolia": [
 "tur_konya"
@@ -1251,7 +1407,8 @@
 "tur_cilicia"
 ],
 "tur_constantinople": [
-"tur_constantinople"
+"tur_constantinople",
+"tur_scutari"
 ],
 "tur_eastern_thrace": [
 "tur_eastern_thrace"
@@ -1283,7 +1440,9 @@
 "vnm_nghe_an"
 ],
 "yem_yemen": [
-"yem_hadramawt"
+"yem_yemen",
+"yem_hadramawt",
+"yem_marib"
 ],
 "zwe_zimbabwe": [
 "zwe_zimbabwe"
@@ -1291,10 +1450,13 @@
 },
 "industrial_era": {
 "can_british_columbia": [
+"can_british_columbia",
+"can_southeastern_british_columbia",
 "can_northwestern_british_columbia"
 ],
 "can_newfoundland_and_labrador": [
-"can_newfoundland_and_labrador"
+"can_newfoundland_and_labrador",
+"can_st_john_s_region"
 ],
 "can_ontario": [
 "can_eastern_ontario"
@@ -1324,6 +1486,7 @@
 ],
 "ind_karnataka": [
 "ind_karnataka",
+"ind_north_karnataka",
 "ind_telangana"
 ],
 "ind_ladakh": [
@@ -1338,13 +1501,17 @@
 ],
 "ind_rajasthan": [
 "ind_rajasthan",
-"ind_gujarat"
+"ind_marwar",
+"ind_gujarat",
+"ind_saurashtra",
+"ind_kutch"
 ],
 "ind_tamil_nadu": [
 "ind_kerala"
 ],
 "jpn_hokkaido": [
-"jpn_hokkaido"
+"jpn_hokkaido",
+"jpn_east_hokkaido"
 ],
 "jpn_iwate": [
 "jpn_iwate"
@@ -1356,10 +1523,15 @@
 "kgz_fergana_kg"
 ],
 "khm_cambodia": [
-"khm_angkor"
+"khm_cambodia",
+"khm_angkor",
+"khm_tonle_sap",
+"khm_northeast_cambodia"
 ],
 "mdg_madagascar": [
-"mdg_madagascar"
+"mdg_madagascar",
+"mdg_menabe_ihorombe",
+"mdg_atsimo_andrefana_anosy"
 ],
 "mex_jalisco": [
 "mex_guerrero"
@@ -1374,11 +1546,18 @@
 "nga_niger"
 ],
 "pak_baluchistan": [
+"pak_lower_sindh",
 "pak_upper_sindh",
-"pak_baluchistan"
+"pak_tharparkar",
+"pak_baluchistan",
+"pak_quetta",
+"pak_makran_pk"
 ],
 "pak_punjab": [
-"pak_multan"
+"pak_punjab",
+"pak_multan",
+"pak_salt_range",
+"pak_bahawalpur"
 ],
 "rus_moscow": [
 "rus_moscow"
@@ -1399,7 +1578,8 @@
 "tkm_turkmenistan"
 ],
 "tur_constantinople": [
-"tur_constantinople"
+"tur_constantinople",
+"tur_scutari"
 ],
 "tza_morogoro": [
 "tza_morogoro"
@@ -1418,7 +1598,9 @@
 "vnm_nghe_an"
 ],
 "yem_yemen": [
-"yem_hadramawt"
+"yem_yemen",
+"yem_hadramawt",
+"yem_marib"
 ],
 "zaf_eastern_cape": [
 "zaf_eastern_cape"
@@ -1449,7 +1631,9 @@
 "bgr_moesia"
 ],
 "bgr_thrace_bg": [
-"bgr_thrace_bg"
+"bgr_thrace_bg",
+"bgr_burgas",
+"bgr_struma"
 ],
 "bih_bosnia_and_herz": [
 "bih_bosnia_and_herz"
@@ -1470,21 +1654,29 @@
 "chn_jilin"
 ],
 "chn_qinghai": [
+"chn_qinghai",
+"chn_southeastern_qaidam_basin",
 "chn_yushu"
 ],
 "chn_sichuan": [
+"chn_sichuan",
 "chn_western_sichuan",
+"chn_guanzhong",
+"chn_hanzhong",
 "chn_north_shaanxi"
 ],
 "chn_xinjiang": [
-"chn_lop_nur",
-"chn_tarim_north"
+"chn_xinjiang",
+"chn_tarim_north",
+"chn_tarim_south",
+"chn_lop_nur"
 ],
 "chn_xizang": [
 "chn_changtang"
 ],
 "chn_yunnan": [
-"chn_yunnan"
+"chn_yunnan",
+"chn_dali"
 ],
 "deu_brandenburg": [
 "deu_brandenburg"
@@ -1521,7 +1713,8 @@
 "esp_new_castile"
 ],
 "esp_old_castile": [
-"esp_old_castile"
+"esp_old_castile",
+"esp_salamanca"
 ],
 "esp_valencia": [
 "esp_valencia"
@@ -1530,7 +1723,9 @@
 "est_estonia"
 ],
 "eth_oromiya": [
-"eth_amhara_afar"
+"eth_oromiya",
+"eth_amhara_afar",
+"eth_southeastern_oromia"
 ],
 "fin_south_finland": [
 "fin_south_finland"
@@ -1542,7 +1737,8 @@
 "fra_languedoc"
 ],
 "fra_normandy": [
-"fra_normandy"
+"fra_normandy",
+"fra_upper_normandy"
 ],
 "fra_picardy": [
 "fra_picardy"
@@ -1576,7 +1772,9 @@
 "grc_morea"
 ],
 "hrv_croatia": [
-"hrv_slavonia"
+"hrv_croatia",
+"hrv_slavonia",
+"hrv_lika"
 ],
 "hun_transdanubia": [
 "hun_transdanubia"
@@ -1585,11 +1783,13 @@
 "idn_jawa_timur"
 ],
 "idn_riau": [
+"idn_riau",
 "idn_jambi",
 "idn_palembang"
 ],
 "idn_sumatera_utara": [
-"idn_sumatera_utara"
+"idn_sumatera_utara",
+"idn_aceh"
 ],
 "ind_arunachal_pradesh": [
 "ind_arunachal_pradesh"
@@ -1608,14 +1808,20 @@
 "ind_madhya_pradesh"
 ],
 "ind_maharashtra": [
-"ind_maharashtra"
+"ind_maharashtra",
+"ind_vidarbha",
+"ind_marathwada"
 ],
 "ind_odisha": [
+"ind_odisha",
 "ind_sambalpur"
 ],
 "ind_rajasthan": [
 "ind_gujarat",
-"ind_rajasthan"
+"ind_saurashtra",
+"ind_kutch",
+"ind_rajasthan",
+"ind_marwar"
 ],
 "ind_tamil_nadu": [
 "ind_kerala"
@@ -1645,9 +1851,11 @@
 "ita_lombardy"
 ],
 "ita_sardinia": [
-"ita_sardinia"
+"ita_sardinia",
+"ita_northern_sardinia"
 ],
 "ita_sicily": [
+"ita_sicily",
 "ita_eastern_sicily"
 ],
 "ita_tuscany": [
@@ -1657,7 +1865,8 @@
 "ita_veneto"
 ],
 "jpn_hokkaido": [
-"jpn_hokkaido"
+"jpn_hokkaido",
+"jpn_east_hokkaido"
 ],
 "jpn_iwate": [
 "jpn_iwate"
@@ -1675,7 +1884,8 @@
 "kor_north_gyeongsang"
 ],
 "kos_kosovo": [
-"kos_kosovo"
+"kos_kosovo",
+"kos_dukagjin"
 ],
 "lao_laos": [
 "lao_laos"
@@ -1691,6 +1901,7 @@
 ],
 "mar_fez": [
 "mar_fez",
+"mar_tangier",
 "mar_rif"
 ],
 "mar_marrakesh": [
@@ -1722,14 +1933,19 @@
 "nld_brabant"
 ],
 "pak_baluchistan": [
-"pak_upper_sindh"
+"pak_baluchistan",
+"pak_lower_sindh",
+"pak_upper_sindh",
+"pak_tharparkar"
 ],
 "pak_k_p": [
 "pak_k_p"
 ],
 "pak_punjab": [
 "pak_punjab",
-"pak_multan"
+"pak_multan",
+"pak_salt_range",
+"pak_bahawalpur"
 ],
 "pol_podlasie": [
 "pol_podlasie"
@@ -1753,6 +1969,8 @@
 "rus_moscow"
 ],
 "rus_north_caucasus": [
+"rus_north_caucasus",
+"rus_kabardia",
 "rus_stavropol"
 ],
 "rus_volga": [
@@ -1768,7 +1986,9 @@
 "sdn_southeastern_northern_sudan"
 ],
 "srb_serbia": [
-"srb_vojvodina"
+"srb_serbia",
+"srb_vojvodina",
+"srb_nis"
 ],
 "svn_slovenia": [
 "svn_slovenia"
@@ -1782,12 +2002,17 @@
 ],
 "tcd_batha": [
 "tcd_kanem_bahr_el_gazel",
-"tcd_batha"
+"tcd_batha",
+"tcd_batha_wadi_fira",
+"tcd_chari_baguirmi"
 ],
 "tha_chiang_mai": [
+"tha_chiang_mai",
 "tha_lower_isan"
 ],
 "tha_surat_thani": [
+"tha_surat_thani",
+"tha_ligor",
 "tha_pattani"
 ],
 "tkm_turkmenistan": [
@@ -1812,7 +2037,8 @@
 "tur_hatay"
 ],
 "tur_constantinople": [
-"tur_constantinople"
+"tur_constantinople",
+"tur_scutari"
 ],
 "tur_eastern_thrace": [
 "tur_eastern_thrace"
@@ -1849,12 +2075,15 @@
 "vnm_nghe_an"
 ],
 "yem_yemen": [
-"yem_hadramawt"
+"yem_yemen",
+"yem_hadramawt",
+"yem_marib"
 ]
 },
 "third_crusade": {
 "afg_badakhshan": [
 "afg_faryab",
+"afg_bamyan",
 "afg_badakhshan"
 ],
 "afg_hilmand": [
@@ -1865,7 +2094,9 @@
 "alb_albania"
 ],
 "arm_armenia": [
-"arm_lori"
+"arm_armenia",
+"arm_lori",
+"arm_syunik"
 ],
 "aut_austria": [
 "aut_austria"
@@ -1936,6 +2167,7 @@
 "deu_holstein"
 ],
 "deu_lower_saxony": [
+"deu_lower_saxony",
 "deu_brunswick",
 "deu_weser_ems"
 ],
@@ -2054,7 +2286,9 @@
 "grc_attica"
 ],
 "hrv_croatia": [
-"hrv_slavonia"
+"hrv_croatia",
+"hrv_slavonia",
+"hrv_lika"
 ],
 "hun_great_plain": [
 "hun_great_plain"
@@ -2082,7 +2316,8 @@
 "irn_azerbaijan_persia"
 ],
 "irn_isfahan": [
-"irn_isfahan"
+"irn_isfahan",
+"irn_kashan"
 ],
 "irn_jibal": [
 "irn_hamadan"
@@ -2157,7 +2392,8 @@
 "kor_gangwon"
 ],
 "kos_kosovo": [
-"kos_kosovo"
+"kos_kosovo",
+"kos_dukagjin"
 ],
 "lbn_lebanon": [
 "lbn_lebanon"
@@ -2173,6 +2409,7 @@
 ],
 "mar_fez": [
 "mar_fez",
+"mar_tangier",
 "mar_rif"
 ],
 "mar_marrakesh": [
@@ -2198,15 +2435,20 @@
 "nld_holland"
 ],
 "nor_south_norway": [
-"nor_sorlandet",
-"nor_south_norway"
+"nor_south_norway",
+"nor_hedmark",
+"nor_sorlandet"
 ],
 "nor_west_norway": [
-"nor_west_norway"
+"nor_west_norway",
+"nor_trondelag",
+"nor_oppland"
 ],
 "pak_punjab": [
 "pak_punjab",
-"pak_multan"
+"pak_multan",
+"pak_salt_range",
+"pak_bahawalpur"
 ],
 "pol_greater_poland": [
 "pol_greater_poland"
@@ -2261,7 +2503,9 @@
 ],
 "srb_serbia": [
 "srb_raska",
-"srb_vojvodina"
+"srb_serbia",
+"srb_vojvodina",
+"srb_nis"
 ],
 "svk_slovakia": [
 "svk_slovakia"
@@ -2305,12 +2549,14 @@
 "tur_hatay"
 ],
 "tur_constantinople": [
-"tur_constantinople"
+"tur_constantinople",
+"tur_scutari"
 ],
 "tur_eastern_thrace": [
 "tur_eastern_thrace"
 ],
 "tur_pontus": [
+"tur_pontus",
 "tur_sivas",
 "tur_amasya_samsun"
 ],
@@ -2327,6 +2573,8 @@
 "ukr_podolia"
 ],
 "ukr_pontic_steppe": [
+"ukr_pontic_steppe",
+"ukr_tavria",
 "ukr_dnieper_bug"
 ],
 "ukr_sloboda": [
@@ -2339,7 +2587,9 @@
 "vnm_nghe_an"
 ],
 "yem_yemen": [
+"yem_yemen",
 "yem_hadramawt",
+"yem_marib",
 "yem_tihama",
 "yem_aden"
 ]
@@ -2354,6 +2604,7 @@
 ],
 "ago_malanje": [
 "ago_malanje_cuanza_sul",
+"ago_malanje",
 "ago_huila_cunene"
 ],
 "aut_austria": [
@@ -2361,7 +2612,8 @@
 ],
 "aut_styria": [
 "aut_styria",
-"aut_carinthia"
+"aut_carinthia",
+"aut_salzburg"
 ],
 "aut_tyrol": [
 "aut_tyrol"
@@ -2373,15 +2625,16 @@
 "bel_wallonia"
 ],
 "blr_belarus": [
+"blr_vitebsk",
 "blr_gomel_mogilev",
-"blr_belarus",
-"blr_vitebsk"
+"blr_belarus"
 ],
 "bra_maranhao": [
+"bra_maranhao",
 "bra_northern_maranhao"
 ],
 "can_quebec": [
-"can_north_quebec"
+"can_quebec"
 ],
 "che_switzerland": [
 "che_switzerland"
@@ -2391,7 +2644,9 @@
 "chn_guangdong"
 ],
 "chn_hunan": [
-"chn_hunan"
+"chn_hunan",
+"chn_henan",
+"chn_hubei"
 ],
 "chn_jilin": [
 "chn_jilin"
@@ -2407,7 +2662,8 @@
 "chn_xizang"
 ],
 "chn_yunnan": [
-"chn_yunnan"
+"chn_yunnan",
+"chn_dali"
 ],
 "cze_bohemia": [
 "cze_bohemia"
@@ -2468,7 +2724,9 @@
 "est_estonia"
 ],
 "eth_oromiya": [
-"eth_amhara_afar"
+"eth_oromiya",
+"eth_amhara_afar",
+"eth_southeastern_oromia"
 ],
 "fin_south_finland": [
 "fin_south_finland"
@@ -2498,19 +2756,25 @@
 "grc_aegean_isles"
 ],
 "hrv_croatia": [
-"hrv_slavonia"
+"hrv_croatia",
+"hrv_slavonia",
+"hrv_lika"
 ],
 "hun_great_plain": [
 "hun_great_plain"
 ],
 "hun_transdanubia": [
+"hun_transdanubia",
 "hun_west_transdanubia"
 ],
 "idn_jawa_timur": [
-"idn_jawa_timur"
+"idn_jawa_timur",
+"idn_central_java",
+"idn_west_java"
 ],
 "ind_karnataka": [
-"ind_karnataka"
+"ind_karnataka",
+"ind_north_karnataka"
 ],
 "ind_madhya_pradesh": [
 "ind_doab"
@@ -2519,11 +2783,13 @@
 "ind_maharashtra"
 ],
 "ind_tamil_nadu": [
+"ind_tamil_nadu",
 "ind_pandya",
 "ind_tondaimandalam"
 ],
 "irn_isfahan": [
-"irn_isfahan"
+"irn_isfahan",
+"irn_kashan"
 ],
 "irq_baghdad": [
 "irq_baghdad"
@@ -2556,6 +2822,7 @@
 "ita_veneto"
 ],
 "jpn_nagano": [
+"jpn_nagano",
 "jpn_kinai",
 "jpn_kanto"
 ],
@@ -2573,6 +2840,7 @@
 ],
 "mar_fez": [
 "mar_fez",
+"mar_tangier",
 "mar_rif"
 ],
 "mex_oaxaca": [
@@ -2595,10 +2863,15 @@
 "nld_holland"
 ],
 "nor_south_norway": [
+"nor_south_norway",
+"nor_hedmark",
 "nor_sorlandet"
 ],
 "omn_oman": [
-"omn_dhofar"
+"omn_oman",
+"omn_interior",
+"omn_dhofar",
+"omn_wusta"
 ],
 "pak_punjab": [
 "pak_punjab",
@@ -2656,7 +2929,9 @@
 "svk_slovakia"
 ],
 "svn_slovenia": [
-"svn_lower_styria"
+"svn_slovenia",
+"svn_lower_styria",
+"svn_littoral"
 ],
 "swe_svealand": [
 "swe_svealand"
@@ -2668,7 +2943,8 @@
 "tun_tunisia"
 ],
 "tur_constantinople": [
-"tur_constantinople"
+"tur_constantinople",
+"tur_scutari"
 ],
 "twn_taiwan": [
 "twn_taiwan"
@@ -2708,7 +2984,9 @@
 },
 "world_conquest": {
 "ago_malanje": [
-"ago_huila_cunene"
+"ago_malanje",
+"ago_huila_cunene",
+"ago_malanje_cuanza_sul"
 ],
 "bih_bosnia_and_herz": [
 "bih_bosnia_and_herz"
@@ -2720,10 +2998,15 @@
 "cod_bandundu"
 ],
 "cod_katanga": [
-"cod_katanga"
+"cod_katanga",
+"cod_western_katanga",
+"cod_southeastern_katanga"
 ],
 "cod_orientale": [
-"cod_eastern_orientale"
+"cod_orientale",
+"cod_orientale_2",
+"cod_eastern_orientale",
+"cod_northwestern_orientale"
 ],
 "dza_algiers": [
 "dza_algiers"
@@ -2732,7 +3015,9 @@
 "egy_cairo"
 ],
 "idn_jawa_timur": [
-"idn_jawa_timur"
+"idn_jawa_timur",
+"idn_central_java",
+"idn_west_java"
 ],
 "ind_bihar": [
 "ind_bengal"
@@ -2753,7 +3038,10 @@
 "jpn_kinai"
 ],
 "khm_cambodia": [
-"khm_angkor"
+"khm_cambodia",
+"khm_angkor",
+"khm_tonle_sap",
+"khm_northeast_cambodia"
 ],
 "kor_gangwon": [
 "kor_hanseong"
@@ -2768,10 +3056,15 @@
 "nam_namibia"
 ],
 "pak_punjab": [
-"pak_multan"
+"pak_punjab",
+"pak_multan",
+"pak_salt_range",
+"pak_bahawalpur"
 ],
 "phl_isabela": [
-"phl_cagayan_valley"
+"phl_isabela",
+"phl_cagayan_valley",
+"phl_central_luzon"
 ],
 "rus_novgorod": [
 "rus_ingria"
@@ -2780,7 +3073,8 @@
 "tha_chao_phraya"
 ],
 "tur_constantinople": [
-"tur_constantinople"
+"tur_constantinople",
+"tur_scutari"
 ],
 "tza_morogoro": [
 "tza_morogoro"

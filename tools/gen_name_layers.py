@@ -17,17 +17,18 @@ ROOT = A.ROOT
 
 
 def child_of(e, kids, kgeo):
-    """Index into kids of the child holding most of place/unit e."""
+    """Indices into kids that hold the place/unit e: every child with >= 20 % of the unit's part inside the parent."""
     if e['geom'] is not None:
-        best = max(range(len(kids)), key=lambda k: kgeo[k].intersection(e['geom']).area)
-        return best if kgeo[best].intersection(e['geom']).area > 1e-6 else None
+        ar = [kgeo[k].intersection(e['geom']).area for k in range(len(kids))]
+        tot = sum(ar)
+        return [k for k in range(len(kids)) if tot > 1e-6 and ar[k] >= 0.2 * tot]
     pt = Point(e['pt'])
     for k, g in enumerate(kgeo):
         if g.contains(pt):
-            return k
+            return [k]
     d = [g.distance(pt) for g in kgeo]
     k = min(range(len(kids)), key=lambda i: d[i])
-    return k if d[k] < 0.3 else None
+    return [k] if d[k] < 0.3 else []
 
 
 def main():
@@ -59,12 +60,15 @@ def main():
                     e, dist = A.resolve(cgeo[pid], cadm[pid], core, idx)
                 if e is None or dist > A.NEAR_DEG:
                     continue
-                k = child_of(e, kids, kgeo)
-                if k is not None and kids[k] not in votes:
-                    votes.append(kids[k])
+                for k in child_of(e, kids, kgeo):
+                    if kids[k] not in votes:
+                        votes.append(kids[k])
             if not votes:
                 votes = [kids[0]]
                 stats['core'] += 1
+            elif len(votes) > 1 and kids[0] not in votes:
+                votes.insert(0, kids[0])    # a name that spans several children always stays on the core child too
+                stats['moved'] += 1
             elif votes != [kids[0]]:
                 stats['moved'] += 1
                 if len(votes) > 1:

@@ -4,7 +4,7 @@
 | set | directory | provinces | status |
 |---|---|---|---|
 | `classic` | `data/map/` | 410 | validated fallback, unchanged geometry/ids |
-| `extended` | `data/map600/` | 1062 | partition of the 410 classic provinces; selected per scenario or by default (`Defs.default_map_set`) |
+| `extended` | `data/map600/` | 1452 | partition of the 410 classic provinces; selected per scenario or by default (`Defs.default_map_set`) |
 
 Selection: `Defs.use_map_set("classic"|"extended")`. A scenario may carry `"map_set": "classic"|"extended"`; without the field it is
 authored on classic ids and runs on `Defs.default_map_set` (constant `Defs.DEFAULT_MAP_SET`, or the environment variable
@@ -47,7 +47,7 @@ Each child is a union of real admin-1 units, of the separate polygons of a multi
 or, where a modern unit is far too big to be one region (e.g. Xinjiang, Ar Riyad, Inner Mongolia), a Voronoi cut between authored
 historical-region seeds (frontier approximate). Children partition their parent exactly (validated by area and by `parents.json`).
 Priority regions (Europe, Anatolia, Balkans, Caucasus, North Africa, Levant/Iraq, Arabia, Persia, Central Asia, India, China, Japan, Korea,
-Southeast Asia) are split; Americas, sub-Saharan Africa, Oceania and Siberia keep (or only partly refine) the classic provinces.
+Southeast Asia) are split; Americas, sub-Saharan Africa, Oceania and Siberia are refined by `tools/map600_refine.py` (any child above 289,000 km2 is cut into ~170,000 km2 regions; see docs/NAMES_AUDIT.md for naming).
 Every province has a `reason` (strategic justification: authored tag + data tags such as island, mountain, river valley (name), delta,
 city hinterland (city), coast, steppe).
 
@@ -85,14 +85,13 @@ Objective counts are scaled by children-per-parent. Events that name a province 
 ```
 * `rivers`: land-adjacent pair whose shared border follows a named Natural Earth river centre line (>= 25% of the border and >= 0.2 deg).
   `width` 3 = great river (scalerank <= 4), 2 = <= 6, 1 otherwise.
-* `passes`: hand-entered pass coordinates matched to the adjacent pair whose shared border is nearest (<= 0.45 deg). **Approximate.** A pass
-  not matched (15 on extended, 35 on classic) is listed in `meta.passes_unmatched`.
+* `passes`: hand-entered pass coordinates matched to the adjacent pair whose shared border is nearest (<= 0.45 deg). **Approximate.** One pass per pair; relaxed tolerance 0.9 deg when the pair is free. Passes that cannot be placed (3 on extended, 21 on classic: pair already carries another pass or no border within 0.9 deg) are removed and listed with the reason in `meta.passes_dropped`.
 * `straits`: named narrow crossings; `adjacent: false` pairs are also `strait` sea links of the province data.
 * The consuming class `GeoFeatures` (scripts/data/geo_features.gd) belongs to workstream E; `Defs.features` holds the active set's dictionary.
 
 ## Limitations (honest)
 * Modern admin-1 geometry, not historical frontiers; splits inside single big units are Voronoi approximations.
-* Americas, sub-Saharan Africa, Oceania and most of Siberia are not refined (extended provinces there equal classic ones).
+* Refined regions inside one huge admin-1 unit (Nunavut, Western Australia, Sakha) are Voronoi cuts with approximate frontiers.
 * Resource/climate values are heuristics; coal/iron/luxury use curated approximate districts.
 * Rivers only where a border follows a river; rivers crossing a province do not create a barrier.
 * Several straits are land-adjacent in the simplified geometry (Bosporus, Gibraltar): they are features, not sea links.
