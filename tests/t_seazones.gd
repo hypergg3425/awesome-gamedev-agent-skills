@@ -4,7 +4,7 @@ extends TestCase
 
 const PORTS := {
 	"ita_veneto": "Adriatic Sea", "ita_friuli": "Adriatic Sea", "ita_apulia": "Adriatic Sea", "ita_eastern_sicily": "Ionian Sea",
-	"ita_sicily": "Tyrrhenian Sea", "ita_campania": "Tyrrhenian Sea", "ita_liguria": "Ligurian Sea", "fra_provence": "Ligurian Sea",
+	"ita_sicily": "Tyrrhenian Sea", "ita_campania": "Tyrrhenian Sea", "ita_liguria": "Ligurian Sea", "fra_provence": "Mediterranean Sea",
 	"esp_catalonia": "Mediterranean Sea", "esp_valencia": "Mediterranean Sea", "tun_tunisia": "Mediterranean Sea", "egy_delta": "Mediterranean Sea",
 	"tur_constantinople": "Sea of Marmara", "grc_attica": "Aegean Sea", "rus_crimea_ru": "Black Sea", "gbr_kent_sussex": "English Channel",
 	"nld_holland": "North Sea", "gbr_merseyside": "Irish Sea", "prt_algarve": "Atlantic Ocean", "irl_munster": "Atlantic Ocean",

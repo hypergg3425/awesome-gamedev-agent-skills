@@ -397,7 +397,7 @@ func _on_province_tapped(pid: String) -> void:
 	hud.close_detail()
 	ContextPopup.close_all(self)
 	var a: Dictionary = Game.state["armies"].get(Game.selected_army, {})
-	var has_sel := not a.is_empty() and a["owner"] == Game.active_player and a["loc"] != ""
+	var has_sel: bool = not a.is_empty() and a["owner"] == Game.active_player and a["loc"] != ""
 	# 1) tapping the land of the selected unit again: leave unit mode and select the land
 	if has_sel and a["loc"] == pid:
 		if move_bar.visible:
