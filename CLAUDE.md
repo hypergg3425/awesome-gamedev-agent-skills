@@ -12,6 +12,9 @@ xvfb-run -a -s "-screen 0 1280x720x24" godot --path . --rendering-driver opengl3
 xvfb-run -a -s "-screen 0 2560x1440x24" godot --path . --rendering-driver opengl3 res://tests/ui_layout_check.tscn -- sizes=800x360,1280x720 [touch=1 notch=1 lang=tr scale=1.3]
 xvfb-run -a -s "-screen 0 2560x1440x24" godot --path . --rendering-driver opengl3 --resolution 854x393 res://tests/ui_interaction.tscn
 xvfb-run -a -s "-screen 0 2560x1440x24" godot --path . --rendering-driver opengl3 res://tests/ui_regress.tscn [-- update=1]   # refs: tests/ui_refs/
+godot --headless --path . res://tests/perf.tscn -- world_conquest 12     # per-phase turn timing (IMPERIUM_MAP_SET=extended for the big map); perf_ai / perf_detail / perf_phone (phone-speed ESTIMATE)
+godot --headless --path . res://tests/golden.tscn -- world_conquest 30   # state hash after N AI turns: must not change when only optimising
+python3 tools/validate_map.py                                       # map set validation
 python3 tools/validate_content.py                                   # scenario/event schema validation
 python3 tools/scan_keys.py && python3 tools/strings/build_strings.py # localisation key scan / regenerate strings.json
 ```
