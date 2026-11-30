@@ -220,4 +220,5 @@ func _start() -> void:
 	if not r["ok"]:
 		Dialogs.info(self, Loc.t("ERR_GENERIC"), NoteFmt.error_text(str(r["reason"])))
 		return
+	LoadingScreen.show(get_tree(), int(Game.state.get("seed", 0)) if Game.state is Dictionary else -1)
 	Nav.go(get_tree(), "campaign")

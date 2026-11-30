@@ -304,7 +304,7 @@ func _army(s: Dictionary, p: Dictionary) -> void:
 			if uid != UnitUtil.best_of(s, me, u["cls"]) and not (uid in s["countries"][me]["special_units"]):
 				continue
 			var rh := HBoxContainer.new()
-			rh.add_child(UI.icon_rect("unit_" + str(u["cls"]), 28, UI.GOLD_LIGHT))
+			rh.add_child(UnitArt.rect(uid, 40.0) if UnitArt.texture(uid) != null else UI.icon_rect("unit_" + str(u["cls"]), 28, UI.GOLD_LIGHT))
 			var ul := UI.label(Defs.unit_name(uid), "Value")
 			ul.size_flags_horizontal = Control.SIZE_EXPAND_FILL
 			rh.add_child(ul)

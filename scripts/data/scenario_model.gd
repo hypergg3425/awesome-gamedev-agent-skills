@@ -72,7 +72,7 @@ func add_country(en: String, tr: String, col: Color, provs: Array, capital: Stri
 		n += 1
 		tag = "C%02d" % n
 	var hex := "#" + col.to_html(false)
-	def["countries"][tag] = {"name": {"en": en, "tr": tr}, "short": {"en": en, "tr": tr}, "color": hex, "flag": {"p": "hstripes", "c": [hex, "#f2f2f2"], "charge": "star"},
+	def["countries"][tag] = {"name": {"en": en, "tr": tr}, "short": {"en": en, "tr": tr}, "color": hex, "flag": FlagLib.generic(col, "bordure", "star5"),
 		"culture": "latin", "religion": "catholic", "gov": "feudal_kingdom", "ruler": {"name": "Ruler", "adm": 5, "dip": 5, "mil": 5, "age": 35, "dynasty": ""},
 		"capital": capital, "provinces": provs.duplicate(), "civ": "average", "military": "medium", "ai": "opportunistic", "playable": true}
 	for p in provs:
@@ -99,8 +99,9 @@ func set_name(tag: String, en: String, tr: String) -> void:
 func set_color(tag: String, col: Color) -> void:
 	var c: Dictionary = def["countries"][tag]
 	c["color"] = "#" + col.to_html(false)
-	if c["flag"].get("c") is Array and (c["flag"]["c"] as Array).size() > 0:
-		c["flag"]["c"][0] = c["color"]
+	var fl: Dictionary = c["flag"]
+	if fl.has("tpl"):
+		c["flag"] = FlagLib.generic(col, str(fl["tpl"]), str(fl.get("chg", "none")))
 
 func set_ruler(tag: String, name: String, adm: int, dip: int, mil: int) -> void:
 	var r: Dictionary = def["countries"][tag]["ruler"]
