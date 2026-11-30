@@ -128,9 +128,9 @@ PASSES = [
 # Extra sea labels: (marine-poly name, Turkish) -- looked up in ne_10m_geography_marine_polys
 SEA_TR_EXTRA = {
     'Ionian Sea': 'İyon Denizi', 'Tyrrhenian Sea': 'Tiren Denizi', 'Ligurian Sea': 'Ligurya Denizi', 'Alboran Sea': 'Alboran Denizi',
-    'Sea of Marmara': 'Marmara Denizi', 'Sea of Azov': 'Azak Denizi', 'Gulf of Bothnia': 'Botna Körfezi', 'Irish Sea': 'İrlanda Denizi',
+    'Sea of Marmara': 'Marmara Denizi', 'Sea of Azov': 'Azak Denizi', 'Gulf of Bothnia': 'Botni Körfezi', 'Irish Sea': 'İrlanda Denizi',
     'Celtic Sea': 'Kelt Denizi', 'Gulf of Aden': 'Aden Körfezi', 'Gulf of Oman': 'Umman Körfezi', 'Andaman Sea': 'Andaman Denizi',
-    'Java Sea': 'Cava Denizi', 'Celebes Sea': 'Selebes Denizi', 'Sea of Okhotsk': 'Okhotsk Denizi', 'Gulf of Thailand': 'Tayland Körfezi',
+    'Java Sea': 'Cava Denizi', 'Celebes Sea': 'Celebes Denizi', 'Sea of Okhotsk': 'Ohotsk Denizi', 'Gulf of Thailand': 'Tayland Körfezi',
     'Taiwan Strait': 'Tayvan Boğazı', 'Bohai Sea': 'Bohai Denizi', 'Arabian Sea': 'Umman Denizi', 'Aegean Sea': 'Ege Denizi',
     'Sea of Crete': 'Girit Denizi', 'Gulf of Finland': 'Finlandiya Körfezi', 'Gulf of Riga': 'Riga Körfezi', 'Kattegat': 'Kattegat',
     'Skagerrak': 'Skagerrak', 'Bay of Biscay': 'Biskay Körfezi', 'Levantine Sea': 'Levant Denizi', 'Gulf of Suez': 'Süveyş Körfezi',
@@ -138,6 +138,12 @@ SEA_TR_EXTRA = {
     'Banda Sea': 'Banda Denizi', 'Timor Sea': 'Timor Denizi', 'Arafura Sea': 'Arafura Denizi', 'Gulf of Tonkin': 'Tonkin Körfezi',
     'Sea of Japan': 'Japon Denizi', 'Seto Inland Sea': 'Seto İç Denizi', 'Yellow Sea': 'Sarı Deniz', 'East China Sea': 'Doğu Çin Denizi',
     'Bay of Bengal': 'Bengal Körfezi', 'Adriatic Sea': 'Adriyatik Denizi',
+    # Natural Earth name_tr (added for correct coastal sea-zone names, tools/gen_sea_zones.py)
+    'Bering Sea': 'Bering Denizi', 'Hudson Bay': 'Hudson Körfezi', 'Baffin Bay': 'Baffin Körfezi', 'Beaufort Sea': 'Beaufort Denizi',
+    'Kara Sea': 'Kara Denizi', 'Laptev Sea': 'Laptev Denizi', 'East Siberian Sea': 'Doğu Sibirya Denizi', 'White Sea': 'Beyazdeniz',
+    'Gulf of Alaska': 'Alaska Körfezi', 'Gulf of California': 'California Körfezi', 'Balearic Sea': 'Balear Denizi',
+    'Gulf of Carpentaria': 'Carpentaria Körfezi', 'Great Australian Bight': 'Büyük Avustralya Körfezi', 'Chukchi Sea': 'Çukçi Denizi',
+    'Greenland Sea': 'Grönland Denizi',
 }
 
 # Great deserts as lon/lat boxes (lon0, lat0, lon1, lat1), approximate; they top up the Natural Earth "Desert"

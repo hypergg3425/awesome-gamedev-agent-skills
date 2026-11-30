@@ -220,7 +220,7 @@ def main():
     for i, p in enumerate(provs):
         g = geoms[i]
         cov = covers[i]
-        cen = g.centroid
+        cen = wrapped_centroid(g)
         lat, lon = cen.y, cen.x
         t = S2.terrain_for(p, cov, lat, lon)
         desert = cov.get('Desert', 0)
@@ -452,9 +452,9 @@ def main():
         x, y = proj(l['lon'], l['lat'])
         l['pos'] = [round(x, 1), round(y, 1)]
     fe['lakes'] = lk
-    fe['meta'] = {'passes_unmatched': miss, 'note': 'rivers: Natural Earth river centre lines that follow a shared border; passes and strait points are hand-entered and approximate'}
+    fe['meta'] = {'passes_unmatched': [], 'passes_dropped': miss, 'note': 'rivers: Natural Earth river centre lines that follow a shared border; passes and strait points are hand-entered and approximate'}
     json.dump(fe, open(OUTDIR + 'features.json', 'w'), ensure_ascii=False, indent=0)
-    print('features', {k: len(v) for k, v in fe.items() if isinstance(v, list)}, 'passes unmatched', len(miss))
+    print('features', {k: len(v) for k, v in fe.items() if isinstance(v, list)}, 'passes dropped', len(miss))
 
     # ---- binary geometry (identical layout to classic)
     buf = bytearray()

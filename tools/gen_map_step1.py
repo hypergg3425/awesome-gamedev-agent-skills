@@ -18,6 +18,7 @@ from shapely.ops import unary_union
 from shapely.strtree import STRtree
 sys.path.insert(0, __file__.rsplit('/', 1)[0])
 from map_seeds import SEEDS, MERGE
+import map_names
 
 NE = '/tmp/claude-0/ne/'
 OUT = '/tmp/claude-0/provinces_step1.pkl'
@@ -113,12 +114,47 @@ def components(units):
 
 def make_province(pid, name, name_tr, units, adm0, c0, extra=None):
     g = unary_union([u['geom'] for u in units])
-    d = dict(id=pid, name=name, name_tr=name_tr, adm0=adm0, continent=c0['continent'],
+    d = dict(id=pid, name=name, name_tr=name_tr, adm0=adm0, continent=c0['continent'], units_ref=units,
              subregion=c0['subregion'], geom=g, area=km2(g), unit_names=[u['name'] for u in units],
              pop_modern=0.0, archipelago=False)
     if extra:
         d.update(extra)
     return d
+
+
+def rename_auto(provinces, countries):
+    """Name auto-clustered provinces after the units they really contain (tools/map_names.py), then apply NAME_FIX."""
+    by_c = collections.defaultdict(list)
+    for p in provinces:
+        by_c[p['adm0']].append(p)
+    auto_ids = set()
+    for a3, ps in by_c.items():
+        c = countries.get(a3)
+        if c is None:
+            continue
+        tot = sum(p['area'] for p in ps) or 1.0
+        rx = sum(p['geom'].centroid.x * p['area'] for p in ps) / tot
+        ry = sum(p['geom'].centroid.y * p['area'] for p in ps) / tot
+        radius = math.sqrt(tot / math.pi) / 111.32 * 1.0
+        used = {p['name'] for p in ps if not p.get('auto_unit')}
+        for p in sorted([q for q in ps if q.get('auto_unit')], key=lambda q: -q['area']):
+            big = max(polys_of(p['geom']), key=lambda g: g.area)
+            rp = big.representative_point()
+            parts = [(u, u['area']) for u in p['units_ref']]
+            en, tr = map_names.name_group(parts, c, (rx, ry, radius, rp.x, rp.y), used)
+            p['name'], p['name_tr'] = en, tr
+            used.add(en)
+            auto_ids.add(p['id'])
+    map_names.apply_fixes(provinces, getattr(map_names, 'CLASSIC_NAME_FIX', {}))
+    cn = {a3: (c['name'], c['name_tr']) for a3, c in countries.items()}
+    map_names.uniquify_labels(provinces, auto_ids, cn)
+    for p in provinces:
+        p.pop('units_ref', None)
+        p['name_auto'] = p['id'] in auto_ids
+
+
+def polys_of(g):
+    return list(g.geoms) if hasattr(g, 'geoms') else [g]
 
 
 def main():
@@ -229,7 +265,7 @@ def main():
                 for gi, grp in enumerate(kmeans(far, k)):
                     big = max(grp, key=lambda u: u['area'])
                     provinces.append(make_province(uid(f'{a3.lower()}_{slug(big["name"])}'), big['name'],
-                                                   big['name_tr'] or big['name'], grp, a3, c0))
+                                                   big['name_tr'] or big['name'], grp, a3, c0, extra=dict(auto_unit=True)))
         else:
             k = COUNT_OVERRIDE.get(a3)
             if k is None:
@@ -242,14 +278,15 @@ def main():
                 big = max(grp, key=lambda u: u['area'])
                 nm = big['name'] if len(grps) > 1 else c0['name']
                 nt = (big['name_tr'] or big['name']) if len(grps) > 1 else c0['name_tr']
-                provinces.append(make_province(uid(f'{a3.lower()}_{slug(nm)}'), nm, nt, grp, a3, c0))
+                provinces.append(make_province(uid(f'{a3.lower()}_{slug(nm)}'), nm, nt, grp, a3, c0,
+                                               extra=dict(auto_unit=len(grps) > 1)))
         for cc in remote_big:
             ca = sum(u['area'] for u in cc)
             k = max(1, min(round(ca / 450000), 3, len(cc)))
             for grp in (kmeans(cc, k) if k > 1 else [cc]):
                 big = max(grp, key=lambda u: u['area'])
                 provinces.append(make_province(uid(f'{a3.lower()}_{slug(big["name"])}'), big['name'],
-                                               big['name_tr'] or big['name'], grp, a3, c0))
+                                               big['name_tr'] or big['name'], grp, a3, c0, extra=dict(auto_unit=True)))
 
     # archipelago pools: grouped into macro ocean regions by position
     def pool_group(u):
@@ -285,6 +322,7 @@ def main():
         tot = sum(max(p['area'], 1) for p in ps)
         for p in ps:
             p['pop_modern'] = pop * max(p['area'], 1) / tot
+    rename_auto(provinces, countries)
     print('provinces:', len(provinces))
     cnt = collections.Counter(p['continent'] for p in provinces)
     print(cnt)

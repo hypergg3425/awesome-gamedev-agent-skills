@@ -1,0 +1,560 @@
+{
+"zones": {
+"sea_0": {
+"name": {
+"en": "Arctic Ocean",
+"tr": "Arktik Okyanusu"
+},
+"provinces": [
+"can_northwest_territories",
+"rus_krasnoyarsk",
+"rus_sakha_yakutia"
+]
+},
+"sea_1": {
+"name": {
+"en": "Atlantic Ocean",
+"tr": "Atlas Okyanusu"
+},
+"provinces": [
+"bhs_bahamas",
+"can_ontario",
+"esp_extremadura",
+"gbr_ulster",
+"irl_connacht",
+"irl_leinster",
+"irl_munster",
+"mar_fez",
+"mar_marrakesh",
+"mrt_tagant",
+"prt_north_portugal",
+"prt_south_portugal",
+"sah_w_sahara",
+"sen_senegal",
+"usa_michigan",
+"usa_new_york",
+"usa_north_carolina"
+]
+},
+"sea_2": {
+"name": {
+"en": "Pacific Ocean",
+"tr": "Büyük Okyanus"
+},
+"provinces": [
+"can_british_columbia",
+"can_yukon",
+"gtm_guatemala",
+"mex_jalisco",
+"mex_sonora",
+"slv_el_salvador",
+"usa_alaska",
+"usa_california",
+"usa_idaho",
+"usa_oregon"
+]
+},
+"sea_3": {
+"name": {
+"en": "Pacific Ocean",
+"tr": "Büyük Okyanus"
+},
+"provinces": [
+"arg_cordoba",
+"chl_antofagasta",
+"col_amazonas",
+"ecu_ecuador",
+"fji_fiji",
+"idn_maluku",
+"idn_papua",
+"per_loreto",
+"per_madre_de_dios",
+"rus_maga_buryatdan"
+]
+},
+"sea_4": {
+"name": {
+"en": "Indian Ocean",
+"tr": "Hint Okyanusu"
+},
+"provinces": [
+"aus_northern_territory",
+"aus_western_australia",
+"idn_jawa_timur",
+"idn_nusa_tenggara_timur",
+"ken_kenya",
+"tls_timor_leste",
+"tza_morogoro",
+"zaf_eastern_cape"
+]
+},
+"sea_5": {
+"name": {
+"en": "Atlantic Ocean",
+"tr": "Atlas Okyanusu"
+},
+"provinces": [
+"ago_malanje",
+"arg_buenos_aires",
+"arg_santa_cruz",
+"bra_maranhao",
+"bra_minas_gerais",
+"bra_para",
+"bra_piaui",
+"bra_rio_grande_do_sul",
+"chl_magallanes_y_antartica_chilena",
+"cod_bandundu",
+"cog_congo",
+"flk_falkland_is",
+"fra_guyane_francaise",
+"gin_guinea",
+"gmb_gambia",
+"gnb_guinea_bissau",
+"guy_guyana",
+"lbr_liberia",
+"nam_namibia",
+"sle_sierra_leone",
+"sur_suriname",
+"ury_uruguay",
+"zaf_northern_cape"
+]
+},
+"sea_6": {
+"name": {
+"en": "Black Sea",
+"tr": "Karadeniz"
+},
+"provinces": [
+"bgr_moesia",
+"bgr_thrace_bg",
+"geo_georgia",
+"rou_moldavia",
+"rou_wallachia",
+"rus_don",
+"tur_armenia_highlands",
+"tur_bithynia",
+"tur_central_anatolia",
+"tur_constantinople",
+"tur_pontus",
+"ukr_pontic_steppe",
+"ukr_sloboda"
+]
+},
+"sea_7": {
+"name": {
+"en": "Philippine Sea",
+"tr": "Filipin Denizi"
+},
+"provinces": [
+"idn_kalimantan_timur",
+"idn_maluku_utara",
+"isl_micronesia",
+"phl_isabela",
+"phl_palawan"
+]
+},
+"sea_8": {
+"name": {
+"en": "Tasman Sea",
+"tr": "Tasman Denizi"
+},
+"provinces": [
+"aus_south_australia",
+"aus_tasmania",
+"isl_polynesia",
+"nzl_canterbury",
+"nzl_waikato"
+]
+},
+"sea_9": {
+"name": {
+"en": "Bay of Bengal",
+"tr": "Bengal Körfezi"
+},
+"provinces": [
+"bgd_bangladesh",
+"idn_sumatera_utara",
+"ind_bihar",
+"ind_odisha",
+"ind_tamil_nadu",
+"lka_sri_lanka",
+"mmr_shan",
+"mmr_tanintharyi"
+]
+},
+"sea_10": {
+"name": {
+"en": "South China Sea",
+"tr": "Güney Çin Denizi"
+},
+"provinces": [
+"brn_brunei",
+"idn_kalimantan_tengah",
+"idn_riau",
+"khm_cambodia",
+"mys_pahang",
+"mys_sabah",
+"mys_sarawak",
+"tha_chiang_mai",
+"tha_surat_thani",
+"vnm_gia_lai",
+"vnm_nghe_an"
+]
+},
+"sea_11": {
+"name": {
+"en": "Arabian Sea",
+"tr": "Umman Denizi"
+},
+"provinces": [
+"ind_karnataka",
+"ind_maharashtra",
+"ind_rajasthan",
+"irn_kerman",
+"omn_oman",
+"pak_baluchistan",
+"som_somalia",
+"yem_yemen"
+]
+},
+"sea_12": {
+"name": {
+"en": "Caribbean Sea",
+"tr": "Karayip Denizi"
+},
+"provinces": [
+"blz_belize",
+"col_antioquia",
+"cri_costa_rica",
+"cub_cuba",
+"dom_dominican_rep",
+"hnd_honduras",
+"hti_haiti",
+"isl_caribbean",
+"jam_jamaica",
+"mex_campeche",
+"nic_nicaragua",
+"pan_panama",
+"pri_puerto_rico",
+"tto_trinidad_and_tobago",
+"ven_venezuela"
+]
+},
+"sea_13": {
+"name": {
+"en": "Gulf of Mexico",
+"tr": "Meksika Körfezi"
+},
+"provinces": [
+"mex_chihuahua",
+"mex_oaxaca",
+"usa_georgia",
+"usa_texas"
+]
+},
+"sea_14": {
+"name": {
+"en": "Labrador Sea",
+"tr": "Labrador Denizi"
+},
+"provinces": [
+"can_newfoundland_and_labrador",
+"can_nunavut",
+"can_quebec",
+"grl_greenland"
+]
+},
+"sea_15": {
+"name": {
+"en": "Caspian Sea",
+"tr": "Hazar Denizi"
+},
+"provinces": [
+"kaz_aqtobe",
+"rus_north_caucasus",
+"tkm_turkmenistan"
+]
+},
+"sea_16": {
+"name": {
+"en": "Red Sea",
+"tr": "Kızıldeniz"
+},
+"provinces": [
+"dji_djibouti",
+"egy_upper_egypt",
+"eri_eritrea",
+"sau_hejaz",
+"sau_najd",
+"sdn_northern"
+]
+},
+"sea_17": {
+"name": {
+"en": "Persian Gulf",
+"tr": "Basra Körfezi"
+},
+"provinces": [
+"are_united_arab_emirates",
+"irn_fars",
+"irn_khuzestan",
+"irq_basra",
+"kwt_kuwait",
+"qat_qatar",
+"sau_al_hasa"
+]
+},
+"sea_18": {
+"name": {
+"en": "Norwegian Sea",
+"tr": "Norveç Denizi"
+},
+"provinces": [
+"isl_atlantic",
+"isl_iceland",
+"swe_norrland"
+]
+},
+"sea_19": {
+"name": {
+"en": "Bay of Biscay",
+"tr": "Biskay Körfezi"
+},
+"provinces": [
+"esp_asturias",
+"esp_galicia",
+"esp_navarre",
+"fra_aquitaine",
+"fra_poitou"
+]
+},
+"sea_20": {
+"name": {
+"en": "Mozambique Channel",
+"tr": "Mozambik Kanalı"
+},
+"provinces": [
+"isl_indian_ocean",
+"mdg_madagascar",
+"moz_gaza",
+"moz_niassa"
+]
+},
+"sea_21": {
+"name": {
+"en": "Gulf of Guinea",
+"tr": "Gine Körfezi"
+},
+"provinces": [
+"ben_benin",
+"civ_cote_d_ivoire",
+"cmr_cameroon",
+"gab_gabon",
+"gha_ghana",
+"gnq_eq_guinea",
+"nga_niger",
+"nga_taraba",
+"tgo_togo"
+]
+},
+"sea_22": {
+"name": {
+"en": "Baltic Sea",
+"tr": "Baltık Denizi"
+},
+"provinces": [
+"deu_mecklenburg",
+"dnk_zealand",
+"est_estonia",
+"fin_south_finland",
+"isl_arctic",
+"ltu_lithuania",
+"lva_latvia",
+"pol_greater_poland",
+"pol_pomerania",
+"rus_koenigsberg",
+"rus_novgorod",
+"swe_gotaland",
+"swe_svealand"
+]
+},
+"sea_23": {
+"name": {
+"en": "Barents Sea",
+"tr": "Barents Denizi"
+},
+"provinces": [
+"fin_north_finland",
+"nor_north_norway",
+"rus_karelia",
+"rus_north_russia",
+"rus_urals"
+]
+},
+"sea_24": {
+"name": {
+"en": "North Sea",
+"tr": "Kuzey Denizi"
+},
+"provinces": [
+"bel_flanders",
+"deu_holstein",
+"deu_lower_saxony",
+"dnk_jutland",
+"gbr_east_anglia",
+"gbr_highland_scotland",
+"gbr_lowland_scotland",
+"gbr_midlands",
+"gbr_northumbria",
+"nld_frisia",
+"nld_holland",
+"nor_south_norway",
+"nor_west_norway"
+]
+},
+"sea_25": {
+"name": {
+"en": "Yellow Sea",
+"tr": "Sarı Deniz"
+},
+"provinces": [
+"chn_jilin",
+"kor_gangwon",
+"prk_north_korea"
+]
+},
+"sea_26": {
+"name": {
+"en": "East China Sea",
+"tr": "Doğu Çin Denizi"
+},
+"provinces": [
+"chn_guangxi",
+"chn_hunan",
+"jpn_nagano",
+"jpn_okinawa",
+"kor_north_gyeongsang",
+"twn_taiwan"
+]
+},
+"sea_27": {
+"name": {
+"en": "English Channel",
+"tr": "Manş Denizi"
+},
+"provinces": [
+"fra_brittany",
+"fra_normandy",
+"fra_picardy",
+"gbr_home_counties",
+"gbr_wales",
+"gbr_wessex"
+]
+},
+"sea_28": {
+"name": {
+"en": "Adriatic Sea",
+"tr": "Adriyatik Denizi"
+},
+"provinces": [
+"alb_albania",
+"hrv_croatia",
+"hrv_dalmatia",
+"ita_apulia",
+"ita_calabria",
+"ita_campania",
+"ita_emilia",
+"ita_lazio",
+"ita_tuscany",
+"ita_veneto",
+"mne_montenegro"
+]
+},
+"sea_29": {
+"name": {
+"en": "Aegean Sea",
+"tr": "Ege Denizi"
+},
+"provinces": [
+"grc_aegean_isles",
+"grc_central_greece",
+"grc_macedonia",
+"grc_morea",
+"grc_thrace_greece",
+"tur_aegean_anatolia",
+"tur_eastern_thrace"
+]
+},
+"sea_30": {
+"name": {
+"en": "Sargasso Sea",
+"tr": "Sargasso Denizi"
+},
+"provinces": []
+},
+"sea_31": {
+"name": {
+"en": "Mediterranean Sea",
+"tr": "Akdeniz"
+},
+"provinces": [
+"cyp_cyprus",
+"dza_algiers",
+"dza_constantine",
+"dza_oran",
+"egy_cairo",
+"egy_delta",
+"egy_sinai",
+"esp_andalusia",
+"esp_catalonia",
+"esp_valencia",
+"fra_languedoc",
+"fra_provence",
+"grc_crete",
+"isl_mediterranean",
+"isr_galilee",
+"isr_judea",
+"isr_negev",
+"ita_liguria",
+"ita_sardinia",
+"ita_sicily",
+"lbn_lebanon",
+"lby_cyrenaica",
+"lby_tripolitania",
+"syr_aleppo",
+"syr_damascus",
+"tun_tunisia",
+"tur_cilicia"
+]
+},
+"sea_32": {
+"name": {
+"en": "Coral Sea",
+"tr": "Mercan Denizi"
+},
+"provinces": [
+"aus_new_south_wales",
+"aus_queensland",
+"isl_melanesia",
+"ncl_new_caledonia",
+"png_west_new_britain",
+"png_western",
+"slb_solomon_is",
+"vut_vanuatu"
+]
+},
+"sea_33": {
+"name": {
+"en": "Sea of Japan",
+"tr": "Japon Denizi"
+},
+"provinces": [
+"jpn_hokkaido",
+"jpn_iwate",
+"rus_khabarovsk",
+"rus_primor_ye"
+]
+}
+},
+"note": "tools/gen_sea_zones.py: nearest Natural Earth marine polygon per coastal province"
+}

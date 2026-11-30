@@ -117,4 +117,31 @@ static func upgrade_def(def: Dictionary) -> Dictionary:
 			o["count"] = int(ceil(float(o["count"]) * float(Defs.province_ids.size()) / float(maxi(Defs.parents.size(), 1))))
 		if str(o.get("province", "")) != "":
 			o["province"] = core_of(str(o["province"]))
+	if d.has("province_names"):
+		d["province_names"] = _remap_names(d["province_names"], str(d.get("id", "")))
 	return d
+
+static var _layers: Dictionary = {}
+static var _layers_loaded := false
+
+## data/map600/name_layers.json {scenario id: {classic id: [child ids]}} (tools/gen_name_layers.py): a scenario name written for
+## a split classic province is shown only on the children that contain the places it names.
+static func _remap_names(names: Dictionary, scenario_id: String) -> Dictionary:
+	if not _layers_loaded:
+		_layers_loaded = true
+		var path := str(Defs.MAP_DIRS["extended"]) + "/name_layers.json"
+		if FileAccess.file_exists(path):
+			var parsed: Variant = JSON.parse_string(FileAccess.get_file_as_string(path))
+			if parsed is Dictionary:
+				_layers = parsed
+	var layer: Dictionary = _layers.get(scenario_id, {})
+	if layer.is_empty():
+		return names
+	var out := {}
+	for pid in names:
+		if layer.has(pid):
+			for kid in layer[pid]:
+				out[str(kid)] = names[pid]
+		else:
+			out[pid] = names[pid]
+	return out

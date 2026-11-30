@@ -16,10 +16,15 @@
 "afg_ghor"
 ],
 "ago_malanje": [
-"ago_malanje"
+"ago_malanje",
+"ago_huila_cunene",
+"ago_malanje_cuanza_sul",
+"ago_uige_zaire"
 ],
 "ago_moxico": [
-"ago_moxico"
+"ago_moxico",
+"ago_moxico_2",
+"ago_lunda_norte_lunda_sul"
 ],
 "alb_albania": [
 "alb_albania",
@@ -31,16 +36,28 @@
 "are_trucial_coast"
 ],
 "arg_buenos_aires": [
-"arg_buenos_aires"
+"arg_buenos_aires",
+"arg_rio_negro",
+"arg_southern_buenos_aires",
+"arg_la_pampa",
+"arg_neuquen"
 ],
 "arg_cordoba": [
-"arg_cordoba"
+"arg_cordoba",
+"arg_mendoza",
+"arg_corrientes",
+"arg_entre_rios"
 ],
 "arg_salta": [
-"arg_salta"
+"arg_salta",
+"arg_la_rioja_san_juan",
+"arg_chaco_formosa",
+"arg_santiago_del_estero",
+"arg_catamarca"
 ],
 "arg_santa_cruz": [
-"arg_santa_cruz"
+"arg_santa_cruz",
+"arg_chubut"
 ],
 "arm_armenia": [
 "arm_armenia",
@@ -49,22 +66,62 @@
 "arm_syunik"
 ],
 "aus_new_south_wales": [
-"aus_new_south_wales"
+"aus_new_south_wales",
+"aus_northwestern_new_south_wales",
+"aus_northeastern_new_south_wales",
+"aus_southern_new_south_wales",
+"aus_northern_new_south_wales"
 ],
 "aus_northern_territory": [
-"aus_northern_territory"
+"aus_northern_territory",
+"aus_northeastern_northern_territory",
+"aus_southern_northern_territory",
+"aus_newcastle_waters_region",
+"aus_southwestern_northern_territory",
+"aus_northern_northern_territory",
+"aus_eastern_northern_territory",
+"aus_western_northern_territory"
 ],
 "aus_queensland": [
-"aus_queensland"
+"aus_queensland",
+"aus_mount_isa_region",
+"aus_boulia_region",
+"aus_cairns_region",
+"aus_charleville_region",
+"aus_brisbane_region",
+"aus_townsville_region",
+"aus_birdsville_region",
+"aus_rockhampton_region",
+"aus_weipa_region"
 ],
 "aus_south_australia": [
-"aus_south_australia"
+"aus_south_australia",
+"aus_victoria",
+"aus_northwestern_south_australia",
+"aus_southeastern_south_australia",
+"aus_western_south_australia",
+"aus_northern_south_australia",
+"aus_eastern_south_australia"
 ],
 "aus_tasmania": [
 "aus_tasmania"
 ],
 "aus_western_australia": [
-"aus_western_australia"
+"aus_western_australia",
+"aus_carnarvon_region",
+"aus_geraldton_region",
+"aus_eastern_western_australia",
+"aus_roebourne_region",
+"aus_kalgoorlie_region",
+"aus_port_hedland_region",
+"aus_kaltukatjara_region",
+"aus_esperance_region",
+"aus_northeastern_western_australia",
+"aus_broome_region",
+"aus_halls_creek_region",
+"aus_northern_western_australia",
+"aus_kununurra_region",
+"aus_perth_region"
 ],
 "aut_austria": [
 "aut_austria",
@@ -145,31 +202,77 @@
 "blz_belize"
 ],
 "bol_bolivia": [
-"bol_bolivia"
+"bol_bolivia",
+"bol_potosi_cochabamba",
+"bol_beni",
+"bol_la_paz",
+"bol_southeastern_santa_cruz"
 ],
 "bra_amazonas": [
-"bra_amazonas"
+"bra_amazonas",
+"bra_rondonia",
+"bra_roraima",
+"bra_northeast_amazonas",
+"bra_west_amazonas",
+"bra_southwest_amazonas",
+"bra_east_southeast_amazonas",
+"bra_west_southwest_amazonas",
+"bra_north_amazonas",
+"bra_northwest_amazonas",
+"bra_acre",
+"bra_south_southeast_amazonas"
 ],
 "bra_maranhao": [
-"bra_maranhao"
+"bra_maranhao",
+"bra_northern_maranhao",
+"bra_southern_tocantins",
+"bra_northern_tocantins"
 ],
 "bra_mato_grosso": [
-"bra_mato_grosso"
+"bra_mato_grosso",
+"bra_southwestern_mato_grosso",
+"bra_southern_mato_grosso",
+"bra_eastern_mato_grosso",
+"bra_northwestern_mato_grosso"
 ],
 "bra_mato_grosso_do_sul": [
-"bra_mato_grosso_do_sul"
+"bra_mato_grosso_do_sul",
+"bra_southwestern_goias",
+"bra_corumba_region",
+"bra_goias"
 ],
 "bra_minas_gerais": [
-"bra_minas_gerais"
+"bra_minas_gerais",
+"bra_western_bahia",
+"bra_northeastern_bahia",
+"bra_southern_minas_gerais",
+"bra_western_minas_gerais",
+"bra_southeastern_bahia",
+"bra_espirito_santo"
 ],
 "bra_para": [
-"bra_para"
+"bra_para",
+"bra_southwestern_para",
+"bra_northeastern_para",
+"bra_northwestern_para",
+"bra_western_para",
+"bra_southern_para",
+"bra_amapa",
+"bra_eastern_para"
 ],
 "bra_piaui": [
-"bra_piaui"
+"bra_piaui",
+"bra_pernambuco_paraiba",
+"bra_southwestern_piaui",
+"bra_northeastern_piaui"
 ],
 "bra_rio_grande_do_sul": [
-"bra_rio_grande_do_sul"
+"bra_rio_grande_do_sul",
+"bra_northwestern_rio_grande_do_sul",
+"bra_southeastern_rio_grande_do_sul",
+"bra_northwestern_sao_paulo",
+"bra_southeastern_sao_paulo",
+"bra_santa_catarina"
 ],
 "brn_brunei": [
 "brn_brunei"
@@ -178,34 +281,87 @@
 "btn_bhutan"
 ],
 "bwa_botswana": [
-"bwa_botswana"
+"bwa_botswana",
+"bwa_kgalagadi",
+"bwa_central_botswana"
 ],
 "caf_central_african_rep": [
-"caf_central_african_rep"
+"caf_central_african_rep",
+"caf_bamingui_bangoran_ouham",
+"caf_ouham_pende_ombella_m_poko"
 ],
 "can_alberta": [
-"can_alberta"
+"can_alberta",
+"can_southeastern_saskatchewan",
+"can_southern_saskatchewan",
+"can_northern_alberta",
+"can_northern_saskatchewan",
+"can_southeastern_alberta",
+"can_northwestern_alberta",
+"can_northwestern_saskatchewan"
 ],
 "can_british_columbia": [
-"can_british_columbia"
+"can_british_columbia",
+"can_southeastern_british_columbia",
+"can_northwestern_british_columbia",
+"can_southern_british_columbia",
+"can_northern_british_columbia",
+"can_southwestern_british_columbia"
 ],
 "can_newfoundland_and_labrador": [
-"can_newfoundland_and_labrador"
+"can_newfoundland_and_labrador",
+"can_st_john_s_region"
 ],
 "can_northwest_territories": [
-"can_northwest_territories"
+"can_northwest_territories",
+"can_yellowknife_region",
+"can_northern_northwest_territories",
+"can_central_northwest_territories",
+"can_western_northwest_territories",
+"can_southern_northwest_territories",
+"can_eastern_northwest_territories"
 ],
 "can_nunavut": [
-"can_nunavut"
+"can_nunavut",
+"can_kugluktuk_region",
+"can_baker_lake_region",
+"can_igloolik_region",
+"can_iqaluit_region",
+"can_cambridge_bay_region",
+"can_pond_inlet_region",
+"can_northern_nunavut",
+"can_grise_fiord_region",
+"can_northwestern_nunavut",
+"can_alert_region"
 ],
 "can_ontario": [
-"can_ontario"
+"can_ontario",
+"can_eastern_ontario",
+"can_western_ontario",
+"can_northwestern_ontario",
+"can_central_manitoba",
+"can_northern_manitoba",
+"can_northern_ontario",
+"can_southeastern_ontario",
+"can_southeastern_manitoba",
+"can_southern_ontario"
 ],
 "can_quebec": [
-"can_quebec"
+"can_quebec",
+"can_south_quebec",
+"can_north_northeast_quebec",
+"can_north_quebec",
+"can_south_southwest_quebec",
+"can_south_southeast_quebec",
+"can_east_southeast_quebec",
+"can_north_northwest_quebec",
+"can_new_brunswick_nova_scotia",
+"can_east_quebec"
 ],
 "can_yukon": [
-"can_yukon"
+"can_yukon",
+"can_southern_yukon",
+"can_northern_yukon"
 ],
 "che_switzerland": [
 "che_switzerland",
@@ -213,10 +369,13 @@
 "che_alpine_switzerland"
 ],
 "chl_antofagasta": [
-"chl_antofagasta"
+"chl_antofagasta",
+"chl_araucania_maule",
+"chl_atacama"
 ],
 "chl_magallanes_y_antartica_chilena": [
-"chl_magallanes_y_antartica_chilena"
+"chl_magallanes_y_antartica_chilena",
+"chl_magallanes"
 ],
 "chn_guangxi": [
 "chn_guangxi",
@@ -257,6 +416,7 @@
 "chn_qinghai": [
 "chn_qinghai",
 "chn_qaidam",
+"chn_southeastern_qaidam_basin",
 "chn_yushu",
 "chn_hexi",
 "chn_longyou",
@@ -271,16 +431,20 @@
 ],
 "chn_xinjiang": [
 "chn_xinjiang",
+"chn_northern_dzungaria",
 "chn_tarim_north",
 "chn_tarim_south",
+"chn_western_southern_tarim",
 "chn_turpan_hami",
 "chn_ili",
-"chn_lop_nur"
+"chn_lop_nur",
+"chn_southeastern_xinjiang"
 ],
 "chn_xizang": [
 "chn_xizang",
 "chn_tsang",
 "chn_ngari",
+"chn_southeastern_western_tibet",
 "chn_changtang",
 "chn_kham_west"
 ],
@@ -292,28 +456,46 @@
 "chn_guizhou"
 ],
 "civ_cote_d_ivoire": [
-"civ_cote_d_ivoire"
+"civ_cote_d_ivoire",
+"civ_bas_sassandra_n_zi_comoe"
 ],
 "cmr_cameroon": [
-"cmr_cameroon"
+"cmr_cameroon",
+"cmr_north_cameroon",
+"cmr_southwest_littoral"
 ],
 "cod_bandundu": [
-"cod_bandundu"
+"cod_bandundu",
+"cod_kasai_occidental",
+"cod_southern_bandundu"
 ],
 "cod_katanga": [
-"cod_katanga"
+"cod_katanga",
+"cod_maniema",
+"cod_western_katanga",
+"cod_kasai_oriental",
+"cod_southeastern_katanga"
 ],
 "cod_orientale": [
-"cod_orientale"
+"cod_orientale",
+"cod_orientale_2",
+"cod_northern_equateur",
+"cod_eastern_orientale",
+"cod_northwestern_orientale"
 ],
 "cog_congo": [
-"cog_congo"
+"cog_congo",
+"cog_plateaux_pool"
 ],
 "col_amazonas": [
-"col_amazonas"
+"col_amazonas",
+"col_vichada_guainia",
+"col_amazonas_2",
+"col_narino_cauca"
 ],
 "col_antioquia": [
-"col_antioquia"
+"col_antioquia",
+"col_bolivar_magdalena"
 ],
 "cri_costa_rica": [
 "cri_costa_rica"
@@ -392,7 +574,12 @@
 "dza_algerian_sahara": [
 "dza_algerian_sahara",
 "dza_touat",
+"dza_northern_touat",
+"dza_southern_touat",
 "dza_ahaggar",
+"dza_northwestern_ahaggar",
+"dza_eastern_ahaggar",
+"dza_southern_ahaggar",
 "dza_tassili"
 ],
 "dza_algiers": [
@@ -414,7 +601,8 @@
 "dza_tlemcen",
 "dza_tiaret",
 "dza_saharan_atlas",
-"dza_saoura"
+"dza_saoura",
+"dza_northeastern_saoura"
 ],
 "ecu_ecuador": [
 "ecu_ecuador"
@@ -441,7 +629,9 @@
 "egy_thebes",
 "egy_aswan",
 "egy_eastern_desert",
-"egy_new_valley"
+"egy_new_valley",
+"egy_northwestern_western_oases",
+"egy_southwestern_western_oases"
 ],
 "eri_eritrea": [
 "eri_eritrea"
@@ -499,10 +689,14 @@
 "est_osel"
 ],
 "eth_oromiya": [
-"eth_oromiya"
+"eth_oromiya",
+"eth_amhara_afar",
+"eth_southeastern_oromia",
+"eth_southern_nations"
 ],
 "eth_somali": [
-"eth_somali"
+"eth_somali",
+"eth_southwestern_somali"
 ],
 "fin_north_finland": [
 "fin_north_finland",
@@ -676,7 +870,18 @@
 "grc_thrace_greece"
 ],
 "grl_greenland": [
-"grl_greenland"
+"grl_greenland",
+"grl_central_sermersooq",
+"grl_southern_northeast_greenland",
+"grl_southern_qaasuitsup",
+"grl_northern_qaasuitsup",
+"grl_southwestern_sermersooq",
+"grl_central_qaasuitsup",
+"grl_central_northeast_greenland",
+"grl_northwestern_northeast_greenland",
+"grl_qeqqata",
+"grl_northeastern_sermersooq",
+"grl_northern_northeast_greenland"
 ],
 "gtm_guatemala": [
 "gtm_guatemala"
@@ -741,6 +946,7 @@
 ],
 "idn_papua": [
 "idn_papua",
+"idn_southeastern_papua",
 "idn_bird_head"
 ],
 "idn_riau": [
@@ -1027,10 +1233,12 @@
 ],
 "kaz_aqtobe": [
 "kaz_aqtobe",
+"kaz_southeastern_aktobe",
 "kaz_mangystau",
 "kaz_atyrau",
 "kaz_west_kazakhstan",
-"kaz_kostanay"
+"kaz_kostanay",
+"kaz_north_kazakhstan"
 ],
 "kaz_east_kazakhstan": [
 "kaz_east_kazakhstan",
@@ -1040,12 +1248,16 @@
 ],
 "kaz_qaraghandy": [
 "kaz_qaraghandy",
+"kaz_western_karaganda",
+"kaz_eastern_karaganda",
 "kaz_kyzylorda",
 "kaz_akmola",
 "kaz_pavlodar"
 ],
 "ken_kenya": [
-"ken_kenya"
+"ken_kenya",
+"ken_kenya_rift_valley",
+"ken_kenya_coast"
 ],
 "kgz_kyrgyzstan": [
 "kgz_kyrgyzstan",
@@ -1096,7 +1308,9 @@
 "lby_cyrenaica",
 "lby_sirte",
 "lby_butnan",
-"lby_kufra"
+"lby_kufra",
+"lby_southern_kufra_oasis",
+"lby_northeastern_kufra_oasis"
 ],
 "lby_fezzan": [
 "lby_fezzan",
@@ -1158,22 +1372,32 @@
 "mda_transnistria"
 ],
 "mdg_madagascar": [
-"mdg_madagascar"
+"mdg_madagascar",
+"mdg_menabe_ihorombe",
+"mdg_sofia_sava",
+"mdg_atsimo_andrefana_anosy"
 ],
 "mex_campeche": [
 "mex_campeche"
 ],
 "mex_chihuahua": [
-"mex_chihuahua"
+"mex_chihuahua",
+"mex_coahuila_tamaulipas",
+"mex_northern_chihuahua",
+"mex_durango"
 ],
 "mex_jalisco": [
-"mex_jalisco"
+"mex_jalisco",
+"mex_zacatecas_san_luis_potosi",
+"mex_guerrero"
 ],
 "mex_oaxaca": [
-"mex_oaxaca"
+"mex_oaxaca",
+"mex_chiapas"
 ],
 "mex_sonora": [
-"mex_sonora"
+"mex_sonora",
+"mex_baja_california_sur"
 ],
 "mkd_north_macedonia": [
 "mkd_north_macedonia",
@@ -1181,10 +1405,15 @@
 "mkd_lower_vardar"
 ],
 "mli_kayes": [
-"mli_kayes"
+"mli_kayes",
+"mli_kayes_2"
 ],
 "mli_timbuktu": [
-"mli_timbuktu"
+"mli_timbuktu",
+"mli_gao_kidal",
+"mli_northeastern_tombouctou",
+"mli_northern_tombouctou",
+"mli_mopti"
 ],
 "mmr_shan": [
 "mmr_shan",
@@ -1212,21 +1441,29 @@
 ],
 "mng_omnogovi": [
 "mng_omnogovi",
+"mng_eastern_gobi",
 "mng_khentii",
 "mng_tuul",
 "mng_khangai_south"
 ],
 "moz_gaza": [
-"moz_gaza"
+"moz_gaza",
+"moz_sofala_manica"
 ],
 "moz_niassa": [
-"moz_niassa"
+"moz_niassa",
+"moz_zambezia_nampula",
+"moz_tete"
 ],
 "mrt_tagant": [
-"mrt_tagant"
+"mrt_tagant",
+"mrt_trarza_inchiri"
 ],
 "mrt_tiris_zemmour": [
-"mrt_tiris_zemmour"
+"mrt_tiris_zemmour",
+"mrt_adrar",
+"mrt_hodh_ech_chargui",
+"mrt_northeastern_tiris_zemmour"
 ],
 "mwi_malawi": [
 "mwi_malawi"
@@ -1247,13 +1484,21 @@
 "mys_sarawak"
 ],
 "nam_namibia": [
-"nam_namibia"
+"nam_namibia",
+"nam_karas_hardap",
+"nam_kunene_oshikoto",
+"nam_erongo"
 ],
 "ncl_new_caledonia": [
 "ncl_new_caledonia"
 ],
 "ner_agadez": [
-"ner_agadez"
+"ner_agadez",
+"ner_southwestern_agadez",
+"ner_zinder",
+"ner_diffa",
+"ner_eastern_agadez",
+"ner_northeastern_agadez"
 ],
 "ner_tahoua": [
 "ner_tahoua"
@@ -1262,10 +1507,12 @@
 "nga_borno"
 ],
 "nga_niger": [
-"nga_niger"
+"nga_niger",
+"nga_kogi_oyo"
 ],
 "nga_taraba": [
-"nga_taraba"
+"nga_taraba",
+"nga_bauchi_kaduna"
 ],
 "nic_nicaragua": [
 "nic_nicaragua"
@@ -1342,10 +1589,15 @@
 "pan_panama"
 ],
 "per_loreto": [
-"per_loreto"
+"per_loreto",
+"per_southwestern_loreto",
+"per_northeastern_loreto",
+"per_amazonas_piura"
 ],
 "per_madre_de_dios": [
-"per_madre_de_dios"
+"per_madre_de_dios",
+"per_ayacucho_junin",
+"per_puno_arequipa"
 ],
 "phl_isabela": [
 "phl_isabela",
@@ -1370,7 +1622,8 @@
 "png_west_new_britain"
 ],
 "png_western": [
-"png_western"
+"png_western",
+"png_gulf_morobe"
 ],
 "pol_greater_poland": [
 "pol_greater_poland",
@@ -1420,7 +1673,8 @@
 "prt_algarve"
 ],
 "pry_paraguay": [
-"pry_paraguay"
+"pry_paraguay",
+"pry_san_pedro_itapua"
 ],
 "qat_qatar": [
 "qat_qatar"
@@ -1461,22 +1715,43 @@
 ],
 "rus_khabarovsk": [
 "rus_amur",
+"rus_northwestern_amur",
 "rus_khabarovsk",
-"rus_kamchatka"
+"rus_southeastern_khabarovsk",
+"rus_northeastern_khabarovsk",
+"rus_northern_khabarovsk",
+"rus_northwestern_khabarovsk",
+"rus_kamchatka",
+"rus_northwestern_kamchatka",
+"rus_northern_kamchatka"
 ],
 "rus_koenigsberg": [
 "rus_koenigsberg"
 ],
 "rus_krasnoyarsk": [
 "rus_krasnoyarsk",
+"rus_southern_krasnoyarsk",
+"rus_northwestern_krasnoyarsk",
 "rus_taymyr",
-"rus_evenkia"
+"rus_northern_taymyr",
+"rus_southwestern_taymyr",
+"rus_southeastern_taymyr",
+"rus_evenkia",
+"rus_western_evenkia",
+"rus_northeastern_evenkia",
+"rus_southwestern_evenkia",
+"rus_eastern_evenkia"
 ],
 "rus_maga_buryatdan": [
 "rus_buryat",
+"rus_southwestern_buryat",
 "rus_tuva",
 "rus_chita",
-"rus_maga_buryatdan"
+"rus_southwestern_chita",
+"rus_northern_chita",
+"rus_maga_buryatdan",
+"rus_northeastern_maga_buryatdan",
+"rus_northern_maga_buryatdan"
 ],
 "rus_moscow": [
 "rus_moscow",
@@ -1494,7 +1769,9 @@
 ],
 "rus_north_russia": [
 "rus_north_russia",
+"rus_northeastern_northern_dvina",
 "rus_komi",
+"rus_southern_komi",
 "rus_pechora"
 ],
 "rus_novgorod": [
@@ -1508,8 +1785,30 @@
 ],
 "rus_sakha_yakutia": [
 "rus_sakha_yakutia",
+"rus_khandyga_region",
+"rus_mirny_region",
+"rus_aldan_region",
+"rus_yakutsk_region",
+"rus_udachny_region",
+"rus_chersky_region",
+"rus_batagay_region",
+"rus_zhigansk_region",
+"rus_logashkino_region",
+"rus_tiksi_region",
+"rus_govorovo_region",
+"rus_chokurdakh_region",
+"rus_neryungri_region",
+"rus_natara_region",
+"rus_ust_nera_region",
+"rus_saskylakh_region",
 "rus_irkutsk",
+"rus_eastern_irkutsk",
+"rus_northwestern_irkutsk",
+"rus_southern_irkutsk",
+"rus_northern_irkutsk",
 "rus_chukotka",
+"rus_northwestern_chukotka",
+"rus_eastern_chukotka",
 "rus_altai_kuzbass"
 ],
 "rus_smolensk": [
@@ -1518,11 +1817,21 @@
 ],
 "rus_urals": [
 "rus_urals",
+"rus_southern_middle_urals",
 "rus_bashkiria",
 "rus_perm",
 "rus_tyumen",
+"rus_eastern_khanty_mansi",
+"rus_tyumen_2",
+"rus_northwestern_khanty_mansi",
 "rus_yamal",
-"rus_west_siberia"
+"rus_western_yamal",
+"rus_southeastern_yamal",
+"rus_northern_yamal",
+"rus_west_siberia",
+"rus_novosibirsk",
+"rus_southeastern_tomsk",
+"rus_omsk"
 ],
 "rus_volga": [
 "rus_volga",
@@ -1540,7 +1849,8 @@
 "sau_al_hasa": [
 "sau_al_hasa",
 "sau_hafar",
-"sau_rub_al_khali"
+"sau_rub_al_khali",
+"sau_eastern_rub_al_khali"
 ],
 "sau_hejaz": [
 "sau_hejaz",
@@ -1557,13 +1867,25 @@
 "sau_najran"
 ],
 "sdn_north_kordufan": [
-"sdn_north_kordufan"
+"sdn_north_kordufan",
+"sdn_al_qadarif_kassala",
+"sdn_south_darfur_east_darfur",
+"sdn_west_soudan_central_darfur",
+"sdn_blue_nile_sennar"
 ],
 "sdn_northern": [
-"sdn_northern"
+"sdn_northern",
+"sdn_southeastern_northern_sudan",
+"sdn_red_sea",
+"sdn_northern_north_darfur",
+"sdn_southern_north_darfur",
+"sdn_northwestern_northern_sudan"
 ],
 "sds_s_sudan": [
-"sds_s_sudan"
+"sds_s_sudan",
+"sds_western_equatoria_lakes",
+"sds_western_bahr_el_ghazal",
+"sds_eastern_equatoria"
 ],
 "sen_senegal": [
 "sen_senegal"
@@ -1578,7 +1900,10 @@
 "slv_el_salvador"
 ],
 "som_somalia": [
-"som_somalia"
+"som_somalia",
+"som_somaliland",
+"som_mudug_galguduud",
+"som_bari"
 ],
 "srb_serbia": [
 "srb_serbia",
@@ -1637,10 +1962,16 @@
 "syr_deir_ez_zor"
 ],
 "tcd_batha": [
-"tcd_batha"
+"tcd_batha",
+"tcd_batha_wadi_fira",
+"tcd_kanem_bahr_el_gazel",
+"tcd_chari_baguirmi"
 ],
 "tcd_borkou": [
-"tcd_borkou"
+"tcd_borkou",
+"tcd_ennedi",
+"tcd_southern_borkou",
+"tcd_tibesti"
 ],
 "tgo_togo": [
 "tgo_togo"
@@ -1752,10 +2083,14 @@
 "twn_east_taiwan"
 ],
 "tza_morogoro": [
-"tza_morogoro"
+"tza_morogoro",
+"tza_ruvuma"
 ],
 "tza_tabora": [
-"tza_tabora"
+"tza_tabora",
+"tza_singida_manyara",
+"tza_kagera_mara",
+"tza_mbeya"
 ],
 "uga_uganda": [
 "uga_uganda"
@@ -1790,40 +2125,82 @@
 "ury_uruguay"
 ],
 "usa_alaska": [
-"usa_alaska"
+"usa_alaska",
+"usa_northern_alaska",
+"usa_southeastern_alaska",
+"usa_southern_alaska",
+"usa_southwestern_alaska",
+"usa_northwestern_alaska"
 ],
 "usa_california": [
-"usa_california"
+"usa_california",
+"usa_southeastern_california",
+"usa_northwestern_california",
+"usa_southern_arizona",
+"usa_northern_nevada",
+"usa_northern_arizona"
 ],
 "usa_colorado": [
-"usa_colorado"
+"usa_colorado",
+"usa_kansas",
+"usa_nebraska",
+"usa_oklahoma",
+"usa_arkansas",
+"usa_northeastern_colorado",
+"usa_southwestern_colorado",
+"usa_northeastern_wyoming",
+"usa_southwestern_wyoming"
 ],
 "usa_georgia": [
-"usa_georgia"
+"usa_georgia",
+"usa_alabama_mississippi",
+"usa_florida"
 ],
 "usa_idaho": [
-"usa_idaho"
+"usa_idaho",
+"usa_washington"
 ],
 "usa_michigan": [
-"usa_michigan"
+"usa_michigan",
+"usa_minnesota",
+"usa_pennsylvania",
+"usa_northern_michigan",
+"usa_southern_michigan",
+"usa_ohio"
 ],
 "usa_montana": [
-"usa_montana"
+"usa_montana",
+"usa_eastern_montana"
 ],
 "usa_new_york": [
-"usa_new_york"
+"usa_new_york",
+"usa_maine"
 ],
 "usa_north_carolina": [
-"usa_north_carolina"
+"usa_north_carolina",
+"usa_kentucky_indiana",
+"usa_virginia",
+"usa_tennessee"
 ],
 "usa_oregon": [
-"usa_oregon"
+"usa_oregon",
+"usa_utah",
+"usa_southwestern_oregon"
 ],
 "usa_south_dakota": [
-"usa_south_dakota"
+"usa_south_dakota",
+"usa_south_dakota_2",
+"usa_illinois",
+"usa_iowa"
 ],
 "usa_texas": [
-"usa_texas"
+"usa_texas",
+"usa_central_texas",
+"usa_northeastern_texas",
+"usa_northeastern_new_mexico",
+"usa_southwestern_new_mexico",
+"usa_southern_texas",
+"usa_louisiana"
 ],
 "uzb_bukhoro": [
 "uzb_bukhoro",
@@ -1838,7 +2215,12 @@
 "uzb_navoi"
 ],
 "ven_venezuela": [
-"ven_venezuela"
+"ven_venezuela",
+"ven_apure_guarico",
+"ven_amazonas",
+"ven_zulia_barinas",
+"ven_eastern_bolivar",
+"ven_anzoategui_delta_amacuro"
 ],
 "vnm_gia_lai": [
 "vnm_gia_lai",
@@ -1867,18 +2249,26 @@
 "yem_sadah"
 ],
 "zaf_eastern_cape": [
-"zaf_eastern_cape"
+"zaf_eastern_cape",
+"zaf_free_state_north_west",
+"zaf_kwazulu_natal"
 ],
 "zaf_limpopo": [
 "zaf_limpopo"
 ],
 "zaf_northern_cape": [
-"zaf_northern_cape"
+"zaf_northern_cape",
+"zaf_northeastern_northern_cape",
+"zaf_western_cape"
 ],
 "zmb_zambia": [
-"zmb_zambia"
+"zmb_zambia",
+"zmb_muchinga_northern_zambia",
+"zmb_western_zambia",
+"zmb_northwestern"
 ],
 "zwe_zimbabwe": [
-"zwe_zimbabwe"
+"zwe_zimbabwe",
+"zwe_matabeleland_north"
 ]
 }
