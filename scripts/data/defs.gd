@@ -86,6 +86,8 @@ func load_all() -> void:
 	var t := _read_dict("res://data/technologies.json")
 	techs = t.get("techs", {})
 	tech_lines = t.get("lines", {})
+	techs.merge(_read_dict("res://data/technologies_modern.json").get("techs", {}))   # era-5 additions (tools/gen_modern_content.py)
+	units.merge(_read_dict("res://data/units_modern.json"))
 	governments = _read_dict("res://data/governments.json")
 	reforms = _read_dict("res://data/reforms.json")
 	gov_transitions = _read_dict("res://data/government_transitions.json")
