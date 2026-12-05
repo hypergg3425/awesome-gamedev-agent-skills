@@ -5,6 +5,7 @@ sys.path.insert(0, os.path.dirname(__file__))
 import defs_europe, defs_world  # noqa
 from kit import FLAGS, F
 import mapping
+import mapping_modern, defs_modern  # noqa
 
 ROOT = os.path.abspath(os.path.join(os.path.dirname(__file__), "..", ".."))
 CHRISTIAN = {"catholic", "orthodox", "protestant"}
@@ -62,12 +63,19 @@ def main():
         sc = os.path.basename(f)[:-5]
         mapped = {}
         for tag, c in d["countries"].items():
-            fid = mapping.match(sc, tag, c["name"]["en"])
+            fid = mapping_modern.match(sc, tag) if sc.startswith(("mod", "jul")) else mapping.match(sc, tag, c["name"]["en"])
             if fid is None:
                 fid = generic(c["color"], c.get("religion", ""), c.get("culture", ""), tag in mapping.STEPPE)
             assert fid in FLAGS, (sc, tag, fid)
             mapped[tag] = fid
             assignments.append((sc, tag, c["name"]["en"], fid))
+        if sc.startswith(("modern", "july")):
+            # pretty-printed (indent=1) scenario files round-trip exactly through json
+            for tag, c in d["countries"].items():
+                c["flag"] = {"ref": mapped[tag]}
+                c["flag_kind"] = FLAGS[mapped[tag]]["kind"]
+            open(f, "w", encoding="utf-8").write(json.dumps(d, indent=1, ensure_ascii=False))
+            continue
         # rewrite text: each country line carries one "flag":{...}
         out = []
         for line in txt.split("\n"):

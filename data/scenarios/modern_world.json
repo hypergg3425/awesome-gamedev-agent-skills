@@ -34,12 +34,7 @@
    },
    "color": "#5b9e7c",
    "flag": {
-    "p": "bend",
-    "c": [
-     "#5b9e7c",
-     "#f2efe4"
-    ],
-    "charge": "crown"
+    "ref": "uk_union_1801"
    },
    "religion": "protestant",
    "gov": "constitutional_monarchy",
@@ -68,7 +63,8 @@
     "dip": 6,
     "mil": 4
    },
-   "pop_mult": 1.2377
+   "pop_mult": 1.2377,
+   "flag_kind": "historical"
   },
   "IRL": {
    "name": {
@@ -81,12 +77,7 @@
    },
    "color": "#db99db",
    "flag": {
-    "p": "chevron",
-    "c": [
-     "#db99db",
-     "#f2efe4"
-    ],
-    "charge": "eagle"
+    "ref": "irl"
    },
    "religion": "catholic",
    "gov": "republic",
@@ -107,7 +98,8 @@
    "treasury": 1257,
    "stability": 55,
    "approximate": false,
-   "pop_mult": 3.5147
+   "pop_mult": 3.5147,
+   "flag_kind": "historical"
   },
   "FRA": {
    "name": {
@@ -120,13 +112,7 @@
    },
    "color": "#db99db",
    "flag": {
-    "p": "hstripes",
-    "c": [
-     "#db99db",
-     "#f2efe4",
-     "#6b356b"
-    ],
-    "charge": "star"
+    "ref": "fr_tricolor"
    },
    "religion": "catholic",
    "gov": "republic",
@@ -147,7 +133,8 @@
    "treasury": 5531,
    "stability": 55,
    "approximate": false,
-   "pop_mult": 1.2939
+   "pop_mult": 1.2939,
+   "flag_kind": "historical"
   },
   "DEU": {
    "name": {
@@ -160,12 +147,7 @@
    },
    "color": "#2c8c2c",
    "flag": {
-    "p": "bend",
-    "c": [
-     "#2c8c2c",
-     "#f2efe4"
-    ],
-    "charge": "star"
+    "ref": "deu"
    },
    "religion": "protestant",
    "gov": "republic",
@@ -186,7 +168,8 @@
    "treasury": 7668,
    "stability": 55,
    "approximate": false,
-   "pop_mult": 1.2721
+   "pop_mult": 1.2721,
+   "flag_kind": "historical"
   },
   "NLD": {
    "name": {
@@ -199,12 +182,7 @@
    },
    "color": "#c65959",
    "flag": {
-    "p": "disc",
-    "c": [
-     "#f2efe4",
-     "#c65959"
-    ],
-    "charge": "crown"
+    "ref": "nld_staten"
    },
    "religion": "protestant",
    "gov": "constitutional_monarchy",
@@ -237,7 +215,8 @@
     "en": "Government formation after the October 2025 election was under way; the head of government entry is an office description.",
     "tr": "Ekim 2025 seçiminin ardından hükûmet kurma çalışmaları sürüyordu; hükûmet başkanı girdisi makam tanımıdır."
    },
-   "pop_mult": 1.762
+   "pop_mult": 1.762,
+   "flag_kind": "historical"
   },
   "BEL": {
    "name": {
@@ -250,12 +229,7 @@
    },
    "color": "#59c6ab",
    "flag": {
-    "p": "chevron",
-    "c": [
-     "#59c6ab",
-     "#f2efe4"
-    ],
-    "charge": "crown"
+    "ref": "bel_tricolor"
    },
    "religion": "catholic",
    "gov": "constitutional_monarchy",
@@ -284,7 +258,8 @@
     "dip": 7,
     "mil": 5
    },
-   "pop_mult": 1.4565
+   "pop_mult": 1.4565,
+   "flag_kind": "historical"
   },
   "LUX": {
    "name": {
@@ -297,13 +272,7 @@
    },
    "color": "#8c2c8c",
    "flag": {
-    "p": "hstripes",
-    "c": [
-     "#8c2c8c",
-     "#f2efe4",
-     "#6b0c6b"
-    ],
-    "charge": "crown"
+    "ref": "lux"
    },
    "religion": "catholic",
    "gov": "constitutional_monarchy",
@@ -332,7 +301,8 @@
     "dip": 7,
     "mil": 4
    },
-   "pop_mult": 5.6805
+   "pop_mult": 5.6805,
+   "flag_kind": "historical"
   },
   "CHE": {
    "name": {
@@ -345,13 +315,7 @@
    },
    "color": "#5c2c8c",
    "flag": {
-    "p": "hstripes",
-    "c": [
-     "#5c2c8c",
-     "#f2efe4",
-     "#3b0c6b"
-    ],
-    "charge": "eagle"
+    "ref": "swi_square"
    },
    "religion": "protestant",
    "gov": "republic",
@@ -372,7 +336,8 @@
    "treasury": 1970,
    "stability": 55,
    "approximate": false,
-   "pop_mult": 2.3139
+   "pop_mult": 2.3139,
+   "flag_kind": "historical"
   },
   "AUT": {
    "name": {
@@ -385,13 +350,7 @@
    },
    "color": "#db99db",
    "flag": {
-    "p": "pale",
-    "c": [
-     "#6b356b",
-     "#f2efe4",
-     "#db99db"
-    ],
-    "charge": "eagle"
+    "ref": "aus_bindenschild"
    },
    "religion": "catholic",
    "gov": "republic",
@@ -412,7 +371,8 @@
    "treasury": 1219,
    "stability": 55,
    "approximate": false,
-   "pop_mult": 1.8756
+   "pop_mult": 1.8756,
+   "flag_kind": "historical"
   },
   "ITA": {
    "name": {
@@ -425,13 +385,7 @@
    },
    "color": "#2c8c2c",
    "flag": {
-    "p": "pale",
-    "c": [
-     "#0c6b0c",
-     "#f2efe4",
-     "#2c8c2c"
-    ],
-    "charge": "none"
+    "ref": "ita"
    },
    "religion": "catholic",
    "gov": "republic",
@@ -452,7 +406,8 @@
    "treasury": 4331,
    "stability": 55,
    "approximate": false,
-   "pop_mult": 1.0543
+   "pop_mult": 1.0543,
+   "flag_kind": "historical"
   },
   "ESP": {
    "name": {
@@ -465,12 +420,7 @@
    },
    "color": "#2c8c2c",
    "flag": {
-    "p": "bend",
-    "c": [
-     "#2c8c2c",
-     "#f2efe4"
-    ],
-    "charge": "crown"
+    "ref": "esp"
    },
    "religion": "catholic",
    "gov": "constitutional_monarchy",
@@ -499,7 +449,8 @@
     "dip": 6,
     "mil": 7
    },
-   "pop_mult": 1.0597
+   "pop_mult": 1.0597,
+   "flag_kind": "historical"
   },
   "PRT": {
    "name": {
@@ -512,12 +463,7 @@
    },
    "color": "#db99db",
    "flag": {
-    "p": "canton",
-    "c": [
-     "#db99db",
-     "#6b356b"
-    ],
-    "charge": "star"
+    "ref": "prt"
    },
    "religion": "catholic",
    "gov": "republic",
@@ -539,7 +485,8 @@
    "treasury": 740,
    "stability": 55,
    "approximate": false,
-   "pop_mult": 0.978
+   "pop_mult": 0.978,
+   "flag_kind": "historical"
   },
   "MLT": {
    "name": {
@@ -552,12 +499,7 @@
    },
    "color": "#6c5b9e",
    "flag": {
-    "p": "border",
-    "c": [
-     "#6c5b9e",
-     "#b7d856"
-    ],
-    "charge": "star"
+    "ref": "mlt"
    },
    "religion": "catholic",
    "gov": "republic",
@@ -583,7 +525,8 @@
     "tr": "Tek bir küçük ada bölgesi Malta'yı ve diğer Akdeniz mikro devletlerini (Andorra, Monako, San Marino, Lihtenştayn, Vatikan) temsil eder; bunlar burada ayrı birim değildir. Grup girdisi."
    },
    "playable": true,
-   "pop_mult": 8.0
+   "pop_mult": 8.0,
+   "flag_kind": "historical"
   },
   "GRC": {
    "name": {
@@ -596,12 +539,7 @@
    },
    "color": "#2c8c5c",
    "flag": {
-    "p": "disc",
-    "c": [
-     "#f2efe4",
-     "#2c8c5c"
-    ],
-    "charge": "star"
+    "ref": "gre_1863"
    },
    "religion": "orthodox",
    "gov": "republic",
@@ -622,7 +560,8 @@
    "treasury": 633,
    "stability": 55,
    "approximate": false,
-   "pop_mult": 0.9513
+   "pop_mult": 0.9513,
+   "flag_kind": "historical"
   },
   "CYP": {
    "name": {
@@ -635,12 +574,7 @@
    },
    "color": "#2c2c8c",
    "flag": {
-    "p": "bend",
-    "c": [
-     "#2c2c8c",
-     "#f2efe4"
-    ],
-    "charge": "star"
+    "ref": "cyp"
    },
    "religion": "orthodox",
    "gov": "republic",
@@ -665,7 +599,8 @@
     "en": "The northern third is administered by the unrecognised \"Turkish Republic of Northern Cyprus\" and a UN buffer zone exists; the single Cyprus region is not divided here. Neutral wording.",
     "tr": "Kuzey üçte biri tanınmayan \"Kuzey Kıbrıs Türk Cumhuriyeti\" tarafından yönetilir ve BM tampon bölgesi vardır; tek Kıbrıs bölgesi burada bölünmemiştir. Tarafsız anlatım."
    },
-   "pop_mult": 1.4439
+   "pop_mult": 1.4439,
+   "flag_kind": "historical"
   },
   "ALB": {
    "name": {
@@ -678,12 +613,7 @@
    },
    "color": "#9e5b6c",
    "flag": {
-    "p": "bend",
-    "c": [
-     "#9e5b6c",
-     "#f2efe4"
-    ],
-    "charge": "crescent"
+    "ref": "alb_skanderbeg"
    },
    "religion": "sunni",
    "gov": "republic",
@@ -704,7 +634,8 @@
    "treasury": 96,
    "stability": 55,
    "approximate": false,
-   "pop_mult": 0.5706
+   "pop_mult": 0.5706,
+   "flag_kind": "historical"
   },
   "MKD": {
    "name": {
@@ -717,13 +648,7 @@
    },
    "color": "#db99ca",
    "flag": {
-    "p": "vstripes",
-    "c": [
-     "#db99ca",
-     "#f2efe4",
-     "#6b355d"
-    ],
-    "charge": "sun"
+    "ref": "mkd"
    },
    "religion": "orthodox",
    "gov": "republic",
@@ -744,7 +669,8 @@
    "treasury": 58,
    "stability": 55,
    "approximate": false,
-   "pop_mult": 0.507
+   "pop_mult": 0.507,
+   "flag_kind": "historical"
   },
   "KOS": {
    "name": {
@@ -757,13 +683,7 @@
    },
    "color": "#5990c6",
    "flag": {
-    "p": "vstripes",
-    "c": [
-     "#5990c6",
-     "#f2efe4",
-     "#1a436b"
-    ],
-    "charge": "crescent"
+    "ref": "kos"
    },
    "religion": "sunni",
    "gov": "republic",
@@ -788,7 +708,8 @@
     "en": "Declared independence in 2008; recognised by about 100 UN members, not by Serbia, Russia or China. Governed as a separate state here because it exercises de facto control. Neutral wording.",
     "tr": "2008'de bağımsızlığını ilan etti; yaklaşık 100 BM üyesi tanır, Sırbistan, Rusya ve Çin tanımaz. Fiili denetimi elinde tuttuğu için burada ayrı devlet olarak yönetilir. Tarafsız anlatım."
    },
-   "pop_mult": 0.4997
+   "pop_mult": 0.4997,
+   "flag_kind": "historical"
   },
   "SRB": {
    "name": {
@@ -801,13 +722,7 @@
    },
    "color": "#2c8c44",
    "flag": {
-    "p": "hstripes",
-    "c": [
-     "#2c8c44",
-     "#f2efe4",
-     "#0c6b23"
-    ],
-    "charge": "star"
+    "ref": "srb"
    },
    "religion": "orthodox",
    "gov": "republic",
@@ -832,7 +747,8 @@
     "en": "Does not recognise Kosovo's independence and claims the territory as part of Serbia (claim listed neutrally).",
     "tr": "Kosova'nın bağımsızlığını tanımaz ve toprağı Sırbistan'ın parçası sayar (talep tarafsız olarak listelenmiştir)."
    },
-   "pop_mult": 0.5892
+   "pop_mult": 0.5892,
+   "flag_kind": "historical"
   },
   "MNE": {
    "name": {
@@ -845,12 +761,7 @@
    },
    "color": "#db99db",
    "flag": {
-    "p": "chevron",
-    "c": [
-     "#db99db",
-     "#f2efe4"
-    ],
-    "charge": "star"
+    "ref": "mne"
    },
    "religion": "orthodox",
    "gov": "republic",
@@ -871,7 +782,8 @@
    "treasury": 40,
    "stability": 55,
    "approximate": false,
-   "pop_mult": 1.0585
+   "pop_mult": 1.0585,
+   "flag_kind": "historical"
   },
   "BIH": {
    "name": {
@@ -884,13 +796,7 @@
    },
    "color": "#8c2c8c",
    "flag": {
-    "p": "vstripes",
-    "c": [
-     "#8c2c8c",
-     "#f2efe4",
-     "#6b0c6b"
-    ],
-    "charge": "crescent"
+    "ref": "bih"
    },
    "religion": "sunni",
    "gov": "republic",
@@ -915,7 +821,8 @@
     "en": "Tripartite presidency with a rotating chair; two entities (Federation, Republika Srpska) share one region here.",
     "tr": "Dönüşümlü başkanlı üçlü başkanlık konseyi; iki entite (Federasyon, Sırp Cumhuriyeti) burada tek bölgeyi paylaşır."
    },
-   "pop_mult": 0.528
+   "pop_mult": 0.528,
+   "flag_kind": "historical"
   },
   "HRV": {
    "name": {
@@ -928,12 +835,7 @@
    },
    "color": "#c6c659",
    "flag": {
-    "p": "chevron",
-    "c": [
-     "#c6c659",
-     "#f2efe4"
-    ],
-    "charge": "none"
+    "ref": "hrv"
    },
    "religion": "catholic",
    "gov": "republic",
@@ -954,7 +856,8 @@
    "treasury": 266,
    "stability": 55,
    "approximate": false,
-   "pop_mult": 0.9492
+   "pop_mult": 0.9492,
+   "flag_kind": "historical"
   },
   "SVN": {
    "name": {
@@ -967,12 +870,7 @@
    },
    "color": "#5b9e9e",
    "flag": {
-    "p": "disc",
-    "c": [
-     "#f2efe4",
-     "#5b9e9e"
-    ],
-    "charge": "sun"
+    "ref": "svn"
    },
    "religion": "catholic",
    "gov": "republic",
@@ -993,7 +891,8 @@
    "treasury": 228,
    "stability": 55,
    "approximate": false,
-   "pop_mult": 1.4481
+   "pop_mult": 1.4481,
+   "flag_kind": "historical"
   },
   "HUN": {
    "name": {
@@ -1006,12 +905,7 @@
    },
    "color": "#8c2c8c",
    "flag": {
-    "p": "canton",
-    "c": [
-     "#8c2c8c",
-     "#6b0c6b"
-    ],
-    "charge": "eagle"
+    "ref": "hun"
    },
    "religion": "catholic",
    "gov": "republic",
@@ -1032,7 +926,8 @@
    "treasury": 568,
    "stability": 55,
    "approximate": false,
-   "pop_mult": 0.9062
+   "pop_mult": 0.9062,
+   "flag_kind": "historical"
   },
   "SVK": {
    "name": {
@@ -1045,13 +940,7 @@
    },
    "color": "#c6ab59",
    "flag": {
-    "p": "vstripes",
-    "c": [
-     "#c6ab59",
-     "#f2efe4",
-     "#6b571a"
-    ],
-    "charge": "star"
+    "ref": "svk"
    },
    "religion": "catholic",
    "gov": "republic",
@@ -1072,7 +961,8 @@
    "treasury": 387,
    "stability": 55,
    "approximate": false,
-   "pop_mult": 0.9564
+   "pop_mult": 0.9564,
+   "flag_kind": "historical"
   },
   "CZE": {
    "name": {
@@ -1085,12 +975,7 @@
    },
    "color": "#59c690",
    "flag": {
-    "p": "border",
-    "c": [
-     "#59c690",
-     "#d85697"
-    ],
-    "charge": "none"
+    "ref": "cze"
    },
    "religion": "secular",
    "gov": "republic",
@@ -1115,7 +1000,8 @@
     "en": "New government after the October 2025 election; approximate.",
     "tr": "Ekim 2025 seçiminin ardından yeni hükûmet; yaklaşık."
    },
-   "pop_mult": 1.0133
+   "pop_mult": 1.0133,
+   "flag_kind": "historical"
   },
   "POL": {
    "name": {
@@ -1128,12 +1014,7 @@
    },
    "color": "#5959c6",
    "flag": {
-    "p": "border",
-    "c": [
-     "#5959c6",
-     "#d8d856"
-    ],
-    "charge": "sun"
+    "ref": "pol"
    },
    "religion": "catholic",
    "gov": "republic",
@@ -1154,7 +1035,8 @@
    "treasury": 1917,
    "stability": 55,
    "approximate": false,
-   "pop_mult": 0.7697
+   "pop_mult": 0.7697,
+   "flag_kind": "historical"
   },
   "LTU": {
    "name": {
@@ -1167,13 +1049,7 @@
    },
    "color": "#59c674",
    "flag": {
-    "p": "vstripes",
-    "c": [
-     "#59c674",
-     "#f2efe4",
-     "#1a6b2e"
-    ],
-    "charge": "eagle"
+    "ref": "ltu"
    },
    "religion": "catholic",
    "gov": "republic",
@@ -1194,7 +1070,8 @@
    "treasury": 253,
    "stability": 55,
    "approximate": false,
-   "pop_mult": 1.0916
+   "pop_mult": 1.0916,
+   "flag_kind": "historical"
   },
   "LVA": {
    "name": {
@@ -1207,12 +1084,7 @@
    },
    "color": "#9059c6",
    "flag": {
-    "p": "chevron",
-    "c": [
-     "#9059c6",
-     "#f2efe4"
-    ],
-    "charge": "eagle"
+    "ref": "lva"
    },
    "religion": "protestant",
    "gov": "republic",
@@ -1233,7 +1105,8 @@
    "treasury": 148,
    "stability": 55,
    "approximate": false,
-   "pop_mult": 1.0988
+   "pop_mult": 1.0988,
+   "flag_kind": "historical"
   },
   "EST": {
    "name": {
@@ -1246,12 +1119,7 @@
    },
    "color": "#2c8c2c",
    "flag": {
-    "p": "border",
-    "c": [
-     "#2c8c2c",
-     "#d856d8"
-    ],
-    "charge": "eagle"
+    "ref": "est"
    },
    "religion": "secular",
    "gov": "republic",
@@ -1272,7 +1140,8 @@
    "treasury": 142,
    "stability": 55,
    "approximate": false,
-   "pop_mult": 1.532
+   "pop_mult": 1.532,
+   "flag_kind": "historical"
   },
   "FIN": {
    "name": {
@@ -1285,12 +1154,7 @@
    },
    "color": "#2c2c8c",
    "flag": {
-    "p": "border",
-    "c": [
-     "#2c2c8c",
-     "#d8d856"
-    ],
-    "charge": "star"
+    "ref": "fin"
    },
    "religion": "protestant",
    "gov": "republic",
@@ -1312,7 +1176,8 @@
    "treasury": 740,
    "stability": 55,
    "approximate": false,
-   "pop_mult": 1.7166
+   "pop_mult": 1.7166,
+   "flag_kind": "historical"
   },
   "SWE": {
    "name": {
@@ -1325,13 +1190,7 @@
    },
    "color": "#99cadb",
    "flag": {
-    "p": "vstripes",
-    "c": [
-     "#99cadb",
-     "#f2efe4",
-     "#355d6b"
-    ],
-    "charge": "crown"
+    "ref": "swe_cross"
    },
    "religion": "protestant",
    "gov": "constitutional_monarchy",
@@ -1360,7 +1219,8 @@
     "dip": 6,
     "mil": 5
    },
-   "pop_mult": 1.8591
+   "pop_mult": 1.8591,
+   "flag_kind": "historical"
   },
   "NOR": {
    "name": {
@@ -1373,12 +1233,7 @@
    },
    "color": "#8c5c2c",
    "flag": {
-    "p": "disc",
-    "c": [
-     "#f2efe4",
-     "#8c5c2c"
-    ],
-    "charge": "crown"
+    "ref": "nor"
    },
    "religion": "protestant",
    "gov": "constitutional_monarchy",
@@ -1407,7 +1262,8 @@
     "dip": 6,
     "mil": 4
    },
-   "pop_mult": 2.9581
+   "pop_mult": 2.9581,
+   "flag_kind": "historical"
   },
   "DNK": {
    "name": {
@@ -1420,12 +1276,7 @@
    },
    "color": "#db99db",
    "flag": {
-    "p": "canton",
-    "c": [
-     "#db99db",
-     "#6b356b"
-    ],
-    "charge": "crown"
+    "ref": "den_dannebrog"
    },
    "religion": "protestant",
    "gov": "constitutional_monarchy",
@@ -1454,7 +1305,8 @@
     "dip": 4,
     "mil": 7
    },
-   "pop_mult": 2.3605
+   "pop_mult": 2.3605,
+   "flag_kind": "historical"
   },
   "ISL": {
    "name": {
@@ -1467,13 +1319,7 @@
    },
    "color": "#a9db99",
    "flag": {
-    "p": "vstripes",
-    "c": [
-     "#a9db99",
-     "#f2efe4",
-     "#426b35"
-    ],
-    "charge": "star"
+    "ref": "isl"
    },
    "religion": "protestant",
    "gov": "republic",
@@ -1494,7 +1340,8 @@
    "treasury": 113,
    "stability": 55,
    "approximate": false,
-   "pop_mult": 2.1027
+   "pop_mult": 2.1027,
+   "flag_kind": "historical"
   },
   "GRL": {
    "name": {
@@ -1507,13 +1354,7 @@
    },
    "color": "#7c9e5b",
    "flag": {
-    "p": "vstripes",
-    "c": [
-     "#7c9e5b",
-     "#f2efe4",
-     "#496b28"
-    ],
-    "charge": "star"
+    "ref": "grl"
    },
    "religion": "protestant",
    "gov": "republic",
@@ -1538,7 +1379,8 @@
     "en": "Self-governing territory within the Kingdom of Denmark; modelled as a vassal.",
     "tr": "Danimarka Krallığı içinde özyönetimli bölge; vasal olarak modellenmiştir."
    },
-   "pop_mult": 0.3459
+   "pop_mult": 0.3459,
+   "flag_kind": "historical"
   },
   "BLR": {
    "name": {
@@ -1551,13 +1393,7 @@
    },
    "color": "#8c2c5c",
    "flag": {
-    "p": "hstripes",
-    "c": [
-     "#8c2c5c",
-     "#f2efe4",
-     "#6b0c3b"
-    ],
-    "charge": "none"
+    "ref": "blr"
    },
    "religion": "orthodox",
    "gov": "republic",
@@ -1578,7 +1414,8 @@
    "treasury": 240,
    "stability": 55,
    "approximate": false,
-   "pop_mult": 0.3956
+   "pop_mult": 0.3956,
+   "flag_kind": "historical"
   },
   "UKR": {
    "name": {
@@ -1591,12 +1428,7 @@
    },
    "color": "#448c2c",
    "flag": {
-    "p": "bend",
-    "c": [
-     "#448c2c",
-     "#f2efe4"
-    ],
-    "charge": "star"
+    "ref": "ukr"
    },
    "religion": "orthodox",
    "gov": "republic",
@@ -1621,7 +1453,8 @@
     "en": "All Ukrainian provinces of the 410-region layer begin under Ukrainian ownership by internationally recognised borders; Russian-controlled areas (incl. Crimea since 2014) and the front line cannot be drawn at this resolution. Approximate.",
     "tr": "410 bölgeli katmandaki tüm Ukrayna eyaletleri uluslararası kabul gören sınırlara göre Ukrayna'ya aittir; Rusya'nın denetimindeki alanlar (2014'ten beri Kırım dahil) ve cephe hattı bu çözünürlükte çizilemez. Yaklaşık."
    },
-   "pop_mult": 0.2232
+   "pop_mult": 0.2232,
+   "flag_kind": "historical"
   },
   "MDA": {
    "name": {
@@ -1634,13 +1467,7 @@
    },
    "color": "#7459c6",
    "flag": {
-    "p": "hstripes",
-    "c": [
-     "#7459c6",
-     "#f2efe4",
-     "#2e1a6b"
-    ],
-    "charge": "sun"
+    "ref": "mda"
    },
    "religion": "orthodox",
    "gov": "republic",
@@ -1665,7 +1492,8 @@
     "en": "Transnistria is outside central government control; not drawn separately. Neutral wording.",
     "tr": "Transdinyester merkezî hükümetin denetimi dışındadır; ayrı çizilmemiştir. Tarafsız anlatım."
    },
-   "pop_mult": 0.4374
+   "pop_mult": 0.4374,
+   "flag_kind": "historical"
   },
   "ROU": {
    "name": {
@@ -1678,12 +1506,7 @@
    },
    "color": "#cadb99",
    "flag": {
-    "p": "bend",
-    "c": [
-     "#cadb99",
-     "#f2efe4"
-    ],
-    "charge": "eagle"
+    "ref": "rou_tricolor"
    },
    "religion": "orthodox",
    "gov": "republic",
@@ -1704,7 +1527,8 @@
    "treasury": 904,
    "stability": 55,
    "approximate": false,
-   "pop_mult": 0.7768
+   "pop_mult": 0.7768,
+   "flag_kind": "historical"
   },
   "BGR": {
    "name": {
@@ -1717,13 +1541,7 @@
    },
    "color": "#8c2c74",
    "flag": {
-    "p": "hstripes",
-    "c": [
-     "#8c2c74",
-     "#f2efe4",
-     "#6b0c53"
-    ],
-    "charge": "star"
+    "ref": "bul_1879"
    },
    "religion": "orthodox",
    "gov": "republic",
@@ -1748,7 +1566,8 @@
     "en": "Government and presidency were in flux around the start date (approximate); the ruler entry is an office description.",
     "tr": "Başlangıç tarihi civarında hükûmet ve cumhurbaşkanlığı değişkendi (yaklaşık); yönetici girdisi makam tanımıdır."
    },
-   "pop_mult": 0.8218
+   "pop_mult": 0.8218,
+   "flag_kind": "historical"
   },
   "RUS": {
    "name": {
@@ -1761,12 +1580,7 @@
    },
    "color": "#dba999",
    "flag": {
-    "p": "border",
-    "c": [
-     "#dba999",
-     "#56b9d8"
-    ],
-    "charge": "eagle"
+    "ref": "rus"
    },
    "religion": "orthodox",
    "gov": "republic",
@@ -1792,7 +1606,8 @@
     "en": "Ongoing war with Ukraine since 2022 (status approximate). Russia treats four Ukrainian regions and Crimea as its own; most states and the UN General Assembly do not recognise this. Modelled as a war with claims; front lines are not drawn.",
     "tr": "2022'den beri süren Ukrayna savaşı (durum yaklaşık). Rusya dört Ukrayna bölgesini ve Kırım'ı kendi toprağı sayar; devletlerin çoğu ve BM Genel Kurulu bunu tanımaz. Cephe hattı çizilmeden, talepli bir savaş olarak modellenmiştir."
    },
-   "pop_mult": 0.4169
+   "pop_mult": 0.4169,
+   "flag_kind": "historical"
   },
   "GEO": {
    "name": {
@@ -1805,13 +1620,7 @@
    },
    "color": "#2c2c8c",
    "flag": {
-    "p": "pale",
-    "c": [
-     "#0c0c6b",
-     "#f2efe4",
-     "#2c2c8c"
-    ],
-    "charge": "sun"
+    "ref": "geo"
    },
    "religion": "orthodox",
    "gov": "republic",
@@ -1836,7 +1645,8 @@
     "en": "Abkhazia and South Ossetia are outside central government control; not drawn separately. Neutral wording.",
     "tr": "Abhazya ve Güney Osetya merkezî hükümetin denetimi dışındadır; ayrı çizilmemiştir. Tarafsız anlatım."
    },
-   "pop_mult": 0.512
+   "pop_mult": 0.512,
+   "flag_kind": "historical"
   },
   "ARM": {
    "name": {
@@ -1849,13 +1659,7 @@
    },
    "color": "#c65990",
    "flag": {
-    "p": "vstripes",
-    "c": [
-     "#c65990",
-     "#f2efe4",
-     "#6b1a43"
-    ],
-    "charge": "star"
+    "ref": "arm"
    },
    "religion": "orthodox",
    "gov": "republic",
@@ -1876,7 +1680,8 @@
    "treasury": 90,
    "stability": 55,
    "approximate": false,
-   "pop_mult": 0.5277
+   "pop_mult": 0.5277,
+   "flag_kind": "historical"
   },
   "AZE": {
    "name": {
@@ -1889,12 +1694,7 @@
    },
    "color": "#59c659",
    "flag": {
-    "p": "chevron",
-    "c": [
-     "#59c659",
-     "#f2efe4"
-    ],
-    "charge": "crescent"
+    "ref": "aze"
    },
    "religion": "shia",
    "gov": "republic",
@@ -1916,7 +1716,8 @@
    "treasury": 228,
    "stability": 55,
    "approximate": false,
-   "pop_mult": 0.3558
+   "pop_mult": 0.3558,
+   "flag_kind": "historical"
   },
   "TUR": {
    "name": {
@@ -1929,12 +1730,7 @@
    },
    "color": "#99dbba",
    "flag": {
-    "p": "disc",
-    "c": [
-     "#f2efe4",
-     "#99dbba"
-    ],
-    "charge": "crescent"
+    "ref": "tur"
    },
    "religion": "sunni",
    "gov": "republic",
@@ -1956,7 +1752,8 @@
    "stability": 55,
    "approximate": false,
    "tech_mod": 1,
-   "pop_mult": 0.501
+   "pop_mult": 0.501,
+   "flag_kind": "historical"
   },
   "KAZ": {
    "name": {
@@ -1969,12 +1766,7 @@
    },
    "color": "#748c2c",
    "flag": {
-    "p": "canton",
-    "c": [
-     "#748c2c",
-     "#536b0c"
-    ],
-    "charge": "crescent"
+    "ref": "kaz"
    },
    "religion": "sunni",
    "gov": "republic",
@@ -1995,7 +1787,8 @@
    "treasury": 718,
    "stability": 55,
    "approximate": false,
-   "pop_mult": 0.6793
+   "pop_mult": 0.6793,
+   "flag_kind": "historical"
   },
   "UZB": {
    "name": {
@@ -2008,12 +1801,7 @@
    },
    "color": "#c659ab",
    "flag": {
-    "p": "bend",
-    "c": [
-     "#c659ab",
-     "#f2efe4"
-    ],
-    "charge": "crescent"
+    "ref": "uzb"
    },
    "religion": "sunni",
    "gov": "republic",
@@ -2034,7 +1822,8 @@
    "treasury": 327,
    "stability": 55,
    "approximate": false,
-   "pop_mult": 0.1719
+   "pop_mult": 0.1719,
+   "flag_kind": "historical"
   },
   "TKM": {
    "name": {
@@ -2047,13 +1836,7 @@
    },
    "color": "#2c748c",
    "flag": {
-    "p": "vstripes",
-    "c": [
-     "#2c748c",
-     "#f2efe4",
-     "#0c536b"
-    ],
-    "charge": "crescent"
+    "ref": "tkm"
    },
    "religion": "sunni",
    "gov": "republic",
@@ -2075,7 +1858,8 @@
    "treasury": 188,
    "stability": 55,
    "approximate": false,
-   "pop_mult": 0.4701
+   "pop_mult": 0.4701,
+   "flag_kind": "historical"
   },
   "KGZ": {
    "name": {
@@ -2088,12 +1872,7 @@
    },
    "color": "#59c6c6",
    "flag": {
-    "p": "disc",
-    "c": [
-     "#f2efe4",
-     "#59c6c6"
-    ],
-    "charge": "crescent"
+    "ref": "kgz"
    },
    "religion": "sunni",
    "gov": "republic",
@@ -2114,7 +1893,8 @@
    "treasury": 55,
    "stability": 55,
    "approximate": false,
-   "pop_mult": 0.1762
+   "pop_mult": 0.1762,
+   "flag_kind": "historical"
   },
   "TJK": {
    "name": {
@@ -2127,13 +1907,7 @@
    },
    "color": "#5c8c2c",
    "flag": {
-    "p": "hstripes",
-    "c": [
-     "#5c8c2c",
-     "#f2efe4",
-     "#3b6b0c"
-    ],
-    "charge": "crescent"
+    "ref": "tjk"
    },
    "religion": "sunni",
    "gov": "republic",
@@ -2154,7 +1928,8 @@
    "treasury": 55,
    "stability": 55,
    "approximate": false,
-   "pop_mult": 0.1228
+   "pop_mult": 0.1228,
+   "flag_kind": "historical"
   },
   "AFG": {
    "name": {
@@ -2167,13 +1942,7 @@
    },
    "color": "#99dbca",
    "flag": {
-    "p": "pale",
-    "c": [
-     "#356b5d",
-     "#f2efe4",
-     "#99dbca"
-    ],
-    "charge": "crescent"
+    "ref": "afg"
    },
    "religion": "sunni",
    "gov": "theocracy",
@@ -2198,7 +1967,8 @@
     "en": "Taliban \"Islamic Emirate\" since August 2021; not formally recognised by most states. Mapped to the theocracy form.",
     "tr": "Ağustos 2021'den beri Taliban \"İslam Emirliği\"; devletlerin çoğunca resmen tanınmaz. Teokrasi biçimine eşlenmiştir."
    },
-   "pop_mult": 0.0469
+   "pop_mult": 0.0469,
+   "flag_kind": "historical"
   },
   "PAK": {
    "name": {
@@ -2211,12 +1981,7 @@
    },
    "color": "#5b9e6c",
    "flag": {
-    "p": "disc",
-    "c": [
-     "#f2efe4",
-     "#5b9e6c"
-    ],
-    "charge": "crescent"
+    "ref": "pak"
    },
    "religion": "sunni",
    "gov": "republic",
@@ -2241,7 +2006,8 @@
     "en": "Administers Azad Kashmir and Gilgit-Baltistan; Kashmir is disputed with India. Leadership: elected PM with a strong army chief (approximate).",
     "tr": "Azad Keşmir ve Gilgit-Baltistan'ı yönetir; Keşmir Hindistan ile anlaşmazlık konusudur. Yönetim: seçilmiş başbakan ve güçlü genelkurmay başkanı (yaklaşık)."
    },
-   "pop_mult": 0.0727
+   "pop_mult": 0.0727,
+   "flag_kind": "historical"
   },
   "IND": {
    "name": {
@@ -2254,12 +2020,7 @@
    },
    "color": "#dbdb99",
    "flag": {
-    "p": "chevron",
-    "c": [
-     "#dbdb99",
-     "#f2efe4"
-    ],
-    "charge": "sun"
+    "ref": "ind"
    },
    "religion": "hindu",
    "gov": "republic",
@@ -2284,7 +2045,8 @@
     "en": "The Kashmir region is administered by India, Pakistan and China and claimed in full by India and Pakistan; the layer cannot separate the administered parts. Neutral wording.",
     "tr": "Keşmir bölgesi Hindistan, Pakistan ve Çin tarafından yönetilir; Hindistan ve Pakistan bölgenin tamamı üzerinde hak iddia eder. Katman yönetilen kısımları ayıramaz. Tarafsız anlatım."
    },
-   "pop_mult": 0.0789
+   "pop_mult": 0.0789,
+   "flag_kind": "historical"
   },
   "NPL": {
    "name": {
@@ -2297,12 +2059,7 @@
    },
    "color": "#6c9e5b",
    "flag": {
-    "p": "canton",
-    "c": [
-     "#6c9e5b",
-     "#396b28"
-    ],
-    "charge": "none"
+    "ref": "nepal_double"
    },
    "religion": "hindu",
    "gov": "republic",
@@ -2327,7 +2084,8 @@
     "en": "Interim government after the September 2025 unrest; approximate.",
     "tr": "Eylül 2025 karışıklıklarının ardından geçici hükümet; yaklaşık."
    },
-   "pop_mult": 0.0906
+   "pop_mult": 0.0906,
+   "flag_kind": "historical"
   },
   "BTN": {
    "name": {
@@ -2340,12 +2098,7 @@
    },
    "color": "#8c8c2c",
    "flag": {
-    "p": "bend",
-    "c": [
-     "#8c8c2c",
-     "#f2efe4"
-    ],
-    "charge": "crown"
+    "ref": "btn"
    },
    "religion": "buddhist",
    "gov": "constitutional_monarchy",
@@ -2374,7 +2127,8 @@
     "dip": 6,
     "mil": 5
    },
-   "pop_mult": 0.4297
+   "pop_mult": 0.4297,
+   "flag_kind": "historical"
   },
   "BGD": {
    "name": {
@@ -2387,12 +2141,7 @@
    },
    "color": "#5959c6",
    "flag": {
-    "p": "chevron",
-    "c": [
-     "#5959c6",
-     "#f2efe4"
-    ],
-    "charge": "crescent"
+    "ref": "bgd"
    },
    "religion": "sunni",
    "gov": "republic",
@@ -2417,7 +2166,8 @@
     "en": "Interim government led by Muhammad Yunus; elections were scheduled for early 2026 (approximate).",
     "tr": "Muhammed Yunus başkanlığında geçici hükümet; seçimler 2026 başına planlanmıştır (yaklaşık)."
    },
-   "pop_mult": 0.0896
+   "pop_mult": 0.0896,
+   "flag_kind": "historical"
   },
   "LKA": {
    "name": {
@@ -2430,13 +2180,7 @@
    },
    "color": "#5b8d9e",
    "flag": {
-    "p": "vstripes",
-    "c": [
-     "#5b8d9e",
-     "#f2efe4",
-     "#285a6b"
-    ],
-    "charge": "sun"
+    "ref": "lka"
    },
    "religion": "buddhist",
    "gov": "republic",
@@ -2457,7 +2201,8 @@
    "treasury": 288,
    "stability": 55,
    "approximate": false,
-   "pop_mult": 0.1934
+   "pop_mult": 0.1934,
+   "flag_kind": "historical"
   },
   "MDV": {
    "name": {
@@ -2470,12 +2215,7 @@
    },
    "color": "#db9999",
    "flag": {
-    "p": "border",
-    "c": [
-     "#db9999",
-     "#56d8d8"
-    ],
-    "charge": "crescent"
+    "ref": "mdv"
    },
    "religion": "sunni",
    "gov": "republic",
@@ -2501,7 +2241,8 @@
     "tr": "Tek bir ada bölgesi Maldivler'i ve yaklaşık olarak diğer Hint Okyanusu ada devletlerini (Seyşeller, Mauritius, Komorlar) temsil eder; grup girdisi."
    },
    "playable": true,
-   "pop_mult": 6.1116
+   "pop_mult": 6.1116,
+   "flag_kind": "historical"
   },
   "CHN": {
    "name": {
@@ -2514,13 +2255,7 @@
    },
    "color": "#2c2c8c",
    "flag": {
-    "p": "vstripes",
-    "c": [
-     "#2c2c8c",
-     "#f2efe4",
-     "#0c0c6b"
-    ],
-    "charge": "star"
+    "ref": "chn"
    },
    "religion": "eastern_faiths",
    "gov": "republic",
@@ -2546,7 +2281,8 @@
     "en": "Single-party state (mapped to the republic form). Taiwan, the Himalayan border and maritime claims are disputes described in the claims layer; wording is neutral.",
     "tr": "Tek partili devlet (cumhuriyet biçimine eşlenmiştir). Tayvan, Himalaya sınırı ve deniz yetki alanı anlaşmazlıkları talepler katmanında tarafsız bir dille verilmiştir."
    },
-   "pop_mult": 0.2299
+   "pop_mult": 0.2299,
+   "flag_kind": "historical"
   },
   "TWN": {
    "name": {
@@ -2559,12 +2295,7 @@
    },
    "color": "#7c5b9e",
    "flag": {
-    "p": "disc",
-    "c": [
-     "#f2efe4",
-     "#7c5b9e"
-    ],
-    "charge": "star"
+    "ref": "twn"
    },
    "religion": "eastern_faiths",
    "gov": "republic",
@@ -2589,7 +2320,8 @@
     "en": "Governs Taiwan and neighbouring islands; the status of Taiwan is disputed (the People's Republic of China claims it). Described neutrally, without taking a position.",
     "tr": "Tayvan ve çevre adaları yönetir; Tayvan'ın statüsü tartışmalıdır (Çin Halk Cumhuriyeti üzerinde hak iddia eder). Taraf tutmadan, tarafsız anlatılmıştır."
    },
-   "pop_mult": 0.7126
+   "pop_mult": 0.7126,
+   "flag_kind": "historical"
   },
   "MNG": {
    "name": {
@@ -2602,13 +2334,7 @@
    },
    "color": "#748c2c",
    "flag": {
-    "p": "vstripes",
-    "c": [
-     "#748c2c",
-     "#f2efe4",
-     "#536b0c"
-    ],
-    "charge": "sun"
+    "ref": "mng"
    },
    "religion": "buddhist",
    "gov": "republic",
@@ -2633,7 +2359,8 @@
     "en": "Governments changed frequently in 2025; approximate.",
     "tr": "Hükûmetler 2025'te sık değişti; yaklaşık."
    },
-   "pop_mult": 0.4738
+   "pop_mult": 0.4738,
+   "flag_kind": "historical"
   },
   "PRK": {
    "name": {
@@ -2646,13 +2373,7 @@
    },
    "color": "#748c2c",
    "flag": {
-    "p": "hstripes",
-    "c": [
-     "#748c2c",
-     "#f2efe4",
-     "#536b0c"
-    ],
-    "charge": "sun"
+    "ref": "prk"
    },
    "religion": "secular",
    "gov": "military_government",
@@ -2678,7 +2399,8 @@
     "en": "One-party state under hereditary leadership (mapped to the military government form).",
     "tr": "Kalıtsal liderlikte tek partili devlet (askerî yönetim biçimine eşlenmiştir)."
    },
-   "pop_mult": 0.0776
+   "pop_mult": 0.0776,
+   "flag_kind": "historical"
   },
   "KOR": {
    "name": {
@@ -2691,13 +2413,7 @@
    },
    "color": "#db99db",
    "flag": {
-    "p": "vstripes",
-    "c": [
-     "#db99db",
-     "#f2efe4",
-     "#6b356b"
-    ],
-    "charge": "eagle"
+    "ref": "kor_taegukgi"
    },
    "religion": "eastern_faiths",
    "gov": "republic",
@@ -2718,7 +2434,8 @@
    "treasury": 3504,
    "stability": 55,
    "approximate": false,
-   "pop_mult": 0.7378
+   "pop_mult": 0.7378,
+   "flag_kind": "historical"
   },
   "JPN": {
    "name": {
@@ -2731,13 +2448,7 @@
    },
    "color": "#9e5b7c",
    "flag": {
-    "p": "hstripes",
-    "c": [
-     "#9e5b7c",
-     "#f2efe4",
-     "#6b2849"
-    ],
-    "charge": "crown"
+    "ref": "jpn_hinomaru"
    },
    "religion": "shinto",
    "gov": "constitutional_monarchy",
@@ -2770,7 +2481,8 @@
     "en": "Imperial House with an elected PM; heir is the Emperor's brother, as under current law. PM name approximate (changed in autumn 2025).",
     "tr": "İmparatorluk Hanedanı ve seçilmiş başbakan; mevcut yasaya göre varis imparatorun kardeşidir. Başbakan adı yaklaşık (2025 sonbaharında değişti)."
    },
-   "pop_mult": 0.5583
+   "pop_mult": 0.5583,
+   "flag_kind": "historical"
   },
   "VNM": {
    "name": {
@@ -2783,12 +2495,7 @@
    },
    "color": "#8c8c2c",
    "flag": {
-    "p": "chevron",
-    "c": [
-     "#8c8c2c",
-     "#f2efe4"
-    ],
-    "charge": "sun"
+    "ref": "vnm"
    },
    "religion": "buddhist",
    "gov": "republic",
@@ -2809,7 +2516,8 @@
    "treasury": 1083,
    "stability": 55,
    "approximate": false,
-   "pop_mult": 0.1649
+   "pop_mult": 0.1649,
+   "flag_kind": "historical"
   },
   "LAO": {
    "name": {
@@ -2822,13 +2530,7 @@
    },
    "color": "#dbdb99",
    "flag": {
-    "p": "pale",
-    "c": [
-     "#6b6b35",
-     "#f2efe4",
-     "#dbdb99"
-    ],
-    "charge": "sun"
+    "ref": "lao"
    },
    "religion": "buddhist",
    "gov": "republic",
@@ -2849,7 +2551,8 @@
    "treasury": 61,
    "stability": 55,
    "approximate": false,
-   "pop_mult": 0.1763
+   "pop_mult": 0.1763,
+   "flag_kind": "historical"
   },
   "KHM": {
    "name": {
@@ -2862,13 +2565,7 @@
    },
    "color": "#c65990",
    "flag": {
-    "p": "vstripes",
-    "c": [
-     "#c65990",
-     "#f2efe4",
-     "#6b1a43"
-    ],
-    "charge": "crown"
+    "ref": "khm"
    },
    "religion": "buddhist",
    "gov": "constitutional_monarchy",
@@ -2890,7 +2587,8 @@
    "treasury": 150,
    "stability": 55,
    "approximate": false,
-   "pop_mult": 0.1686
+   "pop_mult": 0.1686,
+   "flag_kind": "historical"
   },
   "THA": {
    "name": {
@@ -2903,13 +2601,7 @@
    },
    "color": "#5974c6",
    "flag": {
-    "p": "pale",
-    "c": [
-     "#1a2e6b",
-     "#f2efe4",
-     "#5974c6"
-    ],
-    "charge": "crown"
+    "ref": "tha"
    },
    "religion": "buddhist",
    "gov": "constitutional_monarchy",
@@ -2935,7 +2627,8 @@
     "en": "Constitutional monarchy; PM changed in 2025 (approximate).",
     "tr": "Anayasal monarşi; başbakan 2025'te değişti (yaklaşık)."
    },
-   "pop_mult": 0.2232
+   "pop_mult": 0.2232,
+   "flag_kind": "historical"
   },
   "MMR": {
    "name": {
@@ -2948,12 +2641,7 @@
    },
    "color": "#8c742c",
    "flag": {
-    "p": "disc",
-    "c": [
-     "#f2efe4",
-     "#8c742c"
-    ],
-    "charge": "sun"
+    "ref": "mmr"
    },
    "religion": "buddhist",
    "gov": "military_government",
@@ -2978,7 +2666,8 @@
     "en": "Military-led government; civil war with resistance forces and ethnic armed organisations since 2021, not drawn at this resolution. Approximate.",
     "tr": "Askerî yönetim; 2021'den beri direniş güçleri ve etnik silahlı örgütlerle iç savaş, bu çözünürlükte çizilmemiştir. Yaklaşık."
    },
-   "pop_mult": 0.0768
+   "pop_mult": 0.0768,
+   "flag_kind": "historical"
   },
   "MYS": {
    "name": {
@@ -2991,13 +2680,7 @@
    },
    "color": "#8c2c2c",
    "flag": {
-    "p": "pale",
-    "c": [
-     "#6b0c0c",
-     "#f2efe4",
-     "#8c2c2c"
-    ],
-    "charge": "crown"
+    "ref": "mys"
    },
    "religion": "sunni",
    "gov": "constitutional_monarchy",
@@ -3019,7 +2702,8 @@
    "treasury": 984,
    "stability": 55,
    "approximate": false,
-   "pop_mult": 0.5194
+   "pop_mult": 0.5194,
+   "flag_kind": "historical"
   },
   "BRN": {
    "name": {
@@ -3032,12 +2716,7 @@
    },
    "color": "#99dbdb",
    "flag": {
-    "p": "chevron",
-    "c": [
-     "#99dbdb",
-     "#f2efe4"
-    ],
-    "charge": "crown"
+    "ref": "brn"
    },
    "religion": "sunni",
    "gov": "absolute_monarchy",
@@ -3066,7 +2745,8 @@
     "dip": 6,
     "mil": 4
    },
-   "pop_mult": 2.1133
+   "pop_mult": 2.1133,
+   "flag_kind": "historical"
   },
   "IDN": {
    "name": {
@@ -3079,12 +2759,7 @@
    },
    "color": "#99dbdb",
    "flag": {
-    "p": "border",
-    "c": [
-     "#99dbdb",
-     "#d85656"
-    ],
-    "charge": "crescent"
+    "ref": "idn"
    },
    "religion": "sunni",
    "gov": "republic",
@@ -3105,7 +2780,8 @@
    "treasury": 2739,
    "stability": 55,
    "approximate": false,
-   "pop_mult": 0.1784
+   "pop_mult": 0.1784,
+   "flag_kind": "historical"
   },
   "TLS": {
    "name": {
@@ -3118,12 +2794,7 @@
    },
    "color": "#8c2c2c",
    "flag": {
-    "p": "disc",
-    "c": [
-     "#f2efe4",
-     "#8c2c2c"
-    ],
-    "charge": "star"
+    "ref": "tls"
    },
    "religion": "catholic",
    "gov": "republic",
@@ -3144,7 +2815,8 @@
    "treasury": 40,
    "stability": 55,
    "approximate": false,
-   "pop_mult": 0.2216
+   "pop_mult": 0.2216,
+   "flag_kind": "historical"
   },
   "PHL": {
    "name": {
@@ -3157,12 +2829,7 @@
    },
    "color": "#5b6c9e",
    "flag": {
-    "p": "chevron",
-    "c": [
-     "#5b6c9e",
-     "#f2efe4"
-    ],
-    "charge": "star"
+    "ref": "phl"
    },
    "religion": "catholic",
    "gov": "republic",
@@ -3183,7 +2850,8 @@
    "treasury": 1083,
    "stability": 55,
    "approximate": false,
-   "pop_mult": 0.154
+   "pop_mult": 0.154,
+   "flag_kind": "historical"
   },
   "PNG": {
    "name": {
@@ -3196,12 +2864,7 @@
    },
    "color": "#8c2c2c",
    "flag": {
-    "p": "canton",
-    "c": [
-     "#8c2c2c",
-     "#6b0c0c"
-    ],
-    "charge": "crown"
+    "ref": "png"
    },
    "religion": "protestant",
    "gov": "constitutional_monarchy",
@@ -3222,7 +2885,8 @@
    "treasury": 108,
    "stability": 55,
    "approximate": false,
-   "pop_mult": 0.2585
+   "pop_mult": 0.2585,
+   "flag_kind": "historical"
   },
   "AUS": {
    "name": {
@@ -3235,12 +2899,7 @@
    },
    "color": "#9e9e5b",
    "flag": {
-    "p": "bend",
-    "c": [
-     "#9e9e5b",
-     "#f2efe4"
-    ],
-    "charge": "crown"
+    "ref": "aus"
    },
    "religion": "protestant",
    "gov": "constitutional_monarchy",
@@ -3261,7 +2920,8 @@
    "treasury": 3392,
    "stability": 55,
    "approximate": false,
-   "pop_mult": 1.8538
+   "pop_mult": 1.8538,
+   "flag_kind": "historical"
   },
   "NZL": {
    "name": {
@@ -3274,13 +2934,7 @@
    },
    "color": "#9e5b5b",
    "flag": {
-    "p": "pale",
-    "c": [
-     "#6b2828",
-     "#f2efe4",
-     "#9e5b5b"
-    ],
-    "charge": "crown"
+    "ref": "nzl"
    },
    "religion": "protestant",
    "gov": "constitutional_monarchy",
@@ -3301,7 +2955,8 @@
    "treasury": 633,
    "stability": 55,
    "approximate": false,
-   "pop_mult": 1.8421
+   "pop_mult": 1.8421,
+   "flag_kind": "historical"
   },
   "FJI": {
    "name": {
@@ -3314,12 +2969,7 @@
    },
    "color": "#9e5b8d",
    "flag": {
-    "p": "bend",
-    "c": [
-     "#9e5b8d",
-     "#f2efe4"
-    ],
-    "charge": "eagle"
+    "ref": "fji"
    },
    "religion": "protestant",
    "gov": "republic",
@@ -3340,7 +2990,8 @@
    "treasury": 40,
    "stability": 55,
    "approximate": false,
-   "pop_mult": 0.5189
+   "pop_mult": 0.5189,
+   "flag_kind": "historical"
   },
   "SLB": {
    "name": {
@@ -3353,12 +3004,7 @@
    },
    "color": "#9e6c5b",
    "flag": {
-    "p": "canton",
-    "c": [
-     "#9e6c5b",
-     "#6b3928"
-    ],
-    "charge": "crown"
+    "ref": "slb"
    },
    "religion": "protestant",
    "gov": "constitutional_monarchy",
@@ -3379,7 +3025,8 @@
    "treasury": 40,
    "stability": 55,
    "approximate": false,
-   "pop_mult": 0.4341
+   "pop_mult": 0.4341,
+   "flag_kind": "historical"
   },
   "VUT": {
    "name": {
@@ -3392,13 +3039,7 @@
    },
    "color": "#5b9e8d",
    "flag": {
-    "p": "vstripes",
-    "c": [
-     "#5b9e8d",
-     "#f2efe4",
-     "#286b5a"
-    ],
-    "charge": "none"
+    "ref": "vut"
    },
    "religion": "protestant",
    "gov": "republic",
@@ -3419,7 +3060,8 @@
    "treasury": 40,
    "stability": 55,
    "approximate": false,
-   "pop_mult": 0.6102
+   "pop_mult": 0.6102,
+   "flag_kind": "historical"
   },
   "NCL": {
    "name": {
@@ -3432,12 +3074,7 @@
    },
    "color": "#9e5b9e",
    "flag": {
-    "p": "bend",
-    "c": [
-     "#9e5b9e",
-     "#f2efe4"
-    ],
-    "charge": "star"
+    "ref": "fr_tricolor"
    },
    "religion": "catholic",
    "gov": "republic",
@@ -3462,7 +3099,8 @@
     "en": "French territory with a self-determination process; modelled as a vassal of France.",
     "tr": "Kendi kaderini tayin süreci olan Fransız toprağı; Fransa'nın vasalı olarak modellenmiştir."
    },
-   "pop_mult": 2.6808
+   "pop_mult": 2.6808,
+   "flag_kind": "historical"
   },
   "MEL": {
    "name": {
@@ -3475,12 +3113,7 @@
    },
    "color": "#badb99",
    "flag": {
-    "p": "chevron",
-    "c": [
-     "#badb99",
-     "#f2efe4"
-    ],
-    "charge": "star"
+    "ref": "mel_group"
    },
    "religion": "protestant",
    "gov": "republic",
@@ -3506,7 +3139,8 @@
     "tr": "Kendi bölgesi olmayan küçük Melanezya ve batı Pasifik ada devletleri için grup girdisi; yaklaşık."
    },
    "playable": true,
-   "pop_mult": 8.0
+   "pop_mult": 8.0,
+   "flag_kind": "heraldic_approx"
   },
   "MIC": {
    "name": {
@@ -3519,13 +3153,7 @@
    },
    "color": "#8d5b9e",
    "flag": {
-    "p": "hstripes",
-    "c": [
-     "#8d5b9e",
-     "#f2efe4",
-     "#5a286b"
-    ],
-    "charge": "star"
+    "ref": "gen_cross_865298"
    },
    "religion": "protestant",
    "gov": "republic",
@@ -3551,7 +3179,8 @@
     "tr": "Palau, Mikronezya Federe Devletleri, Marshall Adaları, Nauru ve Kiribati için grup girdisi; yaklaşık."
    },
    "playable": true,
-   "pop_mult": 8.0
+   "pop_mult": 8.0,
+   "flag_kind": "generic"
   },
   "IRN": {
    "name": {
@@ -3564,13 +3193,7 @@
    },
    "color": "#8c2c2c",
    "flag": {
-    "p": "vstripes",
-    "c": [
-     "#8c2c2c",
-     "#f2efe4",
-     "#6b0c0c"
-    ],
-    "charge": "crescent"
+    "ref": "irn"
    },
    "religion": "shia",
    "gov": "theocracy",
@@ -3595,7 +3218,8 @@
     "en": "Theocratic republic with a Supreme Leader (mapped to the theocracy form).",
     "tr": "Dinî lider altında teokratik cumhuriyet (teokrasi biçimine eşlenmiştir)."
    },
-   "pop_mult": 0.238
+   "pop_mult": 0.238,
+   "flag_kind": "historical"
   },
   "IRQ": {
    "name": {
@@ -3608,12 +3232,7 @@
    },
    "color": "#c69059",
    "flag": {
-    "p": "canton",
-    "c": [
-     "#c69059",
-     "#6b431a"
-    ],
-    "charge": "crescent"
+    "ref": "irq"
    },
    "religion": "shia",
    "gov": "republic",
@@ -3638,7 +3257,8 @@
     "en": "Government formation after the November 2025 election was under way; approximate.",
     "tr": "Kasım 2025 seçiminin ardından hükûmet kurma çalışmaları sürüyordu; yaklaşık."
    },
-   "pop_mult": 0.3076
+   "pop_mult": 0.3076,
+   "flag_kind": "historical"
   },
   "SYR": {
    "name": {
@@ -3651,12 +3271,7 @@
    },
    "color": "#2c2c8c",
    "flag": {
-    "p": "chevron",
-    "c": [
-     "#2c2c8c",
-     "#f2efe4"
-    ],
-    "charge": "crescent"
+    "ref": "syr"
    },
    "religion": "sunni",
    "gov": "military_government",
@@ -3681,7 +3296,8 @@
     "en": "Transitional authorities since December 2024 (leader Ahmed al-Sharaa); control of the north-east and south is contested. Approximate.",
     "tr": "Aralık 2024'ten beri geçiş yönetimi (lider Ahmed eş-Şara); kuzeydoğu ve güneyin denetimi tartışmalıdır. Yaklaşık."
    },
-   "pop_mult": 0.0996
+   "pop_mult": 0.0996,
+   "flag_kind": "historical"
   },
   "LBN": {
    "name": {
@@ -3694,12 +3310,7 @@
    },
    "color": "#8c8c2c",
    "flag": {
-    "p": "border",
-    "c": [
-     "#8c8c2c",
-     "#5656d8"
-    ],
-    "charge": "crescent"
+    "ref": "lbn"
    },
    "religion": "sunni",
    "gov": "republic",
@@ -3720,7 +3331,8 @@
    "treasury": 98,
    "stability": 55,
    "approximate": false,
-   "pop_mult": 0.2444
+   "pop_mult": 0.2444,
+   "flag_kind": "historical"
   },
   "ISR": {
    "name": {
@@ -3733,13 +3345,7 @@
    },
    "color": "#dbdb99",
    "flag": {
-    "p": "hstripes",
-    "c": [
-     "#dbdb99",
-     "#f2efe4",
-     "#6b6b35"
-    ],
-    "charge": "star"
+    "ref": "isr"
    },
    "religion": "jewish",
    "gov": "republic",
@@ -3765,7 +3371,8 @@
     "en": "Capital province is \"Judea & Jerusalem\"; the status of Jerusalem, the West Bank and Gaza is disputed and these areas cannot be drawn separately in the 410-region layer (no Palestinian polity appears). The Gaza war (since 2023) is not modelled as a war between two drawn states. Approximate.",
     "tr": "Başkent eyaleti \"Yahuda ve Kudüs\"tür; Kudüs, Batı Şeria ve Gazze'nin statüsü tartışmalıdır ve 410 bölgeli katmanda ayrı çizilemez (Filistinli bir siyasi birim görünmez). 2023'ten beri süren Gazze savaşı iki çizilmiş devlet arasındaki savaş olarak modellenmemiştir. Yaklaşık."
    },
-   "pop_mult": 1.8361
+   "pop_mult": 1.8361,
+   "flag_kind": "historical"
   },
   "JOR": {
    "name": {
@@ -3778,13 +3385,7 @@
    },
    "color": "#a999db",
    "flag": {
-    "p": "hstripes",
-    "c": [
-     "#a999db",
-     "#f2efe4",
-     "#42356b"
-    ],
-    "charge": "crown"
+    "ref": "jor"
    },
    "religion": "sunni",
    "gov": "constitutional_monarchy",
@@ -3813,7 +3414,8 @@
     "dip": 7,
     "mil": 7
    },
-   "pop_mult": 0.2705
+   "pop_mult": 0.2705,
+   "flag_kind": "historical"
   },
   "SAU": {
    "name": {
@@ -3826,13 +3428,7 @@
    },
    "color": "#5b7c9e",
    "flag": {
-    "p": "pale",
-    "c": [
-     "#28496b",
-     "#f2efe4",
-     "#5b7c9e"
-    ],
-    "charge": "crown"
+    "ref": "sau"
    },
    "religion": "sunni",
    "gov": "absolute_monarchy",
@@ -3865,7 +3461,8 @@
     "en": "Absolute monarchy; King Salman is old and Crown Prince Mohammed bin Salman is the de facto ruler.",
     "tr": "Mutlak monarşi; Kral Selman yaşlıdır, fiilî yönetici Veliaht Prens Muhammed bin Selman'dır."
    },
-   "pop_mult": 0.7326
+   "pop_mult": 0.7326,
+   "flag_kind": "historical"
   },
   "YEM": {
    "name": {
@@ -3878,12 +3475,7 @@
    },
    "color": "#8c2c2c",
    "flag": {
-    "p": "bend",
-    "c": [
-     "#8c2c2c",
-     "#f2efe4"
-    ],
-    "charge": "crescent"
+    "ref": "yem"
    },
    "religion": "sunni",
    "gov": "republic",
@@ -3908,7 +3500,8 @@
     "en": "Internationally recognised council versus the Houthi movement controlling Sanaa and the north-west; one region cannot show the division. Approximate.",
     "tr": "Uluslararası alanda tanınan konsey ile Sana'yı ve kuzeybatıyı denetleyen Husi hareketi karşı karşıyadır; tek bölge bölünmeyi gösteremez. Yaklaşık."
    },
-   "pop_mult": 0.0508
+   "pop_mult": 0.0508,
+   "flag_kind": "historical"
   },
   "OMN": {
    "name": {
@@ -3921,12 +3514,7 @@
    },
    "color": "#dbdb99",
    "flag": {
-    "p": "chevron",
-    "c": [
-     "#dbdb99",
-     "#f2efe4"
-    ],
-    "charge": "crown"
+    "ref": "omn"
    },
    "religion": "sunni",
    "gov": "absolute_monarchy",
@@ -3955,7 +3543,8 @@
     "dip": 4,
     "mil": 7
    },
-   "pop_mult": 0.7854
+   "pop_mult": 0.7854,
+   "flag_kind": "historical"
   },
   "ARE": {
    "name": {
@@ -3968,13 +3557,7 @@
    },
    "color": "#8c2c2c",
    "flag": {
-    "p": "vstripes",
-    "c": [
-     "#8c2c2c",
-     "#f2efe4",
-     "#6b0c0c"
-    ],
-    "charge": "crown"
+    "ref": "are"
    },
    "religion": "sunni",
    "gov": "absolute_monarchy",
@@ -3996,7 +3579,8 @@
    "treasury": 1219,
    "stability": 55,
    "approximate": false,
-   "pop_mult": 1.2833
+   "pop_mult": 1.2833,
+   "flag_kind": "historical"
   },
   "QAT": {
    "name": {
@@ -4009,12 +3593,7 @@
    },
    "color": "#dbdb99",
    "flag": {
-    "p": "canton",
-    "c": [
-     "#dbdb99",
-     "#6b6b35"
-    ],
-    "charge": "crown"
+    "ref": "qat"
    },
    "religion": "sunni",
    "gov": "absolute_monarchy",
@@ -4036,7 +3615,8 @@
    "treasury": 568,
    "stability": 55,
    "approximate": false,
-   "pop_mult": 2.0968
+   "pop_mult": 2.0968,
+   "flag_kind": "historical"
   },
   "KWT": {
    "name": {
@@ -4049,13 +3629,7 @@
    },
    "color": "#99dba9",
    "flag": {
-    "p": "pale",
-    "c": [
-     "#356b42",
-     "#f2efe4",
-     "#99dba9"
-    ],
-    "charge": "crown"
+    "ref": "kwt"
    },
    "religion": "sunni",
    "gov": "absolute_monarchy",
@@ -4077,7 +3651,8 @@
    "treasury": 434,
    "stability": 55,
    "approximate": false,
-   "pop_mult": 1.1051
+   "pop_mult": 1.1051,
+   "flag_kind": "historical"
   },
   "EGY": {
    "name": {
@@ -4090,12 +3665,7 @@
    },
    "color": "#9e7c5b",
    "flag": {
-    "p": "border",
-    "c": [
-     "#9e7c5b",
-     "#5698d8"
-    ],
-    "charge": "crescent"
+    "ref": "egy"
    },
    "religion": "sunni",
    "gov": "republic",
@@ -4116,7 +3686,8 @@
    "treasury": 924,
    "stability": 55,
    "approximate": false,
-   "pop_mult": 0.1549
+   "pop_mult": 0.1549,
+   "flag_kind": "historical"
   },
   "LBY": {
    "name": {
@@ -4129,13 +3700,7 @@
    },
    "color": "#90c659",
    "flag": {
-    "p": "pale",
-    "c": [
-     "#436b1a",
-     "#f2efe4",
-     "#90c659"
-    ],
-    "charge": "crescent"
+    "ref": "lby"
    },
    "religion": "sunni",
    "gov": "republic",
@@ -4160,7 +3725,8 @@
     "en": "Internationally recognised Government of National Unity based in Tripoli; real authority is fragmented among militias. Approximate.",
     "tr": "Trablus merkezli, uluslararası alanda tanınan Ulusal Birlik Hükümeti; gerçek otorite milisler arasında parçalıdır. Yaklaşık."
    },
-   "pop_mult": 3.0022
+   "pop_mult": 3.0022,
+   "flag_kind": "historical"
   },
   "HOR": {
    "name": {
@@ -4173,13 +3739,7 @@
    },
    "color": "#ca99db",
    "flag": {
-    "p": "hstripes",
-    "c": [
-     "#ca99db",
-     "#f2efe4",
-     "#5d356b"
-    ],
-    "charge": "crescent"
+    "ref": "lby"
    },
    "religion": "sunni",
    "gov": "military_government",
@@ -4205,7 +3765,8 @@
     "en": "Libya has been divided since 2014 between the Tripoli-based government and the eastern authority (House of Representatives / Haftar). Fezzan is assigned to the east approximately.",
     "tr": "Libya 2014'ten beri Trablus merkezli hükümet ile doğudaki yönetim (Temsilciler Meclisi / Hafter) arasında bölünmüştür. Fizan yaklaşık olarak doğuya verilmiştir."
    },
-   "pop_mult": 0.4141
+   "pop_mult": 0.4141,
+   "flag_kind": "historical"
   },
   "TUN": {
    "name": {
@@ -4218,12 +3779,7 @@
    },
    "color": "#c659c6",
    "flag": {
-    "p": "bend",
-    "c": [
-     "#c659c6",
-     "#f2efe4"
-    ],
-    "charge": "crescent"
+    "ref": "tun"
    },
    "religion": "sunni",
    "gov": "republic",
@@ -4244,7 +3800,8 @@
    "treasury": 156,
    "stability": 55,
    "approximate": false,
-   "pop_mult": 0.2157
+   "pop_mult": 0.2157,
+   "flag_kind": "historical"
   },
   "DZA": {
    "name": {
@@ -4257,13 +3814,7 @@
    },
    "color": "#2c448c",
    "flag": {
-    "p": "vstripes",
-    "c": [
-     "#2c448c",
-     "#f2efe4",
-     "#0c236b"
-    ],
-    "charge": "crescent"
+    "ref": "dza"
    },
    "religion": "sunni",
    "gov": "republic",
@@ -4284,7 +3835,8 @@
    "treasury": 676,
    "stability": 55,
    "approximate": false,
-   "pop_mult": 0.2902
+   "pop_mult": 0.2902,
+   "flag_kind": "historical"
   },
   "MAR": {
    "name": {
@@ -4297,13 +3849,7 @@
    },
    "color": "#db99db",
    "flag": {
-    "p": "pale",
-    "c": [
-     "#6b356b",
-     "#f2efe4",
-     "#db99db"
-    ],
-    "charge": "crown"
+    "ref": "mar"
    },
    "religion": "sunni",
    "gov": "constitutional_monarchy",
@@ -4337,7 +3883,8 @@
     "en": "Administers most of Western Sahara, a territory whose final status is unresolved (the Polisario Front / SADR disputes this). Shown under Moroccan control as de facto administrator; neutral wording.",
     "tr": "Statüsü çözülmemiş Batı Sahra'nın büyük bölümünü yönetir (Polisario Cephisi / SADR bunu tartışır). Fiili yönetici olarak Fas denetiminde gösterilmiştir; tarafsız anlatım."
    },
-   "pop_mult": 0.1982
+   "pop_mult": 0.1982,
+   "flag_kind": "historical"
   },
   "MRT": {
    "name": {
@@ -4350,13 +3897,7 @@
    },
    "color": "#59c659",
    "flag": {
-    "p": "hstripes",
-    "c": [
-     "#59c659",
-     "#f2efe4",
-     "#1a6b1a"
-    ],
-    "charge": "crescent"
+    "ref": "mrt"
    },
    "religion": "sunni",
    "gov": "republic",
@@ -4377,7 +3918,8 @@
    "treasury": 44,
    "stability": 55,
    "approximate": false,
-   "pop_mult": 0.2852
+   "pop_mult": 0.2852,
+   "flag_kind": "historical"
   },
   "MLI": {
    "name": {
@@ -4390,12 +3932,7 @@
    },
    "color": "#dbdb99",
    "flag": {
-    "p": "border",
-    "c": [
-     "#dbdb99",
-     "#5656d8"
-    ],
-    "charge": "crescent"
+    "ref": "mli"
    },
    "religion": "sunni",
    "gov": "military_government",
@@ -4420,7 +3957,8 @@
     "en": "Military transition government; jihadist insurgency is not modelled as a country. Member of the Alliance of Sahel States.",
     "tr": "Askerî geçiş hükûmeti; cihatçı isyan bir ülke olarak modellenmemiştir. Sahel Devletleri İttifakı üyesi."
    },
-   "pop_mult": 0.1042
+   "pop_mult": 0.1042,
+   "flag_kind": "historical"
   },
   "NER": {
    "name": {
@@ -4433,12 +3971,7 @@
    },
    "color": "#8c8c2c",
    "flag": {
-    "p": "bend",
-    "c": [
-     "#8c8c2c",
-     "#f2efe4"
-    ],
-    "charge": "crescent"
+    "ref": "ner"
    },
    "religion": "sunni",
    "gov": "military_government",
@@ -4463,7 +3996,8 @@
     "en": "Military transition government; member of the Alliance of Sahel States.",
     "tr": "Askerî geçiş hükûmeti; Sahel Devletleri İttifakı üyesi."
    },
-   "pop_mult": 0.0755
+   "pop_mult": 0.0755,
+   "flag_kind": "historical"
   },
   "BFA": {
    "name": {
@@ -4476,12 +4010,7 @@
    },
    "color": "#7459c6",
    "flag": {
-    "p": "border",
-    "c": [
-     "#7459c6",
-     "#b8d856"
-    ],
-    "charge": "crescent"
+    "ref": "bfa"
    },
    "religion": "sunni",
    "gov": "military_government",
@@ -4506,7 +4035,8 @@
     "en": "Military transition government; member of the Alliance of Sahel States.",
     "tr": "Askerî geçiş hükûmeti; Sahel Devletleri İttifakı üyesi."
    },
-   "pop_mult": 0.0829
+   "pop_mult": 0.0829,
+   "flag_kind": "historical"
   },
   "TCD": {
    "name": {
@@ -4519,12 +4049,7 @@
    },
    "color": "#59c6c6",
    "flag": {
-    "p": "canton",
-    "c": [
-     "#59c6c6",
-     "#1a6b6b"
-    ],
-    "charge": "crescent"
+    "ref": "tcd"
    },
    "religion": "sunni",
    "gov": "military_government",
@@ -4545,7 +4070,8 @@
    "treasury": 51,
    "stability": 55,
    "approximate": false,
-   "pop_mult": 0.0882
+   "pop_mult": 0.0882,
+   "flag_kind": "historical"
   },
   "SDN": {
    "name": {
@@ -4558,12 +4084,7 @@
    },
    "color": "#2c5c8c",
    "flag": {
-    "p": "bend",
-    "c": [
-     "#2c5c8c",
-     "#f2efe4"
-    ],
-    "charge": "crescent"
+    "ref": "sdn"
    },
    "religion": "sunni",
    "gov": "military_government",
@@ -4588,7 +4109,8 @@
     "en": "Civil war between the army and the Rapid Support Forces since April 2023; the layer cannot show the division. Approximate.",
     "tr": "Nisan 2023'ten beri ordu ile Hızlı Destek Kuvvetleri arasında iç savaş; katman bölünmeyi gösteremez. Yaklaşık."
    },
-   "pop_mult": 0.0592
+   "pop_mult": 0.0592,
+   "flag_kind": "historical"
   },
   "SDS": {
    "name": {
@@ -4601,12 +4123,7 @@
    },
    "color": "#c659c6",
    "flag": {
-    "p": "chevron",
-    "c": [
-     "#c659c6",
-     "#f2efe4"
-    ],
-    "charge": "sun"
+    "ref": "sds"
    },
    "religion": "animist",
    "gov": "republic",
@@ -4627,7 +4144,8 @@
    "treasury": 40,
    "stability": 55,
    "approximate": false,
-   "pop_mult": 0.055
+   "pop_mult": 0.055,
+   "flag_kind": "historical"
   },
   "ETH": {
    "name": {
@@ -4640,12 +4158,7 @@
    },
    "color": "#abc659",
    "flag": {
-    "p": "bend",
-    "c": [
-     "#abc659",
-     "#f2efe4"
-    ],
-    "charge": "eagle"
+    "ref": "eth"
    },
    "religion": "orthodox",
    "gov": "republic",
@@ -4670,7 +4183,8 @@
     "en": "Federal state; internal conflicts and tension with Eritrea are not modelled as wars. Approximate.",
     "tr": "Federal devlet; iç çatışmalar ve Eritre ile gerginlik savaş olarak modellenmemiştir. Yaklaşık."
    },
-   "pop_mult": 0.0723
+   "pop_mult": 0.0723,
+   "flag_kind": "historical"
   },
   "ERI": {
    "name": {
@@ -4683,12 +4197,7 @@
    },
    "color": "#c659c6",
    "flag": {
-    "p": "chevron",
-    "c": [
-     "#c659c6",
-     "#f2efe4"
-    ],
-    "charge": "sun"
+    "ref": "eri"
    },
    "religion": "orthodox",
    "gov": "military_government",
@@ -4709,7 +4218,8 @@
    "treasury": 40,
    "stability": 55,
    "approximate": false,
-   "pop_mult": 0.0641
+   "pop_mult": 0.0641,
+   "flag_kind": "historical"
   },
   "DJI": {
    "name": {
@@ -4722,12 +4232,7 @@
    },
    "color": "#2c2c8c",
    "flag": {
-    "p": "canton",
-    "c": [
-     "#2c2c8c",
-     "#0c0c6b"
-    ],
-    "charge": "crescent"
+    "ref": "dji"
    },
    "religion": "sunni",
    "gov": "republic",
@@ -4748,7 +4253,8 @@
    "treasury": 40,
    "stability": 55,
    "approximate": false,
-   "pop_mult": 0.4828
+   "pop_mult": 0.4828,
+   "flag_kind": "historical"
   },
   "SOM": {
    "name": {
@@ -4761,13 +4267,7 @@
    },
    "color": "#c659ab",
    "flag": {
-    "p": "pale",
-    "c": [
-     "#6b1a57",
-     "#f2efe4",
-     "#c659ab"
-    ],
-    "charge": "crescent"
+    "ref": "som"
    },
    "religion": "sunni",
    "gov": "republic",
@@ -4792,7 +4292,8 @@
     "en": "Federal government with autonomous Puntland and the self-declared Somaliland, which are not drawn separately. Approximate.",
     "tr": "Özerk Puntland ve kendini ilan etmiş Somaliland ile federal hükümet; bunlar ayrı çizilmemiştir. Yaklaşık."
    },
-   "pop_mult": 0.0992
+   "pop_mult": 0.0992,
+   "flag_kind": "historical"
   },
   "KEN": {
    "name": {
@@ -4805,13 +4306,7 @@
    },
    "color": "#59abc6",
    "flag": {
-    "p": "pale",
-    "c": [
-     "#1a576b",
-     "#f2efe4",
-     "#59abc6"
-    ],
-    "charge": "none"
+    "ref": "ken"
    },
    "religion": "protestant",
    "gov": "republic",
@@ -4832,7 +4327,8 @@
    "treasury": 340,
    "stability": 55,
    "approximate": false,
-   "pop_mult": 0.1078
+   "pop_mult": 0.1078,
+   "flag_kind": "historical"
   },
   "UGA": {
    "name": {
@@ -4845,12 +4341,7 @@
    },
    "color": "#8c442c",
    "flag": {
-    "p": "border",
-    "c": [
-     "#8c442c",
-     "#56b8d8"
-    ],
-    "charge": "eagle"
+    "ref": "uga"
    },
    "religion": "protestant",
    "gov": "republic",
@@ -4871,7 +4362,8 @@
    "treasury": 170,
    "stability": 55,
    "approximate": false,
-   "pop_mult": 0.0698
+   "pop_mult": 0.0698,
+   "flag_kind": "historical"
   },
   "TZA": {
    "name": {
@@ -4884,13 +4376,7 @@
    },
    "color": "#442c8c",
    "flag": {
-    "p": "pale",
-    "c": [
-     "#230c6b",
-     "#f2efe4",
-     "#442c8c"
-    ],
-    "charge": "crescent"
+    "ref": "tza"
    },
    "religion": "sunni",
    "gov": "republic",
@@ -4911,7 +4397,8 @@
    "treasury": 240,
    "stability": 55,
    "approximate": false,
-   "pop_mult": 0.0862
+   "pop_mult": 0.0862,
+   "flag_kind": "historical"
   },
   "RWA": {
    "name": {
@@ -4924,13 +4411,7 @@
    },
    "color": "#ba99db",
    "flag": {
-    "p": "pale",
-    "c": [
-     "#50356b",
-     "#f2efe4",
-     "#ba99db"
-    ],
-    "charge": "sun"
+    "ref": "rwa"
    },
    "religion": "catholic",
    "gov": "republic",
@@ -4951,7 +4432,8 @@
    "treasury": 58,
    "stability": 55,
    "approximate": false,
-   "pop_mult": 0.0952
+   "pop_mult": 0.0952,
+   "flag_kind": "historical"
   },
   "BDI": {
    "name": {
@@ -4964,13 +4446,7 @@
    },
    "color": "#8c2c2c",
    "flag": {
-    "p": "vstripes",
-    "c": [
-     "#8c2c2c",
-     "#f2efe4",
-     "#6b0c0c"
-    ],
-    "charge": "none"
+    "ref": "bdi"
    },
    "religion": "catholic",
    "gov": "republic",
@@ -4991,7 +4467,8 @@
    "treasury": 40,
    "stability": 55,
    "approximate": false,
-   "pop_mult": 0.0334
+   "pop_mult": 0.0334,
+   "flag_kind": "historical"
   },
   "COD": {
    "name": {
@@ -5004,13 +4481,7 @@
    },
    "color": "#8d9e5b",
    "flag": {
-    "p": "vstripes",
-    "c": [
-     "#8d9e5b",
-     "#f2efe4",
-     "#5a6b28"
-    ],
-    "charge": "none"
+    "ref": "cod"
    },
    "religion": "catholic",
    "gov": "republic",
@@ -5035,7 +4506,8 @@
     "en": "Armed conflict in the east (M23 and others) is not drawn at this resolution. Approximate.",
     "tr": "Doğudaki silahlı çatışma (M23 ve diğerleri) bu çözünürlükte çizilmemiştir. Yaklaşık."
    },
-   "pop_mult": 0.0604
+   "pop_mult": 0.0604,
+   "flag_kind": "historical"
   },
   "COG": {
    "name": {
@@ -5048,12 +4520,7 @@
    },
    "color": "#ab59c6",
    "flag": {
-    "p": "border",
-    "c": [
-     "#ab59c6",
-     "#76d856"
-    ],
-    "charge": "sun"
+    "ref": "cog"
    },
    "religion": "catholic",
    "gov": "republic",
@@ -5074,7 +4541,8 @@
    "treasury": 58,
    "stability": 55,
    "approximate": false,
-   "pop_mult": 0.2201
+   "pop_mult": 0.2201,
+   "flag_kind": "historical"
   },
   "GAB": {
    "name": {
@@ -5087,13 +4555,7 @@
    },
    "color": "#59c659",
    "flag": {
-    "p": "hstripes",
-    "c": [
-     "#59c659",
-     "#f2efe4",
-     "#1a6b1a"
-    ],
-    "charge": "star"
+    "ref": "gab"
    },
    "religion": "catholic",
    "gov": "republic",
@@ -5114,7 +4576,8 @@
    "treasury": 74,
    "stability": 55,
    "approximate": false,
-   "pop_mult": 0.6845
+   "pop_mult": 0.6845,
+   "flag_kind": "historical"
   },
   "GNQ": {
    "name": {
@@ -5127,12 +4590,7 @@
    },
    "color": "#db99db",
    "flag": {
-    "p": "chevron",
-    "c": [
-     "#db99db",
-     "#f2efe4"
-    ],
-    "charge": "star"
+    "ref": "gnq"
    },
    "religion": "catholic",
    "gov": "republic",
@@ -5154,7 +4612,8 @@
    "treasury": 48,
    "stability": 55,
    "approximate": false,
-   "pop_mult": 0.7434
+   "pop_mult": 0.7434,
+   "flag_kind": "historical"
   },
   "CMR": {
    "name": {
@@ -5167,12 +4626,7 @@
    },
    "color": "#8c2c2c",
    "flag": {
-    "p": "canton",
-    "c": [
-     "#8c2c2c",
-     "#6b0c0c"
-    ],
-    "charge": "none"
+    "ref": "cmr"
    },
    "religion": "catholic",
    "gov": "republic",
@@ -5193,7 +4647,8 @@
    "treasury": 161,
    "stability": 55,
    "approximate": false,
-   "pop_mult": 0.1136
+   "pop_mult": 0.1136,
+   "flag_kind": "historical"
   },
   "CAF": {
    "name": {
@@ -5206,12 +4661,7 @@
    },
    "color": "#dbca99",
    "flag": {
-    "p": "canton",
-    "c": [
-     "#dbca99",
-     "#6b5d35"
-    ],
-    "charge": "sun"
+    "ref": "caf"
    },
    "religion": "catholic",
    "gov": "republic",
@@ -5232,7 +4682,8 @@
    "treasury": 40,
    "stability": 55,
    "approximate": false,
-   "pop_mult": 0.0811
+   "pop_mult": 0.0811,
+   "flag_kind": "historical"
   },
   "NGA": {
    "name": {
@@ -5245,12 +4696,7 @@
    },
    "color": "#db99a9",
    "flag": {
-    "p": "canton",
-    "c": [
-     "#db99a9",
-     "#6b3542"
-    ],
-    "charge": "crescent"
+    "ref": "nga"
    },
    "religion": "sunni",
    "gov": "republic",
@@ -5271,7 +4717,8 @@
    "treasury": 502,
    "stability": 55,
    "approximate": false,
-   "pop_mult": 0.0507
+   "pop_mult": 0.0507,
+   "flag_kind": "historical"
   },
   "BEN": {
    "name": {
@@ -5284,12 +4731,7 @@
    },
    "color": "#2c8c74",
    "flag": {
-    "p": "canton",
-    "c": [
-     "#2c8c74",
-     "#0c6b53"
-    ],
-    "charge": "star"
+    "ref": "ben"
    },
    "religion": "catholic",
    "gov": "republic",
@@ -5310,7 +4752,8 @@
    "treasury": 74,
    "stability": 55,
    "approximate": false,
-   "pop_mult": 0.1249
+   "pop_mult": 0.1249,
+   "flag_kind": "historical"
   },
   "TGO": {
    "name": {
@@ -5323,12 +4766,7 @@
    },
    "color": "#dbdb99",
    "flag": {
-    "p": "disc",
-    "c": [
-     "#f2efe4",
-     "#dbdb99"
-    ],
-    "charge": "star"
+    "ref": "tgo"
    },
    "religion": "catholic",
    "gov": "republic",
@@ -5350,7 +4788,8 @@
    "treasury": 40,
    "stability": 55,
    "approximate": false,
-   "pop_mult": 0.1009
+   "pop_mult": 0.1009,
+   "flag_kind": "historical"
   },
   "GHA": {
    "name": {
@@ -5363,12 +4802,7 @@
    },
    "color": "#8c2c2c",
    "flag": {
-    "p": "disc",
-    "c": [
-     "#f2efe4",
-     "#8c2c2c"
-    ],
-    "charge": "star"
+    "ref": "gha"
    },
    "religion": "protestant",
    "gov": "republic",
@@ -5389,7 +4823,8 @@
    "treasury": 228,
    "stability": 55,
    "approximate": false,
-   "pop_mult": 0.1278
+   "pop_mult": 0.1278,
+   "flag_kind": "historical"
   },
   "CIV": {
    "name": {
@@ -5402,13 +4837,7 @@
    },
    "color": "#59c659",
    "flag": {
-    "p": "hstripes",
-    "c": [
-     "#59c659",
-     "#f2efe4",
-     "#1a6b1a"
-    ],
-    "charge": "crescent"
+    "ref": "civ"
    },
    "religion": "sunni",
    "gov": "republic",
@@ -5429,7 +4858,8 @@
    "treasury": 253,
    "stability": 55,
    "approximate": false,
-   "pop_mult": 0.1703
+   "pop_mult": 0.1703,
+   "flag_kind": "historical"
   },
   "LBR": {
    "name": {
@@ -5442,13 +4872,7 @@
    },
    "color": "#db99db",
    "flag": {
-    "p": "pale",
-    "c": [
-     "#6b356b",
-     "#f2efe4",
-     "#db99db"
-    ],
-    "charge": "star"
+    "ref": "liberia"
    },
    "religion": "protestant",
    "gov": "republic",
@@ -5469,7 +4893,8 @@
    "treasury": 40,
    "stability": 55,
    "approximate": false,
-   "pop_mult": 0.0943
+   "pop_mult": 0.0943,
+   "flag_kind": "historical"
   },
   "SLE": {
    "name": {
@@ -5482,12 +4907,7 @@
    },
    "color": "#74c659",
    "flag": {
-    "p": "disc",
-    "c": [
-     "#f2efe4",
-     "#74c659"
-    ],
-    "charge": "crescent"
+    "ref": "sle"
    },
    "religion": "sunni",
    "gov": "republic",
@@ -5508,7 +4928,8 @@
    "treasury": 40,
    "stability": 55,
    "approximate": false,
-   "pop_mult": 0.0862
+   "pop_mult": 0.0862,
+   "flag_kind": "historical"
   },
   "GIN": {
    "name": {
@@ -5521,13 +4942,7 @@
    },
    "color": "#2c2c8c",
    "flag": {
-    "p": "vstripes",
-    "c": [
-     "#2c2c8c",
-     "#f2efe4",
-     "#0c0c6b"
-    ],
-    "charge": "crescent"
+    "ref": "gin"
    },
    "religion": "sunni",
    "gov": "military_government",
@@ -5548,7 +4963,8 @@
    "treasury": 86,
    "stability": 55,
    "approximate": false,
-   "pop_mult": 0.1343
+   "pop_mult": 0.1343,
+   "flag_kind": "historical"
   },
   "GNB": {
    "name": {
@@ -5561,12 +4977,7 @@
    },
    "color": "#99dbdb",
    "flag": {
-    "p": "chevron",
-    "c": [
-     "#99dbdb",
-     "#f2efe4"
-    ],
-    "charge": "crescent"
+    "ref": "gnb"
    },
    "religion": "sunni",
    "gov": "military_government",
@@ -5591,7 +5002,8 @@
     "en": "Military transition after the November 2025 coup; the named leader is approximate.",
     "tr": "Kasım 2025 darbesinin ardından askerî geçiş; adı geçen lider yaklaşık."
    },
-   "pop_mult": 0.1508
+   "pop_mult": 0.1508,
+   "flag_kind": "historical"
   },
   "GMB": {
    "name": {
@@ -5604,12 +5016,7 @@
    },
    "color": "#99dbdb",
    "flag": {
-    "p": "bend",
-    "c": [
-     "#99dbdb",
-     "#f2efe4"
-    ],
-    "charge": "crescent"
+    "ref": "gmb"
    },
    "religion": "sunni",
    "gov": "republic",
@@ -5630,7 +5037,8 @@
    "treasury": 40,
    "stability": 55,
    "approximate": false,
-   "pop_mult": 0.1217
+   "pop_mult": 0.1217,
+   "flag_kind": "historical"
   },
   "SEN": {
    "name": {
@@ -5643,12 +5051,7 @@
    },
    "color": "#c65959",
    "flag": {
-    "p": "disc",
-    "c": [
-     "#f2efe4",
-     "#c65959"
-    ],
-    "charge": "crescent"
+    "ref": "sen"
    },
    "religion": "sunni",
    "gov": "republic",
@@ -5669,7 +5072,8 @@
    "treasury": 108,
    "stability": 55,
    "approximate": false,
-   "pop_mult": 0.1253
+   "pop_mult": 0.1253,
+   "flag_kind": "historical"
   },
   "AGO": {
    "name": {
@@ -5682,13 +5086,7 @@
    },
    "color": "#2c2c8c",
    "flag": {
-    "p": "pale",
-    "c": [
-     "#0c0c6b",
-     "#f2efe4",
-     "#2c2c8c"
-    ],
-    "charge": "star"
+    "ref": "ago"
    },
    "religion": "catholic",
    "gov": "republic",
@@ -5709,7 +5107,8 @@
    "treasury": 315,
    "stability": 55,
    "approximate": false,
-   "pop_mult": 0.2015
+   "pop_mult": 0.2015,
+   "flag_kind": "historical"
   },
   "ZMB": {
    "name": {
@@ -5722,12 +5121,7 @@
    },
    "color": "#99dbdb",
    "flag": {
-    "p": "canton",
-    "c": [
-     "#99dbdb",
-     "#356b6b"
-    ],
-    "charge": "star"
+    "ref": "zmb"
    },
    "religion": "protestant",
    "gov": "republic",
@@ -5748,7 +5142,8 @@
    "treasury": 96,
    "stability": 55,
    "approximate": false,
-   "pop_mult": 0.1038
+   "pop_mult": 0.1038,
+   "flag_kind": "historical"
   },
   "MWI": {
    "name": {
@@ -5761,12 +5156,7 @@
    },
    "color": "#2c8c2c",
    "flag": {
-    "p": "bend",
-    "c": [
-     "#2c8c2c",
-     "#f2efe4"
-    ],
-    "charge": "star"
+    "ref": "mwi"
    },
    "religion": "protestant",
    "gov": "republic",
@@ -5787,7 +5177,8 @@
    "treasury": 48,
    "stability": 55,
    "approximate": false,
-   "pop_mult": 0.0546
+   "pop_mult": 0.0546,
+   "flag_kind": "historical"
   },
   "MOZ": {
    "name": {
@@ -5800,12 +5191,7 @@
    },
    "color": "#c67459",
    "flag": {
-    "p": "disc",
-    "c": [
-     "#f2efe4",
-     "#c67459"
-    ],
-    "charge": "star"
+    "ref": "moz"
    },
    "religion": "catholic",
    "gov": "republic",
@@ -5826,7 +5212,8 @@
    "treasury": 77,
    "stability": 55,
    "approximate": false,
-   "pop_mult": 0.0665
+   "pop_mult": 0.0665,
+   "flag_kind": "historical"
   },
   "ZWE": {
    "name": {
@@ -5839,12 +5226,7 @@
    },
    "color": "#74c659",
    "flag": {
-    "p": "chevron",
-    "c": [
-     "#74c659",
-     "#f2efe4"
-    ],
-    "charge": "star"
+    "ref": "zwe"
    },
    "religion": "protestant",
    "gov": "republic",
@@ -5865,7 +5247,8 @@
    "treasury": 119,
    "stability": 55,
    "approximate": false,
-   "pop_mult": 0.1545
+   "pop_mult": 0.1545,
+   "flag_kind": "historical"
   },
   "BWA": {
    "name": {
@@ -5878,13 +5261,7 @@
    },
    "color": "#99a9db",
    "flag": {
-    "p": "hstripes",
-    "c": [
-     "#99a9db",
-     "#f2efe4",
-     "#35426b"
-    ],
-    "charge": "star"
+    "ref": "bwa"
    },
    "religion": "protestant",
    "gov": "republic",
@@ -5905,7 +5282,8 @@
    "treasury": 71,
    "stability": 55,
    "approximate": false,
-   "pop_mult": 0.5495
+   "pop_mult": 0.5495,
+   "flag_kind": "historical"
   },
   "NAM": {
    "name": {
@@ -5918,13 +5296,7 @@
    },
    "color": "#c65974",
    "flag": {
-    "p": "hstripes",
-    "c": [
-     "#c65974",
-     "#f2efe4",
-     "#6b1a2e"
-    ],
-    "charge": "none"
+    "ref": "nam"
    },
    "religion": "protestant",
    "gov": "republic",
@@ -5945,7 +5317,8 @@
    "treasury": 51,
    "stability": 55,
    "approximate": false,
-   "pop_mult": 0.3787
+   "pop_mult": 0.3787,
+   "flag_kind": "historical"
   },
   "ZAF": {
    "name": {
@@ -5958,13 +5331,7 @@
    },
    "color": "#2c8c8c",
    "flag": {
-    "p": "pale",
-    "c": [
-     "#0c6b6b",
-     "#f2efe4",
-     "#2c8c8c"
-    ],
-    "charge": "none"
+    "ref": "zaf"
    },
    "religion": "protestant",
    "gov": "republic",
@@ -5985,7 +5352,8 @@
    "treasury": 944,
    "stability": 55,
    "approximate": false,
-   "pop_mult": 0.2957
+   "pop_mult": 0.2957,
+   "flag_kind": "historical"
   },
   "LSO": {
    "name": {
@@ -5998,12 +5366,7 @@
    },
    "color": "#dbba99",
    "flag": {
-    "p": "bend",
-    "c": [
-     "#dbba99",
-     "#f2efe4"
-    ],
-    "charge": "crown"
+    "ref": "lso"
    },
    "religion": "protestant",
    "gov": "constitutional_monarchy",
@@ -6025,7 +5388,8 @@
    "treasury": 40,
    "stability": 55,
    "approximate": false,
-   "pop_mult": 0.1379
+   "pop_mult": 0.1379,
+   "flag_kind": "historical"
   },
   "SWZ": {
    "name": {
@@ -6038,12 +5402,7 @@
    },
    "color": "#99badb",
    "flag": {
-    "p": "chevron",
-    "c": [
-     "#99badb",
-     "#f2efe4"
-    ],
-    "charge": "crown"
+    "ref": "swz"
    },
    "religion": "protestant",
    "gov": "absolute_monarchy",
@@ -6065,7 +5424,8 @@
    "treasury": 40,
    "stability": 55,
    "approximate": false,
-   "pop_mult": 0.464
+   "pop_mult": 0.464,
+   "flag_kind": "historical"
   },
   "MDG": {
    "name": {
@@ -6078,13 +5438,7 @@
    },
    "color": "#6c9e5b",
    "flag": {
-    "p": "pale",
-    "c": [
-     "#396b28",
-     "#f2efe4",
-     "#6c9e5b"
-    ],
-    "charge": "star"
+    "ref": "mdg"
    },
    "religion": "catholic",
    "gov": "military_government",
@@ -6109,7 +5463,8 @@
     "en": "Military-led government after the October 2025 takeover; approximate.",
     "tr": "Ekim 2025 el koymasının ardından askerî öncülüklü yönetim; yaklaşık."
    },
-   "pop_mult": 0.047
+   "pop_mult": 0.047,
+   "flag_kind": "historical"
   },
   "USA": {
    "name": {
@@ -6122,13 +5477,7 @@
    },
    "color": "#2c2c8c",
    "flag": {
-    "p": "pale",
-    "c": [
-     "#0c0c6b",
-     "#f2efe4",
-     "#2c2c8c"
-    ],
-    "charge": "star"
+    "ref": "usa_2026"
    },
    "religion": "protestant",
    "gov": "republic",
@@ -6155,7 +5504,8 @@
     "en": "The \"Polynesia Islands\" region is assigned to the United States (Hawaii); other Pacific states are not drawn. The capital lies in the region labelled Michigan in the layer (the layer assigns Washington D.C. to its nearest region seed).",
     "tr": "\"Polinezya Adaları\" bölgesi ABD'ye (Hawaii) verilmiştir; diğer Pasifik devletleri çizilmemiştir. Başkent, katmanda Michigan etiketli bölgededir (katman Washington D.C.'yi en yakın bölge çekirdeğine atar)."
    },
-   "pop_mult": 1.2931
+   "pop_mult": 1.2931,
+   "flag_kind": "historical"
   },
   "CAN": {
    "name": {
@@ -6168,13 +5518,7 @@
    },
    "color": "#dbdb99",
    "flag": {
-    "p": "pale",
-    "c": [
-     "#6b6b35",
-     "#f2efe4",
-     "#dbdb99"
-    ],
-    "charge": "crown"
+    "ref": "can"
    },
    "religion": "protestant",
    "gov": "constitutional_monarchy",
@@ -6195,7 +5539,8 @@
    "treasury": 4022,
    "stability": 55,
    "approximate": false,
-   "pop_mult": 1.3104
+   "pop_mult": 1.3104,
+   "flag_kind": "historical"
   },
   "PRI": {
    "name": {
@@ -6208,13 +5553,7 @@
    },
    "color": "#99dbca",
    "flag": {
-    "p": "vstripes",
-    "c": [
-     "#99dbca",
-     "#f2efe4",
-     "#356b5d"
-    ],
-    "charge": "star"
+    "ref": "pri"
    },
    "religion": "catholic",
    "gov": "republic",
@@ -6239,7 +5578,8 @@
     "en": "US territory with commonwealth status; modelled as a vassal of the United States.",
     "tr": "Commonwealth statüsünde ABD toprağı; ABD'nin vasalı olarak modellenmiştir."
    },
-   "pop_mult": 1.6158
+   "pop_mult": 1.6158,
+   "flag_kind": "historical"
   },
   "MEX": {
    "name": {
@@ -6252,13 +5592,7 @@
    },
    "color": "#dbdb99",
    "flag": {
-    "p": "hstripes",
-    "c": [
-     "#dbdb99",
-     "#f2efe4",
-     "#6b6b35"
-    ],
-    "charge": "star"
+    "ref": "mex_tricolor"
    },
    "religion": "catholic",
    "gov": "republic",
@@ -6279,7 +5613,8 @@
    "treasury": 3472,
    "stability": 55,
    "approximate": false,
-   "pop_mult": 0.3935
+   "pop_mult": 0.3935,
+   "flag_kind": "historical"
   },
   "GTM": {
    "name": {
@@ -6292,13 +5627,7 @@
    },
    "color": "#5b5b9e",
    "flag": {
-    "p": "hstripes",
-    "c": [
-     "#5b5b9e",
-     "#f2efe4",
-     "#28286b"
-    ],
-    "charge": "sun"
+    "ref": "gtm"
    },
    "religion": "catholic",
    "gov": "republic",
@@ -6319,7 +5648,8 @@
    "treasury": 303,
    "stability": 55,
    "approximate": false,
-   "pop_mult": 0.3082
+   "pop_mult": 0.3082,
+   "flag_kind": "historical"
   },
   "BLZ": {
    "name": {
@@ -6332,12 +5662,7 @@
    },
    "color": "#8c8c2c",
    "flag": {
-    "p": "canton",
-    "c": [
-     "#8c8c2c",
-     "#6b6b0c"
-    ],
-    "charge": "crown"
+    "ref": "blz"
    },
    "religion": "protestant",
    "gov": "constitutional_monarchy",
@@ -6358,7 +5683,8 @@
    "treasury": 40,
    "stability": 55,
    "approximate": false,
-   "pop_mult": 0.9891
+   "pop_mult": 0.9891,
+   "flag_kind": "historical"
   },
   "HND": {
    "name": {
@@ -6371,13 +5697,7 @@
    },
    "color": "#dbdb99",
    "flag": {
-    "p": "vstripes",
-    "c": [
-     "#dbdb99",
-     "#f2efe4",
-     "#6b6b35"
-    ],
-    "charge": "star"
+    "ref": "hnd"
    },
    "religion": "catholic",
    "gov": "republic",
@@ -6402,7 +5722,8 @@
     "en": "Presidential transition after the late-2025 election; the outgoing president is shown. Approximate.",
     "tr": "2025 sonundaki seçimin ardından devir teslim süreci; görevdeki cumhurbaşkanı gösterilmiştir. Yaklaşık."
    },
-   "pop_mult": 0.2285
+   "pop_mult": 0.2285,
+   "flag_kind": "historical"
   },
   "SLV": {
    "name": {
@@ -6415,12 +5736,7 @@
    },
    "color": "#8c8c2c",
    "flag": {
-    "p": "canton",
-    "c": [
-     "#8c8c2c",
-     "#6b6b0c"
-    ],
-    "charge": "star"
+    "ref": "slv"
    },
    "religion": "catholic",
    "gov": "republic",
@@ -6441,7 +5757,8 @@
    "treasury": 119,
    "stability": 55,
    "approximate": false,
-   "pop_mult": 0.3468
+   "pop_mult": 0.3468,
+   "flag_kind": "historical"
   },
   "NIC": {
    "name": {
@@ -6454,13 +5771,7 @@
    },
    "color": "#2c2c8c",
    "flag": {
-    "p": "vstripes",
-    "c": [
-     "#2c2c8c",
-     "#f2efe4",
-     "#0c0c6b"
-    ],
-    "charge": "eagle"
+    "ref": "nic"
    },
    "religion": "catholic",
    "gov": "military_government",
@@ -6481,7 +5792,8 @@
    "treasury": 64,
    "stability": 55,
    "approximate": false,
-   "pop_mult": 0.2032
+   "pop_mult": 0.2032,
+   "flag_kind": "historical"
   },
   "CRI": {
    "name": {
@@ -6494,13 +5806,7 @@
    },
    "color": "#dbdb99",
    "flag": {
-    "p": "pale",
-    "c": [
-     "#6b6b35",
-     "#f2efe4",
-     "#dbdb99"
-    ],
-    "charge": "star"
+    "ref": "cri"
    },
    "religion": "catholic",
    "gov": "republic",
@@ -6521,7 +5827,8 @@
    "treasury": 278,
    "stability": 55,
    "approximate": false,
-   "pop_mult": 0.8354
+   "pop_mult": 0.8354,
+   "flag_kind": "historical"
   },
   "PAN": {
    "name": {
@@ -6534,13 +5841,7 @@
    },
    "color": "#2c2c8c",
    "flag": {
-    "p": "hstripes",
-    "c": [
-     "#2c2c8c",
-     "#f2efe4",
-     "#0c0c6b"
-    ],
-    "charge": "star"
+    "ref": "pan"
    },
    "religion": "catholic",
    "gov": "republic",
@@ -6561,7 +5862,8 @@
    "treasury": 261,
    "stability": 55,
    "approximate": false,
-   "pop_mult": 0.9203
+   "pop_mult": 0.9203,
+   "flag_kind": "historical"
   },
   "CUB": {
    "name": {
@@ -6574,13 +5876,7 @@
    },
    "color": "#9999db",
    "flag": {
-    "p": "hstripes",
-    "c": [
-     "#9999db",
-     "#f2efe4",
-     "#35356b"
-    ],
-    "charge": "star"
+    "ref": "cub"
    },
    "religion": "catholic",
    "gov": "republic",
@@ -6601,7 +5897,8 @@
    "treasury": 74,
    "stability": 55,
    "approximate": false,
-   "pop_mult": 0.1148
+   "pop_mult": 0.1148,
+   "flag_kind": "historical"
   },
   "JAM": {
    "name": {
@@ -6614,12 +5911,7 @@
    },
    "color": "#9e5b9e",
    "flag": {
-    "p": "border",
-    "c": [
-     "#9e5b9e",
-     "#56d856"
-    ],
-    "charge": "crown"
+    "ref": "jam"
    },
    "religion": "protestant",
    "gov": "constitutional_monarchy",
@@ -6640,7 +5932,8 @@
    "treasury": 74,
    "stability": 55,
    "approximate": false,
-   "pop_mult": 0.4477
+   "pop_mult": 0.4477,
+   "flag_kind": "historical"
   },
   "BHS": {
    "name": {
@@ -6653,13 +5946,7 @@
    },
    "color": "#badb99",
    "flag": {
-    "p": "hstripes",
-    "c": [
-     "#badb99",
-     "#f2efe4",
-     "#506b35"
-    ],
-    "charge": "crown"
+    "ref": "bhs"
    },
    "religion": "protestant",
    "gov": "constitutional_monarchy",
@@ -6680,7 +5967,8 @@
    "treasury": 58,
    "stability": 55,
    "approximate": false,
-   "pop_mult": 2.7333
+   "pop_mult": 2.7333,
+   "flag_kind": "historical"
   },
   "HTI": {
    "name": {
@@ -6693,12 +5981,7 @@
    },
    "color": "#9e8d5b",
    "flag": {
-    "p": "border",
-    "c": [
-     "#9e8d5b",
-     "#5677d8"
-    ],
-    "charge": "star"
+    "ref": "hti_2026"
    },
    "religion": "catholic",
    "gov": "republic",
@@ -6723,7 +6006,8 @@
     "en": "Transitional council amid gang violence; control of the capital is partial. Approximate.",
     "tr": "Çete şiddeti ortasında geçiş konseyi; başkentin denetimi kısmidir. Yaklaşık."
    },
-   "pop_mult": 0.1309
+   "pop_mult": 0.1309,
+   "flag_kind": "historical"
   },
   "DOM": {
    "name": {
@@ -6736,12 +6020,7 @@
    },
    "color": "#2c2c8c",
    "flag": {
-    "p": "disc",
-    "c": [
-     "#f2efe4",
-     "#2c2c8c"
-    ],
-    "charge": "sun"
+    "ref": "dom"
    },
    "religion": "catholic",
    "gov": "republic",
@@ -6762,7 +6041,8 @@
    "treasury": 351,
    "stability": 55,
    "approximate": false,
-   "pop_mult": 0.4677
+   "pop_mult": 0.4677,
+   "flag_kind": "historical"
   },
   "TTO": {
    "name": {
@@ -6775,13 +6055,7 @@
    },
    "color": "#59abc6",
    "flag": {
-    "p": "pale",
-    "c": [
-     "#1a576b",
-     "#f2efe4",
-     "#59abc6"
-    ],
-    "charge": "star"
+    "ref": "tto"
    },
    "religion": "protestant",
    "gov": "republic",
@@ -6802,7 +6076,8 @@
    "treasury": 102,
    "stability": 55,
    "approximate": false,
-   "pop_mult": 1.2316
+   "pop_mult": 1.2316,
+   "flag_kind": "historical"
   },
   "CRB": {
    "name": {
@@ -6815,13 +6090,7 @@
    },
    "color": "#8c2c2c",
    "flag": {
-    "p": "hstripes",
-    "c": [
-     "#8c2c2c",
-     "#f2efe4",
-     "#6b0c0c"
-    ],
-    "charge": "eagle"
+    "ref": "gen_cross_902727"
    },
    "religion": "protestant",
    "gov": "republic",
@@ -6847,7 +6116,8 @@
     "tr": "Doğu Karayip ada devletleri (Antigua ve Barbuda, Barbados, Dominika, Grenada, Saint Kitts ve Nevis, Saint Lucia, Saint Vincent) için grup girdisi; yaklaşık."
    },
    "playable": true,
-   "pop_mult": 8.0
+   "pop_mult": 8.0,
+   "flag_kind": "generic"
   },
   "COL": {
    "name": {
@@ -6860,13 +6130,7 @@
    },
    "color": "#db99db",
    "flag": {
-    "p": "hstripes",
-    "c": [
-     "#db99db",
-     "#f2efe4",
-     "#6b356b"
-    ],
-    "charge": "sun"
+    "ref": "col"
    },
    "religion": "catholic",
    "gov": "republic",
@@ -6887,7 +6151,8 @@
    "treasury": 944,
    "stability": 55,
    "approximate": false,
-   "pop_mult": 0.2787
+   "pop_mult": 0.2787,
+   "flag_kind": "historical"
   },
   "VEN": {
    "name": {
@@ -6900,12 +6165,7 @@
    },
    "color": "#2c2c8c",
    "flag": {
-    "p": "disc",
-    "c": [
-     "#f2efe4",
-     "#2c2c8c"
-    ],
-    "charge": "star"
+    "ref": "ven_2026"
    },
    "religion": "catholic",
    "gov": "military_government",
@@ -6930,7 +6190,8 @@
     "en": "Leadership and legitimacy are disputed; the ruler entry is an office description rather than a person. Approximate.",
     "tr": "Liderlik ve meşruiyet tartışmalıdır; yönetici girdisi bir kişi değil makam tanımıdır. Yaklaşık."
    },
-   "pop_mult": 0.1778
+   "pop_mult": 0.1778,
+   "flag_kind": "historical"
   },
   "GUY": {
    "name": {
@@ -6943,12 +6204,7 @@
    },
    "color": "#db99db",
    "flag": {
-    "p": "bend",
-    "c": [
-     "#db99db",
-     "#f2efe4"
-    ],
-    "charge": "sun"
+    "ref": "guy"
    },
    "religion": "hindu",
    "gov": "republic",
@@ -6969,7 +6225,8 @@
    "treasury": 74,
    "stability": 55,
    "approximate": false,
-   "pop_mult": 0.9516
+   "pop_mult": 0.9516,
+   "flag_kind": "historical"
   },
   "SUR": {
    "name": {
@@ -6982,13 +6239,7 @@
    },
    "color": "#8c2c8c",
    "flag": {
-    "p": "vstripes",
-    "c": [
-     "#8c2c8c",
-     "#f2efe4",
-     "#6b0c6b"
-    ],
-    "charge": "star"
+    "ref": "sur"
    },
    "religion": "hindu",
    "gov": "republic",
@@ -7009,7 +6260,8 @@
    "treasury": 40,
    "stability": 55,
    "approximate": false,
-   "pop_mult": 0.3717
+   "pop_mult": 0.3717,
+   "flag_kind": "historical"
   },
   "ECU": {
    "name": {
@@ -7022,12 +6274,7 @@
    },
    "color": "#59c674",
    "flag": {
-    "p": "disc",
-    "c": [
-     "#f2efe4",
-     "#59c674"
-    ],
-    "charge": "sun"
+    "ref": "ecu"
    },
    "religion": "catholic",
    "gov": "republic",
@@ -7048,7 +6295,8 @@
    "treasury": 340,
    "stability": 55,
    "approximate": false,
-   "pop_mult": 0.2817
+   "pop_mult": 0.2817,
+   "flag_kind": "historical"
   },
   "PER": {
    "name": {
@@ -7061,12 +6309,7 @@
    },
    "color": "#8c2c44",
    "flag": {
-    "p": "bend",
-    "c": [
-     "#8c2c44",
-     "#f2efe4"
-    ],
-    "charge": "none"
+    "ref": "per"
    },
    "religion": "catholic",
    "gov": "republic",
@@ -7091,7 +6334,8 @@
     "en": "Presidency changed hands in October 2025; approximate.",
     "tr": "Cumhurbaşkanlığı Ekim 2025'te el değiştirdi; yaklaşık."
    },
-   "pop_mult": 0.3457
+   "pop_mult": 0.3457,
+   "flag_kind": "historical"
   },
   "BRA": {
    "name": {
@@ -7104,12 +6348,7 @@
    },
    "color": "#5b9e5b",
    "flag": {
-    "p": "canton",
-    "c": [
-     "#5b9e5b",
-     "#286b28"
-    ],
-    "charge": "none"
+    "ref": "bra_2026"
    },
    "religion": "catholic",
    "gov": "republic",
@@ -7130,7 +6369,8 @@
    "treasury": 4022,
    "stability": 55,
    "approximate": false,
-   "pop_mult": 0.3324
+   "pop_mult": 0.3324,
+   "flag_kind": "historical"
   },
   "BOL": {
    "name": {
@@ -7143,13 +6383,7 @@
    },
    "color": "#db99db",
    "flag": {
-    "p": "hstripes",
-    "c": [
-     "#db99db",
-     "#f2efe4",
-     "#6b356b"
-    ],
-    "charge": "sun"
+    "ref": "bol"
    },
    "religion": "catholic",
    "gov": "republic",
@@ -7170,7 +6404,8 @@
    "treasury": 148,
    "stability": 55,
    "approximate": false,
-   "pop_mult": 0.2374
+   "pop_mult": 0.2374,
+   "flag_kind": "historical"
   },
   "PRY": {
    "name": {
@@ -7183,12 +6418,7 @@
    },
    "color": "#99db99",
    "flag": {
-    "p": "chevron",
-    "c": [
-     "#99db99",
-     "#f2efe4"
-    ],
-    "charge": "star"
+    "ref": "pry"
    },
    "religion": "catholic",
    "gov": "republic",
@@ -7209,7 +6439,8 @@
    "treasury": 145,
    "stability": 55,
    "approximate": false,
-   "pop_mult": 0.3367
+   "pop_mult": 0.3367,
+   "flag_kind": "historical"
   },
   "URY": {
    "name": {
@@ -7222,12 +6453,7 @@
    },
    "color": "#db99ba",
    "flag": {
-    "p": "border",
-    "c": [
-     "#db99ba",
-     "#56d897"
-    ],
-    "charge": "none"
+    "ref": "ury"
    },
    "religion": "catholic",
    "gov": "republic",
@@ -7248,7 +6474,8 @@
    "treasury": 240,
    "stability": 55,
    "approximate": false,
-   "pop_mult": 1.073
+   "pop_mult": 1.073,
+   "flag_kind": "historical"
   },
   "ARG": {
    "name": {
@@ -7261,12 +6488,7 @@
    },
    "color": "#742c8c",
    "flag": {
-    "p": "border",
-    "c": [
-     "#742c8c",
-     "#77d856"
-    ],
-    "charge": "sun"
+    "ref": "arg"
    },
    "religion": "catholic",
    "gov": "republic",
@@ -7287,7 +6509,8 @@
    "treasury": 1408,
    "stability": 55,
    "approximate": false,
-   "pop_mult": 0.5139
+   "pop_mult": 0.5139,
+   "flag_kind": "historical"
   },
   "CHL": {
    "name": {
@@ -7300,13 +6523,7 @@
    },
    "color": "#59c659",
    "flag": {
-    "p": "pale",
-    "c": [
-     "#1a6b1a",
-     "#f2efe4",
-     "#59c659"
-    ],
-    "charge": "eagle"
+    "ref": "chl"
    },
    "religion": "catholic",
    "gov": "republic",
@@ -7331,7 +6548,8 @@
     "en": "A new president (elected December 2025) takes office in March 2026; the outgoing president is shown. Approximate.",
     "tr": "Aralık 2025'te seçilen yeni cumhurbaşkanı Mart 2026'da göreve başlar; görevdeki cumhurbaşkanı gösterilmiştir. Yaklaşık."
    },
-   "pop_mult": 0.5046
+   "pop_mult": 0.5046,
+   "flag_kind": "historical"
   },
   "FLK": {
    "name": {
@@ -7344,12 +6562,7 @@
    },
    "color": "#abc659",
    "flag": {
-    "p": "bend",
-    "c": [
-     "#abc659",
-     "#f2efe4"
-    ],
-    "charge": "crown"
+    "ref": "flk"
    },
    "religion": "protestant",
    "gov": "constitutional_monarchy",
@@ -7374,7 +6587,8 @@
     "en": "British Overseas Territory claimed by Argentina; modelled as a vassal of the United Kingdom. Neutral wording.",
     "tr": "Arjantin'in hak iddia ettiği Britanya denizaşırı toprağı; Birleşik Krallık'ın vasalı olarak modellenmiştir. Tarafsız anlatım."
    },
-   "pop_mult": 0.8767
+   "pop_mult": 0.8767,
+   "flag_kind": "historical"
   }
  },
  "religion_overrides": {

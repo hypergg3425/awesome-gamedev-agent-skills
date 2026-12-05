@@ -58,3 +58,5 @@ store_feature_graphic.png (1024x500).
 | Store (assets/store/) | `tools/assets/art_store.py`, `make_store_shots.sh` | feature_graphic_1024x500.png (also assets/store_feature_graphic.png), icon_512.png, screenshot_1..8.png (1920x1080, real game renders via `tests/ui_shots.tscn`) |
 | Icons refresh | `tools/assets/gen_icons_v3.py` | terrain_*, resources (gold food iron wood stone coal luxury), t_* branch icons redrawn as one family; ids unchanged. Run after gen_icons_ext.py is not needed (v3 rewrites the base set, then run gen_icons_ext.py) |
 Not done: building (b_*) and unit-class icons were not redrawn; flag art for the many generic polities is deliberately plain.
+
+Modern/1914 additions: flags for `modern_world` (177) and `july_crisis_1914` (71) in `tools/flags/defs_modern.py` + `mapping_modern.py` (documented in docs/FLAGS.md; arms simplified, no inscriptions); unit roundels `unit_mech|tank|jet|destroyer.png`.

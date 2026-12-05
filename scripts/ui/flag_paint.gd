@@ -281,7 +281,7 @@ static func _rays(r: FlagRaster, f: Rect2, op: Array) -> void:
 	var colr := col(op[1])
 	for i in n:
 		var a0 := ph + TAU * float(i) / float(n)
-		var half := PI / float(n) * 0.5
+		var half := PI / float(n) * 0.8
 		r.fill_poly(PackedVector2Array([c + Vector2(cos(a0 - half), sin(a0 - half)) * r0, c + Vector2(cos(a0), sin(a0)) * r1, c + Vector2(cos(a0 + half), sin(a0 + half)) * r0]), colr)
 
 static func _lozy(r: FlagRaster, f: Rect2, op: Array) -> void:
