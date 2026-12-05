@@ -84,6 +84,18 @@
    "ironclad",
    "steam_cruiser",
    "steam_transport"
+  ],
+  "mech": [
+   "mechanized_infantry"
+  ],
+  "tank": [
+   "main_battle_tank"
+  ],
+  "jet": [
+   "fighter_squadron"
+  ],
+  "destroyer": [
+   "destroyer"
   ]
  }
 }

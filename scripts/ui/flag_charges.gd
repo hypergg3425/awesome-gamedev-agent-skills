@@ -71,6 +71,8 @@ static func _build(name: String) -> Array:
 			return [_layer("f", "a", 0.0, [_crescent(-PI / 2.0)])]
 		"rose":
 			return _rose()
+		"maple":
+			return _maple()
 		"firesteel":
 			return _firesteel()
 		"ermine":
@@ -250,6 +252,15 @@ static func _rose() -> Array:
 		var a := -PI / 2.0 + TAU * float(i) / 5.0
 		polys.append(_circ(Vector2(cos(a), sin(a)) * 0.58, 0.44))
 	return [_layer("f", "a", 0.0, polys), _layer("s", "i", 0.06, polys, true), _layer("f", "b", 0.0, [_circ(Vector2.ZERO, 0.3)]), _layer("f", "a", 0.0, [_circ(Vector2.ZERO, 0.14)])]
+
+static func _maple() -> Array:
+	var p := PackedVector2Array()
+	var pts := [[0, -1], [0.14, -0.62], [0.36, -0.7], [0.3, -0.36], [0.7, -0.5], [0.6, -0.2], [0.95, -0.05], [0.7, 0.2], [0.78, 0.45], [0.4, 0.4], [0.3, 0.45], [0.06, 0.45], [0.06, 1.0]]
+	for q in pts:
+		p.append(Vector2(q[0], q[1]))
+	for i in range(pts.size() - 2, 0, -1):
+		p.append(Vector2(-pts[i][0], pts[i][1]))
+	return [_layer("f", "a", 0.0, [p])]
 
 static func _firesteel() -> Array:
 	return _from_defs([["s", "a", 0.3, "M -0.45 -0.85 L -0.45 0.85"], ["s", "a", 0.3, "M -0.45 -0.85 C 0.75 -0.85 0.75 0.0 -0.45 0.0"], ["s", "a", 0.3, "M -0.45 0.0 C 0.95 0.0 0.95 0.85 -0.45 0.85"]])

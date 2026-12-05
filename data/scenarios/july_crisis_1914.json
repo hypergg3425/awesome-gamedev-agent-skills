@@ -33,12 +33,7 @@
    },
    "color": "#2c8c74",
    "flag": {
-    "p": "bend",
-    "c": [
-     "#2c8c74",
-     "#f2efe4"
-    ],
-    "charge": "lion"
+    "ref": "uk_1914"
    },
    "religion": "protestant",
    "gov": "constitutional_monarchy",
@@ -99,7 +94,8 @@
     "adm": 7,
     "dip": 4,
     "mil": 6
-   }
+   },
+   "flag_kind": "historical"
   },
   "FRA": {
    "name": {
@@ -112,13 +108,7 @@
    },
    "color": "#db99db",
    "flag": {
-    "p": "hstripes",
-    "c": [
-     "#db99db",
-     "#f2efe4",
-     "#6b356b"
-    ],
-    "charge": "star"
+    "ref": "fr_tricolor"
    },
    "religion": "catholic",
    "gov": "republic",
@@ -158,7 +148,8 @@
    "military": "high",
    "ai": "defensive",
    "stability": 55,
-   "approximate": true
+   "approximate": true,
+   "flag_kind": "historical"
   },
   "RUS": {
    "name": {
@@ -171,12 +162,7 @@
    },
    "color": "#99dbdb",
    "flag": {
-    "p": "border",
-    "c": [
-     "#99dbdb",
-     "#d85656"
-    ],
-    "charge": "crown"
+    "ref": "rus_1914"
    },
    "religion": "orthodox",
    "gov": "absolute_monarchy",
@@ -221,7 +207,8 @@
     "adm": 4,
     "dip": 7,
     "mil": 6
-   }
+   },
+   "flag_kind": "historical"
   },
   "ITA": {
    "name": {
@@ -234,13 +221,7 @@
    },
    "color": "#8c2c44",
    "flag": {
-    "p": "pale",
-    "c": [
-     "#6b0c23",
-     "#f2efe4",
-     "#8c2c44"
-    ],
-    "charge": "crown"
+    "ref": "ita_savoy"
    },
    "religion": "catholic",
    "gov": "constitutional_monarchy",
@@ -270,7 +251,8 @@
     "adm": 5,
     "dip": 7,
     "mil": 5
-   }
+   },
+   "flag_kind": "historical"
   },
   "OTT": {
    "name": {
@@ -283,13 +265,7 @@
    },
    "color": "#c65974",
    "flag": {
-    "p": "vstripes",
-    "c": [
-     "#c65974",
-     "#f2efe4",
-     "#6b1a2e"
-    ],
-    "charge": "lion"
+    "ref": "ott_crescent"
    },
    "religion": "sunni",
    "gov": "absolute_monarchy",
@@ -322,7 +298,8 @@
     "adm": 7,
     "dip": 5,
     "mil": 5
-   }
+   },
+   "flag_kind": "historical"
   },
   "QAJ": {
    "name": {
@@ -335,13 +312,7 @@
    },
    "color": "#442c8c",
    "flag": {
-    "p": "vstripes",
-    "c": [
-     "#442c8c",
-     "#f2efe4",
-     "#230c6b"
-    ],
-    "charge": "lion"
+    "ref": "qajar_ls"
    },
    "religion": "shia",
    "gov": "absolute_monarchy",
@@ -361,7 +332,8 @@
    "military": "low",
    "ai": "isolationist",
    "stability": 55,
-   "approximate": true
+   "approximate": true,
+   "flag_kind": "historical"
   },
   "AFG": {
    "name": {
@@ -374,13 +346,7 @@
    },
    "color": "#c6ab59",
    "flag": {
-    "p": "pale",
-    "c": [
-     "#6b571a",
-     "#f2efe4",
-     "#c6ab59"
-    ],
-    "charge": "crown"
+    "ref": "afghan_black"
    },
    "religion": "sunni",
    "gov": "absolute_monarchy",
@@ -400,7 +366,8 @@
    "military": "medium",
    "ai": "isolationist",
    "stability": 55,
-   "approximate": true
+   "approximate": true,
+   "flag_kind": "historical"
   },
   "NPL": {
    "name": {
@@ -413,12 +380,7 @@
    },
    "color": "#5974c6",
    "flag": {
-    "p": "canton",
-    "c": [
-     "#5974c6",
-     "#1a2e6b"
-    ],
-    "charge": "none"
+    "ref": "nepal_double"
    },
    "religion": "hindu",
    "gov": "military_government",
@@ -438,7 +400,8 @@
    "military": "medium",
    "ai": "isolationist",
    "stability": 55,
-   "approximate": true
+   "approximate": true,
+   "flag_kind": "historical"
   },
   "BTN": {
    "name": {
@@ -451,12 +414,7 @@
    },
    "color": "#742c8c",
    "flag": {
-    "p": "bend",
-    "c": [
-     "#742c8c",
-     "#f2efe4"
-    ],
-    "charge": "eagle"
+    "ref": "btn"
    },
    "religion": "buddhist",
    "gov": "absolute_monarchy",
@@ -476,7 +434,8 @@
    "military": "low",
    "ai": "isolationist",
    "stability": 55,
-   "approximate": true
+   "approximate": true,
+   "flag_kind": "historical"
   },
   "MNG": {
    "name": {
@@ -489,13 +448,7 @@
    },
    "color": "#448c2c",
    "flag": {
-    "p": "vstripes",
-    "c": [
-     "#448c2c",
-     "#f2efe4",
-     "#236b0c"
-    ],
-    "charge": "sun"
+    "ref": "mng"
    },
    "religion": "buddhist",
    "gov": "theocracy",
@@ -514,7 +467,8 @@
    "military": "low",
    "ai": "isolationist",
    "stability": 55,
-   "approximate": true
+   "approximate": true,
+   "flag_kind": "historical"
   },
   "CHN": {
    "name": {
@@ -527,13 +481,7 @@
    },
    "color": "#8c2c8c",
    "flag": {
-    "p": "vstripes",
-    "c": [
-     "#8c2c8c",
-     "#f2efe4",
-     "#6b0c6b"
-    ],
-    "charge": "star"
+    "ref": "chn_1912"
    },
    "religion": "eastern_faiths",
    "gov": "republic",
@@ -553,7 +501,8 @@
    "military": "medium",
    "ai": "defensive",
    "stability": 55,
-   "approximate": true
+   "approximate": true,
+   "flag_kind": "historical"
   },
   "JPN": {
    "name": {
@@ -566,13 +515,7 @@
    },
    "color": "#2c8c2c",
    "flag": {
-    "p": "hstripes",
-    "c": [
-     "#2c8c2c",
-     "#f2efe4",
-     "#0c6b0c"
-    ],
-    "charge": "crown"
+    "ref": "jpn_hinomaru"
    },
    "religion": "shinto",
    "gov": "empire",
@@ -602,7 +545,8 @@
     "adm": 5,
     "dip": 5,
     "mil": 6
-   }
+   },
+   "flag_kind": "historical"
   },
   "SIA": {
    "name": {
@@ -615,12 +559,7 @@
    },
    "color": "#c67459",
    "flag": {
-    "p": "canton",
-    "c": [
-     "#c67459",
-     "#6b2e1a"
-    ],
-    "charge": "crown"
+    "ref": "siam_elephant"
    },
    "religion": "buddhist",
    "gov": "absolute_monarchy",
@@ -640,7 +579,8 @@
    "military": "medium",
    "ai": "defensive",
    "stability": 55,
-   "approximate": true
+   "approximate": true,
+   "flag_kind": "historical"
   },
   "IND": {
    "name": {
@@ -653,12 +593,7 @@
    },
    "color": "#2c8c2c",
    "flag": {
-    "p": "chevron",
-    "c": [
-     "#2c8c2c",
-     "#f2efe4"
-    ],
-    "charge": "lion"
+    "ref": "red_ensign_star"
    },
    "religion": "hindu",
    "gov": "absolute_monarchy",
@@ -681,7 +616,8 @@
    "military": "medium",
    "ai": "defensive",
    "stability": 55,
-   "approximate": true
+   "approximate": true,
+   "flag_kind": "historical"
   },
   "CAN": {
    "name": {
@@ -694,13 +630,7 @@
    },
    "color": "#748c2c",
    "flag": {
-    "p": "pale",
-    "c": [
-     "#536b0c",
-     "#f2efe4",
-     "#748c2c"
-    ],
-    "charge": "crown"
+    "ref": "can_ensign"
    },
    "religion": "protestant",
    "gov": "constitutional_monarchy",
@@ -720,7 +650,8 @@
    "military": "low",
    "ai": "defensive",
    "stability": 55,
-   "approximate": true
+   "approximate": true,
+   "flag_kind": "historical"
   },
   "ESP": {
    "name": {
@@ -733,12 +664,7 @@
    },
    "color": "#8d5b9e",
    "flag": {
-    "p": "bend",
-    "c": [
-     "#8d5b9e",
-     "#f2efe4"
-    ],
-    "charge": "eagle"
+    "ref": "esp_1785"
    },
    "religion": "catholic",
    "gov": "constitutional_monarchy",
@@ -767,7 +693,8 @@
     "adm": 6,
     "dip": 4,
     "mil": 6
-   }
+   },
+   "flag_kind": "historical"
   },
   "POR": {
    "name": {
@@ -780,12 +707,7 @@
    },
    "color": "#abc659",
    "flag": {
-    "p": "canton",
-    "c": [
-     "#abc659",
-     "#576b1a"
-    ],
-    "charge": "sun"
+    "ref": "prt"
    },
    "religion": "catholic",
    "gov": "republic",
@@ -809,7 +731,8 @@
    "military": "low",
    "ai": "defensive",
    "stability": 55,
-   "approximate": true
+   "approximate": true,
+   "flag_kind": "historical"
   },
   "BEL": {
    "name": {
@@ -822,12 +745,7 @@
    },
    "color": "#59c6c6",
    "flag": {
-    "p": "chevron",
-    "c": [
-     "#59c6c6",
-     "#f2efe4"
-    ],
-    "charge": "eagle"
+    "ref": "bel_tricolor"
    },
    "religion": "catholic",
    "gov": "constitutional_monarchy",
@@ -855,7 +773,8 @@
     "adm": 5,
     "dip": 7,
     "mil": 6
-   }
+   },
+   "flag_kind": "historical"
   },
   "NLD": {
    "name": {
@@ -868,12 +787,7 @@
    },
    "color": "#7459c6",
    "flag": {
-    "p": "disc",
-    "c": [
-     "#f2efe4",
-     "#7459c6"
-    ],
-    "charge": "lion"
+    "ref": "nld_staten"
    },
    "religion": "protestant",
    "gov": "constitutional_monarchy",
@@ -895,7 +809,8 @@
    "military": "medium",
    "ai": "isolationist",
    "stability": 55,
-   "approximate": true
+   "approximate": true,
+   "flag_kind": "historical"
   },
   "CHE": {
    "name": {
@@ -908,13 +823,7 @@
    },
    "color": "#c6c659",
    "flag": {
-    "p": "hstripes",
-    "c": [
-     "#c6c659",
-     "#f2efe4",
-     "#6b6b1a"
-    ],
-    "charge": "eagle"
+    "ref": "swi_square"
    },
    "religion": "protestant",
    "gov": "republic",
@@ -933,7 +842,8 @@
    "military": "medium",
    "ai": "isolationist",
    "stability": 55,
-   "approximate": true
+   "approximate": true,
+   "flag_kind": "historical"
   },
   "DNK": {
    "name": {
@@ -946,12 +856,7 @@
    },
    "color": "#99dbdb",
    "flag": {
-    "p": "canton",
-    "c": [
-     "#99dbdb",
-     "#356b6b"
-    ],
-    "charge": "crown"
+    "ref": "den_dannebrog"
    },
    "religion": "protestant",
    "gov": "constitutional_monarchy",
@@ -980,7 +885,8 @@
     "adm": 4,
     "dip": 7,
     "mil": 6
-   }
+   },
+   "flag_kind": "historical"
   },
   "NOR": {
    "name": {
@@ -993,12 +899,7 @@
    },
    "color": "#5959c6",
    "flag": {
-    "p": "disc",
-    "c": [
-     "#f2efe4",
-     "#5959c6"
-    ],
-    "charge": "lion"
+    "ref": "nor"
    },
    "religion": "protestant",
    "gov": "constitutional_monarchy",
@@ -1025,7 +926,8 @@
     "adm": 6,
     "dip": 4,
     "mil": 4
-   }
+   },
+   "flag_kind": "historical"
   },
   "SWE": {
    "name": {
@@ -1038,13 +940,7 @@
    },
    "color": "#dbdb99",
    "flag": {
-    "p": "vstripes",
-    "c": [
-     "#dbdb99",
-     "#f2efe4",
-     "#6b6b35"
-    ],
-    "charge": "lion"
+    "ref": "swe_cross"
    },
    "religion": "protestant",
    "gov": "constitutional_monarchy",
@@ -1071,7 +967,8 @@
     "adm": 5,
     "dip": 7,
     "mil": 4
-   }
+   },
+   "flag_kind": "historical"
   },
   "GRE": {
    "name": {
@@ -1084,12 +981,7 @@
    },
    "color": "#9059c6",
    "flag": {
-    "p": "bend",
-    "c": [
-     "#9059c6",
-     "#f2efe4"
-    ],
-    "charge": "lion"
+    "ref": "greek_cross"
    },
    "religion": "orthodox",
    "gov": "constitutional_monarchy",
@@ -1117,7 +1009,8 @@
     "adm": 5,
     "dip": 5,
     "mil": 5
-   }
+   },
+   "flag_kind": "historical"
   },
   "MNE": {
    "name": {
@@ -1130,12 +1023,7 @@
    },
    "color": "#8c442c",
    "flag": {
-    "p": "chevron",
-    "c": [
-     "#8c442c",
-     "#f2efe4"
-    ],
-    "charge": "eagle"
+    "ref": "mne_tricolor"
    },
    "religion": "orthodox",
    "gov": "absolute_monarchy",
@@ -1162,7 +1050,8 @@
     "adm": 7,
     "dip": 4,
     "mil": 6
-   }
+   },
+   "flag_kind": "historical"
   },
   "ROU": {
    "name": {
@@ -1175,12 +1064,7 @@
    },
    "color": "#8c2c5c",
    "flag": {
-    "p": "bend",
-    "c": [
-     "#8c2c5c",
-     "#f2efe4"
-    ],
-    "charge": "eagle"
+    "ref": "rou_tricolor"
    },
    "religion": "orthodox",
    "gov": "constitutional_monarchy",
@@ -1208,7 +1092,8 @@
     "adm": 5,
     "dip": 6,
     "mil": 5
-   }
+   },
+   "flag_kind": "historical"
   },
   "USA": {
    "name": {
@@ -1221,13 +1106,7 @@
    },
    "color": "#ca99db",
    "flag": {
-    "p": "pale",
-    "c": [
-     "#5d356b",
-     "#f2efe4",
-     "#ca99db"
-    ],
-    "charge": "star"
+    "ref": "usa_1912"
    },
    "religion": "protestant",
    "gov": "republic",
@@ -1249,7 +1128,8 @@
    "military": "medium",
    "ai": "isolationist",
    "stability": 55,
-   "approximate": true
+   "approximate": true,
+   "flag_kind": "historical"
   },
   "MEX": {
    "name": {
@@ -1262,13 +1142,7 @@
    },
    "color": "#8c2c2c",
    "flag": {
-    "p": "hstripes",
-    "c": [
-     "#8c2c2c",
-     "#f2efe4",
-     "#6b0c0c"
-    ],
-    "charge": "star"
+    "ref": "mex_1914"
    },
    "religion": "catholic",
    "gov": "military_government",
@@ -1289,7 +1163,8 @@
    "military": "medium",
    "ai": "defensive",
    "stability": 55,
-   "approximate": true
+   "approximate": true,
+   "flag_kind": "historical"
   },
   "GTM": {
    "name": {
@@ -1302,13 +1177,7 @@
    },
    "color": "#db99ca",
    "flag": {
-    "p": "hstripes",
-    "c": [
-     "#db99ca",
-     "#f2efe4",
-     "#6b355d"
-    ],
-    "charge": "sun"
+    "ref": "gtm_1871"
    },
    "religion": "catholic",
    "gov": "military_government",
@@ -1327,7 +1196,8 @@
    "military": "low",
    "ai": "isolationist",
    "stability": 55,
-   "approximate": true
+   "approximate": true,
+   "flag_kind": "historical"
   },
   "HND": {
    "name": {
@@ -1340,13 +1210,7 @@
    },
    "color": "#2c8c2c",
    "flag": {
-    "p": "vstripes",
-    "c": [
-     "#2c8c2c",
-     "#f2efe4",
-     "#0c6b0c"
-    ],
-    "charge": "star"
+    "ref": "hnd_1914"
    },
    "religion": "catholic",
    "gov": "military_government",
@@ -1365,7 +1229,8 @@
    "military": "low",
    "ai": "isolationist",
    "stability": 55,
-   "approximate": true
+   "approximate": true,
+   "flag_kind": "historical"
   },
   "SLV": {
    "name": {
@@ -1378,12 +1243,7 @@
    },
    "color": "#8c2c74",
    "flag": {
-    "p": "canton",
-    "c": [
-     "#8c2c74",
-     "#6b0c53"
-    ],
-    "charge": "star"
+    "ref": "slv"
    },
    "religion": "catholic",
    "gov": "military_government",
@@ -1402,7 +1262,8 @@
    "military": "low",
    "ai": "isolationist",
    "stability": 55,
-   "approximate": true
+   "approximate": true,
+   "flag_kind": "historical"
   },
   "NIC": {
    "name": {
@@ -1415,13 +1276,7 @@
    },
    "color": "#db99db",
    "flag": {
-    "p": "vstripes",
-    "c": [
-     "#db99db",
-     "#f2efe4",
-     "#6b356b"
-    ],
-    "charge": "eagle"
+    "ref": "nic"
    },
    "religion": "catholic",
    "gov": "military_government",
@@ -1440,7 +1295,8 @@
    "military": "low",
    "ai": "isolationist",
    "stability": 55,
-   "approximate": true
+   "approximate": true,
+   "flag_kind": "historical"
   },
   "CRI": {
    "name": {
@@ -1453,13 +1309,7 @@
    },
    "color": "#2c8c2c",
    "flag": {
-    "p": "pale",
-    "c": [
-     "#0c6b0c",
-     "#f2efe4",
-     "#2c8c2c"
-    ],
-    "charge": "star"
+    "ref": "cri"
    },
    "religion": "catholic",
    "gov": "republic",
@@ -1478,7 +1328,8 @@
    "military": "low",
    "ai": "isolationist",
    "stability": 55,
-   "approximate": true
+   "approximate": true,
+   "flag_kind": "historical"
   },
   "PAN": {
    "name": {
@@ -1491,13 +1342,7 @@
    },
    "color": "#c65959",
    "flag": {
-    "p": "hstripes",
-    "c": [
-     "#c65959",
-     "#f2efe4",
-     "#6b1a1a"
-    ],
-    "charge": "star"
+    "ref": "pan"
    },
    "religion": "catholic",
    "gov": "republic",
@@ -1516,7 +1361,8 @@
    "military": "low",
    "ai": "isolationist",
    "stability": 55,
-   "approximate": true
+   "approximate": true,
+   "flag_kind": "historical"
   },
   "CUB": {
    "name": {
@@ -1529,13 +1375,7 @@
    },
    "color": "#db99db",
    "flag": {
-    "p": "hstripes",
-    "c": [
-     "#db99db",
-     "#f2efe4",
-     "#6b356b"
-    ],
-    "charge": "star"
+    "ref": "cub"
    },
    "religion": "catholic",
    "gov": "republic",
@@ -1554,7 +1394,8 @@
    "military": "low",
    "ai": "isolationist",
    "stability": 55,
-   "approximate": true
+   "approximate": true,
+   "flag_kind": "historical"
   },
   "HTI": {
    "name": {
@@ -1567,12 +1408,7 @@
    },
    "color": "#ba99db",
    "flag": {
-    "p": "border",
-    "c": [
-     "#ba99db",
-     "#97d856"
-    ],
-    "charge": "star"
+    "ref": "hti"
    },
    "religion": "catholic",
    "gov": "military_government",
@@ -1591,7 +1427,8 @@
    "military": "low",
    "ai": "isolationist",
    "stability": 55,
-   "approximate": true
+   "approximate": true,
+   "flag_kind": "historical"
   },
   "DOM": {
    "name": {
@@ -1604,12 +1441,7 @@
    },
    "color": "#2c8c2c",
    "flag": {
-    "p": "disc",
-    "c": [
-     "#f2efe4",
-     "#2c8c2c"
-    ],
-    "charge": "sun"
+    "ref": "dom"
    },
    "religion": "catholic",
    "gov": "republic",
@@ -1628,7 +1460,8 @@
    "military": "low",
    "ai": "isolationist",
    "stability": 55,
-   "approximate": true
+   "approximate": true,
+   "flag_kind": "historical"
   },
   "COL": {
    "name": {
@@ -1641,13 +1474,7 @@
    },
    "color": "#99dbca",
    "flag": {
-    "p": "hstripes",
-    "c": [
-     "#99dbca",
-     "#f2efe4",
-     "#356b5d"
-    ],
-    "charge": "sun"
+    "ref": "col"
    },
    "religion": "catholic",
    "gov": "republic",
@@ -1666,7 +1493,8 @@
    "military": "low",
    "ai": "isolationist",
    "stability": 55,
-   "approximate": true
+   "approximate": true,
+   "flag_kind": "historical"
   },
   "VEN": {
    "name": {
@@ -1679,12 +1507,7 @@
    },
    "color": "#90c659",
    "flag": {
-    "p": "disc",
-    "c": [
-     "#f2efe4",
-     "#90c659"
-    ],
-    "charge": "star"
+    "ref": "ven"
    },
    "religion": "catholic",
    "gov": "military_government",
@@ -1703,7 +1526,8 @@
    "military": "low",
    "ai": "isolationist",
    "stability": 55,
-   "approximate": true
+   "approximate": true,
+   "flag_kind": "historical"
   },
   "ECU": {
    "name": {
@@ -1716,12 +1540,7 @@
    },
    "color": "#8c8c2c",
    "flag": {
-    "p": "disc",
-    "c": [
-     "#f2efe4",
-     "#8c8c2c"
-    ],
-    "charge": "sun"
+    "ref": "ecu"
    },
    "religion": "catholic",
    "gov": "republic",
@@ -1740,7 +1559,8 @@
    "military": "low",
    "ai": "isolationist",
    "stability": 55,
-   "approximate": true
+   "approximate": true,
+   "flag_kind": "historical"
   },
   "PER": {
    "name": {
@@ -1753,12 +1573,7 @@
    },
    "color": "#2c2c8c",
    "flag": {
-    "p": "bend",
-    "c": [
-     "#2c2c8c",
-     "#f2efe4"
-    ],
-    "charge": "none"
+    "ref": "per"
    },
    "religion": "catholic",
    "gov": "military_government",
@@ -1777,7 +1592,8 @@
    "military": "medium",
    "ai": "defensive",
    "stability": 55,
-   "approximate": true
+   "approximate": true,
+   "flag_kind": "historical"
   },
   "BRA": {
    "name": {
@@ -1790,12 +1606,7 @@
    },
    "color": "#c65959",
    "flag": {
-    "p": "canton",
-    "c": [
-     "#c65959",
-     "#6b1a1a"
-    ],
-    "charge": "none"
+    "ref": "bra_1889"
    },
    "religion": "catholic",
    "gov": "republic",
@@ -1814,7 +1625,8 @@
    "military": "medium",
    "ai": "defensive",
    "stability": 55,
-   "approximate": true
+   "approximate": true,
+   "flag_kind": "historical"
   },
   "BOL": {
    "name": {
@@ -1827,13 +1639,7 @@
    },
    "color": "#99dbdb",
    "flag": {
-    "p": "hstripes",
-    "c": [
-     "#99dbdb",
-     "#f2efe4",
-     "#356b6b"
-    ],
-    "charge": "sun"
+    "ref": "bol"
    },
    "religion": "catholic",
    "gov": "republic",
@@ -1852,7 +1658,8 @@
    "military": "low",
    "ai": "isolationist",
    "stability": 55,
-   "approximate": true
+   "approximate": true,
+   "flag_kind": "historical"
   },
   "PRY": {
    "name": {
@@ -1865,12 +1672,7 @@
    },
    "color": "#74c659",
    "flag": {
-    "p": "chevron",
-    "c": [
-     "#74c659",
-     "#f2efe4"
-    ],
-    "charge": "star"
+    "ref": "pry"
    },
    "religion": "catholic",
    "gov": "republic",
@@ -1889,7 +1691,8 @@
    "military": "low",
    "ai": "isolationist",
    "stability": 55,
-   "approximate": true
+   "approximate": true,
+   "flag_kind": "historical"
   },
   "URY": {
    "name": {
@@ -1902,12 +1705,7 @@
    },
    "color": "#99dbba",
    "flag": {
-    "p": "border",
-    "c": [
-     "#99dbba",
-     "#d85697"
-    ],
-    "charge": "none"
+    "ref": "ury"
    },
    "religion": "catholic",
    "gov": "republic",
@@ -1926,7 +1724,8 @@
    "military": "low",
    "ai": "isolationist",
    "stability": 55,
-   "approximate": true
+   "approximate": true,
+   "flag_kind": "historical"
   },
   "ARG": {
    "name": {
@@ -1939,12 +1738,7 @@
    },
    "color": "#2c748c",
    "flag": {
-    "p": "border",
-    "c": [
-     "#2c748c",
-     "#d87756"
-    ],
-    "charge": "sun"
+    "ref": "arg"
    },
    "religion": "catholic",
    "gov": "republic",
@@ -1963,7 +1757,8 @@
    "military": "medium",
    "ai": "defensive",
    "stability": 55,
-   "approximate": true
+   "approximate": true,
+   "flag_kind": "historical"
   },
   "CHL": {
    "name": {
@@ -1976,13 +1771,7 @@
    },
    "color": "#c69059",
    "flag": {
-    "p": "pale",
-    "c": [
-     "#6b431a",
-     "#f2efe4",
-     "#c69059"
-    ],
-    "charge": "eagle"
+    "ref": "chl"
    },
    "religion": "catholic",
    "gov": "republic",
@@ -2001,7 +1790,8 @@
    "military": "medium",
    "ai": "defensive",
    "stability": 55,
-   "approximate": true
+   "approximate": true,
+   "flag_kind": "historical"
   },
   "ETH": {
    "name": {
@@ -2014,12 +1804,7 @@
    },
    "color": "#abc659",
    "flag": {
-    "p": "bend",
-    "c": [
-     "#abc659",
-     "#f2efe4"
-    ],
-    "charge": "eagle"
+    "ref": "eth_tricolor"
    },
    "religion": "orthodox",
    "gov": "absolute_monarchy",
@@ -2039,7 +1824,8 @@
    "military": "medium",
    "ai": "defensive",
    "stability": 55,
-   "approximate": true
+   "approximate": true,
+   "flag_kind": "historical"
   },
   "LBR": {
    "name": {
@@ -2052,13 +1838,7 @@
    },
    "color": "#8c2c2c",
    "flag": {
-    "p": "pale",
-    "c": [
-     "#6b0c0c",
-     "#f2efe4",
-     "#8c2c2c"
-    ],
-    "charge": "star"
+    "ref": "liberia"
    },
    "religion": "protestant",
    "gov": "republic",
@@ -2077,7 +1857,8 @@
    "military": "low",
    "ai": "isolationist",
    "stability": 55,
-   "approximate": true
+   "approximate": true,
+   "flag_kind": "historical"
   },
   "GER": {
    "name": {
@@ -2090,13 +1871,7 @@
    },
    "color": "#8c2c2c",
    "flag": {
-    "p": "vstripes",
-    "c": [
-     "#8c2c2c",
-     "#f2efe4",
-     "#6b0c0c"
-    ],
-    "charge": "lion"
+    "ref": "ger_1867"
    },
    "religion": "protestant",
    "gov": "constitutional_monarchy",
@@ -2138,7 +1913,8 @@
     "adm": 4,
     "dip": 4,
     "mil": 6
-   }
+   },
+   "flag_kind": "historical"
   },
   "AUH": {
    "name": {
@@ -2151,12 +1927,7 @@
    },
    "color": "#2c8c8c",
    "flag": {
-    "p": "chevron",
-    "c": [
-     "#2c8c8c",
-     "#f2efe4"
-    ],
-    "charge": "eagle"
+    "ref": "auh_blackyellow"
    },
    "religion": "catholic",
    "gov": "constitutional_monarchy",
@@ -2192,7 +1963,8 @@
     "adm": 6,
     "dip": 6,
     "mil": 6
-   }
+   },
+   "flag_kind": "historical"
   },
   "FIN": {
    "name": {
@@ -2205,12 +1977,7 @@
    },
    "color": "#8c2c2c",
    "flag": {
-    "p": "border",
-    "c": [
-     "#8c2c2c",
-     "#56d8d8"
-    ],
-    "charge": "crown"
+    "ref": "fin_lion"
    },
    "religion": "protestant",
    "gov": "constitutional_monarchy",
@@ -2231,7 +1998,8 @@
    "military": "low",
    "ai": "isolationist",
    "stability": 55,
-   "approximate": true
+   "approximate": true,
+   "flag_kind": "heraldic_approx"
   },
   "SNS": {
    "name": {
@@ -2244,12 +2012,7 @@
    },
    "color": "#59c674",
    "flag": {
-    "p": "canton",
-    "c": [
-     "#59c674",
-     "#1a6b2e"
-    ],
-    "charge": "crescent"
+    "ref": "senussi"
    },
    "religion": "sunni",
    "gov": "theocracy",
@@ -2268,7 +2031,8 @@
    "military": "low",
    "ai": "defensive",
    "stability": 55,
-   "approximate": true
+   "approximate": true,
+   "flag_kind": "heraldic_approx"
   },
   "HEJ": {
    "name": {
@@ -2281,13 +2045,7 @@
    },
    "color": "#2c8c5c",
    "flag": {
-    "p": "hstripes",
-    "c": [
-     "#2c8c5c",
-     "#f2efe4",
-     "#0c6b3b"
-    ],
-    "charge": "crescent"
+    "ref": "hejaz_1914"
    },
    "religion": "sunni",
    "gov": "theocracy",
@@ -2307,7 +2065,8 @@
    "military": "low",
    "ai": "defensive",
    "stability": 55,
-   "approximate": true
+   "approximate": true,
+   "flag_kind": "heraldic_approx"
   },
   "NEJ": {
    "name": {
@@ -2320,12 +2079,7 @@
    },
    "color": "#99cadb",
    "flag": {
-    "p": "disc",
-    "c": [
-     "#f2efe4",
-     "#99cadb"
-    ],
-    "charge": "eagle"
+    "ref": "nejd_1914"
    },
    "religion": "sunni",
    "gov": "absolute_monarchy",
@@ -2346,7 +2100,8 @@
    "military": "medium",
    "ai": "expansionist",
    "stability": 55,
-   "approximate": true
+   "approximate": true,
+   "flag_kind": "heraldic_approx"
   },
   "YEM": {
    "name": {
@@ -2359,12 +2114,7 @@
    },
    "color": "#8c2c2c",
    "flag": {
-    "p": "bend",
-    "c": [
-     "#8c2c2c",
-     "#f2efe4"
-    ],
-    "charge": "crescent"
+    "ref": "yemen_zaydi"
    },
    "religion": "shia",
    "gov": "theocracy",
@@ -2383,7 +2133,8 @@
    "military": "low",
    "ai": "isolationist",
    "stability": 55,
-   "approximate": true
+   "approximate": true,
+   "flag_kind": "heraldic_approx"
   },
   "OMN": {
    "name": {
@@ -2396,12 +2147,7 @@
    },
    "color": "#c659ab",
    "flag": {
-    "p": "chevron",
-    "c": [
-     "#c659ab",
-     "#f2efe4"
-    ],
-    "charge": "lion"
+    "ref": "oman_red"
    },
    "religion": "sunni",
    "gov": "absolute_monarchy",
@@ -2421,7 +2167,8 @@
    "military": "low",
    "ai": "isolationist",
    "stability": 55,
-   "approximate": true
+   "approximate": true,
+   "flag_kind": "historical"
   },
   "EGY": {
    "name": {
@@ -2434,12 +2181,7 @@
    },
    "color": "#99dbdb",
    "flag": {
-    "p": "border",
-    "c": [
-     "#99dbdb",
-     "#d85656"
-    ],
-    "charge": "crown"
+    "ref": "egy_khedive"
    },
    "religion": "sunni",
    "gov": "absolute_monarchy",
@@ -2459,7 +2201,8 @@
    "military": "low",
    "ai": "defensive",
    "stability": 55,
-   "approximate": true
+   "approximate": true,
+   "flag_kind": "historical"
   },
   "TIB": {
    "name": {
@@ -2472,12 +2215,7 @@
    },
    "color": "#cadb99",
    "flag": {
-    "p": "disc",
-    "c": [
-     "#f2efe4",
-     "#cadb99"
-    ],
-    "charge": "sun"
+    "ref": "tibet_1914"
    },
    "religion": "buddhist",
    "gov": "theocracy",
@@ -2496,7 +2234,8 @@
    "military": "low",
    "ai": "isolationist",
    "stability": 55,
-   "approximate": true
+   "approximate": true,
+   "flag_kind": "heraldic_approx"
   },
   "SRW": {
    "name": {
@@ -2509,12 +2248,7 @@
    },
    "color": "#dbca99",
    "flag": {
-    "p": "border",
-    "c": [
-     "#dbca99",
-     "#5678d8"
-    ],
-    "charge": "crown"
+    "ref": "sarawak"
    },
    "religion": "sunni",
    "gov": "absolute_monarchy",
@@ -2534,7 +2268,8 @@
    "military": "low",
    "ai": "isolationist",
    "stability": 55,
-   "approximate": true
+   "approximate": true,
+   "flag_kind": "historical"
   },
   "NFL": {
    "name": {
@@ -2547,13 +2282,7 @@
    },
    "color": "#db99db",
    "flag": {
-    "p": "hstripes",
-    "c": [
-     "#db99db",
-     "#f2efe4",
-     "#6b356b"
-    ],
-    "charge": "crown"
+    "ref": "nfl_ensign"
    },
    "religion": "protestant",
    "gov": "constitutional_monarchy",
@@ -2572,7 +2301,8 @@
    "military": "low",
    "ai": "isolationist",
    "stability": 55,
-   "approximate": true
+   "approximate": true,
+   "flag_kind": "historical"
   },
   "AUS": {
    "name": {
@@ -2585,12 +2315,7 @@
    },
    "color": "#dbdb99",
    "flag": {
-    "p": "bend",
-    "c": [
-     "#dbdb99",
-     "#f2efe4"
-    ],
-    "charge": "lion"
+    "ref": "aus"
    },
    "religion": "protestant",
    "gov": "constitutional_monarchy",
@@ -2610,7 +2335,8 @@
    "military": "low",
    "ai": "defensive",
    "stability": 55,
-   "approximate": true
+   "approximate": true,
+   "flag_kind": "historical"
   },
   "NZL": {
    "name": {
@@ -2623,13 +2349,7 @@
    },
    "color": "#5990c6",
    "flag": {
-    "p": "pale",
-    "c": [
-     "#1a436b",
-     "#f2efe4",
-     "#5990c6"
-    ],
-    "charge": "crown"
+    "ref": "nzl"
    },
    "religion": "protestant",
    "gov": "constitutional_monarchy",
@@ -2648,7 +2368,8 @@
    "military": "low",
    "ai": "defensive",
    "stability": 55,
-   "approximate": true
+   "approximate": true,
+   "flag_kind": "historical"
   },
   "ZAF": {
    "name": {
@@ -2661,13 +2382,7 @@
    },
    "color": "#c659c6",
    "flag": {
-    "p": "pale",
-    "c": [
-     "#6b1a6b",
-     "#f2efe4",
-     "#c659c6"
-    ],
-    "charge": "crown"
+    "ref": "zaf_1914"
    },
    "religion": "protestant",
    "gov": "constitutional_monarchy",
@@ -2686,7 +2401,8 @@
    "military": "low",
    "ai": "defensive",
    "stability": 55,
-   "approximate": true
+   "approximate": true,
+   "flag_kind": "historical"
   },
   "MAR": {
    "name": {
@@ -2699,13 +2415,7 @@
    },
    "color": "#2c8c2c",
    "flag": {
-    "p": "pale",
-    "c": [
-     "#0c6b0c",
-     "#f2efe4",
-     "#2c8c2c"
-    ],
-    "charge": "crown"
+    "ref": "morocco_alaouite"
    },
    "religion": "sunni",
    "gov": "absolute_monarchy",
@@ -2725,7 +2435,8 @@
    "military": "low",
    "ai": "isolationist",
    "stability": 55,
-   "approximate": true
+   "approximate": true,
+   "flag_kind": "historical"
   },
   "TUN": {
    "name": {
@@ -2738,12 +2449,7 @@
    },
    "color": "#59c690",
    "flag": {
-    "p": "bend",
-    "c": [
-     "#59c690",
-     "#f2efe4"
-    ],
-    "charge": "lion"
+    "ref": "barbary_crescent"
    },
    "religion": "sunni",
    "gov": "absolute_monarchy",
@@ -2763,7 +2469,8 @@
    "military": "low",
    "ai": "isolationist",
    "stability": 55,
-   "approximate": true
+   "approximate": true,
+   "flag_kind": "heraldic_approx"
   },
   "LUX": {
    "name": {
@@ -2776,13 +2483,7 @@
    },
    "color": "#db9999",
    "flag": {
-    "p": "hstripes",
-    "c": [
-     "#db9999",
-     "#f2efe4",
-     "#6b3535"
-    ],
-    "charge": "crown"
+    "ref": "lux_1914"
    },
    "religion": "catholic",
    "gov": "constitutional_monarchy",
@@ -2802,7 +2503,8 @@
    "military": "low",
    "ai": "isolationist",
    "stability": 55,
-   "approximate": true
+   "approximate": true,
+   "flag_kind": "historical"
   },
   "SRB": {
    "name": {
@@ -2815,13 +2517,7 @@
    },
    "color": "#dbdb99",
    "flag": {
-    "p": "hstripes",
-    "c": [
-     "#dbdb99",
-     "#f2efe4",
-     "#6b6b35"
-    ],
-    "charge": "crown"
+    "ref": "ser_tricolor"
    },
    "religion": "orthodox",
    "gov": "constitutional_monarchy",
@@ -2850,7 +2546,8 @@
     "adm": 7,
     "dip": 5,
     "mil": 7
-   }
+   },
+   "flag_kind": "historical"
   },
   "ALB": {
    "name": {
@@ -2863,12 +2560,7 @@
    },
    "color": "#59c659",
    "flag": {
-    "p": "bend",
-    "c": [
-     "#59c659",
-     "#f2efe4"
-    ],
-    "charge": "lion"
+    "ref": "alb_1914"
    },
    "religion": "sunni",
    "gov": "constitutional_monarchy",
@@ -2888,7 +2580,8 @@
    "military": "low",
    "ai": "isolationist",
    "stability": 55,
-   "approximate": true
+   "approximate": true,
+   "flag_kind": "historical"
   },
   "BUL": {
    "name": {
@@ -2901,13 +2594,7 @@
    },
    "color": "#2c8c44",
    "flag": {
-    "p": "hstripes",
-    "c": [
-     "#2c8c44",
-     "#f2efe4",
-     "#0c6b23"
-    ],
-    "charge": "crown"
+    "ref": "bul_1914"
    },
    "religion": "orthodox",
    "gov": "constitutional_monarchy",
@@ -2935,7 +2622,8 @@
     "adm": 7,
     "dip": 5,
     "mil": 7
-   }
+   },
+   "flag_kind": "historical"
   },
   "CON": {
    "name": {
@@ -2948,13 +2636,7 @@
    },
    "color": "#59c659",
    "flag": {
-    "p": "vstripes",
-    "c": [
-     "#59c659",
-     "#f2efe4",
-     "#1a6b1a"
-    ],
-    "charge": "none"
+    "ref": "mex_1914"
    },
    "religion": "catholic",
    "gov": "military_government",
@@ -2974,7 +2656,8 @@
    "military": "medium",
    "ai": "aggressive",
    "stability": 55,
-   "approximate": true
+   "approximate": true,
+   "flag_kind": "historical"
   }
  },
  "religion_overrides": {

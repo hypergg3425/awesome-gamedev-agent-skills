@@ -20,207 +20,373 @@ Charges (`scripts/ui/flag_charges.gd`, `flag_charge_defs.gd`): crosses (cross, c
 | id | kind | design | basis | confidence | used by |
 |---|---|---|---|---|---|
 | abbasid | historical | Abbasid black banner | The plain black banner (rayat al-sawda) of the Abbasid caliphate. | high | thi:ABB |
-| afghan_black | historical | Afghanistan (black) | Plain black flag of the Barakzai amirs (Abdur Rahman, 1880-1901). | medium | ind:AFG, wor:AFG |
-| alb_skanderbeg | historical | Skanderbeg's banner | Black double-headed eagle on red: banner of Skanderbeg and the Kastrioti. | high | fal:ALB |
+| afg | historical | Afghanistan | Plain white banner of the Islamic Emirate (the black shahada inscription is not rendered). | medium | mod:AFG |
+| afghan_black | historical | Afghanistan (black) | Plain black flag of the Barakzai amirs (Abdur Rahman, 1880-1901). | medium | ind:AFG, jul:AFG, wor:AFG |
+| ago | historical | Angola | Red-black with the gold half-gear, machete and star (simplified). | high | mod:AGO |
+| alb_1914 | historical | Principality of Albania | Skanderbeg's eagle on red with the prince's star (Wied, 1914). | medium | jul:ALB |
+| alb_skanderbeg | historical | Skanderbeg's banner | Black double-headed eagle on red: banner of Skanderbeg and the Kastrioti. | high | fal:ALB, mod:ALB |
 | anj_ancient | historical | Anjou (ancient) | France ancient within a red bordure: arms of the Valois House of Anjou. | high | fal:ANJ, hun:ALBL |
 | ant_cross | heraldic_approx | Principality of Antioch | Gold cross on red: arms attributed to the Princes of Antioch. | medium | thi:ANT |
 | aqu_leopard | heraldic_approx | Aquitaine | Gules, a leopard or: arms attributed to the Dukes of Aquitaine. | medium | med:AQU |
 | ara_pales | historical | Senyera of Aragon | Or, four pales gules: the arms of the Crown of Aragon/Counts of Barcelona (attested 12th c.). | high | ear:NAP, fal:NAP, fal:ARA, hun:ARA, med:ARA, thi:ARA, wes:CAT |
-| arg | historical | Argentina | Sky blue-white-sky blue with the Sun of May. | high | ind:ARG, wor:ARG |
+| are | historical | United Arab Emirates | Pan-Arab colours with a red hoist band. | high | mod:ARE |
+| arg | historical | Argentina | Sky blue-white-sky blue with the Sun of May. | high | ind:ARG, jul:ARG, mod:ARG, wor:ARG |
+| arm | historical | Armenia | Red-blue-orange. | high | mod:ARM |
 | arm_cilicia | historical | Armenian Cilicia (lion) | Crowned gold lion on red: arms of the Rubenid/Hethumid Kingdom of Cilician Armenia. | high | hun:ARM |
-| auh_blackyellow | historical | Black-and-yellow (Habsburg) | Habsburg black-and-yellow, the war/state colours of Austria-Hungary (civil flags were red-white-red / red-white-green). | high | ind:AUH, wor:AUH |
-| aus_bindenschild | historical | Bindenschild (Austria) | Red-white-red: the Babenberg/Habsburg arms of Austria (since 1230). | high | ear:AUS, hun:AUS, thi:AUS |
+| auh_blackyellow | historical | Black-and-yellow (Habsburg) | Habsburg black-and-yellow, the war/state colours of Austria-Hungary (civil flags were red-white-red / red-white-green). | high | ind:AUH, jul:AUH, wor:AUH |
+| aus | historical | Australia | Blue ensign with Union canton, Commonwealth Star and Southern Cross. | high | jul:AUS, mod:AUS |
+| aus_bindenschild | historical | Bindenschild (Austria) | Red-white-red: the Babenberg/Habsburg arms of Austria (since 1230). | high | ear:AUS, hun:AUS, mod:AUT, thi:AUS |
 | ayyubid | historical | Ayyubid yellow | Yellow banner of Saladin and the Ayyubid sultans (plain, inscriptions omitted). | medium | thi:AYY |
-| barbary_crescent | heraldic_approx | Ottoman-regency red and crescent | Red flag with a white crescent: the Ottoman provincial regencies of Algiers/Tunis/Tripoli flew variants of Ottoman colours. | low | age:ALG, age:TUN, aus:TRP, aus:ALG, aus:TUN, ear:ALG, ind:TUN, wes:ALG +1 more |
+| aze | historical | Azerbaijan | Blue-red-green with a crescent and eight-pointed star. | high | mod:AZE |
+| barbary_crescent | heraldic_approx | Ottoman-regency red and crescent | Red flag with a white crescent: the Ottoman provincial regencies of Algiers/Tunis/Tripoli flew variants of Ottoman colours. | low | age:ALG, age:TUN, aus:TRP, aus:ALG, aus:TUN, ear:ALG, ind:TUN, jul:TUN +2 more |
 | bav_lozenges | historical | Bavarian lozenges | Wittelsbach white-and-blue lozenges (bendy lozengy simplified to an upright lozenge grid). | medium | age:BAV, aus:BAV, ear:BAV, med:BAV, thi:BAV, wes:BAV |
-| bel_tricolor | historical | Belgian tricolour | Black-yellow-red (1831-). | high | ind:BEL, wor:BEL |
+| bdi | historical | Burundi | White saltire, red and green fields, white disc with three stars. | high | mod:BDI |
+| bel_tricolor | historical | Belgian tricolour | Black-yellow-red (1831-). | high | ind:BEL, jul:BEL, mod:BEL, wor:BEL |
+| ben | historical | Benin | Green hoist band, yellow and red. | high | mod:BEN |
+| bfa | historical | Burkina Faso | Red-green with a yellow star. | high | mod:BFA |
+| bgd | historical | Bangladesh | Green with a red disc. | high | mod:BGD |
+| bhs | historical | The Bahamas | Aquamarine-gold-aquamarine with a black triangle. | high | mod:BHS |
+| bih | historical | Bosnia and Herzegovina | Blue with a yellow triangle and a line of white stars. | high | mod:BIH |
+| blr | historical | Belarus | Red-green with a white hoist ornament (simplified). | high | mod:BLR |
+| blz | historical | Belize | Blue with red bands and a white disc wreath (simplified). | high | mod:BLZ |
 | boh_lion | historical | Bohemian lion | Gules, a lion rampant argent crowned: arms of Bohemia (double tail omitted). | high | ear:BOH, fal:BOH, hun:BOH, med:BOH, thi:BOH |
-| bol | historical | Bolivia | Red-yellow-green (1851). | high | ind:BOL, wor:BOL |
+| bol | historical | Bolivia | Red-yellow-green (1851). | high | ind:BOL, jul:BOL, mod:BOL, wor:BOL |
 | bos_lilies | historical | Bosnia (Kotromanić) | Azure, six fleurs-de-lis or: arms of the Kotromanić kings of Bosnia. | high | fal:BOS, hun:BOS |
-| bra_1889 | historical | United States of Brazil | Yellow lozenge and blue globe on green (the 1889-90 design; band and motto omitted). | medium | wor:BRA |
+| bra_1889 | historical | United States of Brazil | Yellow lozenge and blue globe on green (the 1889-90 design; band and motto omitted). | medium | jul:BRA, wor:BRA |
+| bra_2026 | historical | Brazil | Green with yellow rhombus, blue globe and white band (motto omitted). | high | mod:BRA |
 | bra_eagle | historical | Brandenburg eagle | Red eagle on white: arms of the Margraviate of Brandenburg (12th c.). | high | ear:BRA, thi:BRA, wes:BRA |
 | bra_empire | historical | Empire of Brazil | Yellow lozenge on green with a central arms (reduced to a disc). | high | ind:BRA |
 | bri_ermine | historical | Brittany (ermine) | Ermine plain: the arms/banner of the Dukes of Brittany. | high | fal:BRI, hun:BRI, med:BRI |
+| brn | historical | Brunei | Yellow with white and black diagonal bands and the red crest (simplified). | high | mod:BRN |
 | brunswick_lions | historical | Brunswick-Lüneburg | Gules, two lions passant guardant or: arms of Brunswick-Lüneburg (Hanover). | high | age:HAN, ear:BSW, wes:BSW |
-| bul_1879 | historical | Bulgarian tricolour | White-green-red (Principality of Bulgaria, 1879). | high | wor:BUL |
+| btn | historical | Bhutan | Yellow and orange diagonal with the white Druk (simplified dragon). | high | jul:BTN, mod:BTN |
+| bul_1879 | historical | Bulgarian tricolour | White-green-red (Principality of Bulgaria, 1879). | high | mod:BGR, wor:BUL |
+| bul_1914 | historical | Kingdom of Bulgaria | White-green-red (Tsardom since 1908). | high | jul:BUL |
 | bur_ducal | historical | Burgundy (ducal) | Bendy or and azure within a bordure gules: arms of the Valois Dukes of Burgundy. | high | fal:BUR, hun:BUR, thi:BUR |
+| bwa | historical | Botswana | Light blue with a black band edged white. | high | mod:BWA |
 | byz_komnenian | heraldic_approx | Byzantine imperial (cross on purple) | Gold cross on imperial purple: a sober approximation of the Komnenian/Angelos imperial standard, whose exact form is not securely known. | low | med:BYZ, thi:BYZ |
 | byz_palaiologos | historical | Palaiologan cross with fire-steels | Cross with four fire-steels (the Palaiologan 'tetragrammic' cross), as in the Catalan Atlas and later reconstructions of the dynasty's flag; colours uncertain. | medium | fal:BYZ, hun:BYZ |
-| can_ensign | historical | Canadian Red Ensign | Red ensign with Union canton and a shield badge in the fly (Dominion of Canada, 1870s-). | medium | ind:CAN, wor:CAN |
+| caf | historical | Central African Republic | Four stripes crossed by a red band with a yellow star. | high | mod:CAF |
+| can | historical | Canada | Red-white-red with the maple leaf. | high | mod:CAN |
+| can_ensign | historical | Canadian Red Ensign | Red ensign with Union canton and a shield badge in the fly (Dominion of Canada, 1870s-). | medium | ind:CAN, jul:CAN, wor:CAN |
 | cas_castle | historical | Castile | Gules, a castle or: arms of the Crown of Castile. | high | fal:CAS, hun:CAS, thi:CAS |
 | cas_leon | historical | Castile and León | Quarterly castle and lion: arms of the united crowns of Castile and León (1230 onwards). Applied to 1066 as an approximation. | high | med:CAS |
 | che_eagle | heraldic_approx | Chernigov (eagle) | Black eagle: later arms of Chernigov; approximation. | low | med:CHE, thi:CHR |
-| chl | historical | Chile | White-red with a blue star canton (1817). | high | ind:CHL, wor:CHL |
+| chl | historical | Chile | White-red with a blue star canton (1817). | high | ind:CHL, jul:CHL, mod:CHL, wor:CHL |
 | chm_bend | heraldic_approx | Champagne | Azure with a silver bend: simplified arms of the Counts of Champagne. | low | thi:CHM |
+| chn | historical | China | Red with a large star and four small stars. | high | mod:CHN |
+| chn_1912 | historical | Republic of China (Five Races) | Five-Colour flag of the Beiyang Republic (1912-28). | high | jul:CHN |
+| civ | historical | Côte d'Ivoire | Orange-white-green. | high | mod:CIV |
+| cmr | historical | Cameroon | Green-red-yellow with a yellow star. | high | mod:CMR |
+| cod | historical | DR Congo | Sky blue with a red diagonal edged yellow and a yellow star. | high | mod:COD |
+| cog | historical | Congo (Brazzaville) | Green-yellow-red diagonal. | high | mod:COG |
+| col | historical | Colombia | Yellow-blue-red (2:1:1). | high | jul:COL, mod:COL |
 | col_tricolor | historical | Colombia/Ecuador tricolour | Yellow-blue-red (Gran Colombia heritage). | high | ind:ECU, ind:COL, wor:ECU, wor:COL |
 | congo_free | historical | Congo Free State | Gold star on blue (1885-1908). | high | wor:CFS |
-| cri | historical | Costa Rica | Blue-white-red-white-blue (1848). | high | ind:CRI, wor:CRI |
+| cri | historical | Costa Rica | Blue-white-red-white-blue (1848). | high | ind:CRI, jul:CRI, mod:CRI, wor:CRI |
 | cro_chequy | historical | Croatian chequy | Red-and-white chequy: the Croatian šahovnica (attested from the 13th-16th c.). | medium | med:CRO |
+| cub | historical | Cuba | Blue and white stripes with a red triangle and star. | high | jul:CUB, mod:CUB |
+| cyp | historical | Cyprus | White with the copper island silhouette and olive branches (simplified). | high | mod:CYP |
 | cyp_lusignan | historical | Lusignan Cyprus | Barry argent and azure, a lion rampant gules: arms of the Lusignan kings of Cyprus. | high | fal:CYP, hun:CYP |
-| den_dannebrog | historical | Dannebrog | White cross on red: Denmark's Dannebrog (attested late 14th c.). | high | age:DEN, aus:DEN, ear:DEN, fal:DEN, hun:DEN, ind:DEN, wes:DEN, wor:DEN |
+| cze | historical | Czechia | White-red with a blue triangle. | high | mod:CZE |
+| den_dannebrog | historical | Dannebrog | White cross on red: Denmark's Dannebrog (attested late 14th c.). | high | age:DEN, aus:DEN, ear:DEN, fal:DEN, hun:DEN, ind:DEN, jul:DNK, mod:DNK +2 more |
 | den_lions | historical | Danish lions | Or, three lions passant azure (with red hearts omitted): Valdemarian royal arms. | medium | med:DEN, thi:DEN |
-| dom | historical | Dominican Republic | White cross with blue and red quarters (1844). | high | ind:DOM, wor:DOM |
-| egy_khedive | historical | Khedivial Egypt | Red with three white crescents each with a star (Khedivate, 1867-1914). | high | ind:EGY, wor:EGY |
+| deu | historical | Germany | Black-red-gold tricolour (1949). | high | mod:DEU |
+| dji | historical | Djibouti | Light blue-green with a white triangle and red star. | high | mod:DJI |
+| dom | historical | Dominican Republic | White cross with blue and red quarters (1844). | high | ind:DOM, jul:DOM, mod:DOM, wor:DOM |
+| dza | historical | Algeria | Green-white with a red crescent and star. | high | mod:DZA |
+| ecu | historical | Ecuador | Yellow-blue-red with the arms (simplified). | high | jul:ECU, mod:ECU |
+| egy | historical | Egypt | Red-white-black with the Eagle of Saladin (simplified). | high | mod:EGY |
+| egy_khedive | historical | Khedivial Egypt | Red with three white crescents each with a star (Khedivate, 1867-1914). | high | ind:EGY, jul:EGY, wor:EGY |
 | eic | historical | East India Company | Thirteen red-white stripes with the Union canton (EIC, 1707-1801). | high | age:EIC |
 | eng_quartered_modern | historical | England quartered with France modern | Henry IV's royal arms (from 1405): France modern quartered with England. | high | ear:ENG, fal:ENG |
 | eng_royal3 | historical | Royal arms of England (three leopards) | Gules, three lions passant guardant or: arms of Richard I and successors (from c.1198). | high | hun:ENG, thi:ENG |
 | eng_stgeorge | historical | Cross of St George | Red cross on white: St George's Cross, England's national banner and the Commonwealth-period flag. | high | wes:ENG |
 | eng_wessex | heraldic_approx | Wessex dragon | Golden dragon of Wessex on red, the banner attested for Anglo-Saxon England (Bayeux Tapestry shows a dragon standard); drawn as a generic serpentine dragon. | medium | med:ENG |
-| esp_1785 | historical | Spanish naval ensign (1785) | Red-yellow-red (1:2:1) of Charles III, 1785 onward; the royal arms are reduced to a red shield with a castle. | high | age:SPA, aus:SPA, ind:SPA, wor:SPA |
+| eri | historical | Eritrea | Red triangle at hoist, green and blue fields, gold wreath (simplified). | high | mod:ERI |
+| esp | historical | Spain | Red-yellow-red 1:2:1. National emblem/arms simplified or omitted. | high | mod:ESP |
+| esp_1785 | historical | Spanish naval ensign (1785) | Red-yellow-red (1:2:1) of Charles III, 1785 onward; the royal arms are reduced to a red shield with a castle. | high | age:SPA, aus:SPA, ind:SPA, jul:ESP, wor:SPA |
 | esp_burgundy | historical | Cross of Burgundy | Red ragged saltire on white: the Burgundian cross carried by Habsburg Spanish and Netherlands armies from the 15th-17th c. The knots are stylised. | high | ear:SPA, ear:NLD, wes:SPA |
+| est | historical | Estonia | Blue-black-white. | high | mod:EST |
+| eth | historical | Ethiopia | Green-yellow-red with a blue disc and yellow pentagram. | high | mod:ETH |
 | eth_solomonic | heraldic_approx | Solomonic Ethiopia (processional cross) | Gold cross on red: sober approximation of Solomonic imperial banners, which are not securely documented. | low | age:ETH, ear:ETH, fal:ETH, hun:ETH, wes:ETH |
-| eth_tricolor | historical | Ethiopian tricolour | Green-yellow-red pennant/flag of Menelik's Ethiopia (1897; the Lion of Judah is omitted). | high | ind:ETH, wor:ETH |
+| eth_tricolor | historical | Ethiopian tricolour | Green-yellow-red pennant/flag of Menelik's Ethiopia (1897; the Lion of Judah is omitted). | high | ind:ETH, jul:ETH, wor:ETH |
 | fatimid | heraldic_approx | Fatimid white banner | White was the Fatimid dynastic colour; banners carried inscriptions that are not reproduced. | low | med:FAT |
+| fin | historical | Finland | Blue Nordic cross on white. | high | mod:FIN |
+| fin_lion | heraldic_approx | Grand Duchy of Finland (arms) | Gules, a lion rampant or: the arms of Finland (no official flag existed under Russia). | medium | jul:FIN |
+| fji | historical | Fiji | Light blue ensign with Union canton and the Fijian shield (simplified). | high | mod:FJI |
 | fla_lion | historical | Flanders | Or, a lion rampant sable: arms of the Counts of Flanders. | high | hun:FLA, med:FLA, thi:FLA |
+| flk | historical | Falkland Islands | Blue ensign with Union canton and the island shield with a ship (simplified). | high | mod:FLK |
 | flo_lily | historical | Florence (giglio) | Red lily on white: the arms of the Florentine Republic. | high | ear:FLO, fal:FLO, hun:FLO |
 | fr_ancient | historical | France ancien (azure semé de lis) | Royal arms of France: azure semé-de-lis or, as borne from Louis VII/Philip II until Charles V reduced the lis to three in 1376. | high | hun:FRA, hun:NAP, thi:FRA |
 | fr_modern | historical | France moderne (azure three fleurs-de-lis) | Royal arms of France reduced to three fleurs-de-lis or (Charles V, c.1376) until 1792; used as the royal banner (the white naval ensign also existed). | high | age:FRA, age:SDG, ear:FRA, fal:FRA, wes:FRA |
 | fr_oriflamme | historical | Oriflamme of Saint-Denis | Plain red tailed banner of the Capetian kings (Oriflamme of Saint-Denis, attested from the 12th c.; used here for 1066 as the royal war banner). | medium | med:FRA |
-| fr_tricolor | historical | Tricolore | Blue-white-red vertical tricolour (1794; imperial 1804-15, Third Republic 1870-). | high | aus:FRA, ind:FRA, wor:FRA |
+| fr_tricolor | historical | Tricolore | Blue-white-red vertical tricolour (1794; imperial 1804-15, Third Republic 1870-). | high | aus:FRA, ind:FRA, jul:FRA, mod:FRA, mod:NCL, wor:FRA |
+| gab | historical | Gabon | Green-yellow-blue. | high | mod:GAB |
 | gal_lion | historical | Galicia-Volhynia (lion) | Gold lion on blue: arms of the Principality/Kingdom of Galicia-Volhynia (13th-14th c.). | medium | hun:GAV, thi:GAL |
 | gen_cross | historical | Cross of St George (Genoa) | Red cross on white: Genoa's banner (also England's). | high | age:GEN, ear:GEN, fal:GEN, hun:GEN, med:GEN, thi:GEN, wes:GEN |
+| geo | historical | Georgia | Five-cross flag (2004). | high | mod:GEO |
 | geo_five_cross | historical | Georgian five-cross banner | Red Jerusalem-type cross on white: the five-cross banner attributed to the Bagrationi Kingdom of Georgia (medieval portolans). | medium | age:GEO, ear:GEO, fal:GEO, hun:GEO, med:GEO, thi:GEO |
-| ger_1867 | historical | Black-white-red | North German Confederation/German Empire tricolour (1867/1871-1918). | high | ind:GER, wor:GER |
+| ger_1867 | historical | Black-white-red | North German Confederation/German Empire tricolour (1867/1871-1918). | high | ind:GER, jul:GER, wor:GER |
+| gha | historical | Ghana | Red-gold-green with a black star. | high | mod:GHA |
+| gin | historical | Guinea | Red-yellow-green. | high | mod:GIN |
+| gmb | historical | The Gambia | Red-blue-green with white fimbriations. | high | mod:GMB |
+| gnb | historical | Guinea-Bissau | Red hoist with black star, yellow over green. | high | mod:GNB |
+| gnq | historical | Equatorial Guinea | Green-white-red with a blue triangle (arms omitted). | high | mod:GNQ |
 | granada_nasrid | historical | Nasrid banner of Granada | Red banner with a white diagonal band edged gold (the motto on the band is not rendered): Nasrid Emirate of Granada. | medium | fal:GRA, hun:GRA |
-| gre_1863 | historical | Kingdom of Greece | Nine blue-white stripes with a cross canton (1863-1924). | high | ind:GRE, wor:GRE |
-| gtm_1871 | historical | Guatemala (1871) | Blue-white-blue (liberal reform, 1871). | high | ind:GTM, wor:GTM |
+| gre_1863 | historical | Kingdom of Greece | Nine blue-white stripes with a cross canton (1863-1924). | high | ind:GRE, mod:GRC, wor:GRE |
+| greek_cross | historical | Greece (land flag) | White cross on blue, the Greek flag of 1914 (stripes were the naval flag). | high | jul:GRE |
+| grl | historical | Greenland | White-red with an offset disc in reversed colours. | high | mod:GRL |
+| gtm | historical | Guatemala | Blue-white-blue with the quetzal arms (simplified). | high | mod:GTM |
+| gtm_1871 | historical | Guatemala (1871) | Blue-white-blue (liberal reform, 1871). | high | ind:GTM, jul:GTM, wor:GTM |
+| guy | historical | Guyana | Golden Arrowhead: green with white-edged yellow arrow and black-edged red triangle. | high | mod:GUY |
 | hab_monarchy | historical | Habsburg imperial banner | Black double-headed eagle on gold with a small breast shield; Habsburg black-and-gold. | high | age:AUT, aus:AUT, wes:HAB |
 | hanse | historical | Hanseatic flag | White over red: the flag of the Hanseatic League and its cities. | high | hun:HAN |
+| hejaz_1914 | heraldic_approx | Emirate of Mecca | Plain red: the Sharifian banner before the 1916 Arab Revolt flag. | low | jul:HEJ |
 | hes_lion | heraldic_approx | Hesse (lion) | Hesse's barry lion simplified to a plain silver lion on blue. | medium | aus:HES, wes:HES |
-| hnd | historical | Honduras | Blue-white-blue with five stars (Federal Republic of Central America heritage). | medium | ind:HND, wor:HND |
+| hnd | historical | Honduras | Blue-white-blue with five stars (Federal Republic of Central America heritage). | medium | ind:HND, mod:HND, wor:HND |
+| hnd_1914 | historical | Honduras | Blue-white-blue with five stars. | high | jul:HND |
 | hre_eagle1 | historical | Imperial eagle (single-headed) | Black eagle on gold: Imperial banner from the 13th c. (Hohenstaufen/Otto IV; single-headed until 1433). | medium | hun:HRE, thi:HRE |
 | hre_eagle2 | historical | Imperial double-headed eagle | Black double-headed eagle on gold: Reichsbanner from Sigismund (1433) to 1806. | high | fal:HRE |
 | hre_sturmfahne | historical | Reichssturmfahne | Red banner with white cross, the imperial war banner (Reichssturmfahne) of the early Empire; the exact 11th-century form is uncertain. | medium | med:HRE |
-| hti | historical | Haiti | Blue over red (1859-). | high | ind:HTI, wor:HTI |
+| hrv | historical | Croatia | Tricolour with the chequy shield (simplified). | high | mod:HRV |
+| hti | historical | Haiti | Blue over red (1859-). | high | ind:HTI, jul:HTI, wor:HTI |
+| hti_2026 | historical | Haiti | Blue over red with a white panel and palm (arms simplified). | high | mod:HTI |
 | hti_empire | historical | Haiti (1804) | Black and red vertical bicolour of Dessalines' Haiti (1804). | high | aus:HTI |
+| hun | historical | Hungary | Red-white-green. | high | mod:HUN |
 | hun_anjou | historical | Hungary (Anjou) | Arms of Charles I of Hungary: Árpád stripes quartered with Anjou (France ancient). | high | hun:HUN |
 | hun_arpad | historical | Árpád stripes | Eight red-and-white stripes: the Árpád-dynasty banner (attested 13th c., retrospectively applied earlier). | high | ear:HUN, fal:HUN, med:HUN, thi:HUN |
+| idn | historical | Indonesia | Red over white. | high | mod:IDN |
+| ind | historical | India | Saffron-white-green with the Ashoka Chakra. | high | mod:IND |
 | ire_connacht | heraldic_approx | Eagle of Connacht | Attributed arms of Connacht (eagle); a sober approximation of a later attribution. | low | med:CON, thi:CON |
 | ire_green_harp | heraldic_approx | Green harp banner (Confederate Ireland) | Gold harp on green, the banner associated with the Confederation of Kilkenny; exact flag disputed. | medium | wes:IRC |
 | ire_harp | historical | Harp of Ireland | Azure, a harp or stringed argent: arms of the Kingdom/Lordship of Ireland (attested from the late 13th c.). | high | age:IRL, ear:IRE, fal:GAE, hun:GAE |
 | ire_leinster | heraldic_approx | Harp of Leinster | Green with a gold harp: attributed arms of Leinster (post-medieval attribution). | low | med:LEI |
 | ire_munster | heraldic_approx | Three crowns of Munster | Azure, three crowns or: the arms attributed to Munster (retrospectively). | medium | med:MUN, thi:MUN |
 | ire_ulster | heraldic_approx | Cross of Ulster | Red cross on gold with an escutcheon (the Red Hand omitted): after the Ulster banner; attributed to the Ulster kingdoms. | low | med:ULA, thi:ULS |
+| irl | historical | Ireland | Green-white-orange tricolour. | high | mod:IRL |
+| irn | historical | Iran | Green-white-red with the red emblem (simplified). | high | mod:IRN |
+| irq | historical | Iraq | Red-white-black (the green takbir inscription is not rendered). | high | mod:IRQ |
+| isl | historical | Iceland | Red cross fimbriated white on blue. | high | mod:ISL |
+| isr | historical | Israel | White with two blue stripes and a blue Star of David. | high | mod:ISR |
+| ita | historical | Italy | Green-white-red tricolore. | high | mod:ITA |
 | ita_napoleon | historical | Napoleonic Kingdom of Italy | Green lozenge in a white lozenge on red (Kingdom of Italy, 1805-14). | medium | aus:ITA |
-| ita_savoy | historical | Kingdom of Italy (tricolore) | Green-white-red with the Savoy arms (1861-1946); crown omitted. | high | ind:ITA, wor:ITA |
+| ita_savoy | historical | Kingdom of Italy (tricolore) | Green-white-red with the Savoy arms (1861-1946); crown omitted. | high | ind:ITA, jul:ITA, wor:ITA |
+| jam | historical | Jamaica | Gold saltire dividing green and black. | high | mod:JAM |
 | jer_cross | historical | Kingdom of Jerusalem | Gold Jerusalem cross on silver: the banner of the Kingdom of Jerusalem. | high | thi:JER |
+| jor | historical | Jordan | Black-white-green with a red triangle and seven-pointed star. | high | mod:JOR |
 | jpn_ashikaga | historical | Ashikaga futatsu-hikiryō | Ring with two bars: the Ashikaga clan mon (futatsu-hikiryō) on white. | medium | ear:ASH, fal:ASH, hun:ASK |
 | jpn_court | historical | Imperial brocade banner | Red banner with gold sun and silver moon (nishiki no mihata) of the imperial court. | medium | hun:SCT, med:HEI |
-| jpn_hinomaru | historical | Hinomaru | Red disc on white: Japan's merchant flag (1870) and national flag. | high | ind:JPN, wor:JPN |
+| jpn_hinomaru | historical | Hinomaru | Red disc on white: Japan's merchant flag (1870) and national flag. | high | ind:JPN, jul:JPN, mod:JPN, wor:JPN |
 | jpn_hojo | heraldic_approx | Hōjō uroko | Three scales (mitsu-uroko), the Hōjō mon, on white. | medium | ear:HOJ |
 | jpn_minamoto | historical | Genji white | Plain white: the Minamoto (Genji) banner color of the Kamakura bakufu. | high | thi:MIN |
 | jpn_tokugawa | historical | Tokugawa aoi mon | Three hollyhock leaves (Tokugawa aoi) as a banner; the shogunate's actual banners varied. | medium | age:JPN, aus:JPN, wes:TKG |
+| kaz | historical | Kazakhstan | Sky blue with a gold sun, soaring eagle and hoist ornament (simplified). | high | mod:KAZ |
+| ken | historical | Kenya | Black-red-green with white fimbriations and the Maasai shield. | high | mod:KEN |
+| kgz | historical | Kyrgyzstan | Red with a yellow sun and tunduk (simplified). | high | mod:KGZ |
+| khm | historical | Cambodia | Blue-red-blue with Angkor Wat (simplified). | high | mod:KHM |
 | kie_trident | heraldic_approx | Rurikid trident | Rurikid bident/trident tamga on blue, symbol of Kyivan princes. | medium | med:KIE, thi:KIE |
 | kor_taeguk | heraldic_approx | Joseon taeguk | Taeguk disc on white: the emblem of Joseon (the pre-1882 royal banner is not securely known). | low | age:KOR, aus:KOR, ear:KOR, fal:KOR, ind:KOR, wes:KOR |
-| kor_taegukgi | historical | Taegukgi | Korean Empire flag with taeguk and four trigrams (1882/1897). | high | wor:KOR |
+| kor_taegukgi | historical | Taegukgi | Korean Empire flag with taeguk and four trigrams (1882/1897). | high | mod:KOR, wor:KOR |
+| kos | historical | Kosovo | Blue with the gold map of Kosovo and six white stars (five shown). | high | mod:KOS |
 | kotte_lion | historical | Sinhala lion | Gold lion on maroon (sword omitted): the Sinhalese kings' lion flag. | medium | ear:KTT, fal:KTT |
 | kuwait_red | heraldic_approx | Kuwait (red) | Plain red: the Sheikhdom of Kuwait's flag before 1961 (inscription omitted). | medium | age:KWT, ind:KWT |
+| kwt | historical | Kuwait | Green-white-red with a black trapezoid. | high | mod:KWT |
+| lao | historical | Laos | Red-blue-red with a white disc. | high | mod:LAO |
+| lbn | historical | Lebanon | Red-white-red with the green cedar (simplified). | high | mod:LBN |
+| lby | historical | Libya | Red-black-green with white crescent and star. | high | mod:LBY, mod:HOR |
 | leo_lion | historical | León | Argent, a lion rampant purpure: arms of the Kingdom of León. | high | thi:LEO |
-| liberia | historical | Liberia | Eleven red-white stripes with a blue canton and star (1847). | high | ind:LIB, wor:LIB |
+| liberia | historical | Liberia | Eleven red-white stripes with a blue canton and star (1847). | high | ind:LIB, jul:LBR, mod:LBR, wor:LIB |
 | lit_vytis | historical | Vytis (Lithuania) | Armoured horseman with raised sword on red: arms of the Grand Duchy of Lithuania (14th c.). | high | fal:LIT, hun:LIT |
 | liv_sword | heraldic_approx | Livonian Order (sword and cross) | White mantle with a red sword and cross of the Livonian Order (Sword Brothers). | medium | ear:LIV |
+| lka | historical | Sri Lanka | Lion flag with green and orange stripes (simplified). | high | mod:LKA |
 | lor_alerions | historical | Lorraine | Or, on a bend gules three alerions argent: arms of the Dukes of Lorraine. | high | ear:LOR, wes:LOR |
+| lso | historical | Lesotho | Blue-white-green (hat omitted). | high | mod:LSO |
+| ltu | historical | Lithuania | Yellow-green-red. | high | mod:LTU |
+| lux | historical | Luxembourg | Red-white-light-blue. | high | mod:LUX |
+| lux_1914 | historical | Luxembourg | Red-white-light-blue. | high | jul:LUX |
+| lva | historical | Latvia | Carmine with a narrow white stripe. | high | mod:LVA |
 | mamluk | historical | Mamluk yellow | Plain yellow banner of the Mamluk Sultanate. | medium | fal:MAM, hun:MAM |
+| mar | historical | Morocco | Red with a green pentagram. | high | mod:MAR |
 | maratha | historical | Bhagwa Jhenda | Saffron pennant of the Maratha Confederacy (bhagwa jhenda). | high | age:MRT, aus:MRT |
+| mda | historical | Moldova | Blue-yellow-red with the aurochs eagle arms (simplified). | high | mod:MDA |
+| mdg | historical | Madagascar | White hoist band, red over green. | high | mod:MDG |
+| mdv | historical | Maldives | Red with a green panel and white crescent. | high | mod:MDV |
 | mek_bull | historical | Mecklenburg bull | Black bull's head on gold: arms of Mecklenburg. | high | ear:MEK, wes:MEK |
+| mel_group | heraldic_approx | Melanesian island states | Group of island states: a sober banner in the group colour (no common flag exists). | low | mod:MEL |
 | merina | heraldic_approx | Merina Madagascar | White over red: Merina Kingdom flag (details varied). | medium | age:MER, ind:MAD |
 | mewar_sun | historical | Mewar (sun) | Sun on saffron: the Sisodia/Mewar banner. | medium | ear:RAJ, fal:MWR |
-| mex_tricolor | historical | Mexico | Green-white-red with the eagle (Republic, 1823-1916). | high | ind:MEX, wor:MEX |
+| mex_1914 | historical | Mexico | Green-white-red with the eagle on the cactus (simplified). | high | jul:MEX, jul:CON |
+| mex_tricolor | historical | Mexico | Green-white-red with the eagle (Republic, 1823-1916). | high | ind:MEX, mod:MEX, wor:MEX |
 | mil_sforza | historical | Sforza Milan | Quarterly imperial eagle and Visconti biscione: arms of the Sforza Dukes of Milan. | high | fal:MIL |
 | mil_visconti | historical | Visconti biscione | Visconti serpent (biscione) azure on silver, drawn as a stylised serpent. | medium | hun:MIL |
 | milan_cross | historical | Cross of Milan | Red cross on white: the communal banner of Milan used by the Lombard League. | high | thi:LOM |
 | ming_sunmoon | heraldic_approx | Ming sun and moon | Red field with sun and moon (the two parts of the character Ming): Ming banner approximation. | low | ear:CHN, fal:MNG, wes:SMG |
-| mne_tricolor | historical | Montenegro | Red-blue-white with the Petrović-Njegoš double eagle (1860-1905). | medium | aus:MNE, ind:MNE, wor:MNE |
+| mkd | historical | North Macedonia | Sun of Vergina: red with a yellow eight-ray sun. | high | mod:MKD |
+| mli | historical | Mali | Green-yellow-red. | high | mod:MLI |
+| mlt | historical | Malta | White-red with the George Cross in the canton (simplified). | high | mod:MLT |
+| mmr | historical | Myanmar | Yellow-green-red with a white star. | high | mod:MMR |
+| mne | historical | Montenegro | Red with gold border and double-headed eagle. | high | mod:MNE |
+| mne_tricolor | historical | Montenegro | Red-blue-white with the Petrović-Njegoš double eagle (1860-1905). | medium | aus:MNE, ind:MNE, jul:MNE, wor:MNE |
+| mng | historical | Mongolia | Red-blue-red with the golden Soyombo (simplified). | high | jul:MNG, mod:MNG |
 | mol_aurochs | historical | Moldavia (aurochs) | Aurochs head on red: banner of the Principality of Moldavia. | high | fal:MOL, wes:MOL |
 | mon_chief | historical | Montferrat | Argent, a chief gules: arms of the Aleramici Marquesses of Montferrat. | medium | thi:MON |
-| morocco_alaouite | historical | Alaouite red | Plain red banner of the Alaouite sultans (17th c.-1915). | high | ind:MAR, wor:MAR |
+| morocco_alaouite | historical | Alaouite red | Plain red banner of the Alaouite sultans (17th c.-1915). | high | ind:MAR, jul:MAR, wor:MAR |
 | morocco_white | heraldic_approx | Marinid/Wattasid banner | White: the colour attributed to Marinid and Wattasid banners. | low | ear:MAR, fal:MRN, hun:MAR |
 | mos_george | historical | Moscow (St George) | Saint George slaying the dragon on red: arms of the Grand Principality of Moscow (15th c.). | medium | ear:MOS, fal:MOS, hun:MOS |
+| moz | historical | Mozambique | Green-black-yellow, red triangle with star (rifle and book omitted). | high | mod:MOZ |
+| mrt | historical | Mauritania | Green with gold crescent and star and red bands. | high | mod:MRT |
 | mughal | heraldic_approx | Mughal Lion and Sun | Lion-and-sun (shams-o-sher) on yellow, a standard associated with the Mughals; not securely attested. | low | age:MUG, aus:MUG, wes:MUG |
+| mwi | historical | Malawi | Black-red-green with a red rising sun. | high | mod:MWI |
+| mys | historical | Malaysia | Fourteen stripes, blue canton, crescent and 14-point star. | high | mod:MYS |
+| nam | historical | Namibia | Blue and green diagonals with a red band edged white and a gold sun. | high | mod:NAM |
 | nap_bourbon | historical | Two Sicilies (Bourbon) | White Bourbon flag with the royal shield (simplified). | medium | age:NAP, aus:NAP |
 | nav_chains | historical | Chains of Navarre | Gules, chains or with an emerald centre: arms of Navarre (from c.1212). | high | hun:NAV, med:NAV, thi:NAV |
-| nepal_double | historical | Nepal double pennant | Crimson double pennant with moon and sun, blue-bordered (Gorkha/Rana Nepal). | medium | age:NPL, ind:NPL, wor:NPL |
-| nic | historical | Nicaragua | Blue-white-blue (federal heritage). | medium | ind:NIC, wor:NIC |
-| nld_staten | historical | Statenvlag | Red-white-blue of the Dutch Republic (from the 1630s; Batavian and Kingdom periods continue it). | high | age:NLD, aus:NLD, ind:NLD, wes:NLD, wor:NLD |
+| nejd_1914 | heraldic_approx | Emirate of Nejd | Plain green (the white shahada inscription is not rendered). | low | jul:NEJ |
+| nepal_double | historical | Nepal double pennant | Crimson double pennant with moon and sun, blue-bordered (Gorkha/Rana Nepal). | medium | age:NPL, ind:NPL, jul:NPL, mod:NPL, wor:NPL |
+| ner | historical | Niger | Orange-white-green with an orange disc. | high | mod:NER |
+| nfl_ensign | historical | Newfoundland (ensign) | Red ensign with the colonial shield badge (simplified). | medium | jul:NFL |
+| nga | historical | Nigeria | Green-white-green. | high | mod:NGA |
+| nic | historical | Nicaragua | Blue-white-blue (federal heritage). | medium | ind:NIC, jul:NIC, mod:NIC, wor:NIC |
+| nld_staten | historical | Statenvlag | Red-white-blue of the Dutch Republic (from the 1630s; Batavian and Kingdom periods continue it). | high | age:NLD, aus:NLD, ind:NLD, jul:NLD, mod:NLD, wes:NLD, wor:NLD |
+| nor | historical | Norway | Blue-white-red Nordic cross. | high | jul:NOR, mod:NOR |
 | nor_lion | historical | Lion of Norway | Gold lion on red: arms of Norway (from c.1280, axe omitted); earlier use is retrospective. | medium | ear:NOR, med:NOR, thi:NOR |
 | nrm_leopards | historical | Normandy | Gules, two leopards or: Norman ducal arms (attributed to the 11th c. retrospectively). | medium | med:NRM |
-| oman_red | historical | Oman (red) | Plain red flag of the Imamate/Sultanate of Oman and Muscat. | high | age:OMA, aus:OMN, ear:OMA, fal:OMA, hun:OMA, ind:OMN, med:OMA, wes:OMN +1 more |
+| nzl | historical | New Zealand | Blue ensign with the Southern Cross in red stars. | high | jul:NZL, mod:NZL |
+| oman_red | historical | Oman (red) | Plain red flag of the Imamate/Sultanate of Oman and Muscat. | high | age:OMA, aus:OMN, ear:OMA, fal:OMA, hun:OMA, ind:OMN, jul:OMN, med:OMA +2 more |
+| omn | historical | Oman | White-red-green with a red hoist band and emblem (simplified). | high | mod:OMN |
 | ott_beylik | heraldic_approx | Early Ottoman banner | Plain red banner: the Ottoman beylik's early standard (details unattested). | low | hun:OTT |
-| ott_crescent | historical | Ottoman crescent flag | Red flag with white crescent and star; the form fixed in 1844 and traceable in earlier Ottoman use. | medium | age:OTT, age:EGY, aus:OTT, aus:EGY, ear:OTT, ear:EGY, fal:OTT, ind:OTT +2 more |
+| ott_crescent | historical | Ottoman crescent flag | Red flag with white crescent and star; the form fixed in 1844 and traceable in earlier Ottoman use. | medium | age:OTT, age:EGY, aus:OTT, aus:EGY, ear:OTT, ear:EGY, fal:OTT, ind:OTT +3 more |
+| pak | historical | Pakistan | Green with white hoist band, crescent and star. | high | mod:PAK |
 | pal_lion | historical | Palatinate lion | Gold lion on black: arms of the Count Palatine of the Rhine. | high | ear:PAL, wes:ELR |
+| pan | historical | Panama | Quartered white/red/blue/white with two stars. | high | jul:PAN, mod:PAN |
 | pap_keys | historical | Papal banner (keys) | Crossed gold and silver keys on red: the gonfalone of the Church. | high | age:PAP, aus:PAP, ear:PAP, fal:PAP, hun:PAP, med:PAP, thi:PAP, wes:PAP |
 | par | historical | Paraguay | Red-white-blue horizontal tricolour (seal omitted). | high | ind:PAR, wor:PAR |
-| per | historical | Peru | Red-white-red vertical (1825). | high | ind:PER, wor:PER |
+| per | historical | Peru | Red-white-red vertical (1825). | high | ind:PER, jul:PER, mod:PER, wor:PER |
+| phl | historical | Philippines | Blue-red with a white triangle, sun and three stars. | high | mod:PHL |
 | pisa_cross | historical | Pisa | White cross on red: the cross of the Republic of Pisa. | medium | thi:PIS |
+| png | historical | Papua New Guinea | Diagonal red and black with the bird of paradise and Southern Cross (simplified). | high | mod:PNG |
+| pol | historical | Poland | White over red. | high | mod:POL |
 | pol_eagle | historical | White Eagle (Poland) | Argent eagle on red: arms of the Piast kings/Kingdom of Poland (attested from 1295; retrospective for earlier dukes). Also used for the Commonwealth (Lithuanian Pahonia omitted). | high | age:POL, ear:POL, fal:POL, hun:POL, med:POL, thi:KRA, thi:GPL, wes:POL |
 | pom_griffin | historical | Pomeranian griffin | Red griffin on white: arms of the Dukes of Pomerania. | medium | thi:POM |
 | por_1830 | historical | Portugal (blue-white, 1830) | Blue and white bicolour of Constitutional Portugal (1830-1910) with the arms at the junction (simplified). | high | ind:POR, wor:POR |
 | por_afonso | historical | Arms of Afonso I | Argent, five escutcheons azure in cross each with five bezants: arms attributed to Afonso Henriques (12th c.). | medium | thi:POR |
 | por_braganza | historical | Portugal (Braganza royal flag) | White royal flag with blue border and crowned arms (1750-1816), reduced to the shield. | medium | age:POR, aus:POR, wes:POR |
 | por_royal | historical | Royal arms of Portugal (medieval) | Royal banner of Portugal (from Afonso III): five quinas within a red bordure (the seven castles are omitted at this size). | high | ear:POR, fal:POR, hun:POR |
+| pri | historical | Puerto Rico | Five stripes with a blue triangle and white star. | high | mod:PRI |
+| prk | historical | North Korea | Blue-white-red-white-blue with the red star in a white disc. | high | mod:PRK |
+| prt | historical | Portugal | Green-red with armillary sphere and shield (simplified). | high | jul:POR, mod:PRT |
 | pru_eagle | historical | Prussian royal flag | Black eagle on white, crowned: the Kingdom of Prussia's royal/war flag. | medium | age:PRU, aus:PRU |
+| pry | historical | Paraguay | Red-white-blue with an emblem disc (simplified). | high | jul:PRY, mod:PRY |
 | qajar_early | heraldic_approx | Early Qajar Lion and Sun | White field with green border and Lion and Sun: approximation of early Qajar/Zand standards. | medium | age:ZND, age:QAJ, aus:QAJ |
-| qajar_ls | historical | Persia (Lion and Sun tricolour) | Green-white-red with the Lion and Sun: Qajar Persia's national flag. | high | ind:QAJ, wor:QAJ |
+| qajar_ls | historical | Persia (Lion and Sun tricolour) | Green-white-red with the Lion and Sun: Qajar Persia's national flag. | high | ind:QAJ, jul:QAJ, wor:QAJ |
+| qat | historical | Qatar | Maroon with a white serrated hoist edge. | high | mod:QAT |
 | qing_dragon | historical | Qing Yellow Dragon banner | Yellow banner with a blue dragon, the Qing imperial colour scheme (rectangular form). | medium | age:QNG, aus:QNG |
 | qing_dragon_tri | historical | Qing Yellow Dragon flag | Yellow triangular flag with a blue dragon chasing the red pearl (1862-1890s). | high | ind:QNG, wor:QNG |
 | qing_yellow | heraldic_approx | Qing Eight-Banner yellow | Yellow Banner with red border: the Bordered Yellow Banner of the Manchu Eight Banners. | medium | wes:QNG |
 | rasulid | heraldic_approx | Rasulid rosette | The Rasulid rosette (their emblem) in gold on red. | low | fal:RAS, hun:RAS |
-| rou_tricolor | historical | Romanian tricolour | Blue-yellow-red (United Principalities 1866, Kingdom 1881). | high | ind:ROU, wor:ROU |
+| red_ensign_star | historical | British India (Star of India) | Red ensign with the Star of India badge (simplified). | high | jul:IND |
+| rou_tricolor | historical | Romanian tricolour | Blue-yellow-red (United Principalities 1866, Kingdom 1881). | high | ind:ROU, jul:ROU, mod:ROU, wor:ROU |
+| rus | historical | Russia | White-blue-red. | high | mod:RUS |
 | rus_1858 | historical | Black-yellow-white tricolour | Imperial heraldic tricolour (1858); the white-blue-red civil ensign dates from 1883. | high | ind:RUS, wor:RUS |
+| rus_1914 | historical | Russian Empire (1914) | Imperial state flag black-yellow-white (1858); the civil flag was white-blue-red. | high | jul:RUS |
 | rus_eagle | historical | Russian imperial standard | Black double-headed eagle on gold: Russian imperial standard (18th-19th c.). | high | age:RUS, aus:RUS |
 | rus_tsardom | heraldic_approx | Tsardom of Russia (arms) | Golden double-headed eagle on red: the arms of the Tsardom (17th c.); flags varied. | medium | wes:RUS |
+| rwa | historical | Rwanda | Blue-yellow-green with a golden sun. | high | mod:RWA |
 | safavid | heraldic_approx | Safavid Lion and Sun | Lion and Sun, the Safavid state emblem, on a sober field; actual standards varied. | low | ear:SAF, wes:SAF |
 | sar_1789 | historical | Kingdom of Sardinia | Savoy cross on red with a blue edge (Sardinian ensign). | medium | aus:SAR |
+| sarawak | historical | Raj of Sarawak | Brooke Sarawak flag: black and red quarters with a yellow cross. | medium | jul:SRW |
+| sau | historical | Saudi Arabia | Green with a white sword (the shahada inscription is not rendered). | high | mod:SAU |
 | sav_cross | historical | Savoy | White cross on red: the cross of Savoy. | high | age:SAV, ear:SAV, fal:SAV, wes:SAV |
 | sax_barry | historical | Saxony (barry and crancelin) | Barry of ten or and sable with a green crancelin: arms of the Ascanian Dukes/Electors of Saxony (simplified to a straight bend). | medium | age:SAX, aus:SAX, ear:SAX, wes:SAX |
 | sax_steed | heraldic_approx | Saxon steed | White steed on red: the Saxon horse (attributed to the old duchy). | medium | med:SAX |
 | sco_royal | historical | Royal banner of Scotland | Or, a lion rampant gules within a tressure; the double tressure flory-counterflory is simplified to a plain inner border. | high | ear:SCO, fal:SCO, hun:SCO, med:SCO, thi:SCO, wes:SCO |
+| sdn | historical | Sudan | Red-white-black with a green triangle. | high | mod:SDN |
+| sds | historical | South Sudan | Black-red-green with white fimbriations, blue triangle and gold star. | high | mod:SDS |
+| sen | historical | Senegal | Green-yellow-red with a green star. | high | mod:SEN |
+| senussi | heraldic_approx | Senussi | Black with a white crescent and star (the later Cyrenaican/Senussi flag). | medium | jul:SNS |
 | ser_cross | historical | Serbian cross | White cross with four fire-steels on red: Serbian revolutionary/national banner. | medium | aus:SRB |
 | ser_nemanjic | historical | Nemanjić eagle | White double-headed eagle on red: arms of the Serbian rulers (Nemanjić/Lazarević/Branković). | high | fal:SRB, hun:SRB, thi:SRB |
-| ser_tricolor | historical | Serbian tricolour | Red-blue-white (Principality/Kingdom of Serbia, 1835-). | high | ind:SRB, wor:SRB |
+| ser_tricolor | historical | Serbian tricolour | Red-blue-white (Principality/Kingdom of Serbia, 1835-). | high | ind:SRB, jul:SRB, wor:SRB |
 | siam_chakra | historical | Rattanakosin (chakra) | White chakra on red: early Chakri flag. | medium | age:SIA, aus:SIA |
-| siam_elephant | historical | Siam (white elephant) | White elephant on red (1855-1917). | high | ind:SIA, wor:SIA |
+| siam_elephant | historical | Siam (white elephant) | White elephant on red (1855-1917). | high | ind:SIA, jul:SIA, wor:SIA |
 | siam_red | heraldic_approx | Ayutthaya red | Plain red: Ayutthaya's standard. | medium | ear:AYU, fal:AYU, wes:AYU |
 | sic_hauteville | heraldic_approx | Norman Sicily | Red-gold chequy attributed to the Hauteville/Norman rulers of Sicily. | low | med:NIT, thi:SIC |
 | sic_trinacria | historical | Aragonese Sicily | Aragon quartered with the Hohenstaufen eagle: Aragonese Kingdom of Trinacria (14th c.). | high | hun:SIC |
 | sikh_khanda | historical | Sikh Empire (Nishan Sahib) | Saffron pennant with the khanda (Sikh Empire/Misls). | medium | age:SKH, aus:SKH |
 | sil_eagle | historical | Silesian eagle | Black eagle on gold: Silesian Piast arms. | medium | thi:SIL |
-| slv | historical | El Salvador | Blue-white-blue (1865-1912; the arms are omitted). | medium | ind:SLV, wor:SLV |
+| slb | historical | Solomon Islands | Blue and green diagonals with a yellow stripe and five stars. | high | mod:SLB |
+| sle | historical | Sierra Leone | Green-white-blue. | high | mod:SLE |
+| slv | historical | El Salvador | Blue-white-blue (1865-1912; the arms are omitted). | medium | ind:SLV, jul:SLV, mod:SLV, wor:SLV |
+| som | historical | Somalia | Light blue with a white star. | high | mod:SOM |
 | song_red | heraldic_approx | Song red | Plain red: the Song dynasty's dynastic (fire-virtue) colour. | low | med:SNG, thi:SNG |
-| swe_cross | historical | Swedish cross flag | Gold Nordic cross on blue (in use since the 16th c.). | high | age:SWE, aus:SWE, ind:SWN, wes:SWE, wor:SWN |
+| srb | historical | Serbia | Tricolour with a reduced coat of arms. | high | mod:SRB |
+| sur | historical | Suriname | Green-white-red-white-green with a yellow star. | high | mod:SUR |
+| svk | historical | Slovakia | White-blue-red with the double cross shield. | high | mod:SVK |
+| svn | historical | Slovenia | White-blue-red with a reduced coat of arms. | high | mod:SVN |
+| swe_cross | historical | Swedish cross flag | Gold Nordic cross on blue (in use since the 16th c.). | high | age:SWE, aus:SWE, ind:SWN, jul:SWE, mod:SWE, wes:SWE, wor:SWN |
 | swe_crowns | historical | Three Crowns (Sweden) | Azure, three crowns or: the arms of Sweden (from the 14th c.). | medium | ear:SWE, fal:SWE, med:SWE, thi:SWE |
 | swi_old | historical | Swiss Confederacy | White cross on red: the Swiss confederates' banner (after Schwyz). | high | age:SWI, ear:SWI, wes:SWI |
-| swi_square | historical | Switzerland | Square red flag with white cross (Swiss Confederation 1815/1889). | high | aus:SWI, ind:SWI, wor:SWI |
+| swi_square | historical | Switzerland | Square red flag with white cross (Swiss Confederation 1815/1889). | high | aus:SWI, ind:SWI, jul:CHE, mod:CHE, wor:SWI |
 | swn_magnus | historical | Magnus Eriksson (Sweden-Norway) | Arms combining Sweden's crowns and Norway's lion for King Magnus Eriksson (approximate arrangement). | medium | hun:SWN |
+| swz | historical | Eswatini | Blue-yellow-red bands with the Emasotsha shield (simplified). | high | mod:SWZ |
+| syr | historical | Syria | Green-white-black with three red stars (adopted 2024/25). | high | mod:SYR |
+| tcd | historical | Chad | Blue-yellow-red. | high | mod:TCD |
 | teu_cross | historical | Teutonic Order | White with black cross: the Teutonic Order's banner/mantle. | high | ear:TEU, fal:TEU, hun:TEU |
+| tgo | historical | Togo | Five stripes with a red canton and white star. | high | mod:TGO |
+| tha | historical | Thailand | Red-white-blue-white-red. | high | mod:THA |
+| tibet_1914 | heraldic_approx | Tibet | Snow lion beneath the sun: simplified from the 1912 Tibetan flag. | low | jul:TIB |
 | timurid_rings | heraldic_approx | Timurid three rings | Three rings (Timur's tamgha) on red; field colour uncertain. | medium | fal:TIM, fal:TSM |
+| tjk | historical | Tajikistan | Red-white-green with a gold crown and seven stars. | high | mod:TJK |
+| tkm | historical | Turkmenistan | Green with the carpet-guls band, crescent and five stars. | high | mod:TKM |
+| tls | historical | Timor-Leste | Red with yellow and black triangles and a white star. | high | mod:TLS |
 | tou_cross | heraldic_approx | Toulouse (Occitan cross) | Gold cross on red: the cross of the Counts of Toulouse (the clechée form is simplified). | medium | med:TOU, thi:TOU |
 | transvaal | historical | Vierkleur (Transvaal) | Red-white-blue with green hoist stripe (South African Republic). | high | ind:BOR, wor:BOR |
 | trebizond | heraldic_approx | Empire of Trebizond | Black double-headed eagle on gold: Grand Komnenoi (attributed). | low | fal:TRE, hun:TRE |
+| tto | historical | Trinidad and Tobago | Red with a black diagonal edged white. | high | mod:TTO |
+| tun | historical | Tunisia | Red with a white disc, red crescent and star. | high | mod:TUN |
+| tur | historical | Türkiye | Red with white crescent and star. | high | mod:TUR |
 | tus_medici | heraldic_approx | Tuscany (Medici) | Medici palle for the Grand Duchy of Tuscany. | medium | wes:TUS |
+| twn | historical | Taiwan | Red with a blue canton and white sun. | high | mod:TWN |
+| tza | historical | Tanzania | Green and blue diagonals with a black band edged yellow. | high | mod:TZA |
+| uga | historical | Uganda | Six stripes with a white disc and crested crane (simplified). | high | mod:UGA |
+| uk_1914 | historical | British Empire | Union Flag; the Red and Blue Ensigns flew at sea and in the colonies. | high | jul:GBR |
 | uk_union_1606 | historical | Union Flag (1606) | Crosses of St George and St Andrew combined by James VI/I; Kingdom of Great Britain 1707-1800. | high | age:GBR |
-| uk_union_1801 | historical | Union Flag (1801) | Union Flag with the cross of St Patrick added (1801). The counterchanged saltire offset is simplified to a centred thin red saltire. | medium | aus:GBR, ind:GBR, wor:GBR |
+| uk_union_1801 | historical | Union Flag (1801) | Union Flag with the cross of St Patrick added (1801). The counterchanged saltire offset is simplified to a centred thin red saltire. | medium | aus:GBR, ind:GBR, mod:GBR, wor:GBR |
+| ukr | historical | Ukraine | Blue over yellow. | high | mod:UKR |
 | uru | historical | Uruguay | Nine stripes with the Sun of May canton (1830). | high | ind:URU, wor:URU |
+| ury | historical | Uruguay | Nine stripes with the Sun of May canton. | high | jul:URY, mod:URY |
 | usa_1777 | historical | Stars and Stripes (13 stars) | Thirteen stripes, thirteen stars in a ring (1777-95). | high | age:USA |
 | usa_1795 | historical | Stars and Stripes (15 stars) | Fifteen stars and stripes (1795-1818). | high | aus:USA |
 | usa_1867 | historical | Stars and Stripes (37 stars) | Thirty-seven stars (1867-77). | high | ind:USA |
 | usa_1896 | historical | Stars and Stripes (45 stars) | Forty-five stars (1896-1908). | high | wor:USA |
-| ven | historical | Venezuela | Yellow-blue-red with an arc of seven stars on the blue band (1836-1905 style). | medium | ind:VNZ, wor:VNZ |
+| usa_1912 | historical | United States (48 stars) | Forty-eight stars (1912-59). | high | jul:USA |
+| usa_2026 | historical | United States (50 stars) | Thirteen stripes, fifty stars (1960-). | high | mod:USA |
+| uzb | historical | Uzbekistan | Blue-white-green with red fimbriations, crescent and stars (reduced). | high | mod:UZB |
+| ven | historical | Venezuela | Yellow-blue-red with an arc of seven stars on the blue band (1836-1905 style). | medium | ind:VNZ, jul:VEN, wor:VNZ |
+| ven_2026 | historical | Venezuela | Yellow-blue-red with an arc of eight stars (2006). | high | mod:VEN |
 | ven_lion | historical | Banner of St Mark | Winged lion of St Mark holding a book, gold on red: the Republic of Venice's banner. | high | age:VEN, ear:VEN, fal:VEN, hun:VEN, med:VEN, thi:VEN, wes:VEN |
 | viet_tayson | historical | Tây Sơn red | Plain red: the Tây Sơn banner. | medium | age:DAI |
 | viet_yellow | historical | Nguyễn yellow | Plain yellow: the Nguyễn lords' and emperors' colour. | medium | aus:DAI, ind:DAI, wes:NGU |
 | vla_leopard | heraldic_approx | Vladimir-Suzdal (lion) | Gold lion on red: attributed to Vladimir-Suzdal (later city arms). | low | thi:VLA |
+| vnm | historical | Vietnam | Red with a yellow star. | high | mod:VNM |
+| vut | historical | Vanuatu | Red-green with a black triangle and yellow device (simplified). | high | mod:VUT |
 | wal_eagle | heraldic_approx | Wallachia | Gold eagle on red (cross in beak omitted): Wallachian arms/banners. | medium | fal:WAL, hun:WAL, wes:WAL |
 | wales_gwynedd | historical | Arms of Gwynedd | Quarterly or and gules, four lions passant counterchanged: the arms of the princes of Gwynedd (Llywelyn the Great and his line). | high | med:WAL, thi:WAL |
 | welf_lion | historical | Welf lion | Gules, a lion passant guardant or: Welf arms (Henry the Lion). | medium | thi:WEL |
 | wur_blackred | historical | Württemberg black-red | Black over red: Württemberg's colours (from the 1495 duchy). | medium | aus:WUR, wes:WUR |
-| yemen_zaydi | heraldic_approx | Zaydi Imamate | Red with the Zulfiqar sword: after the Mutawakkilite standard, applied to the Zaydi Imamate. | low | age:YEM, wes:YEM |
+| yem | historical | Yemen | Red-white-black. | high | mod:YEM |
+| yemen_zaydi | heraldic_approx | Zaydi Imamate | Red with the Zulfiqar sword: after the Mutawakkilite standard, applied to the Zaydi Imamate. | low | age:YEM, jul:YEM, wes:YEM |
+| zaf | historical | South Africa | Rainbow Y design: red, blue, green and black with gold/white edging (simplified). | high | mod:ZAF |
+| zaf_1914 | historical | Union of South Africa (ensign) | Red ensign with the Union's shield badge (simplified). | medium | jul:ZAF |
 | zanzibar_red | historical | Zanzibar | Plain red flag of the Sultanate of Zanzibar (from 1856). | high | ind:ZAN |
 | zap_cossack | heraldic_approx | Zaporozhian Host | Crimson banner with a white cross: attributed to the Zaporozhian Cossacks; actual banners varied. | low | wes:HET |
+| zmb | historical | Zambia | Green with an orange eagle and red-black-orange bars. | high | mod:ZMB |
+| zwe | historical | Zimbabwe | Seven stripes with white triangle and red star (bird omitted). | high | mod:ZWE |
 
 ## Generic / steppe banners
 
-477 country entries use 272 colour-derived banners (`gen_*` ids): plain or framed field in the country colour, cross banner for Christian polities, pennant for Indic ones, horsetail banner (tug) for steppe khanates. Confidence: none claimed (kind `generic`/`heraldic_approx`).
+479 country entries use 274 colour-derived banners (`gen_*` ids): plain or framed field in the country colour, cross banner for Christian polities, pennant for Indic ones, horsetail banner (tug) for steppe khanates. Confidence: none claimed (kind `generic`/`heraldic_approx`).
 
 ## Per-country assignment
 
@@ -836,6 +1002,77 @@ Charges (`scripts/ui/flag_charges.gd`, `flag_charge_defs.gd`): crosses (cross, c
 | industrial_era | SAF | Southern African Peoples (Bantu, Khoikhoi and San) | gen_frame_30ba5c |
 | industrial_era | HIM | Himalayan Valleys (Nepal and Bhutan) | gen_pennant_6dba30 |
 | industrial_era | SAH | Tuareg and Saharan Oasis Chiefdoms | gen_plain_b37b37 |
+| july_crisis_1914 | GBR | British Empire | uk_1914 |
+| july_crisis_1914 | FRA | French Republic | fr_tricolor |
+| july_crisis_1914 | RUS | Russian Empire | rus_1914 |
+| july_crisis_1914 | ITA | Kingdom of Italy | ita_savoy |
+| july_crisis_1914 | OTT | Ottoman Empire | ott_crescent |
+| july_crisis_1914 | QAJ | Qajar Persia | qajar_ls |
+| july_crisis_1914 | AFG | Emirate of Afghanistan | afghan_black |
+| july_crisis_1914 | NPL | Kingdom of Nepal | nepal_double |
+| july_crisis_1914 | BTN | Kingdom of Bhutan | btn |
+| july_crisis_1914 | MNG | Mongolia (autonomous) | mng |
+| july_crisis_1914 | CHN | Republic of China | chn_1912 |
+| july_crisis_1914 | JPN | Empire of Japan | jpn_hinomaru |
+| july_crisis_1914 | SIA | Kingdom of Siam | siam_elephant |
+| july_crisis_1914 | IND | British India | red_ensign_star |
+| july_crisis_1914 | CAN | Dominion of Canada | can_ensign |
+| july_crisis_1914 | ESP | Kingdom of Spain | esp_1785 |
+| july_crisis_1914 | POR | Portuguese Republic | prt |
+| july_crisis_1914 | BEL | Kingdom of Belgium | bel_tricolor |
+| july_crisis_1914 | NLD | Kingdom of the Netherlands | nld_staten |
+| july_crisis_1914 | CHE | Swiss Confederation | swi_square |
+| july_crisis_1914 | DNK | Kingdom of Denmark | den_dannebrog |
+| july_crisis_1914 | NOR | Kingdom of Norway | nor |
+| july_crisis_1914 | SWE | Kingdom of Sweden | swe_cross |
+| july_crisis_1914 | GRE | Kingdom of Greece | greek_cross |
+| july_crisis_1914 | MNE | Kingdom of Montenegro | mne_tricolor |
+| july_crisis_1914 | ROU | Kingdom of Romania | rou_tricolor |
+| july_crisis_1914 | USA | United States of America | usa_1912 |
+| july_crisis_1914 | MEX | Mexico (Huerta government) | mex_1914 |
+| july_crisis_1914 | GTM | Republic of Guatemala | gtm_1871 |
+| july_crisis_1914 | HND | Republic of Honduras | hnd_1914 |
+| july_crisis_1914 | SLV | Republic of El Salvador | slv |
+| july_crisis_1914 | NIC | Republic of Nicaragua | nic |
+| july_crisis_1914 | CRI | Republic of Costa Rica | cri |
+| july_crisis_1914 | PAN | Republic of Panama | pan |
+| july_crisis_1914 | CUB | Republic of Cuba | cub |
+| july_crisis_1914 | HTI | Republic of Haiti | hti |
+| july_crisis_1914 | DOM | Dominican Republic | dom |
+| july_crisis_1914 | COL | Republic of Colombia | col |
+| july_crisis_1914 | VEN | Republic of Venezuela | ven |
+| july_crisis_1914 | ECU | Republic of Ecuador | ecu |
+| july_crisis_1914 | PER | Republic of Peru | per |
+| july_crisis_1914 | BRA | United States of Brazil | bra_1889 |
+| july_crisis_1914 | BOL | Republic of Bolivia | bol |
+| july_crisis_1914 | PRY | Republic of Paraguay | pry |
+| july_crisis_1914 | URY | Oriental Republic of Uruguay | ury |
+| july_crisis_1914 | ARG | Argentine Republic | arg |
+| july_crisis_1914 | CHL | Republic of Chile | chl |
+| july_crisis_1914 | ETH | Ethiopian Empire | eth_tricolor |
+| july_crisis_1914 | LBR | Republic of Liberia | liberia |
+| july_crisis_1914 | GER | German Empire | ger_1867 |
+| july_crisis_1914 | AUH | Austria-Hungary | auh_blackyellow |
+| july_crisis_1914 | FIN | Grand Duchy of Finland | fin_lion |
+| july_crisis_1914 | SNS | Senussi Order (Libyan interior) | senussi |
+| july_crisis_1914 | HEJ | Emirate of Mecca (Hejaz) | hejaz_1914 |
+| july_crisis_1914 | NEJ | Emirate of Nejd and Hasa | nejd_1914 |
+| july_crisis_1914 | YEM | Imamate of Yemen | yemen_zaydi |
+| july_crisis_1914 | OMN | Sultanate of Muscat and Oman | oman_red |
+| july_crisis_1914 | EGY | Egypt (Khedivate under British occupation) | egy_khedive |
+| july_crisis_1914 | TIB | Tibet | tibet_1914 |
+| july_crisis_1914 | SRW | Raj of Sarawak | sarawak |
+| july_crisis_1914 | NFL | Dominion of Newfoundland | nfl_ensign |
+| july_crisis_1914 | AUS | Commonwealth of Australia | aus |
+| july_crisis_1914 | NZL | Dominion of New Zealand | nzl |
+| july_crisis_1914 | ZAF | Union of South Africa | zaf_1914 |
+| july_crisis_1914 | MAR | Sultanate of Morocco (French protectorate) | morocco_alaouite |
+| july_crisis_1914 | TUN | Beylik of Tunis (French protectorate) | barbary_crescent |
+| july_crisis_1914 | LUX | Grand Duchy of Luxembourg | lux_1914 |
+| july_crisis_1914 | SRB | Kingdom of Serbia | ser_tricolor |
+| july_crisis_1914 | ALB | Principality of Albania | alb_1914 |
+| july_crisis_1914 | BUL | Kingdom of Bulgaria | bul_1914 |
+| july_crisis_1914 | CON | Constitutionalists (Carranza) | mex_1914 |
 | medieval_europe | ENG | Kingdom of England | eng_wessex |
 | medieval_europe | NRM | Duchy of Normandy | nrm_leopards |
 | medieval_europe | SCO | Kingdom of Scotland | sco_royal |
@@ -972,6 +1209,183 @@ Charges (`scripts/ui/flag_charges.gd`, `flag_charge_defs.gd`): crosses (cross, c
 | medieval_europe | SOMA | Somali and Afar Peoples (Horn of Africa) | gen_plain_689e36 |
 | medieval_europe | SAF | Southern African Peoples (Bantu, Khoikhoi and San) | gen_frame_30ba5c |
 | medieval_europe | MDG | Peoples of Madagascar | gen_frame_4fbc2e |
+| modern_world | GBR | United Kingdom | uk_union_1801 |
+| modern_world | IRL | Ireland | irl |
+| modern_world | FRA | France | fr_tricolor |
+| modern_world | DEU | Germany | deu |
+| modern_world | NLD | Netherlands | nld_staten |
+| modern_world | BEL | Belgium | bel_tricolor |
+| modern_world | LUX | Luxembourg | lux |
+| modern_world | CHE | Switzerland | swi_square |
+| modern_world | AUT | Austria | aus_bindenschild |
+| modern_world | ITA | Italy | ita |
+| modern_world | ESP | Spain | esp |
+| modern_world | PRT | Portugal | prt |
+| modern_world | MLT | Malta (and Mediterranean micro-states) | mlt |
+| modern_world | GRC | Greece | gre_1863 |
+| modern_world | CYP | Cyprus | cyp |
+| modern_world | ALB | Albania | alb_skanderbeg |
+| modern_world | MKD | North Macedonia | mkd |
+| modern_world | KOS | Kosovo | kos |
+| modern_world | SRB | Serbia | srb |
+| modern_world | MNE | Montenegro | mne |
+| modern_world | BIH | Bosnia and Herzegovina | bih |
+| modern_world | HRV | Croatia | hrv |
+| modern_world | SVN | Slovenia | svn |
+| modern_world | HUN | Hungary | hun |
+| modern_world | SVK | Slovakia | svk |
+| modern_world | CZE | Czechia | cze |
+| modern_world | POL | Poland | pol |
+| modern_world | LTU | Lithuania | ltu |
+| modern_world | LVA | Latvia | lva |
+| modern_world | EST | Estonia | est |
+| modern_world | FIN | Finland | fin |
+| modern_world | SWE | Sweden | swe_cross |
+| modern_world | NOR | Norway | nor |
+| modern_world | DNK | Denmark | den_dannebrog |
+| modern_world | ISL | Iceland | isl |
+| modern_world | GRL | Greenland (self-governing territory) | grl |
+| modern_world | BLR | Belarus | blr |
+| modern_world | UKR | Ukraine | ukr |
+| modern_world | MDA | Moldova | mda |
+| modern_world | ROU | Romania | rou_tricolor |
+| modern_world | BGR | Bulgaria | bul_1879 |
+| modern_world | RUS | Russia | rus |
+| modern_world | GEO | Georgia | geo |
+| modern_world | ARM | Armenia | arm |
+| modern_world | AZE | Azerbaijan | aze |
+| modern_world | TUR | Türkiye | tur |
+| modern_world | KAZ | Kazakhstan | kaz |
+| modern_world | UZB | Uzbekistan | uzb |
+| modern_world | TKM | Turkmenistan | tkm |
+| modern_world | KGZ | Kyrgyzstan | kgz |
+| modern_world | TJK | Tajikistan | tjk |
+| modern_world | AFG | Afghanistan | afg |
+| modern_world | PAK | Pakistan | pak |
+| modern_world | IND | India | ind |
+| modern_world | NPL | Nepal | nepal_double |
+| modern_world | BTN | Bhutan | btn |
+| modern_world | BGD | Bangladesh | bgd |
+| modern_world | LKA | Sri Lanka | lka |
+| modern_world | MDV | Maldives (and Indian Ocean island states) | mdv |
+| modern_world | CHN | China | chn |
+| modern_world | TWN | Taiwan | twn |
+| modern_world | MNG | Mongolia | mng |
+| modern_world | PRK | North Korea | prk |
+| modern_world | KOR | South Korea | kor_taegukgi |
+| modern_world | JPN | Japan | jpn_hinomaru |
+| modern_world | VNM | Vietnam | vnm |
+| modern_world | LAO | Laos | lao |
+| modern_world | KHM | Cambodia | khm |
+| modern_world | THA | Thailand | tha |
+| modern_world | MMR | Myanmar | mmr |
+| modern_world | MYS | Malaysia | mys |
+| modern_world | BRN | Brunei | brn |
+| modern_world | IDN | Indonesia | idn |
+| modern_world | TLS | Timor-Leste | tls |
+| modern_world | PHL | Philippines | phl |
+| modern_world | PNG | Papua New Guinea | png |
+| modern_world | AUS | Australia | aus |
+| modern_world | NZL | New Zealand | nzl |
+| modern_world | FJI | Fiji | fji |
+| modern_world | SLB | Solomon Islands | slb |
+| modern_world | VUT | Vanuatu | vut |
+| modern_world | NCL | New Caledonia (French territory) | fr_tricolor |
+| modern_world | MEL | Melanesian island states (group) | mel_group |
+| modern_world | MIC | Micronesian island states (group) | gen_cross_865298 |
+| modern_world | IRN | Iran | irn |
+| modern_world | IRQ | Iraq | irq |
+| modern_world | SYR | Syria | syr |
+| modern_world | LBN | Lebanon | lbn |
+| modern_world | ISR | Israel | isr |
+| modern_world | JOR | Jordan | jor |
+| modern_world | SAU | Saudi Arabia | sau |
+| modern_world | YEM | Yemen | yem |
+| modern_world | OMN | Oman | omn |
+| modern_world | ARE | United Arab Emirates | are |
+| modern_world | QAT | Qatar | qat |
+| modern_world | KWT | Kuwait | kwt |
+| modern_world | EGY | Egypt | egy |
+| modern_world | LBY | Libya (Tripoli government) | lby |
+| modern_world | HOR | Libya (eastern authority) | lby |
+| modern_world | TUN | Tunisia | tun |
+| modern_world | DZA | Algeria | dza |
+| modern_world | MAR | Morocco | mar |
+| modern_world | MRT | Mauritania | mrt |
+| modern_world | MLI | Mali | mli |
+| modern_world | NER | Niger | ner |
+| modern_world | BFA | Burkina Faso | bfa |
+| modern_world | TCD | Chad | tcd |
+| modern_world | SDN | Sudan | sdn |
+| modern_world | SDS | South Sudan | sds |
+| modern_world | ETH | Ethiopia | eth |
+| modern_world | ERI | Eritrea | eri |
+| modern_world | DJI | Djibouti | dji |
+| modern_world | SOM | Somalia | som |
+| modern_world | KEN | Kenya | ken |
+| modern_world | UGA | Uganda | uga |
+| modern_world | TZA | Tanzania | tza |
+| modern_world | RWA | Rwanda | rwa |
+| modern_world | BDI | Burundi | bdi |
+| modern_world | COD | DR Congo | cod |
+| modern_world | COG | Congo (Brazzaville) | cog |
+| modern_world | GAB | Gabon | gab |
+| modern_world | GNQ | Equatorial Guinea | gnq |
+| modern_world | CMR | Cameroon | cmr |
+| modern_world | CAF | Central African Republic | caf |
+| modern_world | NGA | Nigeria | nga |
+| modern_world | BEN | Benin | ben |
+| modern_world | TGO | Togo | tgo |
+| modern_world | GHA | Ghana | gha |
+| modern_world | CIV | Côte d'Ivoire | civ |
+| modern_world | LBR | Liberia | liberia |
+| modern_world | SLE | Sierra Leone | sle |
+| modern_world | GIN | Guinea | gin |
+| modern_world | GNB | Guinea-Bissau | gnb |
+| modern_world | GMB | The Gambia | gmb |
+| modern_world | SEN | Senegal | sen |
+| modern_world | AGO | Angola | ago |
+| modern_world | ZMB | Zambia | zmb |
+| modern_world | MWI | Malawi | mwi |
+| modern_world | MOZ | Mozambique | moz |
+| modern_world | ZWE | Zimbabwe | zwe |
+| modern_world | BWA | Botswana | bwa |
+| modern_world | NAM | Namibia | nam |
+| modern_world | ZAF | South Africa | zaf |
+| modern_world | LSO | Lesotho | lso |
+| modern_world | SWZ | Eswatini | swz |
+| modern_world | MDG | Madagascar | mdg |
+| modern_world | USA | United States | usa_2026 |
+| modern_world | CAN | Canada | can |
+| modern_world | PRI | Puerto Rico (US territory) | pri |
+| modern_world | MEX | Mexico | mex_tricolor |
+| modern_world | GTM | Guatemala | gtm |
+| modern_world | BLZ | Belize | blz |
+| modern_world | HND | Honduras | hnd |
+| modern_world | SLV | El Salvador | slv |
+| modern_world | NIC | Nicaragua | nic |
+| modern_world | CRI | Costa Rica | cri |
+| modern_world | PAN | Panama | pan |
+| modern_world | CUB | Cuba | cub |
+| modern_world | JAM | Jamaica | jam |
+| modern_world | BHS | The Bahamas | bhs |
+| modern_world | HTI | Haiti | hti_2026 |
+| modern_world | DOM | Dominican Republic | dom |
+| modern_world | TTO | Trinidad and Tobago | tto |
+| modern_world | CRB | Eastern Caribbean states (group) | gen_cross_902727 |
+| modern_world | COL | Colombia | col |
+| modern_world | VEN | Venezuela | ven_2026 |
+| modern_world | GUY | Guyana | guy |
+| modern_world | SUR | Suriname | sur |
+| modern_world | ECU | Ecuador | ecu |
+| modern_world | PER | Peru | per |
+| modern_world | BRA | Brazil | bra_2026 |
+| modern_world | BOL | Bolivia | bol |
+| modern_world | PRY | Paraguay | pry |
+| modern_world | URY | Uruguay | ury |
+| modern_world | ARG | Argentina | arg |
+| modern_world | CHL | Chile | chl |
+| modern_world | FLK | Falkland Islands (UK territory) | flk |
 | third_crusade | AYY | Ayyubid Sultanate | ayyubid |
 | third_crusade | JER | Kingdom of Jerusalem (Tyre) | jer_cross |
 | third_crusade | ANT | Principality of Antioch | ant_cross |

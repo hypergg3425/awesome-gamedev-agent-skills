@@ -24,6 +24,10 @@ GROUPS = {
     "galley": ["galley", "dromon", "longship", "war_junk", "xebec"],
     "sail": ["cog", "carrack", "galleon", "fluyt", "ship_of_the_line", "frigate"],
     "steam": ["ironclad", "steam_cruiser", "steam_transport"],
+    "mech": ["mechanized_infantry"],
+    "tank": ["main_battle_tank"],
+    "jet": ["fighter_squadron"],
+    "destroyer": ["destroyer"],
 }
 
 
@@ -162,13 +166,56 @@ def em_steam(a):
     a.poly([(70, 158), (180, 158), (176, 164), (74, 164)], INK)
 
 
+def em_mech(a):
+    a.poly([(52, 150), (92, 118), (176, 118), (206, 150), (206, 176), (52, 176)], P, INK, 1.5)
+    a.poly([(100, 118), (112, 100), (150, 100), (160, 118)], PD, INK, 1.2)
+    a.line([(150, 108), (206, 96)], P, 5)
+    a.poly([(104, 128), (136, 128), (136, 146), (104, 146)], GL)
+    for x in (80, 120, 160, 192):
+        a.circle(x, 182, 15, INK)
+        a.circle(x, 182, 9, PD)
+    a.line([(40, 196), (216, 196)], PD, 2)
+
+
+def em_tank(a):
+    a.poly([(52, 164), (204, 164), (216, 150), (44, 150)], PD, INK, 1.3)
+    a.ellipse(128, 184, 86, 18, PD, INK, 1.5)
+    for x in range(66, 200, 22):
+        a.circle(x, 184, 8, INK)
+    a.poly([(86, 150), (100, 122), (164, 122), (178, 150)], P, INK, 1.5)
+    a.poly([(110, 122), (116, 108), (150, 108), (156, 122)], P, INK, 1.2)
+    a.line([(152, 126), (232, 112)], P, 7)
+    a.line([(100, 108), (90, 84)], PD, 2)
+
+
+def em_jet(a):
+    a.poly([(128, 52), (140, 100), (206, 148), (206, 166), (146, 150), (142, 190), (160, 204), (160, 214), (128, 206), (96, 214), (96, 204), (114, 190), (110, 150), (50, 166), (50, 148), (116, 100)], P, INK, 1.5)
+    a.poly([(122, 76), (134, 76), (132, 104), (124, 104)], GL)
+    a.line([(128, 60), (128, 200)], PD, 2)
+    a.circle(76, 160, 5, BUR)
+    a.circle(180, 160, 5, BUR)
+
+
+def em_destroyer(a):
+    a.poly([(30, 156), (226, 150), (200, 186), (62, 186)], P, INK, 1.5)
+    a.poly([(96, 156), (104, 128), (150, 128), (160, 154)], PD, INK, 1.3)
+    a.poly([(116, 128), (122, 100), (142, 100), (146, 128)], P, INK, 1.2)
+    a.line([(132, 100), (132, 62)], PD, 3)
+    a.line([(118, 76), (148, 76)], PD, 2)
+    a.poly([(176, 152), (196, 152), (192, 140), (180, 140)], PD, INK, 1.1)
+    a.line([(186, 142), (216, 132)], P, 4)
+    a.poly([(60, 154), (84, 154), (80, 142), (64, 142)], PD, INK, 1.1)
+    a.line([(40, 198), (216, 198)], PD, 2)
+    a.line([(70, 206), (190, 206)], PD, 2)
+
+
 EMBLEMS = {"spear": em_spear, "heavy_foot": em_heavy, "musket": em_musket, "archer": em_archer, "light_cav": em_lightcav, "heavy_cav": em_heavycav,
-           "elephant": em_elephant, "artillery": em_artillery, "engineer": em_engineer, "galley": em_galley, "sail": em_sail, "steam": em_steam}
+           "elephant": em_elephant, "artillery": em_artillery, "engineer": em_engineer, "galley": em_galley, "sail": em_sail, "steam": em_steam, "mech": em_mech, "tank": em_tank, "jet": em_jet, "destroyer": em_destroyer}
 
 
 def render_all():
     for g, fn in EMBLEMS.items():
-        field = "burgundy" if g in ("heavy_cav", "artillery", "heavy_foot") else "navy"
+        field = "burgundy" if g in ("heavy_cav", "artillery", "heavy_foot", "tank") else "navy"
         img = badge(fn, field)
         save_png(img, OUT / f"unit_{g}.png")
     import json
