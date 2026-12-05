@@ -28,6 +28,10 @@ GROUPS = {
     "tank": ["main_battle_tank"],
     "jet": ["fighter_squadron"],
     "destroyer": ["destroyer"],
+    "heli": ["attack_helicopter"],
+    "missile": ["missile_battery"],
+    "sub": ["submarine"],
+    "carrier": ["aircraft_carrier"],
 }
 
 
@@ -209,8 +213,58 @@ def em_destroyer(a):
     a.line([(70, 206), (190, 206)], PD, 2)
 
 
+def em_heli(a):
+    a.ellipse(116, 150, 52, 26, P, INK, 1.5)
+    a.poly([(150, 142), (214, 128), (214, 142), (150, 162)], P, INK, 1.3)
+    a.poly([(206, 118), (218, 118), (218, 150), (206, 150)], PD, INK, 1.1)
+    a.line([(116, 124), (116, 108)], PD, 5)
+    a.line([(46, 104), (186, 104)], P, 5)
+    a.poly([(80, 142), (112, 142), (106, 158), (84, 158)], GL)
+    a.line([(70, 188), (166, 188)], PD, 4)
+    a.line([(88, 174), (84, 188)], PD, 3)
+    a.line([(150, 174), (154, 188)], PD, 3)
+    a.line([(52, 168), (30, 178)], P, 4)
+    a.poly([(60, 160), (78, 168), (74, 176)], BUR)
+
+
+def em_missile(a):
+    a.poly([(60, 196), (196, 196), (196, 184), (60, 184)], PD, INK, 1.3)
+    a.poly([(86, 184), (170, 184), (176, 170), (80, 170)], P, INK, 1.3)
+    a.line([(112, 170), (176, 74)], PD, 10)
+    a.poly([(176, 74), (166, 98), (190, 88)], P, INK, 1.2)
+    a.poly([(176, 74), (186, 62), (196, 66), (190, 88)], GL, INK, 1.2)
+    a.poly([(112, 170), (98, 168), (104, 154), (120, 158)], BUR)
+    smoke(a, 104, 176, 30, 16, P, 120, 5)
+    a.circle(100, 190, 5, INK)
+    a.circle(156, 190, 5, INK)
+
+
+def em_sub(a):
+    a.ellipse(128, 160, 92, 24, P, INK, 1.5)
+    a.poly([(108, 140), (116, 118), (146, 118), (152, 140)], PD, INK, 1.3)
+    a.line([(130, 118), (130, 84)], PD, 4)
+    a.line([(130, 88), (146, 88)], PD, 4)
+    a.poly([(38, 148), (24, 134), (30, 168), (40, 172)], PD)
+    a.circle(100, 160, 5, GL)
+    a.circle(128, 162, 5, GL)
+    a.circle(156, 160, 5, GL)
+    for y, x0 in ((200, 60), (210, 90)):
+        a.line([(x0, y), (x0 + 110, y)], PD, 2)
+
+
+def em_carrier(a):
+    a.poly([(24, 150), (232, 150), (212, 190), (54, 190)], PD, INK, 1.5)
+    a.poly([(20, 138), (236, 138), (232, 150), (24, 150)], P, INK, 1.4)
+    a.line([(36, 144), (220, 144)], PD, 2)
+    a.poly([(160, 138), (168, 106), (196, 106), (200, 138)], PD, INK, 1.3)
+    a.line([(182, 106), (182, 78)], PD, 3)
+    a.poly([(78, 138), (88, 124), (110, 124), (102, 138)], GL)
+    a.poly([(120, 138), (130, 126), (148, 126), (140, 138)], GL)
+    a.line([(40, 200), (216, 200)], PD, 2)
+
+
 EMBLEMS = {"spear": em_spear, "heavy_foot": em_heavy, "musket": em_musket, "archer": em_archer, "light_cav": em_lightcav, "heavy_cav": em_heavycav,
-           "elephant": em_elephant, "artillery": em_artillery, "engineer": em_engineer, "galley": em_galley, "sail": em_sail, "steam": em_steam, "mech": em_mech, "tank": em_tank, "jet": em_jet, "destroyer": em_destroyer}
+           "elephant": em_elephant, "artillery": em_artillery, "engineer": em_engineer, "galley": em_galley, "sail": em_sail, "steam": em_steam, "mech": em_mech, "tank": em_tank, "jet": em_jet, "destroyer": em_destroyer, "heli": em_heli, "missile": em_missile, "sub": em_sub, "carrier": em_carrier}
 
 
 def render_all():

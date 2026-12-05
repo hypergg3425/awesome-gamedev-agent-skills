@@ -10,6 +10,7 @@ TECHS = json.load(open(ROOT + '/data/technologies.json'))
 TECHS['techs'].update(json.load(open(ROOT + '/data/technologies_modern.json'))['techs'])
 UNITS.update(json.load(open(ROOT + '/data/units_modern.json')))
 BLD = json.load(open(ROOT + '/data/buildings.json'))
+BLD.update(json.load(open(ROOT + '/data/buildings_modern.json')))
 CULT = {'latin','germanic','slavic','hellenic','magyar_finnic','turkic','arabic','iranian','caucasian','indic','sinic','japonic','southeast_asian','african','native_american','latin_american','oceanian'}
 REL = {'catholic','orthodox','protestant','sunni','shia','jewish','buddhist','hindu','eastern_faiths','pagan','animist','tengri','shinto','secular'}
 PERS = {'aggressive','defensive','expansionist','diplomatic','economic','opportunistic','isolationist'}

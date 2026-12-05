@@ -78,6 +78,9 @@ static func adjust(s: Dictionary, p: Dictionary, pd: Dictionary, pm: Dictionary,
 		"manufacturing": r["production"] = float(r["production"]) * (1.0 + b)
 	if int(p["buildings"].get("factory", 0)) > 0:
 		r["coal_need"] = float(r.get("coal_need", 0.0)) + 0.6 * float(p["buildings"]["factory"])
+	var coal_use := float(pm.get("coal_use", 0.0))   # modern power / industry (+) and renewables / nuclear (-)
+	if coal_use != 0.0:
+		r["coal_need"] = maxf(0.0, float(r.get("coal_need", 0.0)) + coal_use)
 
 ## country totals (for the UI): population-weighted employment, urbanisation, industrial index
 static func country_stats(s: Dictionary, cid: String) -> Dictionary:

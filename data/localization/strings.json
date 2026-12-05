@@ -319,6 +319,78 @@
 "en": "Social",
 "tr": "Sosyal"
 },
+"BDESC_AIRPORT": {
+"en": "Air links for goods and officials. Gives national prestige and a small air-support edge to artillery-class units.",
+"tr": "Mal ve görevliler için hava bağlantısı. Ulusal itibar ve topçu sınıfı birimlere küçük bir hava desteği üstünlüğü sağlar."
+},
+"BDESC_AIR_BASE": {
+"en": "Runways, hangars and fuel stores: air-support bonus for artillery-class units and naval strike.",
+"tr": "Pistler, hangarlar ve yakıt depoları: topçu sınıfı birimlere hava desteği, donanmaya deniz taarruzu primi."
+},
+"BDESC_CONTAINER_PORT": {
+"en": "Cranes and rail sidings move standard containers. Huge trade, but costly to run.",
+"tr": "Vinçler ve demiryolu hatları standart konteynerleri taşır. Çok büyük ticaret hacmi, ancak işletmesi pahalıdır."
+},
+"BDESC_FINANCIAL_DISTRICT": {
+"en": "Banks, funds and an exchange floor in one quarter: large revenue and cheap credit, but inequality breeds resentment.",
+"tr": "Bankalar, fonlar ve borsa tek bir mahallede: yüksek gelir ve ucuz kredi; ancak eşitsizlik hoşnutsuzluk doğurur."
+},
+"BDESC_HIGHWAY": {
+"en": "Paved arterial roads cut transport times and lift trade and taxes.",
+"tr": "Asfalt ana yollar taşıma sürelerini kısaltır; ticareti ve vergiyi artırır."
+},
+"BDESC_INDUSTRIAL_PARK": {
+"en": "Automated, planned production zones: the largest output boost, with heavy coal demand and pollution.",
+"tr": "Otomatikleştirilmiş, planlı üretim bölgeleri: en büyük üretim artışı; yoğun kömür talebi ve kirlilik getirir."
+},
+"BDESC_INTERNET_EXCHANGE": {
+"en": "Backbone traffic and data centres feed research and commerce, and sharpen both spying and counter-espionage.",
+"tr": "Omurga trafiği ve veri merkezleri araştırmayı ve ticareti besler; casusluğu ve karşı casusluğu keskinleştirir."
+},
+"BDESC_MECHANISED_BASE": {
+"en": "Motor pools and workshops for armoured and motorised units: faster cavalry-class units and quicker recruiting.",
+"tr": "Zırhlı ve motorlu birimler için garaj ve atölyeler: süvari sınıfı birimler daha hızlı, devşirme daha çabuk."
+},
+"BDESC_MISSILE_DEFENSE": {
+"en": "Radars and interceptors strengthen defence everywhere and blunt sieges. Very costly to maintain.",
+"tr": "Radarlar ve önleyiciler her yerde savunmayı güçlendirir ve kuşatmaları zayıflatır. Bakımı çok pahalıdır."
+},
+"BDESC_MODERN_HOSPITAL": {
+"en": "Clinics, laboratories and vaccination programmes: lasting health and population gains.",
+"tr": "Klinikler, laboratuvarlar ve aşı programları: kalıcı sağlık ve nüfus kazanımları."
+},
+"BDESC_NUCLEAR_PLANT": {
+"en": "Enormous output without burning coal (displaces coal use in the province) and attracts engineers; public fear lowers local order.",
+"tr": "Kömür yakmadan çok büyük üretim sağlar (eyalette kömür kullanımını azaltır) ve mühendisleri çeker; halkın korkusu yerel düzeni bozar."
+},
+"BDESC_OIL_REFINERY": {
+"en": "Refined fuel is booked as coal stock. Smoke and spills hold back population growth.",
+"tr": "Rafine yakıt kömür stokuna yazılır. Duman ve sızıntılar nüfus artışını yavaşlatır."
+},
+"BDESC_POWER_PLANT": {
+"en": "Central steam turbines power the industrial districts. Burns coal every turn and fouls the air.",
+"tr": "Merkezi buhar türbinleri sanayi bölgelerine enerji sağlar. Her tur kömür yakar ve havayı kirletir."
+},
+"BDESC_RENEWABLE_PARK": {
+"en": "Clean generation that displaces coal burned in the province and improves local order.",
+"tr": "Eyalette yakılan kömürün yerini alan temiz enerji üretimi; yerel düzeni iyileştirir."
+},
+"BDESC_RESEARCH_LAB": {
+"en": "Organised scientific research on top of a university.",
+"tr": "Üniversitenin üzerine kurulmuş örgütlü bilimsel araştırma."
+},
+"BDESC_TECH_PARK": {
+"en": "Start-ups and laboratories side by side: research, output and taxes all grow.",
+"tr": "Girişimler ve laboratuvarlar yan yana: araştırma, üretim ve vergi birlikte artar."
+},
+"BDESC_TELECOM_HUB": {
+"en": "Switching centres and cable links speed up administration, research and signals intelligence.",
+"tr": "Santral merkezleri ve kablo bağlantıları idareyi, araştırmayı ve sinyal istihbaratını hızlandırır."
+},
+"BDESC_UNIVERSITY_CAMPUS": {
+"en": "Mass higher education: research, literacy and national prestige.",
+"tr": "Kitlesel yükseköğretim: araştırma, okuryazarlık ve ulusal itibar."
+},
 "BRANCH_ADMINISTRATION": {
 "en": "Administration",
 "tr": "İdarî"
@@ -3807,6 +3879,10 @@
 "en": "Clergy",
 "tr": "Din adamı payı"
 },
+"MOD_COAL_USE": {
+"en": "Coal burned per turn",
+"tr": "Tur başına yakılan kömür"
+},
 "MOD_CONVOY": {
 "en": "Convoy protection",
 "tr": "Konvoy koruması"
@@ -3930,6 +4006,10 @@
 "MOD_MANPOWER_RECOVERY": {
 "en": "Manpower recovery",
 "tr": "İnsan gücü toparlanması"
+},
+"MOD_MAT_COAL": {
+"en": "Fuel output (as coal)",
+"tr": "Yakıt üretimi (kömür olarak)"
 },
 "MOD_MERCENARY_COST": {
 "en": "Mercenary cost",

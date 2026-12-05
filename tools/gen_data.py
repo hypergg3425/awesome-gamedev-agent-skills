@@ -161,7 +161,11 @@ UP = {'spearmen': 'pikemen', 'pikemen': 'musketeers', 'musketeers': 'line_infant
       'knights': 'gendarmes', 'gendarmes': 'cuirassiers',
       'bombards': 'cannons', 'cannons': 'field_guns', 'field_guns': 'rifled_artillery', 'sappers': 'field_engineers',
       'cog': 'fluyt', 'carrack': 'galleon', 'galleon': 'ship_of_the_line', 'ship_of_the_line': 'ironclad', 'frigate': 'steam_cruiser',
-      'fluyt': 'steam_transport'}
+      'fluyt': 'steam_transport',
+      # modern chains: targets live in data/units_modern.json (tools/gen_modern_content.py); each is gated by its own tech/year
+      'riflemen': 'mechanized_infantry', 'cuirassiers': 'main_battle_tank', 'mounted_rifles': 'attack_helicopter',
+      'rifled_artillery': 'missile_battery', 'horse_artillery': 'fighter_squadron', 'rocket_corps': 'fighter_squadron',
+      'ironclad': 'destroyer', 'steam_cruiser': 'aircraft_carrier'}
 for _u, _t in UP.items():
     U[_u]['upgrades_to'] = _t
 dump('units.json', U)
@@ -411,7 +415,7 @@ bld('market', 'economic', 'Market', 'Pazar', dict(gold=45, wood=5, stone=3), 3, 
 bld('workshop', 'economic', 'Workshop', 'Atölye', dict(gold=55, wood=6, stone=4), 3, 0.7, 3, {'prod_mult': 0.15, 'artisan_share': 0.01, 'tax_mult': 0.05})
 bld('mine', 'economic', 'Mine', 'Maden', dict(gold=60, wood=8, stone=4), 4, 0.8, 3, {'mine_mult': 0.35}, {'terrain': ['hills', 'mountains', 'plains', 'desert', 'steppe', 'forest']})
 bld('sawmill', 'economic', 'Lumber Camp', 'Kereste Ocağı', dict(gold=30, wood=2), 2, 0.3, 3, {'wood_mult': 0.30}, {'terrain': ['forest', 'jungle', 'hills', 'mountains', 'marsh']})
-bld('port', 'economic', 'Port', 'Liman', dict(gold=70, wood=10, stone=5), 4, 0.8, 3, {'trade_power': 1.5, 'naval_transport': 0.03, 'tax_mult': 0.05}, {'coastal': True})
+bld('port', 'economic', 'Port', 'Liman', dict(gold=70, wood=10, stone=5), 4, 0.8, 3, {'trade_power': 1.5, 'naval_transport': 0.03, 'tax_mult': 0.05, 'naval_slots': 1.5}, {'coastal': True})
 bld('trading_center', 'economic', 'Trading Center', 'Ticaret Merkezi', dict(gold=120, wood=8, stone=8), 5, 1.4, 2, {'trade_power': 3.0, 'merchant_share': 0.02}, {'building': ['market', 1], 'min_dev': 3})
 bld('barracks', 'military', 'Barracks', 'Kışla', dict(gold=50, wood=6, stone=4), 3, 0.6, 3, {'manpower_mult': 0.20, 'recruit_speed': 0.1})
 bld('fort', 'military', 'Fort', 'Kale', dict(gold=80, stone=14), 4, 1.0, 4, {'fort_level': 1})
@@ -436,7 +440,7 @@ bld('stock_exchange', 'economic', 'Stock Exchange', 'Borsa', dict(gold=220, ston
 bld('factory', 'economic', 'Factory', 'Fabrika', dict(gold=150, iron=6, stone=6, wood=6), 5, 2.0, 3, {'prod_mult': 0.35, 'artisan_share': 0.02, 'stability_local': -1}, {'tech': ['industry', 3], 'building': ['workshop', 2], 'min_dev': 4, 'year': 1760})
 bld('post_office', 'administrative', 'Post Office', 'Posta İdaresi', dict(gold=70, wood=4, stone=4), 3, 0.6, 2, {'admin_cap': 0.6, 'trade_power': 0.3, 'spy_net': 0.03}, {'tech': ['printing', 2], 'min_dev': 2.5, 'year': 1450})
 bld('intelligence_office', 'administrative', 'Intelligence Office', 'İstihbarat Dairesi', dict(gold=100, stone=6), 4, 1.5, 2, {'spy_net': 0.08, 'counter_intel': 0.08}, {'tech': ['bureaucracy', 2], 'min_dev': 3})
-bld('shipyard', 'military', 'Shipyard', 'Tersane', dict(gold=90, wood=14, iron=2), 4, 1.0, 2, {'naval_transport': 0.06, 'recruit_speed': 0.1, 'recruit_cost': -0.03}, {'tech': ['naval_warfare', 1], 'coastal': True, 'building': ['port', 1], 'year': 1200})
+bld('shipyard', 'military', 'Shipyard', 'Tersane', dict(gold=90, wood=14, iron=2), 4, 1.0, 2, {'naval_transport': 0.06, 'recruit_speed': 0.1, 'recruit_cost': -0.03, 'naval_slots': 2.0}, {'tech': ['naval_warfare', 1], 'coastal': True, 'building': ['port', 1], 'year': 1200})
 bld('gendarmerie', 'administrative', 'Gendarmerie', 'Jandarma', dict(gold=90, stone=6, iron=2), 4, 1.3, 2, {'stability_local': 2, 'counter_intel': 0.06, 'coup_guard': 0.10}, {'tech': ['public_admin', 3], 'min_dev': 3, 'year': 1790})
 dump('buildings.json', B)
 

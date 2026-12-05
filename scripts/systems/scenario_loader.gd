@@ -490,6 +490,8 @@ static func _auto_buildings(s: Dictionary, cid: String, pid: String) -> void:
 	keys.sort()
 	while b.size() > slots:
 		b.erase(keys.pop_back())
+	if not native:
+		ModernBuildings.auto_place(s, cid, pid, b, slots)
 	p["buildings"] = b
 
 static func _make_armies(s: Dictionary, cid: String, cd: Dictionary) -> void:
