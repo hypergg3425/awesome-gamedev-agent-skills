@@ -10,6 +10,12 @@ extends RefCounted
 const FILE_DIR := "res://data/scenarios/objectives/"
 const DEFAULT_REWARD_PRESTIGE := 20.0
 
+## Every objective type condition() understands (tools/validate_content.py keeps the same list).
+const TYPES := ["own_provinces", "own_all", "provinces_count", "tech_avg", "treasury", "survive_until", "alliance_with", "vassalize", "destroy",
+	"capital_of", "wars_won", "income", "income_rank", "tech_rank", "army_rank", "population_rank", "control_provinces", "province_development",
+	"development_gain", "stability_at_least", "prestige_at_least", "no_war_for_turns", "trade_deals_count", "alliances_count", "vassals_count",
+	"population_at_least", "join_alliance_bloc", "reduce_debt", "build_building_count", "culture_unity", "army_size", "navy_size"]
+
 ## Types whose value is a rank among the major powers (smaller is better).
 const RANK_TYPES := {"income_rank": "income", "tech_rank": "tech", "army_rank": "army", "population_rank": "pop"}
 
@@ -306,13 +312,13 @@ static func tick(s: Dictionary, cid: String, ob: Dictionary, ctx: Dictionary = {
 		return
 	ob["streak"] = int(ob.get("streak", 0)) + 1 if condition(s, cid, ob, ctx) else 0
 
-## {value, target, kind} for the progress bar; kind picks the number format: int | float | pct | rank | turn | flag.
+## {value, target, kind} for the progress bar; kind picks the number format: int | float | pct | rank | turn | streak | flag.
 static func progress(s: Dictionary, cid: String, ob: Dictionary, ctx: Dictionary = {}) -> Dictionary:
 	var c: Dictionary = s["countries"][cid]
 	var t := str(ob.get("type", ""))
 	var hold := hold_of(ob)
 	if hold > 0:
-		return {"value": float(mini(int(ob.get("streak", 0)), hold)), "target": float(hold), "kind": "turn"}
+		return {"value": float(mini(int(ob.get("streak", 0)), hold)), "target": float(hold), "kind": "streak"}
 	if RANK_TYPES.has(t):
 		var goal := int(ob.get("rank", 1))
 		var now := rank_of(s, cid, RANK_TYPES[t], ctx)

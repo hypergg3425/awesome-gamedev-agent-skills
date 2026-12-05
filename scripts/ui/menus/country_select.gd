@@ -187,6 +187,8 @@ func choose(cid: String) -> void:
 	if not c.get("traditions", []).is_empty():
 		for t in c["traditions"]:
 			info.add_child(UI.label("• " + Loc.tx(t), "Tiny", -1, true))
+	ObjectivesSystem.adopt(state, MapUpgrade.prepare(def), cid)
+	GoalCards.add_preview(info, state, cid)
 	var nb := Sheet.card(info)
 	nb.add_child(UI.label(Loc.t("CS_NEIGHBOURS"), "Sub"))
 	var names: Array = []

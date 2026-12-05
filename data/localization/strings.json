@@ -791,6 +791,14 @@
 "en": "Difficulty",
 "tr": "Zorluk"
 },
+"CS_GOALS": {
+"en": "Goals of this country",
+"tr": "Bu ülkenin hedefleri"
+},
+"CS_GOALS_MORE": {
+"en": "+{n} more goals in the campaign",
+"tr": "Kampanyada {n} hedef daha"
+},
 "CS_HOTSEAT": {
 "en": "Hot-seat players",
 "tr": "Aynı cihazdaki oyuncular"
@@ -4543,17 +4551,81 @@
 "en": "By turn {n}",
 "tr": "{n}. tura kadar"
 },
+"OBJ_DONE_TURN": {
+"en": "Completed on turn {n}",
+"tr": "{n}. turda tamamlandı"
+},
+"OBJ_FAILED": {
+"en": "Deadline missed",
+"tr": "Süre doldu"
+},
+"OBJ_FLAG_NO": {
+"en": "Not yet",
+"tr": "Henüz değil"
+},
+"OBJ_FLAG_YES": {
+"en": "Achieved",
+"tr": "Başarıldı"
+},
 "OBJ_INTRO": {
 "en": "Scenario objectives grant score and prestige. Some lead to victory.",
 "tr": "Senaryo hedefleri puan ve prestij kazandırır. Bazıları zafere götürür."
+},
+"OBJ_KIND_CHALLENGE": {
+"en": "Challenge",
+"tr": "Meydan okuma"
+},
+"OBJ_KIND_HISTORICAL": {
+"en": "Historical aim",
+"tr": "Tarihî hedef"
+},
+"OBJ_NONE_FOR_YOU": {
+"en": "No goals are defined for your country in this scenario.",
+"tr": "Bu senaryoda ülkeniz için tanımlı bir hedef yok."
+},
+"OBJ_RANK": {
+"en": "Rank #{now}, goal: top {goal}",
+"tr": "Sıra #{now}, hedef: ilk {goal}"
+},
+"OBJ_REWARD": {
+"en": "Reward: {r}",
+"tr": "Ödül: {r}"
+},
+"OBJ_R_GOLD": {
+"en": "+{n} gold",
+"tr": "+{n} altın"
+},
+"OBJ_R_LEG": {
+"en": "+{n} legitimacy",
+"tr": "+{n} meşruiyet"
+},
+"OBJ_R_MOD": {
+"en": "temporary bonus",
+"tr": "geçici bonus"
+},
+"OBJ_R_PRESTIGE": {
+"en": "+{n} prestige",
+"tr": "+{n} prestij"
 },
 "OBJ_SCORE": {
 "en": "{n} points",
 "tr": "{n} puan"
 },
+"OBJ_STREAK": {
+"en": "{a} / {b} turns",
+"tr": "{a} / {b} tur"
+},
+"OBJ_TURN_FMT": {
+"en": "Turn {a} / {b}",
+"tr": "Tur {a} / {b}"
+},
 "OBJ_VICTORY": {
 "en": "Victory objective",
 "tr": "Zafer hedefi"
+},
+"OBJ_YOUR_GOALS": {
+"en": "Your goals",
+"tr": "Hedefleriniz"
 },
 "PANEL_COUNTRY": {
 "en": "Country",

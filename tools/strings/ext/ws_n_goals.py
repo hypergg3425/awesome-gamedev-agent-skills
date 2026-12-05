@@ -1,0 +1,21 @@
+# -*- coding: utf-8 -*-
+ENTRIES = [
+("OBJ_YOUR_GOALS", "Your goals", "Hedefleriniz"),
+("OBJ_NONE_FOR_YOU", "No goals are defined for your country in this scenario.", "Bu senaryoda ülkeniz için tanımlı bir hedef yok."),
+("OBJ_KIND_HISTORICAL", "Historical aim", "Tarihî hedef"),
+("OBJ_KIND_CHALLENGE", "Challenge", "Meydan okuma"),
+("OBJ_DONE_TURN", "Completed on turn {n}", "{n}. turda tamamlandı"),
+("OBJ_FAILED", "Deadline missed", "Süre doldu"),
+("OBJ_RANK", "Rank #{now}, goal: top {goal}", "Sıra #{now}, hedef: ilk {goal}"),
+("OBJ_STREAK", "{a} / {b} turns", "{a} / {b} tur"),
+("OBJ_TURN_FMT", "Turn {a} / {b}", "Tur {a} / {b}"),
+("OBJ_FLAG_YES", "Achieved", "Başarıldı"),
+("OBJ_FLAG_NO", "Not yet", "Henüz değil"),
+("OBJ_REWARD", "Reward: {r}", "Ödül: {r}"),
+("OBJ_R_PRESTIGE", "+{n} prestige", "+{n} prestij"),
+("OBJ_R_GOLD", "+{n} gold", "+{n} altın"),
+("OBJ_R_LEG", "+{n} legitimacy", "+{n} meşruiyet"),
+("OBJ_R_MOD", "temporary bonus", "geçici bonus"),
+("CS_GOALS", "Goals of this country", "Bu ülkenin hedefleri"),
+("CS_GOALS_MORE", "+{n} more goals in the campaign", "Kampanyada {n} hedef daha"),
+]
