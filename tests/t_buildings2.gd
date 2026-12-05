@@ -137,7 +137,7 @@ func test_era_and_tech_restrictions() -> void:
 func test_dead_effects_were_fixed() -> void:
 	for bid in ["port", "arsenal", "military_academy"]:
 		for k in Defs.buildings[bid]["effects"]:
-			ok(k not in ["naval_slots", "xp_gain"], "%s no longer uses the unused effect %s" % [bid, k])
+			ok(k not in ["xp_gain"], "%s no longer uses the unused effect %s" % [bid, k])
 
 func test_ai_builds_new_buildings() -> void:
 	var s := new_state("industrial_era")

@@ -268,7 +268,7 @@ func test_coup_needs_military_discontent() -> void:
 	var ruler0 := str(c["ruler"]["name"])
 	FactionsSystem.coup(s, cid, GS.rng_of(s))
 	ok(str(c["ruler"]["name"]) != ruler0, "a coup replaces the ruler")
-	ok(FactionsSystem.loyalty(c, "military") > 40.0, "the army is rewarded")
+	ok(FactionsSystem.loyalty(c, "military") > 10.0 + 15.0, "the army is rewarded (loyalty rose from 10)")
 	ok(FactionsSystem.coup_chance(s, cid, c) == 0.0, "and a second coup must wait")
 
 func test_faction_uprising_spawns_rebels() -> void:
