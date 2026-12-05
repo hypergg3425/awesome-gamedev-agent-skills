@@ -17,11 +17,77 @@ CONDS = set('stability_below stability_above legitimacy_below legitimacy_above t
 PCONDS = set('unrest_above unrest_below pop_above pop_below terrain_is coastal culture_is religion_is religion_differs has_building dev_below dev_above devastation_above occupied'.split())
 EFFECTS = set('gold manpower stability legitimacy prestige admin inflation debt stock set_flag clear_flag temp_mod class_sat pop_pct province_unrest province_pop_pct province_devastation province_dev add_building destroy_building ruler_skill kill_ruler spawn_rebels relation research_points add_claim trigger_event disband_pct add_regiments change_religion_province war_exhaustion reform_cost_free faction_loyalty corruption transfer_province create_vassal vassalize spawn_general spawn_army spawn_fleet ruler_health add_royal heir_skill ci_level spy_network eco_phase force_government civil_war alliance add_core set_opinion_all'.split())
 CATS = {'political','succession','economic','food','diplomatic','religious','military','uprising','disaster','tech','historical'}
-OBJ = {'own_provinces','own_all','provinces_count','tech_avg','treasury','survive_until','alliance_with','vassalize','destroy','capital_of','wars_won','income'}
+OBJ = {'own_provinces','own_all','provinces_count','tech_avg','treasury','survive_until','alliance_with','vassalize','destroy','capital_of','wars_won','income',
+       'income_rank','tech_rank','army_rank','population_rank','control_provinces','province_development','development_gain','stability_at_least','prestige_at_least',
+       'no_war_for_turns','trade_deals_count','alliances_count','vassals_count','population_at_least','join_alliance_bloc','reduce_debt','build_building_count',
+       'culture_unity','army_size','navy_size'}
+OBJ_PROV = {'own_provinces','own_all','control_provinces'}   # types carrying a "provinces" pattern list
+OBJ_TARGET = {'alliance_with','vassalize','destroy'}
+OBJ_NUM = {'income_rank':'rank','tech_rank':'rank','army_rank':'rank','population_rank':'rank','provinces_count':'count','own_provinces':'count','control_provinces':'count',
+           'tech_avg':'level','treasury':'amount','survive_until':'turn','wars_won':'count','income':'amount','province_development':'level','development_gain':'amount',
+           'stability_at_least':'amount','prestige_at_least':'amount','no_war_for_turns':'turns','trade_deals_count':'count','alliances_count':'count','vassals_count':'count',
+           'population_at_least':'amount','join_alliance_bloc':'share','reduce_debt':'amount','build_building_count':'count','culture_unity':'share','army_size':'count','navy_size':'count'}
+REWARD_KEYS = {'prestige','gold','legitimacy','temp_mod'}
+OBJ_KINDS = {'historical','challenge'}
 errs = []
 def E(f, m): errs.append(f'{os.path.basename(f)}: {m}')
 def loc(f, v, ctx):
     if not isinstance(v, dict) or not v.get('en') or not v.get('tr'): E(f, f'{ctx}: needs en+tr')
+
+def objective(f, o, cs, d, ctx):
+    """One objective entry (scenario-level or from data/scenarios/objectives): type, params, text, deadline, reward."""
+    t = o.get('type')
+    if t not in OBJ: E(f, f'{ctx}: objective type {t}'); return
+    if not o.get('id'): E(f, f'{ctx}: objective needs id')
+    loc(f, o.get('name'), ctx + ' name'); loc(f, o.get('desc'), ctx + ' desc')
+    if t in OBJ_PROV:
+        pats = o.get('provinces')
+        if not pats or not isinstance(pats, list): E(f, f'{ctx}: provinces list required')
+        else:
+            for pat in pats:
+                if not any(fnmatch.fnmatchcase(p, pat) for p in PIDS): E(f, f'{ctx}: province pattern matches nothing: {pat}')
+    if t == 'capital_of' and o.get('province') not in PIDS: E(f, f'{ctx}: unknown province {o.get("province")}')
+    if t in OBJ_TARGET and o.get('target') not in cs: E(f, f'{ctx}: unknown target country {o.get("target")}')
+    if t == 'build_building_count':
+        if o.get('building') is not None and o['building'] not in BLD: E(f, f'{ctx}: unknown building {o.get("building")}')
+        if o.get('category') is not None and o['category'] not in {b.get('category') for b in BLD.values()}: E(f, f'{ctx}: unknown building category {o.get("category")}')
+        if not o.get('building') and not o.get('category'): E(f, f'{ctx}: building or category required')
+    key = OBJ_NUM.get(t)
+    if key and not isinstance(o.get(key), (int, float)): E(f, f'{ctx}: numeric "{key}" required for {t}')
+    if key and isinstance(o.get(key), (int, float)) and o[key] <= 0 and t not in ('reduce_debt',): E(f, f'{ctx}: "{key}" must be positive')
+    if 'by_turn' in o and not (isinstance(o['by_turn'], int) and 0 <= o['by_turn'] <= d.get('turn_limit', 9999)): E(f, f'{ctx}: by_turn outside the campaign')
+    if 'hold' in o and not (isinstance(o['hold'], int) and o['hold'] > 0): E(f, f'{ctx}: hold must be a positive integer')
+    if 'kind' in o and o['kind'] not in OBJ_KINDS: E(f, f'{ctx}: kind must be historical or challenge')
+    if not isinstance(o.get('score', 100), (int, float)): E(f, f'{ctx}: score must be a number')
+    r = o.get('reward', {})
+    for k in r:
+        if k not in REWARD_KEYS: E(f, f'{ctx}: reward key {k}')
+    if 'temp_mod' in r and not (isinstance(r['temp_mod'].get('mods'), dict) and isinstance(r['temp_mod'].get('turns'), int)): E(f, f'{ctx}: reward temp_mod needs mods and turns')
+
+def objective_file(f):
+    """data/scenarios/objectives/<scenario>.json: {"TAG": [objective, ...], "*": [global], "_replace_global": bool}."""
+    sid = os.path.basename(f)[:-5]
+    sf = os.path.join(ROOT, 'data', 'scenarios', sid + '.json')
+    if not os.path.exists(sf): E(f, 'no scenario ' + sid); return
+    d = json.load(open(sf)); cs = d.get('countries', {}); data = json.load(open(f))
+    ids = set(); n = 0; sigs = {}
+    for tag, lst in data.items():
+        if tag.startswith('_'): continue
+        if tag != '*' and tag not in cs: E(f, f'unknown country {tag}'); continue
+        if not isinstance(lst, list): E(f, f'{tag}: list expected'); continue
+        if tag != '*' and not (3 <= len(lst) <= 6): E(f, f'{tag}: needs 3-6 objectives, has {len(lst)}')
+        for o in lst:
+            oid = o.get('id', '?')
+            if oid in ids: E(f, f'duplicate objective id {oid}')
+            ids.add(oid); n += 1
+            objective(f, o, cs, d, f'{tag}/{oid}')
+        sig = json.dumps([{k: v for k, v in o.items() if k not in ('id', 'name', 'desc', 'reward', 'score', 'kind')} for o in lst], sort_keys=True)
+        if tag != '*' and sig in sigs: E(f, f'{tag} and {sigs[sig]} have identical objective lists')
+        sigs[sig] = tag
+    if sid == 'modern_world':
+        missing = [c for c in cs if c not in data]
+        if missing: E(f, f'countries without objectives: {missing}')
+    print(f'objectives/{sid}.json: {len([k for k in data if not k.startswith("_")])} entries, {n} objectives')
 
 def scen(f):
     d = json.load(open(f))
@@ -98,8 +164,7 @@ def scen(f):
         for x in w.get('attackers', []) + w.get('defenders', []):
             if x not in cs: E(f, f'war: unknown {x}')
     for o in d.get('objectives', []):
-        if o.get('type') not in OBJ: E(f, f'objective type {o.get("type")}')
-        loc(f, o.get('name'), 'objective name')
+        objective(f, o, cs, d, o.get('id', '?'))
     if d.get('default_player') not in cs: E(f, 'default_player not a country')
     print(f'{os.path.basename(f)}: countries={len(cs)} owned={len(owner)}/{len(PIDS)}')
 
@@ -130,9 +195,9 @@ def events(f):
                 if ef.get('type') not in EFFECTS: E(f, f'{i}: effect {ef.get("type")}')
     print(f'{os.path.basename(f)}: {len(arr)} events')
 
-files = sys.argv[1:] or glob.glob(ROOT + '/data/scenarios/*.json') + glob.glob(ROOT + '/data/events/*.json')
+files = sys.argv[1:] or glob.glob(ROOT + '/data/scenarios/*.json') + glob.glob(ROOT + '/data/scenarios/objectives/*.json') + glob.glob(ROOT + '/data/events/*.json')
 for f in files:
-    (scen if '/scenarios/' in f else events)(f)
+    (objective_file if '/scenarios/objectives/' in f else scen if '/scenarios/' in f else events)(f)
 for e in errs: print('ERROR', e)
 print('OK' if not errs else f'{len(errs)} errors')
 sys.exit(1 if errs else 0)

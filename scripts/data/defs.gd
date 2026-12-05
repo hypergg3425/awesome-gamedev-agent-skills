@@ -114,6 +114,7 @@ func load_all() -> void:
 	gov_transitions = _read_dict("res://data/government_transitions.json")
 	_load_dir_json("res://data/events", events, true)
 	_load_dir_json("res://data/scenarios", scenarios, false)
+	load_errors.append_array(ObjectivesSystem.merge_files(scenarios))   # data/scenarios/objectives/<id>.json (per-country goals)
 	scan_user_map_sets()
 	loaded = true
 

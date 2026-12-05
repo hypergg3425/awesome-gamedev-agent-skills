@@ -74,6 +74,7 @@ func new_game(scenario_id: String, player: String, difficulty: String = "normal"
 		for p in hotseat:
 			state["countries"][p]["is_player"] = true
 		state["player"] = hotseat[0]
+		ObjectivesSystem.adopt_for_players(state)
 	for p in state["players"]:
 		state["countries"][p]["stats"]["start_provinces"] = GS.owned(state, p).size()
 	# first budget snapshot so the UI has numbers on turn zero
