@@ -80,3 +80,14 @@ No UI interaction tests; no automated layout assertions; naval, siege and battle
 * ~~**Gameplay depth gaps:** multi-hop amphibious transport, unused military modifier keys~~ **Fixed** (docs/MILITARY_V2.md, `t_polish`). Still open: 4th new scenario (1914).
 * ~~**Custom map import** stub~~ **Implemented** (docs/MAP_IMPORT.md, `t_mapimport`).
 * **Fourth-order checks not run:** CI YAML never executed on GitHub Actions (it was linted with a YAML parser and extended with validator and Xvfb UI jobs); ads/UMP flows.
+
+
+## 11. State after v2.1 (2026-12-05) — what is still open
+* **Real devices:** untested (no device/emulator). Banner, UMP, touch feel, frame rate, battery, memory on phones unknown.
+* **Performance:** extended-map turn time ≈0.55–0.75 s on a loaded desktop (goal <0.6 s met only when the machine is quiet); modern_world ≈1.2–1.7 s/turn and july_crisis_1914 ≈1.3 s/turn (many micro-states); phone estimate worst turns 2.6–5 s — not shown to be <2 s.
+* **UI:** `ui_layout_check touch=1` sweep not at zero (tutorial card vs target on 640-dp screens; End turn vs province panel on 800x360); `ui_regress` not proven; `ui_interaction` not re-run after the tap-selection change.
+* **Names/history:** machine-audited against Natural Earth only; historical names not checked against atlases; Turkish differences vs NE reviewed by reading; scenario rulers/events from general knowledge, flagged approximate (no web verification possible).
+* **Flags:** 457 of the entries use generic banners for obscure polities; eagles and the Persian lion-and-sun render roughly; Gulf/Yemen/Ethiopia flags are low-confidence.
+* **Art:** building and unit-class icons not redone; portraits are procedural placeholders.
+* **Modern mode:** objectives are global (no per-country filter), no upgrade chain into modern units, no modern buildings; leaders from knowledge of early 2026, not verified online.
+* **Play Store:** placeholder package id, no upload key, no listing/privacy URL, policies not re-verified; CI YAML never run on GitHub; AdMob never shown on a device.

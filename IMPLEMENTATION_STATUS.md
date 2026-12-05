@@ -1,3 +1,7 @@
+# Implementation status (v2.1, 2026-12-05)
+
+**v2.1 changes since v2.0:** extended map refined to 1452 provinces with audited names (docs/NAMES_AUDIT.md); real historical/modern flags for all scenario countries (2 flag specs, docs/FLAGS.md); two more scenarios (modern_world 2026, july_crisis_1914) → 12 scenarios; unit illustrations, portraits, loading screens, store assets; multi-hop amphibious transport, six more modifier keys, custom GeoJSON map import (docs/MAP_IMPORT.md); editor gesture layer; ~30 % faster turns; tap selection (first tap your unit, second tap the land). Still **not** verified on a device. See VERSION_2_AUDIT.md §10 for the open list.
+
 # Implementation status (v2.0 integration, 2026-11-28)
 
 Legend: ✅ implemented + automated tests · 🟢 implemented, verified by headless/Xvfb screenshots or UI tests only · 🟡 implemented but simplified/partial · ❓ cannot be verified here (needs a real device) · ⛔ not done
