@@ -223,6 +223,7 @@ func fit(width: float, wide_inline: bool) -> void:
 	order.append_array(_inline_secondary)
 	order.append_array(_hide_order)
 	order.append(refs["date_block"])
+	order.append(refs["name"])   # very narrow phones: the flag alone identifies the country
 	var avail := width - 24.0
 	for c in order:
 		if box.get_combined_minimum_size().x <= avail:

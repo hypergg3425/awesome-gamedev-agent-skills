@@ -97,5 +97,7 @@ static func compute(vs: Vector2, ins: Dictionary, banner: float, tool_count: int
 			move.size.x = maxf(280.0, end.position.x - MARGIN - move.position.x)
 	if move.end.x > end.position.x - MARGIN and move.end.y > end.position.y:
 		move.size.x = maxf(240.0, end.position.x - MARGIN - move.position.x)
+	if province.intersects(end):   # tiny landscape phones: the province panel yields to the End-turn button
+		province.size.y = maxf(60.0, end.position.y - MARGIN - province.position.y)
 	return {"avail": a, "hud": hud, "toolbar": toolbar, "toolbar_vertical": vertical, "end": end, "province": province, "sheet": sheet,
 		"sheet_hides_province": hides, "modes": modes, "mode_cols": mode_cols, "legend": legend, "toast": toast, "move": move, "tb": btn, "tool_rows": rows, "compact": compact, "province_open": province_open}
