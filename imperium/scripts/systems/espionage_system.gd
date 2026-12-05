@@ -376,6 +376,23 @@ static func refine_strength(s: Dictionary, observer: String, target: String, pub
 	return lerpf(public_view, float(seen["est"]), clampf(acc * 1.3, 0.0, 1.0))
 
 ## --- per-turn processing ------------------------------------------------------------------------------------------------
+## Countries (in alive order) that run a network inside `cid`; indexed once per turn so the detection pass is not quadratic in the number of countries.
+static func _watchers(s: Dictionary, cid: String) -> Array:
+	var cache: Dictionary = s["_c"].get("esp_watch", {})
+	if int(s["_c"].get("esp_watch_turn", -1)) != int(s["turn"]):
+		cache = {}
+		for oid in GS.alive_countries(s):
+			var oe := st(s, oid)
+			if oe.is_empty():
+				continue
+			for tid in oe["net"]:
+				if not cache.has(tid):
+					cache[tid] = []
+				(cache[tid] as Array).append(oid)
+		s["_c"]["esp_watch"] = cache
+		s["_c"]["esp_watch_turn"] = s["turn"]
+	return cache.get(cid, [])
+
 static func process_turn(s: Dictionary, cid: String) -> void:
 	var c: Dictionary = s["countries"][cid]
 	var e := st(s, cid)
@@ -388,9 +405,7 @@ static func process_turn(s: Dictionary, cid: String) -> void:
 	# detection: every foreign network inside this country may be uncovered
 	var my_ci := ci_strength(s, cid)
 	var rng := GS.rng_of(s)
-	for oid in GS.alive_countries(s):
-		if oid == cid:
-			continue
+	for oid in _watchers(s, cid):
 		var oe := st(s, oid)
 		if oe.is_empty() or not oe["net"].has(cid):
 			continue
@@ -459,9 +474,12 @@ static func ai_turn(s: Dictionary, cid: String, personality: String, rng: GameRn
 	if float(style["spy"]) < 0.3 and not rng.chance(0.2):
 		return
 	# candidates: neighbours, enemies and rivals
+	var pool: Dictionary = DiplomacySystem.bordering(s, cid).duplicate()
+	for tid in e["net"]:
+		pool[tid] = true
 	var cands: Array = []
-	for oid in GS.alive_countries(s):
-		if oid != cid and (DiplomacySystem.borders(s, cid, oid) or level(s, cid, oid) > 0) and can_target(s, cid, oid)["ok"]:
+	for oid in pool:
+		if oid != cid and oid != "REB" and s["countries"].get(oid, {}).get("alive", false) and (DiplomacySystem.borders(s, cid, oid) or level(s, cid, oid) > 0) and can_target(s, cid, oid)["ok"]:
 			cands.append(oid)
 	if cands.is_empty():
 		return

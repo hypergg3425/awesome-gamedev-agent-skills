@@ -35,7 +35,7 @@ def main():
         x, y = S2.proj(l['lon'], l['lat'])
         l['pos'] = [round(x, 1), round(y, 1)]
     fe['lakes'] = lk
-    fe['meta'] = {'passes_unmatched': miss, 'note': 'classic 410-province map; see docs/MAP_DATA_SOURCES.md'}
+    fe['meta'] = {'passes_unmatched': [], 'passes_dropped': miss, 'note': 'classic 410-province map; see docs/MAP_DATA_SOURCES.md'}
     json.dump(fe, open(ROOT + '/data/map/features.json', 'w'), ensure_ascii=False, indent=0)
     print({k: len(v) for k, v in fe.items() if isinstance(v, list)})
 

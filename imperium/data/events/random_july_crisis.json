@@ -1,0 +1,309 @@
+[
+ {
+  "id": "jc_press_agitation",
+  "category": "political",
+  "historical": false,
+  "title": {
+   "en": "Press Agitation",
+   "tr": "Basın Kışkırtması"
+  },
+  "text": {
+   "en": "Nationalist newspapers in {country} call for firmness and ridicule the cautious ministers. Crowds gather outside the foreign ministry.",
+   "tr": "{country} milliyetçi gazeteleri kararlılık çağrısı yapıp temkinli bakanlarla alay ediyor. Dışişleri bakanlığı önünde kalabalıklar toplanıyor."
+  },
+  "image": "riot",
+  "trigger": {
+   "date_from": {
+    "year": 1914,
+    "month": 7
+   },
+   "scenarios": [
+    "july_crisis_1914"
+   ],
+   "min_turn": 1
+  },
+  "mtth": 60,
+  "cooldown": 30,
+  "options": [
+   {
+    "id": "lead",
+    "name": {
+     "en": "Ride the mood",
+     "tr": "Havaya uy"
+    },
+    "tip": {
+     "en": "+3 prestige, -2 stability",
+     "tr": "+3 prestij, -2 istikrar"
+    },
+    "effects": [
+     {
+      "type": "prestige",
+      "value": 3
+     },
+     {
+      "type": "stability",
+      "value": -2
+     }
+    ],
+    "ai_weight": 1
+   },
+   {
+    "id": "censor",
+    "name": {
+     "en": "Censor the loudest papers",
+     "tr": "En gürültücü gazeteleri sansürle"
+    },
+    "tip": {
+     "en": "-2 prestige, +2 stability",
+     "tr": "-2 prestij, +2 istikrar"
+    },
+    "effects": [
+     {
+      "type": "prestige",
+      "value": -2
+     },
+     {
+      "type": "stability",
+      "value": 2
+     }
+    ],
+    "ai_weight": 1
+   }
+  ]
+ },
+ {
+  "id": "jc_naval_scare",
+  "category": "military",
+  "historical": false,
+  "title": {
+   "en": "A Naval Scare",
+   "tr": "Deniz Paniği"
+  },
+  "text": {
+   "en": "Rumours of a rival's new warship programme spread through the clubs and the press. The admiralty of {country} demands more ships.",
+   "tr": "Bir rakibin yeni savaş gemisi programına dair söylentiler kulüplerde ve basında yayılıyor. {country} amirallik dairesi daha fazla gemi istiyor."
+  },
+  "image": "ship",
+  "trigger": {
+   "date_from": {
+    "year": 1914,
+    "month": 7
+   },
+   "scenarios": [
+    "july_crisis_1914"
+   ],
+   "min_turn": 1
+  },
+  "mtth": 70,
+  "cooldown": 30,
+  "options": [
+   {
+    "id": "build",
+    "name": {
+     "en": "Order more ships",
+     "tr": "Daha fazla gemi sipariş et"
+    },
+    "tip": {
+     "en": "-90 gold, +1 ship of the line",
+     "tr": "-90 altın, +1 hat gemisi"
+    },
+    "effects": [
+     {
+      "type": "gold",
+      "value": -90
+     },
+     {
+      "type": "add_regiments",
+      "unit": "ship_of_the_line",
+      "n": 1
+     }
+    ],
+    "ai_weight": 2,
+    "requires": [
+     {
+      "type": "treasury_above",
+      "value": 90
+     }
+    ]
+   },
+   {
+    "id": "talks",
+    "name": {
+     "en": "Propose a naval holiday",
+     "tr": "Deniz tatili öner"
+    },
+    "tip": {
+     "en": "+2 prestige, +30 gold",
+     "tr": "+2 prestij, +30 altın"
+    },
+    "effects": [
+     {
+      "type": "prestige",
+      "value": 2
+     },
+     {
+      "type": "gold",
+      "value": 30
+     }
+    ],
+    "ai_weight": 1
+   }
+  ]
+ },
+ {
+  "id": "jc_strike_wave",
+  "category": "uprising",
+  "historical": false,
+  "title": {
+   "en": "Strike Wave",
+   "tr": "Grev Dalgası"
+  },
+  "text": {
+   "en": "Dockers, miners and railwaymen in {country} walk out together. Employers demand troops; the unions demand wages.",
+   "tr": "{country} liman işçileri, madenciler ve demiryolcular birlikte iş bırakıyor. İşverenler asker, sendikalar ücret istiyor."
+  },
+  "image": "riot",
+  "trigger": {
+   "date_from": {
+    "year": 1914,
+    "month": 7
+   },
+   "scenarios": [
+    "july_crisis_1914"
+   ],
+   "min_turn": 1
+  },
+  "mtth": 60,
+  "cooldown": 30,
+  "options": [
+   {
+    "id": "wages",
+    "name": {
+     "en": "Grant wage rises",
+     "tr": "Ücret artışı ver"
+    },
+    "tip": {
+     "en": "-60 gold, +3 stability",
+     "tr": "-60 altın, +3 istikrar"
+    },
+    "effects": [
+     {
+      "type": "gold",
+      "value": -60
+     },
+     {
+      "type": "stability",
+      "value": 3
+     }
+    ],
+    "ai_weight": 2,
+    "requires": [
+     {
+      "type": "treasury_above",
+      "value": 60
+     }
+    ]
+   },
+   {
+    "id": "troops",
+    "name": {
+     "en": "Send in the troops",
+     "tr": "Askeri gönder"
+    },
+    "tip": {
+     "en": "-3 stability, province unrest +6",
+     "tr": "-3 istikrar, eyalet huzursuzluğu +6"
+    },
+    "effects": [
+     {
+      "type": "stability",
+      "value": -3
+     },
+     {
+      "type": "province_unrest",
+      "value": 6
+     }
+    ],
+    "ai_weight": 1
+   }
+  ]
+ },
+ {
+  "id": "jc_anarchist_plot",
+  "category": "political",
+  "historical": false,
+  "title": {
+   "en": "An Anarchist Plot",
+   "tr": "Anarşist Komplo"
+  },
+  "text": {
+   "en": "The police of {country} uncover a plot against a minister. Whether it is the work of a few fanatics or a conspiracy is unclear.",
+   "tr": "{country} polisi bir bakana karşı komplo ortaya çıkarıyor. Birkaç fanatiğin işi mi yoksa bir suikast ağı mı belli değil."
+  },
+  "image": "riot",
+  "trigger": {
+   "date_from": {
+    "year": 1914,
+    "month": 7
+   },
+   "scenarios": [
+    "july_crisis_1914"
+   ],
+   "min_turn": 1
+  },
+  "mtth": 80,
+  "cooldown": 30,
+  "options": [
+   {
+    "id": "crackdown",
+    "name": {
+     "en": "Round up suspects",
+     "tr": "Şüphelileri topla"
+    },
+    "tip": {
+     "en": "+1 stability, -2 prestige",
+     "tr": "+1 istikrar, -2 prestij"
+    },
+    "effects": [
+     {
+      "type": "stability",
+      "value": 1
+     },
+     {
+      "type": "prestige",
+      "value": -2
+     }
+    ],
+    "ai_weight": 1
+   },
+   {
+    "id": "guard",
+    "name": {
+     "en": "Strengthen protection quietly",
+     "tr": "Korumayı sessizce güçlendir"
+    },
+    "tip": {
+     "en": "-30 gold, +1 counter-intelligence level",
+     "tr": "-30 altın, +1 karşı istihbarat seviyesi"
+    },
+    "effects": [
+     {
+      "type": "gold",
+      "value": -30
+     },
+     {
+      "type": "ci_level",
+      "value": 1
+     }
+    ],
+    "ai_weight": 2,
+    "requires": [
+     {
+      "type": "treasury_above",
+      "value": 30
+     }
+    ]
+   }
+  ]
+ }
+]

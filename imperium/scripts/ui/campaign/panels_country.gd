@@ -25,6 +25,9 @@ static func _overview(b: VBoxContainer, screen: CampaignScreen) -> void:
 	var ru: Dictionary = c["ruler"]
 	var rc := Sheet.card(b)
 	Sheet.header(rc, Loc.t("C_RULER"))
+	var pr := HBoxContainer.new()
+	pr.add_child(PortraitView.make(ru, c))
+	rc.add_child(pr)
 	Sheet.kv(rc, Loc.t("C_NAME"), "%s %s" % [str(ru["name"]), ("(" + str(c["dynasty"]) + ")") if str(c["dynasty"]) != "" else ""])
 	Sheet.kv(rc, Loc.t("C_AGE"), str(int(float(ru["age"]))))
 	Sheet.kv(rc, Loc.t("SKILL_ADM"), "%d" % int(ru["adm"]), Loc.t("TIP_SKILL_ADM"))

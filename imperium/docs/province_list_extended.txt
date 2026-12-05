@@ -11,27 +11,84 @@ afg_hilmand|Kandahar & Helmand (Arachosia)|Kandahar ve Helmend (Arakozya)|64.85|
 afg_jalalabad|Jalalabad (Nangarhar & Kunar)|Celalabad (Nengerhar ve Kunar)|70.53|34.68|iranian|mountains|highland||afg_badakhshan|Khyber approach; mountain
 afg_kabul|Kabul & Kohistan|Kabil ve Kohistan|69.3|34.51|iranian|mountains|highland||afg_badakhshan|capital valley; mountain; city hinterland (Kabul)
 afg_tokharistan|Kunduz & Takhar (Tokharistan)|Kunduz ve Tahar (Tohâristan)|69.15|36.31|iranian|mountains|highland||afg_badakhshan|river plain; mountain; river valley (Panj)
-ago_malanje|Malanje|Malanje Bölgesi|15.22|-11.78|african|steppe|tropical_wet|CP|ago_malanje|steppe; river valley (Cuanza); city hinterland (Luanda); coast
-ago_moxico|Moxico|Moxico Bölgesi|20.18|-12.87|african|plains|tropical_savanna||ago_moxico|river valley (Cuando)
+ago_huila_cunene|Huíla & Cunene|Huíla ve Cunene|14.57|-15.58|african|steppe|semi_arid|CP|ago_malanje|steppe; river valley (Cunene); coast
+ago_lunda_norte_lunda_sul|Lunda Norte & Lunda Sul|Lunda Norte ve Lunda Sul|20.0|-9.28|african|plains|tropical_wet||ago_moxico|river valley (Kwango)
+ago_malanje|Bié & Benguela|Bié ve Benguela|16.06|-12.55|african|plains|tropical_savanna|CP|ago_malanje|river valley (Cuanza); city hinterland (Huambo); coast
+ago_malanje_cuanza_sul|Malanje & Cuanza Sul|Malanje ve Cuanza Sul|15.63|-9.71|african|plains|tropical_wet|CP|ago_malanje|river valley (Cuanza); city hinterland (Luanda); coast
+ago_moxico|Cuando Cubango|Cuando Cubango|19.5|-16.11|african|steppe|semi_arid||ago_moxico|steppe; river valley (Okavango)
+ago_moxico_2|Moxico|Moxico|21.03|-12.88|african|hills|tropical_savanna||ago_moxico|river valley (Lungwebungu)
+ago_uige_zaire|Uíge & Zaire|Uíge ve Zaire|14.62|-6.75|african|jungle|tropical_wet|CP|ago_malanje|river valley (Inkisi); coast
 alb_albania|Central Albania (Durrës & Tirana)|Orta Arnavutluk (Dıraç ve Tiran)|19.94|40.99|hellenic|hills|mediterranean|CP|alb_albania|Via Egnatia coast; mountain; coast
 alb_north_albania|Northern Albania (Shkodër)|Kuzey Arnavutluk (İşkodra)|19.98|41.98|hellenic|hills|mediterranean|C|alb_albania|mountain; coast
 alb_south_albania|Southern Albania (Vlorë & Korçë)|Güney Arnavutluk (Avlonya ve Görice)|20.25|40.36|hellenic|mountains|mediterranean|CP|alb_albania|mountain; mountain; coast
 are_trucial_coast|Trucial Coast (Dubai & Sharjah)|Trucial Kıyısı (Dubai ve Şarika)|55.77|25.19|arabic|desert|arid|CP|are_united_arab_emirates|strait pearl coast; desert; city hinterland (Dubai); coast
 are_united_arab_emirates|Abu Dhabi & Liwa|Abu Dabi ve Liva|54.01|23.65|arabic|desert|arid|CP|are_united_arab_emirates|desert coast; desert; coast
-arg_buenos_aires|Buenos Aires|Buenos Aires eyaleti|-64.58|-38.06|latin_american|plains|semi_arid|CP|arg_buenos_aires|river valley (Colorado); city hinterland (Buenos Aires); coast
-arg_cordoba|Córdoba|Córdoba eyaleti|-62.99|-31.96|latin_american|marsh|semi_arid|CP|arg_cordoba|river valley (Paraná River); city hinterland (Cordoba); coast
-arg_salta|Salta|Salta eyaleti|-64.7|-26.89|latin_american|mountains|highland||arg_salta|mountain; river valley (Bermejo)
-arg_santa_cruz|Santa Cruz|Santa Cruz|-69.2|-46.89|latin_american|plains|continental|CP|arg_santa_cruz|river valley (Chubut); coast
+arg_buenos_aires|Northern Buenos Aires|Kuzey Buenos Aires|-60.69|-35.33|latin_american|plains|semi_arid|CP|arg_buenos_aires|river valley (Salado River); coast
+arg_catamarca|Catamarca|Catamarca|-66.68|-27.25|latin_american|mountains|highland||arg_salta|mountain; river valley (Dulce)
+arg_chaco_formosa|Chaco & Formosa|Chaco ve Formosa|-60.4|-25.75|latin_american|plains|semi_arid||arg_salta|river valley (Bermejo)
+arg_chubut|Chubut|Chubut|-68.53|-43.79|latin_american|plains|continental|CP|arg_santa_cruz|river valley (Chubut); coast
+arg_cordoba|Córdoba & Santa Fe|Córdoba ve Santa Fe|-62.54|-31.48|latin_american|plains|semi_arid||arg_cordoba|river valley (Salado); city hinterland (Cordoba)
+arg_corrientes|Corrientes|Corrientes|-57.03|-28.3|latin_american|marsh|semi_arid||arg_cordoba|river valley (Uruguay)
+arg_entre_rios|Entre Ríos|Entre Ríos|-59.21|-32.04|latin_american|marsh|semi_arid|CP|arg_cordoba|river valley (Paraná River); coast
+arg_la_pampa|La Pampa|La Pampa|-65.43|-37.13|latin_american|plains|semi_arid||arg_buenos_aires|river valley (Desaguadero); city hinterland (Buenos Aires)
+arg_la_rioja_san_juan|La Rioja & San Juan|La Rioja ve San Juan|-68.03|-30.24|latin_american|mountains|highland||arg_salta|mountain; river valley (San Juan)
+arg_mendoza|Mendoza|Mendoza|-67.74|-34.32|latin_american|hills|semi_arid||arg_cordoba|river valley (Desaguadero)
+arg_neuquen|Neuquén|Neuquén|-70.12|-38.64|latin_american|mountains|highland||arg_buenos_aires|mountain; river valley (Neuquén)
+arg_rio_negro|Río Negro|Río Negro|-67.24|-40.4|latin_american|plains|continental|CP|arg_buenos_aires|river valley (Negro); coast
+arg_salta|Salta|Salta|-65.06|-24.04|latin_american|mountains|highland||arg_salta|mountain; river valley (Bermejo)
+arg_santa_cruz|Santa Cruz|Santa Cruz|-69.71|-49.29|latin_american|plains|continental|CP|arg_santa_cruz|river valley (Deseado); coast
+arg_santiago_del_estero|Santiago del Estero|Santiago del Estero|-63.29|-27.73|latin_american|plains|semi_arid||arg_salta|river valley (Salado)
+arg_southern_buenos_aires|Southern Buenos Aires|Güney Buenos Aires|-60.45|-37.91|latin_american|plains|semi_arid|CP|arg_buenos_aires|river valley (Colorado); coast
 arm_armenia|Ararat Plain (Yerevan)|Ararat Ovası (Erivan)|44.43|40.25|caucasian|steppe|continental||arm_armenia|river plain; steppe; river valley (Aras); city hinterland (Yerevan)
 arm_lori|Lori, Tavush & Shirak|Lori, Tavuş ve Şirak|44.46|40.9|caucasian|mountains|continental||arm_armenia|highland; mountain
 arm_sevan|Gegharkunik (Lake Sevan)|Gegarkunik (Sevan Gölü)|45.33|40.29|caucasian|mountains|continental||arm_armenia|lake; mountain
 arm_syunik|Syunik (Zangezur)|Sünik (Zengezur)|45.9|39.49|caucasian|mountains|highland||arm_armenia|mountain; mountain
-aus_new_south_wales|New South Wales|Yeni Güney Galler|147.02|-32.18|oceanian|hills|humid_subtropical|CP|aus_new_south_wales|river valley (Darling); city hinterland (Sydney); coast
-aus_northern_territory|Northern Territory|Kuzey Toprakları|133.37|-19.42|oceanian|desert|arid|CP|aus_northern_territory|desert; river valley (Victoria); coast
-aus_queensland|Queensland|Queensland|144.55|-22.57|oceanian|hills|tropical_savanna|CP|aus_queensland|river valley (Burdekin); city hinterland (Brisbane); coast
-aus_south_australia|South Australia|Güney Avustralya|137.52|-31.46|oceanian|desert|arid|CP|aus_south_australia|desert; river valley (Murray); city hinterland (Melbourne); coast
+aus_birdsville_region|Birdsville Region|Birdsville Bölgesi|141.82|-26.54|oceanian|plains|humid_subtropical||aus_queensland|plains region
+aus_boulia_region|Boulia Region|Boulia Bölgesi|140.08|-23.02|oceanian|desert|arid||aus_queensland|desert
+aus_brisbane_region|Brisbane Region|Brisbane Bölgesi|150.37|-27.29|oceanian|hills|humid_subtropical|CP|aus_queensland|river valley (Weir); city hinterland (Brisbane); coast
+aus_broome_region|Broome Region|Broome Bölgesi|123.32|-19.4|oceanian|desert|arid|CP|aus_western_australia|desert; river valley (Fitzroy); coast
+aus_cairns_region|Cairns Region|Cairns Bölgesi|143.86|-17.82|oceanian|mountains|highland|CP|aus_queensland|mountain; river valley (Mitchell); coast
+aus_carnarvon_region|Carnarvon Region|Carnarvon Bölgesi|116.58|-24.92|oceanian|hills|tropical_monsoon|CP|aus_western_australia|coast
+aus_charleville_region|Charleville Region|Charleville Bölgesi|145.83|-26.98|oceanian|plains|humid_subtropical||aus_queensland|plains region
+aus_eastern_northern_territory|Eastern Northern Territory|Doğu Kuzey Toprakları|131.19|-24.4|oceanian|desert|arid||aus_northern_territory|desert
+aus_eastern_south_australia|Eastern South Australia|Doğu Güney Avustralya|139.14|-34.86|oceanian|plains|humid_subtropical|CP|aus_south_australia|river valley (Murray); city hinterland (Adelaide); coast
+aus_eastern_western_australia|Eastern Western Australia|Doğu Batı Avustralya|126.45|-30.36|oceanian|desert|arid|CP|aus_western_australia|desert; coast
+aus_esperance_region|Esperance Region|Esperance Bölgesi|119.52|-31.69|oceanian|plains|humid_subtropical|CP|aus_western_australia|coast
+aus_geraldton_region|Geraldton Region|Geraldton Bölgesi|116.65|-28.19|oceanian|hills|humid_subtropical|CP|aus_western_australia|coast
+aus_halls_creek_region|Halls Creek Region|Halls Creek Bölgesi|126.17|-17.95|oceanian|steppe|semi_arid|CP|aus_western_australia|steppe; river valley (Fitzroy); coast
+aus_kalgoorlie_region|Kalgoorlie Region|Kalgoorlie Bölgesi|122.17|-30.59|oceanian|desert|arid|CP|aus_western_australia|desert; coast
+aus_kaltukatjara_region|Kaltukatjara Region|Kaltukatjara Bölgesi|126.74|-26.12|oceanian|desert|arid||aus_western_australia|desert
+aus_kununurra_region|Kununurra Region|Kununurra Bölgesi|127.1|-15.69|oceanian|hills|tropical_monsoon|CP|aus_western_australia|river valley (Ord); coast
+aus_mount_isa_region|Mount Isa Region|Mount Isa Bölgesi|140.3|-19.31|oceanian|steppe|semi_arid|CP|aus_queensland|steppe; coast
+aus_new_south_wales|New South Wales|Yeni Güney Galler|146.42|-33.34|oceanian|plains|humid_subtropical||aus_new_south_wales|river valley (Lachlan)
+aus_newcastle_waters_region|Newcastle Waters Region|Newcastle Waters Bölgesi|131.24|-17.62|oceanian|plains|tropical_savanna||aus_northern_territory|river valley (Victoria)
+aus_northeastern_new_south_wales|Northeastern New South Wales|Kuzeydoğu Yeni Güney Galler|149.42|-31.66|oceanian|mountains|highland|CP|aus_new_south_wales|mountain; river valley (Macquarie); city hinterland (Sydney); coast
+aus_northeastern_northern_territory|Northeastern Northern Territory|Kuzeydoğu Kuzey Toprakları|135.77|-17.46|oceanian|hills|tropical_savanna|CP|aus_northern_territory|coast
+aus_northeastern_western_australia|Northeastern Western Australia|Kuzeydoğu Batı Avustralya|126.27|-23.32|oceanian|desert|arid||aus_western_australia|desert
+aus_northern_new_south_wales|Northern New South Wales|Kuzey Yeni Güney Galler|151.73|-30.04|oceanian|mountains|highland|CP|aus_new_south_wales|mountain; river valley (Macintyre); coast
+aus_northern_northern_territory|Northern Northern Territory|Kuzey Kuzey Toprakları|131.57|-14.34|oceanian|plains|tropical_savanna|CP|aus_northern_territory|river valley (Daly); coast
+aus_northern_south_australia|Northern South Australia|Kuzey Güney Avustralya|139.1|-27.51|oceanian|desert|arid||aus_south_australia|desert
+aus_northern_territory|Tennant Creek Region|Tennant Creek Bölgesi|135.67|-20.95|oceanian|desert|arid||aus_northern_territory|desert
+aus_northern_western_australia|Northern Western Australia|Kuzey Batı Avustralya|127.28|-20.78|oceanian|desert|arid||aus_western_australia|desert
+aus_northwestern_new_south_wales|Northwestern New South Wales|Kuzeybatı Yeni Güney Galler|144.04|-30.67|oceanian|plains|humid_subtropical||aus_new_south_wales|river valley (Darling)
+aus_northwestern_south_australia|Northwestern South Australia|Kuzeybatı Güney Avustralya|131.85|-27.61|oceanian|desert|arid||aus_south_australia|desert
+aus_perth_region|Perth Region|Perth Bölgesi|117.08|-33.23|oceanian|plains|humid_subtropical|CP|aus_western_australia|river valley (Blackwood); city hinterland (Perth); coast
+aus_port_hedland_region|Port Hedland Region|Port Hedland Bölgesi|121.51|-22.14|oceanian|desert|arid|CP|aus_western_australia|desert; coast
+aus_queensland|Longreach Region|Longreach Bölgesi|144.46|-23.12|oceanian|hills|tropical_savanna||aus_queensland|hills region
+aus_rockhampton_region|Rockhampton Region|Rockhampton Bölgesi|150.03|-24.45|oceanian|mountains|highland|CP|aus_queensland|mountain; river valley (Mackenzie); coast
+aus_roebourne_region|Roebourne Region|Roebourne Bölgesi|118.38|-22.96|oceanian|hills|semi_arid|CP|aus_western_australia|coast
+aus_south_australia|Northeastern South Australia|Kuzeydoğu Güney Avustralya|136.44|-28.83|oceanian|desert|arid||aus_south_australia|desert
+aus_southeastern_south_australia|Southeastern South Australia|Güneydoğu Güney Avustralya|137.97|-31.81|oceanian|plains|humid_subtropical|CP|aus_south_australia|coast
+aus_southern_new_south_wales|Southern New South Wales|Güney Yeni Güney Galler|145.92|-34.95|oceanian|hills|humid_subtropical|CP|aus_new_south_wales|river valley (Murray); coast
+aus_southern_northern_territory|Southern Northern Territory|Güney Kuzey Toprakları|135.61|-24.3|oceanian|desert|arid||aus_northern_territory|desert
+aus_southwestern_northern_territory|Southwestern Northern Territory|Güneybatı Kuzey Toprakları|131.09|-21.01|oceanian|desert|arid||aus_northern_territory|desert
 aus_tasmania|Tasmania|Tasmanya|146.6|-41.93|oceanian|plains|continental|CP|aus_tasmania|island; river valley (Derwent)
-aus_western_australia|Western Australia|Batı Avustralya|122.18|-25.47|oceanian|desert|arid|CP|aus_western_australia|desert; river valley (Fitzroy); city hinterland (Perth); coast
+aus_townsville_region|Townsville Region|Townsville Bölgesi|147.07|-21.27|oceanian|mountains|highland|CP|aus_queensland|mountain; river valley (Burdekin); coast
+aus_victoria|Victoria|Victoria|144.31|-36.86|oceanian|hills|humid_subtropical|CP|aus_south_australia|river valley (Murray); city hinterland (Melbourne); coast
+aus_weipa_region|Weipa Region|Weipa Bölgesi|142.89|-14.1|oceanian|hills|tropical_savanna|CP|aus_queensland|river valley (Mitchell); coast
+aus_western_australia|Southeastern Western Australia|Güneydoğu Batı Avustralya|123.23|-26.97|oceanian|desert|arid||aus_western_australia|desert
+aus_western_northern_territory|Western Northern Territory|Batı Kuzey Toprakları|134.49|-13.33|oceanian|plains|tropical_savanna|CP|aus_northern_territory|river valley (Roper); coast
+aus_western_south_australia|Western South Australia|Batı Güney Avustralya|132.14|-30.69|oceanian|plains|humid_subtropical|CP|aus_south_australia|coast
 aut_austria|Lower Austria (Vienna)|Aşağı Avusturya (Viyana)|15.89|48.15|germanic|forest|continental|HH|aut_austria|capital hinterland; river valley (Danube); city hinterland (Vienna)
 aut_carinthia|Carinthia|Kärnten|13.91|46.77|germanic|mountains|continental||aut_styria|mountain; mountain; river valley (Drava)
 aut_salzburg|Salzburg|Salzburg|13.09|47.39|germanic|mountains|continental||aut_styria|salt; mountain
@@ -78,32 +135,134 @@ blr_gomel_mogilev|Gomel & Mogilev (Dnieper)|Gomel ve Mogilev (Dinyeper)|29.97|52
 blr_grodno|Grodno (Neman)|Grodno (Neman)|25.17|53.72|slavic|plains|continental||blr_belarus|river; river valley (Neris)
 blr_vitebsk|Vitebsk (Dvina)|Vitebsk (Dvina)|28.9|55.21|slavic|plains|subarctic||blr_belarus|river; river valley (Daugava)
 blz_belize|Belize|Belize|-88.7|17.21|native_american|hills|tropical_savanna|CP|blz_belize|coast
-bol_bolivia|Bolivia|Bolivya|-64.68|-16.71|latin_american|mountains|highland||bol_bolivia|mountain; river valley (Grande); city hinterland (Santa Cruz)
-bra_amazonas|Amazonas|Amazonas|-64.58|-4.65|latin_american|jungle|tropical_wet||bra_amazonas|river valley (Purus); city hinterland (Manaus)
-bra_maranhao|Maranhão|Maranhão|-46.7|-7.43|latin_american|hills|tropical_wet|CP|bra_maranhao|river valley (Tocantins); city hinterland (Sao Luis); coast
-bra_mato_grosso|Mato Grosso|Mato Grosso|-55.93|-12.96|latin_american|hills|tropical_savanna||bra_mato_grosso|river valley (Jamanxim)
-bra_mato_grosso_do_sul|Mato Grosso do Sul|Mato Grosso do Sul|-52.27|-18.23|latin_american|hills|tropical_savanna||bra_mato_grosso_do_sul|river valley (Paraná River); city hinterland (Brasilia)
-bra_minas_gerais|Minas Gerais|Minas Gerais|-43.12|-15.97|latin_american|hills|tropical_savanna|CP|bra_minas_gerais|river valley (São Francisco); city hinterland (Rio de Janeiro); coast
-bra_para|Pará|Pará|-53.02|-3.49|latin_american|hills|tropical_wet|CP|bra_para|river valley (Xingu); city hinterland (Belem); coast
-bra_piaui|Piauí|Piauí|-40.0|-7.06|latin_american|desert|arid|CP|bra_piaui|desert; river valley (Parnaíba); city hinterland (Recife); coast
-bra_rio_grande_do_sul|Rio Grande do Sul|Rio Grande do Sul|-51.22|-26.0|latin_american|hills|semi_arid|CP|bra_rio_grande_do_sul|river valley (Uruguay); city hinterland (Sao Paulo); coast
+bol_beni|Beni|Beni|-65.23|-13.79|latin_american|hills|tropical_savanna||bol_bolivia|river valley (Mamoré)
+bol_bolivia|Northwestern Santa Cruz|Kuzeybatı Santa Cruz|-62.49|-16.07|latin_american|hills|tropical_savanna||bol_bolivia|river valley (Grande); city hinterland (Santa Cruz)
+bol_la_paz|La Paz|La Paz|-67.89|-13.88|latin_american|mountains|highland||bol_bolivia|mountain; river valley (Beni); city hinterland (La Paz)
+bol_potosi_cochabamba|Potosí & Cochabamba|Potosi ve Cochabamba|-65.98|-19.68|latin_american|mountains|highland||bol_bolivia|mountain; river valley (Pilcomayo River); city hinterland (Cochabamba)
+bol_southeastern_santa_cruz|Southeastern Santa Cruz|Güneydoğu Santa Cruz|-60.55|-18.37|latin_american|hills|tropical_savanna||bol_bolivia|river valley (Grande)
+bra_acre|Acre|Acre|-70.47|-9.3|latin_american|hills|tropical_wet||bra_amazonas|river valley (Jurua)
+bra_amapa|Amapá|Amapá|-51.97|1.46|latin_american|hills|tropical_wet|CP|bra_para|river valley (Amapari); city hinterland (Vila Velha); coast
+bra_amazonas|East-northeast Amazonas|Doğu-kuzeydoğu Amazonas|-63.16|-3.68|latin_american|jungle|tropical_wet||bra_amazonas|river valley (Amazon)
+bra_corumba_region|Corumbá Region|Corumbá Bölgesi|-56.05|-19.49|latin_american|marsh|tropical_savanna||bra_mato_grosso_do_sul|river valley (Paraná River)
+bra_east_southeast_amazonas|East-southeast Amazonas|Doğu-güneydoğu Amazonas|-59.86|-6.56|latin_american|hills|tropical_wet||bra_amazonas|river valley (Madeira)
+bra_eastern_mato_grosso|Eastern Mato Grosso|Doğu Mato Grosso|-52.17|-12.25|latin_american|hills|tropical_savanna||bra_mato_grosso|river valley (Culuene)
+bra_eastern_para|Eastern Pará|Doğu Pará|-49.66|-5.27|latin_american|hills|tropical_wet||bra_para|river valley (Araguaia)
+bra_espirito_santo|Espírito Santo|Espírito Santo|-41.65|-20.87|latin_american|hills|tropical_savanna|CP|bra_minas_gerais|river valley (Paraiba); city hinterland (Rio de Janeiro); coast
+bra_goias|Goiás|Goiás|-48.48|-14.59|latin_american|mountains|highland||bra_mato_grosso_do_sul|mountain; river valley (Tocantins); city hinterland (Brasilia)
+bra_maranhao|Southern Maranhão|Güney Maranhão|-45.9|-6.69|latin_american|hills|tropical_wet||bra_maranhao|river valley (Parnaíba)
+bra_mato_grosso|Northern Mato Grosso|Kuzey Mato Grosso|-55.48|-11.43|latin_american|hills|tropical_wet||bra_mato_grosso|river valley (Jamanxim)
+bra_mato_grosso_do_sul|Campo Grande Region|Campo Grande Bölgesi|-53.65|-21.16|latin_american|hills|tropical_savanna||bra_mato_grosso_do_sul|river valley (Ivinhema)
+bra_minas_gerais|Northeastern Minas Gerais|Kuzeydoğu Minas Gerais|-43.01|-16.67|latin_american|hills|tropical_savanna||bra_minas_gerais|river valley (Jequitinhonha)
+bra_north_amazonas|North Amazonas|Kuzey Amazonas|-64.12|-0.34|latin_american|jungle|tropical_wet||bra_amazonas|river valley (Negro)
+bra_northeast_amazonas|Northeast Amazonas|Kuzeydoğu Amazonas|-59.23|-2.45|latin_american|hills|tropical_wet||bra_amazonas|river valley (Amazon); city hinterland (Manaus)
+bra_northeastern_bahia|Northeastern Bahia|Kuzeydoğu Bahia|-40.04|-10.85|latin_american|hills|tropical_wet|CP|bra_minas_gerais|river valley (São Francisco); city hinterland (Salvador); coast
+bra_northeastern_para|Northeastern Pará|Kuzeydoğu Pará|-48.97|-1.93|latin_american|marsh|tropical_wet|CP|bra_para|river valley (Gurupí); delta; city hinterland (Belem); coast
+bra_northeastern_piaui|Northeastern Piauí|Kuzeydoğu Piauí|-41.85|-5.89|latin_american|desert|arid|CP|bra_piaui|desert; river valley (Parnaíba); coast
+bra_northern_maranhao|Northern Maranhão|Kuzey Maranhão|-44.73|-3.64|latin_american|hills|tropical_wet|CP|bra_maranhao|river valley (Mearim); city hinterland (Sao Luis); coast
+bra_northern_tocantins|Northern Tocantins|Kuzey Tocantins|-48.19|-8.1|latin_american|hills|tropical_wet||bra_maranhao|river valley (Tocantins)
+bra_northwest_amazonas|Northwest Amazonas|Kuzeybatı Amazonas|-68.01|-0.13|latin_american|jungle|tropical_wet||bra_amazonas|river valley (Negro)
+bra_northwestern_mato_grosso|Northwestern Mato Grosso|Kuzeybatı Mato Grosso|-59.13|-10.18|latin_american|hills|tropical_wet||bra_mato_grosso|river valley (Tapajós)
+bra_northwestern_para|Northwestern Pará|Kuzeybatı Pará|-54.4|-1.91|latin_american|hills|tropical_wet|CP|bra_para|river valley (Amazon); coast
+bra_northwestern_rio_grande_do_sul|Northwestern Rio Grande do Sul|Kuzeybatı Rio Grande do Sul|-54.39|-29.05|latin_american|hills|semi_arid||bra_rio_grande_do_sul|river valley (Uruguay)
+bra_northwestern_sao_paulo|Northwestern São Paulo|Kuzeybatı São Paulo|-49.98|-21.41|latin_american|hills|tropical_savanna||bra_rio_grande_do_sul|river valley (Tietê)
+bra_para|Central Pará|Orta Pará|-52.88|-4.51|latin_american|hills|tropical_wet||bra_para|river valley (Xingu)
+bra_pernambuco_paraiba|Pernambuco & Paraíba|Pernambuco ve Paraíba|-37.42|-8.4|latin_american|desert|arid|CP|bra_piaui|desert; river valley (São Francisco); city hinterland (Recife); coast
+bra_piaui|Ceará|Ceará|-38.86|-5.29|latin_american|desert|arid|CP|bra_piaui|desert; city hinterland (Fortaleza); coast
+bra_rio_grande_do_sul|Paraná|Paraná|-51.63|-24.63|latin_american|mountains|highland|CP|bra_rio_grande_do_sul|mountain; river valley (Paraná); city hinterland (Curitiba); coast
+bra_rondonia|Rondônia|Rondônia|-62.84|-10.92|latin_american|hills|tropical_wet||bra_amazonas|river valley (Jiparaná)
+bra_roraima|Roraima|Roraima|-61.41|2.07|latin_american|hills|tropical_wet||bra_amazonas|river valley (Branco)
+bra_santa_catarina|Santa Catarina|Santa Catarina|-50.49|-27.25|latin_american|mountains|highland|CP|bra_rio_grande_do_sul|mountain; river valley (Uruguay); city hinterland (Florianopolis); coast
+bra_south_southeast_amazonas|South-southeast Amazonas|Güney-güneydoğu Amazonas|-63.59|-6.92|latin_american|jungle|tropical_wet||bra_amazonas|river valley (Purus)
+bra_southeastern_bahia|Southeastern Bahia|Güneydoğu Bahia|-40.44|-14.86|latin_american|hills|tropical_savanna|CP|bra_minas_gerais|river valley (Contas); coast
+bra_southeastern_rio_grande_do_sul|Southeastern Rio Grande do Sul|Güneydoğu Rio Grande do Sul|-52.2|-30.46|latin_american|hills|semi_arid|CP|bra_rio_grande_do_sul|river valley (Uruguay); city hinterland (Porto Alegre); coast
+bra_southeastern_sao_paulo|Southeastern São Paulo|Güneydoğu São Paulo|-47.45|-23.13|latin_american|hills|tropical_savanna|CP|bra_rio_grande_do_sul|river valley (Tietê); city hinterland (Sao Paulo); coast
+bra_southern_mato_grosso|Southern Mato Grosso|Güney Mato Grosso|-54.64|-15.75|latin_american|hills|tropical_savanna||bra_mato_grosso|river valley (Paraná River)
+bra_southern_minas_gerais|Southern Minas Gerais|Güney Minas Gerais|-44.16|-20.5|latin_american|hills|tropical_savanna||bra_minas_gerais|river valley (Doce); city hinterland (Belo Horizonte)
+bra_southern_para|Southern Pará|Güney Pará|-52.03|-8.18|latin_american|hills|tropical_wet||bra_para|river valley (Xingu)
+bra_southern_tocantins|Southern Tocantins|Güney Tocantins|-48.41|-11.44|latin_american|hills|tropical_wet||bra_maranhao|river valley (Tocantins)
+bra_southwest_amazonas|Southwest Amazonas|Güneybatı Amazonas|-67.18|-7.58|latin_american|jungle|tropical_wet||bra_amazonas|river valley (Purus)
+bra_southwestern_goias|Southwestern Goiás|Güneybatı Goiás|-50.54|-17.28|latin_american|hills|tropical_savanna||bra_mato_grosso_do_sul|river valley (Verde); city hinterland (Goiania)
+bra_southwestern_mato_grosso|Southwestern Mato Grosso|Güneybatı Mato Grosso|-58.35|-14.55|latin_american|hills|tropical_savanna||bra_mato_grosso|river valley (Guaporé)
+bra_southwestern_para|Southwestern Pará|Güneybatı Pará|-56.1|-6.89|latin_american|hills|tropical_wet||bra_para|river valley (Tapajós)
+bra_southwestern_piaui|Southwestern Piauí|Güneybatı Piauí|-43.99|-8.75|latin_american|desert|arid||bra_piaui|desert; river valley (Piauí)
+bra_west_amazonas|West Amazonas|Batı Amazonas|-67.49|-3.74|latin_american|jungle|tropical_wet||bra_amazonas|river valley (Amazon)
+bra_west_southwest_amazonas|West-southwest Amazonas|Batı-güneybatı Amazonas|-71.04|-6.26|latin_american|hills|tropical_wet||bra_amazonas|river valley (Jurua)
+bra_western_bahia|Western Bahia|Batı Bahia|-44.12|-12.37|latin_american|hills|tropical_savanna||bra_minas_gerais|river valley (São Francisco)
+bra_western_minas_gerais|Western Minas Gerais|Batı Minas Gerais|-47.25|-18.35|latin_american|hills|tropical_savanna||bra_minas_gerais|river valley (Paranaíba)
+bra_western_para|Western Pará|Batı Pará|-56.5|0.4|latin_american|hills|tropical_wet||bra_para|river valley (Trombetas)
 brn_brunei|Brunei|Brunei|114.73|4.52|southeast_asian|jungle|tropical_wet|CP|brn_brunei|coast
 btn_bhutan|Bhutan|Bhutan|90.41|27.42|indic|mountains|highland||btn_bhutan|mountain; river valley (Manas)
-bwa_botswana|Botswana|Botsvana|23.8|-22.19|african|desert|arid||bwa_botswana|desert; river valley (Okavango)
-caf_central_african_rep|Central African Rep.|Orta Afrika Cumhuriyeti|20.47|6.57|african|jungle|tropical_wet||caf_central_african_rep|river valley (Kotto)
-can_alberta|Alberta|Alberta|-110.29|54.8|native_american|forest|temperate_oceanic||can_alberta|river valley (South Saskatchewan); city hinterland (Calgary)
-can_british_columbia|British Columbia|Britanya Kolumbiyası|-124.75|54.76|native_american|mountains|temperate_oceanic|CP|can_british_columbia|mountain; river valley (Fraser); city hinterland (Vancouver); coast
-can_newfoundland_and_labrador|Newfoundland and Labrador|Newfoundland ve Labrador|-60.52|52.87|native_american|arctic|temperate_oceanic|CP|can_newfoundland_and_labrador|river valley (Churchill); coast
-can_northwest_territories|Northwest Territories|Kuzeybatı Toprakları|-119.01|66.35|native_american|arctic|arctic|CP|can_northwest_territories|river valley (Mackenzie); coast
-can_nunavut|Nunavut|Nunavut|-88.9|71.03|native_american|arctic|arctic|CP|can_nunavut|river valley (Back); coast
-can_ontario|Ontario|Ontario|-90.51|52.02|native_american|arctic|temperate_oceanic|CP|can_ontario|river valley (Albany); city hinterland (Toronto); coast
-can_quebec|Québec|Québec|-71.31|52.87|native_american|arctic|temperate_oceanic|CP|can_quebec|river valley (La Grande); city hinterland (Montreal); coast
-can_yukon|Yukon|Yukon|-135.51|63.63|native_american|mountains|subarctic|CP|can_yukon|mountain; river valley (Stewart); coast
+bwa_botswana|North-West & Ghanzi|Kuzeybatı ve Ghanzi|22.85|-20.77|african|desert|arid||bwa_botswana|desert; river valley (Okavango)
+bwa_central_botswana|Central Botswana|Merkez Botsvana|26.32|-21.65|african|steppe|semi_arid||bwa_botswana|steppe; river valley (Limpopo)
+bwa_kgalagadi|Kgalagadi|Kgalagadi|22.85|-24.65|african|desert|arid||bwa_botswana|desert; river valley (Molopo)
+caf_bamingui_bangoran_ouham|Bamingui-Bangoran & Ouham|Bamingui-Bangoran ve Ouham|19.66|7.1|african|jungle|tropical_wet||caf_central_african_rep|river valley (Ouham)
+caf_central_african_rep|Central African Republic|Orta Afrika Cumhuriyeti|23.42|7.02|african|jungle|tropical_wet||caf_central_african_rep|river valley (Kotto)
+caf_ouham_pende_ombella_m_poko|Ouham-Pendé & Ombella-M'Poko|Ouham-Pendé ve Ombella-M'Poko|16.53|5.14|african|jungle|tropical_wet||caf_central_african_rep|river valley (Lobaye)
+can_alberta|Southern Alberta|Güney Alberta|-115.03|53.89|native_american|forest|temperate_oceanic||can_alberta|river valley (North Saskatchewan); city hinterland (Edmonton)
+can_alert_region|Alert Region|Alert Bölgesi|-73.48|81.5|native_american|arctic|arctic|CP|can_nunavut|coast
+can_baker_lake_region|Baker Lake Region|Baker Lake Bölgesi|-92.85|65.72|native_american|arctic|subarctic|CP|can_nunavut|river valley (Thelon); coast
+can_british_columbia|Central British Columbia|Orta Britanya Kolumbiyası|-126.45|55.53|native_american|hills|temperate_oceanic|CP|can_british_columbia|river valley (Peace); coast
+can_cambridge_bay_region|Cambridge Bay Region|Cambridge Bay Bölgesi|-98.27|69.19|native_american|arctic|arctic|CP|can_nunavut|coast
+can_central_manitoba|Central Manitoba|Orta Manitoba|-96.74|55.82|native_american|arctic|temperate_oceanic||can_ontario|river valley (Nelson)
+can_central_northwest_territories|Central Northwest Territories|Orta Kuzeybatı Toprakları|-121.03|63.76|native_american|forest|subarctic||can_northwest_territories|river valley (Mackenzie)
+can_east_quebec|East Quebec|Doğu Quebec|-61.97|51.02|native_american|arctic|temperate_oceanic|CP|can_quebec|river valley (Natashquan); coast
+can_east_southeast_quebec|East-southeast Quebec|Doğu-güneydoğu Quebec|-68.92|52.82|native_american|arctic|temperate_oceanic||can_quebec|river valley (Manicouagan)
+can_eastern_northwest_territories|Eastern Northwest Territories|Doğu Kuzeybatı Toprakları|-110.88|64.44|native_american|arctic|subarctic||can_northwest_territories|river valley (Coppermine)
+can_eastern_ontario|Eastern Ontario|Doğu Ontario|-83.32|49.86|native_american|arctic|temperate_oceanic|CP|can_ontario|river valley (Albany); coast
+can_grise_fiord_region|Grise Fiord Region|Grise Fiord Bölgesi|-94.31|76.81|native_american|arctic|arctic|CP|can_nunavut|coast
+can_igloolik_region|Igloolik Region|İglulik Bölgesi|-73.78|69.13|native_american|arctic|arctic|CP|can_nunavut|coast
+can_iqaluit_region|Iqaluit Region|Iqaluit Bölgesi|-71.16|64.42|native_american|forest|subarctic|CP|can_nunavut|coast
+can_kugluktuk_region|Kugluktuk Region|Kugluktuk Bölgesi|-109.73|67.15|native_american|arctic|arctic|CP|can_nunavut|river valley (Back); coast
+can_new_brunswick_nova_scotia|New Brunswick & Nova Scotia|New Brunswick ve Yeni İskoçya|-65.0|46.02|native_american|plains|temperate_oceanic|CP|can_quebec|river valley (Saint John); coast
+can_newfoundland_and_labrador|Labrador City Region|Labrador City Bölgesi|-62.16|54.32|native_american|arctic|temperate_oceanic|CP|can_newfoundland_and_labrador|river valley (Churchill); coast
+can_north_northeast_quebec|North-northeast Quebec|Kuzey-kuzeydoğu Quebec|-67.51|57.2|native_american|arctic|temperate_oceanic|CP|can_quebec|river valley (George); coast
+can_north_northwest_quebec|North-northwest Quebec|Kuzey-kuzeybatı Quebec|-73.39|56.22|native_american|arctic|temperate_oceanic|CP|can_quebec|river valley (Mlzes); coast
+can_north_quebec|North Quebec|Kuzey Quebec|-74.34|60.25|native_american|arctic|temperate_oceanic|CP|can_quebec|river valley (Arnaud); coast
+can_northern_alberta|Northern Alberta|Kuzey Alberta|-115.51|56.38|native_american|forest|temperate_oceanic||can_alberta|river valley (Peace)
+can_northern_british_columbia|Northern British Columbia|Kuzey Britanya Kolumbiyası|-122.87|58.53|native_american|mountains|temperate_oceanic||can_british_columbia|mountain; river valley (Liard)
+can_northern_manitoba|Northern Manitoba|Kuzey Manitoba|-96.76|58.27|native_american|arctic|temperate_oceanic|CP|can_ontario|river valley (Churchill); coast
+can_northern_northwest_territories|Northern Northwest Territories|Kuzey Kuzeybatı Toprakları|-116.76|73.5|native_american|arctic|arctic|CP|can_northwest_territories|coast
+can_northern_nunavut|Northern Nunavut|Kuzey Nunavut|-96.8|71.88|native_american|arctic|arctic|CP|can_nunavut|coast
+can_northern_ontario|Northern Ontario|Kuzey Ontario|-85.95|54.1|native_american|forest|temperate_oceanic|CP|can_ontario|river valley (Ekwan); coast
+can_northern_saskatchewan|Northern Saskatchewan|Kuzey Saskatchewan|-106.09|55.77|native_american|arctic|temperate_oceanic||can_alberta|river valley (Churchill)
+can_northern_yukon|Northern Yukon|Kuzey Yukon|-138.26|67.11|native_american|arctic|arctic|CP|can_yukon|river valley (Porcupine); coast
+can_northwest_territories|Fort McPherson Region|Fort McPherson Bölgesi|-127.96|66.09|native_american|arctic|arctic||can_northwest_territories|river valley (Mackenzie)
+can_northwestern_alberta|Northwestern Alberta|Kuzeybatı Alberta|-114.51|58.73|native_american|hills|temperate_oceanic||can_alberta|river valley (Peace)
+can_northwestern_british_columbia|Northwestern British Columbia|Kuzeybatı Britanya Kolumbiyası|-130.52|58.48|native_american|mountains|temperate_oceanic||can_british_columbia|mountain; river valley (Stikine)
+can_northwestern_nunavut|Northwestern Nunavut|Kuzeybatı Nunavut|-85.57|79.68|native_american|arctic|arctic|CP|can_nunavut|coast
+can_northwestern_ontario|Northwestern Ontario|Kuzeybatı Ontario|-90.77|52.85|native_american|arctic|temperate_oceanic||can_ontario|river valley (Severn)
+can_northwestern_saskatchewan|Northwestern Saskatchewan|Kuzeybatı Saskatchewan|-105.89|58.6|native_american|arctic|temperate_oceanic||can_alberta|river valley (Cree)
+can_nunavut|Rankin Inlet Region|Rankin Inlet Bölgesi|-97.37|62.14|native_american|arctic|subarctic|CP|can_nunavut|river valley (Thlewiaza); coast
+can_ontario|Southern Manitoba|Güney Manitoba|-98.37|53.41|native_american|arctic|temperate_oceanic||can_ontario|river valley (Saskatchewan)
+can_pond_inlet_region|Pond Inlet Region|Pond Inlet Bölgesi|-84.67|73.13|native_american|arctic|arctic|CP|can_nunavut|coast
+can_quebec|West-southwest Quebec|Batı-güneybatı Quebec|-75.99|53.23|native_american|arctic|temperate_oceanic|CP|can_quebec|river valley (La Grande); coast
+can_south_quebec|South Quebec|Güney Quebec|-74.93|46.94|native_american|arctic|temperate_oceanic|CP|can_quebec|river valley (R. des Outaouais); city hinterland (Montreal); coast
+can_south_southeast_quebec|South-southeast Quebec|Güney-güneydoğu Quebec|-69.12|49.31|native_american|arctic|temperate_oceanic|CP|can_quebec|river valley (Peribonka); coast
+can_south_southwest_quebec|South-southwest Quebec|Güney-güneybatı Quebec|-75.49|49.95|native_american|arctic|temperate_oceanic|C|can_quebec|river valley (Saguenay); coast
+can_southeastern_alberta|Southeastern Alberta|Güneydoğu Alberta|-112.72|51.01|native_american|plains|temperate_oceanic||can_alberta|river valley (South Saskatchewan); city hinterland (Calgary)
+can_southeastern_british_columbia|Southeastern British Columbia|Güneydoğu Britanya Kolumbiyası|-119.25|50.88|native_american|mountains|temperate_oceanic||can_british_columbia|mountain; river valley (Columbia)
+can_southeastern_manitoba|Southeastern Manitoba|Güneydoğu Manitoba|-98.4|50.5|native_american|plains|temperate_oceanic||can_ontario|river valley (Assiniboine)
+can_southeastern_ontario|Southeastern Ontario|Güneydoğu Ontario|-80.29|46.21|native_american|arctic|temperate_oceanic|C|can_ontario|river valley (Ottawa); city hinterland (Ottawa); coast
+can_southeastern_saskatchewan|Southeastern Saskatchewan|Güneydoğu Saskatchewan|-105.95|50.28|native_american|plains|temperate_oceanic||can_alberta|river valley (South Saskatchewan)
+can_southern_british_columbia|Southern British Columbia|Güney Britanya Kolumbiyası|-123.97|53.69|native_american|mountains|temperate_oceanic|CP|can_british_columbia|mountain; river valley (Fraser); coast
+can_southern_northwest_territories|Southern Northwest Territories|Güney Kuzeybatı Toprakları|-121.94|61.29|native_american|mountains|subarctic||can_northwest_territories|mountain; river valley (Mackenzie)
+can_southern_ontario|Southern Ontario|Güney Ontario|-80.25|43.61|native_american|plains|temperate_oceanic||can_ontario|river valley (Grand); city hinterland (Toronto)
+can_southern_saskatchewan|Southern Saskatchewan|Güney Saskatchewan|-105.67|52.93|native_american|plains|temperate_oceanic||can_alberta|river valley (North Saskatchewan)
+can_southern_yukon|Southern Yukon|Güney Yukon|-133.48|61.2|native_american|mountains|subarctic||can_yukon|mountain; river valley (Pelly)
+can_southwestern_british_columbia|Southwestern British Columbia|Güneybatı Britanya Kolumbiyası|-125.02|50.41|native_american|mountains|temperate_oceanic|CP|can_british_columbia|mountain; river valley (Fraser); city hinterland (Vancouver); coast
+can_st_john_s_region|St. John's Region|St. John's Bölgesi|-56.08|48.96|native_american|forest|temperate_oceanic|CP|can_newfoundland_and_labrador|river valley (Exploits); coast
+can_western_northwest_territories|Western Northwest Territories|Batı Kuzeybatı Toprakları|-126.68|68.54|native_american|arctic|arctic|CP|can_northwest_territories|river valley (Anderson); coast
+can_western_ontario|Western Ontario|Batı Ontario|-90.99|49.73|native_american|arctic|temperate_oceanic||can_ontario|river valley (English)
+can_yellowknife_region|Yellowknife Region|Yellowknife Bölgesi|-108.85|61.65|native_american|arctic|subarctic||can_northwest_territories|river valley (Slave)
+can_yukon|Central Yukon|Orta Yukon|-135.88|63.93|native_american|mountains|subarctic||can_yukon|mountain; river valley (Stewart)
 che_alpine_switzerland|Alpine Switzerland (Gotthard & Grisons)|Alp İsviçresi (Gotthard ve Graubünden)|8.81|46.61|germanic|mountains|temperate_oceanic||che_switzerland|alpine pass; mountain; river valley (Rhône)
 che_romandy|Romandy (Geneva & Vaud)|Romandiya (Cenevre ve Vaud)|6.81|46.74|germanic|mountains|temperate_oceanic||che_switzerland|lake; mountain; river valley (Rhône); city hinterland (Geneva)
 che_switzerland|Swiss Plateau|İsviçre Platosu|8.02|47.13|germanic|mountains|temperate_oceanic||che_switzerland|plateau; mountain; river valley (Rhine); city hinterland (Zurich)
-chl_antofagasta|Antofagasta|Antofagasta bölgesi|-70.39|-28.87|latin_american|desert|arid|CP|chl_antofagasta|mountain; desert; river valley (Bío Bío); city hinterland (Santiago)
-chl_magallanes_y_antartica_chilena|Magallanes y Antártica Chilena|Magallanes y la Antártica Chilena bölgesi|-72.51|-48.24|latin_american|mountains|continental|CP|chl_magallanes_y_antartica_chilena|mountain; coast
+chl_antofagasta|Antofagasta|Antofagasta|-69.23|-22.29|latin_american|desert|arid|CP|chl_antofagasta|mountain; desert; coast
+chl_araucania_maule|Araucanía & Maule|Araucanía ve Maule|-71.72|-36.09|latin_american|mountains|highland|CP|chl_antofagasta|mountain; river valley (Bío Bío); city hinterland (Santiago); coast
+chl_atacama|Atacama|Atacama|-70.24|-28.45|latin_american|desert|arid|CP|chl_antofagasta|mountain; desert; river valley (Copiapó); coast
+chl_magallanes|Magallanes|Magallanes|-71.81|-52.47|latin_american|mountains|continental|CP|chl_magallanes_y_antartica_chilena|mountain; coast
+chl_magallanes_y_antartica_chilena|Aysén|Aysen|-73.09|-44.67|latin_american|mountains|continental|CP|chl_magallanes_y_antartica_chilena|mountain; coast
 chn_alxa|Alxa (Western Desert)|Alaşan (Batı Çölü)|102.32|40.52|sinic|desert|arid||chn_inner_mongol|desert; desert
 chn_amur_north|Northern Heilongjiang (Amur)|Kuzey Hılongciang (Amur)|125.76|50.83|sinic|mountains|continental||chn_heilongjiang|taiga; mountain; river valley (Amur)
 chn_anhui|Anhui (Huai River)|Anhui (Huai Nehri)|117.23|31.82|sinic|plains|humid_subtropical||chn_hunan|river plain; river valley (Yangtze); city hinterland (Hefei)
@@ -119,7 +278,7 @@ chn_guanzhong|Guanzhong (Xi'an Plain)|Guanzhong (Şian Ovası)|109.08|34.19|sini
 chn_guizhou|Guizhou|Guyçou|106.87|26.81|sinic|hills|humid_subtropical||chn_yunnan|karst mountain; river valley (Wu); city hinterland (Guiyang)
 chn_hainan|Hainan|Hainan|109.74|19.2|sinic|plains|tropical_monsoon|CP|chn_guangxi|island; island; city hinterland (Haikou)
 chn_hanzhong|Hanzhong (Qinling South)|Hanzhong (Çinling Güneyi)|107.02|32.58|sinic|plains|humid_subtropical||chn_sichuan|mountain valley; river valley (Han)
-chn_hebei|Hebei (Yan & Zhao)|Hebei|116.13|39.55|sinic|plains|humid_subtropical|CP|chn_jilin|north China plain; river valley (Luan); city hinterland (Shijiazhuang); coast
+chn_hebei|Hebei (Yan & Zhao)|Hebei (Yan ve Zhao)|116.13|39.55|sinic|plains|humid_subtropical|CP|chn_jilin|north China plain; river valley (Luan); city hinterland (Shijiazhuang); coast
 chn_heilongjiang|Harbin (Songhua Valley)|Harbin (Songhua Vadisi)|127.89|45.93|sinic|plains|continental||chn_heilongjiang|river plain; river valley (Songhua); city hinterland (Harbin)
 chn_henan|Henan (Central Plain)|Henan (Orta Ova)|113.61|33.88|sinic|hills|humid_subtropical|HH|chn_hunan|Yellow River plain; river valley (Yellow); city hinterland (Zhengzhou)
 chn_hexi|Hexi Corridor (Zhangye & Jiuquan)|Hexi Koridoru (Canye ve Ciuçuan)|97.96|39.75|sinic|desert|arid||chn_qinghai|Silk Road corridor; mountain; desert; river valley (Buh He)
@@ -135,36 +294,59 @@ chn_kham_west|Chamdo (Western Kham)|Çamdo (Batı Kham)|96.54|30.5|sinic|hills|h
 chn_khingan|Hinggan & Tongliao (Khorchin)|Hingan ve Tongliao (Korçin)|120.23|44.41|sinic|mountains|continental||chn_inner_mongol|steppe; mountain; river valley (Xar Moron); city hinterland (Chifeng)
 chn_liaoning|Liaoning (Liaodong)|Liaoning (Liaodong)|122.61|41.3|sinic|plains|continental|CP|chn_jilin|peninsula coast; river valley (Liao); city hinterland (Shenyeng); coast
 chn_longyou|Longyou (Lanzhou & Tianshui)|Longyou (Lançov ve Tiyançuy)|104.8|35.32|sinic|hills|humid_subtropical||chn_qinghai|river valley; river valley (Yellow); city hinterland (Lanzhou)
-chn_lop_nur|Lop Nur & Charklik|Lop Nur ve Çarklık|87.7|38.78|sinic|desert|arid||chn_xinjiang|desert; desert; river valley (Konqi He)
-chn_ngari|Western Tibet (Ngari)|Batı Tibet (Ngari)|82.11|32.41|sinic|hills|semi_arid||chn_xizang|plateau; river valley (Sutlej)
+chn_lop_nur|Northwestern Xinjiang|Kuzeybatı Sincan|86.48|39.78|sinic|desert|arid||chn_xinjiang|desert; river valley (Konqi He)
+chn_ngari|Northwestern Western Tibet|Kuzeybatı Batı Tibet|81.15|33.44|sinic|hills|semi_arid||chn_xizang|river valley (Sengge Zangbo)
 chn_ningxia|Ningxia (Yinchuan)|Ningşya (Yinçuan)|106.16|37.27|sinic|desert|arid||chn_qinghai|river oasis; desert; river valley (Yellow)
 chn_north_shaanxi|Northern Shaanxi (Yan'an & Yulin)|Kuzey Şensi (Yanan ve Yulin)|109.48|37.34|sinic|desert|arid||chn_sichuan|loess plateau; desert; river valley (Yellow)
-chn_qaidam|Qaidam Basin|Qaidam Havzası|93.61|37.08|sinic|hills|humid_subtropical||chn_qinghai|desert basin; river valley (Chumar)
+chn_northern_dzungaria|Northern Dzungaria|Kuzey Cungarya|87.59|46.78|sinic|hills|continental||chn_xinjiang|river valley (Irtysh)
+chn_qaidam|Northwestern Qaidam Basin|Kuzeybatı Qaidam Havzası|93.26|38.27|sinic|hills|humid_subtropical||chn_qinghai|mountain
 chn_qinghai|Qinghai (Xining & Koko Nor)|Çinghay (Sining ve Kokonor)|100.66|36.17|sinic|hills|humid_subtropical||chn_qinghai|plateau lake; river valley (Yellow); city hinterland (Xining)
 chn_qiqihar|Qiqihar (Nen River)|Çiçihar (Nen Nehri)|124.74|47.54|sinic|plains|continental||chn_heilongjiang|river plain; river valley (Nen); city hinterland (Daqing)
 chn_sanjiang|Sanjiang Plain|Sanciang Ovası|131.73|46.66|sinic|plains|continental||chn_heilongjiang|wetland plain; river valley (Songhua); city hinterland (Jiamusi)
 chn_shandong|Shandong|Şandong|118.15|36.35|sinic|plains|humid_subtropical|CP|chn_jilin|peninsula; river valley (Yellow); city hinterland (Zibo); coast
 chn_shanxi|Shanxi|Şanşi|112.28|37.57|sinic|mountains|highland||chn_jilin|mountain plateau; mountain; river valley (Yellow); city hinterland (Taiyuan)
 chn_sichuan|Sichuan Basin (Chengdu)|Sıçuan Havzası (Çengdu)|104.23|30.08|sinic|hills|humid_subtropical||chn_sichuan|fertile basin; river valley (Jialing); city hinterland (Chengdu)
+chn_southeastern_qaidam_basin|Southeastern Qaidam Basin|Güneydoğu Qaidam Havzası|93.97|35.86|sinic|hills|humid_subtropical||chn_qinghai|river valley (Chumar)
+chn_southeastern_western_tibet|Southeastern Western Tibet|Güneydoğu Batı Tibet|83.29|31.16|sinic|hills|humid_subtropical||chn_xizang|river valley (Maquan)
+chn_southeastern_xinjiang|Southeastern Xinjiang|Güneydoğu Sincan|88.77|37.91|sinic|desert|arid||chn_xinjiang|mountain; desert
 chn_tarim_north|Northern Tarim (Aksu & Kashgar)|Kuzey Tarım (Aksu ve Kaşgar)|78.75|39.98|sinic|desert|arid|HH|chn_xinjiang|oasis Silk Road; desert; river valley (Yarkand)
-chn_tarim_south|Southern Tarim (Khotan)|Güney Tarım (Hotan)|80.22|37.07|sinic|desert|arid||chn_xinjiang|oasis Silk Road; mountain; desert; river valley (Yarkand)
+chn_tarim_south|Eastern Southern Tarim|Doğu Güney Tarım|82.22|37.05|sinic|desert|arid||chn_xinjiang|desert; river valley (Yurungkax He)
 chn_tsang|Tsang (Shigatse)|Tsang (Şigatse)|87.56|29.66|sinic|hills|humid_subtropical||chn_xizang|river valley plateau; river valley (Maquan)
 chn_turpan_hami|Turpan & Hami|Turfan ve Hami|92.21|42.65|sinic|hills|continental||chn_xinjiang|oasis gateway
 chn_western_sichuan|Western Sichuan (Garze & Aba)|Batı Sıçuan (Garze ve Aba)|100.76|30.74|sinic|hills|humid_subtropical||chn_sichuan|mountain; river valley (Yalong)
-chn_xinjiang|Dzungaria (Ürümqi)|Cungarya (Urumçi)|87.42|45.29|sinic|hills|continental||chn_xinjiang|steppe basin; mountain; river valley (Irtysh); city hinterland (Urumqi)
+chn_western_southern_tarim|Western Southern Tarim|Batı Güney Tarım|78.03|37.1|sinic|desert|arid||chn_xinjiang|mountain; desert; river valley (Yarkand)
+chn_xinjiang|Southern Dzungaria|Güney Cungarya|87.24|43.67|sinic|mountains|continental||chn_xinjiang|mountain; river valley (Tarim); city hinterland (Urumqi)
 chn_xishuangbanna|Xishuangbanna (Southern Yunnan)|Sişuangbanna (Güney Yunnan)|100.82|22.7|sinic|plains|tropical_monsoon||chn_yunnan|tropical frontier; river valley (Mekong)
 chn_xizang|Central Tibet (Lhasa)|Orta Tibet (Lhasa)|91.85|30.49|sinic|hills|humid_subtropical||chn_xizang|river valley plateau; river valley (Yarlung)
 chn_yunnan|Yunnan (Kunming)|Yunnan (Kunming)|103.38|25.02|sinic|hills|humid_subtropical||chn_yunnan|plateau lake; river valley (Nanpan); city hinterland (Kunming)
 chn_yushu|Yushu (Upper Yangtze)|Yuşu (Yukarı Yangtze)|95.67|33.71|sinic|hills|humid_subtropical||chn_qinghai|plateau; river valley (Tongtian)
 chn_zhejiang|Zhejiang & Shanghai|Çekiang ve Şanghay|120.16|29.3|sinic|plains|humid_subtropical|CPHH|chn_guangxi|delta coast; river valley (Ou); city hinterland (Shanghai); coast
-civ_cote_d_ivoire|Côte d'Ivoire|Fildişi Sahili|-5.57|7.63|african|jungle|tropical_wet|CP|civ_cote_d_ivoire|river valley (Komoé); city hinterland (Abidjan); coast
-cmr_cameroon|Cameroon|Kamerun|12.74|5.69|african|hills|tropical_wet|CP|cmr_cameroon|river valley (Dja); city hinterland (Douala); coast
-cod_bandundu|Bandundu|Bandundu|18.85|-4.8|african|jungle|tropical_wet|CP|cod_bandundu|river valley (Kasai); city hinterland (Kinshasa); coast
-cod_katanga|Katanga|Katanga|26.04|-6.66|african|hills|tropical_wet||cod_katanga|river valley (Lualaba); city hinterland (Lubumbashi)
-cod_orientale|Orientale|Doğu Bölgesi|24.09|1.49|african|jungle|tropical_wet||cod_orientale|river valley (Uele)
-cog_congo|Congo|Kongo Cumhuriyeti|15.22|-0.84|african|jungle|tropical_wet|CP|cog_congo|river valley (Kouilou-Niari); city hinterland (Brazzaville); coast
-col_amazonas|Amazonas|Amazonas Departmantı|-72.46|1.91|latin_american|mountains|tropical_wet|CP|col_amazonas|mountain; river valley (Negro); city hinterland (Bogota); coast
-col_antioquia|Antioquia|Antioquia|-74.14|7.29|latin_american|mountains|highland|CP|col_antioquia|mountain; river valley (Magdalena); city hinterland (Medellin); coast
+civ_bas_sassandra_n_zi_comoe|Bas-Sassandra & N'zi-Comoé|Bas-Sassandra ve N'zi-Comoé|-5.73|6.38|african|jungle|tropical_wet|CP|civ_cote_d_ivoire|river valley (Sassandra); city hinterland (Abidjan); coast
+civ_cote_d_ivoire|Savanes & Zanzan|Savanes ve Zanzan|-5.41|8.89|african|jungle|tropical_wet||civ_cote_d_ivoire|river valley (Komoé)
+cmr_cameroon|East Cameroon & Centre|Doğu Kamerun ve Merkez|12.97|4.49|african|jungle|tropical_wet|CP|cmr_cameroon|river valley (Dja); city hinterland (Yaounde); coast
+cmr_north_cameroon|North Cameroon|Kuzey Kamerun|14.12|9.36|african|hills|tropical_wet||cmr_cameroon|river valley (Benue)
+cmr_southwest_littoral|Southwest & Littoral|Güneybatı ve Littoral|10.01|5.28|african|hills|tropical_wet|CP|cmr_cameroon|river valley (Sanaga); city hinterland (Douala); coast
+cod_bandundu|Northern Bandundu|Kuzey Bandundu|18.49|-3.02|african|jungle|tropical_wet||cod_bandundu|river valley (Kasai)
+cod_eastern_orientale|Eastern Orientale|Doğu Orientale|28.76|2.49|african|jungle|tropical_wet||cod_orientale|river valley (Ituri)
+cod_kasai_occidental|Kasaï-Occidental|Batı Kasai|19.51|-5.33|african|jungle|tropical_wet|CP|cod_bandundu|river valley (Kasai); city hinterland (Kinshasa); coast
+cod_kasai_oriental|Kasaï-Oriental|Doğu Kasai|23.95|-4.55|african|jungle|tropical_wet||cod_katanga|river valley (Sankuru); city hinterland (Mbuji-Mayi)
+cod_katanga|Northeastern Katanga|Kuzeydoğu Katanga|27.87|-7.0|african|hills|tropical_wet||cod_katanga|river valley (Luvua)
+cod_maniema|Maniema|Maniema|27.02|-3.14|african|jungle|tropical_wet||cod_katanga|river valley (Lualaba)
+cod_northern_equateur|Northern Équateur|Kuzey Équateur|20.48|2.8|african|jungle|tropical_wet||cod_orientale|river valley (Congo)
+cod_northwestern_orientale|Northwestern Orientale|Kuzeybatı Orientale|25.05|3.54|african|jungle|tropical_wet||cod_orientale|river valley (Uele)
+cod_orientale|Southern Équateur|Güney Équateur|20.72|-0.52|african|jungle|tropical_wet||cod_orientale|river valley (Tshuapa)
+cod_orientale_2|Orientale|Orientale|26.01|0.04|african|jungle|tropical_wet||cod_orientale|river valley (Lomami)
+cod_southeastern_katanga|Southeastern Katanga|Güneydoğu Katanga|27.35|-10.83|african|hills|tropical_wet||cod_katanga|river valley (Lufira); city hinterland (Lubumbashi)
+cod_southern_bandundu|Southern Bandundu|Güney Bandundu|18.2|-6.07|african|jungle|tropical_wet||cod_bandundu|river valley (Kwango)
+cod_western_katanga|Western Katanga|Batı Katanga|24.02|-9.16|african|hills|tropical_wet||cod_katanga|river valley (Sankuru)
+cog_congo|Likouala & Sangha|Likouala ve Sangha|16.14|0.94|african|jungle|tropical_wet||cog_congo|river valley (Sangha)
+cog_plateaux_pool|Plateaux & Pool|Plateaux ve Pool|14.02|-3.16|african|hills|tropical_wet|CP|cog_congo|river valley (Kouilou-Niari); city hinterland (Brazzaville); coast
+col_amazonas|Caquetá & Meta|Caquetá ve Meta|-73.35|2.23|latin_american|mountains|tropical_wet||col_amazonas|mountain; river valley (Negro); city hinterland (Bogota)
+col_amazonas_2|Amazonas, Colombia|Amazonas Departmantı, Kolombiya|-71.2|-0.82|latin_american|hills|tropical_wet||col_amazonas|river valley (Japurá)
+col_antioquia|Antioquia, Chocó & Casanare|Antioquia, Chocó ve Casanare|-74.32|6.28|latin_american|mountains|highland|CP|col_antioquia|mountain; river valley (Atrato); city hinterland (Medellin); coast
+col_bolivar_magdalena|Bolívar & Magdalena|Bolívar ve Magdalena|-73.75|9.56|latin_american|mountains|highland|CP|col_antioquia|mountain; river valley (Magdalena); city hinterland (Barranquilla); coast
+col_narino_cauca|Nariño & Cauca|Nariño ve Cauca|-76.66|2.07|latin_american|mountains|highland|CP|col_amazonas|mountain; river valley (Putumayo); city hinterland (Cali); coast
+col_vichada_guainia|Vichada & Guainía|Vichada ve Guainía|-69.16|3.89|latin_american|jungle|tropical_wet||col_amazonas|river valley (Negro)
 cri_costa_rica|Costa Rica|Kosta Rika|-84.19|9.98|native_american|plains|tropical_wet|CP|cri_costa_rica|city hinterland (San Jose); coast
 cub_cuba|Cuba|Küba|-79.03|21.62|native_american|plains|tropical_savanna|CP|cub_cuba|island; city hinterland (Havana)
 cyp_cyprus|Cyprus (Nicosia & Paphos)|Kıbrıs (Lefkoşa ve Baf)|32.88|34.93|hellenic|plains|mediterranean|CP|cyp_cyprus|island; coast
@@ -187,7 +369,7 @@ deu_holstein|Holstein & Hamburg|Holstein ve Hamburg|10.17|53.9|germanic|plains|t
 deu_lower_rhine|Cologne & Lower Rhine|Köln ve Aşağı Ren|6.86|51.1|germanic|forest|temperate_oceanic|HH|deu_rhineland|river valley; river valley (Rhine); city hinterland (Essen)
 deu_lower_saxony|Lower Saxony (Hanover)|Aşağı Saksonya (Hannover)|9.85|52.69|germanic|plains|temperate_oceanic||deu_lower_saxony|river valley (Weser)
 deu_mecklenburg|Mecklenburg|Mecklenburg|11.8|53.65|germanic|plains|temperate_oceanic|CPHH|deu_mecklenburg|coast
-deu_pomerania|Western Pomerania|Batı Pomeranya|13.33|53.86|germanic|plains|temperate_oceanic|CP|deu_mecklenburg|coast; coast
+deu_pomerania|Western Pomerania|Vorpommern|13.33|53.86|germanic|plains|temperate_oceanic|CP|deu_mecklenburg|coast; coast
 deu_rhineland|Palatinate & Saar|Pfalz ve Saar|7.38|49.85|germanic|forest|temperate_oceanic||deu_rhineland|river valley; river valley (Moselle)
 deu_saxony|Saxony|Saksonya|13.34|51.05|germanic|hills|continental||deu_saxony|river valley (Elbe)
 deu_saxony_anhalt|Saxony-Anhalt (Magdeburg)|Saksonya-Anhalt (Magdeburg)|11.7|52.0|germanic|forest|temperate_oceanic||deu_brandenburg|river valley; river valley (Elbe)
@@ -202,25 +384,31 @@ dnk_funen|Funen & South Jutland|Fyn ve Güney Jutland|9.44|55.36|germanic|forest
 dnk_jutland|Central Jutland|Orta Jutland|9.39|56.25|germanic|forest|temperate_oceanic|CP|dnk_jutland|coast
 dnk_north_jutland|North Jutland|Kuzey Jutland|9.68|57.05|germanic|forest|temperate_oceanic|CP|dnk_jutland|coast
 dnk_zealand|Zealand|Zealand|11.71|55.29|germanic|forest|temperate_oceanic|CP|dnk_zealand|strait; island
-dom_dominican_rep|Dominican Rep.|Dominik Cumhuriyeti|-70.5|18.9|native_american|plains|tropical_savanna|CP|dom_dominican_rep|island; river valley (Yaque del Norte); city hinterland (Santo Domingo)
-dza_ahaggar|Ahaggar (Tamanrasset)|Ahaggar (Tamanrasset)|5.12|23.97|arabic|desert|arid||dza_algerian_sahara|mountain desert; desert
+dom_dominican_rep|Dominican Republic|Dominik Cumhuriyeti|-70.5|18.9|native_american|plains|tropical_savanna|CP|dom_dominican_rep|island; river valley (Yaque del Norte); city hinterland (Santo Domingo)
+dza_ahaggar|Western Ahaggar|Batı Ahaggar|3.26|23.75|arabic|desert|arid||dza_algerian_sahara|desert
 dza_algerian_sahara|Ouargla & Ghardaïa (M'zab)|Varkla ve Gardaya (M'zab)|5.39|30.79|arabic|desert|arid||dza_algerian_sahara|oasis; desert
 dza_algiers|Algiers (Mitidja)|Cezayir (Mitidja)|2.92|36.21|arabic|mountains|highland|CP|dza_algiers|capital hinterland; mountain; city hinterland (Algiers); coast
 dza_annaba|Annaba & El Kala (Bône)|Annaba (Bona) ve El Kala|7.74|36.45|arabic|mountains|highland|CP|dza_constantine|port coast; mountain; coast
 dza_aures|Aurès|Evras|6.93|35.14|arabic|mountains|highland||dza_constantine|mountain; mountain
 dza_chelif|Chélif Valley (Dahra)|Şelif Vadisi (Dahra)|1.71|36.09|arabic|mountains|highland|CP|dza_algiers|river valley; mountain; coast
 dza_constantine|Constantine|Konstantin|6.76|36.25|arabic|mountains|highland|CP|dza_constantine|plateau city; mountain; coast
+dza_eastern_ahaggar|Eastern Ahaggar|Doğu Ahaggar|8.28|23.26|arabic|desert|arid||dza_algerian_sahara|desert
 dza_high_plateaus|High Plateaus (Djelfa & Laghouat)|Yüksek Platolar (Celfa ve Lağvat)|3.43|34.29|arabic|mountains|highland||dza_algiers|steppe; mountain
 dza_kabylia|Kabylia (Djurdjura)|Kabiliye (Cürcüra)|4.25|36.31|arabic|mountains|highland|C|dza_algiers|mountain; mountain; coast
+dza_northeastern_saoura|Northeastern Saoura|Kuzeydoğu Savra|-2.56|30.15|arabic|desert|arid||dza_oran|desert
+dza_northern_touat|Northern Touat|Kuzey Tuvat|0.44|28.56|arabic|desert|arid||dza_algerian_sahara|desert
+dza_northwestern_ahaggar|Northwestern Ahaggar|Kuzeybatı Ahaggar|4.02|26.88|arabic|desert|arid||dza_algerian_sahara|desert
 dza_oran|Oran|Oran|0.1|35.72|arabic|mountains|highland|CP|dza_oran|port; mountain; coast
 dza_saharan_atlas|Saharan Atlas (Naâma & El Bayadh)|Sahra Atlası (Naama ve Bayad)|0.4|32.79|arabic|desert|arid||dza_oran|mountain; mountain; desert
-dza_saoura|Saoura (Béchar & Tindouf)|Savra (Beşşar ve Tindouf)|-4.24|28.95|arabic|desert|arid||dza_oran|desert; desert
+dza_saoura|Southwestern Saoura|Güneybatı Savra|-6.1|27.62|arabic|desert|arid||dza_oran|desert
 dza_setif|Sétif & Bejaia (Lesser Kabylia)|Setif ve Bicaye|5.38|36.38|arabic|mountains|highland|CP|dza_constantine|highland coast; mountain; coast
 dza_souf|Souf (El Oued)|Suf (El Vadi)|6.96|33.22|arabic|desert|arid||dza_constantine|dune oasis; desert
+dza_southern_ahaggar|Southern Ahaggar|Güney Ahaggar|5.28|21.15|arabic|desert|arid||dza_algerian_sahara|desert
+dza_southern_touat|Southern Touat|Güney Tuvat|1.3|21.99|arabic|desert|arid||dza_algerian_sahara|desert
 dza_tassili|Tassili n'Ajjer (Illizi)|Tassili n'Ajjer (İlizi)|8.35|26.8|arabic|desert|arid||dza_algerian_sahara|plateau desert; desert
 dza_tiaret|Tiaret & Saïda (High Plateaus)|Tihert ve Saida (Yüksek Platolar)|0.94|34.93|arabic|mountains|highland||dza_oran|steppe; mountain
 dza_tlemcen|Tlemcen (Zayyanid Heartland)|Tilimsan (Zeyyaniler)|-1.04|34.76|arabic|mountains|highland|CP|dza_oran|highland; mountain; coast
-dza_touat|Touat (Adrar)|Tuvat (Adrar)|-0.44|25.7|arabic|desert|arid||dza_algerian_sahara|oasis; desert
+dza_touat|Western Touat|Batı Tuvat|-1.96|25.5|arabic|desert|arid||dza_algerian_sahara|desert
 dza_zibans|Zibans (Biskra)|Zibanlar (Biskra)|5.34|34.5|arabic|hills|mediterranean||dza_constantine|oasis
 ecu_ecuador|Ecuador|Ekvador|-78.39|-1.45|latin_american|mountains|highland|CP|ecu_ecuador|mountain; river valley (Napo); city hinterland (Guayaquil); coast
 egy_aswan|Aswan & Nubia|Asvan ve Nübye|32.55|23.24|arabic|desert|arid||egy_upper_egypt|cataract; desert; river valley (Nile)
@@ -230,13 +418,15 @@ egy_delta|Alexandria & Beheira|İskenderiye ve Buhayra|30.21|30.66|arabic|desert
 egy_eastern_delta|Eastern Delta (Damietta & Dakahlia)|Doğu Delta (Dimyat ve Dakahliye)|31.26|31.2|arabic|marsh|mediterranean|CP|egy_delta|delta; river valley (Damietta Branch); delta; coast
 egy_eastern_desert|Eastern Desert & Red Sea Coast|Doğu Çölü ve Kızıldeniz Kıyısı|33.5|25.17|arabic|desert|arid|CP|egy_upper_egypt|mining coast; desert; coast
 egy_fayyum|Fayyum & Beni Suef|Feyyum ve Beni Süveyf|30.56|29.17|arabic|desert|arid||egy_cairo|oasis; desert
-egy_giza|Giza & Bahariya|Giza ve Baharriye|29.5|28.85|arabic|desert|arid|HHH|egy_cairo|pyramids; desert; city hinterland (El Giza)
+egy_giza|Giza & Bahariya|Giza ve Bahariye|29.5|28.85|arabic|desert|arid|HHH|egy_cairo|pyramids; desert; city hinterland (El Giza)
 egy_isthmus|Suez Isthmus (Ismailia & Port Said)|Süveyş Kıstağı (İsmailiye ve Port Said)|32.15|30.2|arabic|desert|arid|CP|egy_cairo|canal route; desert; river valley (Suez Canal); delta
 egy_marmarica|Marmarica (Matruh)|Marmarika (Matruh)|26.96|29.7|arabic|desert|arid|CP|egy_delta|desert coast; desert; coast
 egy_minya|Minya (Middle Egypt)|Minya (Orta Mısır)|30.06|28.14|arabic|desert|arid||egy_cairo|river valley; desert; river valley (Nile)
-egy_new_valley|Western Oases (New Valley)|Batı Vahaları (Yeni Vadi)|28.58|24.77|arabic|desert|arid||egy_upper_egypt|oasis; desert
+egy_new_valley|Eastern Western Oases|Doğu Batı Vahaları|30.78|24.41|arabic|desert|arid||egy_upper_egypt|desert
+egy_northwestern_western_oases|Northwestern Western Oases|Kuzeybatı Batı Vahaları|27.5|26.41|arabic|desert|arid||egy_upper_egypt|desert
 egy_sinai|North Sinai (Via Maris)|Kuzey Sina (Via Maris)|33.72|30.42|arabic|desert|arid|CP|egy_sinai|land bridge; desert; coast
 egy_south_sinai|South Sinai|Güney Sina|33.8|29.01|arabic|desert|arid|CP|egy_sinai|mountain; desert; coast
+egy_southwestern_western_oases|Southwestern Western Oases|Güneybatı Batı Vahaları|26.94|23.45|arabic|desert|arid||egy_upper_egypt|desert
 egy_thebes|Thebes (Qena & Luxor)|Teb (Kına ve Luksor)|32.56|25.87|arabic|desert|arid||egy_upper_egypt|river valley; desert; river valley (Nile)
 egy_upper_egypt|Asyut & Sohag|Asyut ve Sohag|31.45|26.87|arabic|desert|arid||egy_upper_egypt|river valley; desert; river valley (Nile)
 eri_eritrea|Eritrea|Eritre|38.85|15.36|african|desert|arid|CP|eri_eritrea|desert; river valley (Tekezé); coast
@@ -270,16 +460,20 @@ est_osel|Ösel & Dagö (Saaremaa)|Ösel ve Dagö (Saaremaa)|22.56|58.53|slavic|f
 est_parnu|Pärnu & Viljandi|Pärnu ve Viljandi|24.98|58.37|slavic|plains|temperate_oceanic|CP|est_estonia|coast; coast
 est_tartu|Dorpat (Tartu & Võru)|Dorpat (Tartu ve Võru)|26.79|58.08|slavic|plains|subarctic||est_estonia|plains region
 est_virumaa|Virumaa (Narva)|Virumaa (Narva)|26.77|59.08|slavic|plains|subarctic|CP|est_estonia|frontier; coast
-eth_oromiya|Oromiya|Oromia Bölgesi|38.19|9.26|african|mountains|highland||eth_oromiya|mountain; river valley (Blue Nile); city hinterland (Addis Ababa)
-eth_somali|Somali|Somali Bölgesi|43.32|6.95|african|desert|arid||eth_somali|desert; river valley (Shebelle)
+eth_amhara_afar|Amhara & Afar|Amhara ve Afar|38.96|12.08|african|mountains|highland||eth_oromiya|mountain; river valley (Awash)
+eth_oromiya|Oromia|Oromia|36.34|9.41|african|mountains|highland||eth_oromiya|mountain; river valley (Blue Nile); city hinterland (Addis Ababa)
+eth_somali|Somali Region|Somali Bölgesi|44.08|7.88|african|desert|arid||eth_somali|desert; river valley (Shebelle)
+eth_southeastern_oromia|Southeastern Oromia|Güneydoğu Oromia|39.82|6.74|african|mountains|highland||eth_oromiya|mountain; river valley (Shebelle)
+eth_southern_nations|Southern Nations|Güney Ulusları|36.27|6.71|african|mountains|highland||eth_oromiya|mountain; river valley (Omo)
+eth_southwestern_somali|Southwestern Somali|Güneybatı Somali|41.93|5.25|african|desert|arid||eth_somali|desert; river valley (Shebelle)
 fin_hame|Häme (Tavastia)|Häme|24.39|61.85|magyar_finnic|forest|subarctic|CP|fin_south_finland|lake plateau; river valley (Kokemäenjoki); coast
 fin_lapland|Lapland|Laponya|26.34|67.72|magyar_finnic|arctic|arctic|CP|fin_north_finland|arctic; river valley (Kemijoki); coast
 fin_north_finland|Oulu & Kainuu|Oulu ve Kainuu|27.41|64.79|magyar_finnic|forest|subarctic|CP|fin_north_finland|river valley (Oulujoki); coast
 fin_ostrobothnia|Ostrobothnia|Pohjanmaa|23.02|63.0|magyar_finnic|forest|subarctic|CP|fin_south_finland|coastal plain; coast
 fin_savonia|Karelia & Savonia|Karelya ve Savonya|28.46|62.54|magyar_finnic|forest|subarctic||fin_south_finland|lakeland
 fin_south_finland|Uusimaa & Southwest Finland|Uusimaa ve Güneybatı Finlandiya|24.41|60.56|magyar_finnic|forest|temperate_oceanic|CP|fin_south_finland|capital hinterland; city hinterland (Helsinki); coast
-fji_fiji|Fiji|Fiji|166.5|-17.45|oceanian|plains|tropical_savanna|CP|fji_fiji|island
-flk_falkland_is|Falkland Is.|Falkland Adaları|-59.37|-51.73|latin_american|plains|continental|CP|flk_falkland_is|island
+fji_fiji|Fiji|Fiji|178.5|-17.45|oceanian|plains|tropical_savanna|CP|fji_fiji|island
+flk_falkland_is|Falkland Islands|Falkland Adaları|-59.37|-51.73|latin_american|plains|continental|CP|flk_falkland_is|island
 fra_alsace|Alsace|Alsas|7.4|48.28|latin|hills|temperate_oceanic||fra_alsace|river valley (Rhine)
 fra_aquitaine|Guyenne (Bordeaux)|Guyenne (Bordo)|0.14|44.83|latin|plains|temperate_oceanic|CP|fra_aquitaine|river valley; river valley (Dordogne); coast
 fra_auvergne|Auvergne|Overnya|3.22|45.47|latin|hills|temperate_oceanic||fra_auvergne|volcanic highland; river valley (Loire)
@@ -291,7 +485,7 @@ fra_dauphine|Dauphiné|Dofine|5.37|44.87|latin|mountains|temperate_oceanic||fra_
 fra_flanders_artois|French Flanders & Artois|Fransız Flandre ve Artois|2.7|50.47|latin|plains|temperate_oceanic|CP|fra_picardy|cloth towns; river valley (Scheldt); city hinterland (Lille); coast
 fra_franche_comte|Franche-Comté|Franche-Comté|6.06|47.19|latin|hills|temperate_oceanic||fra_burgundy|mountain; river valley (Doubs)
 fra_gascony|Gascony & Béarn|Gaskonya ve Béarn|-0.35|43.56|latin|hills|temperate_oceanic|CP|fra_aquitaine|mountain foothills; coast
-fra_guyane_francaise|Guyane française|Fransız Guyanası|-53.25|3.92|latin|hills|tropical_wet|CP|fra_guyane_francaise|river valley (Maroni); coast
+fra_guyane_francaise|French Guiana|Fransız Guyanası|-53.25|3.92|latin|hills|tropical_wet|CP|fra_guyane_francaise|river valley (Maroni); coast
 fra_ile_de_france|Île-de-France|Île-de-France|2.18|48.42|latin|plains|temperate_oceanic|HH|fra_ile_de_france|river valley (Seine); city hinterland (Paris)
 fra_languedoc|Languedoc|Langedok|3.16|43.37|latin|plains|temperate_oceanic|CP|fra_languedoc|coast; river valley (Rhône); coast
 fra_limousin|Limousin & Marche|Limousin ve Marche|2.6|45.72|latin|plains|temperate_oceanic||fra_auvergne|river valley (Loire)
@@ -345,7 +539,7 @@ gha_ghana|Ghana|Gana|-1.22|7.95|african|jungle|tropical_wet|CP|gha_ghana|river v
 gin_guinea|Guinea|Gine|-10.94|10.43|african|hills|tropical_wet|CP|gin_guinea|river valley (Niger); city hinterland (Conakry); coast
 gmb_gambia|Gambia|Gambiya|-15.41|13.45|african|plains|tropical_savanna|CP|gmb_gambia|river valley (Gambia); coast
 gnb_guinea_bissau|Guinea-Bissau|Gine-Bissau|-14.97|12.03|african|plains|tropical_savanna|CP|gnb_guinea_bissau|river valley (Geba); coast
-gnq_eq_guinea|Eq. Guinea|Ekvator Ginesi|10.34|1.71|african|jungle|tropical_wet|CP|gnq_eq_guinea|river valley (Benito); coast
+gnq_eq_guinea|Equatorial Guinea|Ekvator Ginesi|10.34|1.71|african|jungle|tropical_wet|CP|gnq_eq_guinea|river valley (Benito); coast
 grc_achaea|Western Greece (Achaea & Aetolia)|Batı Yunanistan (Ahaya ve Aitolya)|21.57|38.27|hellenic|hills|mediterranean|CP|grc_morea|coast; coast
 grc_aegean_isles|Southern Aegean (Cyclades & Dodecanese)|Güney Ege (Kiklad ve On İki Ada)|26.42|36.7|hellenic|plains|mediterranean|CP|grc_aegean_isles|island; island
 grc_attica|Attica|Attika|23.61|37.86|hellenic|plains|mediterranean|CP|grc_morea|city hinterland; city hinterland (Athens); coast
@@ -359,7 +553,18 @@ grc_north_aegean|Northern Aegean (Lesbos, Chios, Samos)|Kuzey Ege (Midilli, Sak�
 grc_sterea|Central Greece (Boeotia & Phocis)|Orta Yunanistan (Beotya ve Fokis)|22.83|38.65|hellenic|plains|mediterranean|CP|grc_morea|coast
 grc_thrace_greece|Western Thrace|Batı Trakya|25.12|41.15|hellenic|plains|mediterranean|CP|grc_thrace_greece|river valley (Maritsa); coast
 grc_west_macedonia|Western Macedonia|Batı Makedonya|21.45|40.34|hellenic|plains|continental||grc_central_greece|mountain; river valley (Haliacmon)
-grl_greenland|Greenland|Grönland|-41.35|74.74|native_american|arctic|arctic|CP|grl_greenland|island
+grl_central_northeast_greenland|Central Northeast Greenland|Orta Kuzeydoğu Grönland|-29.27|77.81|native_american|arctic|arctic|CP|grl_greenland|coast
+grl_central_qaasuitsup|Central Qaasuitsup|Orta Qaasuitsup|-51.37|75.1|native_american|arctic|arctic|CP|grl_greenland|coast
+grl_central_sermersooq|Central Sermersooq|Orta Sermersooq|-39.52|68.2|native_american|arctic|arctic|CP|grl_greenland|coast
+grl_greenland|Southeastern Northeast Greenland|Güneydoğu Kuzeydoğu Grönland|-35.57|72.47|native_american|arctic|arctic|CP|grl_greenland|coast
+grl_northeastern_sermersooq|Northeastern Sermersooq|Kuzeydoğu Sermersooq|-29.94|69.87|native_american|arctic|arctic|CP|grl_greenland|coast
+grl_northern_northeast_greenland|Northern Northeast Greenland|Kuzey Kuzeydoğu Grönland|-28.9|81.35|native_american|arctic|arctic|CP|grl_greenland|coast
+grl_northern_qaasuitsup|Northern Qaasuitsup|Kuzey Qaasuitsup|-59.37|78.32|native_american|arctic|arctic|CP|grl_greenland|coast
+grl_northwestern_northeast_greenland|Northwestern Northeast Greenland|Kuzeybatı Kuzeydoğu Grönland|-47.46|80.51|native_american|arctic|arctic|CP|grl_greenland|coast
+grl_qeqqata|Qeqqata|Qeqqata|-47.69|65.09|native_american|forest|subarctic|CP|grl_greenland|coast
+grl_southern_northeast_greenland|Southern Northeast Greenland|Güney Kuzeydoğu Grönland|-31.72|75.01|native_american|arctic|arctic|CP|grl_greenland|coast
+grl_southern_qaasuitsup|Southern Qaasuitsup|Güney Qaasuitsup|-48.61|70.42|native_american|arctic|arctic|CP|grl_greenland|coast
+grl_southwestern_sermersooq|Southwestern Sermersooq|Güneybatı Sermersooq|-46.09|63.82|native_american|forest|subarctic|CP|grl_greenland|coast
 gtm_guatemala|Guatemala|Guatemala|-90.36|15.7|native_american|plains|tropical_savanna|CP|gtm_guatemala|river valley (Motagua); city hinterland (Guatemala); coast
 guy_guyana|Guyana|Guyana|-58.98|4.79|latin_american|hills|tropical_wet|CP|guy_guyana|river valley (Essequibo); coast
 hnd_honduras|Honduras|Honduras|-86.63|14.82|native_american|plains|tropical_savanna|CP|hnd_honduras|river valley (Coco); coast
@@ -389,16 +594,17 @@ idn_kalimantan_timur|East Kalimantan (Kutai)|Doğu Kalimantan (Kutai)|116.39|1.3
 idn_lampung|Lampung & Banten (Sunda Strait)|Lampung ve Banten (Sunda Boğazı)|105.27|-5.26|southeast_asian|jungle|tropical_wet|CP|idn_riau|strait; coast
 idn_lombok|Lombok & Sumbawa|Lombok ve Sumbava|117.5|-8.61|southeast_asian|jungle|tropical_monsoon|CP|idn_jawa_timur|island; island
 idn_maluku|Maluku|Maluku|129.74|-4.67|southeast_asian|jungle|tropical_wet|CP|idn_maluku|island
-idn_maluku_utara|Maluku Utara|Kuzey Maluku|127.55|0.23|southeast_asian|jungle|tropical_wet|CP|idn_maluku_utara|island
+idn_maluku_utara|North Maluku|Kuzey Maluku|127.55|0.23|southeast_asian|jungle|tropical_wet|CP|idn_maluku_utara|island
 idn_minahasa|Minahasa & Gorontalo|Minahasa ve Gorontalo|123.53|0.96|southeast_asian|jungle|tropical_wet|CP|idn_kalimantan_timur|peninsula; coast
 idn_minangkabau|Minangkabau (West Sumatra)|Minangkabau (Batı Sumatra)|100.44|-0.83|southeast_asian|hills|tropical_wet|CP|idn_riau|highland; mountain; coast
-idn_nusa_tenggara_timur|Nusa Tenggara Timur|Doğu Nusa Tenggara|122.19|-9.25|southeast_asian|plains|tropical_monsoon|CP|idn_nusa_tenggara_timur|island
+idn_nusa_tenggara_timur|East Nusa Tenggara|Doğu Nusa Tenggara|122.19|-9.25|southeast_asian|plains|tropical_monsoon|CP|idn_nusa_tenggara_timur|island
 idn_palembang|Palembang (Srivijaya)|Palembang (Srivijaya)|104.57|-3.1|southeast_asian|jungle|tropical_wet|CP|idn_riau|river port; city hinterland (Palembang); coast
-idn_papua|Papua (Western New Guinea)|Papua (Batı Yeni Gine)|138.65|-4.64|southeast_asian|hills|tropical_wet|CP|idn_papua|mountain jungle; mountain; river valley (Digul); coast
+idn_papua|Northwestern Papua|Kuzeybatı Papua|137.92|-3.39|southeast_asian|mountains|highland|CP|idn_papua|mountain; river valley (Mamberamo); coast
 idn_riau|Riau & the Straits Islands|Riau ve Boğaz Adaları|102.05|0.58|southeast_asian|jungle|tropical_wet|CP|idn_riau|strait; river valley (Batang Indragiri); coast
 idn_south_kalimantan_banjar|South Kalimantan (Banjar)|Güney Kalimantan (Banjar)|115.43|-2.97|southeast_asian|jungle|tropical_wet|CP|idn_kalimantan_tengah|river valley (Barito); coast
 idn_south_sulawesi|South Sulawesi (Makassar)|Güney Sulavesi (Makasar)|119.96|-3.34|southeast_asian|jungle|tropical_wet|CP|idn_kalimantan_timur|port; city hinterland (Makassar); coast
 idn_southeast_sulawesi|Southeast Sulawesi|Güneydoğu Sulavesi|122.07|-4.13|southeast_asian|jungle|tropical_wet|CP|idn_kalimantan_timur|peninsula; coast
+idn_southeastern_papua|Southeastern Papua|Güneydoğu Papua|139.72|-6.45|southeast_asian|jungle|tropical_wet|CP|idn_papua|river valley (Digul); coast
 idn_sumatera_utara|North Sumatra (Batak Lands)|Kuzey Sumatra (Batak Ülkesi)|99.04|2.21|southeast_asian|jungle|tropical_wet|CP|idn_sumatera_utara|highland lake; river valley (Asahan); city hinterland (Medan); coast
 idn_west_java|West Java (Sunda & Batavia)|Batı Cava (Sunda ve Batavya)|107.6|-6.91|southeast_asian|jungle|tropical_wet|CP|idn_jawa_timur|highland port; city hinterland (Jakarta); coast
 idn_west_kalimantan|West Kalimantan|Batı Kalimantan|111.15|-0.1|southeast_asian|jungle|tropical_wet|CP|idn_kalimantan_tengah|river valley (Kapuas); coast
@@ -511,7 +717,7 @@ isl_indian_ocean|Indian Ocean Islands|Hint Okyanusu Adaları|73.87|-3.33|african
 isl_mediterranean|Mediterranean Islands|Akdeniz Adaları|6.57|40.27|oceanian|mountains|mediterranean|CP|isl_mediterranean|island; mountain; coast
 isl_melanesia|Melanesia Islands|Melanezya Adaları|166.35|-10.8|oceanian|plains|tropical_wet|CP|isl_melanesia|island
 isl_micronesia|Micronesia Islands|Mikronezya Adaları|134.03|8.64|oceanian|jungle|tropical_wet|CP|isl_micronesia|island
-isl_polynesia|Polynesia Islands|Polinezya Adaları|-157.08|7.78|oceanian|jungle|tropical_wet|CP|isl_polynesia|island
+isl_polynesia|Polynesia Islands|Polinezya Adaları|-158.59|7.78|oceanian|jungle|tropical_wet|CP|isl_polynesia|island
 isr_coastal_plain|Coastal Plain (Jaffa & Gaza)|Kıyı Ovası (Yafa ve Gazze)|34.77|31.93|arabic|plains|mediterranean|CP|isr_judea|coast; city hinterland (Tel Aviv-Yafo); coast
 isr_galilee|Galilee|Celile|35.35|32.87|arabic|plains|mediterranean|CPH|isr_galilee|river valley (Jordan); city hinterland (Haifa); coast
 isr_judea|Judea (Jerusalem)|Yahuda (Kudüs)|35.23|31.93|arabic|plains|semi_arid||isr_judea|highland; city hinterland (Jerusalem)
@@ -570,19 +776,25 @@ jpn_south_kyushu|Southern Kyushu (Satsuma & Higo)|Güney Kyuşu (Satsuma ve Higo
 jpn_suruga|Suruga & Tōtōmi (Shizuoka)|Suruga ve Tōtōmi (Şizuoka)|138.32|35.01|japonic|plains|humid_subtropical|CP|jpn_nagano|Tokaido coast; coast
 jpn_tokai|Tokai (Owari & Mikawa)|Tokay (Owari ve Mikava)|136.9|35.26|japonic|plains|humid_subtropical|CP|jpn_nagano|highway plain; city hinterland (Nagoya); coast
 kaz_akmola|Akmola (Astana)|Akmola (Astana)|69.99|51.76|turkic|plains|continental||kaz_qaraghandy|steppe; river valley (Ishim)
-kaz_aqtobe|Aktobe (Turgay)|Aktöbe (Turgay)|58.66|48.54|turkic|plains|continental||kaz_aqtobe|steppe; river valley (Syr Dar)
+kaz_aqtobe|Northwestern Aktobe|Kuzeybatı Aktöbe|57.29|49.48|turkic|plains|continental||kaz_aqtobe|plains region
 kaz_atyrau|Atyrau (Ural Mouth)|Atırav (Ural Ağzı)|52.14|47.53|turkic|plains|continental||kaz_aqtobe|river mouth; river valley (Ural)
 kaz_east_kazakhstan|East Kazakhstan (Irtysh & Altai)|Doğu Kazakistan (İrtiş ve Altay)|81.52|48.78|turkic|hills|continental||kaz_east_kazakhstan|mountain river; river valley (Irtysh)
-kaz_kostanay|Kostanay & North Kazakhstan|Kostanay ve Kuzey Kazakistan|65.83|52.34|turkic|plains|continental||kaz_aqtobe|grain steppe; river valley (Tobol)
+kaz_eastern_karaganda|Eastern Karaganda|Doğu Karaganda|74.9|47.76|turkic|hills|continental||kaz_qaraghandy|hills region
+kaz_kostanay|Kostanay|Kostanay|64.06|51.57|turkic|plains|continental||kaz_aqtobe|river valley (Tobol)
 kaz_kyzylorda|Kyzylorda (Syr Darya)|Kızılorda (Seyhun)|63.67|45.16|turkic|desert|arid||kaz_qaraghandy|river steppe; desert; river valley (Syr Dar)
 kaz_mangystau|Mangystau (Caspian Peninsula)|Mangistau (Hazar Yarımadası)|53.95|44.1|turkic|steppe|continental|CP|kaz_aqtobe|desert coast; steppe; coast
+kaz_north_kazakhstan|North Kazakhstan|Kuzey Kazakistan|69.27|53.83|turkic|plains|continental||kaz_aqtobe|river valley (Ishim)
 kaz_pavlodar|Pavlodar (Irtysh)|Pavlodar (İrtiş)|76.25|52.05|turkic|plains|continental||kaz_qaraghandy|river steppe; river valley (Irtysh)
-kaz_qaraghandy|Karaganda (Saryarka)|Karaganda (Sarıarka)|71.02|48.17|turkic|hills|continental||kaz_qaraghandy|steppe mining
+kaz_qaraghandy|Central Karaganda|Orta Karaganda|72.04|48.86|turkic|hills|continental||kaz_qaraghandy|hills region
 kaz_semirechye|Semirechye (Almaty)|Yedisu (Almatı)|77.97|44.96|turkic|hills|continental||kaz_east_kazakhstan|Tian Shan foothills; river valley (Ili); city hinterland (Almaty)
+kaz_southeastern_aktobe|Southeastern Aktobe|Güneydoğu Aktöbe|59.9|47.69|turkic|plains|continental||kaz_aqtobe|river valley (Syr Dar)
 kaz_turkestan|Turkestan (Syr Darya Cities)|Türkistan (Seyhun Şehirleri)|68.51|43.21|turkic|desert|arid||kaz_east_kazakhstan|Silk Road; desert; river valley (Syr Dar)
 kaz_west_kazakhstan|West Kazakhstan (Ural River)|Batı Kazakistan (Ural Nehri)|50.68|49.78|turkic|plains|continental||kaz_aqtobe|river steppe; river valley (Ural)
+kaz_western_karaganda|Western Karaganda|Batı Karaganda|67.21|47.87|turkic|plains|continental||kaz_qaraghandy|plains region
 kaz_zhambyl|Zhambyl (Talas)|Cambıl (Talas)|72.2|44.29|turkic|desert|arid||kaz_east_kazakhstan|Silk Road; desert
-ken_kenya|Kenya|Kenya|37.82|0.55|african|jungle|tropical_wet|CP|ken_kenya|river valley (Tana); city hinterland (Nairobi); coast
+ken_kenya|Eastern Kenya|Doğu Kenya|38.94|1.21|african|desert|arid||ken_kenya|desert; river valley (Tana)
+ken_kenya_coast|Kenya Coast|Kenya Kıyısı|39.31|-2.5|african|jungle|tropical_wet|CP|ken_kenya|river valley (Tana); coast
+ken_kenya_rift_valley|Kenya Rift Valley|Kenya Rift Vadisi|35.82|0.84|african|jungle|tropical_wet||ken_kenya|river valley (Tana); city hinterland (Nairobi)
 kgz_fergana_kg|Osh & Jalal-Abad (Fergana East)|Oş ve Celalabad (Doğu Fergana)|72.39|40.69|turkic|hills|continental||kgz_kyrgyzstan|fertile valley; river valley (Naryn)
 kgz_issyk_kul|Issyk-Kul|Issık Göl|77.93|42.16|turkic|mountains|continental||kgz_kyrgyzstan|lake; mountain; river valley (Naryn)
 kgz_kyrgyzstan|Chuy & Talas|Çuy ve Talas|73.7|42.55|turkic|hills|continental||kgz_kyrgyzstan|valley; mountain
@@ -616,11 +828,13 @@ lby_fezzan|Fezzan (Sabha)|Fizan (Sebha)|13.0|27.51|arabic|desert|arid||lby_fezza
 lby_ghadames|Ghadames|Gadames|10.86|30.3|arabic|desert|arid||lby_tripolitania|oasis; desert
 lby_ghat|Ghat (Tuareg Sahara)|Gat (Tuareg Sahrası)|10.55|26.07|arabic|desert|arid||lby_fezzan|caravan route; desert
 lby_jufra|Jufra|Cufra|17.1|27.92|arabic|desert|arid||lby_fezzan|oasis; desert
-lby_kufra|Kufra Oasis|Kufra Vahası|22.25|23.76|arabic|desert|arid||lby_cyrenaica|oasis; desert
+lby_kufra|Northwestern Kufra Oasis|Kuzeybatı Kufra Vahası|20.45|24.58|arabic|desert|arid||lby_cyrenaica|desert
 lby_misrata|Misrata & Gulf of Sidra|Misrata ve Sirte Körfezi|15.14|30.93|arabic|desert|arid|CP|lby_tripolitania|coast; desert; coast
 lby_murzuq|Murzuq|Murzuk|15.69|24.61|arabic|desert|arid||lby_fezzan|oasis; desert
 lby_nafusa|Jebel Nafusa (Mizdah)|Nefüsa Dağı (Mizde)|12.98|30.39|arabic|desert|arid||lby_tripolitania|mountain; desert
+lby_northeastern_kufra_oasis|Northeastern Kufra Oasis|Kuzeydoğu Kufra Vahası|23.41|25.36|arabic|desert|arid||lby_cyrenaica|desert
 lby_sirte|Ajdabiya & Sirte|Ecdabiye ve Sirte|20.61|29.06|arabic|desert|arid|CP|lby_cyrenaica|desert coast; desert; coast
+lby_southern_kufra_oasis|Southern Kufra Oasis|Güney Kufra Vahası|22.92|21.76|arabic|desert|arid||lby_cyrenaica|desert
 lby_tripolitania|Tripolitania (Tripoli)|Trablusgarp (Trablus)|13.07|32.52|arabic|plains|mediterranean|CP|lby_tripolitania|trade port; city hinterland (Tripoli); coast
 lka_east_ceylon|East Coast (Trincomalee & Batticaloa)|Doğu Kıyısı (Trincomalee ve Batticaloa)|81.37|7.62|indic|jungle|tropical_wet|CP|lka_sri_lanka|harbour coast; coast
 lka_jaffna|Jaffna & Northern Province|Yafna ve Kuzey Eyaleti|80.39|9.34|indic|plains|tropical_monsoon|CP|lka_sri_lanka|peninsula; coast
@@ -653,19 +867,34 @@ mar_tangier|Tangier & Tetouan (Strait)|Tanca ve Tetuan (Boğaz)|-5.43|35.25|arab
 mda_moldova|Bessarabia (Chișinău)|Besarabya (Kişinev)|28.53|46.59|latin|plains|continental||mda_moldova|river valley (Prut)
 mda_north_moldova|Northern Moldova (Bălți)|Kuzey Moldova (Beltsy)|27.85|47.93|latin|plains|continental||mda_moldova|river valley (Dniester)
 mda_transnistria|Transnistria|Transdinyester|29.2|47.18|latin|plains|continental||mda_moldova|river; river valley (Dniester)
-mdg_madagascar|Madagascar|Madagaskar|46.71|-19.37|african|plains|semi_arid|CP|mdg_madagascar|island; river valley (Betsiboka); city hinterland (Antananarivo)
-mex_campeche|Campeche|Campeche|-89.23|19.65|native_american|plains|tropical_savanna|CP|mex_campeche|coast
-mex_chihuahua|Chihuahua|Chihuahua|-103.63|26.94|native_american|desert|arid|CP|mex_chihuahua|desert; river valley (Grande); city hinterland (Monterrey); coast
-mex_jalisco|Jalisco|Jalisco|-101.67|20.75|native_american|mountains|highland|CP|mex_jalisco|mountain; river valley (Lerma); city hinterland (Mexico City); coast
-mex_oaxaca|Oaxaca|Oaxaca|-95.34|17.78|native_american|mountains|highland|CP|mex_oaxaca|mountain; river valley (Grijalva); city hinterland (Puebla); coast
-mex_sonora|Sonora|Sonora|-111.39|28.48|native_american|hills|semi_arid|CP|mex_sonora|river valley (Yaqui); city hinterland (Tijuana); coast
+mdg_atsimo_andrefana_anosy|Atsimo-Andrefana & Anosy|Atsimo-Andrefana ve Anosy|45.07|-23.59|african|plains|semi_arid|CP|mdg_madagascar|river valley (Onilahy); coast
+mdg_madagascar|Melaky & Betsiboka|Melaky ve Betsiboka|46.76|-17.8|african|plains|semi_arid|CP|mdg_madagascar|river valley (Betsiboka); city hinterland (Antananarivo); coast
+mdg_menabe_ihorombe|Menabe & Ihorombe|Menabe ve Ihorombe|46.3|-21.16|african|plains|semi_arid|CP|mdg_madagascar|river valley (Mania); coast
+mdg_sofia_sava|Sofia & Sava|Sofia ve Sava|48.93|-14.97|african|plains|tropical_savanna|CP|mdg_madagascar|coast
+mex_baja_california_sur|Baja California Sur|Güney Aşağı Kaliforniya|-110.03|25.52|native_american|hills|semi_arid|CP|mex_sonora|river valley (Fuerte); coast
+mex_campeche|Campeche & Quintana Roo|Campeche ve Quintana Roo|-89.23|19.65|native_american|plains|tropical_savanna|CP|mex_campeche|coast
+mex_chiapas|Chiapas|Chiapas|-92.5|16.86|native_american|mountains|highland|CP|mex_oaxaca|mountain; river valley (Grijalva); coast
+mex_chihuahua|Southern Chihuahua|Güney Chihuahua|-106.43|27.55|native_american|desert|arid||mex_chihuahua|desert; river valley (Conchos)
+mex_coahuila_tamaulipas|Coahuila & Tamaulipas|Coahuila ve Tamaulipas|-100.68|26.13|native_american|mountains|highland|CP|mex_chihuahua|mountain; river valley (Grande); city hinterland (Monterrey); coast
+mex_durango|Durango|Durango|-104.92|24.93|native_american|mountains|highland||mex_chihuahua|mountain; river valley (San Pedro)
+mex_guerrero|Guerrero|Guerrero|-99.78|18.15|native_american|mountains|highland|CP|mex_jalisco|mountain; river valley (Balsas); city hinterland (Mexico City); coast
+mex_jalisco|Jalisco & Michoacán|Jalisco ve Michoacán|-102.92|20.37|native_american|mountains|highland|CP|mex_jalisco|mountain; river valley (Grande de Santiago); city hinterland (Guadalajara); coast
+mex_northern_chihuahua|Northern Chihuahua|Kuzey Chihuahua|-106.48|30.0|native_american|desert|arid||mex_chihuahua|desert; river valley (Conchos); city hinterland (Ciudad Juarez)
+mex_oaxaca|Oaxaca & Veracruz|Oaxaca ve Veracruz|-96.7|18.22|native_american|mountains|highland|CP|mex_oaxaca|mountain; river valley (Balsas); city hinterland (Puebla); coast
+mex_sonora|Sonora|Sonora|-112.06|29.94|native_american|desert|arid|CP|mex_sonora|desert; river valley (Yaqui); city hinterland (Tijuana); coast
+mex_zacatecas_san_luis_potosi|Zacatecas & San Luis Potosí|Zacatecas ve San Luis Potosí|-101.23|22.52|native_american|hills|tropical_savanna||mex_jalisco|river valley (Moctezuma River)
 mkd_lower_vardar|Lower Vardar & Strumica|Aşağı Vardar ve Ustrumca|22.41|41.57|slavic|plains|continental||mkd_north_macedonia|river valley
 mkd_north_macedonia|Skopje & Northern Vardar|Üsküp ve Kuzey Vardar|21.55|41.92|slavic|plains|continental||mkd_north_macedonia|river valley
 mkd_pelagonia|Pelagonia & Ohrid|Pelagonya ve Ohri|21.13|41.26|slavic|plains|continental||mkd_north_macedonia|lake basin
-mli_kayes|Kayes|Kayes Bölgesi|-8.01|13.29|african|plains|tropical_savanna||mli_kayes|river valley (Baoulé); city hinterland (Bamako)
-mli_timbuktu|Timbuktu|Tombouctou Bölgesi|-1.88|18.85|african|desert|arid|H|mli_timbuktu|desert; river valley (Niger)
+mli_gao_kidal|Gao & Kidal|Gao ve Kidal|1.26|18.0|african|desert|arid||mli_timbuktu|desert; river valley (Niger)
+mli_kayes|Koulikoro & Wassoulou|Koulikoro ve Sikasso|-6.77|12.97|african|plains|tropical_savanna||mli_kayes|river valley (Baoulé); city hinterland (Bamako)
+mli_kayes_2|Kayes|Kayes|-10.24|13.87|african|steppe|semi_arid||mli_kayes|steppe; river valley (Baoulé)
+mli_mopti|Mopti|Mopti|-3.53|14.7|african|steppe|semi_arid||mli_timbuktu|steppe; river valley (Niger)
+mli_northeastern_tombouctou|Northeastern Tombouctou|Kuzeydoğu Tombouktu|-2.89|20.77|african|desert|arid||mli_timbuktu|desert
+mli_northern_tombouctou|Northern Tombouctou|Kuzey Tombouktu|-4.86|23.04|african|desert|arid||mli_timbuktu|desert
+mli_timbuktu|Southern Tombouctou|Güney Tombouktu|-3.32|17.28|african|desert|arid|H|mli_timbuktu|desert; river valley (Niger)
 mmr_arakan|Arakan (Rakhine)|Arakan (Rakhine)|93.74|19.73|southeast_asian|mountains|highland|CP|mmr_shan|coast; mountain; coast
-mmr_chin|Chin Hills|Çin Tepeleri|93.51|22.16|southeast_asian|mountains|highland||mmr_shan|mountain; mountain
+mmr_chin|Chin Hills|Chin Tepeleri|93.51|22.16|southeast_asian|mountains|highland||mmr_shan|mountain; mountain
 mmr_irrawaddy_delta|Irrawaddy Delta (Yangon)|İravadi Deltası (Yangon)|95.37|16.9|southeast_asian|marsh|tropical_monsoon|CP|mmr_tanintharyi|delta port; river valley (Irrawaddy); delta; city hinterland (Rangoon)
 mmr_kachin|Kachin (Myitkyina)|Kaçin (Myitkyina)|97.33|26.08|southeast_asian|plains|humid_subtropical||mmr_shan|mountain river; river valley (Derung-Nmai)
 mmr_martaban|Martaban (Mon & Kayin)|Martaban (Mon ve Kayin)|97.65|17.47|southeast_asian|plains|tropical_monsoon|CP|mmr_tanintharyi|river coast; river valley (Salween); coast
@@ -676,18 +905,26 @@ mmr_tanintharyi|Tenasserim|Tenasserim|98.76|12.69|southeast_asian|plains|tropica
 mmr_upper_burma|Upper Burma (Mandalay & Magway)|Yukarı Burma (Mandalay ve Magway)|95.36|20.74|southeast_asian|hills|tropical_monsoon||mmr_shan|river dry zone; river valley (Irrawaddy); city hinterland (Mandalay)
 mne_montenegro|Zeta & the Coast|Zeta ve Kıyı|18.99|42.55|slavic|mountains|mediterranean|CP|mne_montenegro|coast; mountain; coast
 mne_montenegro_highlands|Montenegrin Highlands|Karadağ Yaylaları|19.47|43.0|slavic|mountains|continental||mne_montenegro|mountain; mountain; river valley (Drina)
+mng_eastern_gobi|Eastern Gobi|Doğu Gobi|109.74|44.53|sinic|desert|arid||mng_omnogovi|desert
 mng_govi_altay|Govi-Altai & Zavkhan|Gobi-Altay ve Zavhan|96.12|46.46|sinic|mountains|continental||mng_govi_altay|mountain desert; mountain; river valley (Ider)
 mng_khangai_south|Khangai (Övörhangay & Bayankhongor)|Hangay (Övörhangay ve Bayanhongor)|100.64|45.46|sinic|desert|arid||mng_omnogovi|mountain pasture; mountain; desert; river valley (Orkhon)
 mng_khentii|Khentii & Dornod (Eastern Steppe)|Hentiy ve Dornod (Doğu Bozkırı)|113.48|47.54|sinic|desert|arid||mng_omnogovi|steppe; desert; river valley (Onon)
 mng_khovd|Khovd & Bayan-Ölgii (Altai)|Hovd ve Bayan-Ölgii (Altay)|91.34|47.53|sinic|mountains|continental||mng_govi_altay|mountain; mountain
-mng_omnogovi|Gobi (Ömnögovi & Dornogovi)|Gobi (Ömnögovi ve Dornogovi)|106.4|44.17|sinic|desert|arid||mng_omnogovi|desert; desert
+mng_omnogovi|Western Gobi|Batı Gobi|104.81|43.99|sinic|desert|arid||mng_omnogovi|desert
 mng_orkhon|Orkhon-Selenge (Karakorum)|Orhun-Selenge (Karakurum)|103.4|48.72|sinic|hills|continental||mng_govi_altay|river valley; river valley (Orkhon)
 mng_tuul|Tuul Valley (Ulaanbaatar)|Tola Vadisi (Ulan Batur)|106.6|47.68|sinic|hills|continental||mng_omnogovi|river valley
 mng_uvs|Uvs & Khövsgöl (Northwest)|Uvs ve Hövsgöl (Kuzeybatı)|97.09|49.99|sinic|steppe|continental||mng_govi_altay|lake; steppe; river valley (Shishged)
-moz_gaza|Gaza|Gaza Bölgesi|33.7|-21.55|african|plains|semi_arid|CP|moz_gaza|river valley (Limpopo); city hinterland (Maputo); coast
-moz_niassa|Niassa|Niassa Bölgesi|36.7|-14.55|african|plains|tropical_savanna|CP|moz_niassa|river valley (Zambezi); coast
-mrt_tagant|Tagant|Tagant Bölgesi|-12.52|17.97|arabic|desert|arid|CP|mrt_tagant|desert; river valley (Senegal); coast
-mrt_tiris_zemmour|Tiris Zemmour|Tiris Zemmour Bölgesi|-9.16|21.5|arabic|desert|arid||mrt_tiris_zemmour|desert
+moz_gaza|Gaza & Inhambane|Gaza ve Inhambane|33.43|-23.43|african|plains|semi_arid|CP|moz_gaza|river valley (Limpopo); city hinterland (Maputo); coast
+moz_niassa|Niassa|Niassa|37.54|-12.84|african|plains|tropical_savanna|CP|moz_niassa|river valley (Lúrio); coast
+moz_sofala_manica|Sofala & Manica|Sofala ve Manica|34.07|-19.05|african|plains|semi_arid|CP|moz_gaza|river valley (Zambezi); coast
+moz_tete|Tete|Tete|32.74|-15.52|african|plains|semi_arid||moz_niassa|river valley (Zambezi)
+moz_zambezia_nampula|Zambezia & Nampula|Zambezia ve Nampula|37.96|-15.93|african|plains|semi_arid|CP|moz_niassa|river valley (Lúrio); coast
+mrt_adrar|Adrar|Adrar|-10.22|21.01|arabic|desert|arid||mrt_tiris_zemmour|desert
+mrt_hodh_ech_chargui|Hodh Ech Chargui|Hodh Ech Chargui|-7.1|18.18|arabic|desert|arid||mrt_tiris_zemmour|desert
+mrt_northeastern_tiris_zemmour|Northeastern Tiris Zemmour|Kuzeydoğu Tiris Zemmour|-8.11|25.09|arabic|desert|arid||mrt_tiris_zemmour|desert
+mrt_tagant|Tagant & Hodh El Gharbi|Tagant ve Hodh El Garbi|-10.71|17.41|arabic|desert|arid||mrt_tagant|desert; river valley (Senegal)
+mrt_tiris_zemmour|Southwestern Tiris Zemmour|Güneybatı Tiris Zemmour|-11.06|23.4|arabic|desert|arid||mrt_tiris_zemmour|desert
+mrt_trarza_inchiri|Trarza & Inchiri|Trarza ve Inchiri|-14.76|18.66|arabic|desert|arid|CP|mrt_tagant|desert; river valley (Senegal); coast
 mwi_malawi|Malawi|Malavi|34.29|-13.22|african|plains|tropical_savanna||mwi_malawi|river valley (Shire)
 mys_east_coast_my|Kelantan & Terengganu (East Coast)|Kelantan ve Terengganu (Doğu Kıyısı)|102.46|5.12|southeast_asian|jungle|tropical_wet|CP|mys_pahang|coast; coast
 mys_johor|Johor|Johor|103.39|2.05|southeast_asian|jungle|tropical_wet|CP|mys_pahang|strait; coast
@@ -698,13 +935,23 @@ mys_perak|Perak (Tin Valley)|Perak (Kalay Vadisi)|101.11|4.77|southeast_asian|ju
 mys_sabah|Sabah|Sabah|117.13|5.35|southeast_asian|jungle|tropical_wet|CP|mys_sabah|coast
 mys_sarawak|Sarawak|Saravak|113.28|2.59|southeast_asian|jungle|tropical_wet|CP|mys_sarawak|river valley (Bajang); coast
 mys_selangor|Selangor (Klang Valley)|Selangor (Klang Vadisi)|101.51|3.27|southeast_asian|jungle|tropical_wet|CP|mys_pahang|tin river; city hinterland (Kuala Lumpur); coast
-nam_namibia|Namibia|Namibya|17.21|-22.13|african|desert|arid|CP|nam_namibia|desert; river valley (Auob); coast
+nam_erongo|Erongo|Erongo|15.94|-22.37|african|desert|arid|CP|nam_namibia|desert; coast
+nam_karas_hardap|Karas & Hardap|Karas ve Hardap|17.52|-26.0|african|desert|arid|CP|nam_namibia|desert; river valley (Auob); coast
+nam_kunene_oshikoto|Kunene & Oshikoto|Kunene ve Oshikoto|14.87|-18.8|african|desert|arid|CP|nam_namibia|desert; river valley (Cunene); coast
+nam_namibia|Otjozondjupa & Omaheke|Otjozondjupa ve Omaheke|19.23|-20.32|african|desert|arid||nam_namibia|desert; river valley (Okavango)
 ncl_new_caledonia|New Caledonia|Yeni Kaledonya|165.7|-21.3|oceanian|plains|tropical_savanna|CP|ncl_new_caledonia|island
-ner_agadez|Agadez|Agadez|10.85|18.21|african|desert|arid||ner_agadez|desert; river valley (Yobe)
-ner_tahoua|Tahoua|Tahoua|4.29|14.68|african|desert|arid||ner_tahoua|desert; river valley (Niger)
-nga_borno|Borno|Borno Eyaleti|12.0|11.45|african|steppe|tropical_wet||nga_borno|steppe; river valley (Yobe)
-nga_niger|Niger|Niger Eyaleti|5.34|9.11|african|plains|tropical_wet|CP|nga_niger|river valley (Niger); city hinterland (Lagos); coast
-nga_taraba|Taraba|Taraba Eyaleti|9.01|9.07|african|plains|tropical_wet|CP|nga_taraba|river valley (Benue); city hinterland (Kano); coast
+ner_agadez|Central Agadez|Orta Agadez|9.85|19.23|african|desert|arid||ner_agadez|desert
+ner_diffa|Diffa|Diffa|13.2|15.87|african|desert|arid||ner_agadez|desert; river valley (Yobe)
+ner_eastern_agadez|Eastern Agadez|Doğu Agadez|13.99|19.6|african|desert|arid||ner_agadez|desert
+ner_northeastern_agadez|Northeastern Agadez|Kuzeydoğu Agadez|12.22|21.87|african|desert|arid||ner_agadez|desert
+ner_southwestern_agadez|Southwestern Agadez|Güneybatı Agadez|7.1|17.79|african|desert|arid||ner_agadez|desert
+ner_tahoua|Tahoua & Tillabéri|Tahoua ve Tillabéri|4.29|14.68|african|desert|arid||ner_tahoua|desert; river valley (Niger)
+ner_zinder|Zinder|Zinder|10.02|14.99|african|desert|arid||ner_agadez|desert
+nga_bauchi_kaduna|Bauchi & Kaduna|Bauchi ve Kaduna|8.62|11.06|african|plains|tropical_wet||nga_taraba|river valley (Bunga); city hinterland (Kano)
+nga_borno|Borno & Yobe|Borno ve Yobe|12.0|11.45|african|steppe|tropical_wet||nga_borno|steppe; river valley (Yobe)
+nga_kogi_oyo|Kogi & Oyo|Kogi ve Oyo|5.36|6.88|african|marsh|tropical_wet|CP|nga_niger|river valley (Niger); delta; city hinterland (Lagos); coast
+nga_niger|Niger & Kebbi|Niger ve Kebbi|5.33|10.85|african|plains|tropical_wet||nga_niger|river valley (Niger); city hinterland (Abuja)
+nga_taraba|Taraba & Benue|Taraba ve Benue|9.29|7.63|african|jungle|tropical_wet|CP|nga_taraba|river valley (Benue); coast
 nic_nicaragua|Nicaragua|Nikaragua|-85.03|12.84|native_american|plains|tropical_savanna|CP|nic_nicaragua|river valley (Grande de Matagalpa); coast
 nld_brabant|Gelderland|Gelderland|5.94|52.06|germanic|plains|temperate_oceanic||nld_brabant|river valley; river valley (Rhine)
 nld_frisia|Frisia & Groningen|Frizya ve Groningen|6.15|53.14|germanic|plains|temperate_oceanic|CP|nld_frisia|coast
@@ -726,8 +973,8 @@ nor_west_norway|Western Norway (Fjordland)|Batı Norveç (Fiyortlar)|6.46|60.95|
 npl_eastern_nepal|Eastern Nepal (Koshi)|Doğu Nepal (Koşi)|87.2|27.15|indic|mountains|highland||npl_nepal|mountain; mountain; river valley (Sapt)
 npl_nepal|Kathmandu Valley (Bagmati)|Katmandu Vadisi (Bagmati)|84.79|27.74|indic|mountains|highland||npl_nepal|valley; mountain
 npl_western_nepal|Western Nepal (Karnali)|Batı Nepal (Karnali)|82.03|29.02|indic|mountains|highland||npl_nepal|mountain; mountain; river valley (Ghaghara)
-nzl_canterbury|Canterbury|Canterbury Bölgesi|170.46|-44.05|oceanian|hills|continental|CP|nzl_canterbury|island; river valley (Clutha / Mata-Au)
-nzl_waikato|Waikato|Waikato Bölgesi|175.72|-38.59|oceanian|plains|humid_subtropical|CP|nzl_waikato|island; river valley (Waikato); city hinterland (Auckland)
+nzl_canterbury|Canterbury & Otago|Canterbury ve Otago|170.46|-44.05|oceanian|hills|continental|CP|nzl_canterbury|island; river valley (Clutha / Mata-Au)
+nzl_waikato|Waikato & Manawatū-Whanganui|Waikato ve Manawatu-Whanganui|175.72|-38.59|oceanian|plains|humid_subtropical|CP|nzl_waikato|island; river valley (Waikato); city hinterland (Auckland)
 omn_dhofar|Dhofar (Salalah)|Dofar (Salale)|54.49|18.57|arabic|desert|arid|CP|omn_oman|incense coast; desert; coast
 omn_interior|Interior (Dakhiliyah & Buraimi)|İç Umman (Dahiliye ve Buraymi)|56.7|22.84|arabic|desert|arid||omn_oman|oasis; desert
 omn_musandam|Musandam (Strait of Hormuz)|Musandam (Hürmüz Boğazı)|56.28|25.96|arabic|mountains|highland|CP|omn_oman|strait; mountain; coast
@@ -749,8 +996,13 @@ pak_salt_range|Salt Range & Jhelum|Tuz Sıradağları ve Celum|72.53|32.72|indic
 pak_tharparkar|Tharparkar|Tharparkar|69.93|25.13|indic|desert|arid||pak_baluchistan|desert; desert
 pak_upper_sindh|Upper Sindh (Sukkur)|Yukarı Sind (Sukkur)|68.71|27.53|indic|desert|arid||pak_baluchistan|river valley; desert; river valley (Indus)
 pan_panama|Panama|Panama|-80.12|8.51|native_american|jungle|tropical_wet|CP|pan_panama|city hinterland (Panama City); coast
-per_loreto|Loreto|Loreto Bölgesi|-75.61|-6.09|latin_american|mountains|highland|CP|per_loreto|mountain; river valley (Marañón); coast
-per_madre_de_dios|Madre de Dios|Madre de Dior Bölgesi|-72.54|-13.74|latin_american|mountains|highland|CP|per_madre_de_dios|mountain; river valley (Ucayali); city hinterland (Lima); coast
+per_amazonas_piura|Amazonas & Piura|Amazonas ve Piura|-79.03|-5.93|latin_american|mountains|highland|CP|per_loreto|mountain; river valley (Marañón); coast
+per_ayacucho_junin|Ayacucho & Junín|Ayacucho ve Junin|-75.15|-12.81|latin_american|mountains|highland|CP|per_madre_de_dios|mountain; river valley (Ucayali); city hinterland (Lima); coast
+per_loreto|Ucayali & San Martín|Ucayali ve San Martín|-75.28|-9.11|latin_american|mountains|highland|CP|per_loreto|mountain; river valley (Huallaga); coast
+per_madre_de_dios|Madre de Dios|Madre de Dios|-71.52|-12.71|latin_american|mountains|highland||per_madre_de_dios|mountain; river valley (Madre de Dios)
+per_northeastern_loreto|Northeastern Loreto|Kuzeydoğu Loreto|-73.27|-2.93|latin_american|hills|tropical_wet||per_loreto|river valley (Putumayo)
+per_puno_arequipa|Puno & Arequipa|Puno ve Arequipa|-71.02|-15.75|latin_american|mountains|highland|CP|per_madre_de_dios|mountain; river valley (Tambo); coast
+per_southwestern_loreto|Southwestern Loreto|Güneybatı Loreto|-75.5|-5.18|latin_american|mountains|tropical_wet||per_loreto|mountain; river valley (Ucayali)
 phl_bicol|Bicol (Southeast Luzon)|Bicol (Güneydoğu Luzon)|123.26|13.57|southeast_asian|plains|tropical_monsoon|CP|phl_isabela|volcanic peninsula; coast
 phl_cagayan_valley|Cagayan Valley|Cagayan Vadisi|121.7|17.6|southeast_asian|plains|tropical_monsoon|CP|phl_isabela|river valley; river valley (Cagayan); coast
 phl_central_luzon|Central Luzon (Pampanga & Pangasinan)|Orta Luzon (Pampanga ve Pangasinan)|120.71|15.62|southeast_asian|plains|tropical_monsoon|CP|phl_isabela|rice plain; coast
@@ -766,8 +1018,9 @@ phl_northern_mindanao|Northern Mindanao|Kuzey Mindanao|125.33|8.51|southeast_asi
 phl_palawan|Palawan|Palawan|118.72|9.93|southeast_asian|plains|tropical_monsoon|CP|phl_palawan|island; island
 phl_western_visayas|Western Visayas (Panay & Negros)|Batı Visayas (Panay ve Negros)|122.74|10.58|southeast_asian|plains|tropical_monsoon|CP|phl_palawan|island; island
 phl_zamboanga|Zamboanga|Zamboanga|122.87|7.85|southeast_asian|jungle|tropical_wet|CP|phl_palawan|peninsula; coast
-png_west_new_britain|West New Britain|West New Britaion|151.33|-6.11|oceanian|jungle|tropical_wet|CP|png_west_new_britain|coast
-png_western|Western|Batı|144.14|-6.54|oceanian|hills|tropical_wet|CP|png_western|river valley (Sepik); coast
+png_gulf_morobe|Gulf & Morobe|Gulf ve Morobe|146.55|-7.78|oceanian|mountains|highland|CP|png_western|mountain; river valley (Purari); coast
+png_west_new_britain|West New Britain|Batı Yeni Britanya|151.33|-6.11|oceanian|jungle|tropical_wet|CP|png_west_new_britain|coast
+png_western|Western Papua New Guinea|Batı Papua Yeni Gine|142.83|-5.86|oceanian|hills|tropical_wet|CP|png_western|river valley (Sepik); coast
 pol_greater_poland|Greater Poland (Poznań)|Büyük Polonya (Poznań)|17.25|52.28|slavic|forest|continental||pol_greater_poland|river valley (Warta)
 pol_kuyavia|Kuyavia & Chełmno|Kuyavya ve Chełmno|18.5|53.02|slavic|plains|continental||pol_pomerania|river valley; river valley (Vistula)
 pol_lesser_poland|Lesser Poland (Kraków)|Küçük Polonya (Krakov)|20.5|50.22|slavic|mountains|continental|H|pol_lesser_poland|mountain; river valley (Vistula)
@@ -782,7 +1035,7 @@ pol_silesia|Lower Silesia (Wrocław)|Aşağı Silezya (Wrocław)|16.37|51.08|sla
 pol_subcarpathia|Subcarpathia (Rzeszów)|Karpat Eteği (Rzeszów)|22.21|49.97|slavic|mountains|continental||pol_lesser_poland|foothills; mountain
 pol_upper_silesia|Upper Silesia (Katowice)|Yukarı Silezya (Katowice)|19.0|50.31|slavic|hills|continental||pol_lesser_poland|coalfield; mountain; river valley (Vistula); city hinterland (Katowice)
 pol_warmia_masuria|Warmia & Masuria|Ermland ve Masurya|20.77|53.85|slavic|plains|continental||pol_pomerania|lakeland
-pol_west_pomerania|West Pomerania (Szczecin)|Batı Pomeranya (Szczecin)|15.62|53.59|slavic|plains|temperate_oceanic|CP|pol_greater_poland|river mouth; river valley (Oder); coast
+pol_west_pomerania|West Pomerania (Szczecin)|Batı Pomeranya (Şçecin)|15.62|53.59|slavic|plains|temperate_oceanic|CP|pol_greater_poland|river mouth; river valley (Oder); coast
 pri_puerto_rico|Puerto Rico|Porto Riko|-66.47|18.23|native_american|plains|tropical_savanna|CP|pri_puerto_rico|island; city hinterland (San Juan)
 prk_hamgyong|Hamgyong (Northeast)|Hamgyong (Kuzeydoğu)|128.67|41.04|sinic|mountains|continental|CP|prk_north_korea|mountain coast; mountain; coast
 prk_hwanghae|Hwanghae (Kaesong)|Hwanghae (Kaesong)|125.99|38.36|sinic|plains|humid_subtropical|CP|prk_north_korea|plain; coast
@@ -795,7 +1048,8 @@ prt_beira|Beira (Coimbra & Viseu)|Beira (Coimbra ve Viseu)|-7.68|40.39|latin|hil
 prt_north_portugal|Minho & Douro Litoral (Porto)|Minho ve Douro (Porto)|-8.41|41.32|latin|hills|mediterranean|CP|prt_north_portugal|river mouth; city hinterland (Porto); coast
 prt_south_portugal|Lisbon & Estremadura|Lizbon ve Estremadura|-8.69|39.06|latin|hills|mediterranean|CPHH|prt_south_portugal|capital hinterland; river valley (Tagus); city hinterland (Lisbon); coast
 prt_tras_os_montes|Trás-os-Montes|Trás-os-Montes|-7.18|41.53|latin|hills|continental||prt_north_portugal|mountain; river valley (Douro)
-pry_paraguay|Paraguay|Paraguay|-58.4|-23.23|latin_american|plains|tropical_savanna||pry_paraguay|river valley (Paraná River); city hinterland (Asuncion)
+pry_paraguay|Boquerón & Alto Paraguay|Boquerón ve Alto Paraguay|-59.59|-22.07|latin_american|plains|tropical_savanna||pry_paraguay|river valley (Paraná River)
+pry_san_pedro_itapua|San Pedro & Itapúa|San Pedro ve Itapua|-56.23|-25.33|latin_american|hills|semi_arid||pry_paraguay|river valley (Paraná); city hinterland (Asuncion)
 qat_qatar|Qatar|Katar|51.18|25.31|arabic|desert|arid|CP|qat_qatar|desert; city hinterland (Doha); coast
 rou_banat|Banat (Timișoara)|Banat (Temeşvar)|21.69|45.45|latin|mountains|continental||rou_transylvania|plain; mountain
 rou_bukovina|Bukovina (Suceava)|Bukovina (Suçava)|25.73|47.53|latin|mountains|continental||rou_moldavia|mountain; mountain
@@ -810,65 +1064,121 @@ rou_saxon_lands|Southern Transylvania (Sibiu & Brașov)|Güney Transilvanya (Sib
 rou_szeklerland|Szeklerland & Vrancea|Szekely Ülkesi ve Vrancea|26.12|46.15|latin|mountains|continental||rou_moldavia|mountain pass; mountain; river valley (Olt)
 rou_transylvania|Transylvania (Cluj & Mureș)|Transilvanya (Kaloşvar ve Mureş)|23.92|46.74|latin|mountains|continental||rou_transylvania|plateau; mountain; river valley (Mureș)
 rou_wallachia|Muntenia (Bucharest)|Munteniya (Bükreş)|26.21|44.75|latin|hills|continental||rou_wallachia|plain; river valley (Danube); city hinterland (Bucharest)
+rus_aldan_region|Aldan Region|Aldan Bölgesi|127.76|59.29|slavic|forest|subarctic||rus_sakha_yakutia|river valley (Aldan)
 rus_altai_kuzbass|Altai & Kuzbass|Altay ve Kuzbas|85.64|52.84|slavic|hills|continental|CP|rus_sakha_yakutia|mountain; river valley (Tom); coast
-rus_amur|Amur|Amur Oblastı|127.73|53.4|slavic|forest|continental||rus_khabarovsk|river valley (Zeya)
+rus_amur|Southeastern Amur|Güneydoğu Amur Oblastı|129.96|51.89|slavic|forest|continental||rus_khabarovsk|river valley (Zeya)
 rus_bashkiria|Bashkiria & Orenburg|Başkurdistan ve Orenburg|56.11|53.24|slavic|plains|continental||rus_urals|steppe frontier; river valley (Ural); city hinterland (Ufa)
+rus_batagay_region|Batagay Region|Batagay Bölgesi|135.57|68.47|slavic|arctic|arctic||rus_sakha_yakutia|river valley (Sartang)
 rus_black_earth|Severia (Kursk & Orel)|Severya (Kursk ve Oryol)|36.65|51.68|slavic|hills|continental||rus_black_earth|black earth; river valley (Oka)
 rus_bryansk_kaluga|Bryansk & Kaluga (Upper Oka)|Bryansk ve Kaluga (Yukarı Oka)|34.35|53.58|slavic|hills|continental||rus_smolensk|forest; river valley (Desna)
-rus_buryat|Buryat|Buryatya|109.48|53.55|slavic|forest|continental||rus_maga_buryatdan|river valley (Vitim)
-rus_chita|Chita|Zabaykalskiy Krayı|116.2|52.84|slavic|mountains|continental||rus_maga_buryatdan|mountain; river valley (Ingoda)
-rus_chukotka|Chukotka|Çukotka|114.15|66.52|slavic|arctic|arctic|CP|rus_sakha_yakutia|arctic; river valley (Anadyr); coast
+rus_buryat|Northeastern Buryat|Kuzeydoğu Buryatya|112.35|55.26|slavic|hills|subarctic||rus_maga_buryatdan|river valley (Vitim)
+rus_chersky_region|Chersky Region|Chersky Bölgesi|153.03|67.3|slavic|arctic|arctic|CP|rus_sakha_yakutia|river valley (Kolyma); coast
+rus_chita|Eastern Chita|Doğu Zabaykalskiy Krayı|117.51|53.09|slavic|mountains|continental||rus_maga_buryatdan|mountain; river valley (Shilka)
+rus_chokurdakh_region|Chokurdakh Region|Chokurdakh Bölgesi|143.87|69.72|slavic|arctic|arctic|CP|rus_sakha_yakutia|river valley (Indigirka); coast
+rus_chukotka|Southeastern Chukotka|Güneydoğu Çukotka|174.52|64.86|slavic|forest|subarctic|CP|rus_sakha_yakutia|river valley (Anadyr); coast
 rus_crimea_ru|Crimea (Tauric Peninsula)|Kırım Yarımadası|34.34|45.31|slavic|steppe|mediterranean|CPHH|rus_don|peninsula; steppe; coast
 rus_dagestan|Dagestan|Dağıstan|46.87|43.02|slavic|mountains|continental||rus_north_caucasus|Caspian coast; mountain
 rus_don|Lower Don (Rostov)|Aşağı Don (Rostov)|41.31|47.75|slavic|plains|continental|CP|rus_don|river mouth; river valley (Don); city hinterland (Rostov); coast
-rus_evenkia|Evenkia (Tunguska)|Evenkiya (Tunguska)|95.55|64.61|slavic|hills|subarctic||rus_krasnoyarsk|taiga; river valley (Nizhnyaya Tunguska)
-rus_ingria|Ingria (Neva & St Petersburg)|İngria (Neva ve St. Petersburg)|31.67|60.0|slavic|plains|subarctic|CP|rus_novgorod|river mouth; river valley (Svir); city hinterland (St. Petersburg); coast
-rus_irkutsk|Irkutsk (Baikal)|İrkutsk (Baykal)|106.36|57.09|slavic|hills|subarctic||rus_sakha_yakutia|lake; river valley (Lena)
+rus_eastern_chukotka|Eastern Chukotka|Doğu Çukotka|-176.02|66.73|slavic|arctic|arctic|CP|rus_sakha_yakutia|island
+rus_eastern_evenkia|Eastern Evenkia|Doğu Evenkiya|102.98|62.41|slavic|hills|subarctic||rus_krasnoyarsk|river valley (Nizhnyaya Tunguska)
+rus_eastern_irkutsk|Eastern Irkutsk|Doğu İrkutsk|113.72|58.31|slavic|hills|subarctic||rus_sakha_yakutia|river valley (Vitim)
+rus_eastern_khanty_mansi|Eastern Khanty-Mansi|Doğu Hantı-Mansi|78.13|61.38|slavic|plains|subarctic||rus_urals|river valley (Vakh)
+rus_evenkia|Southeastern Evenkia|Güneydoğu Evenkiya|98.5|63.18|slavic|hills|subarctic||rus_krasnoyarsk|river valley (Nizhnyaya Tunguska)
+rus_govorovo_region|Govorovo Region|Govorovo Bölgesi|123.0|71.19|slavic|arctic|arctic|CP|rus_sakha_yakutia|river valley (Olenyok); delta; coast
+rus_ingria|Ingria (Neva & St Petersburg)|İngria (Neva ve Sankt Petersburg)|31.67|60.0|slavic|plains|subarctic|CP|rus_novgorod|river mouth; river valley (Svir); city hinterland (St. Petersburg); coast
+rus_irkutsk|Southwestern Irkutsk|Güneybatı İrkutsk|100.3|55.09|slavic|hills|subarctic||rus_sakha_yakutia|river valley (Chuna)
 rus_kabardia|Kabardia & Karachay|Kabardey ve Karaçay|42.5|43.63|slavic|mountains|continental||rus_north_caucasus|mountain; mountain; river valley (Kuban)
 rus_kalmykia|Astrakhan & Kalmykia|Astrahan ve Kalmukya|46.08|46.72|slavic|plains|continental|CP|rus_north_caucasus|steppe delta; river valley (Volga); coast
-rus_kamchatka|Kamchatka|Kamçatka Krayı|163.01|58.93|slavic|hills|subarctic|CP|rus_khabarovsk|river valley (Kamchatka); coast
+rus_kamchatka|Southern Kamchatka|Güney Kamçatka Krayı|158.8|55.35|slavic|forest|subarctic|CP|rus_khabarovsk|river valley (Kamchatka); coast
 rus_karelia|Karelia|Karelya|33.12|63.55|slavic|forest|subarctic|CP|rus_karelia|lakeland; river valley (Kem); coast
 rus_kazan|Kazan (Tatarstan & Chuvashia)|Kazan (Tataristan ve Çuvaşistan)|49.62|55.65|slavic|forest|subarctic|H|rus_volga|river junction; river valley (Volga); city hinterland (Kazan)
-rus_khabarovsk|Khabarovsk|Habarovsk Krayı|137.32|54.82|slavic|hills|continental|CP|rus_khabarovsk|river valley (Amur); coast
+rus_khabarovsk|Southern Khabarovsk|Güney Habarovsk Krayı|136.49|51.81|slavic|forest|continental|CP|rus_khabarovsk|river valley (Amgun); coast
+rus_khandyga_region|Khandyga Region|Khandyga Bölgesi|136.79|63.24|slavic|forest|subarctic||rus_sakha_yakutia|river valley (Aldan)
 rus_koenigsberg|East Prussia (Königsberg)|Doğu Prusya (Königsberg)|21.39|54.72|slavic|plains|temperate_oceanic|CP|rus_koenigsberg|coast
 rus_kola|Kola (Murmansk)|Kola (Murmansk)|34.6|67.81|slavic|arctic|arctic|CP|rus_karelia|arctic; river valley (Lutto); coast
-rus_komi|Komi (Vychegda)|Komi (Vıçegda)|54.78|64.13|slavic|arctic|subarctic||rus_north_russia|taiga; river valley (Pechora)
-rus_krasnoyarsk|Krasnoyarsk (Yenisei)|Krasnoyarsk (Yenisey)|94.03|57.75|slavic|forest|subarctic||rus_krasnoyarsk|river; river valley (Yenisey)
+rus_komi|Northern Komi|Kuzey Komi|56.62|65.68|slavic|arctic|subarctic||rus_north_russia|river valley (Pechora)
+rus_krasnoyarsk|Northeastern Krasnoyarsk|Kuzeydoğu Krasnoyarsk|97.58|58.63|slavic|hills|subarctic||rus_krasnoyarsk|river valley (Angara)
 rus_kuban|Kuban (Krasnodar & Adygea)|Kuban (Krasnodar ve Adigey)|39.51|45.19|slavic|hills|mediterranean|CP|rus_don|steppe coast; river valley (Kuban); coast
-rus_maga_buryatdan|Maga Buryatdan|Magadan Oblastı|153.98|62.71|slavic|forest|subarctic|CP|rus_maga_buryatdan|river valley (Kolyma); coast
+rus_logashkino_region|Logashkino Region|Logashkino Bölgesi|151.12|69.16|slavic|arctic|arctic|CP|rus_sakha_yakutia|river valley (Indigirka); coast
+rus_maga_buryatdan|Southwestern Maga Buryatdan|Güneybatı Magadan Oblastı|151.64|60.75|slavic|hills|subarctic|CP|rus_maga_buryatdan|river valley (Kolyma); coast
+rus_mirny_region|Mirny Region|Mirney Bölgesi|116.13|61.45|slavic|hills|subarctic||rus_sakha_yakutia|river valley (Vilyuy)
 rus_mordovia_penza|Mordovia & Penza|Mordovya ve Penza|44.56|53.64|slavic|forest|continental||rus_volga|forest steppe; river valley (Sura)
 rus_moscow|Muscovy (Moscow)|Moskova Knezliği|38.67|54.8|slavic|forest|continental|HH|rus_moscow|capital hinterland; river valley (Oka); city hinterland (Moscow)
+rus_natara_region|Natara Region|Natara Bölgesi|116.99|69.17|slavic|arctic|arctic||rus_sakha_yakutia|river valley (Olenyok)
+rus_neryungri_region|Neryungri Region|Neryungri Bölgesi|126.94|57.03|slavic|mountains|subarctic||rus_sakha_yakutia|mountain; river valley (Aldan)
 rus_nizhny_novgorod|Nizhny Novgorod & Kostroma|Nijni Novgorod ve Kostroma|44.25|57.29|slavic|forest|subarctic||rus_volga|river junction; river valley (Volga); city hinterland (Nizhny Novgorod)
 rus_north_caucasus|Chechnya|Çeçenistan|45.74|43.3|slavic|mountains|continental||rus_north_caucasus|mountain; mountain
-rus_north_russia|Northern Dvina (Arkhangelsk)|Kuzey Dvina (Arhangelsk)|48.38|67.84|slavic|arctic|arctic|CP|rus_north_russia|white sea port; river valley (Northern Dvina); coast
+rus_north_russia|Southwestern Northern Dvina|Güneybatı Kuzey Dvina|43.13|63.42|slavic|plains|subarctic|CP|rus_north_russia|river valley (Northern Dvina); coast
+rus_northeastern_evenkia|Northeastern Evenkia|Kuzeydoğu Evenkiya|99.03|66.78|slavic|arctic|arctic||rus_krasnoyarsk|river valley (Kotuy)
+rus_northeastern_khabarovsk|Northeastern Khabarovsk|Kuzeydoğu Habarovsk Krayı|142.3|60.48|slavic|forest|subarctic|CP|rus_khabarovsk|river valley (Kukhtuy); coast
+rus_northeastern_maga_buryatdan|Northeastern Maga Buryatdan|Kuzeydoğu Magadan Oblastı|157.01|62.99|slavic|forest|subarctic|CP|rus_maga_buryatdan|river valley (Kolyma); coast
+rus_northeastern_northern_dvina|Northeastern Northern Dvina|Kuzeydoğu Kuzey Dvina|57.68|75.67|slavic|arctic|arctic|CP|rus_north_russia|island
+rus_northern_chita|Northern Chita|Kuzey Zabaykalskiy Krayı|118.83|55.85|slavic|mountains|subarctic||rus_maga_buryatdan|mountain; river valley (Olyokma)
+rus_northern_irkutsk|Northern Irkutsk|Kuzey İrkutsk|107.71|61.42|slavic|hills|subarctic||rus_sakha_yakutia|river valley (Nizhnyaya Tunguska)
+rus_northern_kamchatka|Northern Kamchatka|Kuzey Kamçatka Krayı|165.06|60.18|slavic|hills|subarctic|CP|rus_khabarovsk|coast
+rus_northern_khabarovsk|Northern Khabarovsk|Kuzey Habarovsk Krayı|136.18|57.91|slavic|hills|subarctic|CP|rus_khabarovsk|river valley (Maya); coast
+rus_northern_maga_buryatdan|Northern Maga Buryatdan|Kuzey Magadan Oblastı|152.89|64.3|slavic|forest|subarctic||rus_maga_buryatdan|river valley (Kolyma)
+rus_northern_taymyr|Northern Taymyr|Kuzey Taymır|100.84|76.1|slavic|arctic|arctic|CP|rus_krasnoyarsk|river valley (Nizhnyaya Taymyra); coast
+rus_northern_yamal|Northern Yamal|Kuzey Yamal|73.54|70.81|slavic|arctic|arctic|CP|rus_urals|coast
+rus_northwestern_amur|Northwestern Amur|Kuzeybatı Amur Oblastı|125.63|54.82|slavic|hills|continental||rus_khabarovsk|river valley (Zeya)
+rus_northwestern_chukotka|Northwestern Chukotka|Kuzeybatı Çukotka|168.0|67.62|slavic|arctic|arctic|CP|rus_sakha_yakutia|river valley (Bolshoy Anyuy); coast
+rus_northwestern_irkutsk|Northwestern Irkutsk|Kuzeybatı İrkutsk|104.93|57.7|slavic|forest|subarctic||rus_sakha_yakutia|river valley (Lena)
+rus_northwestern_kamchatka|Northwestern Kamchatka|Kuzeybatı Kamçatka Krayı|167.2|62.91|slavic|hills|subarctic|CP|rus_khabarovsk|coast
+rus_northwestern_khabarovsk|Northwestern Khabarovsk|Kuzeybatı Habarovsk Krayı|133.94|55.01|slavic|mountains|subarctic|CP|rus_khabarovsk|mountain; river valley (Uda); coast
+rus_northwestern_khanty_mansi|Northwestern Khanty-Mansi|Kuzeybatı Hantı-Mansi|63.44|63.15|slavic|forest|subarctic||rus_urals|river valley (Severnaya Sosva)
+rus_northwestern_krasnoyarsk|Northwestern Krasnoyarsk|Kuzeybatı Krasnoyarsk|89.97|59.51|slavic|plains|subarctic||rus_krasnoyarsk|river valley (Yenisey)
 rus_novgorod|Novgorod|Novgorod|32.48|58.31|slavic|plains|subarctic|HH|rus_novgorod|trade centre
+rus_novosibirsk|Novosibirsk|Novosibirsk|79.76|55.28|slavic|plains|subarctic||rus_urals|river valley (Ob); city hinterland (Novosibirsk)
+rus_omsk|Omsk|Omsk|73.34|56.11|slavic|plains|subarctic||rus_urals|river valley (Irtysh); city hinterland (Omsk)
 rus_ossetia|Ossetia & Ingushetia|Osetya ve İnguşetya|44.44|43.12|slavic|mountains|continental||rus_north_caucasus|mountain pass; mountain
 rus_pechora|Pechora & Nenets|Peçora ve Nenets|54.93|67.88|slavic|arctic|arctic|CP|rus_north_russia|arctic; river valley (Pechora); coast
 rus_perm|Perm & Udmurtia|Perm ve Udmurtya|55.54|58.73|slavic|forest|subarctic||rus_urals|river valley; river valley (Kama)
 rus_primor_ye|Primorye|Primorye|134.25|45.8|slavic|hills|continental|CP|rus_primor_ye|pacific coast; mountain; river valley (Bikin); coast
 rus_pskov|Pskov|Pskov|29.24|57.23|slavic|plains|subarctic||rus_novgorod|frontier; river valley (Velikaya)
-rus_sakha_yakutia|Sakha (Yakutia)|Saha (Yakutya)|130.11|66.18|slavic|arctic|arctic|CP|rus_sakha_yakutia|arctic; river valley (Lena); coast
+rus_sakha_yakutia|Vilyuysk Region|Vilyuysk Bölgesi|123.71|64.82|slavic|hills|subarctic||rus_sakha_yakutia|river valley (Vilyuy)
 rus_sakhalin|Sakhalin|Sahalin|143.62|49.95|slavic|forest|continental|CP|rus_primor_ye|island; island; river valley (Poronay)
+rus_saskylakh_region|Saskylakh Region|Saskylakh Bölgesi|114.35|72.46|slavic|arctic|arctic|CP|rus_sakha_yakutia|river valley (Anabar); coast
 rus_smolensk|Smolensk|Smolensk|32.99|54.95|slavic|forest|continental||rus_smolensk|Dnieper gateway; river valley (Dnieper)
+rus_southeastern_khabarovsk|Southeastern Khabarovsk|Güneydoğu Habarovsk Krayı|136.81|49.01|slavic|hills|continental|CP|rus_khabarovsk|river valley (Amur); coast
+rus_southeastern_taymyr|Southeastern Taymyr|Güneydoğu Taymır|104.71|70.47|slavic|arctic|arctic||rus_krasnoyarsk|river valley (Kotuy)
+rus_southeastern_tomsk|Southeastern Tomsk|Güneydoğu Tomsk|85.0|57.91|slavic|plains|subarctic||rus_urals|river valley (Chulym)
+rus_southeastern_yamal|Southeastern Yamal|Güneydoğu Yamal|81.01|64.17|slavic|plains|subarctic||rus_urals|river valley (Taz)
+rus_southern_irkutsk|Southern Irkutsk|Güney İrkutsk|105.64|53.82|slavic|forest|continental||rus_sakha_yakutia|river valley (Lena)
+rus_southern_komi|Southern Komi|Güney Komi|52.69|62.36|slavic|plains|subarctic||rus_north_russia|river valley (Vychegda)
+rus_southern_krasnoyarsk|Southern Krasnoyarsk|Güney Krasnoyarsk|92.91|54.72|slavic|mountains|continental||rus_krasnoyarsk|mountain; river valley (Chulym)
+rus_southern_middle_urals|Southern Middle Urals|Güney Orta Urallar|62.4|54.9|slavic|forest|continental||rus_urals|river valley (Tobol); city hinterland (Chelyabinsk)
+rus_southwestern_buryat|Southwestern Buryat|Güneybatı Buryatya|106.93|52.02|slavic|forest|continental||rus_maga_buryatdan|river valley (Selenga)
+rus_southwestern_chita|Southwestern Chita|Güneybatı Zabaykalskiy Krayı|113.62|50.75|slavic|hills|continental||rus_maga_buryatdan|mountain; river valley (Ingoda)
+rus_southwestern_evenkia|Southwestern Evenkia|Güneybatı Evenkiya|87.44|66.45|slavic|arctic|arctic||rus_krasnoyarsk|river valley (Yenisey)
+rus_southwestern_taymyr|Southwestern Taymyr|Güneybatı Taymır|90.33|70.08|slavic|arctic|arctic|CP|rus_krasnoyarsk|river valley (Kheta); coast
 rus_stavropol|Stavropol Plateau|Stavropol Platosu|43.35|44.95|slavic|hills|continental||rus_north_caucasus|steppe; river valley (Kuban)
 rus_tambov|Tambov & Lipetsk|Tambov ve Lipetsk|40.57|52.67|slavic|forest|continental||rus_black_earth|black earth; river valley (Don)
-rus_taymyr|Taymyr|Taymır|97.0|72.83|slavic|arctic|arctic|CP|rus_krasnoyarsk|arctic; river valley (Kheta); coast
+rus_taymyr|Western Taymyr|Batı Taymır|91.76|72.76|slavic|arctic|arctic|CP|rus_krasnoyarsk|river valley (Pyasina); coast
+rus_tiksi_region|Tiksi Region|Tiksi Bölgesi|135.03|71.68|slavic|arctic|arctic|CP|rus_sakha_yakutia|river valley (Yana); coast
 rus_tsaritsyn|Volgograd (Tsaritsyn)|Volgograd (Çarisin)|44.15|49.62|slavic|plains|continental||rus_don|Volga-Don portage; river valley (Don)
 rus_tuva|Tuva|Tuva Cumhuriyeti|94.79|51.58|slavic|mountains|continental||rus_maga_buryatdan|mountain; river valley (Bolshoy Yenisei)
 rus_tver|Tver|Tver|34.71|57.09|slavic|plains|subarctic||rus_moscow|Volga headwaters; river valley (Volga)
-rus_tyumen|Tyumen & Khanty-Mansi|Tümen ve Hanti-Mansi|70.05|60.99|slavic|plains|subarctic||rus_urals|taiga; river valley (Ob)
-rus_urals|Middle Urals (Sverdlovsk & Chelyabinsk)|Orta Urallar (Sverdlovsk ve Çelyabinsk)|61.9|57.01|slavic|forest|subarctic||rus_urals|mining; river valley (Chusovaya); city hinterland (Yekaterinburg)
+rus_tyumen|Central Khanty-Mansi|Orta Hantı-Mansi|69.16|61.27|slavic|plains|subarctic||rus_urals|river valley (Ob)
+rus_tyumen_2|Tyumen|Tümen|69.13|57.68|slavic|forest|subarctic||rus_urals|river valley (Irtysh)
+rus_udachny_region|Udachny Region|Udaçni Bölgesi|111.0|66.92|slavic|arctic|arctic||rus_sakha_yakutia|river valley (Olenyok)
+rus_urals|Northern Middle Urals|Kuzey Orta Urallar|61.53|58.59|slavic|forest|subarctic||rus_urals|river valley (Chusovaya); city hinterland (Yekaterinburg)
+rus_ust_nera_region|Ust-Nera Region|Ust-Nera Bölgesi|145.41|65.03|slavic|hills|subarctic||rus_sakha_yakutia|river valley (Indigirka)
 rus_vladimir_suzdal|Vladimir-Suzdal (Zalesye)|Vladimir-Suzdal (Zalesye)|40.31|57.04|slavic|forest|subarctic||rus_moscow|river valley; river valley (Volga)
 rus_volga|Middle Volga (Samara & Saratov)|Orta Volga (Samara ve Saratov)|48.06|52.52|slavic|plains|continental||rus_volga|river steppe; river valley (Volga); city hinterland (Samara)
 rus_vologda|Vologda|Vologda|40.5|59.97|slavic|plains|subarctic||rus_moscow|forest; river valley (Sukhona)
 rus_voronezh|Voronezh (Upper Don)|Voronej (Yukarı Don)|40.22|50.97|slavic|plains|continental||rus_black_earth|black earth; river valley (Don)
 rus_vyatka|Vyatka (Kirov)|Vyatka (Kirov)|49.83|58.69|slavic|forest|subarctic||rus_volga|taiga; river valley (Kama)
-rus_west_siberia|Western Siberian Plain (Omsk & Tomsk)|Batı Sibirya Ovası (Omsk ve Tomsk)|79.59|57.12|slavic|plains|subarctic||rus_urals|plain; river valley (Ob); city hinterland (Novosibirsk)
-rus_yamal|Yamal|Yamal|74.51|67.15|slavic|arctic|arctic|CP|rus_urals|arctic; river valley (Taz); coast
+rus_west_siberia|Northwestern Tomsk|Kuzeybatı Tomsk|79.53|59.04|slavic|plains|subarctic||rus_urals|river valley (Ob)
+rus_western_evenkia|Western Evenkia|Batı Evenkiya|91.13|63.21|slavic|hills|subarctic||rus_krasnoyarsk|river valley (Nizhnyaya Tunguska)
+rus_western_yamal|Western Yamal|Batı Yamal|68.76|66.85|slavic|arctic|arctic|CP|rus_urals|river valley (Ob); coast
+rus_yakutsk_region|Yakutsk Region|Yakutsk Bölgesi|126.7|61.8|slavic|hills|subarctic||rus_sakha_yakutia|river valley (Lena)
+rus_yamal|Southern Yamal|Güney Yamal|76.57|66.15|slavic|arctic|arctic|CP|rus_urals|river valley (Pur); coast
+rus_zhigansk_region|Zhigansk Region|Zhigansk Bölgesi|117.68|65.63|slavic|hills|subarctic||rus_sakha_yakutia|river valley (Tyung)
 rwa_rwanda|Rwanda|Ruanda|29.92|-1.99|african|jungle|tropical_wet||rwa_rwanda|jungle region
-sah_w_sahara|W. Sahara|Batı Sahra|-12.22|24.23|arabic|desert|arid|C|sah_w_sahara|desert; coast
+sah_w_sahara|Western Sahara|Batı Sahra|-12.22|24.23|arabic|desert|arid|C|sah_w_sahara|desert; coast
 sau_al_hasa|Al-Hasa & Qatif (Eastern Coast)|Ahsa ve Katif (Doğu Kıyısı)|49.24|25.0|arabic|desert|arid|CP|sau_al_hasa|gulf oasis; desert; city hinterland (Ad Damman); coast
 sau_asir|Asir & Tihama|Asir ve Tihame|42.93|18.97|arabic|desert|arid|CP|sau_hejaz|mountain; desert; coast
+sau_eastern_rub_al_khali|Eastern Rub al-Khali|Doğu Rub el-Hali|53.17|21.28|arabic|desert|arid||sau_al_hasa|desert
 sau_hafar|Hafar al-Batin (Wadi al-Batin)|Hafr el-Batın|46.89|27.76|arabic|desert|arid|CP|sau_al_hasa|desert frontier; desert; coast
 sau_hail|Ha'il (Jabal Shammar)|Hayil (Cebel Şammar)|41.61|27.35|arabic|desert|arid||sau_najd|mountain oasis; desert
 sau_hejaz|Hejaz (Mecca & Jeddah)|Hicaz (Mekke ve Cidde)|41.22|21.52|arabic|desert|arid|CPHH|sau_hejaz|holy city port; desert; city hinterland (Jeddah); coast
@@ -877,17 +1187,32 @@ sau_medina|Medina (Yathrib)|Medine|39.52|24.89|arabic|desert|arid|CP|sau_hejaz|h
 sau_najd|Najd (Riyadh)|Necid (Riyad)|45.89|24.48|arabic|desert|arid||sau_najd|oasis; desert; city hinterland (Riyadh)
 sau_najran|Najran|Necran|45.83|18.29|arabic|desert|arid||sau_najd|oasis; desert
 sau_qassim|Qassim (Buraydah)|Kasım (Bureyde)|43.22|25.95|arabic|desert|arid||sau_najd|oasis; desert
-sau_rub_al_khali|Rub al-Khali (Empty Quarter)|Rub el-Hali|51.27|20.97|arabic|desert|arid||sau_al_hasa|desert; desert
+sau_rub_al_khali|Western Rub al-Khali|Batı Rub el-Hali|49.65|20.7|arabic|desert|arid||sau_al_hasa|desert
 sau_tabuk|Tabuk (Midian)|Tebük (Medyen)|37.29|27.39|arabic|hills|semi_arid|CP|sau_hejaz|desert frontier; coast
 sau_wadi_dawasir|Wadi ad-Dawasir (South Najd)|Vadi ed-Devasir (Güney Necid)|45.17|21.5|arabic|desert|arid||sau_najd|oasis; desert
-sdn_north_kordufan|North Kordufan|Kuzey Kordofan Eyaleti|29.74|13.12|arabic|desert|arid||sdn_north_kordufan|desert; river valley (Blue Nile); city hinterland (Khartoum)
-sdn_northern|Northern|Kuzey Eyaleti|30.11|18.48|arabic|desert|arid|CP|sdn_northern|desert; river valley (Nile); coast
-sds_s_sudan|S. Sudan|Güney Sudan|30.3|7.28|african|jungle|tropical_wet||sds_s_sudan|river valley (White Nile)
+sdn_al_qadarif_kassala|Al Qadarif & Kassala|El Kadarif ve Kassala|34.72|15.01|arabic|desert|arid||sdn_north_kordufan|desert; river valley (Blue Nile); city hinterland (Khartoum)
+sdn_blue_nile_sennar|Blue Nile & Sennar|Mavi Nil ve Sennar|34.04|12.14|arabic|desert|arid||sdn_north_kordufan|desert; river valley (Blue Nile)
+sdn_north_kordufan|North Kordofan|Kuzey Kordofan|29.8|13.24|arabic|desert|arid||sdn_north_kordufan|desert; river valley (White Nile)
+sdn_northern|River Nile|Nil Nehri|33.45|18.34|arabic|desert|arid||sdn_northern|desert; river valley (Nile)
+sdn_northern_north_darfur|Northern North Darfur|Kuzey Kuzey Darfur|25.7|18.14|arabic|desert|arid||sdn_northern|desert
+sdn_northwestern_northern_sudan|Northwestern Northern Sudan|Kuzeybatı Kuzey Sudan|27.54|20.8|arabic|desert|arid||sdn_northern|desert
+sdn_red_sea|Red Sea|Kızıldeniz|35.71|19.62|arabic|desert|arid|CP|sdn_northern|desert; coast
+sdn_south_darfur_east_darfur|South Darfur & East Darfur|Güney Darfur ve East Darfur|25.26|10.94|arabic|desert|arid||sdn_north_kordufan|desert
+sdn_southeastern_northern_sudan|Southeastern Northern Sudan|Güneydoğu Kuzey Sudan|30.39|18.89|arabic|desert|arid||sdn_northern|desert; river valley (Nile)
+sdn_southern_north_darfur|Southern North Darfur|Güney Kuzey Darfur|25.72|14.36|arabic|desert|arid||sdn_northern|mountain; desert
+sdn_west_soudan_central_darfur|West Soudan & Central Darfur|Batı Darfur ve Orta Darfur|23.22|13.35|arabic|desert|arid||sdn_north_kordufan|desert
+sds_eastern_equatoria|Eastern Equatoria|Doğu Equatoria|32.6|4.86|african|jungle|tropical_wet||sds_s_sudan|river valley (White Nile)
+sds_s_sudan|South Sudan|Güney Sudan|32.09|8.46|african|jungle|tropical_wet||sds_s_sudan|river valley (White Nile)
+sds_western_bahr_el_ghazal|Western Bahr el Ghazal|Batı Bahr el Ghazal|26.48|8.39|african|jungle|tropical_wet||sds_s_sudan|jungle region
+sds_western_equatoria_lakes|Western Equatoria & Lakes|Batı Equatoria ve Lakes|29.01|6.4|african|jungle|tropical_wet||sds_s_sudan|river valley (White Nile)
 sen_senegal|Senegal|Senegal|-14.47|14.37|african|steppe|semi_arid|CP|sen_senegal|steppe; river valley (Gambia); city hinterland (Dakar); coast
-slb_solomon_is|Solomon Is.|Solomon Adaları|159.44|-8.85|oceanian|jungle|tropical_wet|CP|slb_solomon_is|island
+slb_solomon_is|Solomon Islands|Solomon Adaları|159.44|-8.85|oceanian|jungle|tropical_wet|CP|slb_solomon_is|island
 sle_sierra_leone|Sierra Leone|Sierra Leone|-11.8|8.56|african|hills|tropical_wet|CP|sle_sierra_leone|coast
 slv_el_salvador|El Salvador|El Salvador|-88.87|13.73|native_american|plains|tropical_savanna|CP|slv_el_salvador|river valley (Lempa); city hinterland (San Salvador); coast
-som_somalia|Somalia|Somali|45.85|6.06|african|desert|arid|CP|som_somalia|desert; river valley (Jubba); city hinterland (Mogadishu); coast
+som_bari|Bari|Bari|49.69|9.62|african|desert|arid|CP|som_somalia|desert; coast
+som_mudug_galguduud|Mudug & Galguduud|Mudug ve Galgudud|46.91|5.15|african|desert|arid|CP|som_somalia|desert; river valley (Shebelle); coast
+som_somalia|Lower Juba & Gedo|Aşağı Cuba ve Gedo|42.85|2.08|african|jungle|tropical_wet|CP|som_somalia|river valley (Jubba); city hinterland (Mogadishu); coast
+som_somaliland|Somaliland|Somaliland|46.25|9.73|african|desert|arid|CP|som_somalia|desert; coast
 srb_nis|Niš & South Morava|Niş ve Güney Morava|21.84|43.08|slavic|hills|continental||srb_serbia|river valley; river valley (Great Morava)
 srb_raska|Raška & Zlatibor|Raşka ve Zlatibor|20.11|43.57|slavic|mountains|continental||srb_serbia|mountain; mountain
 srb_serbia|Šumadija & Belgrade|Şumadiya ve Belgrad|20.4|44.57|slavic|hills|continental||srb_serbia|river junction; mountain; river valley (Danube); city hinterland (Belgrade)
@@ -922,8 +1247,14 @@ syr_homs_palmyra|Homs & Palmyra (Syrian Steppe)|Humus ve Palmira (Suriye Bozkır
 syr_jazira|Raqqa (Euphrates Jazira)|Rakka (Fırat Cezire)|38.94|35.99|arabic|plains|semi_arid||syr_jazira|river; river valley (Euphrates)
 syr_latakia|Latakia Coast|Lazkiye Kıyısı|36.02|35.57|arabic|plains|mediterranean|CP|syr_aleppo|coast; coast
 syr_tartus|Tartus Coast|Tartus Kıyısı|36.07|34.96|arabic|plains|mediterranean|CP|syr_damascus|coast; coast
-tcd_batha|Batha|Batha Bölgesi|18.12|12.41|african|desert|arid||tcd_batha|desert; river valley (Chari)
-tcd_borkou|Borkou|Borkou Bölgesi|19.29|18.91|african|desert|arid||tcd_borkou|desert
+tcd_batha|Salamat & Guéra|Salamat ve Guéra|19.74|10.97|african|desert|arid||tcd_batha|desert; river valley (Chari)
+tcd_batha_wadi_fira|Batha & Wadi Fira|Batha ve Wadi Fira|20.01|14.28|african|desert|arid||tcd_batha|desert
+tcd_borkou|Northern Borkou|Kuzey Borkou|18.89|19.94|african|desert|arid||tcd_borkou|desert
+tcd_chari_baguirmi|Chari-Baguirmi|Chari-Baguirmi|16.22|9.79|african|steppe|tropical_wet||tcd_batha|steppe; river valley (Logone)
+tcd_ennedi|Ennedi|Ennedi|22.07|18.12|african|desert|arid||tcd_borkou|desert
+tcd_kanem_bahr_el_gazel|Kanem & Bahr el Gazel|Kanem ve Bahr el Gazel|15.82|14.37|african|desert|arid||tcd_batha|desert
+tcd_southern_borkou|Southern Borkou|Güney Borkou|18.16|17.21|african|desert|arid||tcd_borkou|desert
+tcd_tibesti|Tibesti|Tibesti|16.61|21.2|african|desert|arid||tcd_borkou|desert
 tgo_togo|Togo|Togo|0.96|8.53|african|jungle|tropical_wet|C|tgo_togo|river valley (Oti); city hinterland (Lome); coast
 tha_andaman_coast|Andaman Coast (Phuket & Krabi)|Andaman Kıyısı (Phuket ve Krabi)|98.71|8.82|southeast_asian|jungle|tropical_monsoon|CP|tha_surat_thani|coast; coast
 tha_chao_phraya|Chao Phraya Delta (Bangkok)|Chao Phraya Deltası (Bangkok)|100.61|13.68|southeast_asian|plains|tropical_monsoon|CPH|tha_chiang_mai|delta capital; river valley (Chao Phraya); city hinterland (Bangkok); coast
@@ -997,14 +1328,18 @@ twn_central_taiwan|Central Taiwan (Taichung)|Orta Tayvan (Taiçung)|120.77|23.95
 twn_east_taiwan|Eastern Taiwan (Hualien & Taitung)|Doğu Tayvan (Hualien ve Taitung)|121.23|23.38|sinic|plains|tropical_monsoon|CP|twn_taiwan|mountain coast; coast
 twn_south_taiwan|Southern Taiwan (Tainan & Kaohsiung)|Güney Tayvan (Tainan ve Kaohsiung)|120.55|22.98|sinic|plains|tropical_monsoon|CP|twn_taiwan|plain port; city hinterland (Kaohsiung); coast
 twn_taiwan|Northern Taiwan (Taipei & Hsinchu)|Kuzey Tayvan (Taypey ve Hsinçu)|121.34|24.73|sinic|plains|tropical_monsoon|CP|twn_taiwan|basin; city hinterland (Taipei); coast
-tza_morogoro|Morogoro|Morogora Bölgesi|37.2|-8.68|african|jungle|tropical_wet|CPH|tza_morogoro|river valley (Ruvuma); city hinterland (Dar es Salaam); coast
-tza_tabora|Tabora|Tabora|33.45|-4.9|african|jungle|tropical_wet||tza_tabora|river valley (Kagera)
+tza_kagera_mara|Kagera & Mara|Kagera ve Mara|32.87|-2.5|african|jungle|tropical_wet||tza_tabora|river valley (Kagera)
+tza_mbeya|Mbeya|Mbeya|32.69|-8.17|african|jungle|tropical_wet||tza_tabora|river valley (Great Ruaha)
+tza_morogoro|Morogoro|Morogoro|37.54|-7.89|african|jungle|tropical_wet|CPH|tza_morogoro|river valley (Great Ruaha); city hinterland (Dar es Salaam); coast
+tza_ruvuma|Ruvuma|Ruvuma|36.43|-10.47|african|plains|tropical_wet|CP|tza_morogoro|river valley (Ruvuma); coast
+tza_singida_manyara|Singida & Manyara|Singida ve Manyara|35.83|-4.8|african|jungle|tropical_wet||tza_tabora|river valley (Pangani)
+tza_tabora|Tabora & Katavi|Tabora ve Katavi|31.73|-5.48|african|jungle|tropical_wet||tza_tabora|river valley (Malagarasi)
 uga_uganda|Uganda|Uganda|32.37|1.27|african|jungle|tropical_wet||uga_uganda|river valley (White Nile); city hinterland (Kampala)
 ukr_chernihiv_sumy|Chernihiv & Sumy (Severia)|Çernigov ve Sumı (Severya)|32.89|51.24|slavic|steppe|continental||ukr_kyiv|steppe; river valley (Desna)
 ukr_dnieper_bug|Dnieper-Bug Steppe|Dinyeper-Bug Bozkırı|31.94|47.97|slavic|hills|continental|CP|ukr_pontic_steppe|steppe; river valley (Southern Bug); coast
 ukr_dnipro|Dnipro Rapids|Dinyeper Akıntıları|34.84|48.3|slavic|plains|continental||ukr_sloboda|river; river valley (Dnieper); city hinterland (Dnipro)
 ukr_donbas|Donbas|Donbas|38.34|48.51|slavic|plains|continental|CP|ukr_sloboda|coalfield; river valley (Donets); coast
-ukr_galicia_volhynia|Galicia (Lviv)|Galiçya (Lviv)|24.59|49.34|slavic|hills|continental||ukr_galicia_volhynia|river valley (Dniester)
+ukr_galicia_volhynia|Eastern Galicia (Lviv)|Doğu Galiçya (Lviv)|24.59|49.34|slavic|hills|continental||ukr_galicia_volhynia|river valley (Dniester)
 ukr_kyiv|Kyiv (Middle Dnieper)|Kiev (Orta Dinyeper)|30.83|49.86|slavic|steppe|continental|HH|ukr_kyiv|river city; steppe; river valley (Dnieper); city hinterland (Kiev)
 ukr_north_bukovina|Northern Bukovina|Kuzey Bukovina|25.99|48.27|slavic|hills|continental||ukr_podolia|river valley (Dniester)
 ukr_podolia|Podolia|Podolya|27.92|49.17|slavic|forest|continental||ukr_podolia|plateau; river valley (Southern Bug)
@@ -1017,18 +1352,60 @@ ukr_transcarpathia|Transcarpathia|Zakarpatya|23.27|48.4|slavic|mountains|contine
 ukr_volhynia|Volhynia|Volhınya|25.62|51.11|slavic|forest|continental||ukr_galicia_volhynia|forest marsh
 ukr_zaporizhia|Zaporizhia|Zaporijya|35.69|47.27|slavic|hills|continental|CP|ukr_sloboda|cossack steppe; river valley (Dnieper); coast
 ury_uruguay|Uruguay|Uruguay|-56.02|-32.8|latin_american|hills|semi_arid|CP|ury_uruguay|river valley (Negro); city hinterland (Montevideo); coast
-usa_alaska|Alaska|Alaska|-152.28|64.27|native_american|hills|subarctic|CP|usa_alaska|river valley (Yukon); coast
-usa_california|California|Kaliforniya|-116.44|37.02|native_american|plains|semi_arid|CP|usa_california|river valley (Colorado); city hinterland (Los Angeles); coast
-usa_colorado|Colorado|Colorado|-100.27|39.18|native_american|hills|semi_arid||usa_colorado|river valley (Arkansas); city hinterland (Denver)
-usa_georgia|Georgia|Georgia|-85.43|31.69|native_american|hills|semi_arid|CP|usa_georgia|river valley (Alabama); city hinterland (Miami); coast
-usa_idaho|Idaho|Idaho|-117.31|45.77|native_american|mountains|temperate_oceanic|CP|usa_idaho|mountain; river valley (Snake); city hinterland (Seattle); coast
-usa_michigan|Michigan|Michigan|-87.03|43.99|native_american|plains|temperate_oceanic|CP|usa_michigan|river valley (Mississippi); city hinterland (Philadelphia); coast
-usa_montana|Montana|Montana|-109.64|47.03|native_american|hills|temperate_oceanic||usa_montana|mountain; river valley (Missouri)
-usa_new_york|New York|New York|-72.98|43.5|native_american|mountains|temperate_oceanic|CP|usa_new_york|mountain; river valley (Connecticut); city hinterland (New York); coast
-usa_north_carolina|North Carolina|Kuzey Karolina|-82.59|36.94|native_american|mountains|highland|CP|usa_north_carolina|mountain; river valley (Ohio); city hinterland (Virginia Beach); coast
-usa_oregon|Oregon|Oregon|-116.57|41.87|native_american|hills|continental|CP|usa_oregon|river valley (Green); city hinterland (Portland); coast
-usa_south_dakota|South Dakota|Güney Dakota|-96.59|43.91|native_american|plains|temperate_oceanic||usa_south_dakota|river valley (Missouri); city hinterland (Chicago)
-usa_texas|Texas|Teksas|-100.53|32.3|native_american|plains|semi_arid|CP|usa_texas|river valley (Grande); city hinterland (Dallas); coast
+usa_alabama_mississippi|Alabama & Mississippi|Alabama ve Mississippi|-88.19|32.78|native_american|hills|semi_arid|CP|usa_georgia|river valley (Alabama); city hinterland (Birmingham); coast
+usa_alaska|Central Alaska|Orta Alaska|-151.46|64.94|native_american|forest|subarctic|CP|usa_alaska|river valley (Yukon); coast
+usa_arkansas|Arkansas|Arkansas|-92.44|34.9|native_american|hills|semi_arid||usa_colorado|river valley (White)
+usa_california|Southern Nevada|Güney Nevada|-116.3|37.92|native_american|plains|semi_arid||usa_california|river valley (Colorado); city hinterland (Las Vegas)
+usa_central_texas|Central Texas|Orta Teksas|-97.38|31.13|native_american|hills|semi_arid|CP|usa_texas|river valley (Brazos); city hinterland (Houston); coast
+usa_colorado|Missouri|Missouri|-92.49|38.37|native_american|hills|semi_arid||usa_colorado|river valley (Missouri); city hinterland (St. Louis)
+usa_eastern_montana|Eastern Montana|Doğu Montana|-106.78|47.12|native_american|plains|temperate_oceanic||usa_montana|river valley (Missouri)
+usa_florida|Florida|Florida|-82.48|28.65|native_american|plains|semi_arid|CP|usa_georgia|river valley (St. Johns); city hinterland (Miami); coast
+usa_georgia|Georgia|Georgia|-83.45|32.65|native_american|hills|semi_arid|CP|usa_georgia|river valley (Chattahoochee); city hinterland (Atlanta); coast
+usa_idaho|Idaho|Idaho|-114.65|44.39|native_american|mountains|temperate_oceanic||usa_idaho|mountain; river valley (Snake)
+usa_illinois|Illinois|Illinois|-89.15|40.13|native_american|plains|continental||usa_south_dakota|river valley (Illinois); city hinterland (Chicago)
+usa_iowa|Iowa|Iowa|-93.5|42.08|native_american|plains|continental||usa_south_dakota|river valley (Des Moines)
+usa_kansas|Kansas|Kansas|-98.38|38.48|native_american|plains|semi_arid||usa_colorado|river valley (Arkansas)
+usa_kentucky_indiana|Kentucky & Indiana|Kentucky ve Indiana|-85.77|38.68|native_american|hills|semi_arid||usa_north_carolina|mountain; river valley (Ohio); city hinterland (Indianapolis)
+usa_louisiana|Louisiana|Louisiana|-92.02|31.08|native_american|plains|semi_arid|CP|usa_texas|river valley (Mississippi); coast
+usa_maine|Maine|Maine|-69.75|45.02|native_american|mountains|temperate_oceanic|CP|usa_new_york|mountain; river valley (Saint John); coast
+usa_michigan|Wisconsin|Wisconsin|-89.74|44.64|native_american|arctic|temperate_oceanic||usa_michigan|river valley (Wisconsin); city hinterland (Milwaukee)
+usa_minnesota|Minnesota|Minnesota|-94.2|46.34|native_american|arctic|temperate_oceanic||usa_michigan|river valley (Mississippi); city hinterland (Minneapolis)
+usa_montana|Western Montana|Batı Montana|-112.27|46.95|native_american|mountains|temperate_oceanic||usa_montana|mountain; river valley (Clark Fork)
+usa_nebraska|Nebraska|Nebraska|-99.81|41.53|native_american|plains|continental||usa_colorado|river valley (Platte)
+usa_new_york|New York|New York|-74.66|42.71|native_american|mountains|continental|CP|usa_new_york|mountain; river valley (Hudson); city hinterland (New York); coast
+usa_north_carolina|North Carolina|Kuzey Karolina|-79.97|34.93|native_american|mountains|semi_arid|CP|usa_north_carolina|mountain; river valley (Pee Dee); city hinterland (Raleigh); coast
+usa_northeastern_colorado|Northeastern Colorado|Kuzeydoğu Colorado|-104.11|39.45|native_american|mountains|highland||usa_colorado|mountain; river valley (South Platte); city hinterland (Denver)
+usa_northeastern_new_mexico|Northeastern New Mexico|Kuzeydoğu New Mexico|-105.64|35.61|native_american|hills|semi_arid||usa_texas|river valley (Pecos)
+usa_northeastern_texas|Northeastern Texas|Kuzeydoğu Teksas|-99.16|34.03|native_american|plains|semi_arid||usa_texas|river valley (Red of the South); city hinterland (Dallas)
+usa_northeastern_wyoming|Northeastern Wyoming|Kuzeydoğu Wyoming|-106.49|43.69|native_american|mountains|temperate_oceanic||usa_colorado|mountain; river valley (North Platte)
+usa_northern_alaska|Northern Alaska|Kuzey Alaska|-158.11|67.49|native_american|mountains|arctic|CP|usa_alaska|mountain; river valley (Kobuk); coast
+usa_northern_arizona|Northern Arizona|Kuzey Arizona|-111.52|35.64|native_american|hills|semi_arid||usa_california|river valley (Colorado)
+usa_northern_michigan|Northern Michigan|Kuzey Michigan|-86.73|46.33|native_american|arctic|temperate_oceanic||usa_michigan|arctic region
+usa_northern_nevada|Northern Nevada|Kuzey Nevada|-116.99|40.7|native_american|plains|continental||usa_california|river valley (Humboldt)
+usa_northwestern_alaska|Northwestern Alaska|Kuzeybatı Alaska|-148.5|68.93|native_american|mountains|arctic|CP|usa_alaska|mountain; river valley (Colville); coast
+usa_northwestern_california|Northwestern California|Kuzeybatı Kaliforniya|-121.82|39.8|native_american|mountains|highland|CP|usa_california|mountain; river valley (Sacramento); city hinterland (San Francisco); coast
+usa_ohio|Ohio|Ohio|-82.71|40.42|native_american|plains|continental||usa_michigan|river valley (Ohio); city hinterland (Cleveland)
+usa_oklahoma|Oklahoma|Oklahoma|-97.51|35.59|native_american|plains|semi_arid||usa_colorado|river valley (Canadian)
+usa_oregon|Northeastern Oregon|Kuzeydoğu Oregon|-119.18|44.57|native_american|hills|temperate_oceanic|CP|usa_oregon|river valley (John Day); city hinterland (Portland); coast
+usa_pennsylvania|Pennsylvania|Pensilvanya|-77.59|40.52|native_american|mountains|continental|CP|usa_michigan|mountain; river valley (Susquehanna); city hinterland (Philadelphia); coast
+usa_south_dakota|North Dakota|Kuzey Dakota|-100.47|47.44|native_american|plains|temperate_oceanic||usa_south_dakota|river valley (Missouri)
+usa_south_dakota_2|South Dakota|Güney Dakota|-100.23|44.44|native_american|plains|temperate_oceanic||usa_south_dakota|river valley (Missouri)
+usa_southeastern_alaska|Southeastern Alaska|Güneydoğu Alaska|-146.6|58.48|native_american|hills|temperate_oceanic|CP|usa_alaska|river valley (Alsek); coast
+usa_southeastern_california|Southeastern California|Güneydoğu Kaliforniya|-117.95|35.33|native_american|hills|semi_arid|CP|usa_california|river valley (San Joaquin); city hinterland (Los Angeles); coast
+usa_southern_alaska|Southern Alaska|Güney Alaska|-149.32|62.58|native_american|mountains|subarctic|CP|usa_alaska|mountain; river valley (Tanana); coast
+usa_southern_arizona|Southern Arizona|Güney Arizona|-111.8|33.01|native_american|desert|arid||usa_california|desert; river valley (Gila); city hinterland (Phoenix)
+usa_southern_michigan|Southern Michigan|Güney Michigan|-84.66|43.31|native_american|plains|temperate_oceanic||usa_michigan|river valley (Grand); city hinterland (Detroit)
+usa_southern_texas|Southern Texas|Güney Teksas|-98.22|28.48|native_american|plains|semi_arid|CP|usa_texas|river valley (Grande); city hinterland (San Antonio); coast
+usa_southwestern_alaska|Southwestern Alaska|Güneybatı Alaska|-160.33|60.77|native_american|forest|temperate_oceanic|CP|usa_alaska|river valley (Yukon); coast
+usa_southwestern_colorado|Southwestern Colorado|Güneybatı Colorado|-107.05|38.53|native_american|mountains|highland||usa_colorado|mountain; river valley (Colorado)
+usa_southwestern_new_mexico|Southwestern New Mexico|Güneybatı New Mexico|-106.61|33.17|native_american|desert|arid||usa_texas|desert; river valley (Grande)
+usa_southwestern_oregon|Southwestern Oregon|Güneybatı Oregon|-121.9|43.32|native_american|mountains|temperate_oceanic|CP|usa_oregon|mountain; river valley (Willamette); coast
+usa_southwestern_wyoming|Southwestern Wyoming|Güneybatı Wyoming|-108.67|42.27|native_american|mountains|continental||usa_colorado|mountain; river valley (Green)
+usa_tennessee|Tennessee|Tennessee|-86.34|35.85|native_american|mountains|highland||usa_north_carolina|mountain; river valley (Tennessee); city hinterland (Memphis)
+usa_texas|Western Texas|Batı Teksas|-102.98|31.47|native_american|desert|arid||usa_texas|desert; river valley (Pecos)
+usa_utah|Utah|Utah|-111.67|39.33|native_american|hills|semi_arid||usa_oregon|river valley (Green)
+usa_virginia|Virginia|Virjinya|-79.52|37.95|native_american|mountains|highland|CP|usa_north_carolina|mountain; river valley (Cowpasture); city hinterland (Virginia Beach); coast
+usa_washington|Washington|Vaşington|-120.44|47.38|native_american|mountains|temperate_oceanic|CP|usa_idaho|mountain; river valley (Columbia); city hinterland (Seattle); coast
 uzb_bukhoro|Bukhara|Buhara|63.72|40.18|turkic|desert|arid|HH|uzb_bukhoro|oasis city; desert; river valley (Zeravshan)
 uzb_fergana|Fergana Valley|Fergana Vadisi|71.5|40.75|turkic|plains|continental||uzb_bukhoro|fertile valley; river valley (Naryn)
 uzb_karakalpakstan|Karakalpakstan (Aral Delta)|Karakalpakistan (Aral Deltası)|58.82|43.42|turkic|desert|arid||uzb_karakalpakstan|delta; desert; river valley (Amu Darya)
@@ -1037,7 +1414,12 @@ uzb_khorezm|Khorezm (Khiva)|Harezm (Hive)|61.03|41.34|turkic|desert|arid||uzb_ka
 uzb_navoi|Navoi (Kyzylkum)|Navoi (Kızılkum)|64.36|41.98|turkic|desert|arid||uzb_karakalpakstan|desert; desert; river valley (Zeravshan)
 uzb_samarkand|Samarkand (Sogdiana)|Semerkant (Soğdiyana)|67.1|40.14|turkic|desert|arid|HHH|uzb_bukhoro|Zeravshan oasis; desert; river valley (Zeravshan)
 uzb_tashkent|Tashkent (Chach)|Taşkent (Çaç)|69.51|41.06|turkic|steppe|continental||uzb_bukhoro|oasis city; steppe; river valley (Syr Dar); city hinterland (Tashkent)
-ven_venezuela|Venezuela|Venezuela|-66.17|7.13|latin_american|mountains|highland|CP|ven_venezuela|mountain; river valley (Orinoco); city hinterland (Caracas); coast
+ven_amazonas|Amazonas|Amazonas|-65.95|3.37|latin_american|mountains|highland||ven_venezuela|mountain; river valley (Orinoco)
+ven_anzoategui_delta_amacuro|Anzoátegui & Delta Amacuro|Anzoategui ve Deltra Amacuro|-63.11|9.16|latin_american|plains|tropical_wet|CP|ven_venezuela|river valley (Orinoco); coast
+ven_apure_guarico|Apure & Guárico|Apure ve Guarico|-67.74|8.4|latin_american|hills|tropical_wet|CP|ven_venezuela|river valley (Guárico); city hinterland (Caracas); coast
+ven_eastern_bolivar|Eastern Bolívar|Doğu Bolivar|-62.32|6.18|latin_american|mountains|highland||ven_venezuela|mountain; river valley (Caroní)
+ven_venezuela|Western Bolívar|Batı Bolivar|-65.05|6.32|latin_american|mountains|highland||ven_venezuela|mountain; river valley (Orinoco)
+ven_zulia_barinas|Zulia & Barinas|Zulia ve Barinas|-70.62|9.45|latin_american|mountains|highland|CP|ven_venezuela|mountain; river valley (Apure); city hinterland (Maracaibo); coast
 vnm_gia_lai|Central Highlands (Gia Lai & Dak Lak)|Orta Yaylalar (Gia Lai ve Dak Lak)|108.28|13.44|southeast_asian|mountains|highland|CP|vnm_gia_lai|plateau; mountain; river valley (Krong); coast
 vnm_hue_champa|Hue, Quang Nam & Champa Coast|Hue, Quang Nam ve Çampa Kıyısı|108.0|15.32|southeast_asian|mountains|highland|CP|vnm_gia_lai|coast; mountain; city hinterland (Da Nang); coast
 vnm_mekong_delta|Mekong Delta|Mekong Deltası|105.6|10.0|southeast_asian|marsh|tropical_monsoon|CP|vnm_gia_lai|river delta; river valley (Mekong); delta; city hinterland (Can Tho)
@@ -1056,8 +1438,16 @@ yem_sadah|Sa'dah & Hajjah|Saada ve Hacce|43.76|16.55|arabic|desert|arid|C|yem_ye
 yem_taizz_ibb|Taiz & Ibb (Southern Highlands)|Taiz ve İbb (Güney Yaylaları)|43.93|13.63|arabic|plains|tropical_savanna|CP|yem_yemen|fertile highland; coast
 yem_tihama|Tihama (Hodeidah)|Tihame (Hudeyde)|43.31|14.89|arabic|plains|tropical_savanna|CP|yem_yemen|red sea coast; coast
 yem_yemen|Sana'a (Yemeni Highlands)|Sana (Yemen Yaylaları)|44.35|15.05|arabic|plains|semi_arid||yem_yemen|highland; city hinterland (Sanaa)
-zaf_eastern_cape|Eastern Cape|Doğu Kap|27.22|-29.4|african|hills|semi_arid|CP|zaf_eastern_cape|mountain; river valley (Orange); city hinterland (Durban); coast
-zaf_limpopo|Limpopo|Limpopo|29.53|-24.71|african|hills|semi_arid||zaf_limpopo|river valley (Limpopo); city hinterland (Johannesburg)
-zaf_northern_cape|Northern Cape|Kuzey Kap|21.2|-30.4|african|hills|semi_arid|CP|zaf_northern_cape|river valley (Orange); city hinterland (Cape Town); coast
-zmb_zambia|Zambia|Zambiya|27.77|-13.46|african|hills|tropical_savanna||zmb_zambia|river valley (Kafue); city hinterland (Lusaka)
-zwe_zimbabwe|Zimbabwe|Zimbabve|29.85|-19.0|african|plains|semi_arid||zwe_zimbabwe|river valley (Save); city hinterland (Harare)
+zaf_eastern_cape|Eastern Cape|Doğu Kap|26.44|-32.15|african|mountains|highland|CP|zaf_eastern_cape|mountain; river valley (Great Kei); city hinterland (Port Elizabeth); coast
+zaf_free_state_north_west|Free State & North West|Özgür Devlet ve Kuzeybatı|26.27|-27.57|african|plains|semi_arid||zaf_eastern_cape|river valley (Vaal)
+zaf_kwazulu_natal|KwaZulu-Natal|KwaZulu-Natal|30.72|-28.72|african|mountains|highland|CP|zaf_eastern_cape|mountain; river valley (Tugela); city hinterland (Durban); coast
+zaf_limpopo|Limpopo & Mpumalanga|Limpopo ve Mpumalanga|29.53|-24.7|african|hills|semi_arid||zaf_limpopo|river valley (Limpopo); city hinterland (Johannesburg)
+zaf_northeastern_northern_cape|Northeastern Northern Cape|Kuzeydoğu Kuzey Kap|22.64|-28.66|african|desert|arid||zaf_northern_cape|desert; river valley (Orange)
+zaf_northern_cape|Southwestern Northern Cape|Güneybatı Kuzey Kap|19.84|-30.45|african|hills|semi_arid|CP|zaf_northern_cape|river valley (Orange); coast
+zaf_western_cape|Western Cape|Batı Kap|20.66|-33.05|african|hills|semi_arid|CP|zaf_northern_cape|river valley (Olifants); city hinterland (Cape Town); coast
+zmb_muchinga_northern_zambia|Muchinga & Northern Zambia|Muchinga ve Kuzey Zambiya|31.04|-11.17|african|hills|tropical_wet||zmb_zambia|river valley (Luangwa)
+zmb_northwestern|Northwestern|Kuzeybatı|25.05|-13.03|african|hills|tropical_savanna||zmb_zambia|river valley (Kabompo)
+zmb_western_zambia|Western Zambia|Batı Zambiya|24.86|-16.02|african|plains|semi_arid||zmb_zambia|river valley (Zambezi)
+zmb_zambia|Central Zambia|Merkez Zambiya|28.54|-14.14|african|hills|tropical_savanna||zmb_zambia|river valley (Kafue); city hinterland (Lusaka)
+zwe_matabeleland_north|Matabeleland North|Kuzey Matabeleland|28.06|-19.74|african|plains|semi_arid||zwe_zimbabwe|river valley (Zambezi)
+zwe_zimbabwe|Mashonaland West & Masvingo|Batı Mashonaland ve Masvingo|30.77|-18.63|african|plains|semi_arid||zwe_zimbabwe|river valley (Save); city hinterland (Harare)

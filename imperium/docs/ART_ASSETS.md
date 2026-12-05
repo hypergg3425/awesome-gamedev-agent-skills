@@ -45,6 +45,18 @@ store_feature_graphic.png (1024x500).
 |---|---|---|
 | backgrounds/menu_twilight.png (1920x1080), menu_clouds.png (1024x256 RGBA, tileable) | `tools/assets/art_menu2.py` | main-menu key art (castle city, galleons, dusk sky); clouds drift in `MenuBackground` |
 | icons: chevron_up/down/right, bell, more, pin, hourglass, sparkle, shield, eye, home, refresh, flag | `tools/assets/gen_icons_ext.py` | same 64px white-stroke style |
-| Flags | `scripts/ui/flag_view.gd`, `flag_charges.gd` | procedural: 20 charges, 20 patterns, cloth-fold finish; contact sheet via `tests/ui_art_gallery.tscn` |
 | Panel/button chrome | `scripts/ui/frame_style.gd` | procedural gradient + gold hairline + corner ornaments (no bitmap) |
-Not done: new unit illustrations, historical portraits, new store graphics (existing ones unchanged).
+
+## v2.1 additions (workstream H: flags + art)
+| asset | generator | notes |
+|---|---|---|
+| Flags (data/flags.json, ~470 specs) | `tools/flags/*.py` -> `scripts/ui/flag_paint.gd` | historically grounded flags/banners/arms for all 946 scenario country entries; see `docs/FLAGS.md` (basis + confidence per flag). Renderer: `flag_raster.gd` (software scanline rasteriser, 3-4x supersampled), `flag_paint.gd` (spec ops), `flag_charges.gd` + `flag_charge_defs.gd` (~45 original vector charges), `flag_lib.gd` (library, legacy conversion, texture cache), `flag_view.gd` (control) |
+| Flag gallery | `tests/ui_flag_gallery.tscn` | contact sheets of every flag at 108x72 and 46x31 (works headless) |
+| Unit roundels (12) `illustrations/units/unit_<group>.png` 256x256 | `tools/assets/art_units.py` | spear, heavy_foot, musket, archer, light_cav, heavy_cav, elephant, artillery, engineer, galley, sail, steam; map unit id -> group in `data/unit_art.json`; `scripts/ui/unit_art.gd`; shown in the province recruit list |
+| Ruler portraits | `scripts/ui/portrait_paint.gd`, `portrait_view.gd` | procedural, keyed by ruler name+dynasty+culture+government (crown/turban/hat, hair, beard, robe); shown in the Country sheet; not likenesses |
+| Loading cover | `scripts/ui/menus/loading_screen.gd` | one of `backgrounds/loading_1..4.png` + 12 localized tips (`LOAD_TIP_n`) shown for ~1 s when a campaign starts |
+| Store (assets/store/) | `tools/assets/art_store.py`, `make_store_shots.sh` | feature_graphic_1024x500.png (also assets/store_feature_graphic.png), icon_512.png, screenshot_1..8.png (1920x1080, real game renders via `tests/ui_shots.tscn`) |
+| Icons refresh | `tools/assets/gen_icons_v3.py` | terrain_*, resources (gold food iron wood stone coal luxury), t_* branch icons redrawn as one family; ids unchanged. Run after gen_icons_ext.py is not needed (v3 rewrites the base set, then run gen_icons_ext.py) |
+Not done: building (b_*) and unit-class icons were not redrawn; flag art for the many generic polities is deliberately plain.
+
+Modern/1914 additions: flags for `modern_world` (177) and `july_crisis_1914` (71) in `tools/flags/defs_modern.py` + `mapping_modern.py` (documented in docs/FLAGS.md; arms simplified, no inscriptions); unit roundels `unit_mech|tank|jet|destroyer.png`.

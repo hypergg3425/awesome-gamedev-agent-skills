@@ -31,3 +31,36 @@ SimExt.economy_phase 32 · events 17 · tech 9. The AI (one decision pass per co
 * `DiplomacySystem.process_turn` (87 ms) and `VictorySystem.snapshot` (43 ms) could run on alternating halves of the countries; not done because
   that changes behaviour and needs new balance runs.
 * Save size: ~1.5 MB JSON for 136 countries on the classic map; load 0.2-0.37 s.
+
+# Workstream K: second optimisation pass (results unchanged)
+
+Method: `tests/golden.tscn` hashes the whole state after 30 AI-only turns; the hash was identical to the pre-change commit (2c1e930) for world_conquest and
+medieval_europe on the extended map after every optimisation step (3545923949 / 2631074387), so only speed changed. `tests/perf_ai.tscn` times the AI phases.
+
+| change | where |
+|---|---|
+| `GS.at_war` / `wars_of` read a per-turn war index in `_c` (invalidated by `GS.wars_dirty` at every war start/join/leave/end) instead of scanning all wars (15k calls/turn) | gs.gd, diplomacy_system.gd |
+| per-owner army index (`GS.armies_by_owner`, `armies_dirty` on create/disband/re-own) for `armies_of`, `country_regiments`, army upkeep | gs.gd, unit_util.gd, economy_system.gd |
+| trade Dijkstra on integer indices, packed-array heap, same-country edges skip `edge_ok` | trade_system.gd |
+| `Mods.province` cache validated on every call against the building set and development (never stale, no invalidation needed) | mods.gd |
+| victory progress aggregates (world income, top-2 incomes/tech) computed once per turn instead of per country (O(N^2) -> O(N)) | victory_system.gd |
+| relation quantisation fast path; sorted relation keys and split pairs cached; opinion drift without per-pair allocations | gs.gd, diplomacy_system.gd |
+| per-owner unrest inputs, constant class weights; AI `near_set` cached and shared by threat scans; tech availability without per-tech dictionaries; espionage candidates from the border index | population_system.gd, ai_system.gd, tech_system.gd, espionage_system.gd |
+| overlay: redraw coalesced to 30 Hz and province labels skipped while the camera moves; cheap rejection before dictionary lookups in the label pass | map_view.gd, map_overlay.gd |
+
+## Measurements (extended map, mean of 12 AI-only turns, headless desktop, shared 4-core VM)
+Same-session A/B on a *slow* moment of the machine (other agents running): baseline commit 2c1e930 vs now, ms/turn:
+
+| scenario | baseline | now | change |
+|---|---:|---:|---:|
+| world_conquest (53) | 1031 | 741 | -28% |
+| medieval_europe (136) | 1015 | 707 | -30% |
+
+On the earlier, faster moment of the same machine (baseline 777/806 ms measured with the same tool) the optimised build measured **587 / 578 ms** (world_conquest / medieval),
+i.e. below the 0.6 s target, but with the machine in its slow state it is 0.71-0.74 s. **So the <0.6 s goal is met only when the machine is not loaded; the relative gain
+(about 30%) is the reliable number.** The remaining per-phase costs (medieval, ms): AI ~140, economy+trade ~210, population ~120, diplomacy/events/victory ~120.
+
+## Mobile
+* Startup (desktop headless): engine + autoloads ready at ~0.8 s (an empty project: 0.04 s) — dominated by GDScript class registration; JSON data loads are 1-3 ms and map set loading 25-40 ms. Loading `campaign.tscn` costs 0.5-0.65 s the first time. Not measured on a device.
+* Map overlay: a redraw walks all labels/markers; during pan/pinch/inertia it is now limited to ~30 redraws per second and the province-label pass (the densest) is skipped until the camera stops. `tests/map_shots.tscn` still prints the overlay draw cost.
+* **Phone proxy (an estimate, not a measurement):** `tests/perf_phone.tscn` multiplies the measured turn time by 3 / 4.5 / 6. With a 0.7 s desktop turn that gives worst turns of 2.6 / 3.9 / 5.2 s, i.e. the "<2 s worst case on a phone" goal is **not** shown to hold on the 1062-province map; on the 410-province classic map (about 0.5 s) a 3x phone would be borderline. Real devices were never available.

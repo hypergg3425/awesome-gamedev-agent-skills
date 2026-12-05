@@ -82,6 +82,9 @@ func _ready() -> void:
 		var kv := a.split("=", true, 1)
 		if kv.size() == 2:
 			args[kv[0]] = kv[1]
+	# frame pacing is irrelevant for a test: uncapped frames make the many awaited frames of a large window much cheaper
+	Engine.max_fps = 0
+	DisplayServer.window_set_vsync_mode(DisplayServer.VSYNC_DISABLED)
 	if args.has("size"):
 		var p := str(args["size"]).split("x")
 		get_window().size = Vector2i(int(p[0]), int(p[1]))

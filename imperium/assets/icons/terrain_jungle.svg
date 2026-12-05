@@ -1,10 +1,10 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" width="64" height="64">
 <g fill="none" stroke="#ffffff" stroke-width="4" stroke-linecap="round" stroke-linejoin="round">
-<path d="M31 56 Q35 38 32 22"/>
-<path d="M32 22 Q20 6 8 20"/>
-<path d="M32 22 Q44 6 56 20"/>
-<path d="M32 22 Q22 20 12 34"/>
-<path d="M32 22 Q42 20 52 34"/>
-<path d="M32 22 Q30 12 32 8"/>
+<polyline points="6,54 58,54"/>
+<polyline points="30,54 32,24"/>
+<path d="M32 24 Q18 8 6 24 Q20 20 32 24 Z" fill="#ffffff"/>
+<path d="M32 24 Q46 8 58 24 Q44 20 32 24 Z" fill="#ffffff"/>
+<path d="M32 28 Q22 30 14 42 Q26 36 32 28 Z" fill="#ffffff"/>
+<path d="M32 28 Q42 30 50 42 Q38 36 32 28 Z" fill="#ffffff"/>
 </g>
 </svg>

@@ -181,15 +181,19 @@ static func process_turn(s: Dictionary, cid: String) -> void:
 static func available(s: Dictionary, cid: String) -> Array:
 	var out: Array = []
 	var c: Dictionary = s["countries"][cid]
+	var researched: Dictionary = c["researched"]
+	var lead := research_lead(s, cid)   # also refreshes the cached year
+	var year := int(s["_c"]["year"])
 	for tid in Defs.techs:
-		if c["researched"].has(tid):
+		if researched.has(tid):
 			continue
+		var t: Dictionary = Defs.techs[tid]
 		var ok := true
-		for pre in Defs.techs[tid]["prereq"]:
-			if not c["researched"].has(pre):
+		for pre in t["prereq"]:
+			if not researched.has(pre):
 				ok = false
 				break
-		if ok and bool(era_check(s, cid, tid)["ok"]):
+		if ok and float(int(t.get("era_year", 0)) - year) <= lead:
 			out.append(tid)
 	out.sort()
 	return out

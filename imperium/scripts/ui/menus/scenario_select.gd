@@ -21,7 +21,7 @@ func _ready() -> void:
 	list_box = VBoxContainer.new()
 	list_box.add_theme_constant_override("separation", 8)
 	var sc := UI.scroll(list_box)
-	sc.custom_minimum_size = Vector2(430, 0)
+	sc.custom_minimum_size = Vector2(clampf(get_viewport().get_visible_rect().size.x * 0.36, 230.0, 430.0), 0)
 	sc.size_flags_horizontal = Control.SIZE_SHRINK_BEGIN
 	h.add_child(sc)
 	var dp := PanelContainer.new()
@@ -59,7 +59,7 @@ func _fill_list() -> void:
 		vb.set_anchors_preset(Control.PRESET_FULL_RECT)
 		vb.offset_left = 12
 		vb.offset_top = 8
-		var n := UI.label(Loc.tx(d["name"]), "Sub")
+		var n := UI.label(Loc.tx(d["name"]), "Sub", -1, true)
 		n.mouse_filter = Control.MOUSE_FILTER_IGNORE
 		vb.add_child(n)
 		var yl := UI.label("%d  ·  %d %s" % [int(d["start"]["year"]), (d["countries"] as Dictionary).size(), Loc.t("SC_COUNTRIES")], "Small")
@@ -78,8 +78,8 @@ func _fill_list() -> void:
 func _show(id: String) -> void:
 	var d: Dictionary = Defs.all_scenarios()[id]
 	UI.clear(detail)
-	detail.add_child(UI.label(Loc.tx(d["name"]), "Heading"))
-	var date := UI.label("%s %d  ·  %s" % [_month(int(d["start"].get("month", 1))), int(d["start"]["year"]), Loc.tf("SC_TURNS", {"n": int(d.get("turn_limit", 200))})], "Small")
+	detail.add_child(UI.label(Loc.tx(d["name"]), "Heading", -1, true))
+	var date := UI.label("%s %d  ·  %s" % [_month(int(d["start"].get("month", 1))), int(d["start"]["year"]), Loc.tf("SC_TURNS", {"n": int(d.get("turn_limit", 200))})], "Small", -1, true)
 	detail.add_child(date)
 	detail.add_child(UI.hsep())
 	detail.add_child(UI.label(Loc.tx(d.get("desc", {})), "", -1, true))

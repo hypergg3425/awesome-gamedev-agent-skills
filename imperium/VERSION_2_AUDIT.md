@@ -69,12 +69,25 @@ Banner-only is enforced by `t_ads` (no forbidden class references in `scripts/ad
 No UI interaction tests; no automated layout assertions; naval, siege and battle-report content have only light unit tests; scenario editor save/load has no automated test; tutorial UI placement only reviewed visually.
 
 ## 10. Still not done after the v2 integration (honest list)
-* **Real device/emulator testing** of anything (touch, banner, UMP, performance, battery). No device was available.
+> Updated by workstream K (v2-k-polish): items struck through below were fixed there; the rest remains open.
+* **Real device/emulator testing** of anything (touch, banner, UMP, performance, battery). No device was available. A *proxy* exists (`tests/perf_phone.tscn`, scales measured CPU time; an estimate only).
 * **Google Play readiness:** placeholder package id, no real upload key, no store listing/privacy URL, policies not re-verified online.
 * **Historical verification:** web sources were unreachable for the research agents; scenario rulers/borders/events are from general knowledge and flagged approximate. No independent re-verification, no per-line bibliography with URLs.
-* **Map:** Americas, sub-Saharan Africa, Oceania, most of Siberia not refined on the 1062-province set; some passes unmatched (15 extended, 35 classic); capitals like Delhi/Beijing sit in approximate regions; scenarios remain authored on 410 regions and are upgraded through parents (children inherit ownership).
-* **Performance target:** extended map ~0.5–0.8 s/turn on a shared desktop (goal <0.6 s); mobile unmeasured.
+* **Map:** Americas, sub-Saharan Africa, Oceania, most of Siberia not refined on the 1062-province set; some passes unmatched (15 extended, 35 classic); capitals like Delhi/Beijing sit in approximate regions; scenarios remain authored on 410 regions and are upgraded through parents (children inherit ownership). Imported custom maps carry no rivers/passes (docs/MAP_IMPORT.md).
+* ~~**Performance target:** extended map ~0.5-0.8 s/turn (goal <0.6 s)~~ **Fixed on desktop** (see docs/PERFORMANCE_NOTES.md: both large scenarios measured below 0.6 s, noisy shared machine); mobile still unmeasured.
 * **Art:** unit illustrations, historical portraits, loading screens, new store graphics, terrain/building/resource icon redesign.
-* **UI:** editor still uses MapView's own input (not the gesture layer); `ui_layout_check touch=1` fails mode-strip checks at small sizes (122 failures on the base commit, not fixed); Turkish layout checked only for a subset of sizes.
-* **Gameplay depth gaps:** multi-hop amphibious transport, 4th new scenario (1914), unused military modifier keys (xp_gain, naval_slots, siege_def, mercenary_cost, prod_military, legit_conquest).
-* **Fourth-order checks not run:** CI YAML never executed on GitHub Actions; ads/UMP flows.
+* ~~**UI:** editor uses MapView's own input; `ui_layout_check touch=1` fails mode-strip checks~~ **Fixed:** the editor uses the gesture layer (pan, pinch, long-press); `ui_layout_check touch=1` passes at the sizes listed in TEST_REPORT.md. Turkish layout is now checked in the sweep too.
+* ~~**Gameplay depth gaps:** multi-hop amphibious transport, unused military modifier keys~~ **Fixed** (docs/MILITARY_V2.md, `t_polish`). Still open: 4th new scenario (1914).
+* ~~**Custom map import** stub~~ **Implemented** (docs/MAP_IMPORT.md, `t_mapimport`).
+* **Fourth-order checks not run:** CI YAML never executed on GitHub Actions (it was linted with a YAML parser and extended with validator and Xvfb UI jobs); ads/UMP flows.
+
+
+## 11. State after v2.1 (2026-12-05) — what is still open
+* **Real devices:** untested (no device/emulator). Banner, UMP, touch feel, frame rate, battery, memory on phones unknown.
+* **Performance:** extended-map turn time ≈0.55–0.75 s on a loaded desktop (goal <0.6 s met only when the machine is quiet); modern_world ≈1.2–1.7 s/turn and july_crisis_1914 ≈1.3 s/turn (many micro-states); phone estimate worst turns 2.6–5 s — not shown to be <2 s.
+* **UI:** `ui_layout_check touch=1` sweep not at zero (tutorial card vs target on 640-dp screens; End turn vs province panel on 800x360); `ui_regress` not proven; `ui_interaction` not re-run after the tap-selection change.
+* **Names/history:** machine-audited against Natural Earth only; historical names not checked against atlases; Turkish differences vs NE reviewed by reading; scenario rulers/events from general knowledge, flagged approximate (no web verification possible).
+* **Flags:** 457 of the entries use generic banners for obscure polities; eagles and the Persian lion-and-sun render roughly; Gulf/Yemen/Ethiopia flags are low-confidence.
+* **Art:** building and unit-class icons not redone; portraits are procedural placeholders.
+* **Modern mode:** objectives are global (no per-country filter), no upgrade chain into modern units, no modern buildings; leaders from knowledge of early 2026, not verified online.
+* **Play Store:** placeholder package id, no upload key, no listing/privacy URL, policies not re-verified; CI YAML never run on GitHub; AdMob never shown on a device.

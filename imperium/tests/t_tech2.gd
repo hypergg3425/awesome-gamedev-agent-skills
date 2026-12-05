@@ -25,7 +25,7 @@ func test_original_92_kept_and_40_new_added() -> void:
 	for tid in Defs.techs:
 		if bool(Defs.techs[tid].get("spec", false)):
 			specs += 1
-		else:
+		elif int(Defs.techs[tid]["level"]) <= 4:   # level 5 = era-5 additions (data/technologies_modern.json)
 			base += 1
 	eq(base, 92, "the 92 original technologies are unchanged")
 	ok(specs >= 40, "at least 40 new technologies (%d)" % specs)

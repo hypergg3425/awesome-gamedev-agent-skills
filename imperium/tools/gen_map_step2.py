@@ -22,6 +22,7 @@ ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 OUTDIR = ROOT + '/data/map/'
 os.makedirs(OUTDIR, exist_ok=True)
 
+from map600_common import wrapped_centroid
 SCALE = 10.0          # map units per degree of longitude
 SIMPLIFY = 0.035      # degrees (coverage simplify keeps shared borders identical)
 
@@ -334,7 +335,7 @@ def main():
         x, y = proj(lp.x, lp.y)
         x0, y0 = proj(bb[0], bb[3])
         x1, y1 = proj(bb[2], bb[1])
-        cen = g.centroid
+        cen = wrapped_centroid(g)
         cx, cy = proj(cen.x, cen.y)
         pid = p['id']
         cover = covers[i]
@@ -457,7 +458,7 @@ def main():
            'Baltic Sea': 'Baltık Denizi', 'Atlantic Ocean': 'Atlas Okyanusu', 'North Atlantic Ocean': 'Kuzey Atlas Okyanusu',
            'South Atlantic Ocean': 'Güney Atlas Okyanusu', 'Pacific Ocean': 'Büyük Okyanus',
            'North Pacific Ocean': 'Kuzey Büyük Okyanus', 'South Pacific Ocean': 'Güney Büyük Okyanus',
-           'Indian Ocean': 'Hint Okyanusu', 'Arctic Ocean': 'Kuzey Buz Denizi', 'Red Sea': 'Kızıldeniz',
+           'Indian Ocean': 'Hint Okyanusu', 'Arctic Ocean': 'Arktik Okyanusu', 'Red Sea': 'Kızıldeniz',
            'Arabian Sea': 'Umman Denizi', 'Caspian Sea': 'Hazar Denizi', 'Persian Gulf': 'Basra Körfezi',
            'Gulf of Mexico': 'Meksika Körfezi', 'Caribbean Sea': 'Karayip Denizi', 'South China Sea': 'Güney Çin Denizi',
            'Sea of Japan': 'Japon Denizi', 'Bay of Bengal': 'Bengal Körfezi', 'Tasman Sea': 'Tasman Denizi',

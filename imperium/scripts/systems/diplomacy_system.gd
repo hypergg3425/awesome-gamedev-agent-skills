@@ -44,6 +44,7 @@ static func _idx(s: Dictionary) -> Dictionary:
 	if c.has("dipl_idx"):
 		return c["dipl_idx"]
 	var touch := {}
+	var nbrs := {}
 	var claims := {}
 	for pid in Defs.province_ids:
 		var p: Dictionary = s["provinces"][pid]
@@ -54,11 +55,17 @@ static func _idx(s: Dictionary) -> Dictionary:
 			var o2: String = s["provinces"][nb]["owner"]
 			if o2 != o and o2 != "":
 				touch[o + ">" + o2] = true
+				if not nbrs.has(o):
+					nbrs[o] = {}
+				nbrs[o][o2] = true
 		for sl in Defs.sea_links(pid):
 			if sl[1] == "strait":
 				var o3: String = s["provinces"][sl[0]]["owner"]
 				if o3 != o and o3 != "":
 					touch[o + ">" + o3] = true
+					if not nbrs.has(o):
+						nbrs[o] = {}
+					nbrs[o][o3] = true
 		var seen := {}
 		for cl in p["claims"]:
 			seen[cl] = true
@@ -68,9 +75,13 @@ static func _idx(s: Dictionary) -> Dictionary:
 			if cl != o:
 				var k: String = cl + ">" + o
 				claims[k] = int(claims.get(k, 0)) + 1
-	var idx := {"touch": touch, "claims": claims}
+	var idx := {"touch": touch, "nbrs": nbrs, "claims": claims}
 	c["dipl_idx"] = idx
 	return idx
+
+## Countries `cid` borders by land or strait ({other: true}); the same relation `borders` answers for one pair.
+static func bordering(s: Dictionary, cid: String) -> Dictionary:
+	return _idx(s)["nbrs"].get(cid, {})
 
 static func borders(s: Dictionary, a: String, b: String) -> bool:
 	return _idx(s)["touch"].has(a + ">" + b)
@@ -573,6 +584,7 @@ static func _kill_country(s: Dictionary, cid: String, by: String) -> void:
 		if w["attackers"].is_empty() or w["defenders"].is_empty():
 			w["ended"] = true
 			w["end_turn"] = s["turn"]
+	GS.wars_dirty(s)
 	for k in s["relations"].keys():
 		var rr: Dictionary = s["relations"][k]
 		if cid in k.split("|"):
@@ -667,6 +679,7 @@ static func start_war(s: Dictionary, attackers: Array, defenders: Array, cb: Str
 	var w := {"id": wid, "attackers": attackers.duplicate(), "defenders": defenders.duplicate(), "leader_a": attackers[0], "leader_d": defenders[0],
 		"start_turn": s["turn"], "cb": cb, "goals": goals, "score": 0.0, "ended": false, "battles": 0, "occupied": {}}
 	s["wars"][wid] = w
+	GS.wars_dirty(s)
 	for x in attackers + defenders:
 		GS.rel(s, attackers[0], x)
 	# vassals follow overlords; allies are called
@@ -696,6 +709,7 @@ static func _summon(s: Dictionary, wid: String, member: String, side: String) ->
 	for v in GS.vassals_of(s, member):
 		if v not in w["attackers"] and v not in w["defenders"] and not _on_other_side(w, v, side):
 			(w[side] as Array).append(v)
+			GS.wars_dirty(s)
 	# allies
 	for oid in GS.alive_countries(s):
 		if oid == member or oid in w["attackers"] or oid in w["defenders"]:
@@ -713,9 +727,11 @@ static func _summon(s: Dictionary, wid: String, member: String, side: String) ->
 		if joins and not _on_other_side(w, oid, side):
 			if int(GS.rel(s, oid, leader)["truce_until"]) <= int(s["turn"]) or side == "defenders":
 				(w[side] as Array).append(oid)
+				GS.wars_dirty(s)
 				for v in GS.vassals_of(s, oid):
 					if v not in w["attackers"] and v not in w["defenders"]:
 						(w[side] as Array).append(v)
+						GS.wars_dirty(s)
 				GS.note(s, oid, "diplomacy", "NOTE_ALLY_JOINED", {"other": member}, "")
 				GS.stat_add(s, oid, "wars", 1.0)
 
@@ -749,6 +765,7 @@ static func join_war(s: Dictionary, cid: String, wid: String, ally_of: String) -
 		if int(GS.rel(s, cid, e)["truce_until"]) > int(s["turn"]):
 			return false
 	(w[side] as Array).append(cid)
+	GS.wars_dirty(s)
 	GS.stat_add(s, cid, "wars", 1.0)
 	TradeSystem.invalidate(s)
 	return true
@@ -871,6 +888,9 @@ static func make_peace(s: Dictionary, wid: String, proposer: String, receiver: S
 		transfer_province(s, pid, from, to_c)
 		GS.stat_add(s, to_c, "provinces_conquered", 1.0)
 		s["provinces"][pid]["conquered_turn"] = s["turn"]
+		var lc := Mods.get_mod(s, to_c, "legit_conquest")
+		if lc > 0.0:
+			s["countries"][to_c]["legitimacy"] = minf(100.0, float(s["countries"][to_c]["legitimacy"]) + lc * 2.0)   # imperial states gain standing from conquest
 		if to_c == s["player"]:
 			GS.note(s, to_c, "diplomacy", "NOTE_PROVINCE_GAINED", {"province": pid}, pid)
 	if float(terms.get("gold", 0.0)) > 0.0:
@@ -922,6 +942,7 @@ static func make_peace(s: Dictionary, wid: String, proposer: String, receiver: S
 		var leaver := receiver if receiver not in [w["leader_a"], w["leader_d"]] else proposer
 		w["attackers"].erase(leaver)
 		w["defenders"].erase(leaver)
+	GS.wars_dirty(s)
 	if not terms.get("white", false):
 		GS.stat_add(s, winner, "wars_won", 1.0)
 		GS.stat_add(s, loser, "wars_lost", 1.0)
@@ -938,6 +959,9 @@ static func make_peace(s: Dictionary, wid: String, proposer: String, receiver: S
 
 ## --- per-turn upkeep -------------------------------------------------------------------------------------------------
 static func target_opinion(s: Dictionary, a: String, b: String) -> float:
+	return _target_opinion_r(s, a, b, GS.rel(s, a, b))
+
+static func _target_opinion_r(s: Dictionary, a: String, b: String, r: Dictionary) -> float:
 	var ca: Dictionary = s["countries"][a]
 	var cb: Dictionary = s["countries"][b]
 	var t := 0.0
@@ -947,7 +971,6 @@ static func target_opinion(s: Dictionary, a: String, b: String) -> float:
 		t -= 10.0
 	if ca["culture"] == cb["culture"]:
 		t += 6.0
-	var r := GS.rel(s, a, b)
 	if r["alliance"]:
 		t += 40.0
 	if r["trade"]:
@@ -970,38 +993,62 @@ static func target_opinion(s: Dictionary, a: String, b: String) -> float:
 		t -= 25.0
 	return t
 
+## Sorted relation keys and their split pairs, cached until a relation record is added (records are never removed).
+static func _sorted_rel_keys(s: Dictionary) -> Array:
+	var c: Dictionary = s["_c"]
+	var cached: Variant = c.get("rel_keys")
+	if cached != null and (cached as Array).size() == (s["relations"] as Dictionary).size():
+		return cached
+	var keys: Array = s["relations"].keys()
+	keys.sort()
+	c["rel_keys"] = keys
+	c["rel_pairs"] = {}
+	return keys
+
+static func _rel_pair(s: Dictionary, k: String) -> PackedStringArray:
+	var pairs: Dictionary = s["_c"].get("rel_pairs", {})
+	s["_c"]["rel_pairs"] = pairs
+	var p: Variant = pairs.get(k)
+	if p == null:
+		p = k.split("|")
+		pairs[k] = p
+	return p
+
+static func _drift_opinion(s: Dictionary, r: Dictionary, x: String, y: String) -> void:
+	var op: Dictionary = r["op"]
+	var cur := float(op.get(x, 0.0))
+	cur += clampf((_target_opinion_r(s, x, y, r) - cur) * 0.12, -8.0, 8.0)
+	var imp: Dictionary = r["improving"]
+	if int(imp.get(x, 0)) > 0:
+		cur += 5.0
+		imp[x] = int(imp[x]) - 1
+	if GS.at_war(s, x, y):
+		cur -= 1.5
+	op[x] = clampf(cur, Const.OPINION_MIN, Const.OPINION_MAX)
+
 static func process_turn(s: Dictionary) -> void:
 	var alive := GS.alive_countries(s)
 	# opinions drift toward targets only for pairs that already have a relation record or share a border
-	var keys: Array = s["relations"].keys()
-	keys.sort()
+	var rels: Dictionary = s["relations"]
 	var half := int(s["turn"]) % 2
+	var cs: Dictionary = s["countries"]
 	var ki := -1
-	for k in keys:
+	for k in _sorted_rel_keys(s):
 		ki += 1
 		if ki % 2 != half:
 			continue
-		var r: Dictionary = s["relations"][k]
-		var parts: PackedStringArray = k.split("|")
-		var a: String = parts[0]
-		var b: String = parts[1]
-		if not s["countries"].get(a, {}).get("alive", false) or not s["countries"].get(b, {}).get("alive", false):
+		var r: Dictionary = rels[k]
+		var ab: PackedStringArray = _rel_pair(s, k)
+		var a: String = ab[0]
+		var b: String = ab[1]
+		if not cs.get(a, {}).get("alive", false) or not cs.get(b, {}).get("alive", false):
 			continue
-		for pair in [[a, b], [b, a]]:
-			var x: String = pair[0]
-			var y: String = pair[1]
-			var cur := float(r["op"].get(x, 0.0))
-			var tgt := target_opinion(s, x, y)
-			cur += clampf((tgt - cur) * 0.12, -8.0, 8.0)
-			if int(r["improving"].get(x, 0)) > 0:
-				cur += 5.0
-				r["improving"][x] = int(r["improving"][x]) - 1
-			if GS.at_war(s, x, y):
-				cur -= 1.5
-			r["op"][x] = clampf(cur, Const.OPINION_MIN, Const.OPINION_MAX)
-		r["trust"] = clampf(float(r["trust"]) + (0.5 if r["alliance"] else (-0.2 if GS.at_war(s, a, b) else 0.0)), 0.0, 100.0)
+		_drift_opinion(s, r, a, b)
+		_drift_opinion(s, r, b, a)
+		var warring := GS.at_war(s, a, b)
+		r["trust"] = clampf(float(r["trust"]) + (0.5 if r["alliance"] else (-0.2 if warring else 0.0)), 0.0, 100.0)
 		# allies at war with each other break up
-		if r["alliance"] and GS.at_war(s, a, b):
+		if r["alliance"] and warring:
 			r["alliance"] = false
 	# first contact: make sure bordering countries have relation records
 	if int(s["turn"]) % 4 == 0:

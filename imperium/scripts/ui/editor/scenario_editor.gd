@@ -12,6 +12,7 @@ var owners: Dictionary = {}          # province id -> country tag (explicit, edi
 var brush := ""
 var selected_province := ""
 var mapview: MapView
+var gestures: GestureLayer
 var cmap: CampaignMap
 var preview_state: Dictionary = {}
 var side: VBoxContainer
@@ -29,7 +30,9 @@ func _ready() -> void:
 	mapview.setup(Defs.load_geometry(), Defs.map_meta)
 	cmap = CampaignMap.new()
 	cmap.attach(mapview, Defs.load_geometry())
-	mapview.province_tapped.connect(_on_province)
+	gestures = GestureLayer.attach(mapview, self)   # pan / pinch / long-press, same input layer as the campaign map
+	gestures.province_tapped.connect(_on_province)
+	gestures.long_pressed.connect(_on_long_press)
 	_build_ui()
 	_refresh_map()
 	await get_tree().process_frame
@@ -63,8 +66,13 @@ func _build_ui() -> void:
 	var bh := HBoxContainer.new()
 	bar.add_child(bh)
 	bh.add_child(UI.icon_button("back", func() -> void: on_back_requested(), Loc.t("UI_BACK"), 52.0))
-	bh.add_child(UI.label(Loc.t("MENU_EDITOR"), "Heading"))
+	var title := UI.label(Loc.t("MENU_EDITOR"), "Heading")
+	title.clip_text = true
+	title.text_overrun_behavior = TextServer.OVERRUN_TRIM_ELLIPSIS
+	bh.add_child(title)
 	status = UI.label("", "Small")
+	status.clip_text = true
+	status.text_overrun_behavior = TextServer.OVERRUN_TRIM_ELLIPSIS
 	status.size_flags_horizontal = Control.SIZE_EXPAND_FILL
 	status.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
 	bh.add_child(status)
@@ -139,6 +147,7 @@ func _option(parent: Control, label_key: String, items: Array, current: String, 
 	parent.add_child(h)
 
 func _tab_info(b: VBoxContainer) -> void:
+	MapImportPanel.build(b, self)
 	_line(b, "ED_NAME_EN", str(def["name"]["en"]), func(t: String) -> void: def["name"]["en"] = t)
 	_line(b, "ED_NAME_TR", str(def["name"]["tr"]), func(t: String) -> void: def["name"]["tr"] = t)
 	_line(b, "ED_DESC_EN", str(def["desc"]["en"]), func(t: String) -> void: def["desc"]["en"] = t)
@@ -209,11 +218,20 @@ func _tab_countries(b: VBoxContainer) -> void:
 		cp.edit_alpha = false
 		cp.color_changed.connect(func(col: Color) -> void:
 			c["color"] = "#" + col.to_html(false)
-			if c["flag"].get("c") is Array and (c["flag"]["c"] as Array).size() > 0:
-				c["flag"]["c"][0] = c["color"]
+			if c["flag"].has("tpl"):
+				c["flag"] = FlagLib.generic(col, str(c["flag"]["tpl"]), str(c["flag"].get("chg", "none")))
 			_refresh_map())
 		ch.add_child(cp)
 		box.add_child(ch)
+		if c["flag"].has("tpl") or not c["flag"].has("ref"):
+			var fl: Dictionary = c["flag"]
+			var col_now := Util.color_from(c["color"])
+			_option(box, "ED_FLAG_TPL", FlagLib.TEMPLATES, str(fl.get("tpl", "bordure")), func(x: Variant) -> void:
+				c["flag"] = FlagLib.generic(col_now, str(x), str(fl.get("chg", "star5")))
+				sheet.refresh(), func(x: Variant) -> String: return Loc.t("FLAG_TPL_" + str(x).to_upper()))
+			_option(box, "ED_FLAG_CHG", FlagLib.EDITOR_CHARGES, str(fl.get("chg", "star5")), func(x: Variant) -> void:
+				c["flag"] = FlagLib.generic(col_now, str(fl.get("tpl", "bordure")), str(x))
+				sheet.refresh(), func(x: Variant) -> String: return Loc.t("FLAG_CHG_" + str(x).to_upper()))
 		_option(box, "ED_GOV", Const.GOV_IDS, str(c["gov"]), func(x: Variant) -> void: c["gov"] = str(x), func(x: Variant) -> String: return Defs.gov_name(str(x)))
 		_option(box, "C_RELIGION", Const.RELIGIONS, str(c["religion"]), func(x: Variant) -> void: c["religion"] = str(x), func(x: Variant) -> String: return Fmt.religion_name(str(x)))
 		_option(box, "ED_AI", Const.PERSONALITIES, str(c.get("ai", "opportunistic")), func(x: Variant) -> void: c["ai"] = str(x), func(x: Variant) -> String: return Loc.t("AI_" + str(x).to_upper()))
@@ -407,6 +425,14 @@ func _on_province(pid: String) -> void:
 		# quick paint: tapping assigns immediately while the Map tab is open
 		_assign(pid, brush)
 	cmap.select(pid)
+	sheet.refresh()
+
+## Long press: inspect the province without painting it (name, current owner) in the status line.
+func _on_long_press(_kind: String, pid: String, _pos: Vector2) -> void:
+	selected_province = pid
+	cmap.select(pid)
+	var owner_tag: String = str(owners.get(pid, ""))
+	_set_status("%s: %s" % [Defs.province_name(pid), owner_tag if owner_tag != "" else Loc.t("ED_UNOWNED")])
 	sheet.refresh()
 
 func _assign(pid: String, tag: String, refresh: bool = true) -> void:

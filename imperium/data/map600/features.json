@@ -73,17 +73,17 @@
 }
 ],
 [
-"ago_malanje",
-"cod_bandundu",
+"ago_huila_cunene",
+"ago_moxico",
 {
-"name": "Kwango",
+"name": "Okavango",
 "width": 2,
-"name_tr": "Kwango"
+"name_tr": "Okavango"
 }
 ],
 [
-"ago_malanje",
-"nam_namibia",
+"ago_huila_cunene",
+"nam_kunene_oshikoto",
 {
 "name": "Cunene",
 "width": 1,
@@ -91,12 +91,39 @@
 }
 ],
 [
-"ago_moxico",
-"cod_katanga",
+"ago_lunda_norte_lunda_sul",
+"ago_malanje_cuanza_sul",
+{
+"name": "Kwango",
+"width": 2,
+"name_tr": "Kwango"
+}
+],
+[
+"ago_lunda_norte_lunda_sul",
+"cod_western_katanga",
 {
 "name": "Kasai",
 "width": 3,
 "name_tr": "Kasai"
+}
+],
+[
+"ago_malanje_cuanza_sul",
+"cod_southern_bandundu",
+{
+"name": "Kwango",
+"width": 2,
+"name_tr": "Kwango"
+}
+],
+[
+"ago_moxico",
+"ago_moxico_2",
+{
+"name": "Cuando",
+"width": 1,
+"name_tr": "Cuando"
 }
 ],
 [
@@ -109,6 +136,33 @@
 }
 ],
 [
+"ago_moxico",
+"zmb_western_zambia",
+{
+"name": "Cuando",
+"width": 1,
+"name_tr": "Cuando"
+}
+],
+[
+"ago_moxico_2",
+"cod_western_katanga",
+{
+"name": "Kasai",
+"width": 3,
+"name_tr": "Kasai"
+}
+],
+[
+"ago_uige_zaire",
+"cod_southern_bandundu",
+{
+"name": "Kwango",
+"width": 2,
+"name_tr": "Kwango"
+}
+],
+[
 "alb_south_albania",
 "grc_west_macedonia",
 {
@@ -118,8 +172,62 @@
 }
 ],
 [
+"arg_buenos_aires",
+"arg_entre_rios",
+{
+"name": "Paraná River",
+"width": 3,
+"name_tr": "Paraná"
+}
+],
+[
+"arg_chaco_formosa",
+"arg_corrientes",
+{
+"name": "Paraná River",
+"width": 3,
+"name_tr": "Paraná"
+}
+],
+[
+"arg_chaco_formosa",
+"pry_paraguay",
+{
+"name": "Pilcomayo River",
+"width": 2,
+"name_tr": "Pilcomayo"
+}
+],
+[
+"arg_chaco_formosa",
+"pry_san_pedro_itapua",
+{
+"name": "Paraná River",
+"width": 3,
+"name_tr": "Paraná"
+}
+],
+[
 "arg_cordoba",
-"bra_rio_grande_do_sul",
+"arg_corrientes",
+{
+"name": "Paraná River",
+"width": 3,
+"name_tr": "Paraná"
+}
+],
+[
+"arg_cordoba",
+"arg_entre_rios",
+{
+"name": "Paraná River",
+"width": 3,
+"name_tr": "Paraná"
+}
+],
+[
+"arg_corrientes",
+"bra_northwestern_rio_grande_do_sul",
 {
 "name": "Uruguay",
 "width": 2,
@@ -127,8 +235,8 @@
 }
 ],
 [
-"arg_cordoba",
-"pry_paraguay",
+"arg_corrientes",
+"pry_san_pedro_itapua",
 {
 "name": "Paraná",
 "width": 3,
@@ -136,12 +244,57 @@
 }
 ],
 [
-"arg_cordoba",
+"arg_corrientes",
 "ury_uruguay",
 {
 "name": "Uruguay",
 "width": 2,
 "name_tr": "Uruguay"
+}
+],
+[
+"arg_entre_rios",
+"ury_uruguay",
+{
+"name": "Uruguay",
+"width": 2,
+"name_tr": "Uruguay"
+}
+],
+[
+"arg_la_pampa",
+"arg_rio_negro",
+{
+"name": "Colorado",
+"width": 2,
+"name_tr": "Colorado"
+}
+],
+[
+"arg_mendoza",
+"arg_neuquen",
+{
+"name": "Colorado",
+"width": 2,
+"name_tr": "Colorado"
+}
+],
+[
+"arg_neuquen",
+"arg_rio_negro",
+{
+"name": "Limay",
+"width": 1,
+"name_tr": "Limay"
+}
+],
+[
+"arg_rio_negro",
+"arg_southern_buenos_aires",
+{
+"name": "Negro",
+"width": 3,
+"name_tr": "Río Negro"
 }
 ],
 [
@@ -181,8 +334,26 @@
 }
 ],
 [
-"aus_new_south_wales",
-"aus_south_australia",
+"aus_brisbane_region",
+"aus_northeastern_new_south_wales",
+{
+"name": "Barwon",
+"width": 3,
+"name_tr": "Barwon"
+}
+],
+[
+"aus_brisbane_region",
+"aus_northern_new_south_wales",
+{
+"name": "Weir",
+"width": 3,
+"name_tr": "Weir"
+}
+],
+[
+"aus_southern_new_south_wales",
+"aus_victoria",
 {
 "name": "Murray",
 "width": 3,
@@ -326,11 +497,20 @@
 ],
 [
 "bdi_burundi",
-"cod_katanga",
+"cod_maniema",
 {
 "name": "Ruzizi",
 "width": 1,
 "name_tr": "Rusizi"
+}
+],
+[
+"bdi_burundi",
+"tza_kagera_mara",
+{
+"name": "Kagera",
+"width": 3,
+"name_tr": "Kagera"
 }
 ],
 [
@@ -577,8 +757,17 @@
 }
 ],
 [
-"bol_bolivia",
-"bra_amazonas",
+"bol_beni",
+"bol_la_paz",
+{
+"name": "Beni",
+"width": 1,
+"name_tr": "Beni"
+}
+],
+[
+"bol_beni",
+"bra_rondonia",
 {
 "name": "Guaporé",
 "width": 3,
@@ -586,79 +775,61 @@
 }
 ],
 [
-"bra_amazonas",
-"per_loreto",
+"bol_bolivia",
+"bol_potosi_cochabamba",
 {
-"name": "Javary",
+"name": "Yapacaní",
 "width": 1,
-"name_tr": "Javari"
+"name_tr": "Yapacani"
 }
 ],
 [
-"bra_maranhao",
-"bra_mato_grosso",
+"bol_bolivia",
+"bra_rondonia",
 {
-"name": "Araguaia",
+"name": "Guaporé",
 "width": 3,
-"name_tr": "Araguaia"
+"name_tr": "Guaporé"
 }
 ],
 [
-"bra_maranhao",
-"bra_para",
+"bol_la_paz",
+"bol_potosi_cochabamba",
 {
-"name": "Araguaia",
-"width": 3,
-"name_tr": "Araguaia"
-}
-],
-[
-"bra_maranhao",
-"bra_piaui",
-{
-"name": "Parnaíba",
+"name": "Beni",
 "width": 1,
-"name_tr": "Parnaíba"
+"name_tr": "Beni"
 }
 ],
 [
-"bra_mato_grosso",
-"bra_mato_grosso_do_sul",
+"bol_la_paz",
+"bra_rondonia",
 {
-"name": "Araguaia",
+"name": "Madeira",
 "width": 3,
-"name_tr": "Araguaia"
+"name_tr": "Madeira"
 }
 ],
 [
-"bra_mato_grosso",
-"bra_para",
+"bra_amapa",
+"bra_northwestern_para",
 {
-"name": "Jamanxim",
+"name": "Jari",
 "width": 1,
-"name_tr": "Jamanxim"
+"name_tr": "Jari"
 }
 ],
 [
-"bra_mato_grosso_do_sul",
-"bra_minas_gerais",
+"bra_amapa",
+"bra_western_para",
 {
-"name": "Paranaíba",
-"width": 3,
-"name_tr": "Paranaíba"
+"name": "Jari",
+"width": 1,
+"name_tr": "Jari"
 }
 ],
 [
-"bra_mato_grosso_do_sul",
-"bra_rio_grande_do_sul",
-{
-"name": "Paraná",
-"width": 3,
-"name_tr": "Paraná"
-}
-],
-[
-"bra_mato_grosso_do_sul",
+"bra_corumba_region",
 "pry_paraguay",
 {
 "name": "Paraná River",
@@ -667,8 +838,143 @@
 }
 ],
 [
-"bra_minas_gerais",
-"bra_piaui",
+"bra_east_southeast_amazonas",
+"bra_northwestern_mato_grosso",
+{
+"name": "Tapajós",
+"width": 2,
+"name_tr": "Tapajós"
+}
+],
+[
+"bra_east_southeast_amazonas",
+"bra_southwestern_para",
+{
+"name": "Tapajós",
+"width": 2,
+"name_tr": "Tapajós"
+}
+],
+[
+"bra_eastern_mato_grosso",
+"bra_goias",
+{
+"name": "Araguaia",
+"width": 3,
+"name_tr": "Araguaia"
+}
+],
+[
+"bra_eastern_mato_grosso",
+"bra_southern_tocantins",
+{
+"name": "Araguaia",
+"width": 3,
+"name_tr": "Araguaia"
+}
+],
+[
+"bra_eastern_mato_grosso",
+"bra_southwestern_goias",
+{
+"name": "Araguaia",
+"width": 3,
+"name_tr": "Araguaia"
+}
+],
+[
+"bra_eastern_para",
+"bra_maranhao",
+{
+"name": "Tocantins",
+"width": 3,
+"name_tr": "Tocantins"
+}
+],
+[
+"bra_eastern_para",
+"bra_northern_maranhao",
+{
+"name": "Gurupí",
+"width": 1,
+"name_tr": "Gurupi"
+}
+],
+[
+"bra_eastern_para",
+"bra_northern_tocantins",
+{
+"name": "Araguaia",
+"width": 3,
+"name_tr": "Araguaia"
+}
+],
+[
+"bra_maranhao",
+"bra_northeastern_piaui",
+{
+"name": "Parnaíba",
+"width": 1,
+"name_tr": "Parnaíba"
+}
+],
+[
+"bra_maranhao",
+"bra_northern_tocantins",
+{
+"name": "Tocantins",
+"width": 3,
+"name_tr": "Tocantins"
+}
+],
+[
+"bra_maranhao",
+"bra_southwestern_piaui",
+{
+"name": "Parnaíba",
+"width": 1,
+"name_tr": "Parnaíba"
+}
+],
+[
+"bra_mato_grosso",
+"bra_southern_para",
+{
+"name": "Iriri",
+"width": 1,
+"name_tr": "Iriri"
+}
+],
+[
+"bra_mato_grosso_do_sul",
+"bra_northwestern_sao_paulo",
+{
+"name": "Paraná",
+"width": 3,
+"name_tr": "Paraná"
+}
+],
+[
+"bra_mato_grosso_do_sul",
+"bra_rio_grande_do_sul",
+{
+"name": "Paraná",
+"width": 3,
+"name_tr": "Paraná"
+}
+],
+[
+"bra_mato_grosso_do_sul",
+"bra_western_minas_gerais",
+{
+"name": "Paraná",
+"width": 3,
+"name_tr": "Paraná"
+}
+],
+[
+"bra_northeastern_bahia",
+"bra_pernambuco_paraiba",
 {
 "name": "São Francisco",
 "width": 3,
@@ -676,8 +982,71 @@
 }
 ],
 [
-"bra_minas_gerais",
+"bra_northeastern_para",
+"bra_northern_maranhao",
+{
+"name": "Gurupí",
+"width": 1,
+"name_tr": "Gurupi"
+}
+],
+[
+"bra_northeastern_piaui",
+"bra_northern_maranhao",
+{
+"name": "Parnaíba",
+"width": 1,
+"name_tr": "Parnaíba"
+}
+],
+[
+"bra_northern_tocantins",
+"bra_southern_para",
+{
+"name": "Araguaia",
+"width": 3,
+"name_tr": "Araguaia"
+}
+],
+[
+"bra_northwest_amazonas",
+"bra_west_amazonas",
+{
+"name": "Japurá",
+"width": 2,
+"name_tr": "Caquetá"
+}
+],
+[
+"bra_northwestern_mato_grosso",
+"bra_southwestern_para",
+{
+"name": "Jamanxim",
+"width": 1,
+"name_tr": "Jamanxim"
+}
+],
+[
+"bra_northwestern_rio_grande_do_sul",
+"bra_santa_catarina",
+{
+"name": "Uruguay",
+"width": 2,
+"name_tr": "Uruguay"
+}
+],
+[
+"bra_northwestern_sao_paulo",
 "bra_rio_grande_do_sul",
+{
+"name": "Paranapanema",
+"width": 1,
+"name_tr": "Paranapanema"
+}
+],
+[
+"bra_northwestern_sao_paulo",
+"bra_western_minas_gerais",
 {
 "name": "Grande",
 "width": 3,
@@ -686,7 +1055,7 @@
 ],
 [
 "bra_rio_grande_do_sul",
-"pry_paraguay",
+"pry_san_pedro_itapua",
 {
 "name": "Paraná",
 "width": 3,
@@ -694,16 +1063,52 @@
 }
 ],
 [
-"bwa_botswana",
-"zaf_eastern_cape",
+"bra_santa_catarina",
+"bra_southeastern_rio_grande_do_sul",
 {
-"name": "Molopo",
-"width": 1,
-"name_tr": "Molopo"
+"name": "Uruguay",
+"width": 2,
+"name_tr": "Uruguay"
 }
 ],
 [
-"bwa_botswana",
+"bra_southern_mato_grosso",
+"bra_southwestern_goias",
+{
+"name": "Araguaia",
+"width": 3,
+"name_tr": "Araguaia"
+}
+],
+[
+"bra_southwestern_goias",
+"bra_western_minas_gerais",
+{
+"name": "Paranaíba",
+"width": 3,
+"name_tr": "Paranaíba"
+}
+],
+[
+"bra_west_southwest_amazonas",
+"per_northeastern_loreto",
+{
+"name": "Javary",
+"width": 1,
+"name_tr": "Javari"
+}
+],
+[
+"bra_west_southwest_amazonas",
+"per_southwestern_loreto",
+{
+"name": "Javary",
+"width": 1,
+"name_tr": "Javari"
+}
+],
+[
+"bwa_central_botswana",
 "zaf_limpopo",
 {
 "name": "Limpopo",
@@ -712,8 +1117,8 @@
 }
 ],
 [
-"bwa_botswana",
-"zaf_northern_cape",
+"bwa_kgalagadi",
+"zaf_free_state_north_west",
 {
 "name": "Molopo",
 "width": 1,
@@ -721,8 +1126,44 @@
 }
 ],
 [
+"bwa_kgalagadi",
+"zaf_northeastern_northern_cape",
+{
+"name": "Molopo",
+"width": 1,
+"name_tr": "Molopo"
+}
+],
+[
+"caf_bamingui_bangoran_ouham",
+"cod_northern_equateur",
+{
+"name": "Uele",
+"width": 3,
+"name_tr": "Uele"
+}
+],
+[
+"caf_bamingui_bangoran_ouham",
+"tcd_batha",
+{
+"name": "Bahr Aouk",
+"width": 1,
+"name_tr": "Bahr Aouk"
+}
+],
+[
 "caf_central_african_rep",
-"cod_orientale",
+"cod_northern_equateur",
+{
+"name": "Uele",
+"width": 3,
+"name_tr": "Uele"
+}
+],
+[
+"caf_central_african_rep",
+"cod_northwestern_orientale",
 {
 "name": "Mbomou",
 "width": 1,
@@ -739,12 +1180,48 @@
 }
 ],
 [
-"can_ontario",
-"can_quebec",
+"caf_ouham_pende_ombella_m_poko",
+"cod_northern_equateur",
+{
+"name": "Uele",
+"width": 3,
+"name_tr": "Uele"
+}
+],
+[
+"can_new_brunswick_nova_scotia",
+"usa_maine",
+{
+"name": "Saint John",
+"width": 2,
+"name_tr": "Saint John"
+}
+],
+[
+"can_south_quebec",
+"can_southeastern_ontario",
 {
 "name": "Ottawa",
 "width": 2,
 "name_tr": "Ottawa"
+}
+],
+[
+"can_southeastern_ontario",
+"usa_new_york",
+{
+"name": "St. Lawrence",
+"width": 3,
+"name_tr": "Saint Lawrence"
+}
+],
+[
+"can_western_ontario",
+"usa_minnesota",
+{
+"name": "Rainy",
+"width": 2,
+"name_tr": "Rainy"
 }
 ],
 [
@@ -829,6 +1306,15 @@
 }
 ],
 [
+"chn_amur_north",
+"rus_northwestern_amur",
+{
+"name": "Amur",
+"width": 3,
+"name_tr": "Amur"
+}
+],
+[
 "chn_dali",
 "chn_western_sichuan",
 {
@@ -903,6 +1389,15 @@
 [
 "chn_hulunbuir",
 "rus_chita",
+{
+"name": "Argun",
+"width": 3,
+"name_tr": "Argun"
+}
+],
+[
+"chn_hulunbuir",
+"rus_southwestern_chita",
 {
 "name": "Argun",
 "width": 3,
@@ -992,20 +1487,20 @@
 ],
 [
 "chn_sanjiang",
-"rus_khabarovsk",
-{
-"name": "Ussuri",
-"width": 1,
-"name_tr": "Ussuri"
-}
-],
-[
-"chn_sanjiang",
 "rus_primor_ye",
 {
 "name": "Amur",
 "width": 3,
 "name_tr": "Amur"
+}
+],
+[
+"chn_sanjiang",
+"rus_southeastern_khabarovsk",
+{
+"name": "Ussuri",
+"width": 1,
+"name_tr": "Ussuri"
 }
 ],
 [
@@ -1036,6 +1531,15 @@
 }
 ],
 [
+"civ_cote_d_ivoire",
+"gha_ghana",
+{
+"name": "Black Volta",
+"width": 2,
+"name_tr": "Siyah Volta"
+}
+],
+[
 "cmr_cameroon",
 "cog_congo",
 {
@@ -1054,8 +1558,8 @@
 }
 ],
 [
-"cmr_cameroon",
-"tcd_batha",
+"cmr_north_cameroon",
+"tcd_chari_baguirmi",
 {
 "name": "Logone",
 "width": 1,
@@ -1063,8 +1567,17 @@
 }
 ],
 [
+"cmr_north_cameroon",
+"tcd_kanem_bahr_el_gazel",
+{
+"name": "Chari",
+"width": 2,
+"name_tr": "Chari"
+}
+],
+[
 "cod_bandundu",
-"cog_congo",
+"cog_plateaux_pool",
 {
 "name": "Congo",
 "width": 3,
@@ -1072,7 +1585,52 @@
 }
 ],
 [
+"cod_eastern_orientale",
+"uga_uganda",
+{
+"name": "Semliki",
+"width": 2,
+"name_tr": "Semliki"
+}
+],
+[
+"cod_kasai_occidental",
+"cog_plateaux_pool",
+{
+"name": "Congo",
+"width": 3,
+"name_tr": "Kongo"
+}
+],
+[
+"cod_kasai_oriental",
+"cod_maniema",
+{
+"name": "Lomami",
+"width": 1,
+"name_tr": "Lomami"
+}
+],
+[
+"cod_kasai_oriental",
+"cod_western_katanga",
+{
+"name": "Sankuru",
+"width": 1,
+"name_tr": "Sankuru"
+}
+],
+[
 "cod_katanga",
+"zmb_muchinga_northern_zambia",
+{
+"name": "Luvua",
+"width": 1,
+"name_tr": "Luvua"
+}
+],
+[
+"cod_maniema",
 "rwa_rwanda",
 {
 "name": "Ruzizi",
@@ -1081,16 +1639,16 @@
 }
 ],
 [
-"cod_katanga",
-"zmb_zambia",
+"cod_maniema",
+"tza_tabora",
 {
-"name": "Luapula",
+"name": "Ruzizi",
 "width": 1,
-"name_tr": "Luapula"
+"name_tr": "Rusizi"
 }
 ],
 [
-"cod_orientale",
+"cod_northern_equateur",
 "cog_congo",
 {
 "name": "Ubangi",
@@ -1100,16 +1658,79 @@
 ],
 [
 "cod_orientale",
-"uga_uganda",
+"cog_congo",
 {
-"name": "Semliki",
-"width": 2,
-"name_tr": "Semliki"
+"name": "Congo",
+"width": 3,
+"name_tr": "Kongo"
+}
+],
+[
+"cod_orientale",
+"cog_plateaux_pool",
+{
+"name": "Congo",
+"width": 3,
+"name_tr": "Kongo"
+}
+],
+[
+"cod_southeastern_katanga",
+"zmb_muchinga_northern_zambia",
+{
+"name": "Luapula",
+"width": 1,
+"name_tr": "Luapula"
+}
+],
+[
+"cod_western_katanga",
+"zmb_northwestern",
+{
+"name": "Zambezi",
+"width": 3,
+"name_tr": "Zambezi"
+}
+],
+[
+"cog_congo",
+"cog_plateaux_pool",
+{
+"name": "Alima",
+"width": 1,
+"name_tr": "Alima"
 }
 ],
 [
 "col_amazonas",
+"col_amazonas_2",
+{
+"name": "Japurá",
+"width": 2,
+"name_tr": "Caquetá"
+}
+],
+[
+"col_amazonas",
+"col_narino_cauca",
+{
+"name": "Japurá",
+"width": 2,
+"name_tr": "Caquetá"
+}
+],
+[
+"col_amazonas_2",
+"per_northeastern_loreto",
+{
+"name": "Putumayo",
+"width": 1,
+"name_tr": "Putumayo"
+}
+],
+[
 "col_antioquia",
+"col_vichada_guainia",
 {
 "name": "Meta",
 "width": 2,
@@ -1117,7 +1738,7 @@
 }
 ],
 [
-"col_amazonas",
+"col_narino_cauca",
 "ecu_ecuador",
 {
 "name": "Putumayo",
@@ -1126,8 +1747,8 @@
 }
 ],
 [
-"col_amazonas",
-"per_loreto",
+"col_narino_cauca",
+"per_northeastern_loreto",
 {
 "name": "Putumayo",
 "width": 1,
@@ -1135,12 +1756,21 @@
 }
 ],
 [
-"col_amazonas",
-"ven_venezuela",
+"col_vichada_guainia",
+"ven_amazonas",
 {
 "name": "Orinoco",
 "width": 3,
 "name_tr": "Orinoco"
+}
+],
+[
+"col_vichada_guainia",
+"ven_apure_guarico",
+{
+"name": "Meta",
+"width": 2,
+"name_tr": "Meta Irmağı"
 }
 ],
 [
@@ -1325,7 +1955,7 @@
 ],
 [
 "egy_aswan",
-"sdn_northern",
+"sdn_southeastern_northern_sudan",
 {
 "name": "Nile",
 "width": 3,
@@ -1567,7 +2197,25 @@
 }
 ],
 [
+"eth_amhara_afar",
 "eth_oromiya",
+{
+"name": "Blue Nile",
+"width": 3,
+"name_tr": "Mavi Nil"
+}
+],
+[
+"eth_somali",
+"eth_southwestern_somali",
+{
+"name": "Shebelle",
+"width": 1,
+"name_tr": "Shebele"
+}
+],
+[
+"eth_southern_nations",
 "sds_s_sudan",
 {
 "name": "Akobo",
@@ -1721,7 +2369,7 @@
 ],
 [
 "gtm_guatemala",
-"mex_oaxaca",
+"mex_chiapas",
 {
 "name": "Usumacinta",
 "width": 2,
@@ -2215,6 +2863,15 @@
 }
 ],
 [
+"ken_kenya",
+"ken_kenya_coast",
+{
+"name": "Tana",
+"width": 1,
+"name_tr": "Tana"
+}
+],
+[
 "kor_chungcheong",
 "kor_gangwon",
 {
@@ -2296,6 +2953,15 @@
 }
 ],
 [
+"lso_lesotho",
+"zaf_free_state_north_west",
+{
+"name": "Caledon",
+"width": 1,
+"name_tr": "Caledon"
+}
+],
+[
 "ltu_samogitia",
 "ltu_suvalkija",
 {
@@ -2360,7 +3026,7 @@
 ],
 [
 "mex_campeche",
-"mex_oaxaca",
+"mex_chiapas",
 {
 "name": "Usumacinta",
 "width": 2,
@@ -2368,12 +3034,57 @@
 }
 ],
 [
-"mex_chihuahua",
+"mex_coahuila_tamaulipas",
+"usa_southern_texas",
+{
+"name": "Grande",
+"width": 3,
+"name_tr": "Grande"
+}
+],
+[
+"mex_coahuila_tamaulipas",
 "usa_texas",
 {
 "name": "Grande",
 "width": 3,
 "name_tr": "Grande"
+}
+],
+[
+"mex_durango",
+"mex_jalisco",
+{
+"name": "San Pedro",
+"width": 1,
+"name_tr": "San Pedro"
+}
+],
+[
+"mex_guerrero",
+"mex_jalisco",
+{
+"name": "Balsas",
+"width": 1,
+"name_tr": "Atoyac"
+}
+],
+[
+"mex_northern_chihuahua",
+"usa_texas",
+{
+"name": "Grande",
+"width": 3,
+"name_tr": "Grande"
+}
+],
+[
+"mli_kayes",
+"mli_kayes_2",
+{
+"name": "Baoulé",
+"width": 1,
+"name_tr": "Baoulé"
 }
 ],
 [
@@ -2414,16 +3125,16 @@
 ],
 [
 "moz_gaza",
-"moz_niassa",
+"moz_sofala_manica",
 {
-"name": "Zambezi",
-"width": 3,
-"name_tr": "Zambezi"
+"name": "Save",
+"width": 1,
+"name_tr": "Save"
 }
 ],
 [
 "moz_gaza",
-"zaf_eastern_cape",
+"zaf_kwazulu_natal",
 {
 "name": "Maputo",
 "width": 1,
@@ -2432,11 +3143,65 @@
 ],
 [
 "moz_niassa",
-"tza_morogoro",
+"moz_zambezia_nampula",
+{
+"name": "Lúrio",
+"width": 1,
+"name_tr": "Lúrio"
+}
+],
+[
+"moz_niassa",
+"tza_ruvuma",
 {
 "name": "Ruvuma",
 "width": 2,
 "name_tr": "Ruvuma"
+}
+],
+[
+"moz_sofala_manica",
+"moz_tete",
+{
+"name": "Zambezi",
+"width": 3,
+"name_tr": "Zambezi"
+}
+],
+[
+"moz_sofala_manica",
+"moz_zambezia_nampula",
+{
+"name": "Zambezi",
+"width": 3,
+"name_tr": "Zambezi"
+}
+],
+[
+"moz_tete",
+"moz_zambezia_nampula",
+{
+"name": "Shire",
+"width": 3,
+"name_tr": "Shire"
+}
+],
+[
+"moz_tete",
+"zmb_zambia",
+{
+"name": "Luangwa",
+"width": 1,
+"name_tr": "Luangwa"
+}
+],
+[
+"moz_zambezia_nampula",
+"mwi_malawi",
+{
+"name": "Shire",
+"width": 3,
+"name_tr": "Shire"
 }
 ],
 [
@@ -2449,7 +3214,16 @@
 }
 ],
 [
-"nam_namibia",
+"mrt_trarza_inchiri",
+"sen_senegal",
+{
+"name": "Senegal",
+"width": 3,
+"name_tr": "Sénégal"
+}
+],
+[
+"nam_karas_hardap",
 "zaf_northern_cape",
 {
 "name": "Orange",
@@ -2459,7 +3233,7 @@
 ],
 [
 "nam_namibia",
-"zmb_zambia",
+"zmb_western_zambia",
 {
 "name": "Zambezi",
 "width": 3,
@@ -2467,7 +3241,7 @@
 }
 ],
 [
-"ner_agadez",
+"ner_diffa",
 "nga_borno",
 {
 "name": "Yobe",
@@ -2477,7 +3251,7 @@
 ],
 [
 "nga_borno",
-"tcd_batha",
+"tcd_kanem_bahr_el_gazel",
 {
 "name": "Yobe",
 "width": 1,
@@ -2575,6 +3349,15 @@
 }
 ],
 [
+"per_ayacucho_junin",
+"per_madre_de_dios",
+{
+"name": "Ucayali",
+"width": 3,
+"name_tr": "Ucayali"
+}
+],
+[
 "pol_lesser_poland",
 "pol_podlasie",
 {
@@ -2653,6 +3436,15 @@
 "name": "Douro",
 "width": 2,
 "name_tr": "Douro"
+}
+],
+[
+"pry_paraguay",
+"pry_san_pedro_itapua",
+{
+"name": "Paraná River",
+"width": 3,
+"name_tr": "Paraná"
 }
 ],
 [
@@ -2737,12 +3529,30 @@
 }
 ],
 [
-"rus_chukotka",
-"rus_maga_buryatdan",
+"rus_buryat",
+"rus_northern_chita",
 {
-"name": "Omolon",
+"name": "Vitim",
 "width": 1,
-"name_tr": "Omolon"
+"name_tr": "Vitim"
+}
+],
+[
+"rus_chokurdakh_region",
+"rus_khandyga_region",
+{
+"name": "Adycha",
+"width": 1,
+"name_tr": "Adycha"
+}
+],
+[
+"rus_eastern_evenkia",
+"rus_krasnoyarsk",
+{
+"name": "Podkamennaya Tunguska",
+"width": 1,
+"name_tr": "Katanga"
 }
 ],
 [
@@ -2755,6 +3565,24 @@
 }
 ],
 [
+"rus_mirny_region",
+"rus_zhigansk_region",
+{
+"name": "Vilyuy",
+"width": 2,
+"name_tr": "Vilyuy"
+}
+],
+[
+"rus_northern_maga_buryatdan",
+"rus_northwestern_chukotka",
+{
+"name": "Omolon",
+"width": 1,
+"name_tr": "Omolon"
+}
+],
+[
 "rus_pskov",
 "rus_tver",
 {
@@ -2764,12 +3592,30 @@
 }
 ],
 [
+"rus_southeastern_yamal",
+"rus_yamal",
+{
+"name": "Pur",
+"width": 1,
+"name_tr": "Pur"
+}
+],
+[
 "rwa_rwanda",
-"tza_tabora",
+"tza_kagera_mara",
 {
 "name": "Kagera",
 "width": 3,
 "name_tr": "Kagera"
+}
+],
+[
+"sds_s_sudan",
+"sds_western_equatoria_lakes",
+{
+"name": "White Nile",
+"width": 3,
+"name_tr": "Beyaz Nil"
 }
 ],
 [
@@ -2926,17 +3772,26 @@
 }
 ],
 [
-"usa_colorado",
+"usa_alabama_mississippi",
+"usa_arkansas",
+{
+"name": "Mississippi",
+"width": 3,
+"name_tr": "Mississippi"
+}
+],
+[
+"usa_alabama_mississippi",
 "usa_georgia",
 {
-"name": "Mississippi",
-"width": 3,
-"name_tr": "Mississippi"
+"name": "Chattahoochee",
+"width": 2,
+"name_tr": "Chattahoochee"
 }
 ],
 [
-"usa_colorado",
-"usa_north_carolina",
+"usa_alabama_mississippi",
+"usa_louisiana",
 {
 "name": "Mississippi",
 "width": 3,
@@ -2944,12 +3799,84 @@
 }
 ],
 [
-"usa_colorado",
-"usa_texas",
+"usa_arkansas",
+"usa_northeastern_texas",
 {
 "name": "Red of the South",
 "width": 2,
 "name_tr": "Red"
+}
+],
+[
+"usa_arkansas",
+"usa_tennessee",
+{
+"name": "Mississippi",
+"width": 3,
+"name_tr": "Mississippi"
+}
+],
+[
+"usa_california",
+"usa_northern_arizona",
+{
+"name": "Colorado",
+"width": 2,
+"name_tr": "Colorado"
+}
+],
+[
+"usa_central_texas",
+"usa_louisiana",
+{
+"name": "Sabine",
+"width": 1,
+"name_tr": "Sabine"
+}
+],
+[
+"usa_colorado",
+"usa_illinois",
+{
+"name": "Mississippi",
+"width": 3,
+"name_tr": "Mississippi"
+}
+],
+[
+"usa_colorado",
+"usa_kansas",
+{
+"name": "Missouri",
+"width": 3,
+"name_tr": "Missouri"
+}
+],
+[
+"usa_colorado",
+"usa_kentucky_indiana",
+{
+"name": "Mississippi",
+"width": 3,
+"name_tr": "Mississippi"
+}
+],
+[
+"usa_colorado",
+"usa_nebraska",
+{
+"name": "Missouri",
+"width": 3,
+"name_tr": "Missouri"
+}
+],
+[
+"usa_colorado",
+"usa_tennessee",
+{
+"name": "Mississippi",
+"width": 3,
+"name_tr": "Mississippi"
 }
 ],
 [
@@ -2962,8 +3889,17 @@
 }
 ],
 [
-"usa_georgia",
-"usa_texas",
+"usa_idaho",
+"usa_oregon",
+{
+"name": "Snake",
+"width": 3,
+"name_tr": "Snake"
+}
+],
+[
+"usa_illinois",
+"usa_iowa",
 {
 "name": "Mississippi",
 "width": 3,
@@ -2971,26 +3907,35 @@
 }
 ],
 [
-"usa_idaho",
-"usa_oregon",
+"usa_illinois",
+"usa_kentucky_indiana",
 {
-"name": "Columbia",
+"name": "Wabash",
+"width": 2,
+"name_tr": "Wabash"
+}
+],
+[
+"usa_iowa",
+"usa_michigan",
+{
+"name": "Mississippi",
 "width": 3,
-"name_tr": "Kolumbiya"
+"name_tr": "Mississippi"
 }
 ],
 [
-"usa_michigan",
-"usa_new_york",
+"usa_iowa",
+"usa_nebraska",
 {
-"name": "Delaware",
-"width": 1,
-"name_tr": "Delaware"
+"name": "Missouri",
+"width": 3,
+"name_tr": "Missouri"
 }
 ],
 [
-"usa_michigan",
-"usa_north_carolina",
+"usa_kentucky_indiana",
+"usa_ohio",
 {
 "name": "Ohio",
 "width": 3,
@@ -2998,12 +3943,111 @@
 }
 ],
 [
-"usa_north_carolina",
+"usa_maine",
+"usa_new_york",
+{
+"name": "Connecticut",
+"width": 1,
+"name_tr": "Connecticut"
+}
+],
+[
+"usa_michigan",
+"usa_minnesota",
+{
+"name": "Mississippi",
+"width": 3,
+"name_tr": "Mississippi"
+}
+],
+[
+"usa_minnesota",
 "usa_south_dakota",
 {
-"name": "Wabash",
+"name": "Red of the South",
 "width": 2,
-"name_tr": "Wabash"
+"name_tr": "Red"
+}
+],
+[
+"usa_montana",
+"usa_southwestern_wyoming",
+{
+"name": "Madison",
+"width": 3,
+"name_tr": "Madison"
+}
+],
+[
+"usa_nebraska",
+"usa_south_dakota_2",
+{
+"name": "Missouri",
+"width": 3,
+"name_tr": "Missouri"
+}
+],
+[
+"usa_new_york",
+"usa_pennsylvania",
+{
+"name": "Delaware",
+"width": 1,
+"name_tr": "Delaware"
+}
+],
+[
+"usa_northeastern_texas",
+"usa_oklahoma",
+{
+"name": "Red of the South",
+"width": 2,
+"name_tr": "Red"
+}
+],
+[
+"usa_ohio",
+"usa_virginia",
+{
+"name": "Ohio",
+"width": 3,
+"name_tr": "Ohio"
+}
+],
+[
+"usa_oregon",
+"usa_washington",
+{
+"name": "Columbia",
+"width": 3,
+"name_tr": "Kolumbiya"
+}
+],
+[
+"usa_pennsylvania",
+"usa_virginia",
+{
+"name": "Potomac",
+"width": 2,
+"name_tr": "Potomac Irmağı"
+}
+],
+[
+"usa_southeastern_california",
+"usa_southern_arizona",
+{
+"name": "Colorado",
+"width": 2,
+"name_tr": "Colorado"
+}
+],
+[
+"usa_southwestern_wyoming",
+"usa_utah",
+{
+"name": "Bear",
+"width": 1,
+"name_tr": "Bear"
 }
 ],
 [
@@ -3016,12 +4060,111 @@
 }
 ],
 [
+"ven_anzoategui_delta_amacuro",
+"ven_eastern_bolivar",
+{
+"name": "Orinoco",
+"width": 3,
+"name_tr": "Orinoco"
+}
+],
+[
+"ven_anzoategui_delta_amacuro",
+"ven_venezuela",
+{
+"name": "Orinoco",
+"width": 3,
+"name_tr": "Orinoco"
+}
+],
+[
+"ven_apure_guarico",
+"ven_venezuela",
+{
+"name": "Orinoco",
+"width": 3,
+"name_tr": "Orinoco"
+}
+],
+[
+"ven_apure_guarico",
+"ven_zulia_barinas",
+{
+"name": "Apure",
+"width": 1,
+"name_tr": "Apure"
+}
+],
+[
+"zaf_eastern_cape",
+"zaf_free_state_north_west",
+{
+"name": "Orange",
+"width": 3,
+"name_tr": "Turuncu Nehir"
+}
+],
+[
+"zaf_kwazulu_natal",
+"zaf_limpopo",
+{
+"name": "Pongola",
+"width": 1,
+"name_tr": "Pongola Irmağı"
+}
+],
+[
+"zaf_limpopo",
+"zwe_matabeleland_north",
+{
+"name": "Limpopo",
+"width": 2,
+"name_tr": "Limpopo"
+}
+],
+[
 "zaf_limpopo",
 "zwe_zimbabwe",
 {
 "name": "Limpopo",
 "width": 2,
 "name_tr": "Limpopo"
+}
+],
+[
+"zmb_northwestern",
+"zmb_zambia",
+{
+"name": "Kafue",
+"width": 2,
+"name_tr": "Kafue"
+}
+],
+[
+"zmb_western_zambia",
+"zmb_zambia",
+{
+"name": "Kafue",
+"width": 2,
+"name_tr": "Kafue"
+}
+],
+[
+"zmb_western_zambia",
+"zwe_matabeleland_north",
+{
+"name": "Zambezi",
+"width": 3,
+"name_tr": "Zambezi"
+}
+],
+[
+"zmb_western_zambia",
+"zwe_zimbabwe",
+{
+"name": "Zambezi",
+"width": 3,
+"name_tr": "Zambezi"
 }
 ],
 [
@@ -3077,6 +4220,24 @@
 {
 "name": "Little St Bernard",
 "name_tr": "Küçük Saint Bernard Geçidi",
+"approximate": true
+}
+],
+[
+"che_alpine_switzerland",
+"che_switzerland",
+{
+"name": "St Gotthard",
+"name_tr": "Saint Gotthard Geçidi",
+"approximate": true
+}
+],
+[
+"ita_lombardy",
+"ita_valtellina",
+{
+"name": "Splugen",
+"name_tr": "Splügen Geçidi",
 "approximate": true
 }
 ],
@@ -3378,6 +4539,15 @@
 }
 ],
 [
+"geo_georgia",
+"geo_imereti",
+{
+"name": "Rokisy Roki",
+"name_tr": "Roki Geçidi",
+"approximate": true
+}
+],
+[
 "irn_jibal",
 "irn_semnan",
 {
@@ -3414,6 +4584,15 @@
 }
 ],
 [
+"pak_baluchistan",
+"pak_quetta",
+{
+"name": "Bolan",
+"name_tr": "Bolan Geçidi",
+"approximate": true
+}
+],
+[
 "pak_khyber",
 "pak_quetta",
 {
@@ -3428,6 +4607,15 @@
 {
 "name": "Salang",
 "name_tr": "Salang Geçidi",
+"approximate": true
+}
+],
+[
+"afg_jalalabad",
+"afg_kabul",
+{
+"name": "Khawak",
+"name_tr": "Havak Geçidi",
 "approximate": true
 }
 ],
@@ -3450,7 +4638,7 @@
 }
 ],
 [
-"chn_tarim_south",
+"chn_western_southern_tarim",
 "ind_ladakh",
 {
 "name": "Karakoram",
@@ -3486,6 +4674,15 @@
 }
 ],
 [
+"tkm_chardzhou",
+"uzb_kashkadarya",
+{
+"name": "Iron Gate (Derbent Uzbek)",
+"name_tr": "Demir Kapı (Buzgala)",
+"approximate": true
+}
+],
+[
 "chn_hebei",
 "chn_liaoning",
 {
@@ -3513,6 +4710,15 @@
 }
 ],
 [
+"chn_alxa",
+"chn_hexi",
+{
+"name": "Jiayu Pass",
+"name_tr": "Cia Yu Geçidi",
+"approximate": true
+}
+],
+[
 "chn_guangdong",
 "chn_jiangxi",
 {
@@ -3527,6 +4733,15 @@
 {
 "name": "Zhuge Qinling (Baoxie)",
 "name_tr": "Baoxie Yolu (Çinling)",
+"approximate": true
+}
+],
+[
+"chn_hanzhong",
+"chn_sichuan",
+{
+"name": "Shu Plank Roads",
+"name_tr": "Şu Yolları",
 "approximate": true
 }
 ],
@@ -3585,6 +4800,15 @@
 }
 ],
 [
+"lao_champasak",
+"vnm_hue_champa",
+{
+"name": "Hai Van",
+"name_tr": "Hay Van Geçidi",
+"approximate": true
+}
+],
+[
 "mar_marrakesh",
 "mar_souss",
 {
@@ -3599,6 +4823,15 @@
 {
 "name": "Tazzeka",
 "name_tr": "Tazzeka Geçidi",
+"approximate": true
+}
+],
+[
+"dza_high_plateaus",
+"dza_tiaret",
+{
+"name": "Gorges of Zahrez",
+"name_tr": "Zahrez Geçidi",
 "approximate": true
 }
 ],
@@ -3657,6 +4890,15 @@
 }
 ],
 [
+"fra_dauphine",
+"fra_provence",
+{
+"name": "Larche",
+"name_tr": "Larche Geçidi",
+"approximate": true
+}
+],
+[
 "ita_piedmont",
 "ita_valtellina",
 {
@@ -3698,6 +4940,15 @@
 {
 "name": "Bohemian Forest Gate",
 "name_tr": "Bohemya Orman Geçidi",
+"approximate": true
+}
+],
+[
+"cze_south_bohemia",
+"cze_west_bohemia",
+{
+"name": "Bavarian Forest Cham",
+"name_tr": "Cham Geçidi",
 "approximate": true
 }
 ]
@@ -3904,8 +5155,8 @@
 }
 ],
 [
-"usa_alaska",
-"rus_chukotka",
+"usa_northern_alaska",
+"rus_eastern_chukotka",
 {
 "name": "Bering Strait",
 "name_tr": "Bering Boğazı",
@@ -3932,7 +5183,8 @@
 "lat": 45.28,
 "area_km2": 13812,
 "provinces": [
-"can_ontario"
+"can_southeastern_ontario",
+"can_southern_ontario"
 ],
 "pos": [
 -808.1,
@@ -3977,8 +5229,9 @@
 "lat": -10.09,
 "area_km2": 8768,
 "provinces": [
-"bra_minas_gerais",
-"bra_piaui"
+"bra_northeastern_bahia",
+"bra_western_bahia",
+"bra_pernambuco_paraiba"
 ],
 "pos": [
 -421.1,
@@ -4006,8 +5259,8 @@
 "lat": -15.88,
 "area_km2": 8153,
 "provinces": [
-"bol_bolivia",
-"per_madre_de_dios"
+"bol_la_paz",
+"per_puno_arequipa"
 ],
 "pos": [
 -693.6,
@@ -4021,7 +5274,8 @@
 "lat": 59.18,
 "area_km2": 8065,
 "provinces": [
-"can_alberta"
+"can_northwestern_alberta",
+"can_northwestern_saskatchewan"
 ],
 "pos": [
 -1093.7,
@@ -4064,9 +5318,10 @@
 "lat": 3.58,
 "area_km2": 7764,
 "provinces": [
-"eth_oromiya",
+"eth_southern_nations",
 "ken_kenya",
-"sds_s_sudan"
+"ken_kenya_rift_valley",
+"sds_eastern_equatoria"
 ],
 "pos": [
 361.8,
@@ -4080,8 +5335,9 @@
 "lat": 54.18,
 "area_km2": 7010,
 "provinces": [
+"can_east_southeast_quebec",
 "can_newfoundland_and_labrador",
-"can_quebec"
+"can_north_northeast_quebec"
 ],
 "pos": [
 -648.1,
@@ -4095,8 +5351,10 @@
 "lat": 57.3,
 "area_km2": 6701,
 "provinces": [
-"can_alberta",
-"can_ontario"
+"can_central_manitoba",
+"can_northern_manitoba",
+"can_northern_saskatchewan",
+"can_northwestern_saskatchewan"
 ],
 "pos": [
 -1023.7,
@@ -4156,7 +5414,8 @@
 "lat": 66.51,
 "area_km2": 5428,
 "provinces": [
-"can_nunavut"
+"can_igloolik_region",
+"can_iqaluit_region"
 ],
 "pos": [
 -705.1,
@@ -4170,7 +5429,8 @@
 "lat": 52.56,
 "area_km2": 5352,
 "provinces": [
-"can_ontario"
+"can_ontario",
+"can_southeastern_manitoba"
 ],
 "pos": [
 -1001.5,
@@ -4184,7 +5444,8 @@
 "lat": -31.02,
 "area_km2": 5169,
 "provinces": [
-"aus_south_australia"
+"aus_south_australia",
+"aus_southeastern_south_australia"
 ],
 "pos": [
 1377.7,
@@ -4199,7 +5460,8 @@
 "area_km2": 5067,
 "provinces": [
 "cod_katanga",
-"zmb_zambia"
+"cod_southeastern_katanga",
+"zmb_muchinga_northern_zambia"
 ],
 "pos": [
 287.1,
@@ -4213,7 +5475,7 @@
 "lat": 50.92,
 "area_km2": 4831,
 "provinces": [
-"can_ontario"
+"can_southeastern_manitoba"
 ],
 "pos": [
 -986.4,
@@ -4227,7 +5489,8 @@
 "lat": -16.98,
 "area_km2": 4734,
 "provinces": [
-"zmb_zambia",
+"zmb_western_zambia",
+"zwe_matabeleland_north",
 "zwe_zimbabwe"
 ],
 "pos": [
@@ -4258,7 +5521,7 @@
 "lat": 74.58,
 "area_km2": 4632,
 "provinces": [
-"rus_taymyr"
+"rus_northern_taymyr"
 ],
 "pos": [
 1020.9,
@@ -4272,7 +5535,7 @@
 "lat": 49.83,
 "area_km2": 4537,
 "provinces": [
-"can_ontario"
+"can_western_ontario"
 ],
 "pos": [
 -885.3,
@@ -4300,8 +5563,9 @@
 "lat": 49.29,
 "area_km2": 4380,
 "provinces": [
-"can_ontario",
-"usa_michigan"
+"can_southeastern_manitoba",
+"can_western_ontario",
+"usa_minnesota"
 ],
 "pos": [
 -947.0,
@@ -4315,8 +5579,9 @@
 "lat": 62.83,
 "area_km2": 4362,
 "provinces": [
-"rus_irkutsk",
-"rus_sakha_yakutia"
+"rus_mirny_region",
+"rus_northern_irkutsk",
+"rus_zhigansk_region"
 ],
 "pos": [
 1111.2,
@@ -4345,7 +5610,7 @@
 "lat": -31.64,
 "area_km2": 4250,
 "provinces": [
-"aus_south_australia"
+"aus_southeastern_south_australia"
 ],
 "pos": [
 1359.5,
@@ -4389,7 +5654,7 @@
 "lat": 41.18,
 "area_km2": 4119,
 "provinces": [
-"usa_oregon"
+"usa_utah"
 ],
 "pos": [
 -1125.1,
@@ -4403,7 +5668,8 @@
 "lat": 55.39,
 "area_km2": 4088,
 "provinces": [
-"rus_irkutsk"
+"rus_irkutsk",
+"rus_southern_irkutsk"
 ],
 "pos": [
 1025.0,
@@ -4432,7 +5698,7 @@
 "lat": -32.83,
 "area_km2": 3853,
 "provinces": [
-"bra_rio_grande_do_sul",
+"bra_southeastern_rio_grande_do_sul",
 "ury_uruguay"
 ],
 "pos": [
@@ -4447,8 +5713,9 @@
 "lat": 63.12,
 "area_km2": 3839,
 "provinces": [
-"can_northwest_territories",
-"can_nunavut"
+"can_nunavut",
+"can_yellowknife_region",
+"can_eastern_northwest_territories"
 ],
 "pos": [
 -1013.9,
@@ -4477,8 +5744,8 @@
 "lat": 46.08,
 "area_km2": 3684,
 "provinces": [
-"can_ontario",
-"usa_michigan"
+"can_southeastern_ontario",
+"usa_northern_michigan"
 ],
 "pos": [
 -828.8,
@@ -4492,7 +5759,7 @@
 "lat": -4.53,
 "area_km2": 3614,
 "provinces": [
-"bra_para"
+"bra_eastern_para"
 ],
 "pos": [
 -495.3,
@@ -4506,8 +5773,9 @@
 "lat": -22.4,
 "area_km2": 3602,
 "provinces": [
-"aus_northern_territory",
-"aus_western_australia"
+"aus_northeastern_western_australia",
+"aus_northern_western_australia",
+"aus_southwestern_northern_territory"
 ],
 "pos": [
 1288.0,
@@ -4522,7 +5790,7 @@
 "area_km2": 3582,
 "provinces": [
 "egy_aswan",
-"sdn_northern",
+"sdn_southeastern_northern_sudan",
 "egy_eastern_desert",
 "egy_new_valley"
 ],
@@ -4568,7 +5836,7 @@
 "lat": 54.42,
 "area_km2": 3276,
 "provinces": [
-"rus_amur"
+"rus_northwestern_amur"
 ],
 "pos": [
 1279.4,
@@ -4582,7 +5850,7 @@
 "lat": 12.02,
 "area_km2": 3160,
 "provinces": [
-"eth_oromiya"
+"eth_amhara_afar"
 ],
 "pos": [
 373.0,
@@ -4596,7 +5864,7 @@
 "lat": 64.91,
 "area_km2": 3119,
 "provinces": [
-"can_nunavut"
+"can_iqaluit_region"
 ],
 "pos": [
 -712.3,
@@ -4653,7 +5921,7 @@
 "lat": 43.97,
 "area_km2": 2865,
 "provinces": [
-"usa_michigan"
+"usa_southern_michigan"
 ],
 "pos": [
 -835.2,
@@ -4682,7 +5950,7 @@
 "lat": 50.93,
 "area_km2": 2824,
 "provinces": [
-"can_quebec"
+"can_south_southwest_quebec"
 ],
 "pos": [
 -735.1,
@@ -4697,7 +5965,7 @@
 "area_km2": 2770,
 "provinces": [
 "mng_uvs",
-"rus_buryat"
+"rus_southwestern_buryat"
 ],
 "pos": [
 1004.8,
@@ -4728,7 +5996,8 @@
 "lat": 59.56,
 "area_km2": 2683,
 "provinces": [
-"usa_alaska"
+"usa_southeastern_alaska",
+"usa_southwestern_alaska"
 ],
 "pos": [
 -1550.8,
@@ -4742,7 +6011,7 @@
 "lat": -30.73,
 "area_km2": 2587,
 "provinces": [
-"aus_south_australia"
+"aus_southeastern_south_australia"
 ],
 "pos": [
 1398.1,
@@ -4771,7 +6040,7 @@
 "lat": 56.18,
 "area_km2": 2530,
 "provinces": [
-"can_alberta"
+"can_northern_saskatchewan"
 ],
 "pos": [
 -1085.5,
@@ -4801,7 +6070,7 @@
 "area_km2": 2423,
 "provinces": [
 "bra_rio_grande_do_sul",
-"pry_paraguay",
+"pry_san_pedro_itapua",
 "bra_mato_grosso_do_sul"
 ],
 "pos": [
@@ -4816,8 +6085,8 @@
 "lat": -2.01,
 "area_km2": 2420,
 "provinces": [
-"cod_katanga",
-"cod_orientale",
+"cod_maniema",
+"cod_orientale_2",
 "rwa_rwanda"
 ],
 "pos": [
@@ -4832,7 +6101,7 @@
 "lat": 58.2,
 "area_km2": 2408,
 "provinces": [
-"can_alberta"
+"can_northwestern_saskatchewan"
 ],
 "pos": [
 -1033.2,
@@ -4846,6 +6115,7 @@
 "lat": 7.42,
 "area_km2": 2380,
 "provinces": [
+"civ_bas_sassandra_n_zi_comoe",
 "civ_cote_d_ivoire"
 ],
 "pos": [
@@ -4860,7 +6130,8 @@
 "lat": 57.14,
 "area_km2": 2375,
 "provinces": [
-"can_ontario"
+"can_central_manitoba",
+"can_northern_manitoba"
 ],
 "pos": [
 -987.2,
@@ -4932,7 +6203,7 @@
 "lat": -0.35,
 "area_km2": 2224,
 "provinces": [
-"cod_orientale",
+"cod_orientale_2",
 "uga_uganda"
 ],
 "pos": [
@@ -4963,7 +6234,7 @@
 "lat": -11.16,
 "area_km2": 2129,
 "provinces": [
-"zmb_zambia"
+"zmb_muchinga_northern_zambia"
 ],
 "pos": [
 297.8,
@@ -4977,7 +6248,8 @@
 "lat": 51.41,
 "area_km2": 2118,
 "provinces": [
-"can_quebec"
+"can_east_southeast_quebec",
+"can_south_southeast_quebec"
 ],
 "pos": [
 -686.7,
@@ -4991,7 +6263,9 @@
 "lat": -29.21,
 "area_km2": 2106,
 "provinces": [
-"aus_western_australia"
+"aus_esperance_region",
+"aus_geraldton_region",
+"aus_kalgoorlie_region"
 ],
 "pos": [
 1195.4,
@@ -5065,7 +6339,7 @@
 "lat": 54.85,
 "area_km2": 2036,
 "provinces": [
-"rus_west_siberia"
+"rus_novosibirsk"
 ],
 "pos": [
 774.1,
@@ -5114,6 +6388,7 @@
 "lat": -7.83,
 "area_km2": 1950,
 "provinces": [
+"tza_mbeya",
 "tza_tabora"
 ],
 "pos": [
@@ -5128,8 +6403,8 @@
 "lat": 46.71,
 "area_km2": 1944,
 "provinces": [
-"can_ontario",
-"usa_michigan"
+"can_southeastern_ontario",
+"usa_northern_michigan"
 ],
 "pos": [
 -847.4,
@@ -5143,7 +6418,8 @@
 "lat": 45.33,
 "area_km2": 1926,
 "provinces": [
-"usa_south_dakota"
+"usa_south_dakota",
+"usa_south_dakota_2"
 ],
 "pos": [
 -1005.5,
@@ -5216,7 +6492,8 @@
 "lat": 64.59,
 "area_km2": 1837,
 "provinces": [
-"can_nunavut"
+"can_baker_lake_region",
+"can_kugluktuk_region"
 ],
 "pos": [
 -987.9,
@@ -5230,8 +6507,8 @@
 "lat": -16.38,
 "area_km2": 1822,
 "provinces": [
-"aus_northern_territory",
-"aus_western_australia"
+"aus_kununurra_region",
+"aus_newcastle_waters_region"
 ],
 "pos": [
 1287.6,
@@ -5245,6 +6522,7 @@
 "lat": 64.16,
 "area_km2": 1815,
 "provinces": [
+"can_baker_lake_region",
 "can_nunavut"
 ],
 "pos": [
@@ -5273,7 +6551,7 @@
 "lat": 24.92,
 "area_km2": 1754,
 "provinces": [
-"mex_chihuahua"
+"mex_coahuila_tamaulipas"
 ],
 "pos": [
 -976.3,
@@ -5301,7 +6579,7 @@
 "lat": 63.32,
 "area_km2": 1729,
 "provinces": [
-"can_northwest_territories"
+"can_central_northwest_territories"
 ],
 "pos": [
 -1179.5,
@@ -5330,7 +6608,8 @@
 "lat": 48.55,
 "area_km2": 1654,
 "provinces": [
-"can_quebec"
+"can_south_quebec",
+"can_south_southwest_quebec"
 ],
 "pos": [
 -748.1,
@@ -5344,7 +6623,8 @@
 "lat": 56.03,
 "area_km2": 1653,
 "provinces": [
-"can_british_columbia"
+"can_british_columbia",
+"can_southern_british_columbia"
 ],
 "pos": [
 -1237.8,
@@ -5359,7 +6639,7 @@
 "area_km2": 1647,
 "provinces": [
 "rus_altai_kuzbass",
-"rus_krasnoyarsk"
+"rus_southern_krasnoyarsk"
 ],
 "pos": [
 915.7,
@@ -5402,7 +6682,7 @@
 "lat": 26.94,
 "area_km2": 1590,
 "provinces": [
-"usa_georgia"
+"usa_florida"
 ],
 "pos": [
 -808.2,
@@ -5462,7 +6742,7 @@
 "lat": -18.71,
 "area_km2": 1561,
 "provinces": [
-"bol_bolivia"
+"bol_potosi_cochabamba"
 ],
 "pos": [
 -670.6,
@@ -5476,7 +6756,7 @@
 "lat": -15.65,
 "area_km2": 1560,
 "provinces": [
-"moz_niassa"
+"moz_tete"
 ],
 "pos": [
 318.6,
@@ -5534,8 +6814,8 @@
 "area_km2": 1503,
 "provinces": [
 "bra_mato_grosso_do_sul",
-"bra_minas_gerais",
-"bra_rio_grande_do_sul"
+"bra_northwestern_sao_paulo",
+"bra_western_minas_gerais"
 ],
 "pos": [
 -510.7,
@@ -5544,22 +6824,20 @@
 }
 ],
 "meta": {
-"passes_unmatched": [
-"St Gotthard",
-"Splugen",
-"Rokisy Roki",
-"Bolan",
-"Khawak",
-"Iron Gate (Derbent Uzbek)",
-"Hexi (Jade Gate)",
-"Jiayu Pass",
-"Shu Plank Roads",
-"Gubeikou",
-"Yanmen",
-"Hai Van",
-"Gorges of Zahrez",
-"Larche",
-"Bavarian Forest Cham"
+"passes_unmatched": [],
+"passes_dropped": [
+{
+"name": "Hexi (Jade Gate)",
+"reason": "no province border within 0.9 deg (nearest 1.24 deg: chn_alxa / chn_hexi)"
+},
+{
+"name": "Gubeikou",
+"reason": "nearest border chn_beijing / chn_hebei already carries the pass Juyong Pass"
+},
+{
+"name": "Yanmen",
+"reason": "no province border within 0.9 deg (nearest 0.98 deg: chn_chahar / chn_shanxi)"
+}
 ],
 "note": "rivers: Natural Earth river centre lines that follow a shared border; passes and strait points are hand-entered and approximate"
 }

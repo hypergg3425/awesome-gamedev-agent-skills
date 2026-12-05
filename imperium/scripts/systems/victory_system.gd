@@ -16,54 +16,79 @@ static func major(s: Dictionary, cid: String) -> bool:
 static func income_of(s: Dictionary, cid: String) -> float:
 	return float(s["countries"][cid].get("budget", {}).get("income", 0.0))
 
-static func bloc_share(s: Dictionary, cid: String) -> float:
-	var members := [cid]
-	for v in GS.vassals_of(s, cid):
-		members.append(v)
-	for oid in GS.alive_countries(s):
-		if oid != cid and GS.allied(s, cid, oid):
-			members.append(oid)
-			for v2 in GS.vassals_of(s, oid):
-				members.append(v2)
-	var mine := 0.0
+## Per-call aggregates shared by every country's progress (they only depend on the world, not on the country asked about).
+static func aggregate(s: Dictionary) -> Dictionary:
+	var alive := GS.alive_countries(s)
+	var world_inc := 0.0
+	var inc1 := 0.0
+	var inc1_cid := ""
+	var inc2 := 0.0
+	var tech1 := 0.0
+	var tech1_cid := ""
+	var tech2 := 0.0
+	var pwc := {}
+	for oid in alive:
+		var inc := income_of(s, oid)
+		world_inc += maxf(0.0, inc)
+		if major(s, oid):
+			if inc > inc1:
+				inc2 = inc1
+				inc1 = inc
+				inc1_cid = oid
+			elif inc > inc2:
+				inc2 = inc
+			var tv := TechSystem.avg_level(s["countries"][oid])
+			if tv > tech1:
+				tech2 = tech1
+				tech1 = tv
+				tech1_cid = oid
+			elif tv > tech2:
+				tech2 = tv
+		pwc[oid] = DiplomacySystem.total_pop(s, oid) * 0.05 + inc
 	var all := 0.0
-	var pwc: Dictionary = s["_c"].get("bloc_pw", {})
-	if pwc.is_empty():
-		for oid in GS.alive_countries(s):
-			pwc[oid] = DiplomacySystem.total_pop(s, oid) * 0.05 + income_of(s, oid)
-		s["_c"]["bloc_pw"] = pwc
-	for oid in GS.alive_countries(s):
-		var pw: float = float(pwc.get(oid, 0.0))
-		all += pw
-		if oid in members:
-			mine += pw
-	return mine / maxf(all, 1.0)
+	for oid in alive:
+		all += float(pwc[oid])
+	return {"alive": alive, "world_inc": world_inc, "inc1": inc1, "inc1_cid": inc1_cid, "inc2": inc2, "tech1": tech1, "tech1_cid": tech1_cid,
+		"tech2": tech2, "pw": pwc, "pw_all": all}
+
+static func bloc_share(s: Dictionary, cid: String, agg: Dictionary = {}) -> float:
+	if agg.is_empty():
+		agg = aggregate(s)
+	var members := {cid: true}
+	for v in GS.vassals_of(s, cid):
+		members[v] = true
+	for oid in agg["alive"]:
+		if oid != cid and GS.allied(s, cid, oid):
+			members[oid] = true
+			for v2 in GS.vassals_of(s, oid):
+				members[v2] = true
+	var mine := 0.0
+	var pwc: Dictionary = agg["pw"]
+	for oid in agg["alive"]:
+		if members.has(oid):
+			mine += float(pwc[oid])
+	return mine / maxf(float(agg["pw_all"]), 1.0)
 
 static func cfg(s: Dictionary, key: String, default: Variant) -> Variant:
 	return s.get("victory_cfg", {}).get(key, default)
 
-## Returns progress per victory type for display: {type: {value, target, done}}
-static func progress(s: Dictionary, cid: String) -> Dictionary:
+## Returns progress per victory type for display: {type: {value, target, done}}. `agg` (see aggregate) may be passed to share work.
+static func progress(s: Dictionary, cid: String, agg: Dictionary = {}) -> Dictionary:
+	if agg.is_empty():
+		agg = aggregate(s)
 	var c: Dictionary = s["countries"][cid]
 	var n := GS.owned(s, cid).size()
 	var pct := float(n) / float(total_provinces(s))
 	var tgt_pct := float(cfg(s, "territory_pct", 0.22))
 	var inc := income_of(s, cid)
-	var second := 0.0
-	var world_inc := 0.0
-	for oid in GS.alive_countries(s):
-		world_inc += maxf(0.0, income_of(s, oid))
-		if oid != cid and major(s, oid):
-			second = maxf(second, income_of(s, oid))
+	var second: float = agg["inc2"] if cid == agg["inc1_cid"] else agg["inc1"]
+	var world_inc: float = agg["world_inc"]
 	var econ_ratio := inc / maxf(second, 1.0)
 	var econ_share := inc / maxf(world_inc, 1.0)
 	var tech := TechSystem.avg_level(c)
-	var tech_second := 0.0
-	for oid2 in GS.alive_countries(s):
-		if oid2 != cid and major(s, oid2):
-			tech_second = maxf(tech_second, TechSystem.avg_level(s["countries"][oid2]))
+	var tech_second: float = agg["tech2"] if cid == agg["tech1_cid"] else agg["tech1"]
 	var tech_done := tech >= float(cfg(s, "tech_avg", 3.8)) and tech - tech_second >= 0.5
-	var bloc := bloc_share(s, cid)
+	var bloc := bloc_share(s, cid, agg)
 	var hold: Dictionary = c.get("victory_hold", {})
 	return {
 		"territory": {"value": pct, "target": tgt_pct, "done": pct >= tgt_pct, "hold": int(hold.get("territory", 0))},
@@ -123,11 +148,12 @@ static func process_turn(s: Dictionary) -> void:
 	var winner := ""
 	var vtype := ""
 	var min_turn := maxi(MIN_VICTORY_TURN, int(s.get("turn_limit", 0)) / 4)
-	for cid in GS.alive_countries(s):
+	var agg := aggregate(s)
+	for cid in agg["alive"]:
 		if not major(s, cid) or (GS.owned(s, cid).size() < 8 and cid not in s["players"]):
 			continue
 		var c: Dictionary = s["countries"][cid]
-		var pr := progress(s, cid)
+		var pr := progress(s, cid, agg)
 		var hold: Dictionary = c.get("victory_hold", {})
 		for t in pr:
 			if pr[t]["done"] and int(s["turn"]) >= min_turn:

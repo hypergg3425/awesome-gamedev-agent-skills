@@ -57,7 +57,10 @@ func _build_ui() -> void:
 	var bh := HBoxContainer.new()
 	bar.add_child(bh)
 	bh.add_child(UI.icon_button("back", func() -> void: Nav.go(get_tree(), "scenarios"), Loc.t("UI_BACK"), 52.0))
-	bh.add_child(UI.label("%s – %s" % [Loc.tx(def["name"]), Loc.t("CS_TITLE")], "Heading"))
+	var ttl := UI.label("%s – %s" % [Loc.tx(def["name"]), Loc.t("CS_TITLE")], "Heading")
+	ttl.clip_text = true
+	ttl.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+	bh.add_child(ttl)
 	v.add_child(bar)
 	var h := HBoxContainer.new()
 	h.size_flags_vertical = Control.SIZE_EXPAND_FILL
@@ -130,7 +133,7 @@ func _build_ui() -> void:
 		hb.set_anchors_preset(Control.PRESET_FULL_RECT)
 		hb.offset_left = 8
 		hb.add_child(FlagView.make(c["flag"], Util.color_from(c["color"]), Vector2(44, 29)))
-		var nl := UI.label(GS.country_name(state, cid), "Value")
+		var nl := UI.label(GS.country_name(state, cid), "Value", -1, true)
 		nl.mouse_filter = Control.MOUSE_FILTER_IGNORE
 		nl.clip_text = true
 		nl.size_flags_horizontal = Control.SIZE_EXPAND_FILL
@@ -220,4 +223,5 @@ func _start() -> void:
 	if not r["ok"]:
 		Dialogs.info(self, Loc.t("ERR_GENERIC"), NoteFmt.error_text(str(r["reason"])))
 		return
+	LoadingScreen.show(get_tree(), int(Game.state.get("seed", 0)) if Game.state is Dictionary else -1)
 	Nav.go(get_tree(), "campaign")

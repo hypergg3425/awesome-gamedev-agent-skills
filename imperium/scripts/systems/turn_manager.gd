@@ -79,6 +79,12 @@ static func end_turn(s: Dictionary) -> Dictionary:
 	VictorySystem.process_turn(s)
 	VictorySystem.snapshot(s)
 	summary["timing"]["end"] = Time.get_ticks_msec() - _t
+	# a country that ended the turn overdrawn (a late-phase expense after its economy ran) takes the shortfall as a loan, like the economy phase does
+	for cid in GS.alive_countries(s):
+		var cc: Dictionary = s["countries"][cid]
+		if float(cc["gold"]) < 0.0:
+			cc["debt"] = float(cc["debt"]) - float(cc["gold"])
+			cc["gold"] = 0.0
 	s["turn"] = int(s["turn"]) + 1
 	GS.rebuild_caches(s)
 	NavalSystem.ensure_fields(s)   # countries created during the turn (civil wars, independence) get the same defaults a loaded save would add
