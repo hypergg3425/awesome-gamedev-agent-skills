@@ -24,7 +24,7 @@ static func compute(vs: Vector2, ins: Dictionary, banner: float, tool_count: int
 	var compact := Layout.compact(vs)
 	if vs.y < SHORT_H:
 		tb = minf(tb, SHORT_TB)   # landscape phones: chrome must leave room for the map
-	var hud_h := tb + 10.0
+	var hud_h := maxf(tb + 10.0, 74.0)   # the real HUD bar is ~72 px tall (measured by ui_layout_check)
 	var hud := Rect2(a.position, Vector2(a.size.x, hud_h))
 	var btn := tb + (0.0 if compact else 4.0)
 	var end_w := clampf(a.size.x * 0.2, 150.0, 230.0)
