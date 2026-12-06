@@ -140,3 +140,19 @@ Total historical events with source: 68
 
 ## Per-country objectives (v2.2, workstream N)
 `data/scenarios/objectives/*.json` (see docs/SCENARIO_SCHEMA.md). Goals marked `kind: historical` paraphrase well-known aims or events of the period (for example William of Normandy's claim to the English crown in 1066, Hardrada's 1066 invasion, Saladin and Jerusalem 1187, Mehmed II and Constantinople 1453, the Habsburg-Valois wars, the Partitions of Poland, the Schlieffen Plan and Plan XVII in 1914). They come from general knowledge of standard histories; no external source was consulted (network access not used) and exact years are approximate, so treat each as a gameplay aim, not a scholarly claim. `kind: challenge` goals are pure gameplay targets. modern_world goals (all 177 polities) are neutral gameplay challenges inspired by publicly stated national strategies (economic rank, technology, trade, neutrality, alliances); they are not predictions and contain no territorial claims except existing in-game claims phrased as a neutral "control province" goal.
+
+## L2 online verification (westphalia, age_of_revolutions, austerlitz, industrial_era, world_conquest, july_crisis_1914, modern_world), accessed 2026-12-05
+
+Network was available in this pass: Wikipedia (api.php extracts/wikitext, CC BY-SA 4.0) and Wikidata (wbgetentities, SPARQL; CC0) were queried with `tools/verify_history2.py` (inputs: `tools/history2_persons.py`, `tools/history2_events.py`). Per-item tables (item | game value | verified value | source URL | status) are at the end of each `docs/scenarios/<id>.md` (section 'Historical verification log'). This supersedes the 'not re-verified' remarks above for these seven scenarios; population, treasury, ability scores and army sizes remain gameplay estimates.
+
+| scenario | rulers/heirs (verified/corrected/unverified) | historical events (verified/corrected) | other items |
+|---|---|---|---|
+| westphalia | 43/21/9 | 13/1/0 | 2/2/2 |
+| age_of_revolutions | 41/15/8 | 14/3/0 | 2/0/1 |
+| austerlitz | 38/19/2 | 13/2/0 | 3/0/2 |
+| industrial_era | 61/14/5 | 14/1/0 | 2/0/1 |
+| world_conquest | 44/8/3 | 0/0/0 | 2/0/0 |
+| july_crisis_1914 | 48/33/5 | 11/1/0 | 1/0/4 |
+| modern_world | 160/1/16 | 18/0/159 | 3/0/3 |
+
+Data keys: `verified` (bool) and `verified_on` on checked rulers/events, `reference_url` (Wikipedia article) on events. Known limits: Wikidata lags for recent office changes (2025-26); the automatic check confirms birth dates and office identity, not every treaty clause; region geometry for capitals is modern and approximate; Wikipedia and Wikidata disagree on some birth dates (e.g. Ibrahim I: 1615 vs 1617 in the article text), the Wikidata value was used.
