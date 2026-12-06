@@ -17,6 +17,7 @@ var _initialized := false
 var _wanted_visible := false
 var _banner_px := 0
 const FALLBACK_DP := 50.0
+const BANNER_WIDTH_DP := 320     ## anchored adaptive banner of a fixed 320 dp width: ~50 dp tall instead of the full-width tall one
 
 func _ready() -> void:
 	process_mode = Node.PROCESS_MODE_ALWAYS
@@ -122,7 +123,7 @@ func _load_banner() -> void:
 	if _ad_view != null or not _classes.has("AdView"):
 		return
 	_set_state("loading")
-	var size: Object = _cls("AdSize").get_current_orientation_anchored_adaptive_banner_ad_size(-1)   # AdSize.FULL_WIDTH
+	var size: Object = _cls("AdSize").get_current_orientation_anchored_adaptive_banner_ad_size(BANNER_WIDTH_DP)
 	var position: Variant = _cls("AdPosition").BOTTOM
 	_ad_view = _cls("AdView").new(AdConfig.banner_unit(), size, position)
 	var listener: Object = _cls("AdListener").new()
@@ -160,7 +161,7 @@ func reserved_height() -> float:
 		h = float(_banner_px) * ratio
 	else:
 		# not measured yet: reserve the typical adaptive banner height (dp -> px via screen scale)
-		h = FALLBACK_DP * DisplayServer.screen_get_scale() * ratio
+		h = FALLBACK_DP * Layout.dpi() / 160.0 * ratio
 	return clampf(h, 0.0, vs.y * 0.2)
 
 ## UMP privacy options form (required to be reachable from settings when privacy_options_required).

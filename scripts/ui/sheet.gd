@@ -7,6 +7,10 @@ signal closed()
 var title_label: Label
 var tab_bar: HBoxContainer
 var tab_scroll: ScrollContainer
+var head: HBoxContainer
+var close_btn: Button
+var _root: VBoxContainer
+var _inline_tabs := false
 var body: VBoxContainer
 var scroller: ScrollContainer
 var tabs: Array = []     # {id, button, builder}
@@ -19,9 +23,10 @@ func _init(p_title_key: String = "", p_icon: String = "") -> void:
 	title_key = p_title_key
 	icon_id = p_icon
 	var root := VBoxContainer.new()
+	_root = root
 	root.add_theme_constant_override("separation", 8)
 	add_child(root)
-	var head := HBoxContainer.new()
+	head = HBoxContainer.new()
 	head.add_theme_constant_override("separation", 10)
 	root.add_child(head)
 	if p_icon != "":
@@ -31,12 +36,12 @@ func _init(p_title_key: String = "", p_icon: String = "") -> void:
 	title_label.clip_text = true   # a long (Turkish) title must never widen the whole sheet past the screen
 	title_label.text_overrun_behavior = TextServer.OVERRUN_TRIM_ELLIPSIS
 	head.add_child(title_label)
-	var close_btn := UI.icon_button("close", func() -> void: close(), Loc.t("UI_CLOSE"), 48.0)
+	close_btn = UI.icon_button("close", func() -> void: close(), Loc.t("UI_CLOSE"), 48.0)
 	close_btn.name = "CloseButton"
 	head.add_child(close_btn)
 	tab_bar = HBoxContainer.new()
 	tab_bar.add_theme_constant_override("separation", 6)
-	tab_scroll = ScrollContainer.new()
+	tab_scroll = TouchScroll.new()
 	tab_scroll.vertical_scroll_mode = ScrollContainer.SCROLL_MODE_DISABLED
 	tab_scroll.horizontal_scroll_mode = ScrollContainer.SCROLL_MODE_AUTO
 	tab_scroll.visible = false
@@ -57,7 +62,7 @@ func relocalize() -> void:
 
 func add_tab(id: String, key: String, builder: Callable, icon: String = "") -> void:
 	var b := UI.button(Loc.t(key), func() -> void: select_tab(id), "Tab", icon)
-	b.custom_minimum_size = Vector2(0, 48)
+	b.custom_minimum_size = Vector2(0, maxf(48.0, Layout.touch_px()))
 	b.toggle_mode = false
 	tab_bar.add_child(b)
 	tabs.append({"id": id, "button": b, "builder": builder, "key": key})
@@ -79,8 +84,29 @@ func refresh() -> void:
 			(t["builder"] as Callable).call(body)
 			break
 
+## On phones (compact layouts) the tab strip shares the title row, which gives the content ~70 px more height.
+func _fit_header() -> void:
+	var inline := Layout.compact(get_viewport_rect().size) and tabs.size() > 1
+	if inline == _inline_tabs or tab_scroll == null:
+		return
+	_inline_tabs = inline
+	tab_scroll.get_parent().remove_child(tab_scroll)
+	if inline:
+		head.add_child(tab_scroll)
+		head.move_child(tab_scroll, close_btn.get_index())
+		tab_scroll.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+		title_label.size_flags_horizontal = Control.SIZE_SHRINK_BEGIN
+		title_label.clip_text = false
+	else:
+		_root.add_child(tab_scroll)
+		_root.move_child(tab_scroll, 1)
+		tab_scroll.size_flags_horizontal = Control.SIZE_FILL
+		title_label.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+		title_label.clip_text = true
+
 func open() -> void:
 	visible = true
+	_fit_header()
 	refresh()
 	Audio.sfx("ui_open")
 	Anim.pop_in(self, 0.16)

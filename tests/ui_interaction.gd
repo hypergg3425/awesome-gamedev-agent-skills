@@ -3,7 +3,7 @@ extends Node
 ## viewport, so they exercise the same GUI routing as a finger on a phone: toolbar taps, sheets, province selection,
 ## one-finger pan, pinch zoom, long press, accidental-gesture guard, End turn, back button, tutorial skip and replay.
 ## Run: xvfb-run -a -s "-screen 0 2560x1440x24" godot --path . --rendering-driver opengl3 res://tests/ui_interaction.tscn
-##      [-- size=1280x720]     Exit code 0 = all assertions passed.
+##      [-- size=1280x720 touch=1 ad_reserve=50 lang=tr]     Exit code 0 = all assertions passed.
 
 var checks := 0
 var failures: Array = []
@@ -60,6 +60,13 @@ func _center(c: Control) -> Vector2:
 	return c.get_global_rect().get_center()
 
 func _tap_control(c: Control) -> void:
+	# a button inside a scrolled list may be out of view on a small screen: scroll it in first, like a user would
+	var a := c.get_parent()
+	while a != null:
+		if a is ScrollContainer and (a as ScrollContainer).is_visible_in_tree():
+			(a as ScrollContainer).ensure_control_visible(c)
+			await _frames(2)
+		a = a.get_parent()
 	await _tap(_center(c))
 
 func _find_button(root: Node, text: String) -> Button:
@@ -92,6 +99,17 @@ func _ready() -> void:
 	Settings.set_value("animations", false, false)
 	Settings.set_value("tutorial_done", true, false)
 	Settings.set_value("confirm_actions", false, false)
+	if str(args.get("touch", "0")) == "1":
+		Layout.override_mobile = true
+		# a phone with fewer pixels has a lower dpi at the same physical size (420 dpi at 900 px of height)
+		Layout.override_dpi = clampf(420.0 * float(get_window().size.y) / 900.0, 160.0, 420.0)
+	if args.has("ad_reserve"):
+		Ads.state = "loaded"
+		Ads._wanted_visible = true
+		Ads._banner_px = int(float(args["ad_reserve"]) * Layout.dpi() / 160.0)
+	if args.has("lang"):
+		Settings.set_value("language", args["lang"], false)
+		Loc.set_language(args["lang"])
 	Layout.install(get_window())
 	get_tree().root.theme = UI.theme()
 	Defs.load_geometry()
@@ -106,6 +124,7 @@ func _ready() -> void:
 	await _test_toolbar_and_sheets()
 	await _test_hud_chips()
 	await _test_select_province()
+	await _test_touch_scroll()   # before the pinch test: a two-finger gesture leaves Godot's mouse-from-touch emulation on finger 1
 	await _test_pan_and_pinch()
 	await _test_long_press()
 	await _test_ui_guard()
@@ -113,6 +132,7 @@ func _ready() -> void:
 	await _test_back_button()
 	await _test_tutorial()
 	await _test_end_turn()
+	await _test_country_select()
 	print("ui_interaction: %d assertions, %d failures" % [checks, failures.size()])
 	cs.queue_free()
 	get_tree().quit(1 if failures.size() > 0 else 0)
@@ -412,3 +432,116 @@ func _test_end_turn() -> void:
 	_ok(int(Game.state["turn"]) == turn0 + 1, "End turn button advances the turn (%d -> %d)" % [turn0, int(Game.state["turn"])])
 	for c in cs.overlay_layer.get_children():
 		c.queue_free()
+
+## --- touch scrolling (finger drag must scroll even when it starts on a button; a tap must still press) ----------------
+func _scrollable_content(n: int) -> Array:
+	var host := Control.new()
+	host.set_anchors_preset(Control.PRESET_FULL_RECT)
+	host.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	cs.overlay_layer.add_child(host)
+	var box := VBoxContainer.new()
+	var presses: Array = [0]
+	for i in n:
+		var b := UI.button("Row %d" % i, func() -> void: presses[0] += 1)
+		b.custom_minimum_size = Vector2(0, 52)
+		box.add_child(b)
+	var sc: TouchScroll = UI.scroll(box)
+	sc.position = Vector2(200, 120)
+	sc.custom_minimum_size = Vector2(320, 260)
+	sc.size = Vector2(320, 260)
+	host.add_child(sc)
+	return [host, sc, presses]
+
+func _test_touch_scroll() -> void:
+	for n in cs.get_children():
+		if n is Tutorial:
+			(n as Tutorial).finish(true)
+	for c in cs.overlay_layer.get_children():
+		c.queue_free()
+	cs.close_sheets()
+	await _frames(3)
+	var made := _scrollable_content(40)
+	var host: Control = made[0]
+	var sc: TouchScroll = made[1]
+	var presses: Array = made[2]
+	await _frames(4)
+	_ok(sc.get_v_scroll_bar().max_value > sc.size.y, "synthetic list is taller than its viewport")
+	# drag that starts on a button scrolls the list and does NOT press that button
+	var from := sc.get_global_rect().position + Vector2(160, 190)
+	await _touch(0, from, true)
+	await _drag(0, from, from + Vector2(0, -150))
+	await _touch(0, from + Vector2(0, -150), false)
+	await _frames(2)
+	_ok(sc.scroll_vertical > 80, "finger drag starting on a button scrolls the list (scroll=%d)" % sc.scroll_vertical)
+	_ok(int(presses[0]) == 0, "a scrolling drag does not press the button under the finger (%d presses)" % int(presses[0]))
+	# dragging back down scrolls the other way
+	var before := sc.scroll_vertical
+	await _touch(0, from, true)
+	await _drag(0, from, from + Vector2(0, 100))
+	await _touch(0, from, false)
+	await _frames(2)
+	_ok(sc.scroll_vertical < before, "dragging down scrolls back (%d -> %d)" % [before, sc.scroll_vertical])
+	# a plain tap still presses
+	sc.scroll_vertical = 0
+	await _frames(2)
+	await _tap(sc.get_global_rect().position + Vector2(160, 26))
+	_ok(int(presses[0]) == 1, "tap on a list button still presses it (%d)" % int(presses[0]))
+	host.queue_free()
+	await _frames(2)
+	# every real scroll container reachable from the HUD: sheets scroll by dragging on their buttons / cards
+	for id in ["economy", "diplomacy", "technology", "politics", "objectives", "events", "military"]:
+		cs.open_sheet(id)
+		await _frames(3)
+		var sheet: Sheet = cs.sheets[id]
+		var sc2: ScrollContainer = sheet.scroller
+		_ok(sc2 is TouchScroll, "sheet %s uses a TouchScroll" % id)
+		var maxv := sc2.get_v_scroll_bar().max_value - sc2.get_v_scroll_bar().page
+		if maxv > 20.0 and sc2.is_visible_in_tree():
+			var r := sc2.get_global_rect()
+			var p0 := r.position + Vector2(r.size.x * 0.5, r.size.y * 0.8)
+			sc2.scroll_vertical = 0
+			await _touch(0, p0, true)
+			await _drag(0, p0, p0 + Vector2(0, -r.size.y * 0.5))
+			await _touch(0, p0 + Vector2(0, -r.size.y * 0.5), false)
+			await _frames(2)
+			_ok(sc2.scroll_vertical > 0, "sheet %s scrolls by finger drag (scroll=%d of %d)" % [id, sc2.scroll_vertical, int(maxv)])
+		cs.close_sheets()
+		await _frames(2)
+
+func _test_country_select() -> void:
+	Nav.scenario_id = "early_modern"
+	Nav.mode = "new"
+	var scr: Control = load("res://scenes/menus/country_select.tscn").instantiate()
+	get_tree().root.add_child(scr)
+	cs.visible = false
+	await get_tree().create_timer(0.5).timeout
+	await _frames(3)
+	var list: CountryList = scr.find_children("*", "CountryList", true, false)[0]
+	_ok(list.visible_count() >= 20, "country list holds the playable nations (%d)" % list.visible_count())
+	# every visible row has a name (the list draws names itself; the model must carry one per entry)
+	for e in list._entries:
+		_ok(str((e as Dictionary)["name"]) != "" and str((e as Dictionary)["sub"]) != "", "country row %s has name and subtitle" % str((e as Dictionary)["id"]))
+	var r := list.get_global_rect()
+	var p0 := r.position + Vector2(r.size.x * 0.5, r.size.y * 0.8)
+	await _touch(0, p0, true)
+	await _drag(0, p0, p0 + Vector2(0, -r.size.y * 0.6))
+	await _touch(0, p0 + Vector2(0, -r.size.y * 0.6), false)
+	await _frames(3)
+	_ok(list.scroll_offset() > 10.0, "country list scrolls by finger drag (%.0f)" % list.scroll_offset())
+	var chosen_before: String = scr.chosen
+	var target := "TUR" if chosen_before != "TUR" else "FRA"
+	list._scroll = 0.0
+	list.ensure_visible(target)
+	await _frames(2)
+	var pos := list.row_center(target)
+	if pos != Vector2.ZERO and r.has_point(pos):
+		await _tap(pos)
+		_ok(scr.chosen == target, "tapping a row selects the country (%s -> %s)" % [chosen_before, scr.chosen])
+	list.set_filter("tur")
+	await _frames(2)
+	_ok(list.visible_count() >= 1 and list.visible_count() < 10, "search filter narrows the list (%d)" % list.visible_count())
+	list.set_filter("zzzz")
+	_ok(list.visible_count() == 0, "search without match is empty")
+	scr.queue_free()
+	cs.visible = true
+	await _frames(2)

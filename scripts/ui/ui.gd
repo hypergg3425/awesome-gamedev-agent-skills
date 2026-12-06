@@ -66,7 +66,12 @@ static func scale() -> float:
 	return clampf(float(Settings.get_value("text_scale")), 0.8, 1.4)
 
 static func fs(n: int) -> int:
-	return int(round(float(n) * scale()))
+	var v := int(round(float(n) * scale()))
+	return maxi(v, Layout.MIN_TOUCH_FONT) if Layout.is_touch_device() else v
+
+## Virtual pixels the UI must keep free at the bottom of the screen for the ad banner (0 when no banner is shown).
+static func bottom_reserve() -> float:
+	return Ads.reserved_height()
 
 ## --- safe area -------------------------------------------------------------------------------
 ## Returns insets in viewport (virtual) pixels: {left, top, right, bottom}
@@ -144,10 +149,11 @@ static func _build_theme(t: Theme) -> void:
 	# labels
 	t.set_color("font_color", "Label", Color("efe6cf"))
 	t.set_color("font_shadow_color", "Label", Color(0, 0, 0, 0))
-	for v in [["Title", "title", 44, GOLD_LIGHT], ["Heading", "heading", 28, GOLD_LIGHT], ["Sub", "heading", 21, GOLD], ["Small", "ui", 17, Color("cfc7b0")],
+	var big := 0.82 if Layout.is_touch_device() else 1.0   # display type is one step smaller on phones (they are held close)
+	for v in [["Title", "title", int(44.0 * big), GOLD_LIGHT], ["Heading", "heading", int(28.0 * big), GOLD_LIGHT], ["Sub", "heading", 21, GOLD], ["Small", "ui", 17, Color("cfc7b0")],
 			["Tiny", "ui", 14, Color("a9a28d")], ["Value", "ui_bold", 20, Color("f4ecd6")], ["Num", "ui_bold", 22, Color("f4ecd6")], ["Ink", "body", 22, INK],
-			["InkHeading", "heading", 26, BURGUNDY], ["Good", "ui_bold", 19, GOOD], ["Bad", "ui_bold", 19, BAD], ["Warn", "ui_bold", 19, WARN],
-			["Eyebrow", "ui_bold", 13, GOLD], ["Hero", "title", 64, GOLD_LIGHT]]:
+			["InkHeading", "heading", int(26.0 * big), BURGUNDY], ["Good", "ui_bold", 19, GOOD], ["Bad", "ui_bold", 19, BAD], ["Warn", "ui_bold", 19, WARN],
+			["Eyebrow", "ui_bold", 13, GOLD], ["Hero", "title", int(64.0 * big), GOLD_LIGHT]]:
 		t.add_type(v[0])
 		t.set_type_variation(v[0], "Label")
 		t.set_font(&"font", v[0], font(v[1]))
@@ -173,9 +179,12 @@ static func _build_theme(t: Theme) -> void:
 	t.set_constant("h_separation", "Button", 10)
 	t.set_constant("icon_max_width", "Button", 30)
 	_variation_button(t, "Primary", BURGUNDY, GOLD)
+	_variation_button(t, "Tool", NAVY_LIGHT, GOLD, 3.0)
+	_variation_button(t, "ToolOn", BURGUNDY, GOLD, 3.0)
 	_variation_button(t, "Good", VERDIGRIS.darkened(0.2), GOLD)
 	_variation_button(t, "Tab", Color(0.1, 0.15, 0.27), GOLD.darkened(0.35), 12.0, 6.0)
 	t.set_color("font_color", "Tab", Color("cfc7b0"))
+	t.set_font_size("font_size", "Tab", fs(18))
 	# flat (transparent) button
 	t.add_type("Flat")
 	t.set_type_variation("Flat", "Button")
@@ -296,7 +305,7 @@ static func label(text: String, variation: String = "", align: int = -1, wrap: b
 static func button(text: String, cb: Callable = Callable(), variation: String = "", icon_id: String = "") -> Button:
 	var b := Button.new()
 	b.text = text
-	b.custom_minimum_size = Vector2(0, 52)
+	b.custom_minimum_size = Vector2(0, maxf(52.0, Layout.touch_px()))
 	b.focus_mode = Control.FOCUS_NONE
 	if variation != "":
 		b.theme_type_variation = variation
@@ -313,13 +322,38 @@ static func icon_button(icon_id: String, cb: Callable = Callable(), tip: String 
 	var b := Button.new()
 	b.icon = icon(icon_id)
 	b.expand_icon = true
-	b.custom_minimum_size = Vector2(size, size)
+	var edge := maxf(size, Layout.touch_px())
+	b.custom_minimum_size = Vector2(edge, edge)
 	b.focus_mode = Control.FOCUS_NONE
 	b.tooltip_text = tip
 	b.icon_alignment = HORIZONTAL_ALIGNMENT_CENTER
-	b.add_theme_constant_override("icon_max_width", int(size * 0.55))
+	b.add_theme_constant_override("icon_max_width", int(edge * 0.55))
 	if variation != "":
 		b.theme_type_variation = variation
+	if cb.is_valid():
+		b.pressed.connect(func() -> void:
+			Audio.sfx("ui_click")
+			cb.call())
+	return b
+
+## Toolbar button: icon above a short caption (vertical layout); the full name is the tooltip.
+static func caption_button(icon_id: String, caption: String, cb: Callable, tip: String, height: float) -> Button:
+	var b := Button.new()
+	b.icon = icon(icon_id)
+	b.text = caption
+	b.expand_icon = true
+	b.custom_minimum_size = Vector2(height, height)
+	b.focus_mode = Control.FOCUS_NONE
+	b.tooltip_text = tip
+	b.icon_alignment = HORIZONTAL_ALIGNMENT_CENTER
+	b.vertical_icon_alignment = VERTICAL_ALIGNMENT_TOP
+	b.theme_type_variation = "Tool"
+	b.clip_text = true
+	b.text_overrun_behavior = TextServer.OVERRUN_TRIM_ELLIPSIS
+	b.add_theme_font_size_override("font_size", 15)   # captions are fixed: they must fit the button width at any text scale
+	b.add_theme_font_override("font", font("ui"))
+	b.add_theme_constant_override("icon_max_width", int(clampf(height * 0.42, 20.0, 30.0)))
+	b.add_theme_constant_override("h_separation", 0)
 	if cb.is_valid():
 		b.pressed.connect(func() -> void:
 			Audio.sfx("ui_click")
@@ -390,7 +424,7 @@ static func progress(value: float, max_v: float, color: Color = GOLD, text: Stri
 	return p
 
 static func scroll(child: Control, min_h: float = 0.0) -> ScrollContainer:
-	var s := ScrollContainer.new()
+	var s := TouchScroll.new()
 	s.horizontal_scroll_mode = ScrollContainer.SCROLL_MODE_DISABLED
 	s.size_flags_vertical = Control.SIZE_EXPAND_FILL
 	s.size_flags_horizontal = Control.SIZE_EXPAND_FILL

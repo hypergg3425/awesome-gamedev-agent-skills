@@ -33,7 +33,17 @@ static func resolve(flag: Dictionary, fallback: Color = Color.GRAY) -> Dictionar
 		return flag
 	elif flag.has("p"):
 		return from_legacy(flag, fallback)
-	return generic(fallback, "bordure", "sun16")   # never a blank rectangle (e.g. native/unflagged countries)
+	return emblem(fallback, str(flag).hash())
+
+## Generated heraldic fallback (never a flat rectangle): ordinary + charge picked deterministically from `seed_hash`.
+static func emblem(color: Color, seed_hash: int) -> Dictionary:
+	var h := absi(seed_hash ^ color.to_rgba32())
+	var tpl: String = TEMPLATES[1 + h % (TEMPLATES.size() - 1)]
+	var charges: Array = ["star5", "crescent", "lion", "eagle", "fleur", "castle", "crown", "sun16", "cross", "keys", "rose"]
+	var chg: String = charges[(h / 7) % charges.size()]
+	if not FlagCharges.exists(chg):
+		chg = "star5"
+	return generic(color, tpl, chg)
 
 static func kind_of(flag: Dictionary) -> String:
 	if flag.has("ref"):

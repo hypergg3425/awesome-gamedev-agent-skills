@@ -805,7 +805,7 @@
 },
 "CONFIRM_QUIT_MENU": {
 "en": "The campaign will be autosaved and you will return to the main menu.",
-"tr": "Kampanya otomatik kaydedilecek ve ana menüye döneceksiniz."
+"tr": "Senaryo otomatik kaydedilecek ve ana menüye döneceksiniz."
 },
 "CONSENT_NOT_REQUIRED": {
 "en": "not required in your region",
@@ -859,6 +859,10 @@
 "en": "Add as hot-seat player",
 "tr": "Aynı cihazda oyuncu olarak ekle"
 },
+"CS_ALL_NATIONS": {
+"en": "All nations",
+"tr": "Tüm devletler"
+},
 "CS_DIFFICULTY": {
 "en": "Difficulty",
 "tr": "Zorluk"
@@ -869,7 +873,11 @@
 },
 "CS_GOALS_MORE": {
 "en": "+{n} more goals in the campaign",
-"tr": "Kampanyada {n} hedef daha"
+"tr": "Senaryoda {n} hedef daha"
+},
+"CS_GOV_RANK": {
+"en": "{gov} · {rank}",
+"tr": "{gov} · {rank}"
 },
 "CS_HOTSEAT": {
 "en": "Hot-seat players",
@@ -878,6 +886,14 @@
 "CS_NEIGHBOURS": {
 "en": "Neighbours",
 "tr": "Komşular"
+},
+"CS_NO_MATCH": {
+"en": "No nation matches the search.",
+"tr": "Aramayla eşleşen devlet yok."
+},
+"CS_RANK_N": {
+"en": "#{n}",
+"tr": "{n}."
 },
 "CS_RATING": {
 "en": "Starting position",
@@ -895,9 +911,17 @@
 "en": "Balanced",
 "tr": "Dengeli"
 },
+"CS_RECOMMENDED": {
+"en": "Recommended",
+"tr": "Önerilen"
+},
+"CS_SEARCH": {
+"en": "Search nation…",
+"tr": "Devlet ara…"
+},
 "CS_START": {
 "en": "Begin campaign",
-"tr": "Kampanyayı başlat"
+"tr": "Senaryoyu başlat"
 },
 "CS_TITLE": {
 "en": "Choose your nation",
@@ -2061,7 +2085,7 @@
 },
 "END_REASON_SCORE": {
 "en": "The campaign ended; the highest score decides.",
-"tr": "Kampanya sona erdi; en yüksek puan belirler."
+"tr": "Senaryo sona erdi; en yüksek puan belirler."
 },
 "END_REASON_SURVIVAL": {
 "en": "Against all odds, your realm endured and stayed independent.",
@@ -3073,7 +3097,7 @@
 },
 "GAME_OVER": {
 "en": "The campaign is over.",
-"tr": "Kampanya sona erdi."
+"tr": "Senaryo sona erdi."
 },
 "GIFT_HINT": {
 "en": "How much gold do you send?",
@@ -3323,6 +3347,10 @@
 "en": "More statistics",
 "tr": "Diğer göstergeler"
 },
+"HUD_NET_PER_TURN": {
+"en": "{v}/turn",
+"tr": "{v}/tur"
+},
 "HUD_PRESTIGE": {
 "en": "Prestige",
 "tr": "İtibar"
@@ -3330,6 +3358,10 @@
 "HUD_STABILITY": {
 "en": "Stability",
 "tr": "İstikrar"
+},
+"HUD_TREASURY": {
+"en": "Treasury",
+"tr": "Hazine"
 },
 "IMP_ERR_BAD_SET_ID": {
 "en": "Invalid or reserved map set id",
@@ -3621,7 +3653,11 @@
 },
 "MENU_NEW": {
 "en": "New campaign",
-"tr": "Yeni kampanya"
+"tr": "Senaryo Modu"
+},
+"MENU_NEW_TITLE": {
+"en": "New Campaign",
+"tr": "Yeni Senaryo"
 },
 "MENU_SCENARIOS": {
 "en": "Scenarios",
@@ -4501,7 +4537,7 @@
 },
 "NOTE_GAME_OVER": {
 "en": "The campaign has ended.",
-"tr": "Kampanya sona erdi."
+"tr": "Senaryo sona erdi."
 },
 "NOTE_GOV_CHANGED": {
 "en": "The government is now: {gov}.",
@@ -5529,7 +5565,7 @@
 },
 "STATS_CAMPAIGNS": {
 "en": "Campaigns finished",
-"tr": "Tamamlanan kampanyalar"
+"tr": "Tamamlanan senaryolar"
 },
 "STATS_LIFETIME": {
 "en": "Lifetime statistics",
@@ -5545,7 +5581,7 @@
 },
 "STATS_VICTORIES": {
 "en": "Campaign victories",
-"tr": "Kampanya zaferleri"
+"tr": "Senaryo zaferleri"
 },
 "STAT_ALLIANCES": {
 "en": "Alliances formed",
@@ -5565,7 +5601,7 @@
 },
 "STAT_CAMPAIGN": {
 "en": "Campaign",
-"tr": "Kampanya"
+"tr": "Senaryo"
 },
 "STAT_CASUALTIES": {
 "en": "Own casualties",
@@ -5577,7 +5613,7 @@
 },
 "STAT_DURATION": {
 "en": "Campaign duration",
-"tr": "Kampanya süresi"
+"tr": "Senaryo süresi"
 },
 "STAT_INFLICTED": {
 "en": "Enemy casualties",
@@ -5690,6 +5726,42 @@
 "TAB_WARS": {
 "en": "Wars",
 "tr": "Savaşlar"
+},
+"TB_DIPLOMACY": {
+"en": "Diplomacy",
+"tr": "Diplomasi"
+},
+"TB_DYNASTY": {
+"en": "Dynasty",
+"tr": "Hanedan"
+},
+"TB_ECONOMY": {
+"en": "Treasury",
+"tr": "Hazine"
+},
+"TB_ESPIONAGE": {
+"en": "Spies",
+"tr": "Casusluk"
+},
+"TB_MAP": {
+"en": "Map",
+"tr": "Harita"
+},
+"TB_MILITARY": {
+"en": "Army",
+"tr": "Ordu"
+},
+"TB_OBJECTIVES": {
+"en": "Goals",
+"tr": "Hedefler"
+},
+"TB_POLITICS": {
+"en": "People",
+"tr": "Halk"
+},
+"TB_TECH": {
+"en": "Tech",
+"tr": "Bilim"
 },
 "TECH_CANCEL": {
 "en": "Abandon research",
@@ -5816,8 +5888,8 @@
 "tr": "Gıda stoku (tur başına bilanço)"
 },
 "TIP_GOLD": {
-"en": "Treasury (net income per turn)",
-"tr": "Hazine (tur başına net gelir)"
+"en": "Treasury and net income per turn. Tap for the finance breakdown.",
+"tr": "Hazine ve tur başına net gelir. Gelir-gider dökümü için dokunun."
 },
 "TIP_INFAMY": {
 "en": "Infamy from aggressive wars. High infamy invites coalitions.",
@@ -6029,7 +6101,7 @@
 },
 "TUT_S12_T": {
 "en": "Save your campaign",
-"tr": "Kampanyanızı kaydedin"
+"tr": "Senaryonuzu kaydedin"
 },
 "TUT_S1_B": {
 "en": "Welcome, ruler! This is the world map. Drag with one finger to pan and pinch with two fingers to zoom. Tap the glasses button in a province panel to centre the map on it.",

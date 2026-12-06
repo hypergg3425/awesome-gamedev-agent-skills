@@ -9,7 +9,12 @@ enum SizeClass { COMPACT, MEDIUM, REGULAR }
 
 const BASE := Vector2(1280.0, 720.0)
 const MIN_DESKTOP_SCALE := 0.9
-const MIN_TOUCH_DP := 48.0
+const MIN_TOUCH_DP := 44.0
+## On touch devices one virtual pixel is 1/DENSITY dp (160 dpi baseline), i.e. the layout is DENSITY times denser than a
+## 1:1 dp mapping. 1.6 fits ~1.5x more content on a phone (800x360 -> 1200x540 virtual px on a 420 dpi 2000x900 screen) while body text stays ~14 dp and touch targets >= 44 dp.
+const DENSITY := 1.6
+## Smallest font size (virtual px) used on touch devices (about 10 dp at DENSITY).
+const MIN_TOUCH_FONT := 16
 
 ## Test hooks: force touch metrics (dpi > 0) so desktop runs can exercise the phone code path.
 static var override_dpi := 0.0
@@ -41,7 +46,7 @@ static func base_scale(win: Vector2) -> float:
 static func target_scale(win: Vector2) -> float:
 	var sb := base_scale(win)
 	if is_touch_device():
-		var s := clampf(dpi() / 160.0, MIN_DESKTOP_SCALE, 3.5)
+		var s := clampf(dpi() / 160.0 / DENSITY, MIN_DESKTOP_SCALE, 3.5)
 		s = minf(s, win.y / 360.0)      # never fewer than 360 virtual px of height
 		s = maxf(s, win.y / 960.0)      # never more than 960
 		return s
@@ -71,7 +76,7 @@ static func size_class(vs: Vector2) -> SizeClass:
 static func compact(vs: Vector2) -> bool:
 	return size_class(vs) == SizeClass.COMPACT
 
-## Minimum edge of an interactive control in virtual pixels (>= 48 dp on touch devices, >= 44 px on desktop).
+## Minimum edge of an interactive control in virtual pixels (>= 44 dp on touch devices, >= 44 px on desktop).
 static func touch_min(window: Window = null) -> float:
 	if not is_touch_device() or window == null:
 		return 44.0
@@ -83,3 +88,11 @@ static func touch_min(window: Window = null) -> float:
 ## Usable width of a side panel (province panel, sheets) for a given available width.
 static func panel_width(avail_w: float, want: float, min_w: float = 320.0) -> float:
 	return clampf(minf(want, avail_w * 0.92), minf(min_w, avail_w), avail_w)
+
+## touch_min() for the main window (0 on desktop): lets widget helpers that have no window at hand size their buttons.
+static func touch_px() -> float:
+	if not is_touch_device():
+		return 0.0
+	var loop := Engine.get_main_loop()
+	var win: Window = (loop as SceneTree).root if loop is SceneTree else null
+	return touch_min(win) if win != null else 0.0
