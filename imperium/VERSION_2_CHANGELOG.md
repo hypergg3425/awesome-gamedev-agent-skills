@@ -1,5 +1,10 @@
 # Version 2.0 changelog (work completed so far — see VERSION_2_AUDIT.md §4 for what is NOT done)
 
+## Fog of war and army tokens (workstream O)
+* New `VisionSystem` and Settings toggle "Fog of war" (default on): distant foreign armies, fleets, battles and sieges are hidden; see docs/FOG_OF_WAR.md.
+* Army / fleet markers redrawn as heraldic banner shields with swords / ship icon, count badge, gold / green / red rims and zoom-dependent dots.
+* Diplomacy panel shows foreign strength as an approximate range unless allied / vassal.
+
 ## Added
 * Interactive 12-step tutorial (EN/TR), skippable, replayable from Settings and the pause menu; `tutorial_done` is now a real setting.
 * AI personalities `naval_trade` and `coalition_builder` (now 9 total, as documented) with distinct behaviour.
@@ -30,3 +35,12 @@
 * **UI:** responsive layout engine, HUD, menu, theme, gestures + long-press, animations, back-button chain, tutorial improvements, layout/interaction/regression tests.
 * **Systems:** event effects/conditions extension, editor model API, atomic saves with healing, lifecycle autosave, hotseat seat persistence.
 * **Integration fixes found by the merged test run:** trade payouts exceeded commerce (merchant-fleet bonus) → capped; AI bankrupted by food imports → guard; runtime-created countries lacked naval/doctrine fields → save/load divergence; corruption formula ignored province scale; override exclusions ("-id") now supported; GeoFeatures read the classic dir on the extended set; several test fixtures that depended on the old scenario layout were made robust.
+
+
+## v2 mobile UI fixes (workstream Q)
+* **Scale:** automatic touch density (`Layout.DENSITY`) - ~1.5x more content on phones; crisper icons (SVG scale 2 + mipmaps).
+* **Scrolling:** `TouchScroll` - finger drag scrolls every list/sheet/dialog, also when it starts on a button; taps still press.
+* **Ads:** 320 dp anchored adaptive banner (~50 dp); `UI.bottom_reserve()`; `ad_reserve` test flag.
+* **HUD:** toolbar captions; treasury chip with separate net-per-turn (arrow, green/red); single toast layer.
+* **Country select:** virtualised list with flag, name, government and rank, search, recommended first; new heraldic fallback flags.
+* **Turkish:** "Kampanya" -> "Senaryo Modu" / "Yeni Senaryo" / "Senaryoyu başlat" (and related strings).

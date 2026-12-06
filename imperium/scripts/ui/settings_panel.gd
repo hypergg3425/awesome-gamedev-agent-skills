@@ -50,6 +50,21 @@ func _toggle(parent: Control, key: String, label_key: String) -> void:
 		Audio.sfx("ui_click"))
 	parent.add_child(c)
 
+## Drop-down over `values` (strings or ints); the Loc key of a value is `prefix` + upper-case value (0 = AUTO).
+func _choice(parent: Control, label_key: String, key: String, values: Array, prefix: String) -> void:
+	parent.add_child(UI.label(Loc.t(label_key), "Small"))
+	var ob := OptionButton.new()
+	var cur: Variant = Settings.get_value(key)
+	for i in values.size():
+		var v: Variant = values[i]
+		var suffix := "AUTO" if (v is int and int(v) == 0) else str(v).to_upper()
+		ob.add_item(Loc.t(prefix + suffix), i)
+		if v == cur:
+			ob.selected = i
+	ob.custom_minimum_size = Vector2(0, 52)
+	ob.item_selected.connect(func(i: int) -> void: Settings.set_value(key, values[i]))
+	parent.add_child(ob)
+
 func _build() -> void:
 	var lang := _section("SET_LANGUAGE")
 	var ob := OptionButton.new()
@@ -84,20 +99,15 @@ func _build() -> void:
 	disp.add_child(tsl)
 	var game := _section("SET_GAMEPLAY")
 	_toggle(game, "confirm_actions", "SET_CONFIRM")
+	_toggle(game, "fog_of_war", "SET_FOG")
 	_toggle(game, "autosave", "SET_AUTOSAVE")
 	game.add_child(UI.button(Loc.t("TUT_REPLAY"), func() -> void: Settings.set_value("tutorial_done", false), "", "info"))
 	var perf := _section("SET_PERFORMANCE")
-	var gq := OptionButton.new()
-	for i in 3:
-		gq.add_item(Loc.t("SET_QUALITY_%d" % i), i)
-	gq.selected = int(Settings.get_value("graphics_quality"))
-	gq.custom_minimum_size = Vector2(0, 52)
-	gq.item_selected.connect(func(i: int) -> void:
-		Settings.set_value("graphics_quality", i)
-		Settings.set_value("fps_cap", 30 if i == 0 else 60))
-	perf.add_child(UI.label(Loc.t("SET_GRAPHICS"), "Small"))
-	perf.add_child(gq)
-	perf.add_child(UI.label(Loc.t("SET_GRAPHICS_HINT"), "Tiny", -1, true))
+	_choice(perf, "SET_PERF_TIER", "performance", PerfProfile.TIERS, "SET_PERF_")
+	perf.add_child(UI.label(Loc.t("SET_PERF_HINT"), "Tiny", -1, true))
+	_choice(perf, "SET_MAP_DETAIL", "map_detail", PerfProfile.MAP_DETAIL, "SET_MAP_DETAIL_")
+	perf.add_child(UI.label(Loc.t("SET_MAP_DETAIL_HINT"), "Tiny", -1, true))
+	_choice(perf, "SET_FPS", "fps_cap", PerfProfile.FPS_CHOICES, "SET_FPS_")
 	var ads := _section("SET_PRIVACY")
 	ads.add_child(UI.label(Loc.t("SET_ADS_INFO"), "Small", -1, true))
 	ads.add_child(UI.label("%s: %s" % [Loc.t("SET_ADS_STATUS"), Loc.t(Ads.status_text_key())], "Tiny"))

@@ -45,7 +45,7 @@ static func _province_calc(s: Dictionary, pid: String) -> Dictionary:
 	r["tax"] = pop * tax_rate * TAX_PER_KPOP * tax_mult * stab_f * (1.0 - devast)
 	var peas := float(cls.get("peasants", 0.7))
 	var fert := float(pd["fert"])
-	r["food_prod"] = pop * peas * fert * 1.4 * (1.0 + float(m.get("food", 0.0)) + float(pm.get("food_mult", 0.0))) * (1.0 - devast)
+	r["food_prod"] = pop * peas * fert * 1.9 * (1.0 + float(m.get("food", 0.0)) + float(pm.get("food_mult", 0.0))) * (1.0 - devast)
 	var lab := labor(pop) * (1.0 - devast)
 	var mine_mult := 1.0 + float(m.get("mine", 0.0)) + float(pm.get("mine_mult", 0.0))
 	var prodm := 1.0 + float(m.get("prod", 0.0))
@@ -175,7 +175,7 @@ static func budget(s: Dictionary, cid: String) -> Dictionary:
 	b["food_balance"] = food_bal
 	var stock_f := float(c["stock"]["food"])
 	if food_bal < 0.0 and stock_f + food_bal < 0.0 and bool(c.get("import_food", true)) and TradeSystem.has_market_access(s, cid):
-		b["food_import"] = minf(-(stock_f + food_bal), 200.0) * float(s["market"].get("food", {}).get("price", 1.2)) * 1.5
+		b["food_import"] = minf(-(stock_f + food_bal), maxf(200.0, 0.35 * float(b["food_cons"]))) * float(s["market"].get("food", {}).get("price", 1.2)) * 1.5
 	# surplus sales (materials above reserve)
 	b["export"] = export_value(s, cid, b)
 	b["income"] = float(b["tax"]) + float(b["production"]) + float(b["trade"]) + float(b["export"]) + float(b["tribute"]) + float(b["loot"])

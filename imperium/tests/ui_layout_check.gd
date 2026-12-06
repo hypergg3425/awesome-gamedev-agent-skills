@@ -6,7 +6,9 @@ extends Node
 ##   * key chrome (HUD, toolbar, End-turn, province panel, sheet, mode strip, move bar, popups) never overlap,
 ##   * buttons meet the touch-target minimum and the tutorial card never covers its highlighted target.
 ## Run: xvfb-run -a -s "-screen 0 2560x1440x24" godot --path . --rendering-driver opengl3 res://tests/ui_layout_check.tscn
-##      [-- sizes=800x360,1280x720 only=campaign,menu touch=1 lang=tr scale=1.3 notch=1 verbose=1]
+##      [-- sizes=800x360,1280x720 only=campaign,menu touch=1 lang=tr scale=1.3 notch=1 ad_reserve=50 verbose=1]
+##      ad_reserve=<dp> simulates an AdMob banner of that height in dp (default: 100 physical px). touch=1 emulates a phone whose dpi scales with
+##      the window height (420 dpi at 900 px); dpi=<n> pins it instead.
 ## Exit code 0 = all assertions passed.
 
 const DEFAULT_SIZES := ["800x360", "854x393", "1024x768", "1280x720", "1600x900", "1920x1080", "1920x864", "2160x1080", "2400x1080"]
@@ -23,6 +25,8 @@ var screens_checked := 0
 var _screen: Control
 var _cur_size := ""
 var _banner_px := 0
+var ad_reserve_dp := -1.0
+var fixed_dpi := false
 
 func _ready() -> void:
 	var args := {}
@@ -35,6 +39,7 @@ func _ready() -> void:
 	touch = str(args.get("touch", "0")) == "1"
 	notch = str(args.get("notch", "0")) == "1"
 	verbose = str(args.get("verbose", "0")) == "1"
+	ad_reserve_dp = float(args.get("ad_reserve", "-1"))
 	if args.has("lang"):
 		Settings.set_value("language", args["lang"], false)
 		Loc.set_language(args["lang"])
@@ -42,9 +47,11 @@ func _ready() -> void:
 		Settings.set_value("text_scale", float(args["scale"]), false)
 	Settings.set_value("animations", false, false)
 	Settings.set_value("tutorial_done", true, false)
+	if args.has("dpi"):
+		fixed_dpi = true
 	if touch:
 		Layout.override_mobile = true
-		Layout.override_dpi = 420.0
+		Layout.override_dpi = float(args.get("dpi", "420"))
 	Layout.install(get_window())
 	get_tree().root.theme = UI.theme()
 	Defs.load_geometry()
@@ -69,6 +76,9 @@ func _frames(n: int = 3) -> void:
 
 func _resize(sz: String) -> void:
 	var p := sz.split("x")
+	if touch and not fixed_dpi:
+		# a phone with a smaller screen has fewer pixels at the same physical size: ~420 dpi at 900 px of height, proportionally less below
+		Layout.override_dpi = clampf(420.0 * float(p[1]) / 900.0, 160.0, 420.0)
 	get_window().size = Vector2i(int(p[0]), int(p[1]))
 	await _frames(4)
 
@@ -76,7 +86,7 @@ func _set_env() -> void:
 	# simulate an ad banner (100 physical px) and, optionally, a camera notch
 	Ads.state = "loaded"
 	Ads._wanted_visible = true
-	Ads._banner_px = 100
+	Ads._banner_px = 100 if ad_reserve_dp < 0.0 else int(ad_reserve_dp * Layout.dpi() / 160.0)
 	UI.insets_override = {"left": 40.0, "top": 0.0, "right": 40.0, "bottom": 18.0} if notch else {}
 
 func _show(scene: Node) -> void:
@@ -238,7 +248,7 @@ func _assert(ok: bool, msg: String) -> void:
 func _viewport_free() -> Rect2:
 	var vs := get_viewport().get_visible_rect().size
 	var ins := UI.safe_insets(get_viewport())
-	var banner := Ads.reserved_height()
+	var banner := UI.bottom_reserve()
 	return Rect2(float(ins["left"]), float(ins["top"]), vs.x - float(ins["left"]) - float(ins["right"]),
 			vs.y - float(ins["top"]) - float(ins["bottom"]) - banner)
 

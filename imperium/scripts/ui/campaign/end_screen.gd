@@ -11,7 +11,7 @@ static func show_end(screen: CampaignScreen) -> void:
 	dim.set_anchors_preset(Control.PRESET_FULL_RECT)
 	dim.mouse_filter = Control.MOUSE_FILTER_STOP
 	screen.overlay_layer.add_child(dim)
-	var sc_root := ScrollContainer.new()
+	var sc_root := TouchScroll.new()
 	sc_root.set_anchors_preset(Control.PRESET_FULL_RECT)
 	sc_root.horizontal_scroll_mode = ScrollContainer.SCROLL_MODE_DISABLED
 	dim.add_child(sc_root)

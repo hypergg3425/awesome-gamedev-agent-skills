@@ -12,12 +12,14 @@ const MODE_BTN_W := 146.0
 const LEGEND_W := 190.0
 const SHORT_H := 420.0
 const SHORT_TB := 56.0
+const TOOL_W_NARROW := 76.0  ## ... and on narrow phone windows (< 1000 virtual px)
+const TOOL_W_MIN := 96.0     ## captioned toolbar buttons are wider than tall so the longest caption ("Diplomasi") fits
 
 ## Width of one map-mode button: icon + name on roomy screens, icon only (touch size) on phones.
 static func mode_button_width(btn: float, compact: bool) -> float:
 	return btn if compact else MODE_BTN_W
 
-## Returns {hud, toolbar, toolbar_vertical, end, province, sheet, sheet_hides_province, modes, legend, toast, move, avail, tb}.
+## Returns {hud, toolbar, toolbar_vertical, end, province, sheet, sheet_hides_province, modes, legend, toast, move, avail, tb, tool_w}.
 static func compute(vs: Vector2, ins: Dictionary, banner: float, tool_count: int, tb: float = 52.0, province_open: bool = false, mode_count: int = 15) -> Dictionary:
 	var a := Rect2(float(ins["left"]), float(ins["top"]), vs.x - float(ins["left"]) - float(ins["right"]),
 			vs.y - float(ins["top"]) - float(ins["bottom"]) - banner)
@@ -27,11 +29,14 @@ static func compute(vs: Vector2, ins: Dictionary, banner: float, tool_count: int
 	var hud_h := maxf(tb + 10.0, 74.0)   # the real HUD bar is ~72 px tall (measured by ui_layout_check)
 	var hud := Rect2(a.position, Vector2(a.size.x, hud_h))
 	var btn := tb + (0.0 if compact else 4.0)
+	var bw := maxf(btn * 1.2, TOOL_W_MIN if vs.x >= 1000.0 else TOOL_W_NARROW)
 	var end_w := clampf(a.size.x * 0.2, 150.0, 230.0)
-	# a horizontal toolbar must end before the End-turn button; if one row of full-size buttons does not fit, it wraps into two rows
-	var one_row_w := float(tool_count) * (btn + GAP) - GAP
+	# a horizontal toolbar must end before the End-turn button: shrink the captioned buttons first, then wrap into two rows
+	var row_room := a.size.x - 2.0 * MARGIN - end_w - MARGIN
+	bw = minf(bw, maxf(TOOL_W_NARROW, (row_room + GAP) / float(tool_count) - GAP))
+	var one_row_w := float(tool_count) * (bw + GAP) - GAP
 	var rows := 1
-	if compact and vs.y < SHORT_H and one_row_w > a.size.x - 2.0 * MARGIN - end_w - MARGIN:
+	if compact and one_row_w > row_room:
 		rows = 2
 	var per_row := int(ceil(float(tool_count) / float(rows)))
 	var tool_need := float(tool_count) * (btn + GAP)
@@ -39,8 +44,10 @@ static func compute(vs: Vector2, ins: Dictionary, banner: float, tool_count: int
 	var end := Rect2(a.end - end_size - Vector2(MARGIN, MARGIN), end_size)
 	var free_h := end.position.y - hud.end.y - 2.0 * MARGIN
 	var vertical := (tool_need <= free_h) and not compact
+	if vertical:
+		bw = minf(bw, TOOL_W_NARROW + 4.0)   # a column of captioned buttons gives the width back to the map and the sheets
 	var tool_h := float(rows) * btn + float(rows - 1) * GAP
-	var tool_size := Vector2(btn, tool_need - GAP) if vertical else Vector2(float(per_row) * (btn + GAP) - GAP, tool_h)
+	var tool_size := Vector2(bw, tool_need - GAP + 6.0) if vertical else Vector2(float(per_row) * (bw + GAP) - GAP, tool_h)
 	var tool_pos := Vector2(a.position.x + MARGIN, hud.end.y + MARGIN) if vertical else Vector2(a.position.x + MARGIN, a.end.y - MARGIN - tool_h)
 	var toolbar := Rect2(tool_pos, tool_size)
 	# right-hand province panel
@@ -100,4 +107,4 @@ static func compute(vs: Vector2, ins: Dictionary, banner: float, tool_count: int
 	if province.intersects(end):   # tiny landscape phones: the province panel yields to the End-turn button
 		province.size.y = maxf(60.0, end.position.y - MARGIN - province.position.y)
 	return {"avail": a, "hud": hud, "toolbar": toolbar, "toolbar_vertical": vertical, "end": end, "province": province, "sheet": sheet,
-		"sheet_hides_province": hides, "modes": modes, "mode_cols": mode_cols, "legend": legend, "toast": toast, "move": move, "tb": btn, "tool_rows": rows, "compact": compact, "province_open": province_open}
+		"sheet_hides_province": hides, "modes": modes, "mode_cols": mode_cols, "legend": legend, "toast": toast, "move": move, "tb": btn, "tool_w": bw, "tool_rows": rows, "compact": compact, "province_open": province_open}

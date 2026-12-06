@@ -8,7 +8,7 @@ FRA_ANC_Q = [["f", "azure"], ["semy", "fleur", "or", 0.3, 3, 3, 1]]
 FRA_MOD_Q = [["f", "azure"]] + lis3("or", 0.3, 0.72, 0.36)
 
 # ---------------- France
-F("fr_oriflamme", "historical", "Oriflamme of Saint-Denis", [["f", "gules"]], "Plain red tailed banner of the Capetian kings (Oriflamme of Saint-Denis, attested from the 12th c.; used here for 1066 as the royal war banner).", "medium", shape="tails")
+F("fr_oriflamme", "historical", "Oriflamme of Saint-Denis", [["f", "gules"], ["border", "or", 0.045], ["ch", "sun16", 0.5, 0.5, 0.34, "or", "gules"]], "Red tailed banner of the Capetian kings (Oriflamme of Saint-Denis, attested from the 12th c.). Its red silk field and flame-like tails are attested; the gold border and sun are the usual illustrators' decoration (conventional).", "medium", shape="tails")
 F("fr_ancient", "historical", "France ancien (azure semé de lis)", LIS_BANNER, "Royal arms of France: azure semé-de-lis or, as borne from Louis VII/Philip II until Charles V reduced the lis to three in 1376.", "high")
 F("fr_modern", "historical", "France moderne (azure three fleurs-de-lis)", [["f", "azure"]] + lis3("or", 0.3, 0.72, 0.4), "Royal arms of France reduced to three fleurs-de-lis or (Charles V, c.1376) until 1792; used as the royal banner (the white naval ensign also existed).", "high")
 F("fr_tricolor", "historical", "Tricolore", [["v", "azure", "argent", "gules"]], "Blue-white-red vertical tricolour (1794; imperial 1804-15, Third Republic 1870-).", "high")

@@ -268,9 +268,10 @@ func _try_build(bid: String, chk: Dictionary) -> void:
 
 func _army(s: Dictionary, p: Dictionary) -> void:
 	var me: String = Game.active_player
-	var present := GS.armies_at(s, pid)
+	var present := FogUI.armies_at(s, pid)
 	if present.is_empty():
-		body.add_child(UI.label(Loc.t("P_NO_ARMIES"), "Small", -1, true))
+		var blind: bool = FogUI.on(s) and not VisionSystem.is_visible(s, me, pid)
+		body.add_child(UI.label(Loc.t("FOG_NO_REPORTS") if blind else Loc.t("P_NO_ARMIES"), "Small", -1, true))
 	for aid in present:
 		var a: Dictionary = s["armies"][aid]
 		var box := Sheet.card(body)

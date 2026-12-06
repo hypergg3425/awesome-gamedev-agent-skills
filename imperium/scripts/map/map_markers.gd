@@ -42,10 +42,14 @@ static func cities(s: Dictionary, prov_center: Array) -> Array:
 	return out
 
 ## Recent battles (last BATTLE_TURNS turns) from the state's battle log.
-static func battles(s: Dictionary, prov_center: Array) -> Array:
+## `fog_viewer` != "" hides battles the viewer's country could not see (neither a party nor in sight).
+static func battles(s: Dictionary, prov_center: Array, fog_viewer: String = "") -> Array:
 	var out: Array = []
 	for b in s.get("battle_log", []):
 		if int(s["turn"]) - int(b["turn"]) > BATTLE_TURNS or not Defs.province_index.has(b["pid"]):
+			continue
+		var party: bool = fog_viewer in (b.get("att", []) as Array) or fog_viewer in (b.get("def", []) as Array)
+		if fog_viewer != "" and not party and not VisionSystem.is_visible(s, fog_viewer, str(b["pid"]), bool(b.get("naval", false))):
 			continue
 		out.append({"pos": prov_center[Defs.province_index[b["pid"]]], "naval": bool(b.get("naval", false)), "age": int(s["turn"]) - int(b["turn"])})
 	return out
@@ -124,4 +128,50 @@ static func sea_tint(s: Dictionary, ctx: Dictionary) -> Array:
 		var sea: Dictionary = Defs.seas[idx]
 		out.append({"pos": Vector2(sea["pos"][0], sea["pos"][1]), "radius": clampf(float(sea.get("size", 8.0)) * 7.0, 60.0, 280.0),
 			"color": MapModes.country_color(s, str(d["cid"])), "strength": clampf(0.25 + 0.5 * float(d["share"]), 0.0, 0.75)})
+	return out
+
+## Army / fleet tokens: one per (province, owner, land|sea) group, own groups first. Under fog (`fog` true) groups of
+## foreign armies outside the viewer's sight are never created, so nothing hidden reaches the overlay.
+## {pid, pos, owner, n, naval, sel, own, hostile, color, slot, slots}; slot / slots fan stacked tokens out in screen space.
+static func army_tokens(s: Dictionary, viewer: String, selected_army: String, prov_center: Array, fog: bool) -> Array:
+	var groups := {}
+	var order: Array = []
+	for aid in s["armies"]:
+		var a: Dictionary = s["armies"][aid]
+		var loc: String = a["loc"]
+		if loc == "" or not Defs.province_index.has(loc):
+			continue
+		if fog and not VisionSystem.army_visible(s, viewer, a):
+			continue
+		var naval := bool(a.get("naval", false))
+		var k: String = loc + "|" + str(a["owner"]) + ("|n" if naval else "")
+		if not groups.has(k):
+			var o := str(a["owner"])
+			var shared := o == viewer or GS.allied(s, viewer, o) or GS.overlord_of(s, o) == viewer or GS.overlord_of(s, viewer) == o
+			groups[k] = {"pid": loc, "pos": prov_center[Defs.province_index[loc]], "owner": o, "n": 0.0, "naval": naval, "sel": false,
+				"own": o == viewer, "shared": shared, "hostile": viewer != "" and o != viewer and GS.at_war(s, viewer, o),
+				"color": MapModes.country_color(s, o), "slot": 0, "slots": 1}
+			order.append(k)
+		groups[k]["n"] = float(groups[k]["n"]) + UnitUtil.army_size(a)
+		if aid == selected_army:
+			groups[k]["sel"] = true
+	var by_pid := {}
+	for k in order:
+		var g: Dictionary = groups[k]
+		if not by_pid.has(g["pid"]):
+			by_pid[g["pid"]] = []
+		by_pid[g["pid"]].append(g)
+	var out: Array = []
+	for pid in by_pid:
+		var list: Array = by_pid[pid]
+		list.sort_custom(func(x: Dictionary, y: Dictionary) -> bool:
+			if x["own"] != y["own"]:
+				return bool(x["own"])
+			if x["naval"] != y["naval"]:
+				return not bool(x["naval"])
+			return str(x["owner"]) < str(y["owner"]))
+		for i in list.size():
+			list[i]["slot"] = i
+			list[i]["slots"] = list.size()
+			out.append(list[i])
 	return out

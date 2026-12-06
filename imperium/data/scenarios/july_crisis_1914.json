@@ -387,7 +387,7 @@
    "ai": "isolationist",
    "stability": 55,
    "approximate": true,
-   "flag_kind": "historical"
+   "flag_kind": "heraldic_approx"
   },
   "NPL": {
    "name": {
@@ -2302,7 +2302,7 @@
    "ai": "isolationist",
    "stability": 55,
    "approximate": true,
-   "flag_kind": "historical"
+   "flag_kind": "heraldic_approx"
   },
   "EGY": {
    "name": {
@@ -2584,7 +2584,7 @@
    "ai": "isolationist",
    "stability": 55,
    "approximate": true,
-   "flag_kind": "historical"
+   "flag_kind": "heraldic_approx"
   },
   "TUN": {
    "name": {

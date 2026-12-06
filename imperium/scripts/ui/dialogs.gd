@@ -11,7 +11,7 @@ const MARGIN := 12.0
 static func free_area(host: Control) -> Rect2:
 	var vs := host.get_viewport_rect().size
 	var ins := UI.safe_insets(host.get_viewport())
-	var banner := Ads.reserved_height()
+	var banner := UI.bottom_reserve()
 	return Rect2(float(ins["left"]), float(ins["top"]), vs.x - float(ins["left"]) - float(ins["right"]),
 			vs.y - float(ins["top"]) - float(ins["bottom"]) - banner)
 
@@ -62,7 +62,7 @@ static func frame(dim: Control, width: float) -> Dictionary:
 	pc.add_child(outer)
 	var head := VBoxContainer.new()
 	outer.add_child(head)
-	var sc := ScrollContainer.new()
+	var sc := TouchScroll.new()
 	sc.horizontal_scroll_mode = ScrollContainer.SCROLL_MODE_DISABLED
 	outer.add_child(sc)
 	var v := VBoxContainer.new()

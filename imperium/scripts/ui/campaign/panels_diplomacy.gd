@@ -125,7 +125,9 @@ static func _country_detail(b: VBoxContainer, screen: CampaignScreen, oid: Strin
 	Sheet.kv(top, Loc.t("DIPLO_THEIR_OPINION"), "%+d" % int(GS.opinion(s, me, oid)))
 	Sheet.kv(top, Loc.t("DIPLO_TRUST"), "%d" % int(float(r["trust"])))
 	Sheet.kv(top, Loc.t("C_PROVINCES"), str(GS.owned(s, oid).size()))
-	Sheet.kv(top, Loc.t("C_MILITARY"), "%s %s" % [UI.fmt(AISystem.visible_strength(s, me, oid)), Loc.t("UI_REGIMENTS")] if oid in s["players"] or true else "")
+	var mil := AISystem.visible_strength(s, me, oid)
+	var exact: bool = not FogUI.on(s) or oid == me or GS.allied(s, me, oid) or GS.overlord_of(s, oid) == me or GS.overlord_of(s, me) == oid
+	Sheet.kv(top, Loc.t("C_MILITARY"), "%s %s" % [UI.fmt(mil) if exact else FogUI.approx_text(mil), Loc.t("UI_REGIMENTS")])
 	Sheet.kv(top, Loc.t("C_RELIGION"), Fmt.religion_name(oc["religion"]))
 	Sheet.kv(top, Loc.t("C_INFAMY"), "%d" % int(float(oc.get("infamy", 0.0))))
 	var ol := GS.overlord_of(s, oid)

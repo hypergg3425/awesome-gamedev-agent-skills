@@ -19,31 +19,7 @@ const DENSITY := {
 }
 const TERRAIN_POP := {"plains": 1.1, "steppe": 0.5, "forest": 0.7, "hills": 0.75, "marsh": 0.6, "mountains": 0.35,
 	"desert": 0.12, "jungle": 0.6, "arctic": 0.06}
-const NATIVE_NAMES := {
-	"Northern America": ["Peoples of Northern America", "Kuzey Amerika Halkları"],
-	"Central America": ["Peoples of Central America", "Orta Amerika Halkları"],
-	"Caribbean": ["Caribbean Peoples", "Karayip Halkları"],
-	"South America": ["Peoples of South America", "Güney Amerika Halkları"],
-	"Northern Africa": ["Saharan Tribes", "Sahra Kabileleri"],
-	"Western Africa": ["West African Peoples", "Batı Afrika Halkları"],
-	"Middle Africa": ["Central African Peoples", "Orta Afrika Halkları"],
-	"Eastern Africa": ["East African Peoples", "Doğu Afrika Halkları"],
-	"Southern Africa": ["Southern African Peoples", "Güney Afrika Halkları"],
-	"Western Asia": ["Tribes of Western Asia", "Batı Asya Kabileleri"],
-	"Central Asia": ["Steppe Tribes", "Bozkır Kabileleri"],
-	"Southern Asia": ["Principalities of South Asia", "Güney Asya Beylikleri"],
-	"South-Eastern Asia": ["Kingdoms of Southeast Asia", "Güneydoğu Asya Krallıkları"],
-	"Eastern Asia": ["Realms of East Asia", "Doğu Asya Devletleri"],
-	"Northern Europe": ["Northern Tribes", "Kuzey Kabileleri"],
-	"Southern Europe": ["Southern European Lords", "Güney Avrupa Beyleri"],
-	"Western Europe": ["Western European Lords", "Batı Avrupa Beyleri"],
-	"Eastern Europe": ["Eastern European Lords", "Doğu Avrupa Beyleri"],
-	"Australia and New Zealand": ["Peoples of Australasia", "Avustralasya Halkları"],
-	"Melanesia": ["Melanesian Peoples", "Melanezya Halkları"],
-	"Polynesia": ["Polynesian Peoples", "Polinezya Halkları"],
-	"Micronesia": ["Micronesian Peoples", "Mikronezya Halkları"],
-	"Pool": ["Island Peoples", "Ada Halkları"],
-}
+const NAT_CHARGES := ["sun16", "tree", "spiral", "mountain", "fish", "bird", "bow_arrow", "sun_cross"]
 const NAT_COLORS := ["#8a7f5f", "#7a8c6a", "#8c6f6a", "#6f7f8c", "#8c866a", "#7d6a8c", "#6a8c82", "#8c7a6a"]
 
 static func region_class(p: Dictionary) -> String:
@@ -181,22 +157,32 @@ static func build(def_in: Dictionary, player: String, difficulty: String = "norm
 	# natives for unclaimed provinces
 	if bool(def.get("native_fallback", true)):
 		var groups := {}
+		var group_names := {}
+		var rep_of := {}   # every child of a classic parent picks its native polity from the same representative province
+		for parent in Defs.parents:
+			var kids: Array = Defs.parents[parent]
+			for kid in kids:
+				rep_of[kid] = str(kids[0])
 		for pid in Defs.province_ids:
 			if not owner_of.has(pid):
-				var pd: Dictionary = Defs.provinces[pid]
+				var pd: Dictionary = Defs.provinces[str(rep_of.get(pid, pid))]
 				var key: String = str(pd["subregion"])
 				if pd["adm0"] == "ISL_POOL":
 					key = "Pool"
-				if not groups.has(key):
-					groups[key] = []
-				groups[key].append(pid)
+				var pick := NativePolities.pick(pd, key, year)
+				var gkey: String = str(pick["id"])
+				if not groups.has(gkey):
+					groups[gkey] = []
+					group_names[gkey] = pick
+				groups[gkey].append(pid)
 		var ci := 0
 		for key in Util.sorted_keys(groups):
 			var nid := "NAT_" + str(key).replace(" ", "_").replace("-", "_").to_upper()
-			var names: Array = NATIVE_NAMES.get(key, [str(key) + " Peoples", str(key) + " Halkları"])
-			var cd := {"name": {"en": names[0], "tr": names[1]}, "color": NAT_COLORS[ci % NAT_COLORS.size()],
+			var names: Dictionary = group_names[key]
+			var cd := {"name": {"en": names["en"], "tr": names["tr"]}, "color": NAT_COLORS[ci % NAT_COLORS.size()],
 				"gov": "tribal_confederation", "ai": "isolationist", "native": true, "playable": false,
-				"culture": "native", "civ": "backward"}
+				"culture": "native", "civ": "backward",
+				"flag": {"p": "bordure", "c": [NAT_COLORS[ci % NAT_COLORS.size()], "#f5f1e6"], "charge": NAT_CHARGES[str(key).hash() % NAT_CHARGES.size()]}}
 			ci += 1
 			# capital = biggest province
 			var best := ""

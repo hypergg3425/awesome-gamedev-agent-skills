@@ -23,6 +23,14 @@ func _ready() -> void:
 	if args.size() > 1:
 		Settings.set_value("language", args[1], false)
 		Loc.set_language(args[1])
+	for a in args.slice(2):
+		if a == "touch=1":
+			Layout.override_mobile = true
+			Layout.override_dpi = 420.0
+		elif a.begins_with("ad_reserve="):
+			Ads.state = "loaded"
+			Ads._wanted_visible = true
+			Ads._banner_px = int(a.get_slice("=", 1))
 	Layout.install(get_window())
 	get_tree().root.theme = UI.theme()
 	Defs.load_geometry()

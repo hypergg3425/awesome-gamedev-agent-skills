@@ -48,8 +48,8 @@ static func ramp_admin(t: float, cb: bool) -> Color:
 
 ## Per-evaluation context: maxima for the ramps and the sea-control table, computed only for the modes that need them.
 ## Build once per refresh.
-static func context(s: Dictionary, me: String, mode: String = "") -> Dictionary:
-	var ctx := {"me": me, "cb": bool(Settings.get_value("colorblind")), "inc": 1.0, "pop": 1.0, "sup": 14.0, "trade": 1.0, "infra": 8.0, "sea": {}}
+static func context(s: Dictionary, me: String, mode: String = "", fog: bool = false) -> Dictionary:
+	var ctx := {"me": me, "fog": fog, "cb": bool(Settings.get_value("colorblind")), "inc": 1.0, "pop": 1.0, "sup": 14.0, "trade": 1.0, "infra": 8.0, "sea": {}}
 	if mode == "economic" or mode == "population" or mode == "trade":
 		var tr := TradeSystem.ensure(s) if mode == "trade" else {}
 		for pid in Defs.province_ids:
@@ -63,7 +63,20 @@ static func context(s: Dictionary, me: String, mode: String = "") -> Dictionary:
 				ctx["trade"] = maxf(ctx["trade"], float(tr["by_province"].get(pid, {}).get("value", 0.0)))
 	if mode == "naval":
 		ctx["sea"] = NavalSystem.compute_control(s)
+		if fog:
+			ctx["sea"] = _fogged_sea(s, me, ctx["sea"])
 	return ctx
+
+## Sea-control table limited to zones whose ports the viewer can see (what it cannot see is not tinted).
+static func _fogged_sea(s: Dictionary, me: String, sea: Dictionary) -> Dictionary:
+	var out := {}
+	var seen := VisionSystem.visible_set(s, me, true)
+	for zid in sea:
+		for pid in SeaZones.members(str(zid)):
+			if seen.has(pid):
+				out[zid] = sea[zid]
+				break
+	return out
 
 static func infra_score(s: Dictionary, pid: String) -> float:
 	var b: Dictionary = s["provinces"][pid]["buildings"]
@@ -122,7 +135,7 @@ static func color(mode: String, s: Dictionary, pid: String, ctx: Dictionary) -> 
 		"diplomatic":
 			return _diplomatic(s, owner, me, cb)
 		"military":
-			return _military(s, pid, p, me)
+			return _military(s, pid, p, me, bool(ctx.get("fog", false)))
 		"religion":
 			return RELIGION_COL.get(str(p["religion"]), NEUTRAL)
 		"culture":
@@ -164,12 +177,12 @@ static func _diplomatic(s: Dictionary, owner: String, me: String, cb: bool) -> C
 	var op := GS.opinion(s, owner, me)
 	return Color("8a8f98").lerp(Color("4f9e5c") if op > 0 else Color("b5322b"), clampf(absf(op) / 120.0, 0.0, 0.55))
 
-static func _military(s: Dictionary, pid: String, p: Dictionary, me: String) -> Color:
+static func _military(s: Dictionary, pid: String, p: Dictionary, me: String, fog: bool = false) -> Color:
 	var owner: String = p["owner"]
 	var c2 := country_color(s, owner).darkened(0.35)
 	var n := 0.0
 	var foe := false
-	for aid in GS.armies_at(s, pid):
+	for aid in VisionSystem.armies_seen_at(s, me, pid, fog):
 		var a: Dictionary = s["armies"][aid]
 		if not a.get("naval", false):
 			n += UnitUtil.army_size(a)

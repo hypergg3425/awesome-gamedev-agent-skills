@@ -7,6 +7,7 @@ var view: MapView
 var rivers: Array = []     # [{pts: PackedVector2Array, width: int, name: String}]
 var passes: Array = []     # [{pos: Vector2, name: String}]
 const RIVER_COL := Color(0.30, 0.55, 0.82)
+var _river_nodes: Array[Node] = []
 
 func build(geom: MapGeometry) -> void:
 	rivers.clear()
@@ -29,19 +30,51 @@ func build(geom: MapGeometry) -> void:
 			continue
 		var meta2: Dictionary = arr2[2] if arr2.size() > 2 and arr2[2] is Dictionary else {}
 		passes.append({"pos": MapLines.midpoint(pair_line[key2]), "name": str(meta2.get("name", ""))})
+	if view != null:
+		_build_river_meshes()
 	queue_redraw()
+
+## Rivers of one width class form one LineMesh drawn twice (dark halo, river colour) instead of two polyline draws per river.
+func _build_river_meshes() -> void:
+	for n in _river_nodes:
+		n.queue_free()
+	_river_nodes.clear()
+	var sh: Shader = load("res://assets/shaders/line.gdshader")
+	for w in [1, 2, 3]:
+		var lines: Array = []
+		for r in rivers:
+			if int(r["width"]) == w:
+				lines.append(r["pts"])
+		if lines.is_empty():
+			continue
+		var mesh := LineMesh.build(lines)
+		var px := 0.9 + 0.8 * float(w)
+		for pass_i in 2:
+			var mi := MeshInstance2D.new()
+			mi.mesh = mesh
+			var mat := ShaderMaterial.new()
+			mat.shader = sh
+			mat.set_shader_parameter("half_px", (px + 1.6) * 0.5 if pass_i == 0 else px * 0.5)
+			mat.set_shader_parameter("col", Color(0.04, 0.12, 0.22, 0.35) if pass_i == 0 else RIVER_COL)
+			mat.set_shader_parameter("px_to_world", 1.0 / maxf(view.zoom, 0.05))
+			mi.material = mat
+			mi.set_meta("width", w)
+			add_child(mi)
+			_river_nodes.append(mi)
+	refresh_zoom()
+
+## Zoom-dependent visibility and line widths of the river meshes (uniform updates only, no redraw).
+func refresh_zoom() -> void:
+	var z := maxf(view.zoom, 0.05)
+	for n in _river_nodes:
+		var mi := n as MeshInstance2D
+		mi.visible = MapZoom.show_rivers(z, int(mi.get_meta("width")))
+		(mi.material as ShaderMaterial).set_shader_parameter("px_to_world", 1.0 / z)
 
 func _draw() -> void:
 	if view == null:
 		return
 	var z := maxf(view.zoom, 0.05)
-	for r in rivers:
-		var w: int = r["width"]
-		if not MapZoom.show_rivers(z, w):
-			continue
-		var px := 0.9 + 0.8 * float(w)
-		draw_polyline(r["pts"], Color(0.04, 0.12, 0.22, 0.35), (px + 1.6) / z, true)
-		draw_polyline(r["pts"], RIVER_COL, px / z, true)
 	if MapZoom.show_passes(z):
 		for p in passes:
 			var c: Vector2 = p["pos"]

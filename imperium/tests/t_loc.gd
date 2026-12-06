@@ -84,7 +84,7 @@ func test_turkish_characters_present_and_language_switch() -> void:
 	var en := Loc.t("MENU_NEW")
 	Loc.set_language("tr")
 	var tr := Loc.t("MENU_NEW")
-	ok(en != tr and tr == "Yeni kampanya", "language switches at runtime (%s / %s)" % [en, tr])
+	ok(en != tr and tr == "Senaryo Modu", "language switches at runtime (%s / %s)" % [en, tr])
 	ok(Loc.tx({"en": "a", "tr": "b"}) == "b", "inline localized values follow the language")
 	ok(Loc.t("MONTHS").split(",").size() == 12, "month names")
 	Loc.set_language(prev)

@@ -18,6 +18,7 @@ func ensure_built() -> void:
 	if built or view == null:
 		return
 	built = true
+	var keep := PerfProfile.relief_marks_percent()
 	var marks: Dictionary = {}
 	for i in view.n_prov:
 		var pid: String = Defs.province_ids[i]
@@ -45,6 +46,8 @@ func ensure_built() -> void:
 				if not r.has_point(p) or not _inside(i, p):
 					continue
 				placed += 1
+				if int((h >> 5) % 100) >= keep:
+					continue
 				var ck := Vector2i(int(floor(p.x / CHUNK)), int(floor(p.y / CHUNK)))
 				if not marks.has(ck):
 					marks[ck] = []
