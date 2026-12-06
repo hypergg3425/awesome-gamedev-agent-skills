@@ -7,6 +7,7 @@ var fallback_color := Color.GRAY
 
 func setup(flag: Dictionary, color: Color) -> FlagView:
 	spec = flag
+	texture_filter = CanvasItem.TEXTURE_FILTER_LINEAR_WITH_MIPMAPS
 	fallback_color = color
 	if custom_minimum_size == Vector2.ZERO:
 		custom_minimum_size = Vector2(54, 36)
@@ -20,8 +21,8 @@ func _draw() -> void:
 	if size.x < 2.0 or size.y < 2.0:
 		return
 	var sc := get_global_transform_with_canvas().get_scale()
-	var w := clampi(roundi(size.x * maxf(sc.x, 1.0)), 8, 640)
-	var h := clampi(roundi(size.y * maxf(sc.y, 1.0)), 8, 640)
+	var w := clampi(roundi(size.x * maxf(sc.x, 2.0)), 8, 640)   # always at least 2x so downscaling stays crisp
+	var h := clampi(roundi(size.y * maxf(sc.y, 2.0)), 8, 640)
 	draw_texture_rect(FlagLib.texture(spec, fallback_color, w, h), Rect2(Vector2.ZERO, size), false)
 
 static func make(flag: Dictionary, color: Color, size_v: Vector2 = Vector2(54, 36)) -> FlagView:

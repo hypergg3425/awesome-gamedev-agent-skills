@@ -1,0 +1,3956 @@
+{
+ "version": 1,
+ "note": "Period names for unowned provinces; see tools/names/native_polities.py and docs/NAMES_AUDIT.md (section R).",
+ "entries": [
+  {
+   "id": "falklands",
+   "sub": "*",
+   "y": [
+    0,
+    1899
+   ],
+   "box": [
+    -62,
+    -54,
+    -57,
+    -50
+   ],
+   "en": "Uninhabited Falkland Islands",
+   "tr": "Issız Falkland Adaları"
+  },
+  {
+   "id": "beothuk_a",
+   "sub": "*",
+   "y": [
+    0,
+    1299
+   ],
+   "box": [
+    -60,
+    46,
+    -52,
+    52
+   ],
+   "en": "Beothuk ancestors (Newfoundland, Recent Indian culture)",
+   "tr": "Beothuk'un ataları (Newfoundland, Yakın Kızılderili kültürü)"
+  },
+  {
+   "id": "beothuk_b",
+   "sub": "*",
+   "y": [
+    1300,
+    1899
+   ],
+   "box": [
+    -60,
+    46,
+    -52,
+    52
+   ],
+   "en": "Beothuk nation of Newfoundland",
+   "tr": "Newfoundland'ın Beothuk ulusu"
+  },
+  {
+   "id": "baja",
+   "sub": "Central America",
+   "y": [
+    0,
+    1899
+   ],
+   "box": [
+    -115.5,
+    22,
+    -109,
+    33
+   ],
+   "en": "Pericu and Cochimi nations of Baja California",
+   "tr": "Baja California'nın Perikü ve Koçimi ulusları"
+  },
+  {
+   "id": "aridoamerica_a",
+   "sub": "Central America",
+   "y": [
+    0,
+    1599
+   ],
+   "box": [
+    -112,
+    22,
+    -98,
+    31
+   ],
+   "en": "Aridoamerican nations (Chichimeca, Yaqui, Tarahumara)",
+   "tr": "Kurak Amerika ulusları (Çiçimeka, Yaki, Tarahumara)"
+  },
+  {
+   "id": "guayana",
+   "sub": "*",
+   "y": [
+    0,
+    1899
+   ],
+   "box": [
+    -75,
+    0.6,
+    -48,
+    13
+   ],
+   "en": "Arawak and Carib nations of the Orinoco and Guianas",
+   "tr": "Orinoko ve Guyana'nın Arawak ve Karip ulusları"
+  },
+  {
+   "id": "andes_north_a",
+   "sub": "South America",
+   "y": [
+    0,
+    1599
+   ],
+   "box": [
+    -81,
+    -5,
+    -75,
+    5
+   ],
+   "en": "Quitu-Cara, Pasto and Canari chiefdoms",
+   "tr": "Kitu-Kara, Pasto ve Canari reislikleri"
+  },
+  {
+   "id": "andes_north_c",
+   "sub": "South America",
+   "y": [
+    1600,
+    1899
+   ],
+   "box": [
+    -81,
+    -5,
+    -75,
+    5
+   ],
+   "en": "Pasto, Canari and Shuar nations of the northern Andes",
+   "tr": "Kuzey Andlar'ın Pasto, Canari ve Şuar ulusları"
+  },
+  {
+   "id": "amazon_a",
+   "sub": "South America",
+   "y": [
+    0,
+    1599
+   ],
+   "box": [
+    -75,
+    -12,
+    -44,
+    0.5
+   ],
+   "en": "Amazonian chiefdoms (Marajoara, Omagua, Tapajo)",
+   "tr": "Amazon reislikleri (Marajoara, Omagua, Tapajo)"
+  },
+  {
+   "id": "amazon_c",
+   "sub": "South America",
+   "y": [
+    1600,
+    1899
+   ],
+   "box": [
+    -75,
+    -12,
+    -44,
+    0.5
+   ],
+   "en": "Amazonian nations (Omagua, Munduruku, Tupinamba)",
+   "tr": "Amazon ulusları (Omagua, Munduruku, Tupinamba)"
+  },
+  {
+   "id": "cerrado",
+   "sub": "South America",
+   "y": [
+    0,
+    1899
+   ],
+   "box": [
+    -62,
+    -24,
+    -44,
+    -12
+   ],
+   "en": "Je and Bororo nations of the Brazilian plateau",
+   "tr": "Brezilya platosunun Je ve Bororo ulusları"
+  },
+  {
+   "id": "tupi_south_a",
+   "sub": "South America",
+   "y": [
+    0,
+    1599
+   ],
+   "box": [
+    -58,
+    -33,
+    -34,
+    -3
+   ],
+   "en": "Tupi-Guarani nations (Tupinamba, Guarani)",
+   "tr": "Tupi-Guarani ulusları (Tupinamba, Guarani)"
+  },
+  {
+   "id": "tupi_south_c",
+   "sub": "South America",
+   "y": [
+    1600,
+    1899
+   ],
+   "box": [
+    -58,
+    -33,
+    -34,
+    -3
+   ],
+   "en": "Tupi-Guarani and Je nations of interior Brazil",
+   "tr": "İç Brezilya'nın Tupi-Guarani ve Je ulusları"
+  },
+  {
+   "id": "diaguita",
+   "sub": "South America",
+   "y": [
+    0,
+    1899
+   ],
+   "box": [
+    -70,
+    -35,
+    -62,
+    -22
+   ],
+   "en": "Diaguita, Huarpe and Calchaqui nations of the Andean piedmont",
+   "tr": "And eteklerinin Diaguita, Huarpe ve Calchaqui ulusları"
+  },
+  {
+   "id": "atacama",
+   "sub": "South America",
+   "y": [
+    0,
+    1899
+   ],
+   "box": [
+    -71,
+    -30,
+    -67,
+    -18
+   ],
+   "en": "Atacameno and Diaguita nations of the Atacama",
+   "tr": "Atacama'nın Atacameno ve Diaguita ulusları"
+  },
+  {
+   "id": "tubu",
+   "sub": "*",
+   "y": [
+    0,
+    1899
+   ],
+   "box": [
+    14,
+    17,
+    26,
+    25
+   ],
+   "en": "Tubu (Teda and Daza) nomads of Tibesti and Borkou",
+   "tr": "Tibesti ve Borku'nun Tubu (Teda ve Daza) göçebeleri"
+  },
+  {
+   "id": "makuria",
+   "sub": "*",
+   "y": [
+    0,
+    1311
+   ],
+   "box": [
+    30,
+    17,
+    38,
+    24
+   ],
+   "en": "Kingdom of Makuria and the Beja confederations",
+   "tr": "Makurya Krallığı ve Beja konfederasyonları"
+  },
+  {
+   "id": "dotawo",
+   "sub": "*",
+   "y": [
+    1312,
+    1599
+   ],
+   "box": [
+    30,
+    17,
+    38,
+    24
+   ],
+   "en": "Dotawo (late Makuria) and the Beja confederations",
+   "tr": "Dotavo (geç Makurya) ve Beja konfederasyonları"
+  },
+  {
+   "id": "beja",
+   "sub": "*",
+   "y": [
+    1600,
+    1899
+   ],
+   "box": [
+    30,
+    17,
+    38,
+    24
+   ],
+   "en": "Beja and Ja'aliyyin tribes",
+   "tr": "Beja ve Caaliyyîn kabileleri"
+  },
+  {
+   "id": "alodia",
+   "sub": "*",
+   "y": [
+    0,
+    1499
+   ],
+   "box": [
+    28,
+    11,
+    38,
+    17
+   ],
+   "en": "Kingdom of Alodia (Soba)",
+   "tr": "Aloda Krallığı (Soba)"
+  },
+  {
+   "id": "funj",
+   "sub": "*",
+   "y": [
+    1500,
+    1899
+   ],
+   "box": [
+    28,
+    11,
+    38,
+    17
+   ],
+   "en": "Funj Sultanate of Sennar and the Nuba hills",
+   "tr": "Sennar Funj Sultanlığı ve Nuba tepeleri"
+  },
+  {
+   "id": "darfur_a",
+   "sub": "*",
+   "y": [
+    0,
+    1599
+   ],
+   "box": [
+    22,
+    9,
+    28,
+    17
+   ],
+   "en": "Daju and Tunjur kingdoms of Darfur",
+   "tr": "Darfur'un Daju ve Tunjur krallıkları"
+  },
+  {
+   "id": "darfur_c",
+   "sub": "*",
+   "y": [
+    1600,
+    1899
+   ],
+   "box": [
+    22,
+    9,
+    28,
+    17
+   ],
+   "en": "Sultanate of Darfur (Keira)",
+   "tr": "Darfur Sultanlığı (Keyra)"
+  },
+  {
+   "id": "air_a",
+   "sub": "*",
+   "y": [
+    0,
+    1399
+   ],
+   "box": [
+    5,
+    15,
+    15,
+    24
+   ],
+   "en": "Tuareg of Air (Kel Air)",
+   "tr": "Aïr Tuaregleri (Kel Aïr)"
+  },
+  {
+   "id": "air_b",
+   "sub": "*",
+   "y": [
+    1400,
+    1899
+   ],
+   "box": [
+    5,
+    15,
+    15,
+    24
+   ],
+   "en": "Sultanate of Agadez and the Kel Air Tuareg",
+   "tr": "Agadez Sultanlığı ve Kel Aïr Tuaregleri"
+  },
+  {
+   "id": "mossi",
+   "sub": "*",
+   "y": [
+    0,
+    1899
+   ],
+   "box": [
+    -6,
+    10,
+    2,
+    15
+   ],
+   "en": "Mossi kingdoms (Ouagadougou, Yatenga, Tenkodogo)",
+   "tr": "Mossi krallıkları (Wagadugu, Yatenga, Tenkodogo)"
+  },
+  {
+   "id": "niger_a",
+   "sub": "*",
+   "y": [
+    0,
+    1299
+   ],
+   "box": [
+    -8,
+    14,
+    6,
+    26
+   ],
+   "en": "Gao (Kawkaw) and the Tuareg of the Niger bend",
+   "tr": "Gao (Kavkav) ve Nijer kavsinin Tuaregleri"
+  },
+  {
+   "id": "niger_b",
+   "sub": "*",
+   "y": [
+    1300,
+    1599
+   ],
+   "box": [
+    -8,
+    14,
+    6,
+    26
+   ],
+   "en": "Songhai towns of the Niger bend (Gao, Timbuktu) and Tuareg",
+   "tr": "Nijer kavsinin Songhay kentleri (Gao, Timbuktu) ve Tuaregler"
+  },
+  {
+   "id": "niger_c",
+   "sub": "*",
+   "y": [
+    1600,
+    1899
+   ],
+   "box": [
+    -8,
+    14,
+    6,
+    26
+   ],
+   "en": "Arma pashalik of Timbuktu and Tuareg confederations",
+   "tr": "Timbuktu Arma paşalığı ve Tuareg konfederasyonları"
+  },
+  {
+   "id": "nupe",
+   "sub": "*",
+   "y": [
+    0,
+    1899
+   ],
+   "box": [
+    3,
+    8.5,
+    8,
+    11.5
+   ],
+   "en": "Nupe kingdom and Gbagyi chiefdoms",
+   "tr": "Nupe krallığı ve Gbagyi reislikleri"
+  },
+  {
+   "id": "borgu_a",
+   "sub": "*",
+   "y": [
+    0,
+    1599
+   ],
+   "box": [
+    0,
+    9,
+    6,
+    12.5
+   ],
+   "en": "Bariba (Borgu) and Gur-speaking chiefdoms",
+   "tr": "Bariba (Borgu) ve Gur dilli reislikler"
+  },
+  {
+   "id": "borgu_c",
+   "sub": "*",
+   "y": [
+    1600,
+    1899
+   ],
+   "box": [
+    0,
+    9,
+    6,
+    12.5
+   ],
+   "en": "Dahomey and Borgu kingdoms",
+   "tr": "Dahomey ve Borgu krallıkları"
+  },
+  {
+   "id": "guinea_a",
+   "sub": "*",
+   "y": [
+    0,
+    1699
+   ],
+   "box": [
+    -14,
+    7,
+    -8,
+    12.5
+   ],
+   "en": "Mande, Susu and Fulbe chiefdoms of the Guinea highlands",
+   "tr": "Gine yaylalarının Mande, Susu ve Fulbe reislikleri"
+  },
+  {
+   "id": "angola_a",
+   "sub": "Middle Africa",
+   "y": [
+    0,
+    1399
+   ],
+   "box": [
+    12,
+    -18,
+    24,
+    -10
+   ],
+   "en": "Bantu chiefdoms of the Angolan plateau",
+   "tr": "Angola platosunun Bantu reislikleri"
+  },
+  {
+   "id": "angola_c",
+   "sub": "Middle Africa",
+   "y": [
+    1400,
+    1899
+   ],
+   "box": [
+    12,
+    -18,
+    24,
+    -10
+   ],
+   "en": "Ndongo, Matamba and Ovimbundu kingdoms",
+   "tr": "Ndongo, Matamba ve Ovimbundu krallıkları"
+  },
+  {
+   "id": "kenya_a",
+   "sub": "Eastern Africa",
+   "y": [
+    0,
+    1599
+   ],
+   "box": [
+    34,
+    -5,
+    42,
+    5
+   ],
+   "en": "Highland Bantu farmers (Kikuyu, Kamba) and Nilotic pastoralists",
+   "tr": "Yayla Bantu çiftçileri (Kikuyu, Kamba) ve Nilotik çobanlar"
+  },
+  {
+   "id": "kenya_c",
+   "sub": "Eastern Africa",
+   "y": [
+    1600,
+    1899
+   ],
+   "box": [
+    34,
+    -5,
+    42,
+    5
+   ],
+   "en": "Kikuyu, Kamba and Maasai nations",
+   "tr": "Kikuyu, Kamba ve Masay ulusları"
+  },
+  {
+   "id": "tanzania_a",
+   "sub": "Eastern Africa",
+   "y": [
+    0,
+    1599
+   ],
+   "box": [
+    30,
+    -10,
+    39,
+    -3
+   ],
+   "en": "Bantu chiefdoms of the Tanzanian plateau (Gogo, Sukuma)",
+   "tr": "Tanzanya platosunun Bantu reislikleri (Gogo, Sukuma)"
+  },
+  {
+   "id": "tanzania_c",
+   "sub": "Eastern Africa",
+   "y": [
+    1600,
+    1899
+   ],
+   "box": [
+    30,
+    -10,
+    39,
+    -3
+   ],
+   "en": "Nyamwezi, Sukuma and Hehe chiefdoms",
+   "tr": "Nyamwezi, Sukuma ve Hehe reislikleri"
+  },
+  {
+   "id": "zambia_a",
+   "sub": "Eastern Africa",
+   "y": [
+    0,
+    1599
+   ],
+   "box": [
+    22,
+    -18,
+    34,
+    -8
+   ],
+   "en": "Plateau Tonga, Ila and early Bemba chiefdoms",
+   "tr": "Plato Tonga, Ila ve erken Bemba reislikleri"
+  },
+  {
+   "id": "zambia_c",
+   "sub": "Eastern Africa",
+   "y": [
+    1600,
+    1899
+   ],
+   "box": [
+    22,
+    -18,
+    34,
+    -8
+   ],
+   "en": "Lozi, Bemba and Chewa chiefdoms",
+   "tr": "Lozi, Bemba ve Çeva reislikleri"
+  },
+  {
+   "id": "iran_a",
+   "sub": "*",
+   "y": [
+    0,
+    1299
+   ],
+   "box": [
+    50,
+    24,
+    63,
+    33
+   ],
+   "en": "Local dynasties of southern Iran (Salghurids of Fars, Kerman, Hormuz, Baluch)",
+   "tr": "Güney İran yerel hanedanları (Fars Salgurlular, Kirman, Hürmüz, Belûç)"
+  },
+  {
+   "id": "iran_b",
+   "sub": "*",
+   "y": [
+    1300,
+    1599
+   ],
+   "box": [
+    50,
+    24,
+    63,
+    33
+   ],
+   "en": "Southern Iranian dynasts (Muzaffarids, Injuids, Hormuz)",
+   "tr": "Güney İran beyleri (Muzafferîler, İncûlar, Hürmüz)"
+  },
+  {
+   "id": "iran_c",
+   "sub": "*",
+   "y": [
+    1600,
+    1899
+   ],
+   "box": [
+    50,
+    24,
+    63,
+    33
+   ],
+   "en": "Southern Iranian tribes (Qashqai, Bakhtiari, Baluch)",
+   "tr": "Güney İran aşiretleri (Kaşkay, Bahtiyari, Belûç)"
+  },
+  {
+   "id": "oman_a",
+   "sub": "*",
+   "y": [
+    0,
+    1623
+   ],
+   "box": [
+    52,
+    16,
+    60,
+    27
+   ],
+   "en": "Nabhani dynasty and Ibadi imams of Oman",
+   "tr": "Umman Nebhânî hanedanı ve İbâdî imamları"
+  },
+  {
+   "id": "oman_b",
+   "sub": "*",
+   "y": [
+    1624,
+    1743
+   ],
+   "box": [
+    52,
+    16,
+    60,
+    27
+   ],
+   "en": "Ya'rubid Imamate of Oman",
+   "tr": "Umman Ya'rubî İmamlığı"
+  },
+  {
+   "id": "oman_c",
+   "sub": "*",
+   "y": [
+    1744,
+    1899
+   ],
+   "box": [
+    52,
+    16,
+    60,
+    27
+   ],
+   "en": "Al Bu Said rulers of Oman",
+   "tr": "Umman Âl Bû Said yöneticileri"
+  },
+  {
+   "id": "kashmir_a",
+   "sub": "*",
+   "y": [
+    0,
+    1319
+   ],
+   "box": [
+    73,
+    33,
+    77,
+    37.5
+   ],
+   "en": "Kingdom of Kashmir (Lohara dynasty)",
+   "tr": "Keşmir Krallığı (Lohara hanedanı)"
+  },
+  {
+   "id": "kashmir_b",
+   "sub": "*",
+   "y": [
+    1320,
+    1599
+   ],
+   "box": [
+    73,
+    33,
+    77,
+    37.5
+   ],
+   "en": "Sultanate of Kashmir",
+   "tr": "Keşmir Sultanlığı"
+  },
+  {
+   "id": "ladakh",
+   "sub": "*",
+   "y": [
+    0,
+    1899
+   ],
+   "box": [
+    77,
+    32,
+    80,
+    36
+   ],
+   "en": "Ladakhi principalities (Maryul)",
+   "tr": "Ladak beylikleri (Maryul)"
+  },
+  {
+   "id": "hill_rajput",
+   "sub": "*",
+   "y": [
+    0,
+    1899
+   ],
+   "box": [
+    75.5,
+    30.5,
+    79,
+    33
+   ],
+   "en": "Hill Rajput principalities (Kangra, Chamba, Kullu)",
+   "tr": "Dağ Racput beylikleri (Kangra, Çamba, Kullu)"
+  },
+  {
+   "id": "punjab_a",
+   "sub": "*",
+   "y": [
+    0,
+    1299
+   ],
+   "box": [
+    72,
+    27,
+    78,
+    32
+   ],
+   "en": "Chahamana and Ghurid frontier lords (Punjab and Delhi)",
+   "tr": "Çahamana ve Gurlu sınır beyleri (Pencap ve Delhi)"
+  },
+  {
+   "id": "punjab_c",
+   "sub": "*",
+   "y": [
+    1500,
+    1899
+   ],
+   "box": [
+    72,
+    27,
+    78,
+    32
+   ],
+   "en": "Sikh misls, Jat chiefs and Rajput principalities",
+   "tr": "Sih misilleri, Cat reisleri ve Racput beylikleri"
+  },
+  {
+   "id": "assam_a",
+   "sub": "*",
+   "y": [
+    0,
+    1227
+   ],
+   "box": [
+    89,
+    21,
+    98,
+    29
+   ],
+   "en": "Kamarupa successor kingdoms and hill tribes (Naga, Khasi, Mizo)",
+   "tr": "Kamarupa halefi krallıkları ve dağ boyları (Naga, Hasi, Mizo)"
+  },
+  {
+   "id": "assam_b",
+   "sub": "*",
+   "y": [
+    1228,
+    1899
+   ],
+   "box": [
+    89,
+    21,
+    98,
+    29
+   ],
+   "en": "Ahom Kingdom and hill peoples (Naga, Khasi, Mizo)",
+   "tr": "Ahom Krallığı ve dağ halkları (Naga, Hasi, Mizo)"
+  },
+  {
+   "id": "malay_south_a",
+   "sub": "*",
+   "y": [
+    0,
+    1299
+   ],
+   "box": [
+    98,
+    5,
+    102,
+    10
+   ],
+   "en": "Tambralinga and Malay Peninsula polities",
+   "tr": "Tambralinga ve Malay Yarımadası devletçikleri"
+  },
+  {
+   "id": "malay_south_b",
+   "sub": "*",
+   "y": [
+    1300,
+    1899
+   ],
+   "box": [
+    98,
+    5,
+    102,
+    10
+   ],
+   "en": "Pattani and Nakhon Si Thammarat (Ligor) kingdoms",
+   "tr": "Patani ve Nakhon Si Thammarat (Ligor) krallıkları"
+  },
+  {
+   "id": "java_a",
+   "sub": "*",
+   "y": [
+    0,
+    1299
+   ],
+   "box": [
+    105,
+    -9,
+    115,
+    -6
+   ],
+   "en": "Kediri (East Java) and Sunda (West Java) kingdoms",
+   "tr": "Kediri (Doğu Java) ve Sunda (Batı Java) krallıkları"
+  },
+  {
+   "id": "java_b",
+   "sub": "*",
+   "y": [
+    1300,
+    1499
+   ],
+   "box": [
+    105,
+    -9,
+    115,
+    -6
+   ],
+   "en": "Majapahit and Sunda kingdoms",
+   "tr": "Majapahit ve Sunda krallıkları"
+  },
+  {
+   "id": "java_c",
+   "sub": "*",
+   "y": [
+    1500,
+    1899
+   ],
+   "box": [
+    105,
+    -9,
+    115,
+    -6
+   ],
+   "en": "Javanese sultanates (Banten, Cirebon, Mataram)",
+   "tr": "Java sultanlıkları (Banten, Cirebon, Mataram)"
+  },
+  {
+   "id": "papua_west",
+   "sub": "*",
+   "y": [
+    0,
+    1899
+   ],
+   "box": [
+    130,
+    -9,
+    156,
+    0
+   ],
+   "en": "New Guinea clans and Austronesian coastal villages",
+   "tr": "Yeni Gine klanları ve Avustronezya kıyı köyleri"
+  },
+  {
+   "id": "ainu_a",
+   "sub": "*",
+   "y": [
+    0,
+    1599
+   ],
+   "box": [
+    138,
+    40,
+    146,
+    46
+   ],
+   "en": "Emishi and Ainu of Ezo",
+   "tr": "Ezo'nun Emişi ve Aynuları"
+  },
+  {
+   "id": "ainu_c",
+   "sub": "*",
+   "y": [
+    1600,
+    1899
+   ],
+   "box": [
+    138,
+    40,
+    146,
+    46
+   ],
+   "en": "Ainu of Ezo (Hokkaido)",
+   "tr": "Ezo Aynuları (Hokkaido)"
+  },
+  {
+   "id": "ryukyu_a",
+   "sub": "*",
+   "y": [
+    0,
+    1321
+   ],
+   "box": [
+    124,
+    24,
+    132,
+    29
+   ],
+   "en": "Gusuku chiefs of the Ryukyu Islands",
+   "tr": "Ryukyu Adaları gusuku beyleri"
+  },
+  {
+   "id": "ryukyu_b",
+   "sub": "*",
+   "y": [
+    1322,
+    1429
+   ],
+   "box": [
+    124,
+    24,
+    132,
+    29
+   ],
+   "en": "Three kingdoms of Okinawa (Hokuzan, Chuzan, Nanzan)",
+   "tr": "Okinawa'nın üç krallığı (Hokuzan, Çuzan, Nanzan)"
+  },
+  {
+   "id": "ryukyu_c",
+   "sub": "*",
+   "y": [
+    1430,
+    1899
+   ],
+   "box": [
+    124,
+    24,
+    132,
+    29
+   ],
+   "en": "Ryukyu Kingdom",
+   "tr": "Ryukyu Krallığı"
+  },
+  {
+   "id": "dali",
+   "sub": "*",
+   "y": [
+    0,
+    1253
+   ],
+   "box": [
+    98,
+    22,
+    110,
+    32
+   ],
+   "en": "Kingdom of Dali (Bai and Yi lords)",
+   "tr": "Dali Krallığı (Bay ve Yi beyleri)"
+  },
+  {
+   "id": "tusi",
+   "sub": "*",
+   "y": [
+    1254,
+    1899
+   ],
+   "box": [
+    98,
+    22,
+    110,
+    32
+   ],
+   "en": "Tusi chieftaincies of the southwest (Yi, Miao, Tai)",
+   "tr": "Güneybatı tusi beylikleri (Yi, Miao, Tai)"
+  },
+  {
+   "id": "chukchi",
+   "sub": "*",
+   "y": [
+    0,
+    1899
+   ],
+   "box": [
+    150,
+    50,
+    190,
+    72
+   ],
+   "en": "Chukchi, Koryak and Itelmen tribes",
+   "tr": "Çukçi, Koryak ve İtelmen boyları"
+  },
+  {
+   "id": "chukchi2",
+   "sub": "*",
+   "y": [
+    0,
+    1899
+   ],
+   "box": [
+    -180,
+    60,
+    -165,
+    72
+   ],
+   "en": "Chukchi, Koryak and Itelmen tribes",
+   "tr": "Çukçi, Koryak ve İtelmen boyları"
+  },
+  {
+   "id": "amur_a",
+   "sub": "*",
+   "y": [
+    0,
+    1299
+   ],
+   "box": [
+    118,
+    40,
+    145,
+    56.5
+   ],
+   "en": "Shiwei, Mohe and Jurchen tribes",
+   "tr": "Şivey, Mohe ve Curçen boyları"
+  },
+  {
+   "id": "amur_b",
+   "sub": "*",
+   "y": [
+    1300,
+    1599
+   ],
+   "box": [
+    118,
+    40,
+    145,
+    56.5
+   ],
+   "en": "Jurchen tribes (Jianzhou, Haixi, Yeren)",
+   "tr": "Curçen boyları (Cianciu, Haixi, Yeren)"
+  },
+  {
+   "id": "amur_c",
+   "sub": "*",
+   "y": [
+    1600,
+    1899
+   ],
+   "box": [
+    118,
+    40,
+    145,
+    56.5
+   ],
+   "en": "Evenki, Daur and Nanai of the Amur",
+   "tr": "Amur'un Evenki, Daur ve Nanay halkları"
+  },
+  {
+   "id": "yakutia_a",
+   "sub": "*",
+   "y": [
+    0,
+    1299
+   ],
+   "box": [
+    105,
+    56.5,
+    150,
+    76
+   ],
+   "en": "Evenki and Yukaghir tribes",
+   "tr": "Evenki ve Yukagir boyları"
+  },
+  {
+   "id": "yakutia_b",
+   "sub": "*",
+   "y": [
+    1300,
+    1599
+   ],
+   "box": [
+    105,
+    56.5,
+    150,
+    76
+   ],
+   "en": "Sakha (Yakut), Evenki and Yukaghir tribes",
+   "tr": "Saha (Yakut), Evenki ve Yukagir boyları"
+  },
+  {
+   "id": "yakutia_c",
+   "sub": "*",
+   "y": [
+    1600,
+    1899
+   ],
+   "box": [
+    105,
+    56.5,
+    150,
+    76
+   ],
+   "en": "Sakha, Evenki and Yukaghir nations",
+   "tr": "Saha, Evenki ve Yukagir ulusları"
+  },
+  {
+   "id": "yamal",
+   "sub": "*",
+   "y": [
+    0,
+    1899
+   ],
+   "box": [
+    60,
+    63,
+    110,
+    78
+   ],
+   "en": "Nenets, Nganasan and Enets tribes",
+   "tr": "Nenets, Nganasan ve Enets boyları"
+  },
+  {
+   "id": "sibir_a",
+   "sub": "*",
+   "y": [
+    0,
+    1467
+   ],
+   "box": [
+    60,
+    50,
+    95,
+    65
+   ],
+   "en": "Khanty, Mansi and Siberian Tatar tribes",
+   "tr": "Hanti, Mansi ve Sibir Tatar boyları"
+  },
+  {
+   "id": "sibir_b",
+   "sub": "*",
+   "y": [
+    1468,
+    1599
+   ],
+   "box": [
+    60,
+    50,
+    95,
+    65
+   ],
+   "en": "Khanate of Sibir (Siberian Tatars, Khanty, Mansi)",
+   "tr": "Sibir Hanlığı (Sibir Tatarları, Hantılar, Mansiler)"
+  },
+  {
+   "id": "sibir_c",
+   "sub": "*",
+   "y": [
+    1600,
+    1899
+   ],
+   "box": [
+    60,
+    50,
+    95,
+    65
+   ],
+   "en": "Siberian Tatars, Khanty and Mansi",
+   "tr": "Sibir Tatarları, Hantılar ve Mansiler"
+  },
+  {
+   "id": "altai",
+   "sub": "*",
+   "y": [
+    0,
+    1899
+   ],
+   "box": [
+    80,
+    48,
+    100,
+    56
+   ],
+   "en": "Altai, Yenisei Kyrgyz and Tuvan tribes",
+   "tr": "Altay, Yenisey Kırgız ve Tuva boyları"
+  },
+  {
+   "id": "baikal_a",
+   "sub": "*",
+   "y": [
+    0,
+    1599
+   ],
+   "box": [
+    100,
+    50,
+    120,
+    60
+   ],
+   "en": "Baikal Mongols (Bargut, Khori) and Evenki",
+   "tr": "Baykal Moğolları (Bargut, Hori) ve Evenkiler"
+  },
+  {
+   "id": "baikal_c",
+   "sub": "*",
+   "y": [
+    1600,
+    1899
+   ],
+   "box": [
+    100,
+    50,
+    120,
+    60
+   ],
+   "en": "Buryat and Evenki tribes",
+   "tr": "Buryat ve Evenki boyları"
+  },
+  {
+   "id": "bashkir",
+   "sub": "*",
+   "y": [
+    0,
+    1899
+   ],
+   "box": [
+    52,
+    50,
+    60,
+    56
+   ],
+   "en": "Bashkir tribes",
+   "tr": "Başkurt boyları"
+  },
+  {
+   "id": "sardinia",
+   "sub": "Southern Europe",
+   "y": [
+    0,
+    1409
+   ],
+   "box": [
+    8,
+    38.8,
+    9.9,
+    41.4
+   ],
+   "en": "Judicates of Sardinia (Cagliari, Torres, Arborea, Gallura)",
+   "tr": "Sardinya yargıç bölgeleri (Cagliari, Torres, Arborea, Gallura)"
+  },
+  {
+   "id": "yenisei",
+   "sub": "*",
+   "y": [
+    0,
+    1899
+   ],
+   "box": [
+    88,
+    56,
+    112,
+    70
+   ],
+   "en": "Ket, Selkup and Evenki tribes of the Yenisei",
+   "tr": "Yenisey'in Ket, Selkup ve Evenki boyları"
+  },
+  {
+   "id": "baltic_isles",
+   "sub": "Pool",
+   "y": [
+    0,
+    1899
+   ],
+   "box": [
+    15,
+    55,
+    30,
+    62
+   ],
+   "en": "Baltic island communities (Aland, Gotland, Saaremaa)",
+   "tr": "Baltık ada toplulukları (Åland, Gotland, Saaremaa)"
+  },
+  {
+   "id": "kashmir_c",
+   "sub": "*",
+   "y": [
+    1600,
+    1899
+   ],
+   "box": [
+    73,
+    33,
+    77,
+    37.5
+   ],
+   "en": "Kashmir valley and Karakoram principalities (Baltistan, Hunza, Gilgit)",
+   "tr": "Keşmir vadisi ve Karakurum beylikleri (Baltistan, Hunza, Gilgit)"
+  },
+  {
+   "id": "caucasus",
+   "sub": "*",
+   "y": [
+    0,
+    1899
+   ],
+   "box": [
+    38,
+    40,
+    50,
+    46
+   ],
+   "en": "Caucasian highland nations (Circassian, Chechen, Avar, Ossetian)",
+   "tr": "Kafkas dağ ulusları (Çerkes, Çeçen, Avar, Oset)"
+  },
+  {
+   "id": "kalmyk",
+   "sub": "*",
+   "y": [
+    1630,
+    1899
+   ],
+   "box": [
+    44,
+    45.5,
+    50,
+    49
+   ],
+   "en": "Kalmyk Khanate and Nogai hordes",
+   "tr": "Kalmuk Hanlığı ve Nogay orduları"
+  },
+  {
+   "id": "sahara_west_a",
+   "sub": "*",
+   "y": [
+    0,
+    1299
+   ],
+   "box": [
+    -18,
+    15,
+    -5,
+    28
+   ],
+   "en": "Sanhaja Berber tribes (Lamtuna, Gudala) of the western Sahara",
+   "tr": "Batı Sahra Sanhaca Berberi kabileleri (Lemtûne, Güdâle)"
+  },
+  {
+   "id": "sahara_west_b",
+   "sub": "*",
+   "y": [
+    1300,
+    1599
+   ],
+   "box": [
+    -18,
+    15,
+    -5,
+    28
+   ],
+   "en": "Sanhaja and Maqil Arab tribes of the western Sahara",
+   "tr": "Batı Sahra Sanhaca ve Makil Arap kabileleri"
+  },
+  {
+   "id": "sahara_west_c",
+   "sub": "*",
+   "y": [
+    1600,
+    1899
+   ],
+   "box": [
+    -18,
+    15,
+    -5,
+    28
+   ],
+   "en": "Moorish emirates (Trarza, Brakna, Adrar, Tagant)",
+   "tr": "Mağribî emirlikleri (Trarza, Brakna, Adrar, Tagant)"
+  },
+  {
+   "id": "mande_c",
+   "sub": "*",
+   "y": [
+    1300,
+    1899
+   ],
+   "box": [
+    -12,
+    10,
+    -4,
+    15
+   ],
+   "en": "Mande chiefdoms (Khasso, Bambara, Soninke)",
+   "tr": "Mande reislikleri (Khasso, Bambara, Soninke)"
+  },
+  {
+   "id": "crete",
+   "sub": "*",
+   "y": [
+    0,
+    1899
+   ],
+   "box": [
+    23,
+    34.5,
+    26.5,
+    35.8
+   ],
+   "en": "Cretan communities (Sfakia and the White Mountains)",
+   "tr": "Girit toplulukları (Sfakya ve Beyaz Dağlar)"
+  },
+  {
+   "id": "alsace",
+   "sub": "*",
+   "y": [
+    0,
+    1899
+   ],
+   "box": [
+    6.5,
+    47.4,
+    8.3,
+    49
+   ],
+   "en": "Alsatian lordships and free towns",
+   "tr": "Alsas beylikleri ve serbest kentleri"
+  },
+  {
+   "id": "sambia_a",
+   "sub": "*",
+   "y": [
+    0,
+    1299
+   ],
+   "box": [
+    19,
+    53.5,
+    24,
+    56
+   ],
+   "en": "Old Prussian tribes (Sambians, Natangians)",
+   "tr": "Eski Prusya boyları (Sambialılar, Natangyalılar)"
+  },
+  {
+   "id": "sambia_b",
+   "sub": "*",
+   "y": [
+    1300,
+    1899
+   ],
+   "box": [
+    19,
+    53.5,
+    24,
+    56
+   ],
+   "en": "Prussian lands of the Teutonic Order",
+   "tr": "Cermen Tarikatı'nın Prusya toprakları"
+  },
+  {
+   "id": "afar_saho",
+   "sub": "*",
+   "y": [
+    0,
+    1899
+   ],
+   "box": [
+    38,
+    11,
+    44,
+    17
+   ],
+   "en": "Afar and Saho clans of the Red Sea coast",
+   "tr": "Kızıldeniz kıyısının Afar ve Saho klanları"
+  },
+  {
+   "id": "yemen_a",
+   "sub": "*",
+   "y": [
+    0,
+    1229
+   ],
+   "box": [
+    42,
+    12,
+    54,
+    19
+   ],
+   "en": "Zurayid and highland emirates of Yemen",
+   "tr": "Yemen Zürey'î ve yayla emirlikleri"
+  },
+  {
+   "id": "yemen_b",
+   "sub": "*",
+   "y": [
+    1230,
+    1537
+   ],
+   "box": [
+    42,
+    12,
+    54,
+    19
+   ],
+   "en": "Rasulid Sultanate of Yemen",
+   "tr": "Yemen Resûlî Sultanlığı"
+  },
+  {
+   "id": "yemen_c",
+   "sub": "*",
+   "y": [
+    1538,
+    1899
+   ],
+   "box": [
+    42,
+    12,
+    54,
+    19
+   ],
+   "en": "Zaydi imamate and Tihama emirates of Yemen",
+   "tr": "Yemen Zeydî imamlığı ve Tihâme emirlikleri"
+  },
+  {
+   "id": "greenland_a",
+   "sub": "Northern America",
+   "y": [
+    0,
+    1449
+   ],
+   "box": [
+    -62,
+    59,
+    -10,
+    84
+   ],
+   "en": "Greenland: Thule Inuit and Norse settlers",
+   "tr": "Grönland: Thule İnuitleri ve Norse yerleşimcileri"
+  },
+  {
+   "id": "greenland_b",
+   "sub": "Northern America",
+   "y": [
+    1450,
+    1899
+   ],
+   "box": [
+    -62,
+    59,
+    -10,
+    84
+   ],
+   "en": "Kalaallit (Greenland Inuit)",
+   "tr": "Kalaallit (Grönland İnuitleri)"
+  },
+  {
+   "id": "arctic_a",
+   "sub": "Northern America",
+   "y": [
+    0,
+    1599
+   ],
+   "box": [
+    -170,
+    66,
+    -50,
+    85
+   ],
+   "en": "Thule Inuit and Dorset remnants",
+   "tr": "Thule İnuitleri ve Dorset kalıntıları"
+  },
+  {
+   "id": "arctic_c",
+   "sub": "Northern America",
+   "y": [
+    1600,
+    1899
+   ],
+   "box": [
+    -170,
+    66,
+    -50,
+    85
+   ],
+   "en": "Inuit nations of the Arctic coast",
+   "tr": "Kuzey Kutbu kıyısının İnuit ulusları"
+  },
+  {
+   "id": "subarctic",
+   "sub": "Northern America",
+   "y": [
+    0,
+    1899
+   ],
+   "box": [
+    -170,
+    50,
+    -60,
+    66
+   ],
+   "en": "Dene and Cree nations of the subarctic",
+   "tr": "Alt kutup bölgesinin Dene ve Kri ulusları"
+  },
+  {
+   "id": "pueblo_a",
+   "sub": "Northern America",
+   "y": [
+    0,
+    1299
+   ],
+   "box": [
+    -115,
+    31,
+    -102,
+    40
+   ],
+   "en": "Ancestral Puebloans (Chaco and Mesa Verde)",
+   "tr": "Atasal Pueblolar (Chaco ve Mesa Verde)"
+  },
+  {
+   "id": "pueblo_b",
+   "sub": "Northern America",
+   "y": [
+    1300,
+    1599
+   ],
+   "box": [
+    -115,
+    31,
+    -102,
+    40
+   ],
+   "en": "Pueblo villages (Hopi, Zuni, Rio Grande)",
+   "tr": "Pueblo köyleri (Hopi, Zuni, Rio Grande)"
+  },
+  {
+   "id": "sw_c",
+   "sub": "Northern America",
+   "y": [
+    1600,
+    1899
+   ],
+   "box": [
+    -115,
+    29,
+    -100,
+    40
+   ],
+   "en": "Pueblo, Navajo and Apache nations",
+   "tr": "Pueblo, Navaho ve Apaçi ulusları"
+  },
+  {
+   "id": "missi_a",
+   "sub": "Northern America",
+   "y": [
+    0,
+    1399
+   ],
+   "box": [
+    -98,
+    28,
+    -78,
+    42
+   ],
+   "en": "Mississippian chiefdoms (Cahokia, Moundville)",
+   "tr": "Mississippi kültürü reislikleri (Cahokia, Moundville)"
+  },
+  {
+   "id": "missi_b",
+   "sub": "Northern America",
+   "y": [
+    1400,
+    1599
+   ],
+   "box": [
+    -98,
+    25,
+    -75,
+    38
+   ],
+   "en": "Late Mississippian chiefdoms (Coosa, Apalachee)",
+   "tr": "Geç Mississippi reislikleri (Coosa, Apalaçi)"
+  },
+  {
+   "id": "se_c",
+   "sub": "Northern America",
+   "y": [
+    1600,
+    1899
+   ],
+   "box": [
+    -98,
+    25,
+    -75,
+    38
+   ],
+   "en": "Muscogee (Creek), Cherokee, Choctaw and Chickasaw nations",
+   "tr": "Muskogi (Creek), Çeroki, Çoktav ve Çikaso ulusları"
+  },
+  {
+   "id": "ne_a",
+   "sub": "Northern America",
+   "y": [
+    0,
+    1599
+   ],
+   "box": [
+    -92,
+    40,
+    -60,
+    52
+   ],
+   "en": "Iroquoian and Algonquian nations of the Eastern Woodlands",
+   "tr": "Doğu Ormanlıklarının Irokua ve Algonkin ulusları"
+  },
+  {
+   "id": "ne_c",
+   "sub": "Northern America",
+   "y": [
+    1600,
+    1899
+   ],
+   "box": [
+    -92,
+    40,
+    -60,
+    52
+   ],
+   "en": "Haudenosaunee (Iroquois), Anishinaabe and Algonquian nations",
+   "tr": "Haudenosaunee (Irokua), Anişinabe ve Algonkin ulusları"
+  },
+  {
+   "id": "plains_a",
+   "sub": "Northern America",
+   "y": [
+    0,
+    1599
+   ],
+   "box": [
+    -116,
+    28,
+    -92,
+    55
+   ],
+   "en": "Plains nations (Caddoan and Siouan farmers and hunters)",
+   "tr": "Büyük Ovalar ulusları (Kado ve Siu çiftçi-avcıları)"
+  },
+  {
+   "id": "plains_b",
+   "sub": "Northern America",
+   "y": [
+    1600,
+    1749
+   ],
+   "box": [
+    -116,
+    28,
+    -92,
+    55
+   ],
+   "en": "Plains nations (Pawnee, Osage and Dakota)",
+   "tr": "Büyük Ovalar ulusları (Pavni, Osage ve Dakota)"
+  },
+  {
+   "id": "plains_c",
+   "sub": "Northern America",
+   "y": [
+    1750,
+    1899
+   ],
+   "box": [
+    -116,
+    28,
+    -92,
+    55
+   ],
+   "en": "Lakota, Comanche and Blackfoot nations of the Plains",
+   "tr": "Ovaların Lakota, Komançi ve Karaayak ulusları"
+  },
+  {
+   "id": "pnw",
+   "sub": "Northern America",
+   "y": [
+    0,
+    1899
+   ],
+   "box": [
+    -135,
+    42,
+    -115,
+    62
+   ],
+   "en": "Northwest Coast nations (Tlingit, Haida, Coast Salish)",
+   "tr": "Kuzeybatı Kıyısı ulusları (Tlingit, Haida, Sahil Salişleri)"
+  },
+  {
+   "id": "calif",
+   "sub": "Northern America",
+   "y": [
+    0,
+    1899
+   ],
+   "box": [
+    -125,
+    32,
+    -114,
+    42
+   ],
+   "en": "California nations (Chumash, Pomo, Yokuts)",
+   "tr": "Kaliforniya ulusları (Çumaş, Pomo, Yokut)"
+  },
+  {
+   "id": "basin_a",
+   "sub": "Northern America",
+   "y": [
+    0,
+    1299
+   ],
+   "box": [
+    -120,
+    36,
+    -104,
+    46
+   ],
+   "en": "Great Basin foragers (Fremont and early Numic)",
+   "tr": "Büyük Havza toplayıcıları (Fremont ve erken Numik)"
+  },
+  {
+   "id": "basin_b",
+   "sub": "Northern America",
+   "y": [
+    1300,
+    1899
+   ],
+   "box": [
+    -120,
+    36,
+    -104,
+    46
+   ],
+   "en": "Great Basin nations (Shoshone, Ute, Paiute)",
+   "tr": "Büyük Havza ulusları (Şoşon, Yut, Payut)"
+  },
+  {
+   "id": "tula",
+   "sub": "Central America",
+   "y": [
+    0,
+    1299
+   ],
+   "box": [
+    -104,
+    18,
+    -97,
+    22
+   ],
+   "en": "Tula remnants and Chichimec lords of the Mexican highlands",
+   "tr": "Tula kalıntıları ve Meksika yaylalarının Çiçimek beyleri"
+  },
+  {
+   "id": "nahua",
+   "sub": "Central America",
+   "y": [
+    1300,
+    1599
+   ],
+   "box": [
+    -104,
+    18,
+    -97,
+    22
+   ],
+   "en": "Nahua city-states of central Mexico",
+   "tr": "Orta Meksika'nın Nahua şehir devletleri"
+  },
+  {
+   "id": "oaxaca",
+   "sub": "Central America",
+   "y": [
+    0,
+    1599
+   ],
+   "box": [
+    -98,
+    15.5,
+    -94.5,
+    18.5
+   ],
+   "en": "Mixtec and Zapotec kingdoms",
+   "tr": "Miksteka ve Zapoteka krallıkları"
+  },
+  {
+   "id": "tarasco",
+   "sub": "Central America",
+   "y": [
+    1300,
+    1599
+   ],
+   "box": [
+    -103,
+    18,
+    -100,
+    21
+   ],
+   "en": "Tarascan State (Purépecha)",
+   "tr": "Tarasko Devleti (Purepeçalar)"
+  },
+  {
+   "id": "maya_a",
+   "sub": "Central America",
+   "y": [
+    0,
+    1299
+   ],
+   "box": [
+    -92,
+    17,
+    -86.5,
+    22
+   ],
+   "en": "Maya city-states (Chichen Itza and the Puuc)",
+   "tr": "Maya şehir devletleri (Chichén Itzá ve Puuc)"
+  },
+  {
+   "id": "maya_b",
+   "sub": "Central America",
+   "y": [
+    1300,
+    1599
+   ],
+   "box": [
+    -92,
+    17,
+    -86.5,
+    22
+   ],
+   "en": "Maya cities of Yucatan (Mayapan and after)",
+   "tr": "Yucatan Maya şehirleri (Mayapan ve sonrası)"
+  },
+  {
+   "id": "maya_c",
+   "sub": "Central America",
+   "y": [
+    1600,
+    1899
+   ],
+   "box": [
+    -92,
+    15,
+    -86.5,
+    22
+   ],
+   "en": "Itza and Yucatec Maya of Petén and Yucatan",
+   "tr": "Petén ve Yucatan'ın İtza ve Yukatek Mayaları"
+  },
+  {
+   "id": "highland_a",
+   "sub": "Central America",
+   "y": [
+    0,
+    1299
+   ],
+   "box": [
+    -93,
+    14,
+    -88,
+    17.5
+   ],
+   "en": "Highland Maya states (Mam and early K'iche')",
+   "tr": "Yayla Maya devletleri (Mam ve erken K'iche')"
+  },
+  {
+   "id": "highland_b",
+   "sub": "Central America",
+   "y": [
+    1300,
+    1599
+   ],
+   "box": [
+    -93,
+    14,
+    -88,
+    17.5
+   ],
+   "en": "K'iche', Kaqchikel and Mam highland kingdoms",
+   "tr": "K'iche', Kaqchikel ve Mam yayla krallıkları"
+  },
+  {
+   "id": "north_mx_c",
+   "sub": "Central America",
+   "y": [
+    1600,
+    1899
+   ],
+   "box": [
+    -112,
+    22,
+    -98,
+    31
+   ],
+   "en": "Yaqui, Tarahumara and Chichimeca nations",
+   "tr": "Yaki, Tarahumara ve Çiçimeka ulusları"
+  },
+  {
+   "id": "isthmus_a",
+   "sub": "Central America",
+   "y": [
+    0,
+    1599
+   ],
+   "box": [
+    -92,
+    7,
+    -77,
+    15
+   ],
+   "en": "Isthmian chiefdoms (Chorotega, Nicoya, Coclé)",
+   "tr": "İstmus reislikleri (Çorotega, Nikoya, Koklé)"
+  },
+  {
+   "id": "isthmus_c",
+   "sub": "Central America",
+   "y": [
+    1600,
+    1899
+   ],
+   "box": [
+    -92,
+    7,
+    -77,
+    15
+   ],
+   "en": "Miskito, Kuna and Guaymí nations",
+   "tr": "Miskito, Kuna ve Guaymí ulusları"
+  },
+  {
+   "id": "taino",
+   "sub": "Caribbean",
+   "y": [
+    0,
+    1499
+   ],
+   "box": [
+    -90,
+    9,
+    -58,
+    25
+   ],
+   "en": "Taíno chiefdoms (cacicazgos) of the Antilles",
+   "tr": "Antiller'in Taino reislikleri (kasikazgolar)"
+  },
+  {
+   "id": "kalinago",
+   "sub": "Caribbean",
+   "y": [
+    1500,
+    1899
+   ],
+   "box": [
+    -66,
+    10,
+    -59,
+    19
+   ],
+   "en": "Kalinago (Island Carib) of the Lesser Antilles",
+   "tr": "Küçük Antiller'in Kalinago (Ada Karipleri) halkı"
+  },
+  {
+   "id": "carib_free",
+   "sub": "Caribbean",
+   "y": [
+    1500,
+    1899
+   ],
+   "box": [
+    -90,
+    9,
+    -58,
+    25
+   ],
+   "en": "Unclaimed Caribbean islands",
+   "tr": "Sahipsiz Karayip adaları"
+  },
+  {
+   "id": "muisca",
+   "sub": "South America",
+   "y": [
+    0,
+    1537
+   ],
+   "box": [
+    -76,
+    2,
+    -72,
+    8
+   ],
+   "en": "Muisca Confederation and Tairona chiefdoms",
+   "tr": "Muisca Konfederasyonu ve Tayrona reislikleri"
+  },
+  {
+   "id": "orinoco",
+   "sub": "South America",
+   "y": [
+    0,
+    1899
+   ],
+   "box": [
+    -75,
+    0,
+    -52,
+    13
+   ],
+   "en": "Arawak and Carib nations of the Orinoco and Guianas",
+   "tr": "Orinoko ve Guyana'nın Arawak ve Karip ulusları"
+  },
+  {
+   "id": "tupi_a",
+   "sub": "South America",
+   "y": [
+    0,
+    1599
+   ],
+   "box": [
+    -50,
+    -30,
+    -34,
+    -3
+   ],
+   "en": "Tupi-Guarani nations (Tupinambá, Guaraní)",
+   "tr": "Tupi-Guarani ulusları (Tupinamba, Guarani)"
+  },
+  {
+   "id": "tupi_c",
+   "sub": "South America",
+   "y": [
+    1600,
+    1899
+   ],
+   "box": [
+    -50,
+    -30,
+    -34,
+    -3
+   ],
+   "en": "Tupi-Guarani and Jê nations of interior Brazil",
+   "tr": "İç Brezilya'nın Tupi-Guarani ve Jê ulusları"
+  },
+  {
+   "id": "andes_a",
+   "sub": "South America",
+   "y": [
+    0,
+    1299
+   ],
+   "box": [
+    -82,
+    -18,
+    -68,
+    -3
+   ],
+   "en": "Chimú and Andean highland chiefdoms (after Wari)",
+   "tr": "Chimú ve And yayla reislikleri (Wari sonrası)"
+  },
+  {
+   "id": "andes_b",
+   "sub": "South America",
+   "y": [
+    1300,
+    1599
+   ],
+   "box": [
+    -82,
+    -18,
+    -68,
+    -3
+   ],
+   "en": "Andean kingdoms (Chimú, Chachapoya, Colla)",
+   "tr": "And krallıkları (Chimú, Çaçapoya, Kolla)"
+  },
+  {
+   "id": "andes_c",
+   "sub": "South America",
+   "y": [
+    1600,
+    1899
+   ],
+   "box": [
+    -82,
+    -18,
+    -68,
+    -3
+   ],
+   "en": "Shuar, Chachapoya and Andean montane nations",
+   "tr": "Şuar, Çaçapoya ve And dağ ulusları"
+  },
+  {
+   "id": "altiplano_a",
+   "sub": "South America",
+   "y": [
+    0,
+    1299
+   ],
+   "box": [
+    -70,
+    -22,
+    -62,
+    -12.5
+   ],
+   "en": "Tiwanaku successors (Aymara kingdoms of the Altiplano)",
+   "tr": "Tiwanaku'nun halefleri (Altiplano Ayma krallıkları)"
+  },
+  {
+   "id": "altiplano_b",
+   "sub": "South America",
+   "y": [
+    1300,
+    1599
+   ],
+   "box": [
+    -70,
+    -22,
+    -62,
+    -12.5
+   ],
+   "en": "Aymara kingdoms (Colla, Lupaca)",
+   "tr": "Ayma krallıkları (Kolla, Lupaka)"
+  },
+  {
+   "id": "mapuche",
+   "sub": "South America",
+   "y": [
+    0,
+    1899
+   ],
+   "box": [
+    -75,
+    -45,
+    -68,
+    -33
+   ],
+   "en": "Mapuche lands (Wallmapu)",
+   "tr": "Mapuçe toprakları (Wallmapu)"
+  },
+  {
+   "id": "patagonia",
+   "sub": "South America",
+   "y": [
+    0,
+    1899
+   ],
+   "box": [
+    -76,
+    -56,
+    -62,
+    -40
+   ],
+   "en": "Tehuelche and Selk'nam nations of Patagonia",
+   "tr": "Patagonya'nın Tehuelçe ve Selknam ulusları"
+  },
+  {
+   "id": "pampas",
+   "sub": "South America",
+   "y": [
+    0,
+    1899
+   ],
+   "box": [
+    -68,
+    -41,
+    -52,
+    -18
+   ],
+   "en": "Chaco and Pampas nations (Guaycuru, Querandí, Charrúa)",
+   "tr": "Çako ve Pampa ulusları (Guaykuru, Kerandi, Çarrua)"
+  },
+  {
+   "id": "sahara_a",
+   "sub": "Northern Africa",
+   "y": [
+    0,
+    1299
+   ],
+   "box": [
+    -10,
+    15,
+    30,
+    35
+   ],
+   "en": "Sanhaja and Zenata Berber confederations of the Sahara",
+   "tr": "Sahra'nın Sanhaca ve Zenâte Berberi konfederasyonları"
+  },
+  {
+   "id": "sahara_b",
+   "sub": "Northern Africa",
+   "y": [
+    1300,
+    1899
+   ],
+   "box": [
+    -10,
+    15,
+    30,
+    35
+   ],
+   "en": "Tuareg confederations (Kel Ahaggar, Kel Ajjer)",
+   "tr": "Tuareg konfederasyonları (Kel Ahaggar, Kel Ajjer)"
+  },
+  {
+   "id": "sosso",
+   "sub": "Western Africa",
+   "y": [
+    0,
+    1299
+   ],
+   "box": [
+    -17,
+    12,
+    -4,
+    20
+   ],
+   "en": "Soninke and Sosso states (Wagadu, Kaniaga)",
+   "tr": "Soninke ve Sosso devletleri (Wagadu, Kaniaga)"
+  },
+  {
+   "id": "senegambia",
+   "sub": "Western Africa",
+   "y": [
+    1600,
+    1899
+   ],
+   "box": [
+    -17,
+    10,
+    -8,
+    17
+   ],
+   "en": "Senegambian kingdoms (Jolof, Kajoor, Waalo)",
+   "tr": "Senegambiya krallıkları (Jolof, Kajoor, Waalo)"
+  },
+  {
+   "id": "futa",
+   "sub": "Western Africa",
+   "y": [
+    1700,
+    1899
+   ],
+   "box": [
+    -17,
+    8,
+    -9,
+    12.5
+   ],
+   "en": "Mande and Fulani chiefdoms (Futa Jallon)",
+   "tr": "Mande ve Fulani reislikleri (Futa Calon)"
+  },
+  {
+   "id": "akan_a",
+   "sub": "Western Africa",
+   "y": [
+    0,
+    1599
+   ],
+   "box": [
+    -12,
+    4,
+    2,
+    9
+   ],
+   "en": "Akan and Guinea forest chiefdoms",
+   "tr": "Akan ve Gine ormanı reislikleri"
+  },
+  {
+   "id": "akan_c",
+   "sub": "Western Africa",
+   "y": [
+    1600,
+    1899
+   ],
+   "box": [
+    -12,
+    4,
+    2,
+    9
+   ],
+   "en": "Akan states (Denkyira, Akwamu, Fante)",
+   "tr": "Akan devletleri (Denkyira, Akwamu, Fante)"
+  },
+  {
+   "id": "yoruba_a",
+   "sub": "Western Africa",
+   "y": [
+    0,
+    1599
+   ],
+   "box": [
+    2,
+    4,
+    6.5,
+    9
+   ],
+   "en": "Yoruba city-states (Ife) and the Edo kingdom of Benin",
+   "tr": "Yoruba şehir devletleri (Ife) ve Edo Benin krallığı"
+  },
+  {
+   "id": "yoruba_c",
+   "sub": "Western Africa",
+   "y": [
+    1600,
+    1899
+   ],
+   "box": [
+    2,
+    4,
+    6.5,
+    9
+   ],
+   "en": "Yoruba and Edo kingdoms (Oyo, Ijebu, Benin)",
+   "tr": "Yoruba ve Edo krallıkları (Oyo, İjebu, Benin)"
+  },
+  {
+   "id": "hausa_a",
+   "sub": "Western Africa",
+   "y": [
+    0,
+    1799
+   ],
+   "box": [
+    6.5,
+    6,
+    15,
+    15
+   ],
+   "en": "Hausa city-states (Kano, Katsina, Daura) and Nupe",
+   "tr": "Hausa şehir devletleri (Kano, Katsina, Daura) ve Nupe"
+  },
+  {
+   "id": "hausa_c",
+   "sub": "Western Africa",
+   "y": [
+    1800,
+    1899
+   ],
+   "box": [
+    6.5,
+    6,
+    15,
+    15
+   ],
+   "en": "Hausa states and the Fulani jihad of Usman dan Fodio",
+   "tr": "Hausa devletleri ve Usman dan Fodio'nun Fulani cihadı"
+  },
+  {
+   "id": "chad",
+   "sub": "*",
+   "y": [
+    0,
+    1899
+   ],
+   "box": [
+    12,
+    10,
+    22,
+    18
+   ],
+   "en": "Kanem-Bornu and the Sao city-states of Lake Chad",
+   "tr": "Kanem-Bornu ve Çad Gölü'nün Sao şehir devletleri"
+  },
+  {
+   "id": "kongo_a",
+   "sub": "Middle Africa",
+   "y": [
+    0,
+    1399
+   ],
+   "box": [
+    10,
+    -10,
+    18,
+    0
+   ],
+   "en": "Bantu chiefdoms of the Lower Congo",
+   "tr": "Aşağı Kongo'nun Bantu reislikleri"
+  },
+  {
+   "id": "kongo_b",
+   "sub": "Middle Africa",
+   "y": [
+    1400,
+    1899
+   ],
+   "box": [
+    10,
+    -10,
+    18,
+    0
+   ],
+   "en": "Kongo, Loango and Ndongo kingdoms",
+   "tr": "Kongo, Loango ve Ndongo krallıkları"
+  },
+  {
+   "id": "luba_a",
+   "sub": "Middle Africa",
+   "y": [
+    0,
+    1599
+   ],
+   "box": [
+    18,
+    -12,
+    30,
+    -3
+   ],
+   "en": "Kisalian and Luba chiefdoms (Upemba)",
+   "tr": "Kisalyan ve Luba reislikleri (Upemba)"
+  },
+  {
+   "id": "luba_c",
+   "sub": "Middle Africa",
+   "y": [
+    1600,
+    1899
+   ],
+   "box": [
+    18,
+    -12,
+    30,
+    -3
+   ],
+   "en": "Luba, Lunda and Kuba kingdoms",
+   "tr": "Luba, Lunda ve Kuba krallıkları"
+  },
+  {
+   "id": "zande_a",
+   "sub": "Middle Africa",
+   "y": [
+    0,
+    1599
+   ],
+   "box": [
+    14,
+    3,
+    28,
+    12
+   ],
+   "en": "Sara and Banda chiefdoms",
+   "tr": "Sara ve Banda reislikleri"
+  },
+  {
+   "id": "zande_c",
+   "sub": "Middle Africa",
+   "y": [
+    1600,
+    1899
+   ],
+   "box": [
+    14,
+    3,
+    28,
+    12
+   ],
+   "en": "Sara, Banda and Zande chiefdoms",
+   "tr": "Sara, Banda ve Zande reislikleri"
+  },
+  {
+   "id": "congo_forest",
+   "sub": "Middle Africa",
+   "y": [
+    0,
+    1899
+   ],
+   "box": [
+    8,
+    -5,
+    30,
+    6.5
+   ],
+   "en": "Bantu and Twa forest chiefdoms of the Congo basin",
+   "tr": "Kongo havzasının Bantu ve Tva orman reislikleri"
+  },
+  {
+   "id": "swahili",
+   "sub": "Eastern Africa",
+   "y": [
+    0,
+    1899
+   ],
+   "box": [
+    38,
+    -10,
+    45,
+    0
+   ],
+   "en": "Swahili city-states (Kilwa, Mombasa, Malindi)",
+   "tr": "Svahili şehir devletleri (Kilwa, Mombasa, Malindi)"
+  },
+  {
+   "id": "oromo",
+   "sub": "Eastern Africa",
+   "y": [
+    1600,
+    1899
+   ],
+   "box": [
+    36,
+    2,
+    44,
+    10
+   ],
+   "en": "Oromo gadaa confederacies",
+   "tr": "Oromo gada konfederasyonları"
+  },
+  {
+   "id": "somali",
+   "sub": "Eastern Africa",
+   "y": [
+    0,
+    1899
+   ],
+   "box": [
+    40,
+    -2,
+    52,
+    12
+   ],
+   "en": "Somali and Afar clans (Horn of Africa)",
+   "tr": "Somali ve Afar klanları (Afrika Boynuzu)"
+  },
+  {
+   "id": "lakes_a",
+   "sub": "Eastern Africa",
+   "y": [
+    0,
+    1499
+   ],
+   "box": [
+    28,
+    -5,
+    36,
+    3
+   ],
+   "en": "Great Lakes Bantu chiefdoms",
+   "tr": "Büyük Göller Bantu reislikleri"
+  },
+  {
+   "id": "lakes_c",
+   "sub": "Eastern Africa",
+   "y": [
+    1500,
+    1899
+   ],
+   "box": [
+    28,
+    -5,
+    36,
+    3
+   ],
+   "en": "Interlacustrine kingdoms (Bunyoro, Buganda, Rwanda)",
+   "tr": "Göller arası krallıklar (Bunyoro, Buganda, Ruanda)"
+  },
+  {
+   "id": "nilotic_a",
+   "sub": "Eastern Africa",
+   "y": [
+    0,
+    1499
+   ],
+   "box": [
+    26,
+    3,
+    36,
+    10
+   ],
+   "en": "Dinka and Nuer pastoralists",
+   "tr": "Dinka ve Nuer çobanları"
+  },
+  {
+   "id": "nilotic_c",
+   "sub": "Eastern Africa",
+   "y": [
+    1500,
+    1899
+   ],
+   "box": [
+    26,
+    3,
+    36,
+    10
+   ],
+   "en": "Shilluk kingdom, Dinka and Nuer pastoralists",
+   "tr": "Şilluk krallığı, Dinka ve Nuer çobanları"
+  },
+  {
+   "id": "madagascar_a",
+   "sub": "Eastern Africa",
+   "y": [
+    0,
+    1599
+   ],
+   "box": [
+    43,
+    -26,
+    51,
+    -11
+   ],
+   "en": "Malagasy chiefdoms",
+   "tr": "Madagaskar reislikleri"
+  },
+  {
+   "id": "madagascar_c",
+   "sub": "Eastern Africa",
+   "y": [
+    1600,
+    1899
+   ],
+   "box": [
+    43,
+    -26,
+    51,
+    -11
+   ],
+   "en": "Merina, Sakalava and Betsimisaraka kingdoms",
+   "tr": "Merina, Sakalava ve Betsimisaraka krallıkları"
+  },
+  {
+   "id": "shona_a",
+   "sub": "Eastern Africa",
+   "y": [
+    0,
+    1299
+   ],
+   "box": [
+    28,
+    -27,
+    41,
+    -10
+   ],
+   "en": "Mapungubwe and proto-Shona chiefdoms",
+   "tr": "Mapungubwe ve proto-Şona reislikleri"
+  },
+  {
+   "id": "shona_b",
+   "sub": "Eastern Africa",
+   "y": [
+    1300,
+    1599
+   ],
+   "box": [
+    28,
+    -27,
+    41,
+    -10
+   ],
+   "en": "Shona and Makua chiefdoms",
+   "tr": "Şona ve Makua reislikleri"
+  },
+  {
+   "id": "shona_c",
+   "sub": "Eastern Africa",
+   "y": [
+    1600,
+    1899
+   ],
+   "box": [
+    28,
+    -27,
+    41,
+    -10
+   ],
+   "en": "Makua, Yao and Shona chiefdoms",
+   "tr": "Makua, Yao ve Şona reislikleri"
+  },
+  {
+   "id": "nguni_a",
+   "sub": "Southern Africa",
+   "y": [
+    0,
+    1599
+   ],
+   "box": [
+    24,
+    -34,
+    32,
+    -22
+   ],
+   "en": "Early Nguni and Sotho-Tswana farming chiefdoms",
+   "tr": "Erken Nguni ve Sotho-Tswana çiftçi reislikleri"
+  },
+  {
+   "id": "namibia",
+   "sub": "Southern Africa",
+   "y": [
+    1500,
+    1899
+   ],
+   "box": [
+    11,
+    -29,
+    25,
+    -17
+   ],
+   "en": "Herero, Nama and Ovambo chiefdoms",
+   "tr": "Herero, Nama ve Ovambo reislikleri"
+  },
+  {
+   "id": "nguni_c",
+   "sub": "Southern Africa",
+   "y": [
+    1800,
+    1899
+   ],
+   "box": [
+    20,
+    -35,
+    33,
+    -20
+   ],
+   "en": "Xhosa, Mthethwa, Ndwandwe and Sotho-Tswana chiefdoms",
+   "tr": "Xhosa, Mthethwa, Ndwandwe ve Sotho-Tswana reislikleri"
+  },
+  {
+   "id": "khoisan",
+   "sub": "Southern Africa",
+   "y": [
+    0,
+    1799
+   ],
+   "box": [
+    11,
+    -35,
+    34,
+    -17
+   ],
+   "en": "Khoikhoi and San bands (Cape and Kalahari)",
+   "tr": "Khoykhoy ve San toplulukları (Burnuz ve Kalahari)"
+  },
+  {
+   "id": "najd_a",
+   "sub": "Western Asia",
+   "y": [
+    0,
+    1299
+   ],
+   "box": [
+    36,
+    15,
+    56,
+    32
+   ],
+   "en": "Najd tribes (Banu Tamim, Banu Kilab, Banu Uqayl)",
+   "tr": "Necid kabileleri (Benî Temîm, Benî Kilâb, Benî Ukayl)"
+  },
+  {
+   "id": "najd_b",
+   "sub": "Western Asia",
+   "y": [
+    1300,
+    1599
+   ],
+   "box": [
+    36,
+    15,
+    56,
+    32
+   ],
+   "en": "Najd tribes (Banu Tamim, Banu Kilab, Anazzah)",
+   "tr": "Necid kabileleri (Benî Temîm, Benî Kilâb, Anaze)"
+  },
+  {
+   "id": "najd_c",
+   "sub": "Western Asia",
+   "y": [
+    1600,
+    1899
+   ],
+   "box": [
+    36,
+    15,
+    56,
+    32
+   ],
+   "en": "Bedouin confederations (Anazzah, Shammar, Banu Khalid)",
+   "tr": "Bedevî konfederasyonları (Anaze, Şammar, Benî Halid)"
+  },
+  {
+   "id": "turkmen",
+   "sub": "Central Asia",
+   "y": [
+    0,
+    1899
+   ],
+   "box": [
+    50,
+    35,
+    70,
+    42
+   ],
+   "en": "Turkmen tribes (Tekke, Yomut, Ersari)",
+   "tr": "Türkmen boyları (Tekke, Yomut, Ersarı)"
+  },
+  {
+   "id": "kyrgyz",
+   "sub": "Central Asia",
+   "y": [
+    1200,
+    1899
+   ],
+   "box": [
+    70,
+    38,
+    80,
+    43
+   ],
+   "en": "Kyrgyz tribes of the Tian Shan",
+   "tr": "Tanrı Dağları'nın Kırgız boyları"
+  },
+  {
+   "id": "steppe_a",
+   "sub": "Central Asia",
+   "y": [
+    0,
+    1299
+   ],
+   "box": [
+    50,
+    40,
+    95,
+    56
+   ],
+   "en": "Kipchak (Cuman) and Oghuz steppe confederations",
+   "tr": "Kıpçak (Kuman) ve Oğuz bozkır konfederasyonları"
+  },
+  {
+   "id": "steppe_b",
+   "sub": "Central Asia",
+   "y": [
+    1300,
+    1499
+   ],
+   "box": [
+    50,
+    40,
+    95,
+    56
+   ],
+   "en": "Steppe tribes of the Golden and White Hordes (Nogai, Uzbek)",
+   "tr": "Altın Orda ve Ak Orda bozkır boyları (Nogay, Özbek)"
+  },
+  {
+   "id": "steppe_c",
+   "sub": "Central Asia",
+   "y": [
+    1500,
+    1799
+   ],
+   "box": [
+    50,
+    40,
+    95,
+    56
+   ],
+   "en": "Kazakh Khanate (the three zhuz) and Nogai",
+   "tr": "Kazak Hanlığı (üç cüz) ve Nogaylar"
+  },
+  {
+   "id": "steppe_d",
+   "sub": "Central Asia",
+   "y": [
+    1800,
+    1899
+   ],
+   "box": [
+    50,
+    40,
+    95,
+    56
+   ],
+   "en": "Kazakh Middle and Little Zhuz",
+   "tr": "Kazak Orta ve Küçük Cüzleri"
+  },
+  {
+   "id": "himalaya_a",
+   "sub": "Southern Asia",
+   "y": [
+    0,
+    1599
+   ],
+   "box": [
+    79,
+    26,
+    92,
+    31
+   ],
+   "en": "Himalayan principalities (Khasa, Newar, Tibetan border lords)",
+   "tr": "Himalaya beylikleri (Khasa, Newar, Tibet sınır beyleri)"
+  },
+  {
+   "id": "himalaya_c",
+   "sub": "Southern Asia",
+   "y": [
+    1600,
+    1899
+   ],
+   "box": [
+    79,
+    26,
+    92,
+    31
+   ],
+   "en": "Gorkha, Newar and Bhutanese principalities",
+   "tr": "Gorkha, Newar ve Butan beylikleri"
+  },
+  {
+   "id": "andaman",
+   "sub": "Southern Asia",
+   "y": [
+    0,
+    1899
+   ],
+   "box": [
+    92,
+    10,
+    94,
+    14
+   ],
+   "en": "Andamanese nations (Great Andamanese, Jarawa, Onge)",
+   "tr": "Andaman ulusları (Büyük Andamanlar, Jarava, Onge)"
+  },
+  {
+   "id": "nicobar",
+   "sub": "Southern Asia",
+   "y": [
+    0,
+    1899
+   ],
+   "box": [
+    92,
+    6,
+    94.5,
+    10
+   ],
+   "en": "Nicobarese chiefdoms",
+   "tr": "Nikobar reislikleri"
+  },
+  {
+   "id": "gond",
+   "sub": "Southern Asia",
+   "y": [
+    0,
+    1899
+   ],
+   "box": [
+    73,
+    17,
+    87,
+    25
+   ],
+   "en": "Gond and Bhil hill kingdoms",
+   "tr": "Gond ve Bil dağ krallıkları"
+  },
+  {
+   "id": "phil_a",
+   "sub": "South-Eastern Asia",
+   "y": [
+    0,
+    1520
+   ],
+   "box": [
+    116,
+    4,
+    127,
+    20
+   ],
+   "en": "Barangay polities (Tondo, Butuan, Cebu, Sulu)",
+   "tr": "Barangay devletçikleri (Tondo, Butuan, Cebu, Sulu)"
+  },
+  {
+   "id": "phil_c",
+   "sub": "South-Eastern Asia",
+   "y": [
+    1521,
+    1899
+   ],
+   "box": [
+    116,
+    4,
+    127,
+    20
+   ],
+   "en": "Sultanates of Sulu and Maguindanao, Igorot and Lumad nations",
+   "tr": "Sulu ve Maguindanao sultanlıkları, Igorot ve Lumad ulusları"
+  },
+  {
+   "id": "borneo_a",
+   "sub": "South-Eastern Asia",
+   "y": [
+    0,
+    1599
+   ],
+   "box": [
+    108,
+    -4.5,
+    119,
+    7.5
+   ],
+   "en": "Dayak and Bornean coastal chiefdoms",
+   "tr": "Dayak ve Borneo kıyı reislikleri"
+  },
+  {
+   "id": "borneo_c",
+   "sub": "South-Eastern Asia",
+   "y": [
+    1600,
+    1899
+   ],
+   "box": [
+    108,
+    -4.5,
+    119,
+    7.5
+   ],
+   "en": "Dayak nations and Malay sultanates of Borneo",
+   "tr": "Dayak ulusları ve Borneo Malay sultanlıkları"
+  },
+  {
+   "id": "sulawesi",
+   "sub": "South-Eastern Asia",
+   "y": [
+    0,
+    1899
+   ],
+   "box": [
+    118,
+    -6,
+    126,
+    3
+   ],
+   "en": "Bugis and Makassar kingdoms (Luwu, Gowa)",
+   "tr": "Bugis ve Makasar krallıkları (Luwu, Gova)"
+  },
+  {
+   "id": "moluccas_a",
+   "sub": "South-Eastern Asia",
+   "y": [
+    0,
+    1599
+   ],
+   "box": [
+    125,
+    -9,
+    135,
+    3
+   ],
+   "en": "Moluccan chiefdoms (Ternate, Tidore, Banda)",
+   "tr": "Molukka reislikleri (Ternate, Tidore, Banda)"
+  },
+  {
+   "id": "moluccas_c",
+   "sub": "South-Eastern Asia",
+   "y": [
+    1600,
+    1899
+   ],
+   "box": [
+    125,
+    -9,
+    135,
+    3
+   ],
+   "en": "Spice Islands sultanates (Ternate, Tidore)",
+   "tr": "Baharat Adaları sultanlıkları (Ternate, Tidore)"
+  },
+  {
+   "id": "sunda",
+   "sub": "South-Eastern Asia",
+   "y": [
+    0,
+    1899
+   ],
+   "box": [
+    115,
+    -11,
+    127,
+    -8
+   ],
+   "en": "Lesser Sunda chiefdoms (Bali, Sumbawa, Timor)",
+   "tr": "Küçük Sunda reislikleri (Bali, Sumbava, Timor)"
+  },
+  {
+   "id": "sumatra_a",
+   "sub": "South-Eastern Asia",
+   "y": [
+    0,
+    1599
+   ],
+   "box": [
+    96,
+    -6,
+    107,
+    6
+   ],
+   "en": "Batak and Minangkabau chiefdoms",
+   "tr": "Batak ve Minangkabau reislikleri"
+  },
+  {
+   "id": "sumatra_c",
+   "sub": "South-Eastern Asia",
+   "y": [
+    1600,
+    1899
+   ],
+   "box": [
+    96,
+    -6,
+    107,
+    6
+   ],
+   "en": "Batak, Minangkabau and Malay sultanates of Sumatra",
+   "tr": "Batak, Minangkabau ve Sumatra Malay sultanlıkları"
+  },
+  {
+   "id": "muang",
+   "sub": "South-Eastern Asia",
+   "y": [
+    0,
+    1899
+   ],
+   "box": [
+    97,
+    9,
+    110,
+    23
+   ],
+   "en": "Tai principalities (muang) and highland Mon-Khmer peoples",
+   "tr": "Tai beylikleri (muang) ve yayla Mon-Khmer halkları"
+  },
+  {
+   "id": "mongol_a",
+   "sub": "*",
+   "y": [
+    0,
+    1205
+   ],
+   "box": [
+    88,
+    41,
+    125,
+    53
+   ],
+   "en": "Mongol, Kereit, Naiman and Tatar tribes",
+   "tr": "Moğol, Kereyit, Naymanlar ve Tatar boyları"
+  },
+  {
+   "id": "mongol_b",
+   "sub": "*",
+   "y": [
+    1206,
+    1599
+   ],
+   "box": [
+    88,
+    41,
+    125,
+    53
+   ],
+   "en": "Mongol homeland (Oirat and Eastern Mongol tribes)",
+   "tr": "Moğol yurdu (Oirat ve Doğu Moğol boyları)"
+  },
+  {
+   "id": "mongol_c",
+   "sub": "*",
+   "y": [
+    1600,
+    1899
+   ],
+   "box": [
+    88,
+    41,
+    125,
+    53
+   ],
+   "en": "Khalkha, Oirat and Dzungar Mongols",
+   "tr": "Halha, Oirat ve Cungar Moğolları"
+  },
+  {
+   "id": "tibet_a",
+   "sub": "*",
+   "y": [
+    0,
+    1599
+   ],
+   "box": [
+    78,
+    27,
+    103,
+    37
+   ],
+   "en": "Tibetan principalities (Tsang, U, Kham)",
+   "tr": "Tibet beylikleri (Tsang, Ü, Kham)"
+  },
+  {
+   "id": "tibet_c",
+   "sub": "*",
+   "y": [
+    1600,
+    1899
+   ],
+   "box": [
+    78,
+    27,
+    103,
+    37
+   ],
+   "en": "Tibetan and Qinghai Mongol lands (Kham, Amdo)",
+   "tr": "Tibet ve Çinghay Moğol toprakları (Kham, Amdo)"
+  },
+  {
+   "id": "taiwan_a",
+   "sub": "*",
+   "y": [
+    0,
+    1599
+   ],
+   "box": [
+    119.5,
+    21.5,
+    122.5,
+    25.5
+   ],
+   "en": "Formosan Austronesian chiefdoms (Siraya, Paiwan, Atayal)",
+   "tr": "Formosa Avustronezya reislikleri (Siraya, Paiwan, Atayal)"
+  },
+  {
+   "id": "taiwan_c",
+   "sub": "*",
+   "y": [
+    1600,
+    1899
+   ],
+   "box": [
+    119.5,
+    21.5,
+    122.5,
+    25.5
+   ],
+   "en": "Siraya, Paiwan and Atayal nations of Formosa",
+   "tr": "Formosa'nın Siraya, Paiwan ve Atayal ulusları"
+  },
+  {
+   "id": "png",
+   "sub": "Melanesia",
+   "y": [
+    0,
+    1899
+   ],
+   "box": [
+    140,
+    -12,
+    156,
+    0
+   ],
+   "en": "New Guinea clans and Austronesian coastal villages",
+   "tr": "Yeni Gine klanları ve Avustronezya kıyı köyleri"
+  },
+  {
+   "id": "solomon",
+   "sub": "Melanesia",
+   "y": [
+    0,
+    1899
+   ],
+   "box": [
+    155,
+    -12,
+    163,
+    -5
+   ],
+   "en": "Solomon Islands chiefdoms",
+   "tr": "Solomon Adaları reislikleri"
+  },
+  {
+   "id": "vanuatu",
+   "sub": "Melanesia",
+   "y": [
+    0,
+    1899
+   ],
+   "box": [
+    164,
+    -24,
+    171,
+    -13
+   ],
+   "en": "Kanak and ni-Vanuatu chiefdoms",
+   "tr": "Kanak ve ni-Vanuatu reislikleri"
+  },
+  {
+   "id": "fiji",
+   "sub": "Melanesia",
+   "y": [
+    0,
+    1899
+   ],
+   "box": [
+    176,
+    -20,
+    180,
+    -15
+   ],
+   "en": "Fijian chiefdoms (Bau, Rewa, Cakaudrove)",
+   "tr": "Fiji reislikleri (Bau, Rewa, Cakaudrove)"
+  },
+  {
+   "id": "nz_none",
+   "sub": "Australia and New Zealand",
+   "y": [
+    0,
+    1249
+   ],
+   "box": [
+    165,
+    -48,
+    179,
+    -33
+   ],
+   "en": "Aotearoa (not yet settled)",
+   "tr": "Aotearoa (henüz iskân edilmemiş)"
+  },
+  {
+   "id": "nz_a",
+   "sub": "Australia and New Zealand",
+   "y": [
+    1250,
+    1799
+   ],
+   "box": [
+    165,
+    -48,
+    179,
+    -33
+   ],
+   "en": "Maori iwi of Aotearoa",
+   "tr": "Aotearoa'nın Maori iwileri"
+  },
+  {
+   "id": "nz_c",
+   "sub": "Australia and New Zealand",
+   "y": [
+    1800,
+    1899
+   ],
+   "box": [
+    165,
+    -48,
+    179,
+    -33
+   ],
+   "en": "Maori iwi (Ngapuhi, Ngati Toa, Tainui)",
+   "tr": "Maori iwileri (Ngapuhi, Ngati Toa, Tainui)"
+  },
+  {
+   "id": "tasmania",
+   "sub": "Australia and New Zealand",
+   "y": [
+    0,
+    1899
+   ],
+   "box": [
+    144,
+    -44,
+    149,
+    -40
+   ],
+   "en": "Palawa (Tasmanian Aboriginal) nations",
+   "tr": "Palawa (Tazmanya Aborijin) ulusları"
+  },
+  {
+   "id": "aus_north",
+   "sub": "Australia and New Zealand",
+   "y": [
+    0,
+    1899
+   ],
+   "box": [
+    125,
+    -20,
+    145,
+    -9
+   ],
+   "en": "Yolngu, Torres Strait and Cape York nations",
+   "tr": "Yolngu, Torres Boğazı ve Cape York ulusları"
+  },
+  {
+   "id": "aus_se",
+   "sub": "Australia and New Zealand",
+   "y": [
+    0,
+    1899
+   ],
+   "box": [
+    140,
+    -39,
+    154,
+    -25
+   ],
+   "en": "Aboriginal nations of the south-east (Kulin, Yuin, Wiradjuri)",
+   "tr": "Güneydoğu Aborijin ulusları (Kulin, Yuin, Wiradjuri)"
+  },
+  {
+   "id": "aus_sw",
+   "sub": "Australia and New Zealand",
+   "y": [
+    0,
+    1899
+   ],
+   "box": [
+    112,
+    -36,
+    126,
+    -26
+   ],
+   "en": "Noongar nations of the south-west",
+   "tr": "Güneybatı'nın Noongar ulusları"
+  },
+  {
+   "id": "aus_desert",
+   "sub": "Australia and New Zealand",
+   "y": [
+    0,
+    1899
+   ],
+   "box": [
+    110,
+    -35,
+    155,
+    -9
+   ],
+   "en": "Western Desert and Central Australian nations (Pitjantjatjara, Arrernte, Martu)",
+   "tr": "Batı Çölü ve Orta Avustralya ulusları (Pitjantjatjara, Arrernte, Martu)"
+  },
+  {
+   "id": "sapmi",
+   "sub": "*",
+   "y": [
+    0,
+    1899
+   ],
+   "box": [
+    10,
+    64,
+    45,
+    72
+   ],
+   "en": "Sapmi (Sami lands)",
+   "tr": "Sápmi (Sami toprakları)"
+  },
+  {
+   "id": "baltic_a",
+   "sub": "*",
+   "y": [
+    0,
+    1299
+   ],
+   "box": [
+    20,
+    53,
+    30,
+    59
+   ],
+   "en": "Baltic tribes (Curonians, Semigallians, Latgalians)",
+   "tr": "Baltık boyları (Kuronlar, Semigalyalılar, Letgalyalılar)"
+  },
+  {
+   "id": "finnic_a",
+   "sub": "*",
+   "y": [
+    0,
+    1499
+   ],
+   "box": [
+    30,
+    58,
+    60,
+    68
+   ],
+   "en": "Finno-Ugric tribes (Karelians, Komi, Mari, Mordvins)",
+   "tr": "Fin-Ugor boyları (Karelyalılar, Komi, Mari, Mordvalar)"
+  },
+  {
+   "id": "finnic_c",
+   "sub": "*",
+   "y": [
+    1500,
+    1899
+   ],
+   "box": [
+    30,
+    58,
+    60,
+    68
+   ],
+   "en": "Komi, Mari and Udmurt lands",
+   "tr": "Komi, Mari ve Udmurt toprakları"
+  },
+  {
+   "id": "pacific_a",
+   "sub": "Pool",
+   "y": [
+    0,
+    1799
+   ],
+   "box": [
+    125,
+    -35,
+    190,
+    35
+   ],
+   "en": "Polynesian and Micronesian chiefdoms (Tonga, Tahiti, Hawai'i)",
+   "tr": "Polinezya ve Mikronezya reislikleri (Tonga, Tahiti, Hawai'i)"
+  },
+  {
+   "id": "pacific_a2",
+   "sub": "Pool",
+   "y": [
+    0,
+    1799
+   ],
+   "box": [
+    -180,
+    -35,
+    -120,
+    35
+   ],
+   "en": "Polynesian and Micronesian chiefdoms (Tonga, Tahiti, Hawai'i)",
+   "tr": "Polinezya ve Mikronezya reislikleri (Tonga, Tahiti, Hawai'i)"
+  },
+  {
+   "id": "pacific_c",
+   "sub": "Pool",
+   "y": [
+    1800,
+    1899
+   ],
+   "box": [
+    125,
+    -35,
+    190,
+    35
+   ],
+   "en": "Polynesian kingdoms (Hawai'i, Tahiti, Tonga)",
+   "tr": "Polinezya krallıkları (Hawai'i, Tahiti, Tonga)"
+  },
+  {
+   "id": "pacific_c2",
+   "sub": "Pool",
+   "y": [
+    1800,
+    1899
+   ],
+   "box": [
+    -180,
+    -35,
+    -120,
+    35
+   ],
+   "en": "Polynesian kingdoms (Hawai'i, Tahiti, Tonga)",
+   "tr": "Polinezya krallıkları (Hawai'i, Tahiti, Tonga)"
+  },
+  {
+   "id": "canary",
+   "sub": "Pool",
+   "y": [
+    0,
+    1495
+   ],
+   "box": [
+    -19,
+    27,
+    -13,
+    30
+   ],
+   "en": "Guanche menceyatos of the Canary Islands",
+   "tr": "Kanarya Adaları Guanche menseyatoları"
+  },
+  {
+   "id": "atlantic_empty",
+   "sub": "Pool",
+   "y": [
+    0,
+    1419
+   ],
+   "box": [
+    -35,
+    30,
+    -10,
+    42
+   ],
+   "en": "Uninhabited Madeira and Azores",
+   "tr": "Issız Madeira ve Azor Adaları"
+  },
+  {
+   "id": "indian_empty",
+   "sub": "Pool",
+   "y": [
+    0,
+    1499
+   ],
+   "box": [
+    45,
+    -25,
+    80,
+    10
+   ],
+   "en": "Uninhabited Mascarene and Seychelles islands",
+   "tr": "Issız Mascarene ve Seyşel Adaları"
+  },
+  {
+   "id": "caribbean_pool",
+   "sub": "Pool",
+   "y": [
+    0,
+    1499
+   ],
+   "box": [
+    -90,
+    9,
+    -58,
+    25
+   ],
+   "en": "Taíno chiefdoms (cacicazgos) of the Antilles",
+   "tr": "Antiller'in Taino reislikleri (kasikazgolar)"
+  },
+  {
+   "id": "arctic_empty",
+   "sub": "Pool",
+   "y": [
+    0,
+    1899
+   ],
+   "box": [
+    -80,
+    66,
+    40,
+    85
+   ],
+   "en": "Uninhabited Arctic islands",
+   "tr": "Issız Kuzey Kutbu adaları"
+  }
+ ],
+ "fallback": {
+  "Northern America": {
+   "en": "Indigenous nations of North America",
+   "tr": "Kuzey Amerika yerli ulusları"
+  },
+  "Central America": {
+   "en": "Indigenous nations of Mesoamerica and the Isthmus",
+   "tr": "Orta Amerika yerli ulusları"
+  },
+  "Caribbean": {
+   "en": "Unclaimed Caribbean islands",
+   "tr": "Sahipsiz Karayip adaları"
+  },
+  "South America": {
+   "en": "Indigenous nations of South America",
+   "tr": "Güney Amerika yerli ulusları"
+  },
+  "Northern Africa": {
+   "en": "Berber and Tuareg oasis chiefdoms",
+   "tr": "Berberi ve Tuareg vaha reislikleri"
+  },
+  "Western Africa": {
+   "en": "West African savanna and forest chiefdoms",
+   "tr": "Batı Afrika savan ve orman reislikleri"
+  },
+  "Middle Africa": {
+   "en": "Bantu and Twa chiefdoms of Central Africa",
+   "tr": "Orta Afrika Bantu ve Tva reislikleri"
+  },
+  "Eastern Africa": {
+   "en": "East African chiefdoms",
+   "tr": "Doğu Afrika reislikleri"
+  },
+  "Southern Africa": {
+   "en": "Khoikhoi, San and Bantu chiefdoms of southern Africa",
+   "tr": "Güney Afrika Khoykhoy, San ve Bantu reislikleri"
+  },
+  "Western Asia": {
+   "en": "Bedouin tribes of the Arabian and Syrian deserts",
+   "tr": "Arap ve Suriye çöllerinin Bedevî kabileleri"
+  },
+  "Central Asia": {
+   "en": "Nomad confederations of the Central Asian steppe",
+   "tr": "Orta Asya bozkırının göçebe konfederasyonları"
+  },
+  "Southern Asia": {
+   "en": "Hill and forest chiefdoms of South Asia",
+   "tr": "Güney Asya dağ ve orman reislikleri"
+  },
+  "South-Eastern Asia": {
+   "en": "Chiefdoms and hill polities of Southeast Asia",
+   "tr": "Güneydoğu Asya reislikleri ve dağ devletçikleri"
+  },
+  "Eastern Asia": {
+   "en": "Borderland tribes of East Asia",
+   "tr": "Doğu Asya sınır boyları"
+  },
+  "Northern Europe": {
+   "en": "Northern forest and coastal communities",
+   "tr": "Kuzey orman ve kıyı toplulukları"
+  },
+  "Southern Europe": {
+   "en": "Independent highland communities of Southern Europe",
+   "tr": "Güney Avrupa'nın bağımsız dağ toplulukları"
+  },
+  "Western Europe": {
+   "en": "Independent communities of Western Europe",
+   "tr": "Batı Avrupa'nın bağımsız toplulukları"
+  },
+  "Eastern Europe": {
+   "en": "Forest and steppe communities of Eastern Europe",
+   "tr": "Doğu Avrupa orman ve bozkır toplulukları"
+  },
+  "Australia and New Zealand": {
+   "en": "Aboriginal nations of Australia",
+   "tr": "Avustralya Aborijin ulusları"
+  },
+  "Melanesia": {
+   "en": "Melanesian island chiefdoms",
+   "tr": "Melanezya ada reislikleri"
+  },
+  "Polynesia": {
+   "en": "Polynesian island chiefdoms",
+   "tr": "Polinezya ada reislikleri"
+  },
+  "Micronesia": {
+   "en": "Micronesian island chiefdoms",
+   "tr": "Mikronezya ada reislikleri"
+  },
+  "Pool": {
+   "en": "Remote island communities",
+   "tr": "Uzak ada toplulukları"
+  }
+ }
+}

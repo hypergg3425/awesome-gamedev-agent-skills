@@ -68,6 +68,8 @@ static func render(spec: Dictionary, w: int, h: int) -> Image:
 	for op in spec.get("ops", []):
 		_op(r, frame, op)
 	r.set_clip(Rect2(0, 0, cw, ch))
+	if spec.get("shade", true):
+		_apply_cloth(r.img, frame)
 	var shape := str(spec.get("shape", "rect"))
 	var poly := PackedVector2Array()
 	for p in shape_poly(shape):
@@ -85,6 +87,32 @@ static func render(spec: Dictionary, w: int, h: int) -> Image:
 	if ss > 1:
 		canvas.resize(w, h, Image.INTERPOLATE_LANCZOS)
 	return canvas
+
+static var _cloth: Image = null
+
+## Subtle cloth shading (soft vertical folds, lit from the top-left, darker edges) as a cached low-res overlay stretched over the flag.
+static func cloth_overlay() -> Image:
+	if _cloth == null:
+		const W := 48
+		const H := 32
+		_cloth = Image.create_empty(W, H, false, Image.FORMAT_RGBA8)
+		for y in H:
+			for x in W:
+				var u := float(x) / float(W - 1)
+				var v := float(y) / float(H - 1)
+				var fold := 0.075 * sin(u * TAU * 1.5 + 0.5 + v * 0.8) * (0.35 + 0.65 * u)
+				var light := 0.07 * (0.5 - u) + 0.05 * (0.5 - v)
+				var edge := 1.0 - minf(minf(u, 1.0 - u) * 7.0, minf(v, 1.0 - v) * 9.0)
+				var t := fold + light - 0.09 * maxf(edge, 0.0)
+				_cloth.set_pixel(x, y, Color(1, 1, 1, t) if t > 0.0 else Color(0, 0, 0, -t))
+	return _cloth
+
+static func _apply_cloth(img: Image, frame: Rect2) -> void:
+	var fw := maxi(roundi(frame.size.x), 2)
+	var fh := maxi(roundi(frame.size.y), 2)
+	var ov := cloth_overlay().duplicate() as Image
+	ov.resize(fw, fh, Image.INTERPOLATE_BILINEAR)
+	img.blend_rect(ov, Rect2i(0, 0, fw, fh), Vector2i(roundi(frame.position.x), roundi(frame.position.y)))
 
 static func _pt(f: Rect2, u: float, v: float) -> Vector2:
 	return f.position + Vector2(u * f.size.x, v * f.size.y)

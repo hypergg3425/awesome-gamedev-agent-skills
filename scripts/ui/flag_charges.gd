@@ -20,6 +20,7 @@ static func names() -> Array:
 	for k in FlagChargeDefs.DEFS.keys():
 		if not str(k).ends_with("_body"):
 			out.append(k)
+	out.append_array(FlagChargeExt.DEFS.keys())
 	out.append_array(["lion", "leopard", "winged_lion", "griffin", "keys", "star5", "star6", "star7", "star8", "star12", "sun16", "wheel24", "wheel8", "kiku", "aoi", "chains", "crescent", "crescent_up", "rose", "disc", "firesteel", "ermine"])
 	return out
 
@@ -36,6 +37,8 @@ static func _layer(t: String, slot: String, w: float, polys: Array, closed: bool
 static func _build(name: String) -> Array:
 	if FlagChargeDefs.DEFS.has(name):
 		return _from_defs(FlagChargeDefs.DEFS[name])
+	if FlagChargeExt.DEFS.has(name):
+		return _from_defs(FlagChargeExt.DEFS[name])
 	if name.begins_with("star"):
 		var n := int(name.substr(4))
 		if n >= 4:

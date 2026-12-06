@@ -3301,7 +3301,7 @@
    },
    "color": "#8d5b9e",
    "flag": {
-    "ref": "gen_cross_865298"
+    "ref": "em_ship_4_865398"
    },
    "religion": "protestant",
    "gov": "republic",
@@ -3328,7 +3328,7 @@
    },
    "playable": true,
    "pop_mult": 8.0,
-   "flag_kind": "generic"
+   "flag_kind": "heraldic_approx"
   },
   "IRN": {
    "name": {
@@ -6386,7 +6386,7 @@
    },
    "color": "#8c2c2c",
    "flag": {
-    "ref": "gen_cross_902727"
+    "ref": "em_palm_0_912727"
    },
    "religion": "protestant",
    "gov": "republic",
@@ -6413,7 +6413,7 @@
    },
    "playable": true,
    "pop_mult": 8.0,
-   "flag_kind": "generic"
+   "flag_kind": "heraldic_approx"
   },
   "COL": {
    "name": {

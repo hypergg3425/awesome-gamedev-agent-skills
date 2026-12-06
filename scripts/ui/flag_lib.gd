@@ -33,7 +33,7 @@ static func resolve(flag: Dictionary, fallback: Color = Color.GRAY) -> Dictionar
 		return flag
 	elif flag.has("p"):
 		return from_legacy(flag, fallback)
-	return generic(fallback, "plain", "none")
+	return generic(fallback, "bordure", "sun16")   # never a blank rectangle (e.g. native/unflagged countries)
 
 static func kind_of(flag: Dictionary) -> String:
 	if flag.has("ref"):
@@ -125,7 +125,9 @@ static func texture(flag: Dictionary, fallback: Color, w: int, h: int) -> ImageT
 		return _tex[key]
 	if _tex.size() >= MAX_CACHE:
 		_tex.clear()
-	var t := ImageTexture.create_from_image(render_image(flag, fallback, w, h))
+	var img := render_image(flag, fallback, w, h)
+	img.generate_mipmaps()
+	var t := ImageTexture.create_from_image(img)
 	_tex[key] = t
 	return t
 
