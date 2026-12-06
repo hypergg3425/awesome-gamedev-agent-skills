@@ -397,7 +397,7 @@ Charges (`scripts/ui/flag_charges.gd`, `flag_charge_defs.gd`): crosses (cross, c
 
 ## Generic / steppe banners
 
-462 country entries use 280 generated emblem banners: `em_*` = conventional emblem tied to the polity (kind heraldic_approx, see `THEMED` in tools/flags/emblems.py for the reason per tag), `gn_*` = pool-chosen emblem (kind generic). Confidence: none claimed.
+462 country entries use 278 generated emblem banners: `em_*` = conventional emblem tied to the polity (kind heraldic_approx, see `THEMED` in tools/flags/emblems.py for the reason per tag), `gn_*` = pool-chosen emblem (kind generic). Confidence: none claimed.
 
 ## Per-country assignment
 
@@ -476,23 +476,23 @@ Charges (`scripts/ui/flag_charges.gd`, `flag_charge_defs.gd`): crosses (cross, c
 | age_of_revolutions | TKM | Turkmen Tribes (Tekke, Yomut, Ersari) | em_tugh_1_3fab61 |
 | age_of_revolutions | TMB | Pashalik of Timbuktu (Arma) and Tuareg | em_scimitar_4_60be2d |
 | age_of_revolutions | MYA | Maya City-States | em_snake_5_9e8f38 |
-| age_of_revolutions | PLN | Plains and Great Basin Peoples | em_bow_arrow_0_bfad2b |
-| age_of_revolutions | PAC | Pacific Coast Peoples | em_fish_5_2ebbad |
-| age_of_revolutions | ARC | Arctic and Subarctic Peoples | em_mountain_5_3a82a0 |
+| age_of_revolutions | PLN | Plains and Great Basin nations (Lakota, Comanche, Shoshone) | em_bow_arrow_0_bfad2b |
+| age_of_revolutions | PAC | Pacific coast nations (Tlingit, Coast Salish, Chumash) | em_fish_5_2ebbad |
+| age_of_revolutions | ARC | Inuit and Aleut nations | em_mountain_5_3a82a0 |
 | age_of_revolutions | ABO | Aboriginal Australian Nations | em_sun16_0_b78234 |
-| age_of_revolutions | PNG | Papuan and Melanesian Peoples | em_bird_5_3ead90 |
-| age_of_revolutions | MCR | Micronesian and Polynesian Chiefdoms | em_ship_1_43a795 |
+| age_of_revolutions | PNG | Papuan highland clans and Melanesian chiefdoms | em_bird_5_3ead90 |
+| age_of_revolutions | MCR | Hawaiian, Tahitian and Tongan chiefdoms | em_ship_1_43a795 |
 | age_of_revolutions | BOR | Bornean and Moluccan Coastal Chiefdoms | em_bird_1_41a95a |
-| age_of_revolutions | AIN | Ainu and Emishi Peoples of Ezo | em_spiral_1_3b73af |
-| age_of_revolutions | SHL | Hausa, Nupe and Savanna Peoples | em_horse_3_96b635 |
-| age_of_revolutions | GUL | Guinea Coast and Forest Peoples | em_tree_1_80b229 |
-| age_of_revolutions | CAF | Central African Forest and Savanna Peoples | em_tree_3_61993c |
-| age_of_revolutions | SSD | Nilotic and Great Lakes Peoples | em_bull_head_5_62b238 |
-| age_of_revolutions | SWH | Swahili Coast Towns and Eastern Bantu Peoples | em_ship_4_31b941 |
-| age_of_revolutions | SOMA | Somali and Afar Peoples (Horn of Africa) | gn_zulfiqar_2_699f36 |
-| age_of_revolutions | SAF | Southern African Peoples (Bantu, Khoikhoi and San) | em_bull_head_3_30ba5c |
-| age_of_revolutions | MAO | Early Maori Settlers of Aotearoa | em_spiral_2_39b292 |
-| age_of_revolutions | HIM | Himalayan Valleys (Nepal and Bhutan) | em_mountain_1_6eba31 |
+| age_of_revolutions | AIN | Ainu of Ezo (Hokkaido) | em_spiral_1_3b73af |
+| age_of_revolutions | SHL | Hausa states (Kano, Katsina, Gobir), Nupe and Borgu | em_horse_3_96b635 |
+| age_of_revolutions | GUL | Akan, Fante, Ga and Ewe states of the Guinea coast | em_tree_1_80b229 |
+| age_of_revolutions | CAF | Luba, Lunda, Kuba and Zande kingdoms | em_tree_3_61993c |
+| age_of_revolutions | SSD | Shilluk Kingdom and Dinka and Nuer pastoralists | em_bull_head_5_62b238 |
+| age_of_revolutions | SWH | Swahili city-states (Mombasa, Lamu, Zanzibar) and Nyamwezi chiefdoms | em_ship_4_31b941 |
+| age_of_revolutions | SOMA | Somali and Afar clans (Horn of Africa) | gn_zulfiqar_2_699f36 |
+| age_of_revolutions | SAF | Khoikhoi, San, Xhosa and Sotho-Tswana chiefdoms | em_bull_head_3_30ba5c |
+| age_of_revolutions | MAO | Maori iwi of Aotearoa | em_spiral_2_39b292 |
+| age_of_revolutions | HIM | Gorkha Kingdom and Himalayan valleys | em_mountain_1_6eba31 |
 | age_of_revolutions | SAH | Tuareg and Saharan Oasis Chiefdoms | em_scimitar_2_b37b37 |
 | austerlitz | FRA | French Empire (Napoleon I) | fr_tricolor |
 | austerlitz | ITA | Kingdom of Italy (Napoleon I, Viceroy Eugène) | ita_napoleon |
@@ -629,38 +629,38 @@ Charges (`scripts/ui/flag_charges.gd`, `flag_charge_defs.gd`): crosses (cross, c
 | early_modern | MSC | Muisca Confederation | em_ship_1_a29533 |
 | early_modern | SBR | Khanate of Sibir | gn_horse_4_2a8fac |
 | early_modern | MYA | Maya City-States (post-Mayapan) | em_snake_5_9e8f38 |
-| early_modern | MSO | Mississippian and Southeastern Chiefdoms | em_sun_cross_3_90ad3d |
-| early_modern | PUE | Ancestral Puebloan and Desert Farming Peoples | em_spiral_5_a87743 |
-| early_modern | PLN | Plains and Great Basin Peoples | em_bow_arrow_0_bfad2b |
-| early_modern | PAC | Pacific Coast Peoples | em_fish_5_2ebbad |
-| early_modern | WDL | Eastern Woodland Peoples (Algonquian and Iroquoian) | em_tree_5_4dbc2e |
-| early_modern | ARC | Arctic and Subarctic Peoples | em_mountain_5_3a82a0 |
-| early_modern | ISM | Isthmian and Central American Chiefdoms | em_bird_0_88a530 |
-| early_modern | TAI | Carib and Lucayan Peoples | em_spiral_0_41aa7b |
-| early_modern | AMZ | Amazonian and Orinoco Chiefdoms | em_tree_1_62b337 |
-| early_modern | TUP | Tupi-Guarani and Southern Cone Peoples | em_bird_5_45a650 |
-| early_modern | PTG | Mapuche and Patagonian Peoples | em_sun_cross_4_2c8dbf |
+| early_modern | MSO | Mississippian chiefdoms (Coosa, Apalachee, Calusa) | em_sun_cross_3_90ad3d |
+| early_modern | PUE | Pueblo villages (Hopi, Zuni, Rio Grande) and Piman farmers | em_spiral_5_a87743 |
+| early_modern | PLN | Plains and Great Basin nations (Caddoan, Siouan, Shoshone) | em_bow_arrow_0_bfad2b |
+| early_modern | PAC | Pacific coast nations (Tlingit, Coast Salish, Chumash) | em_fish_5_2ebbad |
+| early_modern | WDL | Haudenosaunee (Iroquois) Confederacy and Algonquian nations | em_tree_5_4dbc2e |
+| early_modern | ARC | Thule Inuit nations of the Arctic | em_mountain_5_3a82a0 |
+| early_modern | ISM | Isthmian chiefdoms (Chorotega, Nicoya, Cocle) | em_bird_0_88a530 |
+| early_modern | TAI | Taino chiefdoms (cacicazgos) of the Antilles | em_spiral_0_41aa7b |
+| early_modern | AMZ | Amazonian and Orinoco chiefdoms (Marajoara, Omagua) | em_tree_1_62b337 |
+| early_modern | TUP | Tupi-Guarani, Charrua and Querandi nations | em_bird_5_45a650 |
+| early_modern | PTG | Mapuche (Wallmapu) and Tehuelche nations | em_sun_cross_4_2c8dbf |
 | early_modern | ABO | Aboriginal Australian Nations | em_sun16_0_b78234 |
-| early_modern | PNG | Papuan and Melanesian Peoples | em_bird_5_3ead90 |
-| early_modern | MCR | Micronesian and Polynesian Chiefdoms | em_ship_1_43a795 |
+| early_modern | PNG | Papuan highland clans and Melanesian chiefdoms | em_bird_5_3ead90 |
+| early_modern | MCR | Polynesian and Micronesian chiefdoms (Tu'i Tonga, Pohnpei, Hawai'i) | em_ship_1_43a795 |
 | early_modern | BOR | Bornean and Moluccan Coastal Chiefdoms | em_bird_1_41a95a |
-| early_modern | PHI | Philippine Barangay Polities | em_ship_2_38b39a |
-| early_modern | FMS | Austronesian Peoples of Taiwan | em_snake_5_32b8b1 |
-| early_modern | AIN | Ainu and Emishi Peoples of Ezo | em_spiral_1_3b73af |
+| early_modern | PHI | Barangay polities (Tondo, Butuan, Cebu) | em_ship_2_38b39a |
+| early_modern | FMS | Formosan Austronesian nations (Siraya, Paiwan, Atayal) | em_snake_5_32b8b1 |
+| early_modern | AIN | Ainu of Ezo (Hokkaido) | em_spiral_1_3b73af |
 | early_modern | MDV | Sultanate of the Maldives | em_palm_4_42a6a9 |
-| early_modern | SHL | Hausa, Nupe and Savanna Peoples | em_horse_3_96b635 |
-| early_modern | GUL | Guinea Coast and Forest Peoples | em_tree_1_80b229 |
-| early_modern | CAF | Central African Forest and Savanna Peoples | em_tree_3_61993c |
-| early_modern | SSD | Nilotic and Great Lakes Peoples | em_bull_head_5_62b238 |
-| early_modern | SWH | Swahili Coast Towns and Eastern Bantu Peoples | em_ship_4_31b941 |
-| early_modern | XSAF | Southern African Peoples (Bantu, Khoikhoi and San) | em_bull_head_3_2da83a |
-| early_modern | MAO | Early Maori Settlers of Aotearoa | em_spiral_2_39b292 |
+| early_modern | SHL | Hausa city-states (Kano, Katsina) and Nupe | em_horse_3_96b635 |
+| early_modern | GUL | Akan (Bono) and Guinea coast chiefdoms | em_tree_1_80b229 |
+| early_modern | CAF | Kongo, Luba and Lunda chiefdoms (Congo basin) | em_tree_3_61993c |
+| early_modern | SSD | Dinka, Nuer and Luo pastoralists | em_bull_head_5_62b238 |
+| early_modern | SWH | Swahili city-states (Kilwa, Mombasa, Malindi) and Eastern Bantu chiefdoms | em_ship_4_31b941 |
+| early_modern | XSAF | Khoikhoi and San bands and Nguni chiefdoms | em_bull_head_3_2da83a |
+| early_modern | MAO | Maori iwi of Aotearoa | em_spiral_2_39b292 |
 | early_modern | GRN | Norse Greenland Settlements | em_ship_5_3d97ae |
-| early_modern | MDG | Peoples of Madagascar | em_bull_head_0_4fbc2e |
-| early_modern | SIB | Peoples of Siberia and the Far East | em_tree_1_3275b8 |
-| early_modern | HIM | Himalayan Valleys (Nepal and Bhutan) | em_mountain_1_6eba31 |
+| early_modern | MDG | Malagasy chiefdoms and Swahili trading posts | em_bull_head_0_4fbc2e |
+| early_modern | SIB | Sakha (Yakut), Evenki and Paleo-Siberian tribes | em_tree_1_3275b8 |
+| early_modern | HIM | Malla kingdoms of the Kathmandu valley and Himalayan valleys | em_mountain_1_6eba31 |
 | early_modern | SAH | Tuareg and Saharan Oasis Chiefdoms | em_scimitar_2_b37b37 |
-| early_modern | NJD | Bedouin Tribes of Arabia | gn_tower_0_aba240 |
+| early_modern | NJD | Najd tribes (Banu Tamim, Banu Kilab and Anazzah) | gn_crescent_0_aba240 |
 | early_modern | YUT | Tibetan Principalities (Rinpungpa and Phagmodrupa) | em_wheel8_1_ba308d |
 | fall_of_constantinople | OTT | Ottoman Sultanate | ott_crescent |
 | fall_of_constantinople | BYZ | Byzantine Empire | byz_palaiologos |
@@ -759,44 +759,44 @@ Charges (`scripts/ui/flag_charges.gd`, `flag_charge_defs.gd`): crosses (cross, c
 | fall_of_constantinople | INC | Inca State (Cusco) | em_sun16_2_bda52d |
 | fall_of_constantinople | CHI | Chimú Kingdom (Chimor) | em_fish_3_ac663f |
 | fall_of_constantinople | SMA | Samma Sultanate of Sindh | gn_scimitar_0_ab523a |
-| fall_of_constantinople | SAM | Sami and Northern Finnic Peoples | em_sun_cross_3_38b2ab |
+| fall_of_constantinople | SAM | Sapmi (Sami lands) | em_sun_cross_3_38b2ab |
 | fall_of_constantinople | MXT | Mixtec and Zapotec Kingdoms | em_spiral_0_b28239 |
 | fall_of_constantinople | MYA | Maya Cities (post-Mayapan Yucatan) | em_snake_5_9e8f38 |
-| fall_of_constantinople | MSO | Mississippian and Southeastern Chiefdoms | em_sun_cross_3_90ad3d |
-| fall_of_constantinople | PUE | Ancestral Puebloan and Desert Farming Peoples | em_spiral_5_a87743 |
-| fall_of_constantinople | PLN | Plains and Great Basin Peoples | em_bow_arrow_0_bfad2b |
-| fall_of_constantinople | PAC | Pacific Coast Peoples | em_fish_5_2ebbad |
-| fall_of_constantinople | WDL | Eastern Woodland Peoples (Algonquian and Iroquoian) | em_tree_5_4dbc2e |
-| fall_of_constantinople | ARC | Arctic and Subarctic Peoples | em_mountain_5_3a82a0 |
-| fall_of_constantinople | ISM | Isthmian and Central American Chiefdoms | em_bird_0_88a530 |
-| fall_of_constantinople | TAI | Taino Chiefdoms (cacicazgos) | em_spiral_0_41aa7b |
-| fall_of_constantinople | AND | Andean Kingdoms and Chiefdoms | em_mountain_0_aa5741 |
-| fall_of_constantinople | AMZ | Amazonian and Orinoco Chiefdoms | em_tree_1_62b337 |
-| fall_of_constantinople | TUP | Tupi-Guarani and Southern Cone Peoples | em_bird_5_45a650 |
-| fall_of_constantinople | PTG | Mapuche and Patagonian Peoples | em_sun_cross_4_2c8dbf |
+| fall_of_constantinople | MSO | Mississippian chiefdoms (Coosa, Apalachee, Calusa) | em_sun_cross_3_90ad3d |
+| fall_of_constantinople | PUE | Pueblo villages (Hopi, Zuni, Rio Grande) and Piman farmers | em_spiral_5_a87743 |
+| fall_of_constantinople | PLN | Plains and Great Basin nations (Caddoan, Siouan, Shoshone) | em_bow_arrow_0_bfad2b |
+| fall_of_constantinople | PAC | Pacific coast nations (Tlingit, Coast Salish, Chumash) | em_fish_5_2ebbad |
+| fall_of_constantinople | WDL | Haudenosaunee (Iroquois) Confederacy and Algonquian nations | em_tree_5_4dbc2e |
+| fall_of_constantinople | ARC | Thule Inuit nations of the Arctic | em_mountain_5_3a82a0 |
+| fall_of_constantinople | ISM | Isthmian chiefdoms (Chorotega, Nicoya, Cocle) | em_bird_0_88a530 |
+| fall_of_constantinople | TAI | Taino chiefdoms (cacicazgos) of the Antilles | em_spiral_0_41aa7b |
+| fall_of_constantinople | AND | Andean kingdoms (Chimu, Chachapoya, Colla) | em_mountain_0_aa5741 |
+| fall_of_constantinople | AMZ | Amazonian and Orinoco chiefdoms (Marajoara, Omagua) | em_tree_1_62b337 |
+| fall_of_constantinople | TUP | Tupi-Guarani, Charrua and Querandi nations | em_bird_5_45a650 |
+| fall_of_constantinople | PTG | Mapuche (Wallmapu) and Tehuelche nations | em_sun_cross_4_2c8dbf |
 | fall_of_constantinople | ABO | Aboriginal Australian Nations | em_sun16_0_b78234 |
-| fall_of_constantinople | PNG | Papuan and Melanesian Peoples | em_bird_5_3ead90 |
-| fall_of_constantinople | MCR | Micronesian and Polynesian Chiefdoms | em_ship_1_43a795 |
+| fall_of_constantinople | PNG | Papuan highland clans and Melanesian chiefdoms | em_bird_5_3ead90 |
+| fall_of_constantinople | MCR | Polynesian and Micronesian chiefdoms (Tu'i Tonga, Pohnpei, Hawai'i) | em_ship_1_43a795 |
 | fall_of_constantinople | BOR | Bornean and Moluccan Coastal Chiefdoms | em_bird_1_41a95a |
-| fall_of_constantinople | PHI | Philippine Barangay Polities | em_ship_2_38b39a |
-| fall_of_constantinople | FMS | Austronesian Peoples of Taiwan | em_snake_5_32b8b1 |
-| fall_of_constantinople | AIN | Ainu and Emishi Peoples of Ezo | em_spiral_1_3b73af |
+| fall_of_constantinople | PHI | Barangay polities (Tondo, Butuan, Cebu) | em_ship_2_38b39a |
+| fall_of_constantinople | FMS | Formosan Austronesian nations (Siraya, Paiwan, Atayal) | em_snake_5_32b8b1 |
+| fall_of_constantinople | AIN | Ainu of Ezo (Hokkaido) | em_spiral_1_3b73af |
 | fall_of_constantinople | MDV | Sultanate of the Maldives | em_palm_4_42a6a9 |
-| fall_of_constantinople | UNS | Uninhabited islands (placeholder) | gn_sun16_2_b03d3a |
-| fall_of_constantinople | SHL | Hausa, Nupe and Savanna Peoples | em_horse_3_96b635 |
-| fall_of_constantinople | GUL | Guinea Coast and Forest Peoples | em_tree_1_80b229 |
-| fall_of_constantinople | CAF | Central African Forest and Savanna Peoples | em_tree_3_61993c |
-| fall_of_constantinople | SSD | Nilotic and Great Lakes Peoples | em_bull_head_5_62b238 |
-| fall_of_constantinople | SWH | Swahili Coast Towns and Eastern Bantu Peoples | em_ship_4_31b941 |
-| fall_of_constantinople | SAF | Southern African Peoples (Bantu, Khoikhoi and San) | em_bull_head_3_30ba5c |
-| fall_of_constantinople | MAO | Early Maori Settlers of Aotearoa | em_spiral_2_39b292 |
+| fall_of_constantinople | UNS | Uninhabited islands | gn_tree_2_b03d3a |
+| fall_of_constantinople | SHL | Hausa city-states (Kano, Katsina) and Nupe | em_horse_3_96b635 |
+| fall_of_constantinople | GUL | Akan (Bono) and Guinea coast chiefdoms | em_tree_1_80b229 |
+| fall_of_constantinople | CAF | Kongo, Luba and Lunda chiefdoms (Congo basin) | em_tree_3_61993c |
+| fall_of_constantinople | SSD | Dinka, Nuer and Luo pastoralists | em_bull_head_5_62b238 |
+| fall_of_constantinople | SWH | Swahili city-states (Kilwa, Mombasa, Malindi) and Eastern Bantu chiefdoms | em_ship_4_31b941 |
+| fall_of_constantinople | SAF | Khoikhoi and San bands and Nguni chiefdoms | em_bull_head_3_30ba5c |
+| fall_of_constantinople | MAO | Maori iwi of Aotearoa | em_spiral_2_39b292 |
 | fall_of_constantinople | GRN | Norse Greenland Settlements | em_ship_5_3d97ae |
-| fall_of_constantinople | MDG | Peoples of Madagascar | em_bull_head_0_4fbc2e |
-| fall_of_constantinople | SIB | Peoples of Siberia and the Far East | em_tree_1_3275b8 |
-| fall_of_constantinople | HIM | Himalayan Valleys (Nepal and Bhutan) | em_mountain_1_6eba31 |
+| fall_of_constantinople | MDG | Malagasy chiefdoms and Swahili trading posts | em_bull_head_0_4fbc2e |
+| fall_of_constantinople | SIB | Sakha (Yakut), Evenki and Paleo-Siberian tribes | em_tree_1_3275b8 |
+| fall_of_constantinople | HIM | Malla kingdoms of the Kathmandu valley and Himalayan valleys | em_mountain_1_6eba31 |
 | fall_of_constantinople | SAH | Tuareg and Saharan Oasis Chiefdoms | em_scimitar_2_b37b37 |
-| fall_of_constantinople | NJD | Bedouin Tribes of Arabia | gn_tower_0_aba240 |
-| fall_of_constantinople | NIL | Nubian and Nilotic Peoples | em_bull_head_2_35b67e |
+| fall_of_constantinople | NJD | Najd tribes (Banu Tamim, Banu Kilab and Anazzah) | gn_crescent_0_aba240 |
+| fall_of_constantinople | NIL | Dotawo (late Makuria) and Nilotic pastoralists | em_bull_head_2_35b67e |
 | fall_of_constantinople | PNN | Malay Peninsula and Sumatran Coastal Polities | em_ship_1_30b3bb |
 | hundred_years_war | ENG | Kingdom of England | eng_royal3 |
 | hundred_years_war | SCO | Kingdom of Scotland | sco_royal |
@@ -887,43 +887,43 @@ Charges (`scripts/ui/flag_charges.gd`, `flag_charge_defs.gd`): crosses (cross, c
 | hundred_years_war | CHI | Chimú Kingdom (Chimor) | em_fish_3_ac663f |
 | hundred_years_war | MXT | Mixtec and Zapotec Kingdoms | em_spiral_0_b28239 |
 | hundred_years_war | MYA | League of Mayapan and Maya Cities | em_snake_5_9e8f38 |
-| hundred_years_war | MSO | Mississippian and Southeastern Chiefdoms | em_sun_cross_3_90ad3d |
-| hundred_years_war | PUE | Ancestral Puebloan and Desert Farming Peoples | em_spiral_5_a87743 |
-| hundred_years_war | PLN | Plains and Great Basin Peoples | em_bow_arrow_0_bfad2b |
-| hundred_years_war | PAC | Pacific Coast Peoples | em_fish_5_2ebbad |
-| hundred_years_war | WDL | Eastern Woodland Peoples (Algonquian and Iroquoian) | em_tree_5_4dbc2e |
-| hundred_years_war | ARC | Arctic and Subarctic Peoples | em_mountain_5_3a82a0 |
-| hundred_years_war | ISM | Isthmian and Central American Chiefdoms | em_bird_0_88a530 |
-| hundred_years_war | TAI | Taino Chiefdoms (cacicazgos) | em_spiral_0_41aa7b |
-| hundred_years_war | AND | Andean Kingdoms and Chiefdoms | em_mountain_0_aa5741 |
-| hundred_years_war | AMZ | Amazonian and Orinoco Chiefdoms | em_tree_1_62b337 |
-| hundred_years_war | TUP | Tupi-Guarani and Southern Cone Peoples | em_bird_5_45a650 |
-| hundred_years_war | PTG | Mapuche and Patagonian Peoples | em_sun_cross_4_2c8dbf |
+| hundred_years_war | MSO | Late Mississippian chiefdoms (Moundville, Etowah, Cahokia remnants) | em_sun_cross_3_90ad3d |
+| hundred_years_war | PUE | Pueblo villages (Hopi, Zuni, Rio Grande) and Piman farmers | em_spiral_5_a87743 |
+| hundred_years_war | PLN | Plains and Great Basin nations (Caddoan, Siouan, Shoshone) | em_bow_arrow_0_bfad2b |
+| hundred_years_war | PAC | Pacific coast nations (Tlingit, Coast Salish, Chumash) | em_fish_5_2ebbad |
+| hundred_years_war | WDL | Iroquoian and Algonquian nations of the Eastern Woodlands | em_tree_5_4dbc2e |
+| hundred_years_war | ARC | Thule Inuit nations of the Arctic | em_mountain_5_3a82a0 |
+| hundred_years_war | ISM | Isthmian chiefdoms (Chorotega, Nicoya, Cocle) | em_bird_0_88a530 |
+| hundred_years_war | TAI | Taino chiefdoms (cacicazgos) of the Antilles | em_spiral_0_41aa7b |
+| hundred_years_war | AND | Andean kingdoms (Chimu, Chachapoya, Colla) | em_mountain_0_aa5741 |
+| hundred_years_war | AMZ | Amazonian and Orinoco chiefdoms (Marajoara, Omagua) | em_tree_1_62b337 |
+| hundred_years_war | TUP | Tupi-Guarani, Charrua and Querandi nations | em_bird_5_45a650 |
+| hundred_years_war | PTG | Mapuche (Wallmapu) and Tehuelche nations | em_sun_cross_4_2c8dbf |
 | hundred_years_war | ABO | Aboriginal Australian Nations | em_sun16_0_b78234 |
-| hundred_years_war | PNG | Papuan and Melanesian Peoples | em_bird_5_3ead90 |
-| hundred_years_war | MCR | Micronesian and Polynesian Chiefdoms | em_ship_1_43a795 |
+| hundred_years_war | PNG | Papuan highland clans and Melanesian chiefdoms | em_bird_5_3ead90 |
+| hundred_years_war | MCR | Polynesian and Micronesian chiefdoms (Tu'i Tonga, Pohnpei, Hawai'i) | em_ship_1_43a795 |
 | hundred_years_war | BOR | Bornean and Moluccan Coastal Chiefdoms | em_bird_1_41a95a |
-| hundred_years_war | PHI | Philippine Barangay Polities | em_ship_2_38b39a |
-| hundred_years_war | FMS | Austronesian Peoples of Taiwan | em_snake_5_32b8b1 |
-| hundred_years_war | AIN | Ainu and Emishi Peoples of Ezo | em_spiral_1_3b73af |
+| hundred_years_war | PHI | Barangay polities (Tondo, Butuan, Cebu) | em_ship_2_38b39a |
+| hundred_years_war | FMS | Formosan Austronesian nations (Siraya, Paiwan, Atayal) | em_snake_5_32b8b1 |
+| hundred_years_war | AIN | Ainu of Ezo (Hokkaido) | em_spiral_1_3b73af |
 | hundred_years_war | MDV | Kingdom of the Maldives | em_palm_4_42a6a9 |
-| hundred_years_war | UNS | Uninhabited islands (placeholder) | gn_sun16_2_b03d3a |
-| hundred_years_war | SHL | Hausa, Nupe and Savanna Peoples | em_horse_3_96b635 |
-| hundred_years_war | GUL | Guinea Coast and Forest Peoples | em_tree_1_80b229 |
-| hundred_years_war | CAF | Central African Forest and Savanna Peoples | em_tree_3_61993c |
-| hundred_years_war | SSD | Nilotic and Great Lakes Peoples | em_bull_head_5_62b238 |
-| hundred_years_war | SWH | Swahili Coast Towns and Eastern Bantu Peoples | em_ship_4_31b941 |
-| hundred_years_war | SAF | Southern African Peoples (Bantu, Khoikhoi and San) | em_bull_head_3_30ba5c |
-| hundred_years_war | MAO | Early Maori Settlers of Aotearoa | em_spiral_2_39b292 |
+| hundred_years_war | UNS | Uninhabited islands | gn_tree_2_b03d3a |
+| hundred_years_war | SHL | Hausa city-states (Kano, Katsina) and Nupe | em_horse_3_96b635 |
+| hundred_years_war | GUL | Akan (Bono) and Guinea coast chiefdoms | em_tree_1_80b229 |
+| hundred_years_war | CAF | Kongo, Luba and Lunda chiefdoms (Congo basin) | em_tree_3_61993c |
+| hundred_years_war | SSD | Dinka, Nuer and Luo pastoralists | em_bull_head_5_62b238 |
+| hundred_years_war | SWH | Swahili city-states (Kilwa, Mombasa, Malindi) and Eastern Bantu chiefdoms | em_ship_4_31b941 |
+| hundred_years_war | SAF | Khoikhoi and San bands and Nguni chiefdoms | em_bull_head_3_30ba5c |
+| hundred_years_war | MAO | Maori iwi of Aotearoa | em_spiral_2_39b292 |
 | hundred_years_war | GRN | Norse Greenland Settlements | em_ship_5_3d97ae |
-| hundred_years_war | MDG | Peoples of Madagascar | em_bull_head_0_4fbc2e |
-| hundred_years_war | SIB | Peoples of Siberia and the Far East | em_tree_1_3275b8 |
-| hundred_years_war | HIM | Himalayan Valleys (Nepal and Bhutan) | em_mountain_1_6eba31 |
+| hundred_years_war | MDG | Malagasy chiefdoms and Swahili trading posts | em_bull_head_0_4fbc2e |
+| hundred_years_war | SIB | Sakha (Yakut), Evenki and Paleo-Siberian tribes | em_tree_1_3275b8 |
+| hundred_years_war | HIM | Malla kingdoms of the Kathmandu valley and Himalayan valleys | em_mountain_1_6eba31 |
 | hundred_years_war | SAH | Tuareg and Saharan Oasis Chiefdoms | em_scimitar_2_b37b37 |
-| hundred_years_war | NJD | Bedouin Tribes of Arabia | gn_tower_0_aba240 |
-| hundred_years_war | NIL | Nubian and Nilotic Peoples | em_bull_head_2_35b67e |
+| hundred_years_war | NJD | Najd tribes (Banu Tamim, Banu Kilab and Anazzah) | gn_crescent_0_aba240 |
+| hundred_years_war | NIL | Dotawo (late Makuria) and Nilotic pastoralists | em_bull_head_2_35b67e |
 | hundred_years_war | PNN | Malay Peninsula and Sumatran Coastal Polities | em_ship_1_30b3bb |
-| hundred_years_war | SAM | Sami and Northern Finnic Peoples | em_sun_cross_3_38b2ab |
+| hundred_years_war | SAM | Sapmi (Sami lands) | em_sun_cross_3_38b2ab |
 | hundred_years_war | ALBL | Albanian Lords (Angevin Durrës and the highland clans) | anj_ancient |
 | industrial_era | GBR | United Kingdom of Great Britain and Ireland | uk_union_1801 |
 | industrial_era | FRA | French Republic (National Defence) | fr_tricolor |
@@ -1004,14 +1004,14 @@ Charges (`scripts/ui/flag_charges.gd`, `flag_charge_defs.gd`): crosses (cross, c
 | industrial_era | BRU | Sultanate of Brunei (reduced) | em_crescent_up_5_37ad9e |
 | industrial_era | SRW | Raj of Sarawak (Brooke) | sarawak_brooke |
 | industrial_era | FJI | Fijian Chiefdoms (Cakobau) | em_ship_2_32b99e |
-| industrial_era | PNG | Papuan and Melanesian Peoples | em_bird_5_3ead90 |
-| industrial_era | SHL | Hausa, Nupe and Savanna Peoples | em_horse_3_96b635 |
-| industrial_era | GUL | Guinea Coast and Forest Peoples | em_tree_1_80b229 |
-| industrial_era | CAF | Central African Forest and Savanna Peoples | em_tree_3_61993c |
-| industrial_era | SWH | Swahili Coast Towns and Eastern Bantu Peoples | em_ship_4_31b941 |
-| industrial_era | SOMA | Somali and Afar Peoples (Horn of Africa) | gn_zulfiqar_2_699f36 |
-| industrial_era | SAF | Southern African Peoples (Bantu, Khoikhoi and San) | em_bull_head_3_30ba5c |
-| industrial_era | HIM | Himalayan Valleys (Nepal and Bhutan) | em_mountain_1_6eba31 |
+| industrial_era | PNG | Papuan highland clans and Melanesian chiefdoms | em_bird_5_3ead90 |
+| industrial_era | SHL | Hausa states (Kano, Katsina, Gobir), Nupe and Borgu | em_horse_3_96b635 |
+| industrial_era | GUL | Akan, Fante, Ga and Ewe states of the Guinea coast | em_tree_1_80b229 |
+| industrial_era | CAF | Luba, Lunda, Kuba and Zande kingdoms | em_tree_3_61993c |
+| industrial_era | SWH | Swahili city-states (Mombasa, Lamu, Zanzibar) and Nyamwezi chiefdoms | em_ship_4_31b941 |
+| industrial_era | SOMA | Somali and Afar clans (Horn of Africa) | gn_zulfiqar_2_699f36 |
+| industrial_era | SAF | Xhosa, Sotho-Tswana and Swazi chiefdoms | em_bull_head_3_30ba5c |
+| industrial_era | HIM | Kingdom of Nepal and Druk Yul (Bhutan) | em_mountain_1_6eba31 |
 | industrial_era | SAH | Tuareg and Saharan Oasis Chiefdoms | em_scimitar_2_b37b37 |
 | july_crisis_1914 | GBR | British Empire | uk_1914 |
 | july_crisis_1914 | FRA | French Republic | fr_tricolor |
@@ -1132,23 +1132,23 @@ Charges (`scripts/ui/flag_charges.gd`, `flag_charge_defs.gd`): crosses (cross, c
 | medieval_europe | DUK | Principality of Duklja | em_cross_0_ad4337 |
 | medieval_europe | OBO | Obotrite Realm (pagan reaction) | mek_bull |
 | medieval_europe | LUT | Lutician Confederation | em_horse_4_9bb233 |
-| medieval_europe | PMR | Pomeranian Tribes | pom_griffin |
+| medieval_europe | PMR | Pomeranian Slavs (Wolin and Szczecin) | pom_griffin |
 | medieval_europe | PRS | Old Prussian and Yotvingian Tribes | em_sun16_2_64ae36 |
-| medieval_europe | LTT | Lithuanian Tribes | em_sun16_5_60a941 |
+| medieval_europe | LTT | Lithuanian lands (Aukstaitija and Samogitia) | em_sun16_5_60a941 |
 | medieval_europe | LIV | Latgalian, Curonian and Estonian Tribes | em_tree_2_37b43b |
-| medieval_europe | FNN | Finnish and Karelian Tribes | em_tree_1_36b4a7 |
+| medieval_europe | FNN | Tavastian, Finnish and Karelian lands | em_tree_1_36b4a7 |
 | medieval_europe | VLK | Vlach Knezates and Pecheneg Remnants | em_cross_pattee_1_a98941 |
 | medieval_europe | CUM | Cuman-Kipchak Confederation | em_tugh_4_ab9e3a |
 | medieval_europe | ALA | Kingdom of Alania | em_cross_pattee_1_693ab1 |
 | medieval_europe | VBG | Volga Bulgaria | em_horse_4_3ead65 |
-| medieval_europe | URL | Ugrian and Samoyed Tribes | em_bird_0_4498a6 |
-| medieval_europe | SIB | Peoples of Siberia and the Far East | em_tree_1_3275b8 |
+| medieval_europe | URL | Khanty, Mansi and Samoyed tribes | em_bird_0_4498a6 |
+| medieval_europe | SIB | Samoyed, Evenki and Paleo-Siberian tribes | em_tree_1_3275b8 |
 | medieval_europe | SDA | Judicates of Sardinia | em_tree_5_ad583e |
 | medieval_europe | DEN2 | Taifa of Denia and the Balearics | gn_zulfiqar_1_b931af |
 | medieval_europe | SUL | Sulayhid Emirate of Yemen | gn_scimitar_2_ba317a |
 | medieval_europe | QAR | Qarmatian Emirate of al-Ahsa | gn_sun16_1_a7446f |
 | medieval_europe | OMA | Ibadi Imamate of Oman | oman_red |
-| medieval_europe | NJD | Bedouin Tribes of Najd | gn_scimitar_0_aba240 |
+| medieval_europe | NJD | Najd tribes (Banu Kilab, Banu Uqayl and Banu Tamim) | gn_crescent_0_aba240 |
 | medieval_europe | HAM | Hammadid Emirate | gn_star8_2_aa5441 |
 | medieval_europe | MAG | Zenata Emirates (Maghrawa of Fez and Tlemcen) | gn_zulfiqar_4_90ac3e |
 | medieval_europe | KHT | Khattabid Emirate of Fezzan | em_crescent_0_b99632 |
@@ -1178,7 +1178,7 @@ Charges (`scripts/ui/flag_charges.gd`, `flag_charge_defs.gd`): crosses (cross, c
 | medieval_europe | WCH | Western Chalukya Empire | gn_lotus_3_ba9931 |
 | medieval_europe | CHL | Chola Empire | em_leopard_5_ae413d |
 | medieval_europe | ASM | Kingdoms of the Brahmaputra Valley | em_elephant_4_53ab3f |
-| medieval_europe | NPL | Himalayan Valleys (Nepal and Bhutan) | em_mountain_2_5eb139 |
+| medieval_europe | NPL | Himalayan principalities (Khasa, Newar, Tibetan border lords) | em_mountain_2_5eb139 |
 | medieval_europe | PGN | Pagan Kingdom | em_wheel8_0_af873c |
 | medieval_europe | KHM | Khmer Empire (Angkor) | em_tower_1_b3373c |
 | medieval_europe | VIE | Đại Việt (Lý dynasty) | em_dragon_1_5f9b3b |
@@ -1190,36 +1190,36 @@ Charges (`scripts/ui/flag_charges.gd`, `flag_charge_defs.gd`): crosses (cross, c
 | medieval_europe | TLT | Toltec Realm (Tollan) | em_snake_0_a96142 |
 | medieval_europe | MXT | Mixtec and Zapotec Kingdoms | em_spiral_0_b28239 |
 | medieval_europe | MYA | Maya City-States (Chichen Itza and the highlands) | em_snake_5_9e8f38 |
-| medieval_europe | MSO | Mississippian Chiefdoms (Cahokia and neighbours) | em_sun_cross_3_90ad3d |
-| medieval_europe | PUE | Ancestral Puebloan and Desert Farming Peoples | em_spiral_5_a87743 |
-| medieval_europe | PLN | Plains and Great Basin Peoples | em_bow_arrow_0_bfad2b |
-| medieval_europe | PAC | Pacific Coast Peoples | em_fish_5_2ebbad |
-| medieval_europe | WDL | Eastern Woodland Peoples (Algonquian and Iroquoian) | em_tree_5_4dbc2e |
-| medieval_europe | ARC | Arctic and Subarctic Peoples (Thule Inuit and others) | em_mountain_5_3a82a0 |
-| medieval_europe | ISM | Isthmian and Central American Chiefdoms | em_bird_0_88a530 |
+| medieval_europe | MSO | Mississippian chiefdoms (Cahokia and neighbours) | em_sun_cross_3_90ad3d |
+| medieval_europe | PUE | Ancestral Puebloans and Hohokam (Chaco decline, Mesa Verde) | em_spiral_5_a87743 |
+| medieval_europe | PLN | Plains Village and Fremont farmers (Caddoan, Siouan) | em_bow_arrow_0_bfad2b |
+| medieval_europe | PAC | Pacific coast nations (Tlingit, Coast Salish, Chumash) | em_fish_5_2ebbad |
+| medieval_europe | WDL | Iroquoian and Algonquian nations of the Eastern Woodlands | em_tree_5_4dbc2e |
+| medieval_europe | ARC | Thule Inuit and Dorset remnants | em_mountain_5_3a82a0 |
+| medieval_europe | ISM | Isthmian chiefdoms (Chorotega, Nicoya, Cocle) | em_bird_0_88a530 |
 | medieval_europe | TAI | Taino Chiefdoms (cacicazgos) | em_spiral_0_41aa7b |
-| medieval_europe | AND | Andean Kingdoms and Chiefdoms (Chimú and the post-Tiwanaku lands) | em_mountain_0_aa5741 |
-| medieval_europe | AMZ | Amazonian and Orinoco Chiefdoms | em_tree_1_62b337 |
-| medieval_europe | TUP | Tupi-Guarani and Southern Cone Peoples | em_bird_5_45a650 |
-| medieval_europe | PTG | Mapuche and Patagonian Peoples | em_sun_cross_4_2c8dbf |
+| medieval_europe | AND | Chimu and post-Tiwanaku Andean chiefdoms | em_mountain_0_aa5741 |
+| medieval_europe | AMZ | Amazonian and Orinoco chiefdoms (Marajoara, Omagua) | em_tree_1_62b337 |
+| medieval_europe | TUP | Tupi-Guarani, Charrua and Querandi nations | em_bird_5_45a650 |
+| medieval_europe | PTG | Mapuche (Wallmapu) and Tehuelche nations | em_sun_cross_4_2c8dbf |
 | medieval_europe | ABO | Aboriginal Australian Nations | em_sun16_0_ba7731 |
-| medieval_europe | PNG | Papuan and Melanesian Peoples | em_bird_5_3ead90 |
-| medieval_europe | MCR | Micronesian and Polynesian Chiefdoms | em_ship_1_43a795 |
+| medieval_europe | PNG | Papuan highland clans and Melanesian chiefdoms | em_bird_5_3ead90 |
+| medieval_europe | MCR | Polynesian and Micronesian chiefdoms (Tonga, Samoa, Pohnpei) | em_ship_1_43a795 |
 | medieval_europe | BOR | Bornean and Moluccan Coastal Chiefdoms | em_bird_1_41a95a |
-| medieval_europe | PHI | Philippine Barangay Polities (Tondo, Butuan, Cebu) | em_ship_2_38b39a |
-| medieval_europe | FMS | Austronesian Peoples of Taiwan | em_snake_5_32b8b1 |
+| medieval_europe | PHI | Barangay polities (Tondo, Butuan, Cebu) | em_ship_2_38b39a |
+| medieval_europe | FMS | Formosan Austronesian nations (Siraya, Paiwan, Atayal) | em_snake_5_32b8b1 |
 | medieval_europe | RYU | Okinawan Gusuku Chiefs | em_ship_5_2d94bd |
-| medieval_europe | AIN | Ainu and Emishi Peoples of Ezo | em_spiral_1_3b73af |
+| medieval_europe | AIN | Emishi and Ainu of Ezo | em_spiral_1_3b73af |
 | medieval_europe | MDV | Buddhist Kingdom of the Maldives | em_palm_4_42a6a9 |
-| medieval_europe | UNS | Uninhabited islands (placeholder) | gn_sun16_2_b03d3a |
-| medieval_europe | SHL | Hausa, Nupe and Savanna Peoples | em_horse_3_96b635 |
-| medieval_europe | GUL | Guinea Coast and Forest Peoples | em_tree_1_80b229 |
-| medieval_europe | CAF | Central African Forest and Savanna Peoples | em_tree_3_61993c |
-| medieval_europe | SSD | Nilotic Peoples of the Upper Nile | em_bull_head_5_62b238 |
-| medieval_europe | SWH | Swahili Coast Towns and Eastern Bantu Peoples | em_ship_4_31b941 |
-| medieval_europe | SOMA | Somali and Afar Peoples (Horn of Africa) | gn_zulfiqar_2_699f36 |
-| medieval_europe | SAF | Southern African Peoples (Bantu, Khoikhoi and San) | em_bull_head_3_30ba5c |
-| medieval_europe | MDG | Peoples of Madagascar | em_bull_head_0_4fbc2e |
+| medieval_europe | UNS | Uninhabited islands | gn_tree_2_b03d3a |
+| medieval_europe | SHL | Hausa city-states and Nupe chiefdoms | em_horse_3_96b635 |
+| medieval_europe | GUL | Akan and Guinea forest chiefdoms | em_tree_1_80b229 |
+| medieval_europe | CAF | Bantu and Twa chiefdoms of the Congo basin | em_tree_3_61993c |
+| medieval_europe | SSD | Dinka, Nuer and Shilluk pastoralists (Upper Nile) | em_bull_head_5_62b238 |
+| medieval_europe | SWH | Swahili coast towns (Kilwa, Mombasa) and Eastern Bantu chiefdoms | em_ship_4_31b941 |
+| medieval_europe | SOMA | Somali and Afar clans (Horn of Africa) | gn_zulfiqar_2_699f36 |
+| medieval_europe | SAF | Khoikhoi, San and early Bantu farmers of southern Africa | em_bull_head_3_30ba5c |
+| medieval_europe | MDG | Early Malagasy chiefdoms | em_bull_head_0_4fbc2e |
 | modern_world | GBR | United Kingdom | uk_union_1801 |
 | modern_world | IRL | Ireland | irl |
 | modern_world | FRA | France | fr_tricolor |
@@ -1597,3 +1597,7 @@ Charges (`scripts/ui/flag_charges.gd`, `flag_charge_defs.gd`): crosses (cross, c
 | world_conquest | COL | Republic of Colombia | col_tricolor |
 | world_conquest | VNZ | Republic of Venezuela | ven |
 | world_conquest | GER | German Empire | ger_1867 |
+
+## Provenance summary (workstream R)
+* historical = attested national/state flag; heraldic_approx = conventional arms/banner, not a single attested flag; generic = generated heraldic emblem on a bordure (never a plain rectangle). Static audit (`tools/audit_flags.py`, `tests/t_flag_audit.gd`): 1194 country entries, 503 flat/placeholder before, 0 after.
+* Licence: all emblems are original vector paths in code (CC0-style, project licence); no third-party SVGs are copied.
