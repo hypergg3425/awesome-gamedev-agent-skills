@@ -1,5 +1,10 @@
 # Version 2.0 changelog (work completed so far — see VERSION_2_AUDIT.md §4 for what is NOT done)
 
+## Fog of war and army tokens (workstream O)
+* New `VisionSystem` and Settings toggle "Fog of war" (default on): distant foreign armies, fleets, battles and sieges are hidden; see docs/FOG_OF_WAR.md.
+* Army / fleet markers redrawn as heraldic banner shields with swords / ship icon, count badge, gold / green / red rims and zoom-dependent dots.
+* Diplomacy panel shows foreign strength as an approximate range unless allied / vassal.
+
 ## Added
 * Interactive 12-step tutorial (EN/TR), skippable, replayable from Settings and the pause menu; `tutorial_done` is now a real setting.
 * AI personalities `naval_trade` and `coalition_builder` (now 9 total, as documented) with distinct behaviour.

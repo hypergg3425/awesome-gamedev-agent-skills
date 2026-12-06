@@ -24,6 +24,10 @@ func attach(v: MapView, geom: MapGeometry) -> void:
 		pts.append(Vector2((Defs.provinces[pid]["label"] as Array)[0], (Defs.provinces[pid]["label"] as Array)[1]))
 	v.set_label_points(pts)
 
+## Fog of war applies when the setting is on and the viewer is a live human player (not an observer / AI-only run).
+func fog_on() -> bool:
+	return Game.has_state() and VisionSystem.fog_active(Game.state, Game.active_player, bool(Settings.get_value("fog_of_war")))
+
 func color_of(cid: String, fallback: Color = Color(0.4, 0.4, 0.4)) -> Color:
 	return MapModes.country_color(Game.state, cid, fallback)
 
@@ -34,7 +38,7 @@ func refresh() -> void:
 	var s: Dictionary = Game.state
 	var me: String = Game.active_player
 	owners.clear()
-	ctx = MapModes.context(s, me, mode)
+	ctx = MapModes.context(s, me, mode, fog_on())
 	for i in Defs.province_ids.size():
 		var pid: String = Defs.province_ids[i]
 		owners.append(s["provinces"][pid]["owner"])
@@ -122,37 +126,19 @@ func _update_overlay(s: Dictionary) -> void:
 	ov.show_country_labels = true
 	ov.show_province_labels = bool(Settings.get_value("map_labels"))
 	ov.data["country_labels"] = _country_labels(s) if bool(Settings.get_value("map_labels")) else []
-	# army markers: one per (province, owner)
+	# army markers: one token per (province, owner); foreign ones only where the fog of war lets the player see
 	var markers: Array = []
 	var sieges: Array = []
+	var fog := fog_on()
 	if bool(Settings.get_value("army_markers")):
-		var groups := {}
-		for aid in s["armies"]:
-			var a: Dictionary = s["armies"][aid]
-			if a["loc"] == "":
-				continue
-			var k: String = a["loc"] + "|" + a["owner"] + ("|n" if a.get("naval", false) else "")
-			if not groups.has(k):
-				groups[k] = {"pid": a["loc"], "owner": a["owner"], "n": 0.0, "naval": a.get("naval", false), "sel": false}
-			groups[k]["n"] += UnitUtil.army_size(a)
-			if aid == Game.selected_army:
-				groups[k]["sel"] = true
-		for k in groups:
-			var g: Dictionary = groups[k]
-			var i: int = Defs.province_index[g["pid"]]
-			var pos: Vector2 = view.prov_center[i]
-			if g["naval"]:
-				pos += Vector2(0, 7.0 / maxf(view.zoom, 0.3))
-			elif g["owner"] != s["provinces"][g["pid"]]["owner"]:
-				pos += Vector2(0, -5.0 / maxf(view.zoom, 0.3))
-			markers.append({"pos": pos, "text": str(int(round(g["n"]))), "color": color_of(g["owner"]), "selected": g["sel"], "naval": g["naval"]})
+		markers = MapMarkers.army_tokens(s, me, Game.selected_army, view.prov_center, fog)
 	for pid in Defs.province_ids:
 		var sg: Variant = s["provinces"][pid].get("siege")
-		if sg != null:
+		if sg != null and not (fog and not VisionSystem.is_visible(s, me, pid)):
 			sieges.append({"pos": view.prov_center[Defs.province_index[pid]], "progress": clampf(float(sg["progress"]), 0.0, 1.0)})
 	ov.data["markers"] = markers
 	ov.data["cities"] = MapMarkers.cities(s, view.prov_center)
-	ov.data["battles"] = MapMarkers.battles(s, view.prov_center)
+	ov.data["battles"] = MapMarkers.battles(s, view.prov_center, me if fog else "")
 	ov.data["supply"] = MapMarkers.supply_lines(s, me, view.prov_center) if mode in ["supply", "military"] else []
 	ov.data["trade"] = MapMarkers.trade_routes(s, view.prov_center) if mode == "trade" else []
 	ov.data["mode"] = mode

@@ -84,6 +84,7 @@ func _build() -> void:
 	disp.add_child(tsl)
 	var game := _section("SET_GAMEPLAY")
 	_toggle(game, "confirm_actions", "SET_CONFIRM")
+	_toggle(game, "fog_of_war", "SET_FOG")
 	_toggle(game, "autosave", "SET_AUTOSAVE")
 	game.add_child(UI.button(Loc.t("TUT_REPLAY"), func() -> void: Settings.set_value("tutorial_done", false), "", "info"))
 	var perf := _section("SET_PERFORMANCE")

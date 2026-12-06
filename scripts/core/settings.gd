@@ -17,6 +17,7 @@ const DEFAULTS := {
 	"graphics_quality": 1,
 	"fps_cap": 60,
 	"army_markers": true,
+	"fog_of_war": true,
 	"ads_enabled": true,
 	"autosave": true,
 	"difficulty": "normal",

@@ -1,0 +1,114 @@
+class_name ArmyTokenPainter
+extends RefCounted
+## Screen-space drawing of army / fleet tokens (see MapMarkers.army_tokens): a heater-shield banner in the owner's colour
+## with crossed swords (land) or a ship (fleet) and the strength as a small badge. The rim tells whose it is: gold for
+## the player's own, green for allies, red for enemies, dark for the rest; the selected token glows. At far zoom tokens
+## collapse to small dots, and every size follows MapZoom.marker_scale so they never swallow the map.
+
+const INK := Color(0.07, 0.05, 0.04, 0.95)
+const GOLD := Color(0.96, 0.8, 0.28)
+const ALLY := Color(0.45, 0.85, 0.5)
+const FOE := Color(0.88, 0.2, 0.16)
+const DOT_ZOOM := 0.6          # below: dots
+const BADGE_ZOOM := 0.9        # below: no count badge
+const W := 15.0                # base shield width / height (px at marker scale 1)
+const H := 19.0
+
+static func rim_color(t: Dictionary) -> Color:
+	if t.get("own", false):
+		return GOLD
+	if t.get("hostile", false):
+		return FOE
+	if t.get("shared", false):
+		return ALLY
+	return INK
+
+## Draws every token inside the viewport; the selected one last so it is never covered. Returns the number drawn.
+static func draw_tokens(ci: CanvasItem, view: MapView, font: Font, tokens: Array) -> int:
+	var vr := Rect2(Vector2.ZERO, view.size).grow(24.0)
+	var z := view.zoom
+	var sc := MapZoom.marker_scale(z)
+	var drawn := 0
+	var sel: Array = []
+	for t in tokens:
+		var sp := _screen_pos(view, t, sc, z)
+		if not vr.has_point(sp):
+			continue
+		if t.get("sel", false):
+			sel.append([t, sp])
+			continue
+		_token(ci, font, t, sp, sc, z)
+		drawn += 1
+	for e in sel:
+		_token(ci, font, e[0], e[1], sc, z)
+		drawn += 1
+	return drawn
+
+## Anchor of a token: the province point, fanned out sideways when several tokens share the province.
+static func _screen_pos(view: MapView, t: Dictionary, sc: float, z: float) -> Vector2:
+	var step := (4.0 if z < DOT_ZOOM else (W - 3.0) * sc)
+	var fan := (float(t.get("slot", 0)) - float(int(t.get("slots", 1)) - 1) * 0.5) * step
+	return view.world_to_screen(t["pos"]) + Vector2(fan, -3.0 * sc)
+
+static func _token(ci: CanvasItem, font: Font, t: Dictionary, sp: Vector2, sc: float, z: float) -> void:
+	var col: Color = t["color"]
+	var rim := rim_color(t)
+	var sel: bool = t.get("sel", false)
+	if z < DOT_ZOOM:
+		var r := 4.5 * sc
+		if sel:
+			ci.draw_circle(sp, r + 4.0, Color(GOLD, 0.35))
+		ci.draw_circle(sp, r + 1.8, rim if rim != INK else Color(0, 0, 0, 0.9))
+		ci.draw_circle(sp, r, col)
+		return
+	var w := W * sc
+	var h := H * sc
+	var pts := shield_points(sp, w, h)
+	if sel:
+		ci.draw_circle(sp + Vector2(0, h * 0.05), h * 0.95, Color(GOLD, 0.3))
+	ci.draw_colored_polygon(shield_points(sp + Vector2(0, 1.2), w + 3.0, h + 3.0), Color(0, 0, 0, 0.35))   # soft drop shadow
+	ci.draw_colored_polygon(pts, col)
+	# darker pennant band along the top edge
+	ci.draw_colored_polygon(PackedVector2Array([pts[0], pts[1], pts[1] + Vector2(0, h * 0.2), pts[0] + Vector2(0, h * 0.2)]), col.darkened(0.3))
+	var closed := pts.duplicate()
+	closed.append(pts[0])
+	ci.draw_polyline(closed, rim, (3.0 if sel else 2.2) if rim != INK else 1.6, true)
+	var ink := Color.BLACK if col.get_luminance() > 0.55 else Color.WHITE
+	var c := sp + Vector2(0, h * 0.06)
+	if t.get("naval", false):
+		_ship_icon(ci, c, sc, ink)
+	else:
+		_swords_icon(ci, c, sc, ink)
+	if z >= BADGE_ZOOM:
+		_badge(ci, font, sp + Vector2(w * 0.5, h * 0.5 - 1.0 * sc), sc, int(round(float(t["n"]))), rim)
+
+## Heater shield: flat top, straight sides, pointed bottom, centred on `c`.
+static func shield_points(c: Vector2, w: float, h: float) -> PackedVector2Array:
+	var hw := w * 0.5
+	var hh := h * 0.5
+	return PackedVector2Array([c + Vector2(-hw, -hh), c + Vector2(hw, -hh), c + Vector2(hw, hh * 0.15), c + Vector2(hw * 0.62, hh * 0.62),
+		c + Vector2(0, hh), c + Vector2(-hw * 0.62, hh * 0.62), c + Vector2(-hw, hh * 0.15)])
+
+static func _swords_icon(ci: CanvasItem, c: Vector2, sc: float, ink: Color) -> void:
+	var r := 4.6 * sc
+	ci.draw_line(c + Vector2(-r, -r), c + Vector2(r, r), ink, 1.8)
+	ci.draw_line(c + Vector2(r, -r), c + Vector2(-r, r), ink, 1.8)
+	# crossguards
+	ci.draw_line(c + Vector2(-r, -r * 0.2), c + Vector2(-r * 0.2, -r), ink, 1.4)
+	ci.draw_line(c + Vector2(r, -r * 0.2), c + Vector2(r * 0.2, -r), ink, 1.4)
+
+static func _ship_icon(ci: CanvasItem, c: Vector2, sc: float, ink: Color) -> void:
+	var u := 4.2 * sc
+	ci.draw_colored_polygon(PackedVector2Array([c + Vector2(-u * 1.2, u * 0.3), c + Vector2(u * 1.2, u * 0.3), c + Vector2(u * 0.7, u * 1.0), c + Vector2(-u * 0.7, u * 1.0)]), ink)
+	ci.draw_line(c + Vector2(0, u * 0.3), c + Vector2(0, -u * 1.1), ink, 1.4)
+	ci.draw_colored_polygon(PackedVector2Array([c + Vector2(0.8, -u * 1.0), c + Vector2(u * 1.1, u * 0.0), c + Vector2(0.8, u * 0.0)]), ink)
+
+static func badge_text(n: int) -> String:
+	return "%.1fk" % (float(n) / 1000.0) if n >= 10000 else str(n)
+
+static func _badge(ci: CanvasItem, font: Font, p: Vector2, sc: float, n: int, rim: Color) -> void:
+	var txt := badge_text(n)
+	var r := (6.2 + 1.2 * float(maxi(txt.length() - 2, 0))) * sc
+	ci.draw_circle(p, r + 1.0, rim if rim != INK else Color(0.95, 0.92, 0.85, 0.9))
+	ci.draw_circle(p, r, Color(0.1, 0.08, 0.06, 0.96))
+	ci.draw_string(font, p + Vector2(-r - 4.0, 3.6 * sc), txt, HORIZONTAL_ALIGNMENT_CENTER, (r + 4.0) * 2.0, int(clampf(10.0 * sc, 9.0, 14.0)), Color(1, 0.97, 0.88))

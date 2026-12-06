@@ -48,7 +48,7 @@ func _ready() -> void:
 		toast("%s: %s" % [Loc.t("MENU_ACHIEVEMENTS"), Loc.t("ACH_" + aid.to_upper())], "prestige", 4.5))
 	Loc.language_changed.connect(func(_l: String) -> void: _rebuild_static())
 	Settings.changed.connect(func(k: String) -> void:
-		if k in ["map_labels", "army_markers", "colorblind"]:
+		if k in ["map_labels", "army_markers", "colorblind", "fog_of_war"]:
 			_queue_refresh()
 		elif k == "text_scale":
 			theme = UI.rebuild_theme()
@@ -607,6 +607,8 @@ func _after_turn(res: Dictionary) -> void:
 	var me := Game.active_player
 	fx.turn_banner(GS.date_string(Game.state))
 	for r in res.get("battles", []):
+		if not FogUI.battle_visible(Game.state, r):
+			continue
 		var att_side: bool = me in r["attackers"]["owners"]
 		fx.battle(str(r["pid"]), (r["winner"] == "attacker") == att_side)
 	var notes := Game.notes_this_turn(me)

@@ -3063,6 +3063,14 @@
 "en": "Saltire",
 "tr": "Çapraz haç"
 },
+"FOG_APPROX": {
+"en": "about {lo}-{hi}",
+"tr": "yaklaşık {lo}-{hi}"
+},
+"FOG_NO_REPORTS": {
+"en": "Out of sight: no reliable reports of troops here.",
+"tr": "Görüş dışı: buradaki birlikler hakkında güvenilir haber yok."
+},
 "GAME_OVER": {
 "en": "The campaign is over.",
 "tr": "Kampanya sona erdi."
@@ -5378,6 +5386,10 @@
 "SET_DISPLAY": {
 "en": "Display & accessibility",
 "tr": "Görüntü ve erişilebilirlik"
+},
+"SET_FOG": {
+"en": "Fog of war (hide distant armies)",
+"tr": "Savaş sisi (uzak orduları gizle)"
 },
 "SET_GAMEPLAY": {
 "en": "Gameplay",

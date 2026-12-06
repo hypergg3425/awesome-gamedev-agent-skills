@@ -70,7 +70,7 @@ func track_armies(s: Dictionary) -> void:
 		var a: Dictionary = s["armies"][aid]
 		var loc: String = a["loc"]
 		seen[aid] = true
-		if _army_locs.has(aid) and _army_locs[aid] != loc and loc != "" and _army_locs[aid] != "":
+		if _army_locs.has(aid) and _army_locs[aid] != loc and loc != "" and _army_locs[aid] != "" and FogUI.army_visible(s, a):
 			var col := Util.color_from(s["countries"][a["owner"]].get("color", "#888"))
 			_add("march", 0.7, _prov_pos(_army_locs[aid]), _prov_pos(loc), col)
 		_army_locs[aid] = loc

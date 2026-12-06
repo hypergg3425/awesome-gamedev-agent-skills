@@ -73,7 +73,7 @@ func build(kind: String) -> void:
 	v.add_child(UI.progress(float(p["unrest"]), 100.0, UI.BAD if float(p["unrest"]) > 50.0 else UI.GOLD, "%s %d" % [Loc.t("P_UNREST"), int(p["unrest"])]))
 	if p.get("siege") != null:
 		v.add_child(UI.progress(float(p["siege"]["progress"]), 1.0, UI.BAD, Loc.t("P_SIEGE")))
-	var present := GS.armies_at(s, pid)
+	var present := FogUI.armies_at(s, pid)
 	if not present.is_empty():
 		v.add_child(UI.label(Loc.t("CTX_ARMIES"), "Eyebrow"))
 		for aid in present:

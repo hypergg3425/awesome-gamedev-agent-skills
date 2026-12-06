@@ -89,24 +89,6 @@ func _draw() -> void:
 		var sp: Vector2 = view.world_to_screen(s["pos"])
 		if vr.grow(10).has_point(sp):
 			draw_arc(sp, 14.0, 0, TAU * float(s.get("progress", 0.5)), 24, Color(0.95, 0.35, 0.2), 3.0)
-	# army markers (screen-space shields)
-	var mf := font
-	for m in data.get("markers", []):
-		var sp: Vector2 = view.world_to_screen(m["pos"])
-		if not vr.grow(20).has_point(sp):
-			continue
-		var col: Color = m["color"]
-		var sz := 11.0 + (3.0 if m.get("selected", false) else 0.0)
-		var rect := Rect2(sp - Vector2(sz * 1.3, sz * 0.8), Vector2(sz * 2.6, sz * 1.6))
-		draw_rect(rect.grow(2), Color(0.05, 0.04, 0.03, 0.95), true)
-		draw_rect(rect, col, true)
-		if m.get("naval", false):
-			draw_line(rect.position + Vector2(4, rect.size.y - 4), rect.position + Vector2(rect.size.x - 4, rect.size.y - 4), Color(1, 1, 1, 0.8), 2.0)
-		if m.get("selected", false):
-			draw_rect(rect.grow(4), Color(1, 0.9, 0.3), false, 2.0)
-		var txt := str(m["text"])
-		var fs := 12
-		var tw := _tw(txt, fs)
-		var lum := col.get_luminance()
-		draw_string(mf, sp + Vector2(-tw * 0.5, 4.5), txt, HORIZONTAL_ALIGNMENT_LEFT, -1, fs, Color.BLACK if lum > 0.55 else Color.WHITE)
+	# army / fleet tokens (banner shields)
+	ArmyTokenPainter.draw_tokens(self, view, font, data.get("markers", []))
 	last_draw_usec = Time.get_ticks_usec() - t0
