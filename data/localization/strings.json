@@ -5427,6 +5427,22 @@
 "en": "Fog of war (hide distant armies)",
 "tr": "Savaş sisi (uzak orduları gizle)"
 },
+"SET_FPS": {
+"en": "Frame rate",
+"tr": "Kare hızı"
+},
+"SET_FPS_30": {
+"en": "30 fps (saves battery)",
+"tr": "30 kare/sn (pil tasarrufu)"
+},
+"SET_FPS_60": {
+"en": "60 fps",
+"tr": "60 kare/sn"
+},
+"SET_FPS_AUTO": {
+"en": "Auto",
+"tr": "Otomatik"
+},
 "SET_GAMEPLAY": {
 "en": "Gameplay",
 "tr": "Oynanış"
@@ -5443,6 +5459,26 @@
 "en": "Language",
 "tr": "Dil"
 },
+"SET_MAP_DETAIL": {
+"en": "Map detail (new games)",
+"tr": "Harita ayrıntısı (yeni oyunlar)"
+},
+"SET_MAP_DETAIL_AUTO": {
+"en": "Auto",
+"tr": "Otomatik"
+},
+"SET_MAP_DETAIL_CLASSIC": {
+"en": "Classic (410 provinces)",
+"tr": "Klasik (410 eyalet)"
+},
+"SET_MAP_DETAIL_EXTENDED": {
+"en": "Extended (1452 provinces)",
+"tr": "Genişletilmiş (1452 eyalet)"
+},
+"SET_MAP_DETAIL_HINT": {
+"en": "Applies to new campaigns only; saved games keep their map. Classic turns resolve faster.",
+"tr": "Yalnızca yeni kampanyalar için geçerlidir; kayıtlı oyunlar kendi haritasını korur. Klasik harita turları daha hızlı işler."
+},
 "SET_MAP_LABELS": {
 "en": "Show map labels",
 "tr": "Harita etiketlerini göster"
@@ -5458,6 +5494,30 @@
 "SET_PERFORMANCE": {
 "en": "Performance",
 "tr": "Performans"
+},
+"SET_PERF_AUTO": {
+"en": "Auto (recommended)",
+"tr": "Otomatik (önerilen)"
+},
+"SET_PERF_BALANCED": {
+"en": "Balanced: lighter shading",
+"tr": "Dengeli: hafif gölgelendirme"
+},
+"SET_PERF_HIGH": {
+"en": "High: all map effects",
+"tr": "Yüksek: tüm harita efektleri"
+},
+"SET_PERF_HINT": {
+"en": "Lower profiles reduce map shading, water effects and particles to save battery and avoid stutter on older phones.",
+"tr": "Düşük profiller, eski telefonlarda pil tasarrufu için ve takılmayı önlemek amacıyla harita gölgelendirmesini, su efektlerini ve parçacıkları azaltır."
+},
+"SET_PERF_LOW": {
+"en": "Low: flat map, 30 fps",
+"tr": "Düşük: sade harita, 30 kare/sn"
+},
+"SET_PERF_TIER": {
+"en": "Performance profile",
+"tr": "Performans profili"
 },
 "SET_PRIVACY": {
 "en": "Privacy & advertising",
