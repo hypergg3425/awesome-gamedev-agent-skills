@@ -49,7 +49,7 @@ func build() -> void:
 	sp.size_flags_horizontal = Control.SIZE_EXPAND_FILL
 	sp.mouse_filter = Control.MOUSE_FILTER_IGNORE
 	box.add_child(sp)
-	box.add_child(_chip("gold", "gold", "TIP_GOLD", "economy", Color("f0cf6a"), tb))
+	box.add_child(_gold_chip(tb))
 	box.add_child(_chip("manpower", "manpower", "TIP_MANPOWER", "military", Color("f4ecd6"), tb))
 	var food := _chip("food", "food", "TIP_FOOD", "economy", Color("b7d98a"), tb)
 	box.add_child(food)
@@ -164,6 +164,69 @@ func _chip(id: String, icon_id: String, tip_key: String, sheet_id: String, tint:
 	_chips[id] = b
 	return b
 
+## Treasury chip: coin + balance, and under it a smaller net-per-turn line with an up/down arrow (green / red).
+## Tapping it opens the finance breakdown (economy sheet).
+func _gold_chip(tb: float) -> Button:
+	var b := Button.new()
+	b.theme_type_variation = "Chip"
+	b.focus_mode = Control.FOCUS_NONE
+	b.tooltip_text = Loc.t("TIP_GOLD")
+	var hb := HBoxContainer.new()
+	hb.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	hb.add_theme_constant_override("separation", 6)
+	hb.set_anchors_preset(Control.PRESET_FULL_RECT)
+	hb.offset_left = 10
+	hb.offset_right = -10
+	hb.alignment = BoxContainer.ALIGNMENT_CENTER
+	hb.add_child(UI.icon_rect("gold", clampf(tb * 0.46, 22.0, 30.0), Color("f0cf6a")))
+	var vb := VBoxContainer.new()
+	vb.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	vb.add_theme_constant_override("separation", -3)
+	vb.alignment = BoxContainer.ALIGNMENT_CENTER
+	var bal := UI.label("0", "Num")
+	bal.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	bal.add_theme_color_override("font_color", Color("f0cf6a"))
+	vb.add_child(bal)
+	var nh := HBoxContainer.new()
+	nh.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	nh.add_theme_constant_override("separation", 2)
+	var arrow := UI.icon_rect("chevron_up", 14.0, UI.GOOD)
+	arrow.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	nh.add_child(arrow)
+	var net := UI.label("", "Tiny")
+	net.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	nh.add_child(net)
+	vb.add_child(nh)
+	hb.add_child(vb)
+	b.add_child(hb)
+	b.pressed.connect(func() -> void:
+		Audio.sfx("ui_click")
+		sheet_requested.emit("economy"))
+	refs["gold"] = b
+	refs["gold_bal"] = bal
+	refs["gold_net"] = net
+	refs["gold_arrow"] = arrow
+	refs["gold_inner"] = hb
+	_chips["gold"] = b
+	b.custom_minimum_size = Vector2(120, tb)
+	return b
+
+func _set_gold(g: float, net: float) -> void:
+	var up := net >= 0.0
+	var tint := UI.GOOD if up else UI.BAD
+	var bal: Label = refs["gold_bal"]
+	bal.text = UI.fmt(g)
+	bal.add_theme_color_override("font_color", Color("f0cf6a") if g >= 0.0 else UI.BAD)
+	var nl: Label = refs["gold_net"]
+	nl.text = Loc.tf("HUD_NET_PER_TURN", {"v": UI.signed(net)})
+	nl.add_theme_color_override("font_color", tint)
+	var arrow: TextureRect = refs["gold_arrow"]
+	arrow.texture = UI.icon("chevron_up" if up else "chevron_down")
+	arrow.modulate = tint
+	var b: Button = refs["gold"]
+	var inner: Control = refs["gold_inner"]
+	b.custom_minimum_size = Vector2(inner.get_combined_minimum_size().x + 22.0, touch_size())
+
 func toggle_detail() -> void:
 	detail.visible = not detail.visible
 	_more.icon = UI.icon("chevron_up" if detail.visible else "chevron_down")
@@ -183,7 +246,7 @@ func update_from(s: Dictionary, c: Dictionary, pending_events: int) -> void:
 	refs["turn"].text = Loc.tf("UI_TURN_N", {"n": int(s["turn"]) + 1})
 	var net := float(b.get("net", 0.0))
 	var g := float(c["gold"])
-	_set_chip("gold", "%s %s" % [UI.fmt(g), UI.signed(net)], Color("f0cf6a") if g >= 0.0 and net >= 0.0 else UI.BAD)
+	_set_gold(g, net)
 	_set_chip("manpower", "%s/%s" % [UI.fmt(float(c["manpower"])), UI.fmt(float(c["manpower_max"]))])
 	var fb := float(b.get("food_balance", 0.0))
 	_set_chip("food", "%s %s" % [UI.fmt(float(c["stock"]["food"])), UI.signed(fb)], UI.GOOD if fb >= 0.0 else UI.BAD)

@@ -5,13 +5,15 @@ var state: Dictionary
 var mapview: MapView
 var cmap: CampaignMap
 var info: VBoxContainer
-var list: VBoxContainer
+var list: CountryList
+var search: LineEdit
 var chosen := ""
 var difficulty := "normal"
 var hotseat: Array = []
 var def: Dictionary
 var start_btn: Button
 var hot_label: Label
+const RECOMMENDED_COUNT := 4
 
 func _ready() -> void:
 	Layout.install(get_window())
@@ -41,6 +43,7 @@ func _ready() -> void:
 	choose(def_player)
 	await get_tree().process_frame
 	mapview.fit_world()
+	list.ensure_visible(chosen)
 
 func _build_ui() -> void:
 	var ui := Control.new()
@@ -56,9 +59,12 @@ func _build_ui() -> void:
 	bar.theme_type_variation = "Hud"
 	var bh := HBoxContainer.new()
 	bar.add_child(bh)
-	bh.add_child(UI.icon_button("back", func() -> void: Nav.go(get_tree(), "scenarios"), Loc.t("UI_BACK"), 52.0))
-	var ttl := UI.label("%s – %s" % [Loc.tx(def["name"]), Loc.t("CS_TITLE")], "Heading")
+	var compact := Layout.compact(get_viewport_rect().size)
+	bh.add_child(UI.icon_button("back", func() -> void: Nav.go(get_tree(), "scenarios"), Loc.t("UI_BACK"), 48.0 if compact else 52.0))
+	var ttl := UI.label("%s – %s" % [Loc.tx(def["name"]), Loc.t("CS_TITLE")], "Sub" if compact else "Heading")
 	ttl.clip_text = true
+	ttl.text_overrun_behavior = TextServer.OVERRUN_TRIM_ELLIPSIS
+	ttl.vertical_alignment = VERTICAL_ALIGNMENT_CENTER
 	ttl.size_flags_horizontal = Control.SIZE_EXPAND_FILL
 	bh.add_child(ttl)
 	v.add_child(bar)
@@ -69,10 +75,23 @@ func _build_ui() -> void:
 	var left := PanelContainer.new()
 	left.theme_type_variation = "Sheet"
 	var vw := get_viewport_rect().size.x
-	left.custom_minimum_size = Vector2(clampf(vw * 0.25, 210.0, 340.0), 0)
-	list = VBoxContainer.new()
-	list.add_theme_constant_override("separation", 4)
-	left.add_child(UI.scroll(list))
+	left.custom_minimum_size = Vector2(clampf(vw * 0.28, 230.0, 360.0), 0)
+	var lv := VBoxContainer.new()
+	lv.add_theme_constant_override("separation", 6)
+	left.add_child(lv)
+	search = LineEdit.new()
+	search.placeholder_text = Loc.t("CS_SEARCH")
+	search.clear_button_enabled = true
+	search.custom_minimum_size = Vector2(0, maxf(Layout.touch_min(get_window()), 44.0))
+	search.text_changed.connect(func(t: String) -> void: list.set_filter(t))
+	lv.add_child(search)
+	list = CountryList.new()
+	list.row_h = maxf(Layout.touch_min(get_window()), 58.0)
+	list.size_flags_vertical = Control.SIZE_EXPAND_FILL
+	list.picked.connect(func(cid: String) -> void:
+		choose(cid)
+		mapview.focus_province(state["countries"][cid]["capital"], 2.2))
+	lv.add_child(list)
 	h.add_child(left)
 	var sp := Control.new()
 	sp.size_flags_horizontal = Control.SIZE_EXPAND_FILL
@@ -114,36 +133,32 @@ func _build_ui() -> void:
 	start_btn.custom_minimum_size = Vector2(0, 56)
 	rv.add_child(start_btn)
 	h.add_child(right)
-	# list of playable countries sorted by size
+	_fill_list()
+
+## Playable nations ordered by power; the default player and the strongest few are flagged "recommended" (forgiving starts).
+func _fill_list() -> void:
 	var arr: Array = []
 	for cid in state["countries"]:
 		var c: Dictionary = state["countries"][cid]
 		if c.get("playable", false) and c["alive"]:
 			arr.append([-DiplomacySystem.power_score(state, cid), cid])
 	arr.sort()
+	var def_player := str(def.get("default_player", ""))
+	var entries: Array = []
+	var rank := 0
 	for it in arr:
+		rank += 1
 		var cid: String = it[1]
 		var c: Dictionary = state["countries"][cid]
-		var b := Button.new()
-		b.theme_type_variation = "Tab"
-		b.focus_mode = Control.FOCUS_NONE
-		b.custom_minimum_size = Vector2(0, 52)
-		var hb := HBoxContainer.new()
-		hb.mouse_filter = Control.MOUSE_FILTER_IGNORE
-		hb.set_anchors_preset(Control.PRESET_FULL_RECT)
-		hb.offset_left = 8
-		hb.add_child(FlagView.make(c["flag"], Util.color_from(c["color"]), Vector2(44, 29)))
-		var nl := UI.label(GS.country_name(state, cid), "Value", -1, true)
-		nl.mouse_filter = Control.MOUSE_FILTER_IGNORE
-		nl.clip_text = true
-		nl.size_flags_horizontal = Control.SIZE_EXPAND_FILL
-		hb.add_child(nl)
-		b.add_child(hb)
-		b.pressed.connect(func() -> void:
-			Audio.sfx("ui_click")
-			choose(cid)
-			mapview.focus_province(c["capital"], 2.2))
-		list.add_child(b)
+		var nm := GS.country_name(state, cid)
+		var gov := Defs.gov_name(c["gov"])
+		entries.append({"id": cid, "name": nm, "flag": c["flag"], "color": Util.color_from(c["color"]),
+			"sub": Loc.tf("CS_GOV_RANK", {"gov": gov, "rank": Loc.tf("CS_RANK_N", {"n": rank})}),
+			"fold": CountryList.fold(nm + " " + str(c.get("short", {}).get("en", "") if c.get("short", {}) is Dictionary else "") + " " + cid),
+			"recommended": rank <= RECOMMENDED_COUNT or cid == def_player})
+	list.setup(entries)
+	list.selected = chosen
+	list.ensure_visible(chosen)
 
 func _refresh_diff(dh: HBoxContainer) -> void:
 	for b in dh.get_children():
@@ -151,16 +166,22 @@ func _refresh_diff(dh: HBoxContainer) -> void:
 
 func choose(cid: String) -> void:
 	chosen = cid
+	if list != null:
+		list.selected = cid
+		list.queue_redraw()
 	Game.active_player = cid
 	state["player"] = cid
 	var c: Dictionary = state["countries"][cid]
 	UI.clear(info)
 	var h := HBoxContainer.new()
 	h.add_theme_constant_override("separation", 12)
-	h.add_child(FlagView.make(c["flag"], Util.color_from(c["color"]), Vector2(90, 60)))
+	var fv := FlagView.make(c["flag"], Util.color_from(c["color"]), Vector2(72, 48))
+	fv.size_flags_vertical = Control.SIZE_SHRINK_BEGIN
+	h.add_child(fv)
 	var vb := VBoxContainer.new()
 	vb.size_flags_horizontal = Control.SIZE_EXPAND_FILL
-	vb.add_child(UI.label(GS.country_name(state, cid), "Heading", -1, true))
+	vb.add_theme_constant_override("separation", 2)
+	vb.add_child(UI.label(GS.country_name(state, cid), "Sub", -1, true))
 	vb.add_child(UI.label(Defs.gov_name(c["gov"]), "Small", -1, true))
 	h.add_child(vb)
 	info.add_child(h)

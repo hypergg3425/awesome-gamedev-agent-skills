@@ -47,7 +47,7 @@ static func safe_root(host: Control) -> MarginContainer:
 	m.add_theme_constant_override("margin_left", 24 + int(ins["left"]))
 	m.add_theme_constant_override("margin_right", 24 + int(ins["right"]))
 	m.add_theme_constant_override("margin_top", 18 + int(ins["top"]))
-	m.add_theme_constant_override("margin_bottom", 18 + int(ins["bottom"]) + int(Ads.reserved_height()))
+	m.add_theme_constant_override("margin_bottom", 18 + int(ins["bottom"]) + int(UI.bottom_reserve()))
 	host.add_child(m)
 	return m
 

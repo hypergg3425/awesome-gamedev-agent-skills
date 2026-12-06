@@ -12,7 +12,7 @@ func _ready() -> void:
 	var root := Nav.safe_root(self)
 	var v := VBoxContainer.new()
 	root.add_child(v)
-	var title := Loc.t("MENU_NEW") if Nav.mode == "new" else (Loc.t("MENU_SCENARIOS") if Nav.mode == "browse" else Loc.t("MENU_CUSTOM"))
+	var title := Loc.t("MENU_NEW_TITLE") if Nav.mode == "new" else (Loc.t("MENU_SCENARIOS") if Nav.mode == "browse" else Loc.t("MENU_CUSTOM"))
 	Nav.header(v, title, func() -> void: Nav.go(get_tree(), "menu"))
 	var h := HBoxContainer.new()
 	h.size_flags_vertical = Control.SIZE_EXPAND_FILL

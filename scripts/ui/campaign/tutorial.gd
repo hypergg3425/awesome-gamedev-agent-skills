@@ -163,6 +163,7 @@ func _apply_density(compact: bool) -> void:
 	_title.theme_type_variation = "Small" if compact else "Sub"
 	_next.custom_minimum_size = Vector2(0, 44 if compact else 48)
 	_hint.visible = not compact and _hint.text != ""
+	_title.visible = not (compact and get_viewport().get_visible_rect().size.y < 460.0)   # very short phones: the body text alone keeps the card clear of the toolbar
 
 ## --- placement / highlight -----------------------------------------------------------------------------------
 func _vis_rect(c: Control) -> Rect2:
@@ -234,7 +235,7 @@ func _place() -> void:
 	var vp := get_viewport().get_visible_rect().size
 	var ins := UI.safe_insets(get_viewport())
 	var area := Rect2(float(ins["left"]) + 8.0, float(ins["top"]) + 8.0, vp.x - float(ins["left"]) - float(ins["right"]) - 16.0,
-			vp.y - float(ins["top"]) - float(ins["bottom"]) - Ads.reserved_height() - 16.0)
+			vp.y - float(ins["top"]) - float(ins["bottom"]) - UI.bottom_reserve() - 16.0)
 	_apply_density(Layout.compact(vp))
 	var w := minf(500.0, area.size.x * 0.5 if area.size.x > 700.0 else area.size.x - 8.0)
 	if Layout.compact(vp):

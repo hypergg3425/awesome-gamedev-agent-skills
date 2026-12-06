@@ -4,10 +4,11 @@ extends Control
 
 const MODES := MapModes.MODES
 
-## Toolbar entries: [sheet id, icon, title key]. Add new sheets here (and in _create_sheets).
-const TOOLBAR := [["economy", "economy", "PANEL_ECONOMY"], ["military", "military", "PANEL_MILITARY"], ["diplomacy", "diplomacy", "PANEL_DIPLOMACY"],
-	["technology", "technology", "PANEL_TECH"], ["politics", "politics", "PANEL_POLITICS"], ["espionage", "spy", "PANEL_ESPIONAGE"],
-	["dynasty", "dynasty", "PANEL_DYNASTY"], ["objectives", "objectives", "PANEL_OBJECTIVES"]]
+## Toolbar entries: [sheet id, icon, title key (tooltip), short caption key]. Add new sheets here (and in _create_sheets).
+const TOOLBAR := [["economy", "economy", "PANEL_ECONOMY", "TB_ECONOMY"], ["military", "military", "PANEL_MILITARY", "TB_MILITARY"],
+	["diplomacy", "diplomacy", "PANEL_DIPLOMACY", "TB_DIPLOMACY"], ["technology", "technology", "PANEL_TECH", "TB_TECH"],
+	["politics", "politics", "PANEL_POLITICS", "TB_POLITICS"], ["espionage", "spy", "PANEL_ESPIONAGE", "TB_ESPIONAGE"],
+	["dynasty", "dynasty", "PANEL_DYNASTY", "TB_DYNASTY"], ["objectives", "objectives", "PANEL_OBJECTIVES", "TB_OBJECTIVES"]]
 
 var mapview: MapView
 var cmap: CampaignMap
@@ -20,7 +21,7 @@ var gestures: GestureLayer
 var fx: MapFx
 var sheet_layer: Control
 var overlay_layer: Control
-var toast_box: VBoxContainer
+var toast_box: ToastStack
 var end_btn: Button
 var mode_strip: PanelContainer
 var mode_row: GridContainer
@@ -97,8 +98,7 @@ func _build() -> void:
 	ui_root.add_child(province_panel)
 	_build_end_turn()
 	_build_move_bar()
-	toast_box = VBoxContainer.new()
-	toast_box.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	toast_box = ToastStack.new()
 	toast_box.set_anchors_preset(Control.PRESET_TOP_LEFT)
 	toast_box.custom_minimum_size = Vector2(600, 0)
 	ui_root.add_child(toast_box)
@@ -142,10 +142,10 @@ func _fill_toolbar() -> void:
 	var tb := _tb()
 	for t in TOOLBAR:
 		var key: String = t[0]
-		var b := UI.icon_button(t[1], func() -> void: open_sheet(key), Loc.t(t[2]), tb)
+		var b := UI.caption_button(t[1], Loc.t(t[3]), func() -> void: open_sheet(key), Loc.t(t[2]), tb)
 		b.set_meta("sheet", key)
 		toolbar.add_child(b)
-	var mb := UI.icon_button("map", func() -> void: _toggle_modes(), Loc.t("UI_MAP_MODES"), tb)
+	var mb := UI.caption_button("map", Loc.t("TB_MAP"), func() -> void: _toggle_modes(), Loc.t("UI_MAP_MODES"), tb)
 	mb.set_meta("sheet", "_modes")
 	toolbar.add_child(mb)
 
@@ -229,7 +229,7 @@ func _apply_layout() -> void:
 		return
 	var vs := get_viewport_rect().size
 	var ins := UI.safe_insets(get_viewport())
-	var banner := Ads.reserved_height()
+	var banner := UI.bottom_reserve()
 	# the root fills the whole viewport; chrome is placed in absolute (virtual) coordinates so it can sit on top of the map
 	ui_root.offset_left = 0.0
 	ui_root.offset_top = 0.0
@@ -247,7 +247,7 @@ func _apply_layout() -> void:
 	toolbar.vertical = layout["toolbar_vertical"]
 	_place(toolbar, layout["toolbar"])
 	for b in toolbar.get_children():
-		(b as Control).custom_minimum_size = Vector2(tb, tb)
+		(b as Control).custom_minimum_size = Vector2(float(layout["tool_w"]), tb)
 	end_btn.add_theme_font_size_override("font_size", UI.fs(16 if bool(layout["compact"]) else 22))   # the label must fit the layout height on phones
 	_place(end_btn, layout["end"])
 	if _mode_compact != bool(layout["compact"]):
@@ -347,7 +347,7 @@ func close_sheets() -> void:
 
 func _highlight_toolbar(id: String) -> void:
 	for b in toolbar.get_children():
-		(b as Button).theme_type_variation = "Primary" if str(b.get_meta("sheet", "")) == id and id != "" else ""
+		(b as Button).theme_type_variation = "ToolOn" if str(b.get_meta("sheet", "")) == id and id != "" else "Tool"
 
 func refresh_open_sheet() -> void:
 	if open_sheet_name != "" and sheets[open_sheet_name].visible:
@@ -503,29 +503,10 @@ func _on_command_failed(reason: String, params: Dictionary) -> void:
 
 ## --- toasts -------------------------------------------------------------------------------------------------------------------------
 func toast(text: String, icon: String = "info", seconds: float = 3.2) -> void:
-	var pc := PanelContainer.new()
-	pc.theme_type_variation = "Toast"
-	pc.mouse_filter = Control.MOUSE_FILTER_IGNORE
-	var h := HBoxContainer.new()
-	h.add_child(UI.icon_rect(icon, 28, UI.GOLD_LIGHT))
-	var l := UI.label(text, "Value")
-	l.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
-	l.size_flags_horizontal = Control.SIZE_EXPAND_FILL
-	h.add_child(l)
-	pc.add_child(h)
-	toast_box.add_child(pc)
-	while toast_box.get_child_count() > 4:
-		toast_box.get_child(0).queue_free()
-		toast_box.remove_child(toast_box.get_child(0))
-	Anim.pop_in(pc, 0.22)
+	toast_box.show_toast(text, icon, seconds)
 	if icon == "diplomacy":
 		Anim.shake(hud.refs["events_btn"])
 		Audio.sfx("diplomacy_notify", -6.0)
-	get_tree().create_timer(seconds).timeout.connect(func() -> void:
-		if is_instance_valid(pc):
-			var tw := create_tween()
-			tw.tween_property(pc, "modulate:a", 0.0, 0.3)
-			tw.tween_callback(pc.queue_free))
 
 ## --- end turn flow -----------------------------------------------------------------------------------------------------------------------
 func _on_end_turn() -> void:
