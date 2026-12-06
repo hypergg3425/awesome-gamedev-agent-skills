@@ -10,6 +10,7 @@ func add_chunks(chunks: Dictionary) -> void:
 		var c := Node2D.new()
 		c.set_script(preload("res://scripts/map/coast_chunk.gd"))
 		c.view = view
+		c.material = view.water_line_mat
 		c.hi = chunks[k]["hi"]
 		c.lo = chunks[k]["lo"]
 		add_child(c)

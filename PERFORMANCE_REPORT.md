@@ -32,3 +32,30 @@ Frame rate, touch latency, map redraw cost on a phone, label overlay cost, save 
 
 ## Workstream K update
 Turn time on the extended map, same-session A/B (loaded machine): world_conquest 1031 -> 741 ms, medieval_europe (136 countries) 1015 -> 707 ms (about -30%, state hash unchanged); 587 / 578 ms were measured when the machine was less loaded (baseline then 777-806 ms). Details, phone-speed proxy (estimate only) and overlay throttling: docs/PERFORMANCE_NOTES.md.
+
+
+## Workstream S: mobile performance + render quality (measured on the dev container; NO phone was available)
+**Caveat:** the frame times below come from software GL (llvmpipe under Xvfb, 2000x900) and are only a RELATIVE proxy; they are not phone numbers. Draw calls, primitives, node counts and turn times are exact counts or desktop CPU timings. Machine was shared with other agents (+-15% noise). Tool: `tests/render_probe.tscn` (see its header), `tests/perf.tscn`.
+
+### Map rendering (extended map, 1452 provinces, modern_world, FRA, 2000x900)
+| | before | after (High) | after (Low) |
+|---|---:|---:|---:|
+| draw calls, world view | 20,958 | 2,071 | 2,046 |
+| draw calls, mid zoom | 10,635 | 2,366 | 2,361 |
+| draw calls, high zoom | 13,240 | 4,030 | 2,496 |
+| primitives, world view | 773,876 | 650,716 | 438,910 |
+| idle: engine redraws every frame | yes (11/11 frames) | only with animated sea (High + animations on) | no, the loop sleeps |
+| software-GL frame, world (relative) | ~338 ms | ~237 ms | n/m |
+| software-GL pan at mid zoom (relative) | ~337 ms | ~206-300 ms (noisy) | ~178 ms |
+Causes found: (1) every coast polyline was its own `draw_polyline` (6289 lines x 3 passes = ~18.8k draw calls; the bands are also faint, alpha 0.045/0.06); (2) the ocean shader read `TIME`, so the engine redrew the whole 188k-vertex map every frame forever, even idle; (3) per-river polylines (~1.8k calls at mid zoom); (4) 9-tap province hillshade + 3-tap ocean at full screen. A first attempt with `draw_multiline` cut calls but ballooned VRAM to 583 MB, so it was discarded.
+Changes: `LineMesh` + `line.gdshader` (one mesh per coast chunk, widths via uniform so they are exact at every zoom, 1px edge feather = anti-aliasing for the shoreline); rivers as per-width meshes; shader variants (province hillshade FULL/LITE with derivatives/FLAT; ocean ANIM/still/flat); one shared mip-mapped grain texture (was two runtime NoiseTextures, no mipmaps); relief glyph density per tier; `OS.low_processor_usage_mode` whenever the sea is not animated; physics ticks 60->30 (no physics is used).
+### Settings
+Performance profile Auto/High/Balanced/Low (`PerfProfile`), Map detail Auto/Classic/Extended (new games only, default via `Defs.default_map_set`), Frame rate Auto/30/60. Auto = High on desktop, Balanced on a phone with >=6 cores, Low below (thresholds are an estimate). Low = flat provinces, no coast bands/relief glyphs, still flat sea, 30 fps, classic map. Balanced = lite shading, one band, 55% glyphs, extended map. Not changed (other workstreams): fog/army markers (O), UI scale (Q); `PerfProfile.fx_scale()` / `border_aa()` are available for them.
+### Quality
+Default canvas texture filter = linear mipmap; mipmaps on backgrounds/illustrations/UI textures; icons imported at SVG scale 2.0 (were 1.0, upscaled ~1.25x at 2000x900); softer province grain/detail octave; shoreline anti-aliased. Province/country border lines are still `draw_multiline` (not anti-aliased): next step is moving them onto `LineMesh` with a class texture. Label font oversampling was not changed.
+### Turn time (headless desktop, modern_world, 177 countries)
+Baseline 1664 ms/turn (extended), now ~1180-1430 ms/turn depending on machine load (same-session user-CPU A/B: 13.7 s -> 12.1 s for 6 turns incl. startup); classic map 681 ms. `tests/golden.tscn` hashes (20 turns, seed 1) are IDENTICAL before/after: modern_world 3654990534, world_conquest 3456050405, medieval_europe 2513346017. Change: per-province national-building contributions and the government/tech/reform modifier sum are cached (validated, not invalidated), which removes ~1200 recomputes of `Mods.country` per turn. The <0.6 s target is NOT met on modern_world/extended (still ~1.2 s); remaining hot spots: opinion drift (8k pairs, ~0.15 s), economy `province_calc` recomputed ~2.8x per province because events invalidate the mods cache ~53x per turn, `GS.vassals_of` linear scans (~0.1 s), AI military planning (~0.15 s). Reducing these safely needs targeted invalidation or staggering AI planning (behaviour change, golden hashes would move); not done.
+### Not measured / estimates
+Real phone frame rate, battery, GPU memory, APK size effect of the import changes (icons at scale 2 roughly double their texture size). Phone turn time is an estimate only (3-6x desktop => 3.5-7 s for modern_world extended).
+### Tests
+`tests/t_perf_guard.gd` (30 checks: tier policy, classic default path builds + saves, MapView item budget < 160, still-sea shader, idle-sleep rule, generous turn budget). Existing suites smoke/save/save2/scripts/loc/maprender/map600/naval pass.

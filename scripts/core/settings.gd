@@ -14,8 +14,9 @@ const DEFAULTS := {
 	"text_scale": 1.0,
 	"colorblind": false,
 	"confirm_actions": true,
-	"graphics_quality": 1,
-	"fps_cap": 60,
+	"performance": "auto",
+	"map_detail": "auto",
+	"fps_cap": 0,
 	"army_markers": true,
 	"fog_of_war": true,
 	"ads_enabled": true,
@@ -64,5 +65,7 @@ func save_settings() -> void:
 	cf.save(PATH)
 
 func apply_runtime() -> void:
-	Engine.max_fps = int(values.get("fps_cap", 60))
+	Engine.max_fps = PerfProfile.fps_cap()
+	# redraw only when something changed (the animated sea is the one thing that never settles, see PerfProfile)
+	OS.low_processor_usage_mode = PerfProfile.idle_sleep_allowed()
 	TranslationServer.set_locale(str(values.get("language", "en")))

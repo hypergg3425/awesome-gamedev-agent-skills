@@ -22,9 +22,9 @@ var features: Dictionary = {}            # rivers / passes / straits / lakes of 
 var parents: Dictionary = {}             # extended map only: classic id -> [child ids]; first child = core
 var province_scale := 1.0                # provinces per classic province (1.0 classic, ~2.6 extended): normalises per-province counts
 var map_set := "classic"                 # active map set: "classic" (data/map) or "extended" (data/map600)
-## Default set for scenarios that do not name one. "classic" until every suite passes on "extended";
-## override per run with the environment variable IMPERIUM_MAP_SET=extended.
-const DEFAULT_MAP_SET := "extended"   # 1062 provinces; "classic" (410) remains the validated fallback
+## Default set for scenarios that do not name one: Settings "map_detail" (auto = extended, classic on the Low performance tier);
+## override per run with the environment variable IMPERIUM_MAP_SET=classic|extended.
+const DEFAULT_MAP_SET := "extended"   # 1452 provinces; "classic" (410) is the lighter set
 const MAP_DIRS := {"classic": "res://data/map", "extended": "res://data/map600"}
 var default_map_set := DEFAULT_MAP_SET
 ## Imported (user) map sets: id -> directory under user://maps (see MapImportLoader). Registered on startup and after an import.
@@ -36,8 +36,10 @@ var _game: Node = null                   # cached autoload ref for province_name
 
 func _ready() -> void:
 	var env := OS.get_environment("IMPERIUM_MAP_SET")
-	if MAP_DIRS.has(env):
-		default_map_set = env
+	default_map_set = env if MAP_DIRS.has(env) else PerfProfile.map_set_default()
+	Settings.changed.connect(func(k: String) -> void:
+		if k in ["performance", "map_detail"] and not MAP_DIRS.has(OS.get_environment("IMPERIUM_MAP_SET")):
+			default_map_set = PerfProfile.map_set_default())
 	map_set = default_map_set
 	load_all()
 
