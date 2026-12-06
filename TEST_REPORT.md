@@ -85,3 +85,10 @@ Xvfb screenshots (`tests/ui_shots.tscn`) in EN and TR of menu, scenario/country 
 * AI-vs-AI soak, seed 8, 150 turns, all seven scenarios: no NaN/inf, no validation problems, no early victory (AI_BALANCE_REPORT.md).
 * Layout screenshots at 800×360, 1024×768, 1280×720, 2400×1080 reviewed manually (not automated).
 * Not done: UI interaction tests, automated screenshot regression, editor save/load test, naval/siege depth tests, long-session memory test.
+
+## v2.2 final run (after merging workstreams L1/L2 historical verification, M modern buildings/units/icons, N per-country objectives)
+- Full headless suite on merged `v2-dev`: **172,908 checks, 0 failures** (~71 min). New suites: `objectives` 9,859, `buildings3` 2,674, `units_modern` 199.
+- `tools/validate_content.py`: OK. Strings: 1,281 keys needed, 0 missing.
+- Debug APK (128.4 MB, signature verified with apksigner) and release AAB (72.8 MB) built; both signed with THROW-AWAY keys, so the AAB is not uploadable to Play. Not run on a real device.
+- NOT re-run after this merge: `ui_layout_check`, `ui_interaction`, `ui_regress`. Known open: `ui_layout_check touch=1` failures on small screens; turn time on extended/modern scenarios (modern_world ~1.7 s/turn headless on this machine, above the 0.6 s target).
+- Historical verification (Wikipedia/Wikidata, see `HISTORICAL_SOURCES.md` and `docs/scenarios/*.md` logs): about 730 ruler/heir entries checked (roughly 540 verified, ~110 corrected, ~150 unverified), 148 of 148 historical events checked. Province ownership, alliances, wars and treaties are NOT machine-verified.
