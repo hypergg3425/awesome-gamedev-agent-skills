@@ -125,3 +125,20 @@ Total historical events with source: 68
 
 ## Technology eras (v2.1, approximate)
 `era_year` values in `tools/gen_data.py` (ERA_YEARS, SPECS) are approximate years of first widespread use, set from general knowledge of European/world history (gunpowder infantry c.1450, rifled artillery c.1850, railways c.1830, etc.). They are gameplay gates, not scholarly dates; no external source was consulted (network access not used). Succession laws, faction and government mechanics are game abstractions.
+
+
+## L2 online verification (westphalia, age_of_revolutions, austerlitz, industrial_era, world_conquest, july_crisis_1914, modern_world), accessed 2026-12-05
+
+Network was available in this pass: Wikipedia (api.php extracts/wikitext, CC BY-SA 4.0) and Wikidata (wbgetentities, SPARQL; CC0) were queried with `tools/verify_history2.py` (inputs: `tools/history2_persons.py`, `tools/history2_events.py`). Per-item tables (item | game value | verified value | source URL | status) are at the end of each `docs/scenarios/<id>.md` (section 'Historical verification log'). This supersedes the 'not re-verified' remarks above for these seven scenarios; population, treasury, ability scores and army sizes remain gameplay estimates.
+
+| scenario | rulers/heirs (verified/corrected/unverified) | historical events (verified/corrected) | other items |
+|---|---|---|---|
+| westphalia | 43/21/9 | 13/1/0 | 2/2/2 |
+| age_of_revolutions | 41/15/8 | 14/3/0 | 2/0/1 |
+| austerlitz | 38/19/2 | 13/2/0 | 3/0/2 |
+| industrial_era | 61/14/5 | 14/1/0 | 2/0/1 |
+| world_conquest | 44/8/3 | 0/0/0 | 2/0/0 |
+| july_crisis_1914 | 48/33/5 | 11/1/0 | 1/0/4 |
+| modern_world | 160/1/16 | 18/0/159 | 3/0/3 |
+
+Data keys: `verified` (bool) and `verified_on` on checked rulers/events, `reference_url` (Wikipedia article) on events. Known limits: Wikidata lags for recent office changes (2025-26); the automatic check confirms birth dates and office identity, not every treaty clause; region geometry for capitals is modern and approximate; Wikipedia and Wikidata disagree on some birth dates (e.g. Ibrahim I: 1615 vs 1617 in the article text), the Wikidata value was used.
