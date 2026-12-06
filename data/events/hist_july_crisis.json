@@ -110,7 +110,10 @@
     ],
     "ai_weight": 1
    }
-  ]
+  ],
+  "reference_url": "https://en.wikipedia.org/wiki/July_Crisis",
+  "verified": true,
+  "verified_on": "2026-12-05"
  },
  {
   "id": "jc_ultimatum",
@@ -222,7 +225,10 @@
      }
     ]
    }
-  ]
+  ],
+  "reference_url": "https://en.wikipedia.org/wiki/July_Crisis",
+  "verified": true,
+  "verified_on": "2026-12-05"
  },
  {
   "id": "jc_serbian_reply",
@@ -335,7 +341,10 @@
     ],
     "ai_weight": 1
    }
-  ]
+  ],
+  "reference_url": "https://en.wikipedia.org/wiki/July_Crisis",
+  "verified": true,
+  "verified_on": "2026-12-05"
  },
  {
   "id": "jc_russian_mobilisation",
@@ -455,7 +464,10 @@
     ],
     "ai_weight": 1
    }
-  ]
+  ],
+  "reference_url": "https://en.wikipedia.org/wiki/July_Crisis",
+  "verified": true,
+  "verified_on": "2026-12-05"
  },
  {
   "id": "jc_german_ultimatums",
@@ -573,7 +585,10 @@
     ],
     "ai_weight": 1
    }
-  ]
+  ],
+  "reference_url": "https://en.wikipedia.org/wiki/July_Crisis",
+  "verified": true,
+  "verified_on": "2026-12-05"
  },
  {
   "id": "jc_belgium",
@@ -692,7 +707,10 @@
     ],
     "ai_weight": 1
    }
-  ]
+  ],
+  "reference_url": "https://en.wikipedia.org/wiki/Treaty_of_London_(1839)",
+  "verified": true,
+  "verified_on": "2026-12-05"
  },
  {
   "id": "jc_italy_neutral",
@@ -807,7 +825,10 @@
     ],
     "ai_weight": 1
    }
-  ]
+  ],
+  "reference_url": "https://en.wikipedia.org/wiki/Military_history_of_Italy_during_World_War_I",
+  "verified": true,
+  "verified_on": "2026-12-05"
  },
  {
   "id": "jc_ottoman_alliance",
@@ -916,7 +937,10 @@
     ],
     "ai_weight": 1
    }
-  ]
+  ],
+  "reference_url": "https://en.wikipedia.org/wiki/German–Ottoman_alliance",
+  "verified": true,
+  "verified_on": "2026-12-05"
  },
  {
   "id": "jc_ulster_conference",
@@ -1027,20 +1051,23 @@
      }
     ]
    }
-  ]
+  ],
+  "reference_url": "https://en.wikipedia.org/wiki/Buckingham_Palace_Conference",
+  "verified": true,
+  "verified_on": "2026-12-05"
  },
  {
   "id": "jc_marne",
   "category": "military",
   "historical": true,
-  "source": "First Battle of the Marne, 6-12 September 1914 (Clark, The Sleepwalkers (2012))",
+  "source": "First Battle of the Marne, 5-12 September 1914 (Clark, The Sleepwalkers (2012))",
   "title": {
    "en": "The Marne",
    "tr": "Marne"
   },
   "text": {
-   "en": "In the first days of September 1914 the German right wing swings east of Paris. Between 6 and 12 September the French and British armies counter-attack along the Marne and the advance stops. The generals must decide what to do with the pause.",
-   "tr": "Eylül 1914'ün ilk günlerinde Alman sağ kanadı Paris'in doğusuna sapar. 6-12 Eylül arasında Fransız ve İngiliz orduları Marne boyunca karşı saldırıya geçer ve ilerleme durur. Komutanlar duraklamayı nasıl değerlendireceklerine karar vermelidir."
+   "en": "In the first days of September 1914 the German right wing swings east of Paris. Between 5 and 12 September the French and British armies counter-attack along the Marne and the advance stops. The generals must decide what to do with the pause.",
+   "tr": "Eylül 1914'ün ilk günlerinde Alman sağ kanadı Paris'in doğusuna sapar. 5-12 Eylül arasında Fransız ve İngiliz orduları Marne boyunca karşı saldırıya geçer ve ilerleme durur. Komutanlar duraklamayı nasıl değerlendireceklerine karar vermelidir."
   },
   "image": "battle",
   "trigger": {
@@ -1152,7 +1179,10 @@
     ],
     "ai_weight": 1
    }
-  ]
+  ],
+  "reference_url": "https://en.wikipedia.org/wiki/First_Battle_of_the_Marne",
+  "verified": true,
+  "verified_on": "2026-12-05"
  },
  {
   "id": "jc_japan_ultimatum",
@@ -1271,7 +1301,10 @@
     ],
     "ai_weight": 1
    }
-  ]
+  ],
+  "reference_url": "https://en.wikipedia.org/wiki/Siege_of_Tsingtao",
+  "verified": true,
+  "verified_on": "2026-12-05"
  },
  {
   "id": "jc_christmas_truce",
@@ -1383,6 +1416,9 @@
      }
     ]
    }
-  ]
+  ],
+  "reference_url": "https://en.wikipedia.org/wiki/Christmas_truce",
+  "verified": true,
+  "verified_on": "2026-12-05"
  }
 ]

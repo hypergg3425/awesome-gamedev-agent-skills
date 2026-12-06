@@ -1595,7 +1595,10 @@
      }
     ]
    }
-  ]
+  ],
+  "reference_url": "https://en.wikipedia.org/wiki/Battle_of_Valmy",
+  "verified": true,
+  "verified_on": "2026-12-05"
  },
  {
   "id": "rev_louisiana",
@@ -1683,7 +1686,10 @@
     ],
     "ai_weight": 1
    }
-  ]
+  ],
+  "reference_url": "https://en.wikipedia.org/wiki/Louisiana_Purchase",
+  "verified": true,
+  "verified_on": "2026-12-05"
  },
  {
   "id": "rev_tilsit",
@@ -1806,7 +1812,10 @@
      }
     ]
    }
-  ]
+  ],
+  "reference_url": "https://en.wikipedia.org/wiki/Treaties_of_Tilsit",
+  "verified": true,
+  "verified_on": "2026-12-05"
  },
  {
   "id": "rev_russia_1812",
@@ -1935,7 +1944,10 @@
      }
     ]
    }
-  ]
+  ],
+  "reference_url": "https://en.wikipedia.org/wiki/French_invasion_of_Russia",
+  "verified": true,
+  "verified_on": "2026-12-05"
  },
  {
   "id": "rev_leipzig",
@@ -2049,7 +2061,10 @@
     ],
     "ai_weight": 1
    }
-  ]
+  ],
+  "reference_url": "https://en.wikipedia.org/wiki/Battle_of_Leipzig",
+  "verified": true,
+  "verified_on": "2026-12-05"
  },
  {
   "id": "ind_meiji_constitution",
@@ -2145,7 +2160,10 @@
     ],
     "ai_weight": 1
    }
-  ]
+  ],
+  "reference_url": "https://en.wikipedia.org/wiki/Meiji_Constitution",
+  "verified": true,
+  "verified_on": "2026-12-05"
  },
  {
   "id": "ind_bismarck_dismissed",
@@ -2239,7 +2257,10 @@
     ],
     "ai_weight": 2
    }
-  ]
+  ],
+  "reference_url": "https://en.wikipedia.org/wiki/Otto_von_Bismarck",
+  "verified": true,
+  "verified_on": "2026-12-05"
  },
  {
   "id": "ind_wright",
@@ -2360,6 +2381,9 @@
     ],
     "ai_weight": 1
    }
-  ]
+  ],
+  "reference_url": "https://en.wikipedia.org/wiki/Wright_Flyer",
+  "verified": true,
+  "verified_on": "2026-12-05"
  }
 ]
