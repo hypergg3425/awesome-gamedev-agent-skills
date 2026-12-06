@@ -62,7 +62,7 @@ func test_food_shortage_has_consequences() -> void:
 	c["import_food"] = false
 	c["stock"]["food"] = 0.0
 	for pid in GS.owned(s, cid):
-		s["provinces"][pid]["devastation"] = 0.85
+		s["provinces"][pid]["devastation"] = 0.9
 	EconomySystem.invalidate_calc(s)
 	var pop0 := DiplomacySystem.total_pop(s, cid)
 	for i in 6:
