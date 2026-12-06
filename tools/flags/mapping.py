@@ -87,4 +87,8 @@ R("USA", "usa_1777", (AGE,)); R("USA", "usa_1795", (AUS,)); R("USA", "usa_1867",
 R("MEX", "mex_tricolor"); R("GTM", "gtm_1871"); R("HND", "hnd"); R("SLV", "slv"); R("NIC", "nic"); R("CRI", "cri", None, r"Costa Rica"); R("HTI", "hti_empire", (AUS,)); R("HTI", "hti"); R("DOM", "dom")
 R("ARG", "arg", None, r"Argentine"); R("CHL", "chl", None, r"Republic of Chile"); R("URU", "uru"); R("PAR", "par"); R("BOL", "bol"); R("PER", "per"); R("ECU", "col_tricolor"); R("COL", "col_tricolor"); R("VNZ", "ven")
 R("SDG", "fr_modern")
+# ---- conventional named designs (tools/flags/defs_emblems.py)
+R("SEL", "seljuk_eagle"); R("ROM", "seljuk_rum"); R("ALM", "almohad", None, r"Almohad"); R("ALM", "almoravid", None, r"Almoravid"); R("BGH", "almoravid")
+R("SRW", "sarawak_brooke"); R("MJP", "majapahit"); R("TRA", "transylvania"); R("HAI", "hainaut_arms"); R("KNG", "kongo_cross")
+R("PMR", "pom_griffin"); R("OBO", "mek_bull"); R("KAB", "timurid_rings")
 STEPPE = {"YUA", "GOH", "CHG", "GHD", "OIR", "MGL", "KHA", "DZU", "KZK", "KAZ", "KZH", "UZB", "MGH", "SBR", "KZN", "CRI"}
