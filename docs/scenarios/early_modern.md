@@ -242,7 +242,7 @@ Status: v2.0 reconstruction by workstream B1. Everything marked `approximate` in
 
 Start date %d-%02d. Method: `tools/verify_history.py` (Wikidata SPARQL + English Wikipedia API; polite cache), adjudications in `tools/history_check/verdicts.json`, applied by `tools/history_apply.py`. Status VERIFIED = person identified, alive at the start date, age within 2 years of the source birth year, and (where Wikidata has office dates) reigning; CORRECTED = game value changed to the source value; UNVERIFIED = not confirmable from the sources (kept as labelled approximation). Rulers named as an office or unnamed by design are not counted. Wikidata births that equal accession years are treated as placeholders.
 
-Counts (named rulers and heirs): CORRECTED 11, UNVERIFIED 29, VERIFIED 52.
+Counts (named rulers and heirs): CORRECTED 11, UNVERIFIED 26, VERIFIED 55.
 
 ### Rulers and heirs
 
@@ -259,7 +259,7 @@ Counts (named rulers and heirs): CORRECTED 11, UNVERIFIED 29, VERIFIED 52.
 | SAV ruler: Charles III | Charles III (Duchy of Savoy), age 33 | Carlo II, Duke of Savoy (b. 1486, d. 1553), true age 32.7; in office from 1504 | https://en.wikipedia.org/wiki/Charles_III_of_Savoy | VERIFIED |
 | GEN ruler: Ottaviano Fregoso | Ottaviano Fregoso (Republic of Genoa), age 49 | Ottaviano Fregoso (b. 1470, d. 1524), true age 49.4 | https://en.wikipedia.org/wiki/Ottaviano_Fregoso | VERIFIED |
 | ENG ruler: Henry VIII | Henry VIII (Kingdom of England), age 27 | Henry VIII of England (b. 1491, d. 1547), true age 27.9; in office from 1494 | https://en.wikipedia.org/wiki/Henry_VIII | VERIFIED |
-| ENG heir: Mary | Mary (Kingdom of England), age 3 | no Wikidata human found by label, alias or search | - | UNVERIFIED |
+| ENG heir: Mary | Mary (Kingdom of England), age 3 | Mary I (b. 1516, d. 1558), true age 3.3; in office from 1516 | https://en.wikipedia.org/wiki/Mary_I | VERIFIED |
 | SCO ruler: James V (under the Duke of Albany) | James V (under the Duke of Albany) (Kingdom of Scotland), age 7 | James V of Scotland (b. 1512, d. 1542), true age 7.2; in office from 1513 | https://en.wikipedia.org/wiki/James_V | VERIFIED |
 | IRE ruler: Conn Bacach O'Neill | Conn Bacach O'Neill (Gaelic & Norman Irish Lords), age 39 | age set to 39. Conn O'Neill, 1st Earl of Tyrone (b. 1480, d. 1559), true age 39.4 Conn O'Neill b. c. 1480: 35 -> 39 | https://en.wikipedia.org/wiki/Conn_O%27Neill,_1st_Earl_of_Tyrone | CORRECTED |
 | DEN ruler: Christian II | Christian II (Kingdom of Denmark), age 38 | Christian II of Denmark (b. 1481, d. 1559), true age 37.9; in office from 1513 | https://en.wikipedia.org/wiki/Christian_II_of_Denmark | VERIFIED |
@@ -275,7 +275,7 @@ Counts (named rulers and heirs): CORRECTED 11, UNVERIFIED 29, VERIFIED 52.
 | BSW ruler: Henry V the Younger | Henry V the Younger (Brunswick-Lüneburg), age 30 | Henry V, Duke of Brunswick-Lüneburg (b. 1489, d. 1568), true age 29.6 | https://en.wikipedia.org/wiki/Henry_V_of_Brunswick-L%C3%BCneburg | VERIFIED |
 | VEN ruler: Leonardo Loredan (Doge) | Leonardo Loredan (Doge) (Republic of Venice), age 83 | Leonardo Loredan (b. 1436, d. 1521), true age 82.6; in office from 1501 | https://en.wikipedia.org/wiki/Leonardo_Loredan | VERIFIED |
 | PAP ruler: Leo X (Giovanni de' Medici) | Leo X (Giovanni de' Medici) (Papal States), age 43 | Leo X (b. 1475, d. 1521), true age 43.5; in office from 1513 | https://en.wikipedia.org/wiki/Pope_Leo_X | VERIFIED |
-| FLO ruler: Giulio de' Medici | Giulio de' Medici (Florence (Medici)), age 41 | Clement VII (b. 1478, d. 1534), true age 41.0; in office from 1518 | https://en.wikipedia.org/wiki/Pope_Clement_VII | VERIFIED |
+| FLO ruler: Giulio de' Medici | Giulio de' Medici (Florence (Medici)), age 41 | Clement VII (b. 1478, d. 1534), true age 41.0; in office from 1513 | https://en.wikipedia.org/wiki/Pope_Clement_VII | VERIFIED |
 | POL ruler: Sigismund I the Old | Sigismund I the Old (Poland-Lithuania), age 52 | Sigismund I the Old (b. 1467, d. 1548), true age 52.4; in office from 1507 | https://en.wikipedia.org/wiki/Sigismund_I_the_Old | VERIFIED |
 | TEU ruler: Albert of Brandenburg-Ansbach | Albert of Brandenburg-Ansbach (Teutonic Order (Prussia)), age 29 | Albert, Duke in Prussia (b. 1490, d. 1568), true age 29.1; in office from 1511 | https://en.wikipedia.org/wiki/Albert,_Duke_of_Prussia | VERIFIED |
 | LIV ruler: Wolter von Plettenberg | Wolter von Plettenberg (Livonian Order), age 69 | Wolter von Plettenberg (b. 1450, d. 1535), true age 69.4; in office from 1494 | https://en.wikipedia.org/wiki/Wolter_von_Plettenberg | VERIFIED |
@@ -284,16 +284,16 @@ Counts (named rulers and heirs): CORRECTED 11, UNVERIFIED 29, VERIFIED 52.
 | HUN ruler: Louis II Jagiellon | Louis II Jagiellon (Kingdom of Hungary), age 12 | Louis II of Hungary (b. 1506, d. 1526), true age 12.9; in office from 1516 | https://en.wikipedia.org/wiki/Louis_II_of_Hungary | VERIFIED |
 | BOH ruler: Louis II Jagiellon (personal union) | Louis II Jagiellon (personal union) (Kingdom of Bohemia), age 12 | Louis II of Hungary (b. 1506, d. 1526), true age 12.9; in office from 1516 | https://en.wikipedia.org/wiki/Louis_II_of_Hungary | VERIFIED |
 | OTT ruler: Selim I the Grim | Selim I the Grim (Ottoman Empire), age 49 | Selim I (b. 1470, d. 1520), true age 48.7; in office from 1517 | https://en.wikipedia.org/wiki/Selim_I | VERIFIED |
-| OTT heir: Suleiman | Suleiman (Ottoman Empire), age 24 | no Wikidata human found by label, alias or search | - | UNVERIFIED |
+| OTT heir: Suleiman | Suleiman (Ottoman Empire), age 24 | Suleiman the Magnificent (b. 1494, d. 1566), true age 24.6 | https://en.wikipedia.org/wiki/Suleiman_the_Magnificent | VERIFIED |
 | EGY ruler: Khayr Bey | Khayr Bey (Egypt (Mamluk emirs under Ottoman rule)), age 55 | Hayır Bey (b. 1464, d. 1522), true age 55.4; in office from 1517 | https://en.wikipedia.org/wiki/Hay%C4%B1r_Bey | VERIFIED |
 | CRI ruler: Mehmed I Giray | Mehmed I Giray (Crimean Khanate), age 52 | Mehmed I Giray (b. 1465, d. 1523), true age 53.5; in office from 1515 | https://en.wikipedia.org/wiki/Mehmed_I_Giray | VERIFIED |
 | ALG ruler: Hayreddin Barbarossa | Hayreddin Barbarossa (Algiers (Barbarossa)), age 41 | Hayreddin Barbarossa (b. 1478, d. 1546), true age 41.4; in office from 1519 | https://en.wikipedia.org/wiki/Hayreddin_Barbarossa | VERIFIED |
 | HAF ruler: Muhammad V | Muhammad V (Hafsid Tunis), age 46 | no Wikidata human found by label, alias or search | - | UNVERIFIED |
 | MAR ruler: Muhammad al-Burtuqali | Muhammad al-Burtuqali (Wattasid Morocco), age 50 | Abu Abd Allah al-Burtuqali Muhammad ibn Muhammad (b. 1464, d. 1526), true age 55.4; in office from 1504 Birth year of Muhammad al-Burtuqali uncertain | https://en.wikipedia.org/wiki/Abu_Abd_Allah_al-Burtuqali_Muhammad_ibn_Muhammad | UNVERIFIED |
 | SAF ruler: Ismail I | Ismail I (Safavid Persia), age 31 | Ismail I (b. 1487, d. 1524), true age 31.9; in office from 1502 | https://en.wikipedia.org/wiki/Ismail_I | VERIFIED |
-| SAF heir: Tahmasp | Tahmasp (Safavid Persia), age 5 | no Wikidata human found by label, alias or search | - | UNVERIFIED |
+| SAF heir: Tahmasp | Tahmasp (Safavid Persia), age 5 | Tahmasp I (b. 1514, d. 1576), true age 5.2 | https://en.wikipedia.org/wiki/Tahmasp_I | VERIFIED |
 | GEO ruler: David X of Kartli | David X of Kartli (Georgian Kingdoms), age 46 | age set to 46. David X of Kartli (b. 1473, d. 1526), true age 46.4; in office from 1505 David X of Kartli b. 1473: 37 -> 46 | https://en.wikipedia.org/wiki/David_X | CORRECTED |
-| UZB ruler: Küchkünji Khan | Küchkünji Khan (Shaybanid Uzbek Khanate), age 61 | age set to 67. Kuchkunji Khan (b. 1452, d. 1530), true age 67.4; in office from 1512 Kuchkunji b. c. 1452: 61 -> 67 | https://en.wikipedia.org/wiki/Kuchkunji_Khan | CORRECTED |
+| UZB ruler: Küchkünji Khan | Küchkünji Khan (Shaybanid Uzbek Khanate), age 67 | age set to 67. Kuchkunji Khan (b. 1452, d. 1530), true age 67.4; in office from 1512 Kuchkunji b. c. 1452: 61 -> 67 | https://en.wikipedia.org/wiki/Kuchkunji_Khan | CORRECTED |
 | KAB ruler: Babur | Babur (Kabul (Babur's Timurid Realm)), age 36 | Babur (b. 1483, d. 1531), true age 36.3 | https://en.wikipedia.org/wiki/Babur | VERIFIED |
 | DEL ruler: Ibrahim Lodi | Ibrahim Lodi (Delhi Sultanate (Lodi)), age 38 | Ibrahim Khan Lodi (b. 1480, d. 1526), true age 39.4; in office from 1517 | https://en.wikipedia.org/wiki/Ibrahim_Khan_Lodi | VERIFIED |
 | RAJ ruler: Rana Sanga | Rana Sanga (Mewar & Rajput Confederacy), age 37 | Rana Sanga (b. 1482, d. 1528), true age 37.2; in office from 1508 | https://en.wikipedia.org/wiki/Rana_Sanga | VERIFIED |

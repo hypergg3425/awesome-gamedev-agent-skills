@@ -264,7 +264,7 @@ Status: v2.0 reconstruction by workstream B1. Everything marked `approximate` in
 
 Start date %d-%02d. Method: `tools/verify_history.py` (Wikidata SPARQL + English Wikipedia API; polite cache), adjudications in `tools/history_check/verdicts.json`, applied by `tools/history_apply.py`. Status VERIFIED = person identified, alive at the start date, age within 2 years of the source birth year, and (where Wikidata has office dates) reigning; CORRECTED = game value changed to the source value; UNVERIFIED = not confirmable from the sources (kept as labelled approximation). Rulers named as an office or unnamed by design are not counted. Wikidata births that equal accession years are treated as placeholders.
 
-Counts (named rulers and heirs): CORRECTED 6, UNVERIFIED 44, VERIFIED 48.
+Counts (named rulers and heirs): CORRECTED 6, UNVERIFIED 38, VERIFIED 54.
 
 ### Rulers and heirs
 
@@ -274,21 +274,21 @@ Counts (named rulers and heirs): CORRECTED 6, UNVERIFIED 44, VERIFIED 48.
 | ENG heir: Edward of Woodstock | Edward of Woodstock (Kingdom of England), age 6 | Edward, the Black Prince (b. 1330, d. 1376), true age 6.9; in office from 1330 | https://en.wikipedia.org/wiki/Edward_the_Black_Prince | VERIFIED |
 | SCO ruler: David II (under regency) | David II (under regency) (Kingdom of Scotland), age 13 | David II of Scotland (b. 1324, d. 1371), true age 13.2; in office from 1329 | https://en.wikipedia.org/wiki/David_II_of_Scotland | VERIFIED |
 | FRA ruler: Philip VI of Valois | Philip VI of Valois (Kingdom of France), age 44 | Philip VI of France (b. 1293, d. 1350), true age 43.5; in office from 1328 | https://en.wikipedia.org/wiki/Philip_VI_of_France | VERIFIED |
-| FRA heir: John of Normandy | John of Normandy (Kingdom of France), age 18 | no Wikidata human found by label, alias or search | - | UNVERIFIED |
+| FRA heir: John of Normandy | John of Normandy (Kingdom of France), age 18 | John II of France (b. 1319, d. 1364), true age 18.0; in office from 1332 | https://en.wikipedia.org/wiki/John_II_of_France | VERIFIED |
 | BUR ruler: Eudes IV of Burgundy | Eudes IV of Burgundy (Duchy of Burgundy), age 42 | Odo IV, Duke of Burgundy (b. 1295, d. 1350), true age 42.3 | https://en.wikipedia.org/wiki/Odo_IV_of_Burgundy | VERIFIED |
 | FLA ruler: Louis I of Nevers | Louis I of Nevers (County of Flanders), age 33 | Louis I (b. 1304, d. 1346), true age 33.3; in office from 1304 | https://en.wikipedia.org/wiki/Louis_I_of_Flanders | VERIFIED |
 | BRI ruler: John III of Brittany | John III of Brittany (Duchy of Brittany), age 51 | John III of Brittany (b. 1286, d. 1341), true age 51.2 | https://en.wikipedia.org/wiki/John_III_of_Brittany | VERIFIED |
 | HRE ruler: Louis IV the Bavarian | Louis IV the Bavarian (Holy Roman Empire), age 55 | Louis IV of Bavaria (b. 1286, d. 1347), true age 51.3; in office from 1328 Louis IV b. 1282 (Wikipedia; Wikidata 1286): game 55 follows 1282 | https://en.wikipedia.org/wiki/Louis_IV,_Holy_Roman_Emperor | VERIFIED |
-| HRE heir: Louis V of Brandenburg | Louis V of Brandenburg (Holy Roman Empire), age 22 | no Wikidata human found by label, alias or search | - | UNVERIFIED |
-| AUS ruler: Albert II the Lame | Albert II the Lame (Duchy of Austria (Habsburg)), age 39 | Albert II, Duke of Austria (b. 1298, d. 1358), true age 38.4; in office from 1326 | https://en.wikipedia.org/wiki/Albert_II_of_Austria | VERIFIED |
+| HRE heir: Louis V of Brandenburg | Louis V of Brandenburg (Holy Roman Empire), age 22 | Louis V, Duke of Bavaria (b. 1315, d. 1361), true age 22.0 | https://en.wikipedia.org/wiki/Louis_V_of_Bavaria | VERIFIED |
+| AUS ruler: Albert II the Lame | Albert II the Lame (Duchy of Austria (Habsburg)), age 39 | Albert II, Duke of Austria (b. 1298, d. 1358), true age 38.4; in office from 1315 | https://en.wikipedia.org/wiki/Albert_II_of_Austria | VERIFIED |
 | BOH ruler: John of Luxembourg (the Blind) | John of Luxembourg (the Blind) (Kingdom of Bohemia), age 41 | John of Bohemia (b. 1296, d. 1346), true age 40.8; in office from 1310 | https://en.wikipedia.org/wiki/John_of_Bohemia | VERIFIED |
-| BOH heir: Charles of Moravia | Charles of Moravia (Kingdom of Bohemia), age 21 | no Wikidata human found by label, alias or search | - | UNVERIFIED |
+| BOH heir: Charles of Moravia | Charles of Moravia (Kingdom of Bohemia), age 21 | Charles IV (b. 1316, d. 1378), true age 21.0; in office from 1333 | https://en.wikipedia.org/wiki/Charles_IV,_Holy_Roman_Emperor | VERIFIED |
 | TEU ruler: Dietrich von Altenburg | Dietrich von Altenburg (Teutonic Order), age 55 | Dietrich von Altenburg (b. 1250, d. 1341), true age 87.3 Dietrich von Altenburg's birth year not documented | https://en.wikipedia.org/wiki/Dietrich_von_Altenburg | UNVERIFIED |
 | POL ruler: Casimir III the Great | Casimir III the Great (Kingdom of Poland), age 27 | Casimir III the Great (b. 1310, d. 1370), true age 27.1; in office from 1333 | https://en.wikipedia.org/wiki/Casimir_III_the_Great | VERIFIED |
 | LIT ruler: Gediminas | Gediminas (Grand Duchy of Lithuania), age 62 | Gediminas (b. 1275, d. 1341), true age 62.3; in office from 1316 | https://en.wikipedia.org/wiki/Gediminas | VERIFIED |
-| LIT heir: Algirdas | Algirdas (Grand Duchy of Lithuania), age 30 | age set to 41. Algirdas (b. 1296, d. 1377), true age 41.3 Algirdas b. c. 1296: 30 -> 41 (Jaunutis was Gediminas's designated heir; Algirdas kept as the notable son) | https://en.wikipedia.org/wiki/Algirdas | CORRECTED |
+| LIT heir: Algirdas | Algirdas (Grand Duchy of Lithuania), age 41 | age set to 41. Algirdas (b. 1296, d. 1377), true age 41.3 Algirdas b. c. 1296: 30 -> 41 (Jaunutis was Gediminas's designated heir; Algirdas kept as the notable son) | https://en.wikipedia.org/wiki/Algirdas | CORRECTED |
 | HUN ruler: Charles I Robert of Anjou | Charles I Robert of Anjou (Kingdom of Hungary), age 49 | Charles I of Hungary (b. 1288, d. 1342), true age 49.3; in office from 1308 | https://en.wikipedia.org/wiki/Charles_I_of_Hungary | VERIFIED |
-| HUN heir: Louis of Hungary | Louis of Hungary (Kingdom of Hungary), age 11 | no Wikidata human found by label, alias or search | - | UNVERIFIED |
+| HUN heir: Louis of Hungary | Louis of Hungary (Kingdom of Hungary), age 11 | Louis I of Hungary (b. 1326, d. 1382), true age 11.2 | https://en.wikipedia.org/wiki/Louis_I_of_Hungary | VERIFIED |
 | DEN ruler: Gerhard III of Holstein (regent) | Gerhard III of Holstein (regent) (Kingdom of Denmark), age 45 | Gerhard III (b. 1293, d. 1340), true age 44.3 | https://en.wikipedia.org/wiki/Gerhard_III_of_Holstein-Rendsburg | VERIFIED |
 | DEN heir: Valdemar Atterdag | Valdemar Atterdag (Kingdom of Denmark), age 17 | Valdemar IV of Denmark (b. 1320, d. 1375), true age 17.3 | https://en.wikipedia.org/wiki/Valdemar_IV_of_Denmark | VERIFIED |
 | SWN ruler: Magnus IV Eriksson | Magnus IV Eriksson (Sweden and Norway (Union of Magnus Eriksson)), age 21 | Magnus IV of Sweden (b. 1316, d. 1374), true age 21.0; in office from 1319 | https://en.wikipedia.org/wiki/Magnus_Eriksson | VERIFIED |
@@ -298,7 +298,7 @@ Counts (named rulers and heirs): CORRECTED 6, UNVERIFIED 44, VERIFIED 48.
 | GRA ruler: Yusuf I of Granada | Yusuf I of Granada (Emirate of Granada), age 19 | Yusuf I, Sultan of Granada (b. 1318, d. 1354), true age 18.8; in office from 1333 | https://en.wikipedia.org/wiki/Yusuf_I_of_Granada | VERIFIED |
 | ARA ruler: Peter IV the Ceremonious | Peter IV the Ceremonious (Crown of Aragon), age 18 | Peter IV of Aragon (b. 1319, d. 1387), true age 17.7; in office from 1336 | https://en.wikipedia.org/wiki/Peter_IV_of_Aragon | VERIFIED |
 | POR ruler: Afonso IV | Afonso IV (Kingdom of Portugal), age 46 | Afonso IV of Portugal (b. 1291, d. 1357), true age 46.2; in office from 1325 | https://en.wikipedia.org/wiki/Afonso_IV_of_Portugal | VERIFIED |
-| POR heir: Peter of Portugal | Peter of Portugal (Kingdom of Portugal), age 17 | no Wikidata human found by label, alias or search | - | UNVERIFIED |
+| POR heir: Peter of Portugal | Peter of Portugal (Kingdom of Portugal), age 17 | Peter I of Portugal (b. 1320, d. 1367), true age 17.1 | https://en.wikipedia.org/wiki/Peter_I_of_Portugal | VERIFIED |
 | MAR ruler: Abu al-Hasan Ali | Abu al-Hasan Ali (Marinid Sultanate), age 40 | Abu al-Hasan Ali ibn Uthman (b. 1297, d. 1351), true age 40.3; in office from 1331 | https://en.wikipedia.org/wiki/Abu_al-Hasan_Ali_ibn_Uthman | VERIFIED |
 | MAR heir: Abu Inan Faris | Abu Inan Faris (Marinid Sultanate), age 8 | Abu Inan Faris (b. 1329, d. 1358), true age 8.3 | https://en.wikipedia.org/wiki/Abu_Inan_Faris | VERIFIED |
 | PAP ruler: Benedict XII | Benedict XII (Avignon Papacy and Papal States), age 57 | age set to 57. Benedict XII (b. 1280, d. 1342), true age 57.3; in office from 1335 Benedict XII b. c. 1280: 52 -> 57 | https://en.wikipedia.org/wiki/Pope_Benedict_XII | CORRECTED |
@@ -312,10 +312,10 @@ Counts (named rulers and heirs): CORRECTED 6, UNVERIFIED 44, VERIFIED 48.
 | OTT heir: Suleiman Pasha | Suleiman Pasha (Ottoman Beylik), age 21 | no Wikidata human found by label, alias or search | - | UNVERIFIED |
 | MAM ruler: an-Nasir Muhammad | an-Nasir Muhammad (Mamluk Sultanate), age 52 | Al-Nasir Muhammad (b. 1284, d. 1341), true age 53.3; in office from 1310 | https://en.wikipedia.org/wiki/Al-Nasir_Muhammad | VERIFIED |
 | GOH ruler: Özbeg Khan | Özbeg Khan (Golden Horde), age 55 | Öz Beg Khan (b. 1283, d. 1341), true age 54.3; in office from 1312 | https://en.wikipedia.org/wiki/%C3%96zbeg_Khan | VERIFIED |
-| MOS ruler: Ivan I Kalita | Ivan I Kalita (Grand Principality of Moscow), age 49 | Ivan I of Moscow (b. 1304, d. 1341), true age 33.3; in office from 1325 Ivan I Kalita b. c. 1288 (Wikipedia); Wikidata 1304 is wrong | https://en.wikipedia.org/wiki/Ivan_I_of_Moscow | VERIFIED |
+| MOS ruler: Ivan I Kalita | Ivan I Kalita (Grand Principality of Moscow), age 49 | Ivan I of Moscow (b. 1304, d. 1341), true age 33.3; in office from 1328 Ivan I Kalita b. c. 1288 (Wikipedia); Wikidata 1304 is wrong | https://en.wikipedia.org/wiki/Ivan_I_of_Moscow | VERIFIED |
 | MOS heir: Simeon of Moscow | Simeon of Moscow (Grand Principality of Moscow), age 20 | Simeon of Moscow (b. 1316, d. 1353), true age 20.7; in office from 1316 | https://en.wikipedia.org/wiki/Simeon_of_Moscow | VERIFIED |
 | SRB ruler: Stefan Dušan | Stefan Dušan (Kingdom of Serbia), age 29 | Stefan Dušan (b. 1308, d. 1355), true age 28.8; in office from 1331 | https://en.wikipedia.org/wiki/Stefan_Du%C5%A1an | VERIFIED |
-| SRB heir: Stefan Uroš | Stefan Uroš (Kingdom of Serbia), age 1 | no Wikidata human found by label, alias or search | - | UNVERIFIED |
+| SRB heir: Stefan Uroš | Stefan Uroš (Kingdom of Serbia), age 1 | Stefan Uroš V of Serbia (b. 1337, d. 1371), true age 0.3 | https://en.wikipedia.org/wiki/Stefan_Uro%C5%A1_V | VERIFIED |
 | BUL ruler: Ivan Alexander | Ivan Alexander (Bulgarian Empire (Second)), age 36 | no Wikidata human found by label, alias or search | - | UNVERIFIED |
 | WAL ruler: Basarab I | Basarab I (Principality of Wallachia), age 67 | Basarab I of Wallachia (b. 1280, d. 1352), true age 57.3; in office from 1330 Basarab I's birth year is conjectural (c. 1270-1280) | https://en.wikipedia.org/wiki/Basarab_I_of_Wallachia | UNVERIFIED |
 | GEO ruler: George V the Brilliant | George V the Brilliant (Kingdom of Georgia), age 51 | George V of Georgia (b. 1286, d. 1346), true age 51.3; in office from 1286 | https://en.wikipedia.org/wiki/George_V_of_Georgia | VERIFIED |

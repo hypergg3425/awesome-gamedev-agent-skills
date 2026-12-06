@@ -91,24 +91,21 @@ def apply_events(events: list, verdicts: dict, date: str) -> list:
 						e["reference_url"], e["verified"], e["verified_on"] = row["url"], True, date
 			open(f, "w", encoding="utf-8").write(json.dumps(arr, ensure_ascii=False, indent=1) + ("\n" if raw.endswith("\n") else ""))
 			continue
-		lines = open(f, encoding="utf-8").read().split("\n")
-		changed = False
-		for i, ln in enumerate(lines):
-			m = re.match(r'\s*\{?\s*"id": ?"([^"]+)"', ln) or re.match(r'\[\{"id": ?"([^"]+)"', ln)
-			if not m or m.group(1) not in done:
+		text = raw
+		for eid, (row, v, status) in done.items():
+			m = re.search(r'("id": ?"%s",.*?"source": ?")((?:[^"\\]|\\.)*)(",)' % re.escape(eid), text, re.S)
+			if not m:
 				continue
-			row, v, status = done[m.group(1)]
-			new = re.sub(r',? ?"reference_url": ?"[^"]*"| ?,? ?"verified": ?(true|false)| ?,? ?"verified_on": ?"[^"]*"', "", ln)
+			head, src, tail = m.group(1), m.group(2), m.group(3)
+			# strip earlier annotation keys that directly follow the source
+			after = text[m.end():]
+			after = re.sub(r'^(?:"reference_url":"[^"]*",|"verified":(?:true|false),|"verified_on":"[^"]*",)+', "", after)
 			if v.get("replace"):
-				new = new.replace(v["replace"][0], v["replace"][1])
-			if status in ("VERIFIED", "CORRECTED"):
-				add = '"reference_url":"%s","verified":true,"verified_on":"%s",' % (row["url"], date)
-				new = re.sub(r'("source": ?"(?:[^"\\]|\\.)*",)', lambda mm: mm.group(1) + add, new, count=1)
-			if new != ln:
-				lines[i] = new
-				changed = True
-		if changed:
-			open(f, "w", encoding="utf-8").write("\n".join(lines))
+				src = src.replace(v["replace"][0], v["replace"][1])
+			add = '"reference_url":"%s","verified":true,"verified_on":"%s",' % (row["url"], date) if status in ("VERIFIED", "CORRECTED") else ""
+			text = text[:m.start()] + head + src + tail + add + after
+		if text != raw:
+			open(f, "w", encoding="utf-8").write(text)
 	return res
 
 

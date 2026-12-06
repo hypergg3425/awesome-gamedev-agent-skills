@@ -282,14 +282,14 @@ Status: v2.0 reconstruction by workstream B1. Everything marked `approximate` in
 
 Start date %d-%02d. Method: `tools/verify_history.py` (Wikidata SPARQL + English Wikipedia API; polite cache), adjudications in `tools/history_check/verdicts.json`, applied by `tools/history_apply.py`. Status VERIFIED = person identified, alive at the start date, age within 2 years of the source birth year, and (where Wikidata has office dates) reigning; CORRECTED = game value changed to the source value; UNVERIFIED = not confirmable from the sources (kept as labelled approximation). Rulers named as an office or unnamed by design are not counted. Wikidata births that equal accession years are treated as placeholders.
 
-Counts (named rulers and heirs): CORRECTED 3, UNVERIFIED 41, VERIFIED 52.
+Counts (named rulers and heirs): CORRECTED 3, UNVERIFIED 39, VERIFIED 54.
 
 ### Rulers and heirs
 
 | item | game value | verified value | source URL | status |
 |---|---|---|---|---|
 | OTT ruler: Mehmed II | Mehmed II (Ottoman Sultanate), age 21 | Mehmed II (b. 1432, d. 1481), true age 21.0; in office from 1451 | https://en.wikipedia.org/wiki/Mehmed_II | VERIFIED |
-| OTT heir: Bayezid | Bayezid (Ottoman Sultanate), age 6 | no Wikidata human found by label, alias or search | - | UNVERIFIED |
+| OTT heir: Bayezid | Bayezid (Ottoman Sultanate), age 6 | Bayezid II (b. 1447, d. 1512), true age 5.3 | https://en.wikipedia.org/wiki/Bayezid_II | VERIFIED |
 | BYZ ruler: Constantine XI Palaiologos | Constantine XI Palaiologos (Byzantine Empire), age 48 | Konstantinos XI Palaiologos (b. 1404, d. 1453), true age 49.2; in office from 1449 | https://en.wikipedia.org/wiki/Constantine_XI_Palaiologos | VERIFIED |
 | KAR ruler: İbrahim Bey of Karaman | İbrahim Bey of Karaman (Beylik of Karaman), age 45 | no Wikidata human found by label, alias or search | - | UNVERIFIED |
 | AQQ ruler: Uzun Hasan | Uzun Hasan (Aq Qoyunlu Confederation), age 30 | Uzun Hassan (b. 1423, d. 1478), true age 30.2; in office from 1453 | https://en.wikipedia.org/wiki/Uzun_Hasan | VERIFIED |
@@ -307,7 +307,7 @@ Counts (named rulers and heirs): CORRECTED 3, UNVERIFIED 41, VERIFIED 52.
 | GEN ruler: Doge Pietro di Campofregoso | Doge Pietro di Campofregoso (Republic of Genoa), age 60 | Pietro Fregoso (b. 1412, d. 1459), true age 41.2; in office from 1450 Pietro di Campofregoso birth year not securely documented | https://en.wikipedia.org/wiki/Pietro_di_Campofregoso | UNVERIFIED |
 | PAP ruler: Nicholas V | Nicholas V (Papal States), age 56 | Nicholas V (b. 1397, d. 1455), true age 55.4; in office from 1447 | https://en.wikipedia.org/wiki/Pope_Nicholas_V | VERIFIED |
 | NAP ruler: Alfonso V the Magnanimous | Alfonso V the Magnanimous (Kingdom of Naples and Sicily), age 57 | Alfonso V of Aragon (b. 1396, d. 1458), true age 57.1; in office from 1416 | https://en.wikipedia.org/wiki/Alfonso_V_of_Aragon | VERIFIED |
-| NAP heir: Ferrante of Naples | Ferrante of Naples (Kingdom of Naples and Sicily), age 30 | no Wikidata human found by label, alias or search | - | UNVERIFIED |
+| NAP heir: Ferrante of Naples | Ferrante of Naples (Kingdom of Naples and Sicily), age 30 | Ferdinand I of Naples (b. 1423, d. 1494), true age 29.8; in office from 1424 | https://en.wikipedia.org/wiki/Ferdinand_I_of_Naples | VERIFIED |
 | ARA ruler: Maria of Castile (lieutenant for Alfonso V) | Maria of Castile (lieutenant for Alfonso V) (Crown of Aragon (Queen-Lieutenant Maria)), age 52 | Maria of Castile, Queen of Aragon (b. 1401, d. 1458), true age 51.6 | https://en.wikipedia.org/wiki/Maria_of_Castile | VERIFIED |
 | MIL ruler: Francesco Sforza | Francesco Sforza (Duchy of Milan (Sforza)), age 52 | Francesco I Sforza (b. 1401, d. 1466), true age 51.7; in office from 1450 | https://en.wikipedia.org/wiki/Francesco_I_Sforza | VERIFIED |
 | FLO ruler: Cosimo de' Medici | Cosimo de' Medici (Republic of Florence (Medici)), age 64 | Cosimo de' Medici (b. 1389, d. 1464), true age 63.5; in office from 1389 | https://en.wikipedia.org/wiki/Cosimo_de%27_Medici | VERIFIED |
@@ -322,7 +322,7 @@ Counts (named rulers and heirs): CORRECTED 3, UNVERIFIED 41, VERIFIED 52.
 | BUR ruler: Philip the Good | Philip the Good (Duchy of Burgundy), age 57 | Philip III the Good (b. 1396, d. 1467), true age 56.7; in office from 1419 | https://en.wikipedia.org/wiki/Philip_the_Good | VERIFIED |
 | ENG ruler: Henry VI | Henry VI (Kingdom of England), age 31 | Henry VI of England (b. 1421, d. 1471), true age 31.3; in office from 1422 | https://en.wikipedia.org/wiki/Henry_VI_of_England | VERIFIED |
 | SCO ruler: James II Stewart | James II Stewart (Kingdom of Scotland), age 23 | James II of Scotland (b. 1430, d. 1460), true age 22.5; in office from 1437 | https://en.wikipedia.org/wiki/James_II_of_Scotland | VERIFIED |
-| HRE ruler: Frederick III of Habsburg | Frederick III of Habsburg (Holy Roman Empire), age 38 | Frederick III, Holy Roman Emperor (b. 1415, d. 1493), true age 37.6; in office from 1452 | https://en.wikipedia.org/wiki/Frederick_III,_Holy_Roman_Emperor | VERIFIED |
+| HRE ruler: Frederick III of Habsburg | Frederick III of Habsburg (Holy Roman Empire), age 38 | Frederick III, Holy Roman Emperor (b. 1415, d. 1493), true age 37.6; in office from 1424 | https://en.wikipedia.org/wiki/Frederick_III,_Holy_Roman_Emperor | VERIFIED |
 | BOH ruler: George of Poděbrady | George of Poděbrady (Kingdom of Bohemia (Regency of George of Poděbrady)), age 33 | George of Poděbrady (b. 1420, d. 1471), true age 33.0 | https://en.wikipedia.org/wiki/George_of_Pod%C4%9Bbrady | VERIFIED |
 | CAS ruler: John II of Castile | John II of Castile (Crown of Castile), age 48 | John II of Castile (b. 1405, d. 1454), true age 48.1; in office from 1407 | https://en.wikipedia.org/wiki/John_II_of_Castile | VERIFIED |
 | POR ruler: Afonso V | Afonso V (Kingdom of Portugal), age 21 | Afonso V of Portugal (b. 1432, d. 1481), true age 21.2; in office from 1438 | https://en.wikipedia.org/wiki/Afonso_V_of_Portugal | VERIFIED |

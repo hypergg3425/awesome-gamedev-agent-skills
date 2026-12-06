@@ -90,6 +90,21 @@
    "labels": [
     "Alfonso VI of León and Castile"
    ]
+  },
+  "FLA/heir": {
+   "labels": [
+    "Baldwin VI, Count of Flanders"
+   ]
+  },
+  "SEL/heir": {
+   "labels": [
+    "Malik-Shah I"
+   ]
+  },
+  "NOR/heir": {
+   "labels": [
+    "Magnus II of Norway"
+   ]
   }
  },
  "third_crusade": {
@@ -161,6 +176,86 @@
     "Sökmen II",
     "Begtimur"
    ]
+  },
+  "AYY/heir": {
+   "labels": [
+    "Al-Afdal ibn Salah ad-Din"
+   ]
+  },
+  "BYZ/heir": {
+   "labels": [
+    "Alexios IV Angelos"
+   ]
+  },
+  "CON/heir": {
+   "labels": [
+    "Cathal Crovderg Ua Conchobair"
+   ]
+  },
+  "FRA/heir": {
+   "labels": [
+    "Louis VIII of France"
+   ]
+  },
+  "FLA/heir": {
+   "labels": [
+    "Baldwin V, Count of Hainaut"
+   ]
+  },
+  "HAI/heir": {
+   "labels": [
+    "Baldwin I of Constantinople"
+   ]
+  },
+  "CHM/heir": {
+   "labels": [
+    "Theobald III, Count of Champagne"
+   ]
+  },
+  "BUR/heir": {
+   "labels": [
+    "Odo III, Duke of Burgundy"
+   ]
+  },
+  "TOU/heir": {
+   "labels": [
+    "Raymond VI, Count of Toulouse"
+   ]
+  },
+  "WEL/heir": {
+   "labels": [
+    "Henry V, Count Palatine of the Rhine"
+   ]
+  },
+  "AUS/heir": {
+   "labels": [
+    "Frederick I, Duke of Austria"
+   ]
+  },
+  "GPL/heir": {
+   "labels": [
+    "Odo, Duke of Greater Poland"
+   ]
+  },
+  "MON/heir": {
+   "labels": [
+    "Boniface I of Montferrat"
+   ]
+  },
+  "POR/heir": {
+   "labels": [
+    "Afonso II of Portugal"
+   ]
+  },
+  "BGH/heir": {
+   "labels": [
+    "Yahya ibn Ghaniya"
+   ]
+  },
+  "JIN/heir": {
+   "labels": [
+    "Zhangzong of Jin"
+   ]
   }
  },
  "hundred_years_war": {
@@ -198,6 +293,46 @@
   "HAF": {
    "labels": [
     "Abu Yahya Abu Bakr II"
+   ]
+  },
+  "FRA/heir": {
+   "labels": [
+    "John II of France"
+   ]
+  },
+  "HRE/heir": {
+   "labels": [
+    "Louis V, Duke of Bavaria"
+   ]
+  },
+  "BOH/heir": {
+   "labels": [
+    "Charles IV, Holy Roman Emperor"
+   ]
+  },
+  "HUN/heir": {
+   "labels": [
+    "Louis I of Hungary"
+   ]
+  },
+  "POR/heir": {
+   "labels": [
+    "Peter I of Portugal"
+   ]
+  },
+  "OTT/heir": {
+   "labels": [
+    "Suleiman Pasha"
+   ]
+  },
+  "SRB/heir": {
+   "labels": [
+    "Stefan Uroš V"
+   ]
+  },
+  "MLI/heir": {
+   "labels": [
+    "Mansa Maghan I"
    ]
   }
  },
@@ -268,6 +403,16 @@
   "BNG": {
    "labels": [
     "Nasiruddin Mahmud Shah"
+   ]
+  },
+  "OTT/heir": {
+   "labels": [
+    "Bayezid II"
+   ]
+  },
+  "NAP/heir": {
+   "labels": [
+    "Ferdinand I of Naples"
    ]
   }
  },
@@ -348,6 +493,21 @@
   "TRN": {
    "labels": [
     "Bayan Sirrullah"
+   ]
+  },
+  "ENG/heir": {
+   "labels": [
+    "Mary I of England"
+   ]
+  },
+  "OTT/heir": {
+   "labels": [
+    "Suleiman the Magnificent"
+   ]
+  },
+  "SAF/heir": {
+   "labels": [
+    "Tahmasp I"
    ]
   }
  }

@@ -72,6 +72,17 @@
    "BYZ/heir": {
     "status": "VERIFIED",
     "note": "Michael VII b. c. 1050 (Wikipedia) vs 1059 (Wikidata); game 16 follows c. 1050"
+   },
+   "FLA/heir": {
+    "status": "CORRECTED",
+    "age": 36,
+    "note": "Baldwin VI b. c. 1030: 26 -> 36"
+   },
+   "CAS": {
+    "status": "CORRECTED",
+    "age": 30,
+    "name": "Sancho II of Castile",
+    "note": "1066 realm partitioned: Sancho II (b. c. 1036) holds Castile, Alfonso VI León; previous data showed Alfonso VI over a united Castile-León"
    }
   },
   "third_crusade": {
