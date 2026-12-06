@@ -1,0 +1,471 @@
+{
+ "medieval_stamford_bridge": {
+  "article": "Battle of Stamford Bridge",
+  "expected": [
+   "1066-09-25"
+  ]
+ },
+ "medieval_hastings_eng": {
+  "article": "Battle of Hastings",
+  "expected": [
+   "1066-10-14"
+  ]
+ },
+ "medieval_hastings_nrm": {
+  "article": "Battle of Hastings",
+  "expected": [
+   "1066-10-14"
+  ]
+ },
+ "medieval_harrying": {
+  "article": "Harrying of the North",
+  "expected": [
+   "1069",
+   "1070"
+  ]
+ },
+ "medieval_domesday": {
+  "article": "Domesday Book",
+  "expected": [
+   "1086",
+   "1085"
+  ]
+ },
+ "medieval_manzikert": {
+  "article": "Battle of Manzikert",
+  "expected": [
+   "1071-08-26"
+  ]
+ },
+ "medieval_canossa": {
+  "article": "Walk to Canossa",
+  "expected": [
+   "1077-01"
+  ]
+ },
+ "medieval_toledo": {
+  "article": "Siege of Toledo (1085)",
+  "expected": [
+   "1085-05-25"
+  ]
+ },
+ "medieval_palermo": {
+  "article": "Siege of Palermo (1071–1072)",
+  "expected": [
+   "1072-01-10",
+   "1071"
+  ]
+ },
+ "medieval_clermont": {
+  "article": "Council of Clermont",
+  "expected": [
+   "1095-11-18",
+   "1095-11-27"
+  ]
+ },
+ "medieval_dyrrhachium": {
+  "article": "Battle of Dyrrhachium (1081)",
+  "expected": [
+   "1081-10-18"
+  ]
+ },
+ "medieval_jerusalem": {
+  "article": "Siege of Jerusalem (1099)",
+  "expected": [
+   "1099-07-15"
+  ]
+ },
+ "medieval_worms_concordat": {
+  "article": "Concordat of Worms",
+  "expected": [
+   "1122-09-23"
+  ]
+ },
+ "hyw_guyenne": {
+  "article": "Hundred Years' War",
+  "expected": [
+   "1337-05-24"
+  ]
+ },
+ "hyw_french_title": {
+  "article": "Edward III of England",
+  "expected": [
+   "1340-01-26"
+  ]
+ },
+ "hyw_crecy": {
+  "article": "Battle of Crécy",
+  "expected": [
+   "1346-08-26"
+  ]
+ },
+ "hyw_black_death": {
+  "article": "Black Death",
+  "expected": [
+   "1347",
+   "1351"
+  ]
+ },
+ "hyw_poitiers": {
+  "article": "Battle of Poitiers (1356)",
+  "expected": [
+   "1356-09-19"
+  ]
+ },
+ "hyw_bretigny": {
+  "article": "Treaty of Brétigny",
+  "expected": [
+   "1360-05-08",
+   "1360-10-24"
+  ]
+ },
+ "hyw_peasants": {
+  "article": "Peasants' Revolt",
+  "expected": [
+   "1381-05",
+   "1381-06"
+  ]
+ },
+ "hyw_kosovo": {
+  "article": "Battle of Kosovo",
+  "expected": [
+   "1389-06-15",
+   "1389-06-28"
+  ]
+ },
+ "hyw_nicopolis": {
+  "article": "Battle of Nicopolis",
+  "expected": [
+   "1396-09-25"
+  ]
+ },
+ "hyw_grunwald": {
+  "article": "Battle of Grunwald",
+  "expected": [
+   "1410-07-15"
+  ]
+ },
+ "hyw_agincourt": {
+  "article": "Battle of Agincourt",
+  "expected": [
+   "1415-10-25"
+  ]
+ },
+ "hyw_sluys": {
+  "article": "Battle of Sluys",
+  "expected": [
+   "1340-06-24"
+  ]
+ },
+ "hyw_orleans_fra": {
+  "article": "Siege of Orléans",
+  "expected": [
+   "1429-05-08",
+   "1428-10-12"
+  ]
+ },
+ "hyw_orleans_eng": {
+  "article": "Siege of Orléans",
+  "expected": [
+   "1429-05-08",
+   "1428-10-12"
+  ]
+ },
+ "hyw_troyes": {
+  "article": "Treaty of Troyes",
+  "expected": [
+   "1420-05-21"
+  ]
+ },
+ "tc_audita_tremendi": {
+  "article": "Audita tremendi",
+  "expected": [
+   "1187-10-29"
+  ]
+ },
+ "tc_saladin_tithe": {
+  "article": "Saladin tithe",
+  "expected": [
+   "1188-01-21"
+  ]
+ },
+ "tc_tyre_defence": {
+  "article": "Siege of Tyre (1187–1188)",
+  "expected": [
+   "1187-11-12",
+   "1188-01-01"
+  ]
+ },
+ "tc_tyre_siege": {
+  "article": "Siege of Tyre (1187–1188)",
+  "expected": [
+   "1187-11-12",
+   "1188-01-01"
+  ]
+ },
+ "tc_mainz_curia": {
+  "article": "Third Crusade",
+  "expected": [
+   "1188-03-27"
+  ]
+ },
+ "tc_henry_ii_dies": {
+  "article": "Henry II of England",
+  "expected": [
+   "1189-07-06"
+  ]
+ },
+ "tc_sicily_succession": {
+  "article": "William II of Sicily",
+  "expected": [
+   "1189-11-18"
+  ]
+ },
+ "tc_henry_vi_sicily": {
+  "article": "Constance, Queen of Sicily",
+  "expected": [
+   "1189"
+  ]
+ },
+ "tc_barbarossa_balkans": {
+  "article": "Frederick I, Holy Roman Emperor",
+  "expected": [
+   "1190-06-10",
+   "1189-05"
+  ]
+ },
+ "tc_isaac_dilemma": {
+  "article": "Isaac II Angelos",
+  "expected": [
+   "1195"
+  ]
+ },
+ "tc_acre_siege": {
+  "article": "Siege of Acre (1189–1191)",
+  "expected": [
+   "1189-08-28",
+   "1191-07-12"
+  ]
+ },
+ "tc_saleph": {
+  "article": "Frederick I, Holy Roman Emperor",
+  "expected": [
+   "1190-06-10"
+  ]
+ },
+ "tc_cyprus_richard": {
+  "article": "Richard I of England",
+  "expected": [
+   "1199"
+  ]
+ },
+ "tc_cyprus_isaac": {
+  "article": "Isaac Komnenos of Cyprus",
+  "expected": [
+   "1191"
+  ]
+ },
+ "tc_arsuf": {
+  "article": "Battle of Arsuf",
+  "expected": [
+   "1191-09-07"
+  ]
+ },
+ "tc_conrad_murdered": {
+  "article": "Conrad of Montferrat",
+  "expected": [
+   "1192-04-28"
+  ]
+ },
+ "tc_ramla": {
+  "article": "Treaty of Jaffa",
+  "expected": [
+   "1192-09-02"
+  ]
+ },
+ "tc_richard_captured": {
+  "article": "Richard I of England",
+  "expected": [
+   "1192-12",
+   "1194-02"
+  ]
+ },
+ "tc_saladin_dies": {
+  "article": "Saladin",
+  "expected": [
+   "1193-03-04"
+  ]
+ },
+ "cp_gutenberg": {
+  "article": "Gutenberg Bible",
+  "expected": [
+   "1455"
+  ]
+ },
+ "cp_siege": {
+  "article": "Fall of Constantinople",
+  "expected": [
+   "1453-04-06",
+   "1453-05-29"
+  ]
+ },
+ "cp_fall": {
+  "article": "Fall of Constantinople",
+  "expected": [
+   "1453-05-29"
+  ]
+ },
+ "cp_castillon": {
+  "article": "Battle of Castillon",
+  "expected": [
+   "1453-07-17"
+  ]
+ },
+ "cp_stalbans": {
+  "article": "First Battle of St Albans",
+  "expected": [
+   "1455-05-22"
+  ]
+ },
+ "cp_lodi": {
+  "article": "Peace of Lodi",
+  "expected": [
+   "1454-04-09"
+  ]
+ },
+ "cp_belgrade": {
+  "article": "Siege of Belgrade (1456)",
+  "expected": [
+   "1456-07-22",
+   "1456-07-04"
+  ]
+ },
+ "cp_albulena": {
+  "article": "Battle of Albulena",
+  "expected": [
+   "1457-09-02"
+  ]
+ },
+ "cp_morea": {
+  "article": "Morea",
+  "expected": [
+   "1460"
+  ]
+ },
+ "cp_trebizond": {
+  "article": "Fall of Trebizond",
+  "expected": [
+   "1461-08-15"
+  ]
+ },
+ "em_imperial_election": {
+  "article": "1519 imperial election",
+  "expected": [
+   "1519-06-28"
+  ]
+ },
+ "em_tenochtitlan_azt": {
+  "article": "Siege of Tenochtitlan",
+  "expected": [
+   "1521-08-13"
+  ]
+ },
+ "em_tenochtitlan_spa": {
+  "article": "Siege of Tenochtitlan",
+  "expected": [
+   "1521-08-13"
+  ]
+ },
+ "em_worms": {
+  "article": "Diet of Worms",
+  "expected": [
+   "1521-04-17",
+   "1521-01-28"
+  ]
+ },
+ "em_prussia_secular": {
+  "article": "Prussian Homage",
+  "expected": [
+   "1525-04-10"
+  ]
+ },
+ "em_panipat": {
+  "article": "First Battle of Panipat",
+  "expected": [
+   "1526-04-21"
+  ]
+ },
+ "em_mohacs": {
+  "article": "Battle of Mohács",
+  "expected": [
+   "1526-08-29"
+  ]
+ },
+ "em_sack_rome": {
+  "article": "Sack of Rome (1527)",
+  "expected": [
+   "1527-05-06"
+  ]
+ },
+ "em_vienna": {
+  "article": "Siege of Vienna (1529)",
+  "expected": [
+   "1529-09-27",
+   "1529-10-15"
+  ]
+ },
+ "em_henry_rome": {
+  "article": "Acts of Supremacy",
+  "expected": [
+   "1534-11"
+  ]
+ },
+ "em_augsburg": {
+  "article": "Peace of Augsburg",
+  "expected": [
+   "1555-09-25"
+  ]
+ },
+ "em_lepanto": {
+  "article": "Battle of Lepanto",
+  "expected": [
+   "1571-10-07"
+  ]
+ },
+ "em_armada": {
+  "article": "Spanish Armada",
+  "expected": [
+   "1588-07"
+  ]
+ },
+ "em_pavia_fra": {
+  "article": "Battle of Pavia",
+  "expected": [
+   "1525-02-24"
+  ]
+ },
+ "em_pavia_spa": {
+  "article": "Battle of Pavia",
+  "expected": [
+   "1525-02-24"
+  ]
+ },
+ "em_trent": {
+  "article": "Council of Trent",
+  "expected": [
+   "1545-12-13"
+  ]
+ },
+ "em_st_bartholomew": {
+  "article": "St. Bartholomew's Day massacre",
+  "expected": [
+   "1572-08-24"
+  ]
+ },
+ "em_utrecht": {
+  "article": "Union of Utrecht",
+  "expected": [
+   "1579-01-23"
+  ]
+ }
+}
