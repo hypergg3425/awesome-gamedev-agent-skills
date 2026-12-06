@@ -221,6 +221,8 @@ func _building_row(box: VBoxContainer, s: Dictionary, p: Dictionary, bid: String
 	nm.size_flags_horizontal = Control.SIZE_EXPAND_FILL
 	nm.clip_text = true
 	nm.tooltip_text = Fmt.effects_text(b["effects"])
+	if Loc.has_key("BDESC_" + bid.to_upper()):
+		nm.tooltip_text = Loc.t("BDESC_" + bid.to_upper()) + "\n" + nm.tooltip_text
 	h.add_child(nm)
 	var btn: Button
 	if chk["ok"]:

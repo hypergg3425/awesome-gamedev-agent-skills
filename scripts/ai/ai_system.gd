@@ -303,6 +303,7 @@ static func _building_score(s: Dictionary, cid: String, pid: String, bid: String
 		"intelligence_office": sc = 2.0 + 3.0 * float(EspionageSystem.recent_incidents(s, cid))
 		"shipyard": sc = (3.0 + (8.0 if pd["coastal"] else 0.0)) * _w(W, "navy") * 0.5
 		"gendarmerie": sc = 2.0 + (10.0 if float(p["unrest"]) > 30.0 else 0.0) + (6.0 if FactionsSystem.coup_chance(s, cid, c) > 0.0 else 0.0)
+		_: sc = AiModernBuildings.score(s, cid, pid, bid, W, at_war, frontier)
 	return sc
 
 static func _research(s: Dictionary, cid: String, ai: Dictionary, W: Dictionary, rng: GameRng) -> void:

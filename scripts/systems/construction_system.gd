@@ -65,7 +65,7 @@ static func can_build(s: Dictionary, cid: String, pid: String, bid: String) -> D
 		return {"ok": false, "reason": "BUILD_ERR_DEV", "params": {"dev": req["min_dev"]}}
 	if cur == 0 and Mods.used_slots(p) >= Mods.building_slots(p):
 		return {"ok": false, "reason": "BUILD_ERR_SLOTS"}
-	if c["gov"] == "tribal_confederation" and bid in ["university", "trading_center", "admin_center", "railway", "canal", "bridge", "cultural_institution", "arsenal", "military_academy"]:
+	if c["gov"] == "tribal_confederation" and (bid in ["university", "trading_center", "admin_center", "railway", "canal", "bridge", "cultural_institution", "arsenal", "military_academy"] or bool(b.get("modern", false))):
 		return {"ok": false, "reason": "BUILD_ERR_GOV"}
 	var cost := cost_of(s, cid, bid, lvl)
 	var shortage := {}

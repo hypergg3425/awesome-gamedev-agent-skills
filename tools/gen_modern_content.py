@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 """Generates data/technologies_modern.json and data/units_modern.json (workstream I, modern era).
-Era-5 technologies (one per line, level 5, introduced 1950-2005) and four modern units. All numbers are GAMEPLAY ESTIMATES
+Era-5 technologies (one per line, level 5, introduced 1950-2005), eight modern units and (via tools/gen_modern_buildings.py) the modern buildings + their strings. All numbers are GAMEPLAY ESTIMATES
 (level-4 effects scaled by ~1.25); unit statistics are an abstraction, not real-world data. Run: python3 tools/gen_modern_content.py"""
 import json, os
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
@@ -54,6 +54,18 @@ units = dict([
  U(id='destroyer', cls='naval', name={'en': 'Destroyers', 'tr': 'Muhripler'}, fire=30, shock=6, defense=10, morale=9, move=6,
    cost={'gold': 54, 'manpower': 0, 'iron': 2.2, 'coal': 1.2}, upkeep=6.5, supply=0.8, siege=0, tech=['naval_warfare', 4], tech_also=['industry', 4], year_min=1905,
    naval=True, transport=2, role='cruiser', raid=2.6, escort=2.2, blockade=1.6, endurance=8, rough=0.7),
+ # workstream M: further modern units (all statistics are gameplay abstractions, marked approximate)
+ U(id='attack_helicopter', cls='cavalry', name={'en': 'Attack Helicopters (abstraction)', 'tr': 'Taarruz Helikopterleri (soyutlama)'}, fire=20, shock=12, defense=5, morale=8, move=6,
+   cost={'gold': 50, 'manpower': 1.0, 'iron': 1.4, 'coal': 0.9}, upkeep=6.5, supply=1.6, siege=1, tech=['cavalry_doctrine', 4], tech_also=['industry', 4], year_min=1960, tags=['air']),
+ U(id='missile_battery', cls='artillery', name={'en': 'Missile Batteries', 'tr': 'Füze Bataryaları'}, fire=32, shock=0, defense=3, morale=7, move=3,
+   cost={'gold': 48, 'manpower': 1.0, 'iron': 1.8, 'coal': 0.8}, upkeep=7.0, supply=1.4, siege=8, tech=['artillery', 4], tech_also=['science', 3], year_min=1960, tags=['firearm']),
+ U(id='submarine', cls='naval', name={'en': 'Submarines', 'tr': 'Denizaltılar'}, fire=22, shock=3, defense=4, morale=8, move=5,
+   cost={'gold': 48, 'manpower': 0, 'iron': 2.0, 'coal': 1.0}, upkeep=5.8, supply=0.8, siege=0, tech=['naval_warfare', 4], tech_also=['industry', 4], year_min=1915,
+   naval=True, transport=0, role='raider', raid=3.2, escort=0.2, blockade=2.2, endurance=9, rough=0.5),
+ U(id='aircraft_carrier', cls='naval', name={'en': 'Aircraft Carriers (abstraction)', 'tr': 'Uçak Gemileri (soyutlama)'}, fire=24, shock=6, defense=14, morale=10, move=5,
+   cost={'gold': 130, 'manpower': 0, 'iron': 4.5, 'coal': 2.6}, upkeep=12.0, supply=1.0, siege=0, tech=['naval_warfare', 4], tech_also=['engineering', 4], year_min=1925,
+   naval=True, transport=8, role='line', raid=1.0, escort=1.6, blockade=2.0, endurance=8, rough=0.8),
 ])
 json.dump(units, open(ROOT + '/data/units_modern.json', 'w'), ensure_ascii=False, indent=1)
 print(len(techs), 'techs', len(units), 'units')
+exec(open(ROOT + '/tools/gen_modern_buildings.py', encoding='utf-8').read())

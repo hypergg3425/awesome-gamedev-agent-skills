@@ -1,7 +1,7 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" width="64" height="64">
 <g fill="none" stroke="#ffffff" stroke-width="4" stroke-linecap="round" stroke-linejoin="round">
-<polygon points="14,56 18,40 28,32 20,30 10,36 8,28 22,12 28,8 32,14 42,14 52,30 52,56"/>
-<circle cx="33" cy="22" r="2.5" fill="#ffffff" stroke="none"/>
-<polyline points="12,52 52,12"/>
+<polyline points="8,56 52,8" stroke-width="4"/>
+<path d="M52 4 L60 12 L50 14 Z" fill="#ffffff" fill-rule="evenodd" stroke-width="1.2"/>
+<path d="M26 22 H54 V36 Q54 50 40 58 Q26 50 26 36 Z M38 28 L42 28 L42 50 L38 50 Z M30 33 L50 33 L50 37 L30 37 Z" fill="#ffffff" fill-rule="evenodd" stroke-width="1.2"/>
 </g>
 </svg>

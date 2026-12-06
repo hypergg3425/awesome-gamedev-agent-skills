@@ -1,9 +1,5 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" width="64" height="64">
 <g fill="none" stroke="#ffffff" stroke-width="4" stroke-linecap="round" stroke-linejoin="round">
-<polyline points="14,56 26,8"/>
-<polyline points="50,56 38,8"/>
-<polyline points="32,54 32,46"/>
-<polyline points="32,36 32,28"/>
-<polyline points="32,20 32,14"/>
+<path d="M25 8 L39 8 L60 54 L4 54 Z M30.5 12 L33.5 12 L34.5 20 L29.5 20 Z M29 27 L35 27 L36.5 38 L27.5 38 Z M27 45 L37 45 L39 53 L25 53 Z" fill="#ffffff" fill-rule="evenodd" stroke-width="1.2"/>
 </g>
 </svg>

@@ -96,6 +96,18 @@
   ],
   "destroyer": [
    "destroyer"
+  ],
+  "heli": [
+   "attack_helicopter"
+  ],
+  "missile": [
+   "missile_battery"
+  ],
+  "sub": [
+   "submarine"
+  ],
+  "carrier": [
+   "aircraft_carrier"
   ]
  }
 }
