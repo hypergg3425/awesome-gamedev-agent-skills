@@ -1,0 +1,503 @@
+{
+ "rulers": {
+  "medieval_europe": {
+   "ENG": {
+    "status": "VERIFIED",
+    "note": "Birth c. 1022 (Wikipedia) vs 1026 (Wikidata); game keeps c. 1022"
+   },
+   "TOU": {
+    "status": "UNVERIFIED",
+    "note": "Birth c. 1040-1045 disputed; age approximate"
+   },
+   "TUS": {
+    "status": "VERIFIED",
+    "note": "Birth c. 1017-1020 (sources differ); age 46 within tolerance"
+   },
+   "BOH": {
+    "status": "CORRECTED",
+    "age": 34,
+    "note": "Vratislaus II b. c. 1032: age 31 -> 34"
+   },
+   "SWE": {
+    "status": "UNVERIFIED",
+    "note": "Stenkil birth unknown (Wikidata value is a placeholder)"
+   },
+   "BRI": {
+    "status": "CORRECTED",
+    "age": 36,
+    "note": "Conan II b. c. 1030 (Wikidata): age 33 -> 36"
+   },
+   "GHN": {
+    "status": "UNVERIFIED",
+    "note": "Tunka Manin birth not securely documented"
+   },
+   "KKH": {
+    "status": "UNVERIFIED",
+    "note": "Wikidata gives Boritigin (b. 998); dating of Ibrahim Tamghach-Khan's birth uncertain"
+   },
+   "PAL": {
+    "status": "UNVERIFIED",
+    "note": "Wikidata birth equals accession year (placeholder)"
+   },
+   "WCH": {
+    "status": "UNVERIFIED",
+    "note": "Wikidata birth equals accession year (placeholder)"
+   },
+   "CHL": {
+    "status": "UNVERIFIED",
+    "note": "Wikidata birth equals accession year (placeholder)"
+   },
+   "KHM": {
+    "status": "UNVERIFIED",
+    "note": "Wikidata birth 1050 is a placeholder; Harshavarman III r. 1066-1080 only checked by reign"
+   },
+   "NRM/heir": {
+    "status": "CORRECTED",
+    "note": "Robert Curthose b. c. 1051-1054: 15 -> 13",
+    "age": 13
+   },
+   "TUS/heir": {
+    "status": "VERIFIED",
+    "note": "Matilda of Tuscany b. 1046 (Wikipedia) vs 1040 (Wikidata); game 20 follows 1046"
+   },
+   "NIT/heir": {
+    "status": "CORRECTED",
+    "note": "Bohemond b. c. 1054-1058 (sources differ): 8 -> 12",
+    "age": 12
+   },
+   "ZIR/heir": {
+    "status": "UNVERIFIED",
+    "note": "Yahya ibn Tamim birth year disputed (1065 vs c. 1074)"
+   },
+   "BYZ/heir": {
+    "status": "VERIFIED",
+    "note": "Michael VII b. c. 1050 (Wikipedia) vs 1059 (Wikidata); game 16 follows c. 1050"
+   }
+  },
+  "third_crusade": {
+   "ANT": {
+    "status": "CORRECTED",
+    "age": 43,
+    "note": "Bohemond III b. c. 1144: age 39 -> 43"
+   },
+   "ROM": {
+    "status": "CORRECTED",
+    "age": 74,
+    "note": "Kilij Arslan II b. c. 1113: 72 -> 74"
+   },
+   "ELD": {
+    "status": "UNVERIFIED",
+    "note": "Wikidata birth 1101 implausible; Qizil Arslan r. 1186-1191 confirmed"
+   },
+   "KHW": {
+    "status": "UNVERIFIED",
+    "note": "Tekish birth uncertain (Wikidata 1132 conflicts with game); reign 1172-1200 not disputed"
+   },
+   "KTI": {
+    "status": "CORRECTED",
+    "age": 35,
+    "note": "Yelu Zhilugu b. 1153: 40 -> 35"
+   },
+   "GEO": {
+    "status": "VERIFIED",
+    "note": "Tamar b. c. 1160 (Wikipedia) vs 1166 (Wikidata); game 27 follows c. 1160"
+   },
+   "BYZ": {
+    "status": "VERIFIED",
+    "note": ""
+   },
+   "SRB": {
+    "status": "CORRECTED",
+    "age": 74,
+    "note": "Stefan Nemanja b. c. 1113/14: 78 -> 74"
+   },
+   "FLA": {
+    "status": "VERIFIED",
+    "note": "Philip I, Count of Flanders (Philip of Alsace) b. 1142/43"
+   },
+   "BUR": {
+    "status": "VERIFIED",
+    "note": "Hugh III b. 1142 (Wikipedia) vs 1148 (Wikidata); game keeps 45"
+   },
+   "BRA": {
+    "status": "UNVERIFIED",
+    "note": "Search matched Otto II of Meissen, not Otto II of Brandenburg; not verified"
+   },
+   "POM": {
+    "status": "VERIFIED",
+    "note": "Bogislaw I b. c. 1127-1130"
+   },
+   "SWE": {
+    "status": "UNVERIFIED",
+    "note": "Knut Eriksson birth not documented (Wikidata 1150 vs game 45)"
+   },
+   "PAP": {
+    "status": "CORRECTED",
+    "age": 87,
+    "note": "Gregory VIII b. c. 1100: 80 -> 87"
+   },
+   "VEN": {
+    "status": "UNVERIFIED",
+    "note": "Orio Mastropiero's birth year is not documented; Wikidata value 1150 not credible"
+   },
+   "SEN": {
+    "status": "CORRECTED",
+    "age": 69,
+    "note": "Lakshmana Sena b. c. 1118: 60 -> 69"
+   },
+   "CHO": {
+    "status": "UNVERIFIED",
+    "note": "Wikidata birth equals accession year (placeholder)"
+   },
+   "KHM": {
+    "status": "VERIFIED",
+    "note": "Jayavarman VII b. c. 1122-1128"
+   },
+   "ANT/heir": {
+    "status": "CORRECTED",
+    "note": "Raymond of Antioch b. 1170: 14 -> 17",
+    "age": 17
+   },
+   "ROM/heir": {
+    "status": "UNVERIFIED",
+    "note": "Kaykhusraw I birth c. 1164-1177 (sources differ)"
+   },
+   "ENG/heir": {
+    "status": "VERIFIED",
+    "note": "Wikidata search matched the wrong Richard; Richard I b. 8 September 1157, age 30 correct",
+    "url": "https://en.wikipedia.org/wiki/Richard_I_of_England",
+    "manual": true
+   },
+   "WAL/heir": {
+    "status": "UNVERIFIED",
+    "note": "Search matched a different Gruffydd ap Rhys; not verified"
+   },
+   "BOH/heir": {
+    "status": "CORRECTED",
+    "note": "Conrad II Otto b. c. 1136-1141: 30 -> 46",
+    "age": 46
+   },
+   "DEN/heir": {
+    "status": "VERIFIED",
+    "note": "Wikidata match was a different Valdemar; Valdemar II b. 28 June 1170, age 17 correct",
+    "url": "https://en.wikipedia.org/wiki/Valdemar_II_of_Denmark",
+    "manual": true
+   },
+   "NOR/heir": {
+    "status": "CORRECTED",
+    "note": "Haakon III b. c. 1182: 10 -> 5",
+    "age": 5
+   },
+   "SIL/heir": {
+    "status": "UNVERIFIED",
+    "note": "Henry the Bearded b. c. 1165-1170 (sources differ)"
+   },
+   "CUM": {
+    "status": "UNVERIFIED",
+    "note": "Konchak birth c. 1150 (Wikidata) conflicts with game; not accepted"
+   },
+   "ALM/heir": {
+    "status": "CORRECTED",
+    "note": "Muhammad al-Nasir b. 1182: 10 -> 5",
+    "age": 5
+   },
+   "GHR": {
+    "status": "UNVERIFIED",
+    "note": "Muhammad of Ghor birth c. 1144-1149 (sources differ)"
+   }
+  },
+  "hundred_years_war": {
+   "HRE": {
+    "status": "VERIFIED",
+    "note": "Louis IV b. 1282 (Wikipedia; Wikidata 1286): game 55 follows 1282"
+   },
+   "TEU": {
+    "status": "UNVERIFIED",
+    "note": "Dietrich von Altenburg's birth year not documented"
+   },
+   "PAP": {
+    "status": "CORRECTED",
+    "age": 57,
+    "note": "Benedict XII b. c. 1280: 52 -> 57"
+   },
+   "VEN": {
+    "status": "CORRECTED",
+    "age": 79,
+    "note": "Francesco Dandolo b. 1258: 75 -> 79"
+   },
+   "MOS": {
+    "status": "VERIFIED",
+    "note": "Ivan I Kalita b. c. 1288 (Wikipedia); Wikidata 1304 is wrong"
+   },
+   "WAL": {
+    "status": "UNVERIFIED",
+    "note": "Basarab I's birth year is conjectural (c. 1270-1280)"
+   },
+   "TRE": {
+    "status": "CORRECTED",
+    "age": 22,
+    "note": "Basil of Trebizond b. 1315: 30 -> 22"
+   },
+   "GAV": {
+    "status": "CORRECTED",
+    "age": 29,
+    "note": "Yuri II Boleslav b. 1308: 27 -> 29"
+   },
+   "ETH": {
+    "status": "UNVERIFIED",
+    "note": "Wikidata birth equals accession year (placeholder)"
+   },
+   "JAL": {
+    "status": "UNVERIFIED",
+    "note": "Hasan Buzurg's birth uncertain (c. 1300-1305)"
+   },
+   "CHO": {
+    "status": "UNVERIFIED",
+    "note": "Hasan Kuchak took power only in 1338; Chobanid ruler of 1337 not securely identified"
+   },
+   "DEL": {
+    "status": "UNVERIFIED",
+    "note": "Muhammad bin Tughluq birth c. 1290-1300 (sources differ)"
+   },
+   "VIJ": {
+    "status": "UNVERIFIED",
+    "note": "Harihara I birth not documented"
+   },
+   "MJP": {
+    "status": "VERIFIED",
+    "note": "Tribhuwana b. c. 1309"
+   },
+   "CHM": {
+    "status": "UNVERIFIED",
+    "note": "Che A Nan / Jaya Ananda identification and birth uncertain"
+   },
+   "HNT": {
+    "status": "CORRECTED",
+    "age": 29,
+    "note": "Binnya E Law b. c. 1308: 40 -> 29"
+   },
+   "LIT/heir": {
+    "status": "CORRECTED",
+    "note": "Algirdas b. c. 1296: 30 -> 41 (Jaunutis was Gediminas's designated heir; Algirdas kept as the notable son)",
+    "age": 41
+   },
+   "BYZ/heir": {
+    "status": "VERIFIED",
+    "note": "Wikidata match was John Palaiologos (d. 1327); John V b. 18 June 1332, age 5 correct",
+    "url": "https://en.wikipedia.org/wiki/John_V_Palaiologos",
+    "manual": true
+   }
+  },
+  "fall_of_constantinople": {
+   "WAL": {
+    "status": "UNVERIFIED",
+    "note": "Search matched Wladyslaw II Jagiello; Vladislav II of Wallachia (r. 1447-1456) birth not verified"
+   },
+   "MOL": {
+    "status": "CORRECTED",
+    "age": 15,
+    "note": "Alexandrel b. 1438: 25 -> 15"
+   },
+   "GEN": {
+    "status": "UNVERIFIED",
+    "note": "Pietro di Campofregoso birth year not securely documented"
+   },
+   "ZET": {
+    "status": "CORRECTED",
+    "age": 27,
+    "note": "Stefan Crnojevic b. 1426: 40 -> 27"
+   },
+   "GHD": {
+    "status": "CORRECTED",
+    "age": 62,
+    "note": "Kucuk Muhammad b. 28 June 1391 (Wikipedia): 45 -> 62"
+   },
+   "BNI": {
+    "status": "UNVERIFIED",
+    "note": "Ewuare birth not documented"
+   },
+   "KHM": {
+    "status": "UNVERIFIED",
+    "note": "Ponhea Yat dates contested; Wikidata 1393 not accepted"
+   },
+   "LNX": {
+    "status": "VERIFIED",
+    "note": ""
+   },
+   "AVA": {
+    "status": "UNVERIFIED",
+    "note": "Narapati of Ava birth not securely documented"
+   },
+   "BRU": {
+    "status": "UNVERIFIED",
+    "note": "Wikidata birth 1450 is a placeholder"
+   },
+   "LOD": {
+    "status": "UNVERIFIED",
+    "note": "Bahlul Lodi birth uncertain (c. 1400 vs c. 1420)"
+   },
+   "VIJ": {
+    "status": "UNVERIFIED",
+    "note": "Wikidata birth 1446 conflicts with reign from 1446; placeholder"
+   },
+   "KSH": {
+    "status": "UNVERIFIED",
+    "note": "Zain-ul-Abidin birth c. 1395-1401 (sources differ)"
+   },
+   "KTT": {
+    "status": "UNVERIFIED",
+    "note": "Parakramabahu VI birth not documented"
+   },
+   "FRA/heir": {
+    "status": "VERIFIED",
+    "note": "Wikidata match was a different Louis; Dauphin Louis (XI) b. 3 July 1423, age 29 correct",
+    "url": "https://en.wikipedia.org/wiki/Louis_XI",
+    "manual": true
+   },
+   "BHM": {
+    "status": "UNVERIFIED",
+    "note": "Ahmad Shah II birth not documented (Wikidata 1429 implausible)"
+   }
+  },
+  "early_modern": {
+   "IRE": {
+    "status": "CORRECTED",
+    "age": 39,
+    "note": "Conn O'Neill b. c. 1480: 35 -> 39"
+   },
+   "MAR": {
+    "status": "UNVERIFIED",
+    "note": "Birth year of Muhammad al-Burtuqali uncertain"
+   },
+   "GEO": {
+    "status": "CORRECTED",
+    "age": 46,
+    "note": "David X of Kartli b. 1473: 37 -> 46"
+   },
+   "ETH": {
+    "status": "CORRECTED",
+    "age": 19,
+    "note": "Lebna Dengel b. c. 1500: 23 -> 19"
+   },
+   "AYU": {
+    "status": "CORRECTED",
+    "age": 47,
+    "note": "Ramathibodi II b. 1472: 50 -> 47"
+   },
+   "MGL": {
+    "status": "CORRECTED",
+    "age": 15,
+    "note": "Bodi Alagh Khan b. 1504: 25 -> 15"
+   },
+   "KZK": {
+    "status": "UNVERIFIED",
+    "note": "Search matched the wrong Qasim Khan; Kazakh Qasim (r. 1511-1521) birth uncertain"
+   },
+   "ARG": {
+    "status": "CORRECTED",
+    "age": 54,
+    "note": "Shah Beg Arghun b. 1465: 39 -> 54"
+   },
+   "GJP": {
+    "status": "UNVERIFIED",
+    "note": "Wikidata birth 1500 is a placeholder"
+   },
+   "BNG": {
+    "status": "UNVERIFIED",
+    "note": "Alauddin Husain Shah r. 1493-1519 (died in 1519, possibly before June); not verified"
+   },
+   "KTT": {
+    "status": "UNVERIFIED",
+    "note": "Vijayabahu VII birth uncertain"
+   },
+   "PGU": {
+    "status": "CORRECTED",
+    "age": 50,
+    "note": "Binnya Ran II b. 1469: 60 -> 50"
+   },
+   "AVA": {
+    "status": "VERIFIED",
+    "note": ""
+   },
+   "KHM": {
+    "status": "CORRECTED",
+    "age": 33,
+    "note": "Ang Chan I (Chan Reachea) b. 1486: 25 -> 33"
+   },
+   "LNX": {
+    "status": "CORRECTED",
+    "age": 54,
+    "note": "Visunarat b. 1465: 45 -> 54"
+   },
+   "VIE": {
+    "status": "CORRECTED",
+    "age": 13,
+    "note": "Le Tuong Duc was killed in 1516; the emperor of 1519 is Le Chieu Tong (r. 1516-1522, b. 1506)",
+    "name": "Lê Chiêu Tông"
+   },
+   "BRU": {
+    "status": "UNVERIFIED",
+    "note": "Wikidata birth 1500 is a placeholder"
+   },
+   "DMK": {
+    "status": "UNVERIFIED",
+    "note": "Wikidata birth 1480 is a placeholder"
+   },
+   "BNI": {
+    "status": "UNVERIFIED",
+    "note": "Esigie birth not documented"
+   },
+   "POR/heir": {
+    "status": "VERIFIED",
+    "note": "Wikidata match wrong; John (III) b. 6 June 1502, age 17 correct",
+    "url": "https://en.wikipedia.org/wiki/John_III_of_Portugal",
+    "manual": true
+   },
+   "FRA/heir": {
+    "status": "VERIFIED",
+    "note": "Wikidata match wrong; Dauphin Francis b. 28 February 1518, age 1 correct",
+    "url": "https://en.wikipedia.org/wiki/Francis_III,_Duke_of_Brittany",
+    "manual": true
+   },
+   "UZB": {
+    "status": "CORRECTED",
+    "note": "Kuchkunji b. c. 1452: 61 -> 67",
+    "age": 67
+   },
+   "YEM": {
+    "status": "UNVERIFIED",
+    "note": "Tahirid ruler Amir ibn Abd al-Wahhab died in 1517 when the Mamluks took Zabid; the sultanate of 1519 is a remnant, ruler not identifiable"
+   },
+   "HOJ": {
+    "status": "UNVERIFIED",
+    "note": "Hojo Ujitsuna succeeded Soun only in August 1519; in June 1519 Soun still headed the clan"
+   }
+  }
+ },
+ "events": {
+  "tc_saladin_tithe": {
+   "status": "CORRECTED",
+   "replace": [
+    "Council at Gisors, 21 Jan 1188",
+    "Council at Gisors, 22 Jan 1188"
+   ],
+   "note": "Third Crusade (Wikipedia): Gisors, 22 January 1188; game said 21"
+  },
+  "tc_sicily_succession": {
+   "status": "CORRECTED",
+   "replace": [
+    "Death of William II, 18 Nov 1189",
+    "Death of William II, 11 Nov 1189"
+   ],
+   "note": "William II of Sicily (Wikipedia): died 11 November 1189 (some sources give 18 November); game said 18"
+  },
+  "hyw_french_title": {
+   "status": "UNVERIFIED",
+   "note": "Ghent proclamation of Edward as King of France in January 1340 is in Wikipedia (Hundred Years' War), the day 26 Jan comes from Rymer and was not machine-confirmed"
+  },
+  "em_prussia_secular": {
+   "status": "VERIFIED",
+   "note": "Treaty of Krakow 8 April 1525; the homage ceremony was 10 April 1525 (Prussian Homage, Wikipedia)"
+  }
+ }
+}

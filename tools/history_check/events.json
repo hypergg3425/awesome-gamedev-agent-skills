@@ -158,14 +158,14 @@
   ]
  },
  "hyw_orleans_fra": {
-  "article": "Siege of Orléans",
+  "article": "Siege of Orléans (1428–1429)",
   "expected": [
    "1429-05-08",
    "1428-10-12"
   ]
  },
  "hyw_orleans_eng": {
-  "article": "Siege of Orléans",
+  "article": "Siege of Orléans (1428–1429)",
   "expected": [
    "1429-05-08",
    "1428-10-12"
@@ -190,21 +190,21 @@
   ]
  },
  "tc_tyre_defence": {
-  "article": "Siege of Tyre (1187–1188)",
+  "article": "Siege of Tyre (1187)",
   "expected": [
    "1187-11-12",
    "1188-01-01"
   ]
  },
  "tc_tyre_siege": {
-  "article": "Siege of Tyre (1187–1188)",
+  "article": "Siege of Tyre (1187)",
   "expected": [
    "1187-11-12",
    "1188-01-01"
   ]
  },
  "tc_mainz_curia": {
-  "article": "Third Crusade",
+  "article": "Curia Christi",
   "expected": [
    "1188-03-27"
   ]
@@ -222,7 +222,7 @@
   ]
  },
  "tc_henry_vi_sicily": {
-  "article": "Constance, Queen of Sicily",
+  "article": "Constance I of Sicily",
   "expected": [
    "1189"
   ]
@@ -278,7 +278,7 @@
   ]
  },
  "tc_ramla": {
-  "article": "Treaty of Jaffa",
+  "article": "Treaty of Jaffa (1192)",
   "expected": [
    "1192-09-02"
   ]

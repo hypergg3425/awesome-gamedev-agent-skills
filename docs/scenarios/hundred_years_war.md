@@ -257,3 +257,155 @@ Status: v2.0 reconstruction by workstream B1. Everything marked `approximate` in
 * **PNN - Malay Peninsula and Sumatran Coastal Polities**: A cultural group, not one state: the political map of this region and date is not securely documented, so no ruler is named.
 * **SAM - Sami and Northern Finnic Peoples**: Reindeer-herding peoples of Lapland; no state.
 * **ALBL - Albanian Lords (Angevin Durrës and the highland clans)**: Angevin claims over Durrës (Kingdom of Albania) were fading; Serbia conquers the region in 1343-1346.
+
+<!-- L1-LOG-BEGIN -->
+
+## Verification log (workstream L1, 2026-12-06)
+
+Start date %d-%02d. Method: `tools/verify_history.py` (Wikidata SPARQL + English Wikipedia API; polite cache), adjudications in `tools/history_check/verdicts.json`, applied by `tools/history_apply.py`. Status VERIFIED = person identified, alive at the start date, age within 2 years of the source birth year, and (where Wikidata has office dates) reigning; CORRECTED = game value changed to the source value; UNVERIFIED = not confirmable from the sources (kept as labelled approximation). Rulers named as an office or unnamed by design are not counted. Wikidata births that equal accession years are treated as placeholders.
+
+Counts (named rulers and heirs): CORRECTED 6, UNVERIFIED 44, VERIFIED 48.
+
+### Rulers and heirs
+
+| item | game value | verified value | source URL | status |
+|---|---|---|---|---|
+| ENG ruler: Edward III | Edward III (Kingdom of England), age 24 | Edward III of England (b. 1312, d. 1377), true age 24.5; in office from 1327 | https://en.wikipedia.org/wiki/Edward_III | VERIFIED |
+| ENG heir: Edward of Woodstock | Edward of Woodstock (Kingdom of England), age 6 | Edward, the Black Prince (b. 1330, d. 1376), true age 6.9; in office from 1330 | https://en.wikipedia.org/wiki/Edward_the_Black_Prince | VERIFIED |
+| SCO ruler: David II (under regency) | David II (under regency) (Kingdom of Scotland), age 13 | David II of Scotland (b. 1324, d. 1371), true age 13.2; in office from 1329 | https://en.wikipedia.org/wiki/David_II_of_Scotland | VERIFIED |
+| FRA ruler: Philip VI of Valois | Philip VI of Valois (Kingdom of France), age 44 | Philip VI of France (b. 1293, d. 1350), true age 43.5; in office from 1328 | https://en.wikipedia.org/wiki/Philip_VI_of_France | VERIFIED |
+| FRA heir: John of Normandy | John of Normandy (Kingdom of France), age 18 | no Wikidata human found by label, alias or search | - | UNVERIFIED |
+| BUR ruler: Eudes IV of Burgundy | Eudes IV of Burgundy (Duchy of Burgundy), age 42 | Odo IV, Duke of Burgundy (b. 1295, d. 1350), true age 42.3 | https://en.wikipedia.org/wiki/Odo_IV_of_Burgundy | VERIFIED |
+| FLA ruler: Louis I of Nevers | Louis I of Nevers (County of Flanders), age 33 | Louis I (b. 1304, d. 1346), true age 33.3; in office from 1304 | https://en.wikipedia.org/wiki/Louis_I_of_Flanders | VERIFIED |
+| BRI ruler: John III of Brittany | John III of Brittany (Duchy of Brittany), age 51 | John III of Brittany (b. 1286, d. 1341), true age 51.2 | https://en.wikipedia.org/wiki/John_III_of_Brittany | VERIFIED |
+| HRE ruler: Louis IV the Bavarian | Louis IV the Bavarian (Holy Roman Empire), age 55 | Louis IV of Bavaria (b. 1286, d. 1347), true age 51.3; in office from 1328 Louis IV b. 1282 (Wikipedia; Wikidata 1286): game 55 follows 1282 | https://en.wikipedia.org/wiki/Louis_IV,_Holy_Roman_Emperor | VERIFIED |
+| HRE heir: Louis V of Brandenburg | Louis V of Brandenburg (Holy Roman Empire), age 22 | no Wikidata human found by label, alias or search | - | UNVERIFIED |
+| AUS ruler: Albert II the Lame | Albert II the Lame (Duchy of Austria (Habsburg)), age 39 | Albert II, Duke of Austria (b. 1298, d. 1358), true age 38.4; in office from 1326 | https://en.wikipedia.org/wiki/Albert_II_of_Austria | VERIFIED |
+| BOH ruler: John of Luxembourg (the Blind) | John of Luxembourg (the Blind) (Kingdom of Bohemia), age 41 | John of Bohemia (b. 1296, d. 1346), true age 40.8; in office from 1310 | https://en.wikipedia.org/wiki/John_of_Bohemia | VERIFIED |
+| BOH heir: Charles of Moravia | Charles of Moravia (Kingdom of Bohemia), age 21 | no Wikidata human found by label, alias or search | - | UNVERIFIED |
+| TEU ruler: Dietrich von Altenburg | Dietrich von Altenburg (Teutonic Order), age 55 | Dietrich von Altenburg (b. 1250, d. 1341), true age 87.3 Dietrich von Altenburg's birth year not documented | https://en.wikipedia.org/wiki/Dietrich_von_Altenburg | UNVERIFIED |
+| POL ruler: Casimir III the Great | Casimir III the Great (Kingdom of Poland), age 27 | Casimir III the Great (b. 1310, d. 1370), true age 27.1; in office from 1333 | https://en.wikipedia.org/wiki/Casimir_III_the_Great | VERIFIED |
+| LIT ruler: Gediminas | Gediminas (Grand Duchy of Lithuania), age 62 | Gediminas (b. 1275, d. 1341), true age 62.3; in office from 1316 | https://en.wikipedia.org/wiki/Gediminas | VERIFIED |
+| LIT heir: Algirdas | Algirdas (Grand Duchy of Lithuania), age 30 | age set to 41. Algirdas (b. 1296, d. 1377), true age 41.3 Algirdas b. c. 1296: 30 -> 41 (Jaunutis was Gediminas's designated heir; Algirdas kept as the notable son) | https://en.wikipedia.org/wiki/Algirdas | CORRECTED |
+| HUN ruler: Charles I Robert of Anjou | Charles I Robert of Anjou (Kingdom of Hungary), age 49 | Charles I of Hungary (b. 1288, d. 1342), true age 49.3; in office from 1308 | https://en.wikipedia.org/wiki/Charles_I_of_Hungary | VERIFIED |
+| HUN heir: Louis of Hungary | Louis of Hungary (Kingdom of Hungary), age 11 | no Wikidata human found by label, alias or search | - | UNVERIFIED |
+| DEN ruler: Gerhard III of Holstein (regent) | Gerhard III of Holstein (regent) (Kingdom of Denmark), age 45 | Gerhard III (b. 1293, d. 1340), true age 44.3 | https://en.wikipedia.org/wiki/Gerhard_III_of_Holstein-Rendsburg | VERIFIED |
+| DEN heir: Valdemar Atterdag | Valdemar Atterdag (Kingdom of Denmark), age 17 | Valdemar IV of Denmark (b. 1320, d. 1375), true age 17.3 | https://en.wikipedia.org/wiki/Valdemar_IV_of_Denmark | VERIFIED |
+| SWN ruler: Magnus IV Eriksson | Magnus IV Eriksson (Sweden and Norway (Union of Magnus Eriksson)), age 21 | Magnus IV of Sweden (b. 1316, d. 1374), true age 21.0; in office from 1319 | https://en.wikipedia.org/wiki/Magnus_Eriksson | VERIFIED |
+| NAV ruler: Philip III of Évreux and Joan II | Philip III of Évreux and Joan II (Kingdom of Navarre), age 31 | Philip III of Navarre (b. 1306, d. 1343), true age 31.2; in office from 1329 | https://en.wikipedia.org/wiki/Philip_III_of_Navarre | VERIFIED |
+| CAS ruler: Alfonso XI | Alfonso XI (Crown of Castile), age 26 | Alfonso XI of Castile and Leon (b. 1311, d. 1350), true age 25.8; in office from 1312 | https://en.wikipedia.org/wiki/Alfonso_XI_of_Castile | VERIFIED |
+| CAS heir: Peter of Castile | Peter of Castile (Crown of Castile), age 3 | Peter of Castile (b. 1334, d. 1369), true age 2.7 | https://en.wikipedia.org/wiki/Peter_of_Castile | VERIFIED |
+| GRA ruler: Yusuf I of Granada | Yusuf I of Granada (Emirate of Granada), age 19 | Yusuf I, Sultan of Granada (b. 1318, d. 1354), true age 18.8; in office from 1333 | https://en.wikipedia.org/wiki/Yusuf_I_of_Granada | VERIFIED |
+| ARA ruler: Peter IV the Ceremonious | Peter IV the Ceremonious (Crown of Aragon), age 18 | Peter IV of Aragon (b. 1319, d. 1387), true age 17.7; in office from 1336 | https://en.wikipedia.org/wiki/Peter_IV_of_Aragon | VERIFIED |
+| POR ruler: Afonso IV | Afonso IV (Kingdom of Portugal), age 46 | Afonso IV of Portugal (b. 1291, d. 1357), true age 46.2; in office from 1325 | https://en.wikipedia.org/wiki/Afonso_IV_of_Portugal | VERIFIED |
+| POR heir: Peter of Portugal | Peter of Portugal (Kingdom of Portugal), age 17 | no Wikidata human found by label, alias or search | - | UNVERIFIED |
+| MAR ruler: Abu al-Hasan Ali | Abu al-Hasan Ali (Marinid Sultanate), age 40 | Abu al-Hasan Ali ibn Uthman (b. 1297, d. 1351), true age 40.3; in office from 1331 | https://en.wikipedia.org/wiki/Abu_al-Hasan_Ali_ibn_Uthman | VERIFIED |
+| MAR heir: Abu Inan Faris | Abu Inan Faris (Marinid Sultanate), age 8 | Abu Inan Faris (b. 1329, d. 1358), true age 8.3 | https://en.wikipedia.org/wiki/Abu_Inan_Faris | VERIFIED |
+| PAP ruler: Benedict XII | Benedict XII (Avignon Papacy and Papal States), age 57 | age set to 57. Benedict XII (b. 1280, d. 1342), true age 57.3; in office from 1335 Benedict XII b. c. 1280: 52 -> 57 | https://en.wikipedia.org/wiki/Pope_Benedict_XII | CORRECTED |
+| NAP ruler: Robert the Wise | Robert the Wise (Kingdom of Naples), age 60 | Robert, King of Naples (b. 1278, d. 1343), true age 59.3; in office from 1276 | https://en.wikipedia.org/wiki/Robert,_King_of_Naples | VERIFIED |
+| SIC ruler: Peter II of Sicily | Peter II of Sicily (Kingdom of Trinacria (Sicily)), age 33 | Peter II of Sicily (b. 1305, d. 1342), true age 31.8 | https://en.wikipedia.org/wiki/Peter_II_of_Sicily | VERIFIED |
+| VEN ruler: Doge Francesco Dandolo | Doge Francesco Dandolo (Republic of Venice), age 79 | age set to 79. Francesco Dandolo (b. 1258, d. 1339), true age 79.3; in office from 1329 Francesco Dandolo b. 1258: 75 -> 79 | https://en.wikipedia.org/wiki/Francesco_Dandolo | CORRECTED |
+| MIL ruler: Azzone Visconti | Azzone Visconti (Lordship of Milan (Visconti)), age 35 | Azzone Visconti (b. 1302, d. 1339), true age 34.4; in office from 1302 | https://en.wikipedia.org/wiki/Azzone_Visconti | VERIFIED |
+| BYZ ruler: Andronikos III Palaiologos | Andronikos III Palaiologos (Byzantine Empire), age 40 | Andronikos III Palaiologos (b. 1297, d. 1341), true age 40.2; in office from 1328 | https://en.wikipedia.org/wiki/Andronikos_III_Palaiologos | VERIFIED |
+| BYZ heir: John Palaiologos | John Palaiologos (Byzantine Empire), age 5 | manual check Wikidata match was John Palaiologos (d. 1327); John V b. 18 June 1332, age 5 correct | https://en.wikipedia.org/wiki/John_V_Palaiologos | VERIFIED |
+| OTT ruler: Orhan | Orhan (Ottoman Beylik), age 56 | Orhan (b. 1281, d. 1362), true age 56.2; in office from 1326 | https://en.wikipedia.org/wiki/Orhan | VERIFIED |
+| OTT heir: Suleiman Pasha | Suleiman Pasha (Ottoman Beylik), age 21 | no Wikidata human found by label, alias or search | - | UNVERIFIED |
+| MAM ruler: an-Nasir Muhammad | an-Nasir Muhammad (Mamluk Sultanate), age 52 | Al-Nasir Muhammad (b. 1284, d. 1341), true age 53.3; in office from 1310 | https://en.wikipedia.org/wiki/Al-Nasir_Muhammad | VERIFIED |
+| GOH ruler: Özbeg Khan | Özbeg Khan (Golden Horde), age 55 | Öz Beg Khan (b. 1283, d. 1341), true age 54.3; in office from 1312 | https://en.wikipedia.org/wiki/%C3%96zbeg_Khan | VERIFIED |
+| MOS ruler: Ivan I Kalita | Ivan I Kalita (Grand Principality of Moscow), age 49 | Ivan I of Moscow (b. 1304, d. 1341), true age 33.3; in office from 1325 Ivan I Kalita b. c. 1288 (Wikipedia); Wikidata 1304 is wrong | https://en.wikipedia.org/wiki/Ivan_I_of_Moscow | VERIFIED |
+| MOS heir: Simeon of Moscow | Simeon of Moscow (Grand Principality of Moscow), age 20 | Simeon of Moscow (b. 1316, d. 1353), true age 20.7; in office from 1316 | https://en.wikipedia.org/wiki/Simeon_of_Moscow | VERIFIED |
+| SRB ruler: Stefan Dušan | Stefan Dušan (Kingdom of Serbia), age 29 | Stefan Dušan (b. 1308, d. 1355), true age 28.8; in office from 1331 | https://en.wikipedia.org/wiki/Stefan_Du%C5%A1an | VERIFIED |
+| SRB heir: Stefan Uroš | Stefan Uroš (Kingdom of Serbia), age 1 | no Wikidata human found by label, alias or search | - | UNVERIFIED |
+| BUL ruler: Ivan Alexander | Ivan Alexander (Bulgarian Empire (Second)), age 36 | no Wikidata human found by label, alias or search | - | UNVERIFIED |
+| WAL ruler: Basarab I | Basarab I (Principality of Wallachia), age 67 | Basarab I of Wallachia (b. 1280, d. 1352), true age 57.3; in office from 1330 Basarab I's birth year is conjectural (c. 1270-1280) | https://en.wikipedia.org/wiki/Basarab_I_of_Wallachia | UNVERIFIED |
+| GEO ruler: George V the Brilliant | George V the Brilliant (Kingdom of Georgia), age 51 | George V of Georgia (b. 1286, d. 1346), true age 51.3; in office from 1286 | https://en.wikipedia.org/wiki/George_V_of_Georgia | VERIFIED |
+| CYP ruler: Hugh IV of Lusignan | Hugh IV of Lusignan (Kingdom of Cyprus (Lusignan)), age 42 | Hugh IV of Cyprus (b. 1294, d. 1359), true age 43.3 | https://en.wikipedia.org/wiki/Hugh_IV_of_Cyprus | VERIFIED |
+| ARM ruler: Leo IV of Armenia | Leo IV of Armenia (Armenian Kingdom of Cilicia), age 28 | Leo IV (b. 1310, d. 1341), true age 27.3 | https://en.wikipedia.org/wiki/Leo_IV_of_Armenia | VERIFIED |
+| TRE ruler: Basil Megas Komnenos | Basil Megas Komnenos (Empire of Trebizond), age 22 | age set to 22. Basil of Trebizond (b. 1315, d. 1340), true age 22.3; in office from 1332 Basil of Trebizond b. 1315: 30 -> 22 | https://en.wikipedia.org/wiki/Basil_of_Trebizond | CORRECTED |
+| ERT ruler: Eretna | Eretna (Eretna Sultanate), age 50 | no Wikidata human found by label, alias or search | - | UNVERIFIED |
+| AYD ruler: Umur Bey of Aydın | Umur Bey of Aydın (Beyliks of Aydın and Saruhan), age 27 | no Wikidata human found by label, alias or search | - | UNVERIFIED |
+| ART ruler: al-Salih Shams al-Din Salih | al-Salih Shams al-Din Salih (Artuqid Beylik of Mardin), age 40 | no Wikidata human found by label, alias or search | - | UNVERIFIED |
+| BOS ruler: Stephen II Kotromanić | Stephen II Kotromanić (Banate of Bosnia), age 45 | Stephen II, Ban of Bosnia (b. 1292, d. 1353), true age 45.3; in office from 1292 | https://en.wikipedia.org/wiki/Stephen_II,_Ban_of_Bosnia | VERIFIED |
+| GAV ruler: Yuri II Boleslav | Yuri II Boleslav (Kingdom of Galicia-Volhynia), age 29 | age set to 29. Yuri II Boleslav (b. 1308, d. 1340), true age 29.3; in office from 1308 Yuri II Boleslav b. 1308: 27 -> 29 | https://en.wikipedia.org/wiki/Yuri_II_Boleslav | CORRECTED |
+| HAF ruler: Abu Yahya Abu Bakr II | Abu Yahya Abu Bakr II (Hafsid Sultanate of Ifriqiya), age 43 | Abu-Yahya Abu-Bakr (b. 1293, d. 1346), true age 44.3; in office from 1318 | https://en.wikipedia.org/wiki/Abu_Yahya_Abu_Bakr_II | VERIFIED |
+| MLI ruler: Mansa Musa I (Kankan Musa) | Mansa Musa I (Kankan Musa) (Mali Empire), age 57 | Mansa Musa (b. 1280, d. 1337), true age 57.3; in office from 1312 | https://en.wikipedia.org/wiki/Mansa_Musa | VERIFIED |
+| MLI heir: Maghan Keita | Maghan Keita (Mali Empire), age 27 | no Wikidata human found by label, alias or search | - | UNVERIFIED |
+| ETH ruler: Amda Seyon I | Amda Seyon I (Ethiopian Empire (Solomonic)), age 45 | Amda Seyon I (b. 1314, d. 1344), true age 23.3; in office from 1314 Wikidata birth equals accession year (placeholder) | https://en.wikipedia.org/wiki/Amda_Seyon_I | UNVERIFIED |
+| IFT ruler: Sabr ad-Din I of Ifat | Sabr ad-Din I of Ifat (Sultanate of Ifat (Walasma)), age 35 | no Wikidata human found by label, alias or search | - | UNVERIFIED |
+| KLW ruler: Sulayman ibn al-Hasan of Kilwa | Sulayman ibn al-Hasan of Kilwa (Sultanate of Kilwa), age 30 | no Wikidata human found by label, alias or search | - | UNVERIFIED |
+| YUA ruler: Toghon Temür (Emperor Huizong) | Toghon Temür (Emperor Huizong) (Yuan Empire (Great Khan)), age 17 | Toghon Temür (b. 1320, d. 1370), true age 16.9; in office from 1333 | https://en.wikipedia.org/wiki/Toghon_Tem%C3%BCr | VERIFIED |
+| CHG ruler: Changshi Khan | Changshi Khan (Chagatai Khanate), age 30 | no Wikidata human found by label, alias or search | - | UNVERIFIED |
+| KRT ruler: Mu'izz ad-Din Husayn Kart | Mu'izz ad-Din Husayn Kart (Kartid Maliks of Herat), age 37 | no Wikidata human found by label, alias or search | - | UNVERIFIED |
+| JAL ruler: Hasan Buzurg (Shaykh Hasan) | Hasan Buzurg (Shaykh Hasan) (Jalayirid Sultanate), age 40 | Hasan Buzurg (b. 1305, d. 1356), true age 32.3 Hasan Buzurg's birth uncertain (c. 1300-1305) | https://en.wikipedia.org/wiki/Hasan_Buzurg | UNVERIFIED |
+| CHO ruler: Hasan Kuchak | Hasan Kuchak (Chobanid Emirate of Tabriz), age 32 | Hassan Kuchak (b. 1319, d. 1343), true age 18.3 Hasan Kuchak took power only in 1338; Chobanid ruler of 1337 not securely identified | https://en.wikipedia.org/wiki/Hasan_Kuchak | UNVERIFIED |
+| INJ ruler: Mahmud Shah Inju | Mahmud Shah Inju (Injuid Emirate of Shiraz), age 30 | no Wikidata human found by label, alias or search | - | UNVERIFIED |
+| MUZ ruler: Mubariz al-Din Muhammad | Mubariz al-Din Muhammad (Muzaffarid Emirate of Yazd and Kerman), age 37 | Mubariz al-Din Muhammad (b. 1301, d. 1364), true age 36.3 | https://en.wikipedia.org/wiki/Mubariz_al-Din_Muhammad | VERIFIED |
+| SBD ruler: Abd al-Razzaq (Sarbadar leader) | Abd al-Razzaq (Sarbadar leader) (Sarbadars of Sabzevar), age 35 | no Wikidata human found by label, alias or search | - | UNVERIFIED |
+| DEL ruler: Muhammad bin Tughluq | Muhammad bin Tughluq (Delhi Sultanate (Tughluq)), age 47 | Muhammad ibn Tughluq (b. 1297, d. 1351), true age 40.3; in office from 1325 Muhammad bin Tughluq birth c. 1290-1300 (sources differ) | https://en.wikipedia.org/wiki/Muhammad_bin_Tughluq | UNVERIFIED |
+| VIJ ruler: Harihara I | Harihara I (Vijayanagara (Sangama dynasty, founded 1336)), age 37 | Harihara I (b. 1306, d. 1356), true age 31.3; in office from 1336 Harihara I birth not documented | https://en.wikipedia.org/wiki/Harihara_I | UNVERIFIED |
+| MDU ruler: Jalal ud-Din Ahsan Shah | Jalal ud-Din Ahsan Shah (Madurai Sultanate), age 40 | no Wikidata human found by label, alias or search | - | UNVERIFIED |
+| GNG ruler: Narasimhadeva III | Narasimhadeva III (Eastern Ganga Kingdom (Odisha)), age 40 | no Wikidata human found by label, alias or search | - | UNVERIFIED |
+| LKA ruler: Vijayabahu V | Vijayabahu V (Sinhalese Kingdoms and Jaffna), age 40 | no Wikidata human found by label, alias or search | - | UNVERIFIED |
+| AHM ruler: Sukhrangpha | Sukhrangpha (Ahom Kingdom), age 40 | no Wikidata human found by label, alias or search | - | UNVERIFIED |
+| SKT ruler: Loethai of Sukhothai | Loethai of Sukhothai (Sukhothai Kingdom), age 40 | no Wikidata human found by label, alias or search | - | UNVERIFIED |
+| SPS ruler: Ahmad Malik az-Zahir | Ahmad Malik az-Zahir (Sultanate of Samudera Pasai), age 45 | no Wikidata human found by label, alias or search | - | UNVERIFIED |
+| MJP ruler: Queen Tribhuwana Wijayatunggadewi (with Gajah Mada) | Queen Tribhuwana Wijayatunggadewi (with Gajah Mada) (Majapahit Empire), age 30 | Tribhuwana Wijayatunggadewi (b. 1309, d. 1350), true age 28.3 Tribhuwana b. c. 1309 | https://en.wikipedia.org/wiki/Tribhuwana_Wijayatunggadewi | VERIFIED |
+| VIE ruler: Trần Hiến Tông | Trần Hiến Tông (Đại Việt (Trần dynasty)), age 18 | Tran Hien Tong (b. 1319, d. 1341), true age 18.3 | https://en.wikipedia.org/wiki/Tr%E1%BA%A7n_Hi%E1%BA%BFn_T%C3%B4ng | VERIFIED |
+| CHM ruler: Chế A Nan | Chế A Nan (Kingdom of Champa), age 45 | Jaya Ananda (b. 1250, d. 1342), true age 87.3; in office from 1318 Che A Nan / Jaya Ananda identification and birth uncertain | https://en.wikipedia.org/wiki/Jaya_Ananda | UNVERIFIED |
+| PIN ruler: Uzana I of Pinya | Uzana I of Pinya (Pinya Kingdom (Upper Burma)), age 40 | Uzana I of Pinya (b. 1298, d. 1356), true age 39.3; in office from 1324 | https://en.wikipedia.org/wiki/Uzana_I_of_Pinya | VERIFIED |
+| HNT ruler: Binnya E Law | Binnya E Law (Mon Kingdom of Hanthawaddy), age 29 | age set to 29. Binnya E Law (b. 1308, d. 1348), true age 29.2 Binnya E Law b. c. 1308: 40 -> 29 | https://en.wikipedia.org/wiki/Binnya_E_Law | CORRECTED |
+| ASK ruler: Ashikaga Takauji | Ashikaga Takauji (Ashikaga Shogunate (Northern Court)), age 32 | no Wikidata human found by label, alias or search | - | UNVERIFIED |
+| SCT ruler: Emperor Go-Daigo | Emperor Go-Daigo (Southern Court (Go-Daigo)), age 49 | Go-Daigo (b. 1288, d. 1339), true age 48.4; in office from 1318 | https://en.wikipedia.org/wiki/Emperor_Go-Daigo | VERIFIED |
+| GRY ruler: Chungsuk of Goryeo | Chungsuk of Goryeo (Goryeo Kingdom (under Yuan)), age 43 | Chungsuk (b. 1294, d. 1339), true age 42.8 | https://en.wikipedia.org/wiki/Chungsuk_of_Goryeo | VERIFIED |
+| CHZ ruler: Tamagusuku of Chūzan | Tamagusuku of Chūzan (Kingdom of Chūzan (Ryukyu)), age 40 | no Wikidata human found by label, alias or search | - | UNVERIFIED |
+| RAS ruler: al-Mujahid Ali | al-Mujahid Ali (Rasulid Sultanate of Yemen), age 37 | no Wikidata human found by label, alias or search | - | UNVERIFIED |
+
+### Historical events
+
+| item | game value | verified value | source URL | status |
+|---|---|---|---|---|
+| hyw_guyenne | expected 1337-05-24 | 1337-05-24 wikidata | https://en.wikipedia.org/wiki/Hundred_Years'_War | VERIFIED |
+| hyw_french_title | expected 1340-01-26 | not matched Ghent proclamation of Edward as King of France in January 1340 is in Wikipedia (Hundred Years' War), the day 26 Jan comes from Rymer and was not machine-confirmed | https://en.wikipedia.org/wiki/Edward_III_of_England | UNVERIFIED |
+| hyw_crecy | expected 1346-08-26 | 1346-08-26 wikidata | https://en.wikipedia.org/wiki/Battle_of_Crécy | VERIFIED |
+| hyw_black_death | expected 1347, 1351 | 1347 article text; 1351 article text | https://en.wikipedia.org/wiki/Black_Death | VERIFIED |
+| hyw_poitiers | expected 1356-09-19 | 1356-09-19 wikidata | https://en.wikipedia.org/wiki/Battle_of_Poitiers_(1356) | VERIFIED |
+| hyw_bretigny | expected 1360-05-08, 1360-10-24 | 1360-05-08 wikidata; 1360-10-24 article text | https://en.wikipedia.org/wiki/Treaty_of_Brétigny | VERIFIED |
+| hyw_peasants | expected 1381-05, 1381-06 | 1381-05 wikidata | https://en.wikipedia.org/wiki/Peasants'_Revolt | VERIFIED |
+| hyw_kosovo | expected 1389-06-15, 1389-06-28 | 1389-06-15 article text; 1389-06-28 wikidata | https://en.wikipedia.org/wiki/Battle_of_Kosovo | VERIFIED |
+| hyw_nicopolis | expected 1396-09-25 | 1396-09-25 wikidata | https://en.wikipedia.org/wiki/Battle_of_Nicopolis | VERIFIED |
+| hyw_grunwald | expected 1410-07-15 | 1410-07-15 wikidata | https://en.wikipedia.org/wiki/Battle_of_Grunwald | VERIFIED |
+| hyw_agincourt | expected 1415-10-25 | 1415-10-25 wikidata | https://en.wikipedia.org/wiki/Battle_of_Agincourt | VERIFIED |
+| hyw_sluys | expected 1340-06-24 | 1340-06-24 wikidata | https://en.wikipedia.org/wiki/Battle_of_Sluys | VERIFIED |
+| hyw_orleans_fra | expected 1429-05-08, 1428-10-12 | 1429-05-08 article text; 1428-10-12 article text | https://en.wikipedia.org/wiki/Siege_of_Orléans_(1428–1429) | VERIFIED |
+| hyw_orleans_eng | expected 1429-05-08, 1428-10-12 | 1429-05-08 article text; 1428-10-12 article text | https://en.wikipedia.org/wiki/Siege_of_Orléans_(1428–1429) | VERIFIED |
+| hyw_troyes | expected 1420-05-21 | 1420-05-21 wikidata | https://en.wikipedia.org/wiki/Treaty_of_Troyes | VERIFIED |
+
+### Capitals of the great powers
+
+The capital city's Wikidata coordinates (P625) are compared with the centroid of every province; VERIFIED = the game's capital province is the nearest one. UNVERIFIED rows are stand-in provinces: the modern-geometry map has no province that contains the city (borders and centroids are approximate by design), so the nearest province differs.
+
+| item | game value | verified value | source URL | status |
+|---|---|---|---|---|
+| ENG capital | gbr_home_counties | London lies in/nearest to gbr_home_counties | https://en.wikipedia.org/wiki/London | VERIFIED |
+| FRA capital | fra_ile_de_france | Paris lies in/nearest to fra_ile_de_france | https://en.wikipedia.org/wiki/Paris | VERIFIED |
+| CAS capital | esp_old_castile | Burgos lies in/nearest to esp_old_castile | https://en.wikipedia.org/wiki/Burgos | VERIFIED |
+| ARA capital | esp_catalonia | Barcelona lies in/nearest to esp_catalonia | https://en.wikipedia.org/wiki/Barcelona | VERIFIED |
+| POR capital | prt_south_portugal | Lisbon lies in/nearest to prt_south_portugal | https://en.wikipedia.org/wiki/Lisbon | VERIFIED |
+| HUN capital | hun_transdanubia | Visegrád: nearest province svk_slovakia (108 km); game capital 137 km away; stand-in province | https://en.wikipedia.org/wiki/Visegrád | UNVERIFIED |
+| POL capital | pol_lesser_poland | Kraków lies in/nearest to pol_lesser_poland | https://en.wikipedia.org/wiki/Kraków | VERIFIED |
+| BYZ capital | tur_constantinople | Constantinople lies in/nearest to tur_constantinople | https://en.wikipedia.org/wiki/Constantinople | VERIFIED |
+| OTT capital | tur_bithynia | Bursa: nearest province tur_constantinople (29 km); game capital 152 km away; stand-in province | https://en.wikipedia.org/wiki/Bursa | UNVERIFIED |
+| MAM capital | egy_cairo | Cairo lies in/nearest to egy_cairo | https://en.wikipedia.org/wiki/Cairo | VERIFIED |
+| GOH capital | rus_north_caucasus | Sarai Batu: nearest province ? (? km); game capital ? km away; stand-in province | https://en.wikipedia.org/wiki/Sarai_Batu | UNVERIFIED |
+| MOS capital | rus_moscow | Moscow lies in/nearest to rus_moscow | https://en.wikipedia.org/wiki/Moscow | VERIFIED |
+| PAP capital | fra_provence | Avignon: nearest province fra_dauphine (163 km); game capital 169 km away; stand-in province | https://en.wikipedia.org/wiki/Avignon | UNVERIFIED |
+| NAP capital | ita_campania | Naples lies in/nearest to ita_campania | https://en.wikipedia.org/wiki/Naples | VERIFIED |
+| VEN capital | ita_veneto | Venice lies in/nearest to ita_veneto | https://en.wikipedia.org/wiki/Venice | VERIFIED |
+| DEL capital | ind_madhya_pradesh | Delhi: nearest province ind_ladakh (340 km); game capital 453 km away; stand-in province | https://en.wikipedia.org/wiki/Delhi | UNVERIFIED |
+| YUA capital | chn_jilin | Beijing lies in/nearest to chn_jilin | https://en.wikipedia.org/wiki/Beijing | VERIFIED |
+| MLI capital | gin_guinea | Niani: nearest province ? (? km); game capital ? km away; stand-in province | https://en.wikipedia.org/wiki/Niani | UNVERIFIED |
+| BOH capital | cze_bohemia | Prague lies in/nearest to cze_bohemia | https://en.wikipedia.org/wiki/Prague | VERIFIED |
+| SCO capital | gbr_lowland_scotland | Perth, Scotland lies in/nearest to gbr_lowland_scotland | https://en.wikipedia.org/wiki/Perth,_Scotland | VERIFIED |
+
+Province ownership, alliances, wars and truces: not machine-verifiable (modern-geometry provinces); ownership of the realm cores was reviewed against the Wikipedia articles of the polities and is reported in the Approximation notes above. Religion and culture of the great powers (catholic/orthodox/sunni/shia/buddhist..., culture groups) were read against the same articles; no contradicting value was found.
+<!-- L1-LOG-END -->

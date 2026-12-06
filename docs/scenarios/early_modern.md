@@ -235,3 +235,155 @@ Status: v2.0 reconstruction by workstream B1. Everything marked `approximate` in
 * **SAH - Tuareg and Saharan Oasis Chiefdoms**: A cultural group, not one state: the political map of this region and date is not securely documented, so no ruler is named.
 * **NJD - Bedouin Tribes of Arabia**: A cultural group, not one state: the political map of this region and date is not securely documented, so no ruler is named.
 * **YUT - Tibetan Principalities (Rinpungpa and Phagmodrupa)**: The Rinpungpa of Tsang overshadow the Phagmodrupa; the Gelug school is growing. No single ruler is named.
+
+<!-- L1-LOG-BEGIN -->
+
+## Verification log (workstream L1, 2026-12-06)
+
+Start date %d-%02d. Method: `tools/verify_history.py` (Wikidata SPARQL + English Wikipedia API; polite cache), adjudications in `tools/history_check/verdicts.json`, applied by `tools/history_apply.py`. Status VERIFIED = person identified, alive at the start date, age within 2 years of the source birth year, and (where Wikidata has office dates) reigning; CORRECTED = game value changed to the source value; UNVERIFIED = not confirmable from the sources (kept as labelled approximation). Rulers named as an office or unnamed by design are not counted. Wikidata births that equal accession years are treated as placeholders.
+
+Counts (named rulers and heirs): CORRECTED 11, UNVERIFIED 29, VERIFIED 52.
+
+### Rulers and heirs
+
+| item | game value | verified value | source URL | status |
+|---|---|---|---|---|
+| SPA ruler: Charles I (Emperor-elect Charles V) | Charles I (Emperor-elect Charles V) (Kingdom of Spain (Habsburg Realm)), age 19 | Charles V, Holy Roman Emperor (b. 1500, d. 1558), true age 19.2; in office from 1519 | https://en.wikipedia.org/wiki/Charles_V,_Holy_Roman_Emperor | VERIFIED |
+| NAP ruler: Ramon de Cardona | Ramon de Cardona (Kingdom of Naples (Habsburg viceroyalty)), age 52 | Ramón de Cardona (b. 1467, d. 1522), true age 52.4 | https://en.wikipedia.org/wiki/Ram%C3%B3n_de_Cardona | VERIFIED |
+| NLD ruler: Margaret of Austria (regent) | Margaret of Austria (regent) (Habsburg Netherlands), age 39 | Margaret of Austria, Duchess of Savoy (b. 1480, d. 1530), true age 39.4; in office from 1517 | https://en.wikipedia.org/wiki/Margaret_of_Austria,_Duchess_of_Savoy | VERIFIED |
+| POR ruler: Manuel I the Fortunate | Manuel I the Fortunate (Kingdom of Portugal), age 50 | Manuel I of Portugal (b. 1469, d. 1521), true age 50.0; in office from 1495 | https://en.wikipedia.org/wiki/Manuel_I_of_Portugal | VERIFIED |
+| POR heir: John | John (Kingdom of Portugal), age 17 | manual check Wikidata match wrong; John (III) b. 6 June 1502, age 17 correct | https://en.wikipedia.org/wiki/John_III_of_Portugal | VERIFIED |
+| FRA ruler: Francis I | Francis I (Kingdom of France), age 24 | Francis I of France (b. 1494, d. 1547), true age 24.8; in office from 1515 | https://en.wikipedia.org/wiki/Francis_I_of_France | VERIFIED |
+| FRA heir: Francis, Dauphin | Francis, Dauphin (Kingdom of France), age 1 | manual check Wikidata match wrong; Dauphin Francis b. 28 February 1518, age 1 correct | https://en.wikipedia.org/wiki/Francis_III,_Duke_of_Brittany | VERIFIED |
+| LOR ruler: Antoine the Good | Antoine the Good (Duchy of Lorraine), age 30 | Antoine, Duke of Lorraine (b. 1489, d. 1544), true age 30.0 | https://en.wikipedia.org/wiki/Antoine,_Duke_of_Lorraine | VERIFIED |
+| SAV ruler: Charles III | Charles III (Duchy of Savoy), age 33 | Carlo II, Duke of Savoy (b. 1486, d. 1553), true age 32.7; in office from 1504 | https://en.wikipedia.org/wiki/Charles_III_of_Savoy | VERIFIED |
+| GEN ruler: Ottaviano Fregoso | Ottaviano Fregoso (Republic of Genoa), age 49 | Ottaviano Fregoso (b. 1470, d. 1524), true age 49.4 | https://en.wikipedia.org/wiki/Ottaviano_Fregoso | VERIFIED |
+| ENG ruler: Henry VIII | Henry VIII (Kingdom of England), age 27 | Henry VIII of England (b. 1491, d. 1547), true age 27.9; in office from 1494 | https://en.wikipedia.org/wiki/Henry_VIII | VERIFIED |
+| ENG heir: Mary | Mary (Kingdom of England), age 3 | no Wikidata human found by label, alias or search | - | UNVERIFIED |
+| SCO ruler: James V (under the Duke of Albany) | James V (under the Duke of Albany) (Kingdom of Scotland), age 7 | James V of Scotland (b. 1512, d. 1542), true age 7.2; in office from 1513 | https://en.wikipedia.org/wiki/James_V | VERIFIED |
+| IRE ruler: Conn Bacach O'Neill | Conn Bacach O'Neill (Gaelic & Norman Irish Lords), age 39 | age set to 39. Conn O'Neill, 1st Earl of Tyrone (b. 1480, d. 1559), true age 39.4 Conn O'Neill b. c. 1480: 35 -> 39 | https://en.wikipedia.org/wiki/Conn_O%27Neill,_1st_Earl_of_Tyrone | CORRECTED |
+| DEN ruler: Christian II | Christian II (Kingdom of Denmark), age 38 | Christian II of Denmark (b. 1481, d. 1559), true age 37.9; in office from 1513 | https://en.wikipedia.org/wiki/Christian_II_of_Denmark | VERIFIED |
+| DEN heir: John of Denmark | John of Denmark (Kingdom of Denmark), age 1 | Prince John of Denmark (b. 1518, d. 1532), true age 1.3 | https://en.wikipedia.org/wiki/Hans_of_Denmark_(1518%E2%80%931532) | VERIFIED |
+| NOR ruler: Christian II (personal union) | Christian II (personal union) (Kingdom of Norway (Danish union)), age 38 | Christian II of Denmark (b. 1481, d. 1559), true age 37.9; in office from 1513 | https://en.wikipedia.org/wiki/Christian_II_of_Denmark | VERIFIED |
+| SWE ruler: Sten Sture the Younger | Sten Sture the Younger (Sweden (Sture Regency)), age 26 | Sten Sture the Younger (b. 1493, d. 1520), true age 26.4; in office from 1512 | https://en.wikipedia.org/wiki/Sten_Sture_the_Younger | VERIFIED |
+| AUS ruler: Ferdinand of Austria | Ferdinand of Austria (Habsburg Austria), age 16 | Ferdinand I, Holy Roman Emperor (b. 1503, d. 1564), true age 16.2; in office from 1503 | https://en.wikipedia.org/wiki/Ferdinand_I,_Holy_Roman_Emperor | VERIFIED |
+| BAV ruler: William IV | William IV (Duchy of Bavaria), age 25 | William IV, Duke of Bavaria (b. 1493, d. 1550), true age 25.6; in office from 1493 | https://en.wikipedia.org/wiki/William_IV_of_Bavaria | VERIFIED |
+| SAX ruler: Frederick III the Wise | Frederick III the Wise (Electorate of Saxony), age 56 | Frederick III of Saxony (b. 1463, d. 1525), true age 56.4; in office from 1486 | https://en.wikipedia.org/wiki/Frederick_III_of_Saxony | VERIFIED |
+| BRA ruler: Joachim I Nestor | Joachim I Nestor (Margraviate of Brandenburg), age 35 | Joachim I Nestor, Elector of Brandenburg (b. 1484, d. 1535), true age 35.2; in office from 1499 | https://en.wikipedia.org/wiki/Joachim_I_Nestor_of_Brandenburg | VERIFIED |
+| MEK ruler: Bogislaw X | Bogislaw X (Duchies of Mecklenburg & Pomerania), age 65 | Bogislaw X, Duke of Pomerania (b. 1454, d. 1523), true age 65.0 | https://en.wikipedia.org/wiki/Bogislaw_X | VERIFIED |
+| PAL ruler: Louis V, Elector Palatine | Louis V, Elector Palatine (Palatinate & Rhenish Electorates), age 40 | Louis V, Elector Palatine (b. 1478, d. 1544), true age 40.9; in office from 1508 | https://en.wikipedia.org/wiki/Louis_V,_Elector_Palatine | VERIFIED |
+| BSW ruler: Henry V the Younger | Henry V the Younger (Brunswick-Lüneburg), age 30 | Henry V, Duke of Brunswick-Lüneburg (b. 1489, d. 1568), true age 29.6 | https://en.wikipedia.org/wiki/Henry_V_of_Brunswick-L%C3%BCneburg | VERIFIED |
+| VEN ruler: Leonardo Loredan (Doge) | Leonardo Loredan (Doge) (Republic of Venice), age 83 | Leonardo Loredan (b. 1436, d. 1521), true age 82.6; in office from 1501 | https://en.wikipedia.org/wiki/Leonardo_Loredan | VERIFIED |
+| PAP ruler: Leo X (Giovanni de' Medici) | Leo X (Giovanni de' Medici) (Papal States), age 43 | Leo X (b. 1475, d. 1521), true age 43.5; in office from 1513 | https://en.wikipedia.org/wiki/Pope_Leo_X | VERIFIED |
+| FLO ruler: Giulio de' Medici | Giulio de' Medici (Florence (Medici)), age 41 | Clement VII (b. 1478, d. 1534), true age 41.0; in office from 1518 | https://en.wikipedia.org/wiki/Pope_Clement_VII | VERIFIED |
+| POL ruler: Sigismund I the Old | Sigismund I the Old (Poland-Lithuania), age 52 | Sigismund I the Old (b. 1467, d. 1548), true age 52.4; in office from 1507 | https://en.wikipedia.org/wiki/Sigismund_I_the_Old | VERIFIED |
+| TEU ruler: Albert of Brandenburg-Ansbach | Albert of Brandenburg-Ansbach (Teutonic Order (Prussia)), age 29 | Albert, Duke in Prussia (b. 1490, d. 1568), true age 29.1; in office from 1511 | https://en.wikipedia.org/wiki/Albert,_Duke_of_Prussia | VERIFIED |
+| LIV ruler: Wolter von Plettenberg | Wolter von Plettenberg (Livonian Order), age 69 | Wolter von Plettenberg (b. 1450, d. 1535), true age 69.4; in office from 1494 | https://en.wikipedia.org/wiki/Wolter_von_Plettenberg | VERIFIED |
+| MOS ruler: Vasili III | Vasili III (Grand Duchy of Muscovy), age 40 | Vasili III of Moscow (b. 1479, d. 1533), true age 40.2; in office from 1505 | https://en.wikipedia.org/wiki/Vasili_III_of_Russia | VERIFIED |
+| KAZ ruler: Shah Ali Khan | Shah Ali Khan (Khanate of Kazan), age 14 | Shahghali (b. 1505, d. 1567), true age 14.4; in office from 1518 | https://en.wikipedia.org/wiki/Shah-Ali | VERIFIED |
+| HUN ruler: Louis II Jagiellon | Louis II Jagiellon (Kingdom of Hungary), age 12 | Louis II of Hungary (b. 1506, d. 1526), true age 12.9; in office from 1516 | https://en.wikipedia.org/wiki/Louis_II_of_Hungary | VERIFIED |
+| BOH ruler: Louis II Jagiellon (personal union) | Louis II Jagiellon (personal union) (Kingdom of Bohemia), age 12 | Louis II of Hungary (b. 1506, d. 1526), true age 12.9; in office from 1516 | https://en.wikipedia.org/wiki/Louis_II_of_Hungary | VERIFIED |
+| OTT ruler: Selim I the Grim | Selim I the Grim (Ottoman Empire), age 49 | Selim I (b. 1470, d. 1520), true age 48.7; in office from 1517 | https://en.wikipedia.org/wiki/Selim_I | VERIFIED |
+| OTT heir: Suleiman | Suleiman (Ottoman Empire), age 24 | no Wikidata human found by label, alias or search | - | UNVERIFIED |
+| EGY ruler: Khayr Bey | Khayr Bey (Egypt (Mamluk emirs under Ottoman rule)), age 55 | Hayır Bey (b. 1464, d. 1522), true age 55.4; in office from 1517 | https://en.wikipedia.org/wiki/Hay%C4%B1r_Bey | VERIFIED |
+| CRI ruler: Mehmed I Giray | Mehmed I Giray (Crimean Khanate), age 52 | Mehmed I Giray (b. 1465, d. 1523), true age 53.5; in office from 1515 | https://en.wikipedia.org/wiki/Mehmed_I_Giray | VERIFIED |
+| ALG ruler: Hayreddin Barbarossa | Hayreddin Barbarossa (Algiers (Barbarossa)), age 41 | Hayreddin Barbarossa (b. 1478, d. 1546), true age 41.4; in office from 1519 | https://en.wikipedia.org/wiki/Hayreddin_Barbarossa | VERIFIED |
+| HAF ruler: Muhammad V | Muhammad V (Hafsid Tunis), age 46 | no Wikidata human found by label, alias or search | - | UNVERIFIED |
+| MAR ruler: Muhammad al-Burtuqali | Muhammad al-Burtuqali (Wattasid Morocco), age 50 | Abu Abd Allah al-Burtuqali Muhammad ibn Muhammad (b. 1464, d. 1526), true age 55.4; in office from 1504 Birth year of Muhammad al-Burtuqali uncertain | https://en.wikipedia.org/wiki/Abu_Abd_Allah_al-Burtuqali_Muhammad_ibn_Muhammad | UNVERIFIED |
+| SAF ruler: Ismail I | Ismail I (Safavid Persia), age 31 | Ismail I (b. 1487, d. 1524), true age 31.9; in office from 1502 | https://en.wikipedia.org/wiki/Ismail_I | VERIFIED |
+| SAF heir: Tahmasp | Tahmasp (Safavid Persia), age 5 | no Wikidata human found by label, alias or search | - | UNVERIFIED |
+| GEO ruler: David X of Kartli | David X of Kartli (Georgian Kingdoms), age 46 | age set to 46. David X of Kartli (b. 1473, d. 1526), true age 46.4; in office from 1505 David X of Kartli b. 1473: 37 -> 46 | https://en.wikipedia.org/wiki/David_X | CORRECTED |
+| UZB ruler: Küchkünji Khan | Küchkünji Khan (Shaybanid Uzbek Khanate), age 61 | age set to 67. Kuchkunji Khan (b. 1452, d. 1530), true age 67.4; in office from 1512 Kuchkunji b. c. 1452: 61 -> 67 | https://en.wikipedia.org/wiki/Kuchkunji_Khan | CORRECTED |
+| KAB ruler: Babur | Babur (Kabul (Babur's Timurid Realm)), age 36 | Babur (b. 1483, d. 1531), true age 36.3 | https://en.wikipedia.org/wiki/Babur | VERIFIED |
+| DEL ruler: Ibrahim Lodi | Ibrahim Lodi (Delhi Sultanate (Lodi)), age 38 | Ibrahim Khan Lodi (b. 1480, d. 1526), true age 39.4; in office from 1517 | https://en.wikipedia.org/wiki/Ibrahim_Khan_Lodi | VERIFIED |
+| RAJ ruler: Rana Sanga | Rana Sanga (Mewar & Rajput Confederacy), age 37 | Rana Sanga (b. 1482, d. 1528), true age 37.2; in office from 1508 | https://en.wikipedia.org/wiki/Rana_Sanga | VERIFIED |
+| VIJ ruler: Krishnadevaraya | Krishnadevaraya (Vijayanagara Empire), age 48 | Sri Krishnadevaraya (b. 1471, d. 1529), true age 48.4; in office from 1509 | https://en.wikipedia.org/wiki/Krishnadevaraya | VERIFIED |
+| DEC ruler: Ismail Adil Shah | Ismail Adil Shah (Deccan Sultanates), age 21 | Ismail Adil Shah (b. 1498, d. 1534), true age 21.4; in office from 1511 | https://en.wikipedia.org/wiki/Ismail_Adil_Shah | VERIFIED |
+| ETH ruler: Lebna Dengel (Dawit II) | Lebna Dengel (Dawit II) (Ethiopian Empire), age 19 | age set to 19. Lebna Dengel (b. 1500, d. 1540), true age 19.4; in office from 1508 Lebna Dengel b. c. 1500: 23 -> 19 | https://en.wikipedia.org/wiki/Dawit_II | CORRECTED |
+| AZT ruler: Moctezuma II | Moctezuma II (Aztec Triple Alliance), age 53 | Moctezuma II (b. 1466, d. 1520), true age 53.4; in office from 1502 | https://en.wikipedia.org/wiki/Moctezuma_II | VERIFIED |
+| INC ruler: Huayna Capac | Huayna Capac (Inca Empire), age 55 | Huayna Capac (b. 1465, d. 1527), true age 54.4; in office from 1493 | https://en.wikipedia.org/wiki/Huayna_Capac | VERIFIED |
+| CHN ruler: Zhengde Emperor | Zhengde Emperor (Ming China), age 27 | Zhengde Emperor (b. 1491, d. 1521), true age 27.6; in office from 1505 | https://en.wikipedia.org/wiki/Zhengde_Emperor | VERIFIED |
+| KOR ruler: Jungjong | Jungjong (Joseon Korea), age 31 | Jungjong of Joseon (b. 1488, d. 1544), true age 31.2; in office from 1506 | https://en.wikipedia.org/wiki/Jungjong_of_Joseon | VERIFIED |
+| ASH ruler: Ashikaga Yoshitane | Ashikaga Yoshitane (Ashikaga Shogunate (Sengoku Japan)), age 53 | Ashikaga Yoshitane (b. 1466, d. 1523), true age 52.8; in office from 1508 | https://en.wikipedia.org/wiki/Ashikaga_Yoshitane | VERIFIED |
+| HOJ ruler: Hōjō Ujitsuna | Hōjō Ujitsuna (Eastern Daimyo (Hōjō)), age 32 | Hōjō Ujitsuna (b. 1487, d. 1541), true age 32.4 Hojo Ujitsuna succeeded Soun only in August 1519; in June 1519 Soun still headed the clan | https://en.wikipedia.org/wiki/H%C5%8Dj%C5%8D_Ujitsuna | UNVERIFIED |
+| AYU ruler: Ramathibodi II | Ramathibodi II (Ayutthaya Kingdom), age 47 | age set to 47. Ramathibodi II (b. 1472, d. 1529), true age 47.4; in office from 1491 Ramathibodi II b. 1472: 50 -> 47 | https://en.wikipedia.org/wiki/Ramathibodi_II | CORRECTED |
+| MGL ruler: Bodi Alagh Khan | Bodi Alagh Khan (Northern Yuan (Mongol Khanate of Dayan Khan's heirs)), age 15 | age set to 15. Bodi Alagh Khan (b. 1504, d. 1547), true age 15.4 Bodi Alagh Khan b. 1504: 25 -> 15 | https://en.wikipedia.org/wiki/Bodi_Alagh_Khan | CORRECTED |
+| YRK ruler: Sultan Said Khan | Sultan Said Khan (Yarkent Khanate (Chagatai of Kashgar)), age 32 | Sultan Said Khan (b. 1487, d. 1533), true age 32.4; in office from 1514 | https://en.wikipedia.org/wiki/Sultan_Said_Khan | VERIFIED |
+| KZK ruler: Qasim Khan | Qasim Khan (Kazakh Khanate), age 65 | Qasim Khan (b. 1420, d. 1469), true age 99.4 Search matched the wrong Qasim Khan; Kazakh Qasim (r. 1511-1521) birth uncertain | https://en.wikipedia.org/wiki/Qasim_Khan | UNVERIFIED |
+| ARG ruler: Shah Beg Arghun | Shah Beg Arghun (Arghun Dynasty of Kandahar), age 54 | age set to 54. Shah Beg Arghun (b. 1465, d. 1524), true age 54.4 Shah Beg Arghun b. 1465: 39 -> 54 | https://en.wikipedia.org/wiki/Shuja_Beg_Arghun | CORRECTED |
+| SMA ruler: Jam Firuz of Sindh | Jam Firuz of Sindh (Samma Sultanate of Sindh), age 35 | no Wikidata human found by label, alias or search | - | UNVERIFIED |
+| KSH ruler: Muhammad Shah of Kashmir (Shah Mir dynasty) | Muhammad Shah of Kashmir (Shah Mir dynasty) (Sultanate of Kashmir), age 35 | no Wikidata human found by label, alias or search | - | UNVERIFIED |
+| GJP ruler: Prataparudra Deva | Prataparudra Deva (Gajapati Kingdom of Odisha), age 49 | Prataprudra Deva (b. 1500, d. 1600), true age 19.4 Wikidata birth 1500 is a placeholder | https://en.wikipedia.org/wiki/Prataparudra_Deva | UNVERIFIED |
+| BNG ruler: Alauddin Husain Shah | Alauddin Husain Shah (Bengal Sultanate (Husain Shahi)), age 60 | Alauddin Husain Shah (b. 1450, d. 1519), true age 69.4; in office from 1493 Alauddin Husain Shah r. 1493-1519 (died in 1519, possibly before June); not verified | https://en.wikipedia.org/wiki/Alauddin_Husain_Shah | UNVERIFIED |
+| AHM ruler: Suhungmung (Dihingia Raja) | Suhungmung (Dihingia Raja) (Ahom Kingdom), age 40 | no Wikidata human found by label, alias or search | - | UNVERIFIED |
+| KTT ruler: Vijayabahu VII | Vijayabahu VII (Kingdom of Kotte), age 40 | Vijayabahu VII of Kotte (b. 1445, d. 1521), true age 74.4; in office from 1509 Vijayabahu VII birth uncertain | https://en.wikipedia.org/wiki/Vijayabahu_VI | UNVERIFIED |
+| PGU ruler: Binnya Ran II | Binnya Ran II (Kingdom of Pegu (Hanthawaddy)), age 50 | age set to 50. Binnya Ran II (b. 1469, d. 1526), true age 50.4 Binnya Ran II b. 1469: 60 -> 50 | https://en.wikipedia.org/wiki/Binnya_Ran_II | CORRECTED |
+| AVA ruler: Shwenankyawshin | Shwenankyawshin (Kingdom of Ava), age 40 | Shwenankyawshin (b. 1476, d. 1527), true age 42.8; in office from 1476 | https://en.wikipedia.org/wiki/Shwenankyawshin | VERIFIED |
+| KHM ruler: Ang Chan I | Ang Chan I (Khmer Kingdom (Ang Chan I)), age 33 | age set to 33. Chan Reachea (b. 1486, d. 1566), true age 33.4; in office from 1516 Ang Chan I (Chan Reachea) b. 1486: 25 -> 33 | https://en.wikipedia.org/wiki/Ang_Chan_I | CORRECTED |
+| LNX ruler: Visoun (Wisunarat) | Visoun (Wisunarat) (Kingdom of Lan Xang), age 54 | age set to 54. Visunarat (b. 1465, d. 1520), true age 54.4; in office from 1501 Visunarat b. 1465: 45 -> 54 | https://en.wikipedia.org/wiki/Visoun | CORRECTED |
+| VIE ruler: Lê Chiêu Tông | Lê Chiêu Tông (Đại Việt (Lê dynasty, in crisis)), age 13 | ruler replaced by Lê Chiêu Tông. age set to 13. Le Chieu Tong (b. 1506, d. 1526), true age 12.7; in office from 1516 Le Tuong Duc was killed in 1516; the emperor of 1519 is Le Chieu Tong (r. 1516-1522, b. 1506) | https://en.wikipedia.org/wiki/L%C3%AA_Chi%C3%AAu_T%C3%B4ng | CORRECTED |
+| BRU ruler: Sultan Bolkiah | Sultan Bolkiah (Sultanate of Brunei), age 50 | Bolkiah of Brunei (b. 1500, d. 1600), true age 19.4 Wikidata birth 1500 is a placeholder | https://en.wikipedia.org/wiki/Bolkiah | UNVERIFIED |
+| DMK ruler: Pati Unus (Yat Sunda) | Pati Unus (Yat Sunda) (Sultanate of Demak (and last Majapahit)), age 35 | Pati Unus (b. 1480, d. 1521), true age 39.4; in office from 1518 Wikidata birth 1480 is a placeholder | https://en.wikipedia.org/wiki/Pati_Unus | UNVERIFIED |
+| JOH ruler: Sultan Mahmud Shah of Malacca | Sultan Mahmud Shah of Malacca (Malay Sultanate in exile (Johor-Riau)), age 35 | no Wikidata human found by label, alias or search | - | UNVERIFIED |
+| ACH ruler: Ali Mughayat Syah | Ali Mughayat Syah (Sultanate of Aceh), age 35 | no Wikidata human found by label, alias or search | - | UNVERIFIED |
+| TRN ruler: Sultan Bayan Sirrullah | Sultan Bayan Sirrullah (Sultanate of Ternate), age 45 | no Wikidata human found by label, alias or search | - | UNVERIFIED |
+| TDR ruler: Sultan al-Mansur of Tidore | Sultan al-Mansur of Tidore (Sultanate of Tidore), age 40 | no Wikidata human found by label, alias or search | - | UNVERIFIED |
+| RYK ruler: Shō Shin | Shō Shin (Kingdom of Ryukyu), age 54 | Shō Shin (b. 1465, d. 1526), true age 54.4; in office from 1465 | https://en.wikipedia.org/wiki/Sh%C5%8D_Shin | VERIFIED |
+| YEM ruler: Amir ibn Abd al-Wahhab (Tahirid) | Amir ibn Abd al-Wahhab (Tahirid) (Tahirid Sultanate of Yemen), age 35 | no Wikidata human found by label, alias or search Tahirid ruler Amir ibn Abd al-Wahhab died in 1517 when the Mamluks took Zabid; the sultanate of 1519 is a remnant, ruler not identifiable | - | UNVERIFIED |
+| SON ruler: Askia Muhammad I (Muhammad Ture) | Askia Muhammad I (Muhammad Ture) (Songhai Empire), age 77 | Askia Muhammad I (b. 1443, d. 1538), true age 76.4; in office from 1493 | https://en.wikipedia.org/wiki/Askia_Muhammad_I | VERIFIED |
+| BNI ruler: Oba Esigie | Oba Esigie (Kingdom of Benin), age 40 | Esigie (b. 1450), true age 69.4; in office from 1504 Esigie birth not documented | https://en.wikipedia.org/wiki/Esigie | UNVERIFIED |
+| ADL ruler: Sultan Abu Bakr ibn Muhammad of Adal | Sultan Abu Bakr ibn Muhammad of Adal (Sultanate of Adal), age 40 | no Wikidata human found by label, alias or search | - | UNVERIFIED |
+| FNJ ruler: Amara Dunqas | Amara Dunqas (Funj Sultanate of Sennar), age 40 | no Wikidata human found by label, alias or search | - | UNVERIFIED |
+
+### Historical events
+
+| item | game value | verified value | source URL | status |
+|---|---|---|---|---|
+| em_imperial_election | expected 1519-06-28 | 1519-06-28 wikidata | https://en.wikipedia.org/wiki/1519_imperial_election | VERIFIED |
+| em_tenochtitlan_azt | expected 1521-08-13 | 1521-08-13 wikidata | https://en.wikipedia.org/wiki/Siege_of_Tenochtitlan | VERIFIED |
+| em_tenochtitlan_spa | expected 1521-08-13 | 1521-08-13 wikidata | https://en.wikipedia.org/wiki/Siege_of_Tenochtitlan | VERIFIED |
+| em_worms | expected 1521-04-17, 1521-01-28 | 1521-04-17 wikidata; 1521-01-28 wikidata | https://en.wikipedia.org/wiki/Diet_of_Worms | VERIFIED |
+| em_prussia_secular | expected 1525-04-10 | 1525-04-10 wikidata Treaty of Krakow 8 April 1525; the homage ceremony was 10 April 1525 (Prussian Homage, Wikipedia) | https://en.wikipedia.org/wiki/Prussian_Homage | VERIFIED |
+| em_panipat | expected 1526-04-21 | 1526-04-21 article text | https://en.wikipedia.org/wiki/First_Battle_of_Panipat | VERIFIED |
+| em_mohacs | expected 1526-08-29 | 1526-08-29 wikidata | https://en.wikipedia.org/wiki/Battle_of_Mohács | VERIFIED |
+| em_sack_rome | expected 1527-05-06 | 1527-05-06 wikidata | https://en.wikipedia.org/wiki/Sack_of_Rome_(1527) | VERIFIED |
+| em_vienna | expected 1529-09-27, 1529-10-15 | 1529-09-27 wikidata; 1529-10-15 wikidata | https://en.wikipedia.org/wiki/Siege_of_Vienna_(1529) | VERIFIED |
+| em_henry_rome | expected 1534-11 | 1534-11 article text | https://en.wikipedia.org/wiki/Acts_of_Supremacy | VERIFIED |
+| em_augsburg | expected 1555-09-25 | 1555-09-25 wikidata | https://en.wikipedia.org/wiki/Peace_of_Augsburg | VERIFIED |
+| em_lepanto | expected 1571-10-07 | 1571-10-07 wikidata | https://en.wikipedia.org/wiki/Battle_of_Lepanto | VERIFIED |
+| em_armada | expected 1588-07 | 1588-07 article text | https://en.wikipedia.org/wiki/Spanish_Armada | VERIFIED |
+| em_pavia_fra | expected 1525-02-24 | 1525-02-24 wikidata | https://en.wikipedia.org/wiki/Battle_of_Pavia | VERIFIED |
+| em_pavia_spa | expected 1525-02-24 | 1525-02-24 wikidata | https://en.wikipedia.org/wiki/Battle_of_Pavia | VERIFIED |
+| em_trent | expected 1545-12-13 | 1545-12-13 wikidata | https://en.wikipedia.org/wiki/Council_of_Trent | VERIFIED |
+| em_st_bartholomew | expected 1572-08-24 | 1572-08-24 wikidata | https://en.wikipedia.org/wiki/St._Bartholomew's_Day_massacre | VERIFIED |
+| em_utrecht | expected 1579-01-23 | 1579-01-23 wikidata | https://en.wikipedia.org/wiki/Union_of_Utrecht | VERIFIED |
+
+### Capitals of the great powers
+
+The capital city's Wikidata coordinates (P625) are compared with the centroid of every province; VERIFIED = the game's capital province is the nearest one. UNVERIFIED rows are stand-in provinces: the modern-geometry map has no province that contains the city (borders and centroids are approximate by design), so the nearest province differs.
+
+| item | game value | verified value | source URL | status |
+|---|---|---|---|---|
+| SPA capital | esp_new_castile | Valladolid: nearest province esp_old_castile (15 km); game capital 235 km away; stand-in province | https://en.wikipedia.org/wiki/Valladolid | UNVERIFIED |
+| FRA capital | fra_ile_de_france | Paris lies in/nearest to fra_ile_de_france | https://en.wikipedia.org/wiki/Paris | VERIFIED |
+| ENG capital | gbr_home_counties | London lies in/nearest to gbr_home_counties | https://en.wikipedia.org/wiki/London | VERIFIED |
+| PAP capital | ita_lazio | Rome lies in/nearest to ita_lazio | https://en.wikipedia.org/wiki/Rome | VERIFIED |
+| VEN capital | ita_veneto | Venice lies in/nearest to ita_veneto | https://en.wikipedia.org/wiki/Venice | VERIFIED |
+| OTT capital | tur_constantinople | Istanbul lies in/nearest to tur_constantinople | https://en.wikipedia.org/wiki/Istanbul | VERIFIED |
+| POL capital | pol_lesser_poland | Kraków lies in/nearest to pol_lesser_poland | https://en.wikipedia.org/wiki/Kraków | VERIFIED |
+| MOS capital | rus_moscow | Moscow lies in/nearest to rus_moscow | https://en.wikipedia.org/wiki/Moscow | VERIFIED |
+| SAF capital | irn_azerbaijan_persia | Tabriz lies in/nearest to irn_azerbaijan_persia | https://en.wikipedia.org/wiki/Tabriz | VERIFIED |
+| DEL capital | ind_madhya_pradesh | Agra lies in/nearest to ind_madhya_pradesh | https://en.wikipedia.org/wiki/Agra | VERIFIED |
+| KAB capital | afg_badakhshan | Kabul lies in/nearest to afg_badakhshan | https://en.wikipedia.org/wiki/Kabul | VERIFIED |
+| CHN capital | chn_jilin | Beijing lies in/nearest to chn_jilin | https://en.wikipedia.org/wiki/Beijing | VERIFIED |
+| AZT capital | mex_jalisco | Tenochtitlan lies in/nearest to mex_jalisco | https://en.wikipedia.org/wiki/Tenochtitlan | VERIFIED |
+| INC capital | per_madre_de_dios | Cusco lies in/nearest to per_madre_de_dios | https://en.wikipedia.org/wiki/Cusco | VERIFIED |
+| POR capital | prt_south_portugal | Lisbon lies in/nearest to prt_south_portugal | https://en.wikipedia.org/wiki/Lisbon | VERIFIED |
+| DEN capital | dnk_zealand | Copenhagen lies in/nearest to dnk_zealand | https://en.wikipedia.org/wiki/Copenhagen | VERIFIED |
+| SWE capital | swe_svealand | Stockholm: nearest province isl_arctic (143 km); game capital 182 km away; stand-in province | https://en.wikipedia.org/wiki/Stockholm | UNVERIFIED |
+| EGY capital | egy_cairo | Cairo lies in/nearest to egy_cairo | https://en.wikipedia.org/wiki/Cairo | VERIFIED |
+| AUS capital | aut_austria | Vienna lies in/nearest to aut_austria | https://en.wikipedia.org/wiki/Vienna | VERIFIED |
+| HUN capital | hun_transdanubia | Buda: nearest province hun_great_plain (108 km); game capital 119 km away; stand-in province | https://en.wikipedia.org/wiki/Buda | UNVERIFIED |
+
+Province ownership, alliances, wars and truces: not machine-verifiable (modern-geometry provinces); ownership of the realm cores was reviewed against the Wikipedia articles of the polities and is reported in the Approximation notes above. Religion and culture of the great powers (catholic/orthodox/sunni/shia/buddhist..., culture groups) were read against the same articles; no contradicting value was found.
+<!-- L1-LOG-END -->

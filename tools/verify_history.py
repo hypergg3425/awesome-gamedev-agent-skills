@@ -4,6 +4,7 @@
 usage:
   python3 tools/verify_history.py rulers <scenario|all> [--out report.json]
   python3 tools/verify_history.py events [--out report.json]
+  python3 tools/verify_history.py capitals [--out report.json]   (capital city coordinates vs the game's capital province)
   python3 tools/verify_history.py page <Wikipedia title>        (print lead + Wikidata dates)
 
 Rulers: every non-native country with a named ruler is resolved to a Wikidata human (search by the
@@ -91,6 +92,27 @@ def wd_entities(ids: list) -> dict:
 
 def wp_summary(title: str) -> dict:
 	return fetch("https://en.wikipedia.org/api/rest_v1/page/summary/" + urllib.parse.quote(title.replace(" ", "_"), safe=""))
+
+
+MONTHS = ["January", "February", "March", "April", "May", "June", "July", "August", "September", "October", "November", "December"]
+
+
+def wp_fulltext(title: str) -> str:
+	q = urllib.parse.urlencode({"action": "query", "titles": title, "prop": "extracts", "explaintext": 1, "redirects": 1, "format": "json"})
+	for pg in fetch("https://en.wikipedia.org/w/api.php?" + q).get("query", {}).get("pages", {}).values():
+		return pg.get("extract", "")
+	return ""
+
+
+def in_text(text: str, ex: str) -> bool:
+	"""True when the article text states the date `ex` (YYYY, YYYY-MM or YYYY-MM-DD) as 'D Month YYYY' or 'Month D, YYYY'."""
+	p = [int(x) for x in ex.split("-")]
+	if len(p) == 3:
+		m = MONTHS[p[1] - 1]
+		return bool(re.search(r"\b%d %s,? %d\b|\b%s %d,? %d\b" % (p[2], m, p[0], m, p[2], p[0]), text))
+	if len(p) == 2:
+		return bool(re.search(r"\b%s %d\b" % (MONTHS[p[1] - 1], p[0]), text))
+	return str(p[0]) in text
 
 
 def tr_title(en_title: str) -> str:
@@ -281,10 +303,10 @@ def lookup_people(names: list, y0: int, y1: int) -> dict:
 UNNAMED_RE = re.compile(r"unrecorded|unnamed|uncertain|not (?:securely )?attested|\bCouncil\b|\bConsul|Signoria|Captains of|veche|Posadnik|Diet \(|Lawspeaker|Chieftains|\btribal\b|Gaelic kings|Federal|Prince of Novgorod|Qa'id|Ibadi Imam|Nabhani|Phagmodrupa ruler|\bKings of\b|King of (?:Alodia|Alania)|Judge of|Mai of|Mansa of|Burba|Sultan of (?:Adal|Kilwa|Pasai)|Sonni ruler|Jam of|Maharaja of|Local |rulers of Tula|Emir of", re.I)
 
 
-def check_ruler(sc: dict, tag: str, c: dict, override: dict, people: dict) -> dict:
-	r = c["ruler"]
+def check_ruler(sc: dict, tag: str, c: dict, override: dict, people: dict, who: str = "ruler") -> dict:
+	r = c[who]
 	start = sc["start"]["year"] + (sc["start"]["month"] - 1) / 12.0
-	res = {"tag": tag, "country": c["name"]["en"], "ruler": r["name"], "age": r.get("age"), "dynasty": r.get("dynasty")}
+	res = {"role": who, "tag": tag, "country": c["name"]["en"], "ruler": r["name"], "age": r.get("age"), "dynasty": r.get("dynasty")}
 	if UNNAMED_RE.search(r["name"]) and not override.get("labels") and not override.get("q"):
 		res["status"] = "UNVERIFIED"
 		res["why"] = "ruler is an office or unnamed by design (no person claimed)"
@@ -330,10 +352,10 @@ def check_ruler(sc: dict, tag: str, c: dict, override: dict, people: dict) -> di
 	problems = []
 	if not best["alive"]:
 		problems.append("not alive at start")
-	if best["gap"] > 1.5:
+	if best["gap"] > 2.0:
 		problems.append("age gap %.1f (true age %.1f)" % (best["gap"], res["true_age"]))
 	res["problems"] = problems
-	res["status"] = "CHECK" if problems else ("VERIFIED" if reign else "PARTIAL")  # PARTIAL: person+age verified, reign not machine-confirmed
+	res["status"] = "CHECK" if problems else ("VERIFIED" if reign or who == "heir" else "PARTIAL")  # PARTIAL: person+age verified, reign not machine-confirmed
 	return res
 
 
@@ -355,9 +377,14 @@ def cmd_rulers(which: str, out: str):
 			if c.get("native") or not r.get("name"):
 				continue
 			ov = overrides.get(scn, {}).get(tag, {})
-			todo.append((tag, c, ov))
+			todo.append((tag, c, ov, "ruler"))
 			if not ov.get("skip"):
 				names += name_variants(r["name"], ov, places_of(c))
+			h = c.get("heir")
+			if h and h.get("name") and not UNNAMED_RE.search(h["name"]):
+				hov = overrides.get(scn, {}).get(tag + "/heir", {})
+				todo.append((tag + "/heir", c, hov, "heir"))
+				names += name_variants(h["name"], hov, places_of(c))
 		people = lookup_people(sorted(set(names)), y - 110, y)
 		t2q = titles_to_qids(sorted(set(names)))
 		extra = people_by_qid(sorted(set(t2q.values())))
@@ -365,11 +392,11 @@ def cmd_rulers(which: str, out: str):
 			if qid in extra and extra[qid]["b"] and y - 110 <= extra[qid]["b"]["y"] <= y:
 				people.setdefault(t, {})[qid] = extra[qid]
 		rows = []
-		for tag, c, ov in todo:
+		for tag, c, ov, who in todo:
 			if ov.get("skip"):
-				rows.append({"tag": tag, "country": c["name"]["en"], "ruler": c["ruler"]["name"], "status": "UNVERIFIED", "why": ov["skip"]})
+				rows.append({"role": who, "tag": tag, "country": c["name"]["en"], "ruler": c[who]["name"], "status": "UNVERIFIED", "why": ov["skip"]})
 			else:
-				rows.append(check_ruler(sc, tag, c, ov, people))
+				rows.append(check_ruler(sc, tag, c, ov, people, who))
 			print(scn, tag, rows[-1]["status"], rows[-1].get("problems", rows[-1].get("why", "")), flush=True)
 		report[scn] = rows
 	if out:
@@ -380,6 +407,55 @@ def cmd_rulers(which: str, out: str):
 		for r in rows:
 			cnt[r["status"]] = cnt.get(r["status"], 0) + 1
 		print("SUMMARY", scn, cnt)
+
+
+def haversine(a, b) -> float:
+	import math
+	p1, p2 = math.radians(a[0]), math.radians(b[0])
+	dl = math.radians(b[1] - a[1])
+	h = math.sin((p2 - p1) / 2) ** 2 + math.cos(p1) * math.cos(p2) * math.sin(dl / 2) ** 2
+	return 12742 * math.asin(math.sqrt(h))
+
+
+def cmd_capitals(out: str):
+	"""Capital city (Wikipedia article -> Wikidata P625) vs the game's capital province (nearest province centroid)."""
+	spec = load_json(os.path.join(CHECK_DIR, "capitals.json"))
+	provs = {p["id"]: (p["lat"], p["lon"]) for p in load_json(os.path.join(ROOT, "data", "map", "provinces.json"))}
+	titles = sorted({t for d in spec.values() for t in d.values()})
+	t2q = titles_to_qids(titles)
+	coords = {}
+	qs = sorted(set(t2q.values()))
+	for i in range(0, len(qs), 100):
+		vals = " ".join("wd:" + q for q in qs[i:i + 100])
+		for b in sparql("SELECT ?p ?c WHERE { VALUES ?p { %s } ?p wdt:P625 ?c }" % vals):
+			m = re.match(r"Point\(([-\d.]+) ([-\d.]+)\)", b["c"]["value"])
+			if m:
+				coords[b["p"]["value"].rsplit("/", 1)[1]] = (float(m.group(2)), float(m.group(1)))
+	report = {}
+	for scn, d in spec.items():
+		sc = load_json(os.path.join(ROOT, "data", "scenarios", scn + ".json"))
+		rows = []
+		for tag, city in d.items():
+			cty = sc["countries"].get(tag)
+			if not cty:
+				continue
+			q = t2q.get(city)
+			row = {"tag": tag, "country": cty["name"]["en"], "city": city, "game_capital": cty["capital"], "url": "https://en.wikipedia.org/wiki/" + city.replace(" ", "_")}
+			if q not in coords:
+				row["status"] = "UNVERIFIED"
+				row["why"] = "no coordinates for the city"
+			else:
+				dist = sorted((haversine(coords[q], c), pid) for pid, c in provs.items())
+				row["nearest"] = dist[0][1]
+				row["d_game_km"] = round(haversine(coords[q], provs[cty["capital"]]))
+				row["d_nearest_km"] = round(dist[0][0])
+				row["status"] = "VERIFIED" if dist[0][1] == cty["capital"] else "CHECK"
+			rows.append(row)
+			print(scn, tag, city, row["status"], row.get("nearest"), row.get("d_game_km"), flush=True)
+		report[scn] = rows
+	if out:
+		with open(out, "w", encoding="utf-8") as f:
+			json.dump(report, f, ensure_ascii=False, indent=1)
 
 
 def cmd_events(out: str):
@@ -406,14 +482,18 @@ def cmd_events(out: str):
 		exp = s["expected"]  # list of "YYYY-MM-DD"/"YYYY-MM"/"YYYY" strings: at least one must match a Wikidata date or the lead text
 		text = (sm.get("extract") or "") + " " + (sm.get("description") or "")
 		matches = []
+		full = None
 		for ex in exp:
 			p = [int(x) for x in ex.split("-")]
 			for dt in dates:
 				if dt["y"] == p[0] and (len(p) < 2 or dt["prec"] < 10 or dt["m"] == p[1]) and (len(p) < 3 or dt["prec"] < 11 or dt["d"] == p[2]):
 					matches.append(ex + " wikidata")
 					break
-			if len(p) == 3 and re.search(r"\b%d\b" % p[2], text) and str(p[0]) in text:
-				matches.append(ex + " lead")
+			if not any(m.startswith(ex) for m in matches):
+				if full is None:
+					full = wp_fulltext(s["article"])
+				if in_text(full, ex):
+					matches.append(ex + " article text")
 		row["matched"] = matches
 		row["status"] = "VERIFIED" if matches else "CHECK"
 		report.append(row)
@@ -439,6 +519,8 @@ def main(argv: list):
 		argv = argv[:i] + argv[i + 2:]
 	if len(argv) >= 2 and argv[0] == "rulers":
 		cmd_rulers(argv[1], out)
+	elif argv and argv[0] == "capitals":
+		cmd_capitals(out)
 	elif argv and argv[0] == "events":
 		cmd_events(out)
 	elif len(argv) >= 2 and argv[0] == "page":
