@@ -7,6 +7,18 @@ Status: **v2.0 audit snapshot.** This file lists only sources that are actually 
 * Province geometry and sea zones: Natural Earth (admin-0 50m, admin-1 10m, geography regions 10m, marine polys 10m, land 50m, lakes 50m) — public domain (https://www.naturalearthdata.com). Processed by `tools/gen_map_step1.py` / `gen_map_step2.py`.
 * **Limitation:** these are *modern* administrative regions grouped into 410 gameplay provinces. They are not reconstructions of historical borders for any of the dates. Province display names are modern/regional, not scenario-specific historical names. Access dates were not recorded when the data was fetched.
 
+## Workstream L1: real historical verification (2026-12-06)
+
+Scope: `medieval_europe` (1066), `third_crusade` (1187), `hundred_years_war` (1337), `fall_of_constantinople` (1453), `early_modern` (1519). Network access was available this time (English Wikipedia REST/API, Wikidata API and SPARQL; CC BY-SA 4.0 / CC0), accessed 2026-12-06.
+
+* Tools: `tools/verify_history.py` (rulers + heirs, events, capitals), `tools/history_apply.py` (applies adjudications from `tools/history_check/verdicts.json`, writes `verified` / `verified_on` / `source_url` into rulers and `reference_url` / `verified` / `verified_on` into historical events, regenerates the log tables). Inputs: `tools/history_check/overrides.json` (label hints), `events.json` (Wikipedia article + expected dates per event), `capitals.json`.
+* Per-scenario log tables (item | game value | verified value | source URL | status) are at the end of each `docs/scenarios/<id>.md` between the L1 markers.
+* Method for rulers: person resolved through Wikipedia/Wikidata, then checked for being alive at the start date, age within 2 years of the source birth year, and (where Wikidata has dated offices or a description span) reigning at the date. Wikidata birth values that equal accession years or clash with Wikipedia were not accepted; "wrong entity" matches were adjudicated by hand and marked manual.
+* Coverage (named rulers and heirs, 5 scenarios; 60 office/unnamed rulers excluded): 263 VERIFIED, 34 CORRECTED, 155 UNVERIFIED (mostly minor dynasties for which neither source gives a secure birth year, plus unnamed offices). Events: 75 historical events checked (72 matched a Wikidata date or the Wikipedia article text; 2 corrected: Gisors 22 Jan 1188, William II of Sicily died 11 Nov 1189; 1 day-of-month not confirmed). Capitals of ~100 great powers: nearest-province test against Wikidata city coordinates.
+* Material corrections: Castile in 1066 was partitioned (Sancho II, not a united Castile-León under Alfonso VI); Đại Việt in 1519 is under Lê Chiêu Tông (Lê Tương Dực was killed in 1516); Yuan capital is Dadu/Beijing (`chn_jilin`, "Jilin & Hebei"), not `chn_hunan`; about 40 ruler/heir ages (e.g. Bohemond III, Gregory VIII, Küçük Muhammad, Alexăndrel, Ferdinand-of-Naples-style heir ages) corrected to source birth years.
+* Still approximate by design: province geometry (modern), capital stand-in provinces, populations/treasuries/armies (gameplay estimates), alliance and war lists (not machine-checkable), religion/culture groups (game categories).
+* Limitations: SPARQL/Wikipedia lookups use English labels; tr.wikipedia titles were not re-pulled for every ruler (existing Turkish names retained).
+
 ## Scenarios (data/scenarios/*.json)
 
 v2.0 (workstream B1) replaced the generic "<Region> Peoples" filler with named historical polities. Each scenario has a dedicated source document with the main, geographic, ruler and political-structure references, the start-date rationale, a verification status and a country table:
@@ -125,3 +137,22 @@ Total historical events with source: 68
 
 ## Technology eras (v2.1, approximate)
 `era_year` values in `tools/gen_data.py` (ERA_YEARS, SPECS) are approximate years of first widespread use, set from general knowledge of European/world history (gunpowder infantry c.1450, rifled artillery c.1850, railways c.1830, etc.). They are gameplay gates, not scholarly dates; no external source was consulted (network access not used). Succession laws, faction and government mechanics are game abstractions.
+
+## Per-country objectives (v2.2, workstream N)
+`data/scenarios/objectives/*.json` (see docs/SCENARIO_SCHEMA.md). Goals marked `kind: historical` paraphrase well-known aims or events of the period (for example William of Normandy's claim to the English crown in 1066, Hardrada's 1066 invasion, Saladin and Jerusalem 1187, Mehmed II and Constantinople 1453, the Habsburg-Valois wars, the Partitions of Poland, the Schlieffen Plan and Plan XVII in 1914). They come from general knowledge of standard histories; no external source was consulted (network access not used) and exact years are approximate, so treat each as a gameplay aim, not a scholarly claim. `kind: challenge` goals are pure gameplay targets. modern_world goals (all 177 polities) are neutral gameplay challenges inspired by publicly stated national strategies (economic rank, technology, trade, neutrality, alliances); they are not predictions and contain no territorial claims except existing in-game claims phrased as a neutral "control province" goal.
+
+## L2 online verification (westphalia, age_of_revolutions, austerlitz, industrial_era, world_conquest, july_crisis_1914, modern_world), accessed 2026-12-05
+
+Network was available in this pass: Wikipedia (api.php extracts/wikitext, CC BY-SA 4.0) and Wikidata (wbgetentities, SPARQL; CC0) were queried with `tools/verify_history2.py` (inputs: `tools/history2_persons.py`, `tools/history2_events.py`). Per-item tables (item | game value | verified value | source URL | status) are at the end of each `docs/scenarios/<id>.md` (section 'Historical verification log'). This supersedes the 'not re-verified' remarks above for these seven scenarios; population, treasury, ability scores and army sizes remain gameplay estimates.
+
+| scenario | rulers/heirs (verified/corrected/unverified) | historical events (verified/corrected) | other items |
+|---|---|---|---|
+| westphalia | 43/21/9 | 13/1/0 | 2/2/2 |
+| age_of_revolutions | 41/15/8 | 14/3/0 | 2/0/1 |
+| austerlitz | 38/19/2 | 13/2/0 | 3/0/2 |
+| industrial_era | 61/14/5 | 14/1/0 | 2/0/1 |
+| world_conquest | 44/8/3 | 0/0/0 | 2/0/0 |
+| july_crisis_1914 | 48/33/5 | 11/1/0 | 1/0/4 |
+| modern_world | 160/1/16 | 18/0/159 | 3/0/3 |
+
+Data keys: `verified` (bool) and `verified_on` on checked rulers/events, `reference_url` (Wikipedia article) on events. Known limits: Wikidata lags for recent office changes (2025-26); the automatic check confirms birth dates and office identity, not every treaty clause; region geometry for capitals is modern and approximate; Wikipedia and Wikidata disagree on some birth dates (e.g. Ibrahim I: 1615 vs 1617 in the article text), the Wikidata value was used.

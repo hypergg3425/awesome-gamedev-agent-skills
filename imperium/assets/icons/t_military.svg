@@ -1,9 +1,10 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" width="64" height="64">
 <g fill="none" stroke="#ffffff" stroke-width="4" stroke-linecap="round" stroke-linejoin="round">
-<polyline points="12,52 21.9,42.1"/>
-<polyline points="14.83,35.03 28.97,49.17"/>
-<polyline points="21.9,42.1 50,14"/>
-<circle cx="12" cy="52" r="3" fill="#ffffff" stroke="none"/>
-<polyline points="8,58 56,58"/>
+<path d="M48.47 9.27 L51.53 11.84 L31.73 36.99 L26.86 38.13 L27.13 33.14 Z" fill="#ffffff" fill-rule="evenodd" stroke-width="1.2"/>
+<path d="M19.72 29.53 L36.57 43.67 L34 46.73 L17.15 32.59 Z" fill="#ffffff" fill-rule="evenodd" stroke-width="1.2"/>
+<path d="M24.04 38.37 L27.1 40.95 L19.39 50.14 L16.33 47.57 Z" fill="#ffffff" fill-rule="evenodd" stroke-width="1.2"/>
+<path d="M12.47 11.84 L15.53 9.27 L36.87 33.14 L37.14 38.13 L32.27 36.99 Z" fill="#ffffff" fill-rule="evenodd" stroke-width="1.2"/>
+<path d="M27.43 43.67 L44.28 29.53 L46.85 32.59 L30 46.73 Z" fill="#ffffff" fill-rule="evenodd" stroke-width="1.2"/>
+<path d="M36.9 40.95 L39.96 38.37 L47.67 47.57 L44.61 50.14 Z" fill="#ffffff" fill-rule="evenodd" stroke-width="1.2"/>
 </g>
 </svg>

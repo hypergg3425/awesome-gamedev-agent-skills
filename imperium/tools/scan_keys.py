@@ -51,7 +51,7 @@ mods = set()
 for g in load('governments.json').values(): mods |= set(g['mods'])
 for t in load('technologies.json')['techs'].values(): mods |= set(t['effects'])
 for r in load('reforms.json').values(): mods |= set(r['advantages']) | set(r['disadvantages'])
-for b in load('buildings.json').values(): mods |= set(b['effects'])
+for b in list(load('buildings.json').values()) + list(load('buildings_modern.json').values()): mods |= set(b['effects'])
 fams['MOD_'] = sorted(m.upper() for m in mods) 
 out = set(keys)
 for p, vs in fams.items():

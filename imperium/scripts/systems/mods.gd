@@ -5,7 +5,8 @@ extends RefCounted
 
 ## Building effects that also act nationally, with a soft cap on the summed value (diminishing returns).
 const NATIONAL := {"general_skill": 2.0, "morale": 0.10, "legit": 0.5, "overextension": -0.20, "prestige": 0.8, "recruit_cost": -0.20,
-	"religion_unity": 0.30, "naval_transport": 0.20, "credit": 0.5, "interest": -0.25, "spy_net": 0.5, "counter_intel": 0.5, "coup_guard": 0.5, "naval_slots": 10.0}
+	"religion_unity": 0.30, "naval_transport": 0.20, "credit": 0.5, "interest": -0.25, "spy_net": 0.5, "counter_intel": 0.5, "coup_guard": 0.5, "naval_slots": 10.0,
+	"cav_atk": 0.15, "move": 0.08, "art_atk": 0.20, "naval_atk": 0.10, "fort_def": 0.15, "siege_def": 0.15}
 
 static func _add(into: Dictionary, src: Dictionary, mult: float = 1.0) -> void:
 	for k in src:

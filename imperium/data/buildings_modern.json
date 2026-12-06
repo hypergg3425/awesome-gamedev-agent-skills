@@ -1,0 +1,694 @@
+{
+ "power_plant": {
+  "id": "power_plant",
+  "category": "economic",
+  "name": {
+   "en": "Power Plant",
+   "tr": "Termik Santral"
+  },
+  "cost": {
+   "gold": 210,
+   "iron": 8,
+   "stone": 10
+  },
+  "time": 6,
+  "upkeep": 3.0,
+  "max_level": 2,
+  "effects": {
+   "prod_mult": 0.25,
+   "tax_mult": 0.05,
+   "coal_use": 1.2,
+   "stability_local": -1
+  },
+  "requires": {
+   "tech": [
+    "industry",
+    4
+   ],
+   "year": 1885,
+   "building": [
+    "workshop",
+    2
+   ],
+   "min_dev": 4
+  },
+  "slots": 1,
+  "jobs": 4,
+  "modern": true,
+  "approximate": true
+ },
+ "oil_refinery": {
+  "id": "oil_refinery",
+  "category": "economic",
+  "name": {
+   "en": "Oil Refinery",
+   "tr": "Petrol Rafinerisi"
+  },
+  "cost": {
+   "gold": 240,
+   "iron": 10,
+   "stone": 8
+  },
+  "time": 6,
+  "upkeep": 2.6,
+  "max_level": 2,
+  "effects": {
+   "mat_coal": 2.0,
+   "prod_mult": 0.1,
+   "stability_local": -1,
+   "pop_growth": -0.004
+  },
+  "requires": {
+   "tech": [
+    "resource_extraction",
+    4
+   ],
+   "year": 1900,
+   "building": [
+    "workshop",
+    2
+   ],
+   "min_dev": 4
+  },
+  "slots": 1,
+  "jobs": 5,
+  "modern": true,
+  "approximate": true
+ },
+ "highway": {
+  "id": "highway",
+  "category": "infrastructure",
+  "name": {
+   "en": "Motorway",
+   "tr": "Otoyol"
+  },
+  "cost": {
+   "gold": 220,
+   "stone": 14,
+   "iron": 6,
+   "coal": 4
+  },
+  "time": 5,
+  "upkeep": 1.8,
+  "max_level": 2,
+  "effects": {
+   "infra": 2,
+   "trade_power": 1.5,
+   "move_bonus": 0.6,
+   "tax_mult": 0.04
+  },
+  "requires": {
+   "tech": [
+    "infrastructure",
+    4
+   ],
+   "year": 1935,
+   "building": [
+    "road",
+    3
+   ],
+   "min_dev": 4
+  },
+  "slots": 1,
+  "jobs": 3,
+  "modern": true,
+  "approximate": true
+ },
+ "airport": {
+  "id": "airport",
+  "category": "infrastructure",
+  "name": {
+   "en": "Airport",
+   "tr": "Havalimanı"
+  },
+  "cost": {
+   "gold": 260,
+   "iron": 8,
+   "stone": 10,
+   "coal": 3
+  },
+  "time": 6,
+  "upkeep": 2.5,
+  "max_level": 2,
+  "effects": {
+   "trade_power": 2.0,
+   "move_bonus": 0.3,
+   "art_atk": 0.02,
+   "prestige": 0.1
+  },
+  "requires": {
+   "tech": [
+    "engineering",
+    4
+   ],
+   "year": 1925,
+   "building": [
+    "road",
+    2
+   ],
+   "min_dev": 4.5
+  },
+  "slots": 1,
+  "jobs": 3,
+  "modern": true,
+  "approximate": true
+ },
+ "container_port": {
+  "id": "container_port",
+  "category": "economic",
+  "name": {
+   "en": "Container Port",
+   "tr": "Konteyner Limanı"
+  },
+  "cost": {
+   "gold": 320,
+   "iron": 12,
+   "stone": 12,
+   "coal": 4
+  },
+  "time": 7,
+  "upkeep": 3.2,
+  "max_level": 2,
+  "effects": {
+   "trade_power": 4.0,
+   "tax_mult": 0.1,
+   "naval_transport": 0.04,
+   "naval_slots": 1.0
+  },
+  "requires": {
+   "tech": [
+    "trade",
+    5
+   ],
+   "year": 1965,
+   "coastal": true,
+   "building": [
+    "port",
+    2
+   ],
+   "min_dev": 4
+  },
+  "slots": 1,
+  "jobs": 4,
+  "modern": true,
+  "approximate": true
+ },
+ "telecom_hub": {
+  "id": "telecom_hub",
+  "category": "administrative",
+  "name": {
+   "en": "Telecom Hub",
+   "tr": "Telekom Merkezi"
+  },
+  "cost": {
+   "gold": 280,
+   "iron": 6,
+   "stone": 6,
+   "lux": 1
+  },
+  "time": 6,
+  "upkeep": 2.4,
+  "max_level": 2,
+  "effects": {
+   "admin_cap": 1.5,
+   "trade_power": 1.0,
+   "research_pts": 0.5,
+   "spy_net": 0.05
+  },
+  "requires": {
+   "tech": [
+    "printing",
+    5
+   ],
+   "year": 1995,
+   "building": [
+    "post_office",
+    1
+   ],
+   "min_dev": 4
+  },
+  "slots": 1,
+  "jobs": 2,
+  "modern": true,
+  "approximate": true
+ },
+ "internet_exchange": {
+  "id": "internet_exchange",
+  "category": "administrative",
+  "name": {
+   "en": "Internet Exchange",
+   "tr": "İnternet Değişim Noktası"
+  },
+  "cost": {
+   "gold": 380,
+   "iron": 8,
+   "stone": 6,
+   "lux": 2
+  },
+  "time": 7,
+  "upkeep": 3.4,
+  "max_level": 1,
+  "effects": {
+   "research_pts": 1.0,
+   "trade_power": 1.5,
+   "tax_mult": 0.08,
+   "spy_net": 0.08,
+   "counter_intel": 0.08,
+   "literacy": 0.01
+  },
+  "requires": {
+   "tech": [
+    "science",
+    5
+   ],
+   "year": 2000,
+   "building": [
+    "telecom_hub",
+    1
+   ],
+   "min_dev": 5
+  },
+  "slots": 1,
+  "jobs": 2,
+  "modern": true,
+  "approximate": true
+ },
+ "financial_district": {
+  "id": "financial_district",
+  "category": "economic",
+  "name": {
+   "en": "Financial District",
+   "tr": "Finans Merkezi"
+  },
+  "cost": {
+   "gold": 600,
+   "stone": 12,
+   "lux": 2
+  },
+  "time": 8,
+  "upkeep": 5.5,
+  "max_level": 1,
+  "effects": {
+   "trade_power": 3.0,
+   "tax_mult": 0.15,
+   "credit": 0.2,
+   "interest": -0.06,
+   "merchant_share": 0.02,
+   "happiness_local": -1
+  },
+  "requires": {
+   "tech": [
+    "banking",
+    5
+   ],
+   "year": 2000,
+   "building": [
+    "stock_exchange",
+    1
+   ],
+   "min_dev": 6
+  },
+  "slots": 1,
+  "jobs": 4,
+  "modern": true,
+  "approximate": true
+ },
+ "research_lab": {
+  "id": "research_lab",
+  "category": "social",
+  "name": {
+   "en": "Research Laboratory",
+   "tr": "Araştırma Laboratuvarı"
+  },
+  "cost": {
+   "gold": 220,
+   "iron": 4,
+   "stone": 8
+  },
+  "time": 6,
+  "upkeep": 2.6,
+  "max_level": 3,
+  "effects": {
+   "research_pts": 2.0,
+   "literacy": 0.01,
+   "prod_mult": 0.03
+  },
+  "requires": {
+   "tech": [
+    "science",
+    4
+   ],
+   "year": 1900,
+   "building": [
+    "university",
+    1
+   ],
+   "min_dev": 4.5
+  },
+  "slots": 1,
+  "jobs": 2,
+  "modern": true,
+  "approximate": true
+ },
+ "tech_park": {
+  "id": "tech_park",
+  "category": "economic",
+  "name": {
+   "en": "Technology Park",
+   "tr": "Teknoloji Parkı"
+  },
+  "cost": {
+   "gold": 420,
+   "iron": 8,
+   "lux": 1
+  },
+  "time": 7,
+  "upkeep": 4.0,
+  "max_level": 2,
+  "effects": {
+   "research_pts": 1.5,
+   "prod_mult": 0.2,
+   "tax_mult": 0.08
+  },
+  "requires": {
+   "tech": [
+    "science",
+    5
+   ],
+   "year": 1995,
+   "building": [
+    "research_lab",
+    2
+   ],
+   "min_dev": 5.5
+  },
+  "slots": 1,
+  "jobs": 6,
+  "modern": true,
+  "approximate": true
+ },
+ "mechanised_base": {
+  "id": "mechanised_base",
+  "category": "military",
+  "name": {
+   "en": "Mechanised Base",
+   "tr": "Mekanize Üs"
+  },
+  "cost": {
+   "gold": 240,
+   "iron": 12,
+   "coal": 6,
+   "stone": 8
+  },
+  "time": 6,
+  "upkeep": 3.0,
+  "max_level": 3,
+  "effects": {
+   "cav_atk": 0.04,
+   "move": 0.02,
+   "manpower_mult": 0.15,
+   "recruit_speed": 0.1
+  },
+  "requires": {
+   "tech": [
+    "cavalry_doctrine",
+    4
+   ],
+   "year": 1930,
+   "building": [
+    "barracks",
+    2
+   ],
+   "min_dev": 3
+  },
+  "slots": 1,
+  "jobs": 2,
+  "modern": true,
+  "approximate": true
+ },
+ "air_base": {
+  "id": "air_base",
+  "category": "military",
+  "name": {
+   "en": "Air Base",
+   "tr": "Hava Üssü"
+  },
+  "cost": {
+   "gold": 340,
+   "iron": 12,
+   "coal": 8
+  },
+  "time": 7,
+  "upkeep": 3.8,
+  "max_level": 3,
+  "effects": {
+   "art_atk": 0.04,
+   "naval_atk": 0.02
+  },
+  "requires": {
+   "tech": [
+    "artillery",
+    4
+   ],
+   "year": 1930,
+   "building": [
+    "airport",
+    1
+   ],
+   "min_dev": 4
+  },
+  "slots": 1,
+  "jobs": 2,
+  "modern": true,
+  "approximate": true
+ },
+ "missile_defense": {
+  "id": "missile_defense",
+  "category": "military",
+  "name": {
+   "en": "Missile Defence Site",
+   "tr": "Füze Savunma Tesisi"
+  },
+  "cost": {
+   "gold": 480,
+   "iron": 14,
+   "stone": 10,
+   "lux": 1
+  },
+  "time": 8,
+  "upkeep": 5.0,
+  "max_level": 2,
+  "effects": {
+   "fort_def": 0.03,
+   "siege_def": 0.04,
+   "stability_local": 1
+  },
+  "requires": {
+   "tech": [
+    "fortification",
+    5
+   ],
+   "year": 1985,
+   "building": [
+    "fort",
+    1
+   ],
+   "min_dev": 5
+  },
+  "slots": 1,
+  "jobs": 2,
+  "modern": true,
+  "approximate": true
+ },
+ "nuclear_plant": {
+  "id": "nuclear_plant",
+  "category": "economic",
+  "name": {
+   "en": "Nuclear Power Plant",
+   "tr": "Nükleer Santral"
+  },
+  "cost": {
+   "gold": 650,
+   "iron": 16,
+   "stone": 20,
+   "lux": 1
+  },
+  "time": 10,
+  "upkeep": 6.0,
+  "max_level": 1,
+  "effects": {
+   "prod_mult": 0.45,
+   "research_pts": 0.5,
+   "tax_mult": 0.06,
+   "coal_use": -1.0,
+   "stability_local": -2,
+   "pop_growth": -0.003
+  },
+  "requires": {
+   "tech": [
+    "science",
+    4
+   ],
+   "year": 1955,
+   "building": [
+    "power_plant",
+    1
+   ],
+   "min_dev": 6
+  },
+  "slots": 1,
+  "jobs": 5,
+  "modern": true,
+  "approximate": true
+ },
+ "modern_hospital": {
+  "id": "modern_hospital",
+  "category": "social",
+  "name": {
+   "en": "Modern Hospital",
+   "tr": "Modern Hastane"
+  },
+  "cost": {
+   "gold": 260,
+   "stone": 8,
+   "iron": 4
+  },
+  "time": 6,
+  "upkeep": 2.8,
+  "max_level": 2,
+  "effects": {
+   "disease_resist": 0.25,
+   "pop_growth": 0.015,
+   "pop_cap": 0.05,
+   "happiness_local": 1
+  },
+  "requires": {
+   "tech": [
+    "medicine",
+    5
+   ],
+   "year": 1950,
+   "building": [
+    "hospital",
+    2
+   ],
+   "min_dev": 4
+  },
+  "slots": 1,
+  "jobs": 3,
+  "modern": true,
+  "approximate": true
+ },
+ "university_campus": {
+  "id": "university_campus",
+  "category": "social",
+  "name": {
+   "en": "University Campus",
+   "tr": "Üniversite Kampüsü"
+  },
+  "cost": {
+   "gold": 360,
+   "stone": 12,
+   "iron": 4
+  },
+  "time": 7,
+  "upkeep": 3.4,
+  "max_level": 2,
+  "effects": {
+   "research_pts": 2.0,
+   "literacy": 0.03,
+   "prestige": 0.1,
+   "happiness_local": 1
+  },
+  "requires": {
+   "tech": [
+    "education",
+    5
+   ],
+   "year": 1980,
+   "building": [
+    "university",
+    2
+   ],
+   "min_dev": 5
+  },
+  "slots": 1,
+  "jobs": 2,
+  "modern": true,
+  "approximate": true
+ },
+ "industrial_park": {
+  "id": "industrial_park",
+  "category": "economic",
+  "name": {
+   "en": "Industrial Park",
+   "tr": "Sanayi Bölgesi"
+  },
+  "cost": {
+   "gold": 380,
+   "iron": 12,
+   "stone": 10,
+   "coal": 4
+  },
+  "time": 7,
+  "upkeep": 4.2,
+  "max_level": 2,
+  "effects": {
+   "prod_mult": 0.5,
+   "artisan_share": 0.03,
+   "tax_mult": 0.08,
+   "coal_use": 1.5,
+   "stability_local": -1
+  },
+  "requires": {
+   "tech": [
+    "industry",
+    5
+   ],
+   "year": 1975,
+   "building": [
+    "factory",
+    2
+   ],
+   "min_dev": 5
+  },
+  "slots": 1,
+  "jobs": 12,
+  "modern": true,
+  "approximate": true
+ },
+ "renewable_park": {
+  "id": "renewable_park",
+  "category": "economic",
+  "name": {
+   "en": "Solar and Wind Park",
+   "tr": "Güneş ve Rüzgâr Parkı"
+  },
+  "cost": {
+   "gold": 300,
+   "iron": 6,
+   "stone": 6
+  },
+  "time": 6,
+  "upkeep": 1.6,
+  "max_level": 3,
+  "effects": {
+   "prod_mult": 0.12,
+   "coal_use": -1.0,
+   "stability_local": 1,
+   "happiness_local": 1
+  },
+  "requires": {
+   "tech": [
+    "resource_extraction",
+    5
+   ],
+   "year": 1990,
+   "min_dev": 3
+  },
+  "slots": 1,
+  "jobs": 2,
+  "modern": true,
+  "approximate": true
+ }
+}

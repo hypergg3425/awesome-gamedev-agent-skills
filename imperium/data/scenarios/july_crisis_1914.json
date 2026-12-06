@@ -42,8 +42,10 @@
     "adm": 5,
     "dip": 6,
     "mil": 4,
-    "age": 48,
-    "dynasty": "Windsor (Saxe-Coburg-Gotha)"
+    "age": 49,
+    "dynasty": "Windsor (Saxe-Coburg-Gotha)",
+    "verified": true,
+    "verified_on": "2026-12-05"
    },
    "capital": "gbr_home_counties",
    "provinces": [
@@ -93,7 +95,9 @@
     "age": 20,
     "adm": 7,
     "dip": 4,
-    "mil": 6
+    "mil": 6,
+    "verified": true,
+    "verified_on": "2026-12-05"
    },
    "flag_kind": "historical"
   },
@@ -117,7 +121,9 @@
     "adm": 7,
     "dip": 7,
     "mil": 4,
-    "age": 54
+    "age": 53,
+    "verified": true,
+    "verified_on": "2026-12-05"
    },
    "capital": "fra_ile_de_france",
    "provinces": [
@@ -172,7 +178,9 @@
     "dip": 5,
     "mil": 3,
     "age": 46,
-    "dynasty": "Romanov"
+    "dynasty": "Romanov",
+    "verified": true,
+    "verified_on": "2026-12-05"
    },
    "capital": "rus_novgorod",
    "provinces": [
@@ -206,7 +214,9 @@
     "age": 9,
     "adm": 4,
     "dip": 7,
-    "mil": 6
+    "mil": 6,
+    "verified": true,
+    "verified_on": "2026-12-05"
    },
    "flag_kind": "historical"
   },
@@ -231,7 +241,9 @@
     "dip": 5,
     "mil": 4,
     "age": 44,
-    "dynasty": "Savoy"
+    "dynasty": "Savoy",
+    "verified": true,
+    "verified_on": "2026-12-05"
    },
    "capital": "ita_lazio",
    "provinces": [
@@ -247,10 +259,12 @@
    "approximate": true,
    "heir": {
     "name": "Prince Umberto",
-    "age": 10,
+    "age": 9,
     "adm": 5,
     "dip": 7,
-    "mil": 5
+    "mil": 5,
+    "verified": true,
+    "verified_on": "2026-12-05"
    },
    "flag_kind": "historical"
   },
@@ -275,7 +289,9 @@
     "dip": 4,
     "mil": 3,
     "age": 69,
-    "dynasty": "Osman"
+    "dynasty": "Osman",
+    "verified": true,
+    "verified_on": "2026-12-05"
    },
    "capital": "tur_constantinople",
    "provinces": [
@@ -322,7 +338,9 @@
     "dip": 7,
     "mil": 4,
     "age": 16,
-    "dynasty": "Qajar"
+    "dynasty": "Qajar",
+    "verified": true,
+    "verified_on": "2026-12-05"
    },
    "capital": "irn_jibal",
    "provinces": [
@@ -356,7 +374,9 @@
     "dip": 7,
     "mil": 6,
     "age": 42,
-    "dynasty": "Barakzai"
+    "dynasty": "Barakzai",
+    "verified": true,
+    "verified_on": "2026-12-05"
    },
    "capital": "afg_badakhshan",
    "provinces": [
@@ -389,8 +409,10 @@
     "adm": 6,
     "dip": 5,
     "mil": 3,
-    "age": 49,
-    "dynasty": "Rana"
+    "age": 51,
+    "dynasty": "Rana",
+    "verified": true,
+    "verified_on": "2026-12-05"
    },
    "capital": "npl_nepal",
    "provinces": [
@@ -424,7 +446,9 @@
     "dip": 3,
     "mil": 5,
     "age": 52,
-    "dynasty": "Wangchuck"
+    "dynasty": "Wangchuck",
+    "verified": true,
+    "verified_on": "2026-12-05"
    },
    "capital": "btn_bhutan",
    "provinces": [
@@ -457,7 +481,9 @@
     "adm": 5,
     "dip": 6,
     "mil": 5,
-    "age": 45
+    "age": 44,
+    "verified": true,
+    "verified_on": "2026-12-05"
    },
    "capital": "mng_omnogovi",
    "provinces": [
@@ -490,7 +516,9 @@
     "adm": 7,
     "dip": 3,
     "mil": 4,
-    "age": 54
+    "age": 54,
+    "verified": true,
+    "verified_on": "2026-12-05"
    },
    "capital": "chn_jilin",
    "provinces": [
@@ -525,7 +553,9 @@
     "dip": 5,
     "mil": 6,
     "age": 34,
-    "dynasty": "Yamato"
+    "dynasty": "Yamato",
+    "verified": true,
+    "verified_on": "2026-12-05"
    },
    "capital": "jpn_nagano",
    "provinces": [
@@ -544,7 +574,9 @@
     "age": 13,
     "adm": 5,
     "dip": 5,
-    "mil": 6
+    "mil": 6,
+    "verified": true,
+    "verified_on": "2026-12-05"
    },
    "flag_kind": "historical"
   },
@@ -569,7 +601,9 @@
     "dip": 4,
     "mil": 3,
     "age": 33,
-    "dynasty": "Chakri"
+    "dynasty": "Chakri",
+    "verified": true,
+    "verified_on": "2026-12-05"
    },
    "capital": "tha_chiang_mai",
    "provinces": [
@@ -602,7 +636,9 @@
     "adm": 4,
     "dip": 6,
     "mil": 7,
-    "age": 54
+    "age": 56,
+    "verified": true,
+    "verified_on": "2026-12-05"
    },
    "capital": "ind_ladakh",
    "provinces": [
@@ -639,7 +675,9 @@
     "adm": 4,
     "dip": 7,
     "mil": 7,
-    "age": 59
+    "age": 60,
+    "verified": true,
+    "verified_on": "2026-12-05"
    },
    "capital": "can_ontario",
    "provinces": [
@@ -674,7 +712,9 @@
     "dip": 4,
     "mil": 3,
     "age": 28,
-    "dynasty": "Bourbon"
+    "dynasty": "Bourbon",
+    "verified": true,
+    "verified_on": "2026-12-05"
    },
    "capital": "esp_new_castile",
    "provinces": [
@@ -716,7 +756,9 @@
     "adm": 5,
     "dip": 5,
     "mil": 6,
-    "age": 74
+    "age": 74,
+    "verified": true,
+    "verified_on": "2026-12-05"
    },
    "capital": "prt_south_portugal",
    "provinces": [
@@ -755,7 +797,9 @@
     "dip": 6,
     "mil": 5,
     "age": 39,
-    "dynasty": "Saxe-Coburg and Gotha (Belgium)"
+    "dynasty": "Saxe-Coburg and Gotha (Belgium)",
+    "verified": true,
+    "verified_on": "2026-12-05"
    },
    "capital": "bel_flanders",
    "provinces": [
@@ -769,10 +813,12 @@
    "approximate": true,
    "heir": {
     "name": "Leopold, Duke of Brabant",
-    "age": 13,
+    "age": 12,
     "adm": 5,
     "dip": 7,
-    "mil": 6
+    "mil": 6,
+    "verified": true,
+    "verified_on": "2026-12-05"
    },
    "flag_kind": "historical"
   },
@@ -796,8 +842,10 @@
     "adm": 3,
     "dip": 7,
     "mil": 8,
-    "age": 34,
-    "dynasty": "Orange-Nassau"
+    "age": 33,
+    "dynasty": "Orange-Nassau",
+    "verified": true,
+    "verified_on": "2026-12-05"
    },
    "capital": "nld_holland",
    "provinces": [
@@ -865,8 +913,10 @@
     "adm": 4,
     "dip": 6,
     "mil": 8,
-    "age": 44,
-    "dynasty": "Glücksburg"
+    "age": 43,
+    "dynasty": "Glücksburg",
+    "verified": true,
+    "verified_on": "2026-12-05"
    },
    "capital": "dnk_zealand",
    "provinces": [
@@ -884,7 +934,9 @@
     "age": 15,
     "adm": 4,
     "dip": 7,
-    "mil": 6
+    "mil": 6,
+    "verified": true,
+    "verified_on": "2026-12-05"
    },
    "flag_kind": "historical"
   },
@@ -909,7 +961,9 @@
     "dip": 4,
     "mil": 5,
     "age": 41,
-    "dynasty": "Glücksburg"
+    "dynasty": "Glücksburg",
+    "verified": true,
+    "verified_on": "2026-12-05"
    },
    "capital": "nor_south_norway",
    "provinces": [
@@ -925,7 +979,9 @@
     "age": 11,
     "adm": 6,
     "dip": 4,
-    "mil": 4
+    "mil": 4,
+    "verified": true,
+    "verified_on": "2026-12-05"
    },
    "flag_kind": "historical"
   },
@@ -949,8 +1005,10 @@
     "adm": 3,
     "dip": 4,
     "mil": 6,
-    "age": 55,
-    "dynasty": "Bernadotte"
+    "age": 56,
+    "dynasty": "Bernadotte",
+    "verified": true,
+    "verified_on": "2026-12-05"
    },
    "capital": "swe_svealand",
    "provinces": [
@@ -966,7 +1024,9 @@
     "age": 31,
     "adm": 5,
     "dip": 7,
-    "mil": 4
+    "mil": 4,
+    "verified": true,
+    "verified_on": "2026-12-05"
    },
    "flag_kind": "historical"
   },
@@ -990,8 +1050,10 @@
     "adm": 5,
     "dip": 4,
     "mil": 8,
-    "age": 46,
-    "dynasty": "Glücksburg"
+    "age": 45,
+    "dynasty": "Glücksburg",
+    "verified": true,
+    "verified_on": "2026-12-05"
    },
    "capital": "grc_morea",
    "provinces": [
@@ -1008,7 +1070,9 @@
     "age": 24,
     "adm": 5,
     "dip": 5,
-    "mil": 5
+    "mil": 5,
+    "verified": true,
+    "verified_on": "2026-12-05"
    },
    "flag_kind": "historical"
   },
@@ -1033,7 +1097,9 @@
     "dip": 8,
     "mil": 3,
     "age": 72,
-    "dynasty": "Petrović-Njegoš"
+    "dynasty": "Petrović-Njegoš",
+    "verified": true,
+    "verified_on": "2026-12-05"
    },
    "capital": "mne_montenegro",
    "provinces": [
@@ -1049,7 +1115,9 @@
     "age": 43,
     "adm": 7,
     "dip": 4,
-    "mil": 6
+    "mil": 6,
+    "verified": true,
+    "verified_on": "2026-12-05"
    },
    "flag_kind": "historical"
   },
@@ -1074,7 +1142,9 @@
     "dip": 5,
     "mil": 7,
     "age": 75,
-    "dynasty": "Hohenzollern-Sigmaringen"
+    "dynasty": "Hohenzollern-Sigmaringen",
+    "verified": true,
+    "verified_on": "2026-12-05"
    },
    "capital": "rou_wallachia",
    "provinces": [
@@ -1088,10 +1158,12 @@
    "approximate": true,
    "heir": {
     "name": "Ferdinand, Crown Prince",
-    "age": 49,
+    "age": 48,
     "adm": 5,
     "dip": 6,
-    "mil": 5
+    "mil": 5,
+    "verified": true,
+    "verified_on": "2026-12-05"
    },
    "flag_kind": "historical"
   },
@@ -1115,7 +1187,9 @@
     "adm": 7,
     "dip": 6,
     "mil": 4,
-    "age": 57
+    "age": 57,
+    "verified": true,
+    "verified_on": "2026-12-05"
    },
    "capital": "usa_michigan",
    "provinces": [
@@ -1151,7 +1225,9 @@
     "adm": 7,
     "dip": 3,
     "mil": 6,
-    "age": 63
+    "age": 63,
+    "verified": true,
+    "verified_on": "2026-12-05"
    },
    "capital": "mex_jalisco",
    "provinces": [
@@ -1186,7 +1262,9 @@
     "adm": 7,
     "dip": 6,
     "mil": 3,
-    "age": 57
+    "age": 54,
+    "verified": true,
+    "verified_on": "2026-12-05"
    },
    "capital": "gtm_guatemala",
    "provinces": [
@@ -1219,7 +1297,9 @@
     "adm": 7,
     "dip": 5,
     "mil": 3,
-    "age": 48
+    "age": 47,
+    "verified": true,
+    "verified_on": "2026-12-05"
    },
    "capital": "hnd_honduras",
    "provinces": [
@@ -1285,7 +1365,9 @@
     "adm": 4,
     "dip": 4,
     "mil": 6,
-    "age": 40
+    "age": 39,
+    "verified": true,
+    "verified_on": "2026-12-05"
    },
    "capital": "nic_nicaragua",
    "provinces": [
@@ -1318,7 +1400,9 @@
     "adm": 8,
     "dip": 4,
     "mil": 7,
-    "age": 37
+    "age": 37,
+    "verified": true,
+    "verified_on": "2026-12-05"
    },
    "capital": "cri_costa_rica",
    "provinces": [
@@ -1351,7 +1435,9 @@
     "adm": 3,
     "dip": 4,
     "mil": 4,
-    "age": 58
+    "age": 57,
+    "verified": true,
+    "verified_on": "2026-12-05"
    },
    "capital": "pan_panama",
    "provinces": [
@@ -1384,7 +1470,9 @@
     "adm": 5,
     "dip": 6,
     "mil": 4,
-    "age": 48
+    "age": 47,
+    "verified": true,
+    "verified_on": "2026-12-05"
    },
    "capital": "cub_cuba",
    "provinces": [
@@ -1417,7 +1505,9 @@
     "adm": 4,
     "dip": 8,
     "mil": 5,
-    "age": 53
+    "age": 53,
+    "verified": true,
+    "verified_on": "2026-12-05"
    },
    "capital": "hti_haiti",
    "provinces": [
@@ -1450,7 +1540,9 @@
     "adm": 6,
     "dip": 7,
     "mil": 5,
-    "age": 40
+    "age": 39,
+    "verified": true,
+    "verified_on": "2026-12-05"
    },
    "capital": "dom_dominican_rep",
    "provinces": [
@@ -1483,7 +1575,9 @@
     "adm": 6,
     "dip": 3,
     "mil": 7,
-    "age": 47
+    "age": 46,
+    "verified": true,
+    "verified_on": "2026-12-05"
    },
    "capital": "col_amazonas",
    "provinces": [
@@ -1516,7 +1610,9 @@
     "adm": 4,
     "dip": 7,
     "mil": 5,
-    "age": 57
+    "age": 57,
+    "verified": true,
+    "verified_on": "2026-12-05"
    },
    "capital": "ven_venezuela",
    "provinces": [
@@ -1549,7 +1645,9 @@
     "adm": 4,
     "dip": 4,
     "mil": 4,
-    "age": 49
+    "age": 49,
+    "verified": true,
+    "verified_on": "2026-12-05"
    },
    "capital": "ecu_ecuador",
    "provinces": [
@@ -1582,7 +1680,9 @@
     "adm": 4,
     "dip": 7,
     "mil": 4,
-    "age": 38
+    "age": 38,
+    "verified": true,
+    "verified_on": "2026-12-05"
    },
    "capital": "per_madre_de_dios",
    "provinces": [
@@ -1615,7 +1715,9 @@
     "adm": 4,
     "dip": 7,
     "mil": 7,
-    "age": 59
+    "age": 59,
+    "verified": true,
+    "verified_on": "2026-12-05"
    },
    "capital": "bra_minas_gerais",
    "provinces": [
@@ -1648,7 +1750,9 @@
     "adm": 5,
     "dip": 4,
     "mil": 5,
-    "age": 53
+    "age": 52,
+    "verified": true,
+    "verified_on": "2026-12-05"
    },
    "capital": "bol_bolivia",
    "provinces": [
@@ -1681,7 +1785,9 @@
     "adm": 5,
     "dip": 4,
     "mil": 6,
-    "age": 41
+    "age": 40,
+    "verified": true,
+    "verified_on": "2026-12-05"
    },
    "capital": "pry_paraguay",
    "provinces": [
@@ -1714,7 +1820,9 @@
     "adm": 6,
     "dip": 4,
     "mil": 5,
-    "age": 57
+    "age": 58,
+    "verified": true,
+    "verified_on": "2026-12-05"
    },
    "capital": "ury_uruguay",
    "provinces": [
@@ -1747,7 +1855,9 @@
     "adm": 6,
     "dip": 7,
     "mil": 5,
-    "age": 63
+    "age": 63,
+    "verified": true,
+    "verified_on": "2026-12-05"
    },
    "capital": "arg_buenos_aires",
    "provinces": [
@@ -1780,7 +1890,9 @@
     "adm": 7,
     "dip": 6,
     "mil": 7,
-    "age": 78
+    "age": 79,
+    "verified": true,
+    "verified_on": "2026-12-05"
    },
    "capital": "chl_antofagasta",
    "provinces": [
@@ -1813,8 +1925,10 @@
     "adm": 3,
     "dip": 6,
     "mil": 6,
-    "age": 18,
-    "dynasty": "Solomonic"
+    "age": 19,
+    "dynasty": "Solomonic",
+    "verified": true,
+    "verified_on": "2026-12-05"
    },
    "capital": "eth_oromiya",
    "provinces": [
@@ -1847,7 +1961,9 @@
     "adm": 7,
     "dip": 4,
     "mil": 4,
-    "age": 53
+    "age": 52,
+    "verified": true,
+    "verified_on": "2026-12-05"
    },
    "capital": "lbr_liberia",
    "provinces": [
@@ -1881,7 +1997,9 @@
     "dip": 4,
     "mil": 6,
     "age": 55,
-    "dynasty": "Hohenzollern"
+    "dynasty": "Hohenzollern",
+    "verified": true,
+    "verified_on": "2026-12-05"
    },
    "capital": "deu_brandenburg",
    "provinces": [
@@ -1912,7 +2030,9 @@
     "age": 32,
     "adm": 4,
     "dip": 4,
-    "mil": 6
+    "mil": 6,
+    "verified": true,
+    "verified_on": "2026-12-05"
    },
    "flag_kind": "historical"
   },
@@ -1937,7 +2057,9 @@
     "dip": 5,
     "mil": 4,
     "age": 83,
-    "dynasty": "Habsburg-Lorraine"
+    "dynasty": "Habsburg-Lorraine",
+    "verified": true,
+    "verified_on": "2026-12-05"
    },
    "capital": "aut_austria",
    "provinces": [
@@ -1962,7 +2084,9 @@
     "age": 26,
     "adm": 6,
     "dip": 6,
-    "mil": 6
+    "mil": 6,
+    "verified": true,
+    "verified_on": "2026-12-05"
    },
    "flag_kind": "historical"
   },
@@ -2021,7 +2145,9 @@
     "adm": 5,
     "dip": 5,
     "mil": 3,
-    "age": 41
+    "age": 40,
+    "verified": true,
+    "verified_on": "2026-12-05"
    },
    "capital": "lby_fezzan",
    "provinces": [
@@ -2054,8 +2180,10 @@
     "adm": 6,
     "dip": 7,
     "mil": 7,
-    "age": 59,
-    "dynasty": "Hashemite"
+    "age": 61,
+    "dynasty": "Hashemite",
+    "verified": true,
+    "verified_on": "2026-12-05"
    },
    "capital": "sau_hejaz",
    "provinces": [
@@ -2088,8 +2216,10 @@
     "adm": 7,
     "dip": 6,
     "mil": 5,
-    "age": 34,
-    "dynasty": "Al Saud"
+    "age": 38,
+    "dynasty": "Al Saud",
+    "verified": true,
+    "verified_on": "2026-12-05"
    },
    "capital": "sau_najd",
    "provinces": [
@@ -2123,7 +2253,9 @@
     "adm": 7,
     "dip": 5,
     "mil": 6,
-    "age": 45
+    "age": 45,
+    "verified": true,
+    "verified_on": "2026-12-05"
    },
    "capital": "yem_yemen",
    "provinces": [
@@ -2152,12 +2284,14 @@
    "religion": "sunni",
    "gov": "absolute_monarchy",
    "ruler": {
-    "name": "Sultan Faisal bin Turki",
+    "name": "Sultan Taimur bin Faisal",
     "adm": 7,
     "dip": 6,
     "mil": 4,
-    "age": 44,
-    "dynasty": "Al Said"
+    "age": 28,
+    "dynasty": "Al Said",
+    "verified": true,
+    "verified_on": "2026-12-05"
    },
    "capital": "omn_oman",
    "provinces": [
@@ -2191,7 +2325,9 @@
     "dip": 4,
     "mil": 7,
     "age": 40,
-    "dynasty": "Muhammad Ali"
+    "dynasty": "Muhammad Ali",
+    "verified": true,
+    "verified_on": "2026-12-05"
    },
    "capital": "egy_cairo",
    "provinces": [
@@ -2224,7 +2360,9 @@
     "adm": 5,
     "dip": 7,
     "mil": 7,
-    "age": 38
+    "age": 38,
+    "verified": true,
+    "verified_on": "2026-12-05"
    },
    "capital": "chn_xizang",
    "provinces": [
@@ -2287,11 +2425,13 @@
    "religion": "protestant",
    "gov": "constitutional_monarchy",
    "ruler": {
-    "name": "PM Edward Morris (Sir Richard Squires from Dec 1919; approx)",
+    "name": "PM Edward Morris",
     "adm": 6,
     "dip": 7,
     "mil": 7,
-    "age": 55
+    "age": 55,
+    "verified": true,
+    "verified_on": "2026-12-05"
    },
    "capital": "can_newfoundland_and_labrador",
    "provinces": [
@@ -2324,7 +2464,9 @@
     "adm": 3,
     "dip": 5,
     "mil": 8,
-    "age": 55
+    "age": 53,
+    "verified": true,
+    "verified_on": "2026-12-05"
    },
    "capital": "aus_new_south_wales",
    "provinces": [
@@ -2358,7 +2500,9 @@
     "adm": 4,
     "dip": 5,
     "mil": 7,
-    "age": 58
+    "age": 58,
+    "verified": true,
+    "verified_on": "2026-12-05"
    },
    "capital": "nzl_waikato",
    "provinces": [
@@ -2391,7 +2535,9 @@
     "adm": 7,
     "dip": 3,
     "mil": 3,
-    "age": 52
+    "age": 51,
+    "verified": true,
+    "verified_on": "2026-12-05"
    },
    "capital": "zaf_limpopo",
    "provinces": [
@@ -2425,7 +2571,9 @@
     "dip": 5,
     "mil": 4,
     "age": 32,
-    "dynasty": "Alaouite"
+    "dynasty": "Alaouite",
+    "verified": true,
+    "verified_on": "2026-12-05"
    },
    "capital": "mar_fez",
    "provinces": [
@@ -2493,7 +2641,9 @@
     "dip": 4,
     "mil": 4,
     "age": 20,
-    "dynasty": "Nassau-Weilburg"
+    "dynasty": "Nassau-Weilburg",
+    "verified": true,
+    "verified_on": "2026-12-05"
    },
    "capital": "lux_luxembourg",
    "provinces": [
@@ -2526,8 +2676,10 @@
     "adm": 5,
     "dip": 6,
     "mil": 6,
-    "age": 69,
-    "dynasty": "Karađorđević"
+    "age": 70,
+    "dynasty": "Karađorđević",
+    "verified": true,
+    "verified_on": "2026-12-05"
    },
    "capital": "srb_serbia",
    "provinces": [
@@ -2545,7 +2697,9 @@
     "age": 25,
     "adm": 7,
     "dip": 5,
-    "mil": 7
+    "mil": 7,
+    "verified": true,
+    "verified_on": "2026-12-05"
    },
    "flag_kind": "historical"
   },
@@ -2570,7 +2724,9 @@
     "dip": 3,
     "mil": 8,
     "age": 38,
-    "dynasty": "Wied"
+    "dynasty": "Wied",
+    "verified": true,
+    "verified_on": "2026-12-05"
    },
    "capital": "alb_albania",
    "provinces": [
@@ -2604,7 +2760,9 @@
     "dip": 7,
     "mil": 7,
     "age": 53,
-    "dynasty": "Saxe-Coburg and Gotha (Bulgaria)"
+    "dynasty": "Saxe-Coburg and Gotha (Bulgaria)",
+    "verified": true,
+    "verified_on": "2026-12-05"
    },
    "capital": "bgr_moesia",
    "provinces": [
@@ -2621,7 +2779,9 @@
     "age": 20,
     "adm": 7,
     "dip": 5,
-    "mil": 7
+    "mil": 7,
+    "verified": true,
+    "verified_on": "2026-12-05"
    },
    "flag_kind": "historical"
   },
@@ -2645,7 +2805,9 @@
     "adm": 6,
     "dip": 3,
     "mil": 4,
-    "age": 54
+    "age": 54,
+    "verified": true,
+    "verified_on": "2026-12-05"
    },
    "capital": "mex_chihuahua",
    "provinces": [

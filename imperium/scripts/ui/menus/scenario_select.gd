@@ -93,7 +93,10 @@ func _show(id: String) -> void:
 	var errs := ScenarioLoader.validate(d)
 	if not errs.is_empty():
 		detail.add_child(UI.label(Loc.t("SC_INVALID") + ": " + str(errs.slice(0, 3)), "Bad", -1, true))
-	var objs: Array = d.get("objectives", [])
+	var objs: Array = []
+	for o in d.get("objectives", []):
+		if ObjectivesSystem.is_global(o):
+			objs.append(o)
 	if not objs.is_empty():
 		detail.add_child(UI.label(Loc.t("TAB_OBJECTIVES"), "Sub"))
 		for o in objs.slice(0, 4):

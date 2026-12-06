@@ -60,6 +60,7 @@ static func _province_calc(s: Dictionary, pid: String) -> Dictionary:
 	if int(p["buildings"].get("workshop", 0)) > 0 and int(c.get("tech_level", {}).get("industry", 0)) >= 3:
 		# steam-era workshops burn coal; handled at country level (coal_need)
 		r["coal_need"] = 0.3 * float(p["buildings"]["workshop"])
+	mats["coal"] = float(mats["coal"]) + float(pm.get("mat_coal", 0.0)) * prodm * (1.0 - devast) * stab_f   # refined fuel (modern buildings)
 	r["production"] = pop * float(cls.get("artisans", 0.03)) * 0.05 * (1.0 + float(pm.get("prod_mult", 0.0)) + float(m.get("prod", 0.0))) * (1.0 - devast) * stab_f
 	r["commerce"] = pop * float(p.get("urban", 0.05)) * 0.035 * (1.0 + float(m.get("trade", 0.0)) + 0.1 * float(p["buildings"].get("market", 0))
 		+ 2.0 * float(cls.get("merchants", 0.0))) * (1.0 - devast) * stab_f

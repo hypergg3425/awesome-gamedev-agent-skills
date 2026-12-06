@@ -1,0 +1,514 @@
+{
+ "medieval_europe": {
+  "VEN": {
+   "labels": [
+    "Domenico I Contarini",
+    "Domenico Contarini (doge)"
+   ]
+  },
+  "SAX": {
+   "labels": [
+    "Ordulf, Duke of Saxony"
+   ]
+  },
+  "CRO": {
+   "labels": [
+    "Petar Krešimir IV of Croatia"
+   ]
+  },
+  "LEI": {
+   "labels": [
+    "Diarmait mac Máel na mBó",
+    "Diarmait mac Maíl na mBó"
+   ]
+  },
+  "SEV": {
+   "labels": [
+    "Al-Mu'tadid",
+    "Al-Mu'tadid of Seville"
+   ]
+  },
+  "ALM": {
+   "labels": [
+    "Abu Bakr ibn Umar"
+   ]
+  },
+  "SUL": {
+   "labels": [
+    "Ali al-Sulayhi"
+   ]
+  },
+  "WAL": {
+   "labels": [
+    "Bleddyn ap Cynfyn"
+   ]
+  },
+  "DUK": {
+   "labels": [
+    "Mihailo Vojislavljević",
+    "Michael of Duklja"
+   ]
+  },
+  "GNG": {
+   "labels": [
+    "Anantavarman Vajrahasta V"
+   ]
+  },
+  "CHK": {
+   "labels": [
+    "Karna (Chaulukya dynasty)",
+    "Karna of Gujarat"
+   ]
+  },
+  "CND": {
+   "labels": [
+    "Kirttivarman"
+   ]
+  },
+  "MAK": {
+   "labels": [
+    "Georgios III of Makuria"
+   ]
+  },
+  "HAM": {
+   "labels": [
+    "Buluggin ibn Muhammad"
+   ]
+  },
+  "POL": {
+   "labels": [
+    "Bolesław II the Generous",
+    "Boleslaw II the Bold"
+   ]
+  },
+  "CAS": {
+   "labels": [
+    "Sancho II of Castile"
+   ]
+  },
+  "CAS/heir": {
+   "labels": [
+    "Alfonso VI of León and Castile"
+   ]
+  },
+  "FLA/heir": {
+   "labels": [
+    "Baldwin VI, Count of Flanders"
+   ]
+  },
+  "SEL/heir": {
+   "labels": [
+    "Malik-Shah I"
+   ]
+  },
+  "NOR/heir": {
+   "labels": [
+    "Magnus II of Norway"
+   ]
+  }
+ },
+ "third_crusade": {
+  "BUL": {
+   "labels": [
+    "Ivan Asen I of Bulgaria",
+    "Ivan Asen I"
+   ]
+  },
+  "ZEN": {
+   "labels": [
+    "Izz ad-Din Mas'ud",
+    "Mas'ud ibn Mawdud"
+   ]
+  },
+  "GHR": {
+   "labels": [
+    "Muhammad of Ghor",
+    "Mu'izz al-Din Muhammad"
+   ]
+  },
+  "ZAG": {
+   "labels": [
+    "Gebre Mesqel Lalibela",
+    "Lalibela"
+   ]
+  },
+  "CUM": {
+   "labels": [
+    "Kontchak",
+    "Konchak"
+   ]
+  },
+  "GAL": {
+   "labels": [
+    "Vladimir Yaroslavich"
+   ]
+  },
+  "HOY": {
+   "labels": [
+    "Veera Ballala II",
+    "Vira Ballala II"
+   ]
+  },
+  "YAD": {
+   "labels": [
+    "Bhillama V"
+   ]
+  },
+  "GAH": {
+   "labels": [
+    "Jaichand",
+    "Jayachchandra"
+   ]
+  },
+  "CON": {
+   "labels": [
+    "Conchobar Maenmaige Ua Conchobair",
+    "Conchobar Máenmaige Ua Conchobair"
+   ]
+  },
+  "ART": {
+   "labels": [
+    "Yuluq Arslan"
+   ]
+  },
+  "SHA": {
+   "labels": [
+    "Sökmen II",
+    "Begtimur"
+   ]
+  },
+  "AYY/heir": {
+   "labels": [
+    "Al-Afdal ibn Salah ad-Din"
+   ]
+  },
+  "BYZ/heir": {
+   "labels": [
+    "Alexios IV Angelos"
+   ]
+  },
+  "CON/heir": {
+   "labels": [
+    "Cathal Crovderg Ua Conchobair"
+   ]
+  },
+  "FRA/heir": {
+   "labels": [
+    "Louis VIII of France"
+   ]
+  },
+  "FLA/heir": {
+   "labels": [
+    "Baldwin V, Count of Hainaut"
+   ]
+  },
+  "HAI/heir": {
+   "labels": [
+    "Baldwin I of Constantinople"
+   ]
+  },
+  "CHM/heir": {
+   "labels": [
+    "Theobald III, Count of Champagne"
+   ]
+  },
+  "BUR/heir": {
+   "labels": [
+    "Odo III, Duke of Burgundy"
+   ]
+  },
+  "TOU/heir": {
+   "labels": [
+    "Raymond VI, Count of Toulouse"
+   ]
+  },
+  "WEL/heir": {
+   "labels": [
+    "Henry V, Count Palatine of the Rhine"
+   ]
+  },
+  "AUS/heir": {
+   "labels": [
+    "Frederick I, Duke of Austria"
+   ]
+  },
+  "GPL/heir": {
+   "labels": [
+    "Odo, Duke of Greater Poland"
+   ]
+  },
+  "MON/heir": {
+   "labels": [
+    "Boniface I of Montferrat"
+   ]
+  },
+  "POR/heir": {
+   "labels": [
+    "Afonso II of Portugal"
+   ]
+  },
+  "BGH/heir": {
+   "labels": [
+    "Yahya ibn Ghaniya"
+   ]
+  },
+  "JIN/heir": {
+   "labels": [
+    "Zhangzong of Jin"
+   ]
+  }
+ },
+ "hundred_years_war": {
+  "BUL": {
+   "labels": [
+    "Ivan Alexander of Bulgaria"
+   ]
+  },
+  "MAM": {
+   "labels": [
+    "Al-Nasir Muhammad"
+   ]
+  },
+  "GOH": {
+   "labels": [
+    "Uzbeg Khan",
+    "Öz Beg Khan"
+   ]
+  },
+  "MAR": {
+   "labels": [
+    "Abu al-Hasan Ali ibn Othman"
+   ]
+  },
+  "ASK": {
+   "labels": [
+    "Ashikaga Takauji"
+   ]
+  },
+  "NAV": {
+   "labels": [
+    "Philip III of Navarre"
+   ]
+  },
+  "HAF": {
+   "labels": [
+    "Abu Yahya Abu Bakr II"
+   ]
+  },
+  "FRA/heir": {
+   "labels": [
+    "John II of France"
+   ]
+  },
+  "HRE/heir": {
+   "labels": [
+    "Louis V, Duke of Bavaria"
+   ]
+  },
+  "BOH/heir": {
+   "labels": [
+    "Charles IV, Holy Roman Emperor"
+   ]
+  },
+  "HUN/heir": {
+   "labels": [
+    "Louis I of Hungary"
+   ]
+  },
+  "POR/heir": {
+   "labels": [
+    "Peter I of Portugal"
+   ]
+  },
+  "OTT/heir": {
+   "labels": [
+    "Suleiman Pasha"
+   ]
+  },
+  "SRB/heir": {
+   "labels": [
+    "Stefan Uroš V"
+   ]
+  },
+  "MLI/heir": {
+   "labels": [
+    "Mansa Maghan I"
+   ]
+  }
+ },
+ "fall_of_constantinople": {
+  "MAM": {
+   "labels": [
+    "Al-Ashraf Inal"
+   ]
+  },
+  "KAR": {
+   "labels": [
+    "Ibrahim II of Karaman"
+   ]
+  },
+  "TIM": {
+   "labels": [
+    "Abu'l-Qasim Babur Mirza"
+   ]
+  },
+  "BHM": {
+   "labels": [
+    "Ahmad Shah II"
+   ]
+  },
+  "MWR": {
+   "labels": [
+    "Rana Kumbha"
+   ]
+  },
+  "MLK": {
+   "labels": [
+    "Muzaffar Shah I of Malacca"
+   ]
+  },
+  "HAF": {
+   "labels": [
+    "Abu Amr Uthman"
+   ]
+  },
+  "MIL": {
+   "labels": [
+    "Francesco I Sforza",
+    "Francesco Sforza"
+   ]
+  },
+  "MOS": {
+   "labels": [
+    "Vasily II of Moscow",
+    "Vasily II"
+   ]
+  },
+  "KZN": {
+   "labels": [
+    "Mahmud of Kazan"
+   ]
+  },
+  "WAL": {
+   "labels": [
+    "Vladislav II of Wallachia"
+   ]
+  },
+  "GEN": {
+   "labels": [
+    "Pietro di Campofregoso",
+    "Pietro Campofregoso"
+   ]
+  },
+  "BNG": {
+   "labels": [
+    "Nasiruddin Mahmud Shah"
+   ]
+  },
+  "OTT/heir": {
+   "labels": [
+    "Bayezid II"
+   ]
+  },
+  "NAP/heir": {
+   "labels": [
+    "Ferdinand I of Naples"
+   ]
+  }
+ },
+ "early_modern": {
+  "AUS": {
+   "labels": [
+    "Ferdinand I, Holy Roman Emperor"
+   ]
+  },
+  "FLO": {
+   "labels": [
+    "Pope Clement VII"
+   ]
+  },
+  "MOS": {
+   "labels": [
+    "Vasili III of Russia"
+   ]
+  },
+  "KAZ": {
+   "labels": [
+    "Shahghali"
+   ]
+  },
+  "EGY": {
+   "labels": [
+    "Khair Bey",
+    "Khayr Bey"
+   ]
+  },
+  "HAF": {
+   "labels": [
+    "Muhammad V of Tunis",
+    "Muhammad V al-Hasan"
+   ]
+  },
+  "DEL": {
+   "labels": [
+    "Ibrahim Lodi"
+   ]
+  },
+  "VIJ": {
+   "labels": [
+    "Krishnadevaraya"
+   ]
+  },
+  "KOR": {
+   "labels": [
+    "Jungjong of Joseon"
+   ]
+  },
+  "VIE": {
+   "labels": [
+    "Lê Chiêu Tông"
+   ]
+  },
+  "YEM": {
+   "labels": [
+    "Amir ibn Abd al-Wahhab"
+   ]
+  },
+  "ACH": {
+   "labels": [
+    "Ali Mughayat Syah"
+   ]
+  },
+  "JOH": {
+   "labels": [
+    "Mahmud Shah of Malacca"
+   ]
+  },
+  "UZB": {
+   "labels": [
+    "Küchkünji Khan",
+    "Kuchkunji Khan"
+   ]
+  },
+  "TRN": {
+   "labels": [
+    "Bayan Sirrullah"
+   ]
+  },
+  "ENG/heir": {
+   "labels": [
+    "Mary I of England"
+   ]
+  },
+  "OTT/heir": {
+   "labels": [
+    "Suleiman the Magnificent"
+   ]
+  },
+  "SAF/heir": {
+   "labels": [
+    "Tahmasp I"
+   ]
+  }
+ }
+}

@@ -1,0 +1,12 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" width="64" height="64">
+<g fill="none" stroke="#ffffff" stroke-width="4" stroke-linecap="round" stroke-linejoin="round">
+<path d="M8 54 V26 A6 6 0 0 1 20 26 V54 Z M11 34 L17 34 L17 37 L11 37 Z M11 42 L17 42 L17 45 L11 45 Z" fill="#ffffff" fill-rule="evenodd" stroke-width="1.2"/>
+<path d="M24 54 V34 A6 6 0 0 1 36 34 V54 Z M27 42 L33 42 L33 45 L27 45 Z" fill="#ffffff" fill-rule="evenodd" stroke-width="1.2"/>
+<polyline points="14,20 14,14" stroke-width="3"/>
+<polyline points="30,28 30,22" stroke-width="3"/>
+<polyline points="36,46 46,46"/>
+<polyline points="48,54 48,18"/>
+<path d="M48 4 Q58 12 52 20 Q48 24 44 20 Q42 14 48 4 Z M47.99 16 a0.01 0.01 0 1 0 0.02 0 a0.01 0.01 0 1 0 -0.02 0 Z" fill="#ffffff" fill-rule="evenodd" stroke-width="1.2"/>
+<polyline points="6,55 58,55" stroke-width="3"/>
+</g>
+</svg>

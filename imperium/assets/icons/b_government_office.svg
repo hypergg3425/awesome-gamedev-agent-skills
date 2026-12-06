@@ -1,10 +1,11 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" width="64" height="64">
 <g fill="none" stroke="#ffffff" stroke-width="4" stroke-linecap="round" stroke-linejoin="round">
-<rect x="12" y="24" width="40" height="32" rx="2"/>
-<polyline points="32,24 32,8"/>
-<polygon points="32,8 46,12 32,17" fill="#ffffff"/>
-<path d="M26 56 V44 Q26 38 32 38 Q38 38 38 44 V56"/>
-<circle cx="20" cy="34" r="2.5" fill="#ffffff" stroke="none"/>
-<circle cx="44" cy="34" r="2.5" fill="#ffffff" stroke="none"/>
+<path d="M4 24 L32 8 L60 24 Z M20 20 L44 20 L32 14 Z" fill="#ffffff" fill-rule="evenodd" stroke-width="1.2"/>
+<path d="M6 25 L58 25 L58 29 L6 29 Z" fill="#ffffff" fill-rule="evenodd" stroke-width="1.2"/>
+<path d="M10 31 L18 31 L18 48 L10 48 Z" fill="#ffffff" fill-rule="evenodd" stroke-width="1.2"/>
+<path d="M22 31 L30 31 L30 48 L22 48 Z" fill="#ffffff" fill-rule="evenodd" stroke-width="1.2"/>
+<path d="M34 31 L42 31 L42 48 L34 48 Z" fill="#ffffff" fill-rule="evenodd" stroke-width="1.2"/>
+<path d="M46 31 L54 31 L54 48 L46 48 Z" fill="#ffffff" fill-rule="evenodd" stroke-width="1.2"/>
+<path d="M4 49 L60 49 L60 54 L4 54 Z" fill="#ffffff" fill-rule="evenodd" stroke-width="1.2"/>
 </g>
 </svg>

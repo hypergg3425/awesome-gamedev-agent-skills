@@ -1,10 +1,8 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" width="64" height="64">
 <g fill="none" stroke="#ffffff" stroke-width="4" stroke-linecap="round" stroke-linejoin="round">
-<circle cx="24" cy="38" r="15"/>
-<circle cx="24" cy="38" r="3.5" fill="#ffffff" stroke="none"/>
-<polyline points="50,56 50,44"/>
-<polyline points="43,44 57,44"/>
-<polyline points="50,44 50,8"/>
-<circle cx="50" cy="56" r="3" fill="#ffffff" stroke="none"/>
+<circle cx="30" cy="14" r="8" fill="#ffffff" stroke-width="1"/>
+<path d="M12 56 Q12 26 30 26 Q48 26 48 56 Z M24 40 L36 40 L36 43 L24 43 Z" fill="#ffffff" fill-rule="evenodd" stroke-width="1.2"/>
+<polyline points="52,10 52,56"/>
+<path d="M52 4 L55 12 L49 12 Z" fill="#ffffff" fill-rule="evenodd" stroke-width="1.2"/>
 </g>
 </svg>

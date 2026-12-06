@@ -44,7 +44,9 @@
     "dip": 6,
     "mil": 7,
     "age": 77,
-    "dynasty": "Windsor"
+    "dynasty": "Windsor",
+    "verified": true,
+    "verified_on": "2026-12-05"
    },
    "capital": "gbr_home_counties",
    "provinces": [
@@ -86,7 +88,9 @@
     "adm": 5,
     "dip": 7,
     "mil": 7,
-    "age": 65
+    "age": 65,
+    "verified": true,
+    "verified_on": "2026-12-05"
    },
    "capital": "irl_leinster",
    "provinces": [
@@ -121,7 +125,9 @@
     "adm": 7,
     "dip": 8,
     "mil": 4,
-    "age": 48
+    "age": 48,
+    "verified": true,
+    "verified_on": "2026-12-05"
    },
    "capital": "fra_ile_de_france",
    "provinces": [
@@ -156,7 +162,9 @@
     "adm": 6,
     "dip": 8,
     "mil": 3,
-    "age": 70
+    "age": 70,
+    "verified": true,
+    "verified_on": "2026-12-05"
    },
    "capital": "deu_brandenburg",
    "provinces": [
@@ -192,7 +200,9 @@
     "dip": 7,
     "mil": 8,
     "age": 58,
-    "dynasty": "Orange-Nassau"
+    "dynasty": "Orange-Nassau",
+    "verified": true,
+    "verified_on": "2026-12-05"
    },
    "capital": "nld_holland",
    "provinces": [
@@ -239,7 +249,9 @@
     "dip": 6,
     "mil": 5,
     "age": 65,
-    "dynasty": "Saxe-Coburg and Gotha (Belgium)"
+    "dynasty": "Saxe-Coburg and Gotha (Belgium)",
+    "verified": true,
+    "verified_on": "2026-12-05"
    },
    "capital": "bel_flanders",
    "provinces": [
@@ -282,7 +294,9 @@
     "dip": 4,
     "mil": 4,
     "age": 44,
-    "dynasty": "Nassau-Weilburg"
+    "dynasty": "Nassau-Weilburg",
+    "verified": true,
+    "verified_on": "2026-12-05"
    },
    "capital": "lux_luxembourg",
    "provinces": [
@@ -324,7 +338,9 @@
     "adm": 6,
     "dip": 5,
     "mil": 6,
-    "age": 66
+    "age": 66,
+    "verified": true,
+    "verified_on": "2026-12-05"
    },
    "capital": "che_switzerland",
    "provinces": [
@@ -359,7 +375,9 @@
     "adm": 5,
     "dip": 7,
     "mil": 6,
-    "age": 65
+    "age": 65,
+    "verified": true,
+    "verified_on": "2026-12-05"
    },
    "capital": "aut_austria",
    "provinces": [
@@ -394,7 +412,9 @@
     "adm": 5,
     "dip": 7,
     "mil": 6,
-    "age": 49
+    "age": 49,
+    "verified": true,
+    "verified_on": "2026-12-05"
    },
    "capital": "ita_lazio",
    "provinces": [
@@ -430,7 +450,9 @@
     "dip": 4,
     "mil": 4,
     "age": 57,
-    "dynasty": "Bourbon"
+    "dynasty": "Bourbon",
+    "verified": true,
+    "verified_on": "2026-12-05"
    },
    "capital": "esp_new_castile",
    "provinces": [
@@ -472,7 +494,9 @@
     "adm": 4,
     "dip": 3,
     "mil": 7,
-    "age": 53
+    "age": 53,
+    "verified": true,
+    "verified_on": "2026-12-05"
    },
    "capital": "prt_south_portugal",
    "provinces": [
@@ -508,7 +532,9 @@
     "adm": 3,
     "dip": 3,
     "mil": 7,
-    "age": 48
+    "age": 48,
+    "verified": true,
+    "verified_on": "2026-12-05"
    },
    "capital": "isl_mediterranean",
    "provinces": [
@@ -548,7 +574,9 @@
     "adm": 5,
     "dip": 4,
     "mil": 4,
-    "age": 57
+    "age": 57,
+    "verified": true,
+    "verified_on": "2026-12-05"
    },
    "capital": "grc_morea",
    "provinces": [
@@ -583,7 +611,9 @@
     "adm": 8,
     "dip": 5,
     "mil": 6,
-    "age": 52
+    "age": 52,
+    "verified": true,
+    "verified_on": "2026-12-05"
    },
    "capital": "cyp_cyprus",
    "provinces": [
@@ -622,7 +652,9 @@
     "adm": 7,
     "dip": 3,
     "mil": 8,
-    "age": 61
+    "age": 61,
+    "verified": true,
+    "verified_on": "2026-12-05"
    },
    "capital": "alb_albania",
    "provinces": [
@@ -657,7 +689,9 @@
     "adm": 5,
     "dip": 7,
     "mil": 7,
-    "age": 50
+    "age": 50,
+    "verified": true,
+    "verified_on": "2026-12-05"
    },
    "capital": "mkd_north_macedonia",
    "provinces": [
@@ -770,7 +804,9 @@
     "adm": 5,
     "dip": 8,
     "mil": 3,
-    "age": 39
+    "age": 39,
+    "verified": true,
+    "verified_on": "2026-12-05"
    },
    "capital": "mne_montenegro",
    "provinces": [
@@ -844,7 +880,9 @@
     "adm": 5,
     "dip": 6,
     "mil": 6,
-    "age": 55
+    "age": 55,
+    "verified": true,
+    "verified_on": "2026-12-05"
    },
    "capital": "hrv_croatia",
    "provinces": [
@@ -879,7 +917,9 @@
     "adm": 6,
     "dip": 6,
     "mil": 7,
-    "age": 58
+    "age": 58,
+    "verified": true,
+    "verified_on": "2026-12-05"
    },
    "capital": "svn_slovenia",
    "provinces": [
@@ -914,7 +954,9 @@
     "adm": 8,
     "dip": 7,
     "mil": 7,
-    "age": 62
+    "age": 62,
+    "verified": true,
+    "verified_on": "2026-12-05"
    },
    "capital": "hun_great_plain",
    "provinces": [
@@ -949,7 +991,9 @@
     "adm": 6,
     "dip": 6,
     "mil": 7,
-    "age": 61
+    "age": 61,
+    "verified": true,
+    "verified_on": "2026-12-05"
    },
    "capital": "svk_slovakia",
    "provinces": [
@@ -984,7 +1028,9 @@
     "adm": 3,
     "dip": 4,
     "mil": 7,
-    "age": 71
+    "age": 71,
+    "verified": true,
+    "verified_on": "2026-12-05"
    },
    "capital": "cze_bohemia",
    "provinces": [
@@ -1023,7 +1069,9 @@
     "adm": 4,
     "dip": 7,
     "mil": 3,
-    "age": 68
+    "age": 68,
+    "verified": true,
+    "verified_on": "2026-12-05"
    },
    "capital": "pol_masovia",
    "provinces": [
@@ -1058,7 +1106,9 @@
     "adm": 5,
     "dip": 3,
     "mil": 5,
-    "age": 61
+    "age": 61,
+    "verified": true,
+    "verified_on": "2026-12-05"
    },
    "capital": "ltu_lithuania",
    "provinces": [
@@ -1093,7 +1143,9 @@
     "adm": 6,
     "dip": 8,
     "mil": 4,
-    "age": 50
+    "age": 50,
+    "verified": true,
+    "verified_on": "2026-12-05"
    },
    "capital": "lva_latvia",
    "provinces": [
@@ -1128,7 +1180,9 @@
     "adm": 6,
     "dip": 3,
     "mil": 5,
-    "age": 50
+    "age": 50,
+    "verified": true,
+    "verified_on": "2026-12-05"
    },
    "capital": "est_estonia",
    "provinces": [
@@ -1163,7 +1217,9 @@
     "adm": 6,
     "dip": 5,
     "mil": 4,
-    "age": 57
+    "age": 57,
+    "verified": true,
+    "verified_on": "2026-12-05"
    },
    "capital": "fin_south_finland",
    "provinces": [
@@ -1200,7 +1256,9 @@
     "dip": 4,
     "mil": 6,
     "age": 79,
-    "dynasty": "Bernadotte"
+    "dynasty": "Bernadotte",
+    "verified": true,
+    "verified_on": "2026-12-05"
    },
    "capital": "swe_svealand",
    "provinces": [
@@ -1243,7 +1301,9 @@
     "dip": 4,
     "mil": 5,
     "age": 88,
-    "dynasty": "Glücksburg"
+    "dynasty": "Glücksburg",
+    "verified": true,
+    "verified_on": "2026-12-05"
    },
    "capital": "nor_south_norway",
    "provinces": [
@@ -1286,7 +1346,9 @@
     "dip": 6,
     "mil": 8,
     "age": 57,
-    "dynasty": "Glücksburg"
+    "dynasty": "Glücksburg",
+    "verified": true,
+    "verified_on": "2026-12-05"
    },
    "capital": "dnk_zealand",
    "provinces": [
@@ -1328,7 +1390,9 @@
     "adm": 3,
     "dip": 3,
     "mil": 7,
-    "age": 37
+    "age": 37,
+    "verified": true,
+    "verified_on": "2026-12-05"
    },
    "capital": "isl_iceland",
    "provinces": [
@@ -1363,7 +1427,9 @@
     "adm": 3,
     "dip": 6,
     "mil": 5,
-    "age": 34
+    "age": 34,
+    "verified": true,
+    "verified_on": "2026-12-05"
    },
    "capital": "grl_greenland",
    "provinces": [
@@ -1402,7 +1468,9 @@
     "adm": 3,
     "dip": 7,
     "mil": 3,
-    "age": 71
+    "age": 71,
+    "verified": true,
+    "verified_on": "2026-12-05"
    },
    "capital": "blr_belarus",
    "provinces": [
@@ -1437,7 +1505,9 @@
     "adm": 7,
     "dip": 4,
     "mil": 8,
-    "age": 48
+    "age": 48,
+    "verified": true,
+    "verified_on": "2026-12-05"
    },
    "capital": "ukr_kyiv",
    "provinces": [
@@ -1476,7 +1546,9 @@
     "adm": 4,
     "dip": 8,
     "mil": 8,
-    "age": 53
+    "age": 53,
+    "verified": true,
+    "verified_on": "2026-12-05"
    },
    "capital": "mda_moldova",
    "provinces": [
@@ -1515,7 +1587,9 @@
     "adm": 3,
     "dip": 5,
     "mil": 7,
-    "age": 56
+    "age": 56,
+    "verified": true,
+    "verified_on": "2026-12-05"
    },
    "capital": "rou_wallachia",
    "provinces": [
@@ -1546,7 +1620,7 @@
    "religion": "orthodox",
    "gov": "republic",
    "ruler": {
-    "name": "Government of Bulgaria (caretaker, approximate)",
+    "name": "President Rumen Radev (Zhelyazkov government resigned Dec 2025; caretaker government, approximate)",
     "adm": 3,
     "dip": 7,
     "mil": 7,
@@ -1589,7 +1663,9 @@
     "adm": 5,
     "dip": 3,
     "mil": 7,
-    "age": 73
+    "age": 73,
+    "verified": true,
+    "verified_on": "2026-12-05"
    },
    "capital": "rus_moscow",
    "provinces": [
@@ -1629,7 +1705,9 @@
     "adm": 5,
     "dip": 5,
     "mil": 5,
-    "age": 47
+    "age": 47,
+    "verified": true,
+    "verified_on": "2026-12-05"
    },
    "capital": "geo_georgia",
    "provinces": [
@@ -1668,7 +1746,9 @@
     "adm": 3,
     "dip": 6,
     "mil": 7,
-    "age": 50
+    "age": 50,
+    "verified": true,
+    "verified_on": "2026-12-05"
    },
    "capital": "arm_armenia",
    "provinces": [
@@ -1704,7 +1784,9 @@
     "dip": 7,
     "mil": 3,
     "age": 64,
-    "dynasty": "Aliyev"
+    "dynasty": "Aliyev",
+    "verified": true,
+    "verified_on": "2026-12-05"
    },
    "capital": "aze_azerbaijan",
    "provinces": [
@@ -1739,7 +1821,9 @@
     "adm": 7,
     "dip": 8,
     "mil": 4,
-    "age": 71
+    "age": 71,
+    "verified": true,
+    "verified_on": "2026-12-05"
    },
    "capital": "tur_central_anatolia",
    "provinces": [
@@ -1775,7 +1859,9 @@
     "adm": 4,
     "dip": 6,
     "mil": 7,
-    "age": 72
+    "age": 72,
+    "verified": true,
+    "verified_on": "2026-12-05"
    },
    "capital": "kaz_qaraghandy",
    "provinces": [
@@ -1810,7 +1896,9 @@
     "adm": 6,
     "dip": 3,
     "mil": 5,
-    "age": 68
+    "age": 68,
+    "verified": true,
+    "verified_on": "2026-12-05"
    },
    "capital": "uzb_bukhoro",
    "provinces": [
@@ -1846,7 +1934,9 @@
     "dip": 7,
     "mil": 6,
     "age": 44,
-    "dynasty": "Berdimuhamedow"
+    "dynasty": "Berdimuhamedow",
+    "verified": true,
+    "verified_on": "2026-12-05"
    },
    "capital": "tkm_turkmenistan",
    "provinces": [
@@ -1881,7 +1971,9 @@
     "adm": 8,
     "dip": 4,
     "mil": 5,
-    "age": 57
+    "age": 57,
+    "verified": true,
+    "verified_on": "2026-12-05"
    },
    "capital": "kgz_kyrgyzstan",
    "provinces": [
@@ -1916,7 +2008,9 @@
     "adm": 3,
     "dip": 8,
     "mil": 3,
-    "age": 73
+    "age": 73,
+    "verified": true,
+    "verified_on": "2026-12-05"
    },
    "capital": "tjk_tajikistan",
    "provinces": [
@@ -1951,7 +2045,9 @@
     "adm": 5,
     "dip": 7,
     "mil": 6,
-    "age": 65
+    "age": 65,
+    "verified": true,
+    "verified_on": "2026-12-05"
    },
    "capital": "afg_badakhshan",
    "provinces": [
@@ -1990,7 +2086,9 @@
     "adm": 3,
     "dip": 3,
     "mil": 8,
-    "age": 74
+    "age": 74,
+    "verified": true,
+    "verified_on": "2026-12-05"
    },
    "capital": "pak_k_p",
    "provinces": [
@@ -2029,7 +2127,9 @@
     "adm": 4,
     "dip": 6,
     "mil": 7,
-    "age": 75
+    "age": 75,
+    "verified": true,
+    "verified_on": "2026-12-05"
    },
    "capital": "ind_ladakh",
    "provinces": [
@@ -2108,7 +2208,9 @@
     "dip": 3,
     "mil": 5,
     "age": 45,
-    "dynasty": "Wangchuck"
+    "dynasty": "Wangchuck",
+    "verified": true,
+    "verified_on": "2026-12-05"
    },
    "capital": "btn_bhutan",
    "provinces": [
@@ -2150,7 +2252,9 @@
     "adm": 6,
     "dip": 6,
     "mil": 5,
-    "age": 85
+    "age": 85,
+    "verified": true,
+    "verified_on": "2026-12-05"
    },
    "capital": "bgd_bangladesh",
    "provinces": [
@@ -2189,7 +2293,9 @@
     "adm": 4,
     "dip": 7,
     "mil": 3,
-    "age": 57
+    "age": 57,
+    "verified": true,
+    "verified_on": "2026-12-05"
    },
    "capital": "lka_sri_lanka",
    "provinces": [
@@ -2224,7 +2330,9 @@
     "adm": 3,
     "dip": 3,
     "mil": 4,
-    "age": 47
+    "age": 47,
+    "verified": true,
+    "verified_on": "2026-12-05"
    },
    "capital": "isl_indian_ocean",
    "provinces": [
@@ -2264,7 +2372,9 @@
     "adm": 7,
     "dip": 3,
     "mil": 4,
-    "age": 72
+    "age": 72,
+    "verified": true,
+    "verified_on": "2026-12-05"
    },
    "capital": "chn_jilin",
    "provinces": [
@@ -2304,7 +2414,9 @@
     "adm": 6,
     "dip": 8,
     "mil": 4,
-    "age": 66
+    "age": 66,
+    "verified": true,
+    "verified_on": "2026-12-05"
    },
    "capital": "twn_taiwan",
    "provinces": [
@@ -2343,7 +2455,9 @@
     "adm": 5,
     "dip": 6,
     "mil": 5,
-    "age": 55
+    "age": 55,
+    "verified": true,
+    "verified_on": "2026-12-05"
    },
    "capital": "mng_omnogovi",
    "provinces": [
@@ -2383,7 +2497,9 @@
     "dip": 7,
     "mil": 7,
     "age": 42,
-    "dynasty": "Paektu line (Kim)"
+    "dynasty": "Paektu line (Kim)",
+    "verified": true,
+    "verified_on": "2026-12-05"
    },
    "capital": "prk_north_korea",
    "provinces": [
@@ -2422,7 +2538,9 @@
     "adm": 5,
     "dip": 4,
     "mil": 4,
-    "age": 61
+    "age": 61,
+    "verified": true,
+    "verified_on": "2026-12-05"
    },
    "capital": "kor_gangwon",
    "provinces": [
@@ -2458,7 +2576,9 @@
     "dip": 7,
     "mil": 7,
     "age": 66,
-    "dynasty": "Yamato (Imperial House)"
+    "dynasty": "Yamato (Imperial House)",
+    "verified": true,
+    "verified_on": "2026-12-05"
    },
    "capital": "jpn_nagano",
    "provinces": [
@@ -2504,7 +2624,9 @@
     "adm": 4,
     "dip": 5,
     "mil": 4,
-    "age": 68
+    "age": 68,
+    "verified": true,
+    "verified_on": "2026-12-05"
    },
    "capital": "vnm_nghe_an",
    "provinces": [
@@ -2539,7 +2661,9 @@
     "adm": 4,
     "dip": 7,
     "mil": 4,
-    "age": 80
+    "age": 80,
+    "verified": true,
+    "verified_on": "2026-12-05"
    },
    "capital": "lao_laos",
    "provinces": [
@@ -2575,7 +2699,9 @@
     "dip": 4,
     "mil": 8,
     "age": 72,
-    "dynasty": "Norodom"
+    "dynasty": "Norodom",
+    "verified": true,
+    "verified_on": "2026-12-05"
    },
    "capital": "khm_cambodia",
    "provinces": [
@@ -2650,7 +2776,9 @@
     "adm": 5,
     "dip": 4,
     "mil": 5,
-    "age": 69
+    "age": 69,
+    "verified": true,
+    "verified_on": "2026-12-05"
    },
    "capital": "mmr_shan",
    "provinces": [
@@ -2690,7 +2818,9 @@
     "dip": 5,
     "mil": 4,
     "age": 67,
-    "dynasty": "Pahang (rotating Agong)"
+    "dynasty": "Pahang (rotating Agong)",
+    "verified": true,
+    "verified_on": "2026-12-05"
    },
    "capital": "mys_pahang",
    "provinces": [
@@ -2726,7 +2856,9 @@
     "dip": 7,
     "mil": 7,
     "age": 79,
-    "dynasty": "Bolkiah"
+    "dynasty": "Bolkiah",
+    "verified": true,
+    "verified_on": "2026-12-05"
    },
    "capital": "brn_brunei",
    "provinces": [
@@ -2768,7 +2900,9 @@
     "adm": 5,
     "dip": 4,
     "mil": 4,
-    "age": 74
+    "age": 74,
+    "verified": true,
+    "verified_on": "2026-12-05"
    },
    "capital": "idn_jawa_timur",
    "provinces": [
@@ -2803,7 +2937,9 @@
     "adm": 4,
     "dip": 4,
     "mil": 7,
-    "age": 79
+    "age": 79,
+    "verified": true,
+    "verified_on": "2026-12-05"
    },
    "capital": "tls_timor_leste",
    "provinces": [
@@ -2838,7 +2974,9 @@
     "adm": 5,
     "dip": 7,
     "mil": 7,
-    "age": 68
+    "age": 68,
+    "verified": true,
+    "verified_on": "2026-12-05"
    },
    "capital": "phl_isabela",
    "provinces": [
@@ -2873,7 +3011,9 @@
     "adm": 8,
     "dip": 3,
     "mil": 5,
-    "age": 54
+    "age": 54,
+    "verified": true,
+    "verified_on": "2026-12-05"
    },
    "capital": "png_western",
    "provinces": [
@@ -2908,7 +3048,9 @@
     "adm": 3,
     "dip": 5,
     "mil": 8,
-    "age": 62
+    "age": 62,
+    "verified": true,
+    "verified_on": "2026-12-05"
    },
    "capital": "aus_new_south_wales",
    "provinces": [
@@ -2943,7 +3085,9 @@
     "adm": 4,
     "dip": 5,
     "mil": 7,
-    "age": 55
+    "age": 55,
+    "verified": true,
+    "verified_on": "2026-12-05"
    },
    "capital": "nzl_waikato",
    "provinces": [
@@ -2978,7 +3122,9 @@
     "adm": 4,
     "dip": 5,
     "mil": 3,
-    "age": 77
+    "age": 77,
+    "verified": true,
+    "verified_on": "2026-12-05"
    },
    "capital": "fji_fiji",
    "provinces": [
@@ -3013,7 +3159,9 @@
     "adm": 4,
     "dip": 5,
     "mil": 4,
-    "age": 57
+    "age": 57,
+    "verified": true,
+    "verified_on": "2026-12-05"
    },
    "capital": "slb_solomon_is",
    "provinces": [
@@ -3202,7 +3350,9 @@
     "adm": 5,
     "dip": 5,
     "mil": 5,
-    "age": 86
+    "age": 86,
+    "verified": true,
+    "verified_on": "2026-12-05"
    },
    "capital": "irn_jibal",
    "provinces": [
@@ -3241,7 +3391,9 @@
     "adm": 7,
     "dip": 6,
     "mil": 3,
-    "age": 56
+    "age": 56,
+    "verified": true,
+    "verified_on": "2026-12-05"
    },
    "capital": "irq_baghdad",
    "provinces": [
@@ -3280,7 +3432,9 @@
     "adm": 5,
     "dip": 5,
     "mil": 4,
-    "age": 43
+    "age": 43,
+    "verified": true,
+    "verified_on": "2026-12-05"
    },
    "capital": "syr_damascus",
    "provinces": [
@@ -3319,7 +3473,9 @@
     "adm": 8,
     "dip": 3,
     "mil": 3,
-    "age": 62
+    "age": 62,
+    "verified": true,
+    "verified_on": "2026-12-05"
    },
    "capital": "lbn_lebanon",
    "provinces": [
@@ -3354,7 +3510,9 @@
     "adm": 7,
     "dip": 6,
     "mil": 5,
-    "age": 76
+    "age": 76,
+    "verified": true,
+    "verified_on": "2026-12-05"
    },
    "capital": "isr_judea",
    "provinces": [
@@ -3395,7 +3553,9 @@
     "dip": 7,
     "mil": 6,
     "age": 63,
-    "dynasty": "Hashemite"
+    "dynasty": "Hashemite",
+    "verified": true,
+    "verified_on": "2026-12-05"
    },
    "capital": "jor_jordan",
    "provinces": [
@@ -3438,7 +3598,9 @@
     "dip": 8,
     "mil": 7,
     "age": 90,
-    "dynasty": "Al Saud"
+    "dynasty": "Al Saud",
+    "verified": true,
+    "verified_on": "2026-12-05"
    },
    "capital": "sau_najd",
    "provinces": [
@@ -3484,7 +3646,9 @@
     "adm": 7,
     "dip": 5,
     "mil": 6,
-    "age": 71
+    "age": 71,
+    "verified": true,
+    "verified_on": "2026-12-05"
    },
    "capital": "yem_yemen",
    "provinces": [
@@ -3567,7 +3731,9 @@
     "dip": 5,
     "mil": 7,
     "age": 64,
-    "dynasty": "Al Nahyan"
+    "dynasty": "Al Nahyan",
+    "verified": true,
+    "verified_on": "2026-12-05"
    },
    "capital": "are_united_arab_emirates",
    "provinces": [
@@ -3603,7 +3769,9 @@
     "dip": 8,
     "mil": 6,
     "age": 45,
-    "dynasty": "Al Thani"
+    "dynasty": "Al Thani",
+    "verified": true,
+    "verified_on": "2026-12-05"
    },
    "capital": "qat_qatar",
    "provinces": [
@@ -3639,7 +3807,9 @@
     "dip": 5,
     "mil": 5,
     "age": 85,
-    "dynasty": "Al Sabah"
+    "dynasty": "Al Sabah",
+    "verified": true,
+    "verified_on": "2026-12-05"
    },
    "capital": "kwt_kuwait",
    "provinces": [
@@ -3674,7 +3844,9 @@
     "adm": 5,
     "dip": 4,
     "mil": 7,
-    "age": 71
+    "age": 71,
+    "verified": true,
+    "verified_on": "2026-12-05"
    },
    "capital": "egy_cairo",
    "provinces": [
@@ -3709,7 +3881,9 @@
     "adm": 3,
     "dip": 5,
     "mil": 4,
-    "age": 66
+    "age": 66,
+    "verified": true,
+    "verified_on": "2026-12-05"
    },
    "capital": "lby_tripolitania",
    "provinces": [
@@ -3788,7 +3962,9 @@
     "adm": 7,
     "dip": 5,
     "mil": 4,
-    "age": 67
+    "age": 67,
+    "verified": true,
+    "verified_on": "2026-12-05"
    },
    "capital": "tun_tunisia",
    "provinces": [
@@ -3823,7 +3999,9 @@
     "adm": 8,
     "dip": 7,
     "mil": 7,
-    "age": 80
+    "age": 80,
+    "verified": true,
+    "verified_on": "2026-12-05"
    },
    "capital": "dza_algiers",
    "provinces": [
@@ -3859,7 +4037,9 @@
     "dip": 5,
     "mil": 4,
     "age": 62,
-    "dynasty": "Alaouite"
+    "dynasty": "Alaouite",
+    "verified": true,
+    "verified_on": "2026-12-05"
    },
    "capital": "mar_fez",
    "provinces": [
@@ -3906,7 +4086,9 @@
     "adm": 4,
     "dip": 3,
     "mil": 3,
-    "age": 69
+    "age": 69,
+    "verified": true,
+    "verified_on": "2026-12-05"
    },
    "capital": "mrt_tagant",
    "provinces": [
@@ -3941,7 +4123,9 @@
     "adm": 5,
     "dip": 6,
     "mil": 5,
-    "age": 42
+    "age": 42,
+    "verified": true,
+    "verified_on": "2026-12-05"
    },
    "capital": "mli_kayes",
    "provinces": [
@@ -3980,7 +4164,9 @@
     "adm": 4,
     "dip": 7,
     "mil": 4,
-    "age": 60
+    "age": 60,
+    "verified": true,
+    "verified_on": "2026-12-05"
    },
    "capital": "ner_tahoua",
    "provinces": [
@@ -4019,7 +4205,9 @@
     "adm": 3,
     "dip": 8,
     "mil": 4,
-    "age": 38
+    "age": 38,
+    "verified": true,
+    "verified_on": "2026-12-05"
    },
    "capital": "bfa_burkina_faso",
    "provinces": [
@@ -4058,7 +4246,9 @@
     "adm": 4,
     "dip": 5,
     "mil": 4,
-    "age": 42
+    "age": 42,
+    "verified": true,
+    "verified_on": "2026-12-05"
    },
    "capital": "tcd_batha",
    "provinces": [
@@ -4093,7 +4283,9 @@
     "adm": 3,
     "dip": 3,
     "mil": 3,
-    "age": 65
+    "age": 65,
+    "verified": true,
+    "verified_on": "2026-12-05"
    },
    "capital": "sdn_north_kordufan",
    "provinces": [
@@ -4167,7 +4359,9 @@
     "adm": 3,
     "dip": 6,
     "mil": 6,
-    "age": 49
+    "age": 49,
+    "verified": true,
+    "verified_on": "2026-12-05"
    },
    "capital": "eth_oromiya",
    "provinces": [
@@ -4206,7 +4400,9 @@
     "adm": 3,
     "dip": 7,
     "mil": 3,
-    "age": 79
+    "age": 79,
+    "verified": true,
+    "verified_on": "2026-12-05"
    },
    "capital": "eri_eritrea",
    "provinces": [
@@ -4241,7 +4437,9 @@
     "adm": 5,
     "dip": 7,
     "mil": 4,
-    "age": 78
+    "age": 78,
+    "verified": true,
+    "verified_on": "2026-12-05"
    },
    "capital": "dji_djibouti",
    "provinces": [
@@ -4276,7 +4474,9 @@
     "adm": 3,
     "dip": 5,
     "mil": 3,
-    "age": 70
+    "age": 70,
+    "verified": true,
+    "verified_on": "2026-12-05"
    },
    "capital": "som_somalia",
    "provinces": [
@@ -4315,7 +4515,9 @@
     "adm": 7,
     "dip": 6,
     "mil": 4,
-    "age": 59
+    "age": 59,
+    "verified": true,
+    "verified_on": "2026-12-05"
    },
    "capital": "ken_kenya",
    "provinces": [
@@ -4350,7 +4552,9 @@
     "adm": 4,
     "dip": 6,
     "mil": 3,
-    "age": 81
+    "age": 81,
+    "verified": true,
+    "verified_on": "2026-12-05"
    },
    "capital": "uga_uganda",
    "provinces": [
@@ -4385,7 +4589,9 @@
     "adm": 6,
     "dip": 6,
     "mil": 3,
-    "age": 65
+    "age": 65,
+    "verified": true,
+    "verified_on": "2026-12-05"
    },
    "capital": "tza_tabora",
    "provinces": [
@@ -4420,7 +4626,9 @@
     "adm": 4,
     "dip": 5,
     "mil": 4,
-    "age": 68
+    "age": 68,
+    "verified": true,
+    "verified_on": "2026-12-05"
    },
    "capital": "rwa_rwanda",
    "provinces": [
@@ -4455,7 +4663,9 @@
     "adm": 4,
     "dip": 6,
     "mil": 8,
-    "age": 57
+    "age": 57,
+    "verified": true,
+    "verified_on": "2026-12-05"
    },
    "capital": "bdi_burundi",
    "provinces": [
@@ -4490,7 +4700,9 @@
     "adm": 7,
     "dip": 3,
     "mil": 7,
-    "age": 62
+    "age": 62,
+    "verified": true,
+    "verified_on": "2026-12-05"
    },
    "capital": "cod_bandundu",
    "provinces": [
@@ -4529,7 +4741,9 @@
     "adm": 7,
     "dip": 4,
     "mil": 7,
-    "age": 82
+    "age": 82,
+    "verified": true,
+    "verified_on": "2026-12-05"
    },
    "capital": "cog_congo",
    "provinces": [
@@ -4564,7 +4778,9 @@
     "adm": 5,
     "dip": 7,
     "mil": 8,
-    "age": 50
+    "age": 50,
+    "verified": true,
+    "verified_on": "2026-12-05"
    },
    "capital": "gab_gabon",
    "provinces": [
@@ -4600,7 +4816,9 @@
     "dip": 5,
     "mil": 3,
     "age": 83,
-    "dynasty": "Obiang"
+    "dynasty": "Obiang",
+    "verified": true,
+    "verified_on": "2026-12-05"
    },
    "capital": "gnq_eq_guinea",
    "provinces": [
@@ -4635,7 +4853,9 @@
     "adm": 3,
     "dip": 7,
     "mil": 5,
-    "age": 92
+    "age": 92,
+    "verified": true,
+    "verified_on": "2026-12-05"
    },
    "capital": "cmr_cameroon",
    "provinces": [
@@ -4670,7 +4890,9 @@
     "adm": 3,
     "dip": 7,
     "mil": 6,
-    "age": 68
+    "age": 68,
+    "verified": true,
+    "verified_on": "2026-12-05"
    },
    "capital": "caf_central_african_rep",
    "provinces": [
@@ -4705,7 +4927,9 @@
     "adm": 3,
     "dip": 8,
     "mil": 7,
-    "age": 73
+    "age": 73,
+    "verified": true,
+    "verified_on": "2026-12-05"
    },
    "capital": "nga_niger",
    "provinces": [
@@ -4740,7 +4964,9 @@
     "adm": 4,
     "dip": 8,
     "mil": 4,
-    "age": 67
+    "age": 67,
+    "verified": true,
+    "verified_on": "2026-12-05"
    },
    "capital": "ben_benin",
    "provinces": [
@@ -4776,7 +5002,9 @@
     "dip": 4,
     "mil": 5,
     "age": 59,
-    "dynasty": "Gnassingbé"
+    "dynasty": "Gnassingbé",
+    "verified": true,
+    "verified_on": "2026-12-05"
    },
    "capital": "tgo_togo",
    "provinces": [
@@ -4811,7 +5039,9 @@
     "adm": 4,
     "dip": 7,
     "mil": 5,
-    "age": 67
+    "age": 67,
+    "verified": true,
+    "verified_on": "2026-12-05"
    },
    "capital": "gha_ghana",
    "provinces": [
@@ -4846,7 +5076,9 @@
     "adm": 4,
     "dip": 6,
     "mil": 5,
-    "age": 84
+    "age": 84,
+    "verified": true,
+    "verified_on": "2026-12-05"
    },
    "capital": "civ_cote_d_ivoire",
    "provinces": [
@@ -4881,7 +5113,9 @@
     "adm": 7,
     "dip": 4,
     "mil": 4,
-    "age": 81
+    "age": 81,
+    "verified": true,
+    "verified_on": "2026-12-05"
    },
    "capital": "lbr_liberia",
    "provinces": [
@@ -4916,7 +5150,9 @@
     "adm": 7,
     "dip": 4,
     "mil": 8,
-    "age": 61
+    "age": 61,
+    "verified": true,
+    "verified_on": "2026-12-05"
    },
    "capital": "sle_sierra_leone",
    "provinces": [
@@ -4951,7 +5187,9 @@
     "adm": 7,
     "dip": 6,
     "mil": 6,
-    "age": 45
+    "age": 45,
+    "verified": true,
+    "verified_on": "2026-12-05"
    },
    "capital": "gin_guinea",
    "provinces": [
@@ -5025,7 +5263,9 @@
     "adm": 4,
     "dip": 3,
     "mil": 7,
-    "age": 61
+    "age": 61,
+    "verified": true,
+    "verified_on": "2026-12-05"
    },
    "capital": "gmb_gambia",
    "provinces": [
@@ -5060,7 +5300,9 @@
     "adm": 6,
     "dip": 6,
     "mil": 6,
-    "age": 45
+    "age": 45,
+    "verified": true,
+    "verified_on": "2026-12-05"
    },
    "capital": "sen_senegal",
    "provinces": [
@@ -5095,7 +5337,9 @@
     "adm": 7,
     "dip": 5,
     "mil": 5,
-    "age": 72
+    "age": 72,
+    "verified": true,
+    "verified_on": "2026-12-05"
    },
    "capital": "ago_malanje",
    "provinces": [
@@ -5130,7 +5374,9 @@
     "adm": 7,
     "dip": 7,
     "mil": 5,
-    "age": 63
+    "age": 63,
+    "verified": true,
+    "verified_on": "2026-12-05"
    },
    "capital": "zmb_zambia",
    "provinces": [
@@ -5165,7 +5411,9 @@
     "adm": 3,
     "dip": 4,
     "mil": 4,
-    "age": 85
+    "age": 85,
+    "verified": true,
+    "verified_on": "2026-12-05"
    },
    "capital": "mwi_malawi",
    "provinces": [
@@ -5200,7 +5448,9 @@
     "adm": 6,
     "dip": 4,
     "mil": 6,
-    "age": 49
+    "age": 49,
+    "verified": true,
+    "verified_on": "2026-12-05"
    },
    "capital": "moz_gaza",
    "provinces": [
@@ -5235,7 +5485,9 @@
     "adm": 3,
     "dip": 8,
     "mil": 5,
-    "age": 83
+    "age": 83,
+    "verified": true,
+    "verified_on": "2026-12-05"
    },
    "capital": "zwe_zimbabwe",
    "provinces": [
@@ -5270,7 +5522,9 @@
     "adm": 6,
     "dip": 8,
     "mil": 7,
-    "age": 56
+    "age": 56,
+    "verified": true,
+    "verified_on": "2026-12-05"
    },
    "capital": "bwa_botswana",
    "provinces": [
@@ -5305,7 +5559,9 @@
     "adm": 6,
     "dip": 8,
     "mil": 6,
-    "age": 73
+    "age": 73,
+    "verified": true,
+    "verified_on": "2026-12-05"
    },
    "capital": "nam_namibia",
    "provinces": [
@@ -5340,7 +5596,9 @@
     "adm": 7,
     "dip": 3,
     "mil": 3,
-    "age": 73
+    "age": 73,
+    "verified": true,
+    "verified_on": "2026-12-05"
    },
    "capital": "zaf_limpopo",
    "provinces": [
@@ -5376,7 +5634,9 @@
     "dip": 3,
     "mil": 7,
     "age": 62,
-    "dynasty": "Moshoeshoe"
+    "dynasty": "Moshoeshoe",
+    "verified": true,
+    "verified_on": "2026-12-05"
    },
    "capital": "lso_lesotho",
    "provinces": [
@@ -5412,7 +5672,9 @@
     "dip": 7,
     "mil": 4,
     "age": 57,
-    "dynasty": "Dlamini"
+    "dynasty": "Dlamini",
+    "verified": true,
+    "verified_on": "2026-12-05"
    },
    "capital": "swz_eswatini",
    "provinces": [
@@ -5447,7 +5709,9 @@
     "adm": 7,
     "dip": 6,
     "mil": 5,
-    "age": 51
+    "age": 51,
+    "verified": true,
+    "verified_on": "2026-12-05"
    },
    "capital": "mdg_madagascar",
    "provinces": [
@@ -5486,7 +5750,9 @@
     "adm": 5,
     "dip": 5,
     "mil": 7,
-    "age": 79
+    "age": 79,
+    "verified": true,
+    "verified_on": "2026-12-05"
    },
    "capital": "usa_michigan",
    "provinces": [
@@ -5527,7 +5793,9 @@
     "adm": 4,
     "dip": 7,
     "mil": 7,
-    "age": 60
+    "age": 60,
+    "verified": true,
+    "verified_on": "2026-12-05"
    },
    "capital": "can_ontario",
    "provinces": [
@@ -5562,7 +5830,9 @@
     "adm": 8,
     "dip": 4,
     "mil": 7,
-    "age": 50
+    "age": 50,
+    "verified": true,
+    "verified_on": "2026-12-05"
    },
    "capital": "pri_puerto_rico",
    "provinces": [
@@ -5636,7 +5906,9 @@
     "adm": 7,
     "dip": 6,
     "mil": 3,
-    "age": 67
+    "age": 67,
+    "verified": true,
+    "verified_on": "2026-12-05"
    },
    "capital": "gtm_guatemala",
    "provinces": [
@@ -5671,7 +5943,9 @@
     "adm": 5,
     "dip": 7,
     "mil": 4,
-    "age": 64
+    "age": 64,
+    "verified": true,
+    "verified_on": "2026-12-05"
    },
    "capital": "blz_belize",
    "provinces": [
@@ -5706,7 +5980,9 @@
     "adm": 7,
     "dip": 5,
     "mil": 3,
-    "age": 66
+    "age": 66,
+    "verified": true,
+    "verified_on": "2026-12-05"
    },
    "capital": "hnd_honduras",
    "provinces": [
@@ -5745,7 +6021,9 @@
     "adm": 5,
     "dip": 6,
     "mil": 5,
-    "age": 44
+    "age": 44,
+    "verified": true,
+    "verified_on": "2026-12-05"
    },
    "capital": "slv_el_salvador",
    "provinces": [
@@ -5780,7 +6058,9 @@
     "adm": 4,
     "dip": 4,
     "mil": 6,
-    "age": 80
+    "age": 80,
+    "verified": true,
+    "verified_on": "2026-12-05"
    },
    "capital": "nic_nicaragua",
    "provinces": [
@@ -5815,7 +6095,9 @@
     "adm": 8,
     "dip": 4,
     "mil": 7,
-    "age": 64
+    "age": 64,
+    "verified": true,
+    "verified_on": "2026-12-05"
    },
    "capital": "cri_costa_rica",
    "provinces": [
@@ -5850,7 +6132,9 @@
     "adm": 3,
     "dip": 4,
     "mil": 4,
-    "age": 66
+    "age": 66,
+    "verified": true,
+    "verified_on": "2026-12-05"
    },
    "capital": "pan_panama",
    "provinces": [
@@ -5885,7 +6169,9 @@
     "adm": 5,
     "dip": 6,
     "mil": 4,
-    "age": 65
+    "age": 65,
+    "verified": true,
+    "verified_on": "2026-12-05"
    },
    "capital": "cub_cuba",
    "provinces": [
@@ -5920,7 +6206,9 @@
     "adm": 5,
     "dip": 4,
     "mil": 7,
-    "age": 53
+    "age": 53,
+    "verified": true,
+    "verified_on": "2026-12-05"
    },
    "capital": "jam_jamaica",
    "provinces": [
@@ -5955,7 +6243,9 @@
     "adm": 5,
     "dip": 5,
     "mil": 7,
-    "age": 55
+    "age": 55,
+    "verified": true,
+    "verified_on": "2026-12-05"
    },
    "capital": "bhs_bahamas",
    "provinces": [
@@ -5990,7 +6280,9 @@
     "adm": 4,
     "dip": 8,
     "mil": 5,
-    "age": 60
+    "age": 60,
+    "verified": true,
+    "verified_on": "2026-12-05"
    },
    "capital": "hti_haiti",
    "provinces": [
@@ -6029,7 +6321,9 @@
     "adm": 6,
     "dip": 7,
     "mil": 5,
-    "age": 58
+    "age": 58,
+    "verified": true,
+    "verified_on": "2026-12-05"
    },
    "capital": "dom_dominican_rep",
    "provinces": [
@@ -6064,7 +6358,9 @@
     "adm": 5,
     "dip": 6,
     "mil": 5,
-    "age": 73
+    "age": 73,
+    "verified": true,
+    "verified_on": "2026-12-05"
    },
    "capital": "tto_trinidad_and_tobago",
    "provinces": [
@@ -6139,7 +6435,9 @@
     "adm": 6,
     "dip": 3,
     "mil": 7,
-    "age": 66
+    "age": 66,
+    "verified": true,
+    "verified_on": "2026-12-05"
    },
    "capital": "col_amazonas",
    "provinces": [
@@ -6213,7 +6511,9 @@
     "adm": 4,
     "dip": 6,
     "mil": 5,
-    "age": 45
+    "age": 45,
+    "verified": true,
+    "verified_on": "2026-12-05"
    },
    "capital": "guy_guyana",
    "provinces": [
@@ -6248,7 +6548,9 @@
     "adm": 4,
     "dip": 6,
     "mil": 6,
-    "age": 71
+    "age": 71,
+    "verified": true,
+    "verified_on": "2026-12-05"
    },
    "capital": "sur_suriname",
    "provinces": [
@@ -6283,7 +6585,9 @@
     "adm": 4,
     "dip": 4,
     "mil": 4,
-    "age": 38
+    "age": 38,
+    "verified": true,
+    "verified_on": "2026-12-05"
    },
    "capital": "ecu_ecuador",
    "provinces": [
@@ -6318,7 +6622,9 @@
     "adm": 4,
     "dip": 7,
     "mil": 4,
-    "age": 39
+    "age": 39,
+    "verified": true,
+    "verified_on": "2026-12-05"
    },
    "capital": "per_madre_de_dios",
    "provinces": [
@@ -6357,7 +6663,9 @@
     "adm": 4,
     "dip": 7,
     "mil": 7,
-    "age": 80
+    "age": 80,
+    "verified": true,
+    "verified_on": "2026-12-05"
    },
    "capital": "bra_mato_grosso_do_sul",
    "provinces": [
@@ -6392,7 +6700,9 @@
     "adm": 5,
     "dip": 4,
     "mil": 5,
-    "age": 58
+    "age": 58,
+    "verified": true,
+    "verified_on": "2026-12-05"
    },
    "capital": "bol_bolivia",
    "provinces": [
@@ -6427,7 +6737,9 @@
     "adm": 5,
     "dip": 4,
     "mil": 6,
-    "age": 47
+    "age": 47,
+    "verified": true,
+    "verified_on": "2026-12-05"
    },
    "capital": "pry_paraguay",
    "provinces": [
@@ -6462,7 +6774,9 @@
     "adm": 6,
     "dip": 4,
     "mil": 5,
-    "age": 58
+    "age": 58,
+    "verified": true,
+    "verified_on": "2026-12-05"
    },
    "capital": "ury_uruguay",
    "provinces": [
@@ -6497,7 +6811,9 @@
     "adm": 6,
     "dip": 7,
     "mil": 5,
-    "age": 55
+    "age": 55,
+    "verified": true,
+    "verified_on": "2026-12-05"
    },
    "capital": "arg_buenos_aires",
    "provinces": [
@@ -6532,7 +6848,9 @@
     "adm": 7,
     "dip": 6,
     "mil": 7,
-    "age": 40
+    "age": 40,
+    "verified": true,
+    "verified_on": "2026-12-05"
    },
    "capital": "chl_antofagasta",
    "provinces": [
@@ -6571,7 +6889,9 @@
     "adm": 3,
     "dip": 3,
     "mil": 6,
-    "age": 55
+    "age": 55,
+    "verified": true,
+    "verified_on": "2026-12-05"
    },
    "capital": "flk_falkland_is",
    "provinces": [

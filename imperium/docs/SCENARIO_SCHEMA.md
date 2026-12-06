@@ -85,7 +85,35 @@ for the same province, so list big countries first and breakaway/vassal states a
 **Objective types** (`type`): `own_provinces` {provinces, count}, `own_all` {provinces},
 `provinces_count` {count}, `tech_avg` {level}, `treasury` {amount}, `survive_until` {turn},
 `alliance_with` {target}, `vassalize` {target}, `destroy` {target}, `capital_of` {target, province},
-`wars_won` {count}, `income` {amount}.
+`wars_won` {count}, `income` {amount}. Added by the per-country objective work (v2.2):
+`income_rank` / `tech_rank` / `army_rank` / `population_rank` {rank} (rank among the living major powers, smaller is better),
+`control_provinces` {provinces, count} (owner or occupier), `province_development` {level} (average dev),
+`development_gain` {amount} and `build_building_count` {count, building | category} (both measured as a gain over the value when the
+goal was adopted), `stability_at_least` / `prestige_at_least` {amount}, `no_war_for_turns` {turns}, `trade_deals_count` /
+`alliances_count` / `vassals_count` / `army_size` / `navy_size` {count}, `population_at_least` {amount}, `join_alliance_bloc` {share of world power},
+`reduce_debt` {amount = debt ceiling}, `culture_unity` {share}. Any type may carry **`hold`: N**, meaning the condition must hold for N consecutive turns
+(`no_war_for_turns` uses `turns`). The code is `scripts/systems/objectives_system.gd`.
+
+### Per-country objectives (`data/scenarios/objectives/<scenario_id>.json`)
+Objective entries may carry `"for": ["TAG", ...]` (or `"for": "*"`/no `for` = global, shown to every player). To keep scenario files free of merge
+conflicts the per-country goals live in a separate file per scenario:
+```jsonc
+{ "_replace_global": true,            // optional: drop the scenario's own (global) objectives
+  "TUR": [ { "id": "tur_top15", "type": "income_rank", "rank": 15, "by_turn": 100, "score": 300,
+             "kind": "challenge",      // "historical" (documented aim of the period) | "challenge" (gameplay goal)
+             "name": {"en": "...", "tr": "..."}, "desc": {"en": "...", "tr": "..."},
+             "reward": {"prestige": 30, "gold": 120, "legitimacy": 5, "temp_mod": {"mods": {"research": 0.1}, "turns": 12}} }, ... ],
+  "*":   [ ...optional extra global objectives... ] }
+```
+`Defs.load_all` merges the file into the scenario def (each per-country entry gets `"for": [TAG]`); `MapUpgrade` expands province patterns for the
+extended map. `ScenarioLoader.build` puts the global objectives and the first player's goals into `state["objectives"]`; other human players (hotseat) are
+adopted by `ObjectivesSystem.adopt_for_players` (`state["obj_adopted"]` lists them), AI countries' goals are never stored. `VictorySystem.process_turn`
+evaluates only the goals of each human player; `"victory": true` goals override victory per country (all of a player's victory goals must be done).
+Reward: `reward` or +20 prestige; the deadline `by_turn` marks a goal failed. Province ids are classic-map ids (the extended map is derived).
+Content rules checked by `tools/validate_content.py` and `t_objectives`: known types and parameters, real provinces/countries/buildings, EN+TR text, 3-6 goals per
+country, no two countries with identical lists, every `modern_world` polity covered, at least 12 polities per historical scenario.
+The files are produced by `python3 tools/gen_objectives.py [modern_world|historical|all]` from `tools/objectives_data/` (hand-written lists for the great and middle
+powers plus rule-based, region-flavoured goals calibrated on `modern_calibration.json` for the rest); edit the generator inputs, not the JSON.
 
 **Cultures**: latin, germanic, slavic, hellenic, magyar_finnic, turkic, arabic, iranian, caucasian, indic,
 sinic, japonic, southeast_asian, african, native_american, latin_american, oceanian.

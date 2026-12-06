@@ -58,3 +58,187 @@ Access date for all online checks: 2026-11-23. The build environment's network w
 * Chronicles: Ibn al-Athir (*al-Kamil fi'l-Ta'rikh*), Baha' al-Din Ibn Shaddad (*al-Nawadir al-Sultaniyya*), Imad al-Din al-Isfahani, Roger of Howden, Ansbert, *Itinerarium Peregrinorum et Gesta Regis Ricardi*, Ambroise (*Estoire de la guerre sainte*), Niketas Choniates. Medieval texts, public domain; used as references only.
 * Province geometry: Natural Earth (public domain), see `HISTORICAL_SOURCES.md`.
 * Scenario data, names, Turkish translations and all numbers: original work for this project.
+
+<!-- L1-LOG-BEGIN -->
+
+## Verification log (workstream L1, 2026-12-06)
+
+Start date %d-%02d. Method: `tools/verify_history.py` (Wikidata SPARQL + English Wikipedia API; polite cache), adjudications in `tools/history_check/verdicts.json`, applied by `tools/history_apply.py`. Status VERIFIED = person identified, alive at the start date, age within 2 years of the source birth year, and (where Wikidata has office dates) reigning; CORRECTED = game value changed to the source value; UNVERIFIED = not confirmable from the sources (kept as labelled approximation). Rulers named as an office or unnamed by design are not counted. Wikidata births that equal accession years are treated as placeholders.
+
+Counts (named rulers and heirs): CORRECTED 10, UNVERIFIED 34, VERIFIED 80.
+
+### Rulers and heirs
+
+| item | game value | verified value | source URL | status |
+|---|---|---|---|---|
+| AYY ruler: Saladin (Salah ad-Din Yusuf) | Saladin (Salah ad-Din Yusuf) (Ayyubid Sultanate), age 49 | Saladin (b. 1138, d. 1193), true age 49.8; in office from 1185 | https://en.wikipedia.org/wiki/Saladin | VERIFIED |
+| AYY heir: al-Afdal Ali | al-Afdal Ali (Ayyubid Sultanate), age 18 | Al-Afdal ibn Salah ad-Din (b. 1169, d. 1225), true age 18.8 | https://en.wikipedia.org/wiki/Al-Afdal_ibn_Salah_ad-Din | VERIFIED |
+| JER ruler: Conrad of Montferrat, Lord of Tyre | Conrad of Montferrat, Lord of Tyre (Kingdom of Jerusalem (Tyre)), age 41 | Conrad of Montferrat (b. 1146, d. 1192), true age 41.8; in office from 1187 | https://en.wikipedia.org/wiki/Conrad_of_Montferrat | VERIFIED |
+| ANT ruler: Bohemond III | Bohemond III (Principality of Antioch), age 43 | age set to 43. Bohemond III of Antioch (b. 1144, d. 1201), true age 43.8 Bohemond III b. c. 1144: age 39 -> 43 | https://en.wikipedia.org/wiki/Bohemond_III_of_Antioch | CORRECTED |
+| ANT heir: Raymond of Antioch | Raymond of Antioch (Principality of Antioch), age 17 | age set to 17. Raymond IV (b. 1170, d. 1199), true age 17.8; in office from 1187 Raymond of Antioch b. 1170: 14 -> 17 | https://en.wikipedia.org/wiki/Raymond_IV_of_Tripoli | CORRECTED |
+| CYP ruler: Isaac Komnenos, 'Emperor' of Cyprus | Isaac Komnenos, 'Emperor' of Cyprus (Cyprus (Isaac Komnenos)), age 32 | Isaac Komnenos of Cyprus (b. 1155, d. 1196), true age 32.8; in office from 1185 | https://en.wikipedia.org/wiki/Isaac_Komnenos_of_Cyprus | VERIFIED |
+| ART ruler: Husam al-Din Yuluq-Arslan | Husam al-Din Yuluq-Arslan (Artuqid Beylik of Mardin and Hisn Kayfa), age 35 | no Wikidata human found by label, alias or search | - | UNVERIFIED |
+| ZEN ruler: Izz al-Din Mas'ud I | Izz al-Din Mas'ud I (Zengid Atabegate of Mosul), age 27 | no Wikidata human found by label, alias or search | - | UNVERIFIED |
+| SHA ruler: Begtimur (Sayf al-Din) | Begtimur (Sayf al-Din) (Shah-Armen Beylik of Ahlat), age 35 | no Wikidata human found by label, alias or search | - | UNVERIFIED |
+| ROM ruler: Kilij Arslan II | Kilij Arslan II (Seljuk Sultanate of Rum), age 74 | age set to 74. Kilij Arslan II (b. 1113, d. 1192), true age 74.8; in office from 1156 Kilij Arslan II b. c. 1113: 72 -> 74 | https://en.wikipedia.org/wiki/Kilij_Arslan_II | CORRECTED |
+| ROM heir: Kaykhusraw I | Kaykhusraw I (Seljuk Sultanate of Rum), age 22 | Kaykhusraw I (b. 1177, d. 1211), true age 10.8 Kaykhusraw I birth c. 1164-1177 (sources differ) | https://en.wikipedia.org/wiki/Kaykhusraw_I | UNVERIFIED |
+| ELD ruler: Qizil Arslan (Uthman) | Qizil Arslan (Uthman) (Eldiguzid Atabegate of Azerbaijan), age 58 | Qizil Arslan (b. 1101, d. 1191), true age 86.8; in office from 1186 Wikidata birth 1101 implausible; Qizil Arslan r. 1186-1191 confirmed | https://en.wikipedia.org/wiki/Qizil_Arslan | UNVERIFIED |
+| SEL ruler: Tughril III | Tughril III (Seljuk Sultanate of Iraq (Hamadan)), age 19 | Toghrul III (b. 1169, d. 1194), true age 18.8 | https://en.wikipedia.org/wiki/Tughril_III | VERIFIED |
+| ABB ruler: al-Nasir li-Din Allah | al-Nasir li-Din Allah (Abbasid Caliphate (Baghdad)), age 29 | Al-Nasir (b. 1158, d. 1225), true age 29.2; in office from 1180 | https://en.wikipedia.org/wiki/Al-Nasir | VERIFIED |
+| KHW ruler: Ala al-Din Tekish | Ala al-Din Tekish (Khwarazmian Empire), age 38 | Ala ad-Din Tekish (b. 1132, d. 1200), true age 55.8; in office from 1172 Tekish birth uncertain (Wikidata 1132 conflicts with game); reign 1172-1200 not disputed | https://en.wikipedia.org/wiki/Ala_al-Din_Tekish | UNVERIFIED |
+| KTI ruler: Yelü Zhilugu | Yelü Zhilugu (Qara Khitai (Western Liao)), age 35 | age set to 35. Yelü Zhilugu (b. 1153, d. 1213), true age 34.8; in office from 1177 Yelu Zhilugu b. 1153: 40 -> 35 | https://en.wikipedia.org/wiki/Yel%C3%BC_Zhilugu | CORRECTED |
+| GEO ruler: Queen Tamar | Queen Tamar (Kingdom of Georgia), age 27 | Tamar of Georgia (b. 1166, d. 1213), true age 21.8; in office from 1178 Tamar b. c. 1160 (Wikipedia) vs 1166 (Wikidata); game 27 follows c. 1160 | https://en.wikipedia.org/wiki/Tamar_of_Georgia | VERIFIED |
+| BYZ ruler: Isaac II Angelos | Isaac II Angelos (Byzantine Empire), age 31 | Isaac II Angelos (b. 1155, d. 1204), true age 32.8; in office from 1185 | https://en.wikipedia.org/wiki/Isaac_II_Angelos | VERIFIED |
+| BYZ heir: Alexios Angelos | Alexios Angelos (Byzantine Empire), age 5 | Alexios IV Angelos (b. 1182, d. 1204), true age 5.8 | https://en.wikipedia.org/wiki/Alexios_IV_Angelos | VERIFIED |
+| BUL ruler: Ivan Asen I | Ivan Asen I (Second Bulgarian Empire (Asen and Peter)), age 35 | no Wikidata human found by label, alias or search | - | UNVERIFIED |
+| SRB ruler: Stefan Nemanja | Stefan Nemanja (Grand Župany of Serbia (Nemanja)), age 74 | age set to 74. Stefan Nemanja (b. 1114, d. 1199), true age 73.8 Stefan Nemanja b. c. 1113/14: 78 -> 74 | https://en.wikipedia.org/wiki/Stefan_Nemanja | CORRECTED |
+| SRB heir: Stefan Nemanjić | Stefan Nemanjić (Grand Župany of Serbia (Nemanja)), age 21 | Stefan the First-Crowned (b. 1166, d. 1228), true age 21.8 | https://en.wikipedia.org/wiki/Stefan_the_First-Crowned | VERIFIED |
+| HUN ruler: Béla III | Béla III (Kingdom of Hungary), age 39 | Béla III of Hungary (b. 1148, d. 1196), true age 39.8; in office from 1172 | https://en.wikipedia.org/wiki/B%C3%A9la_III_of_Hungary | VERIFIED |
+| HUN heir: Emeric | Emeric (Kingdom of Hungary), age 13 | Emeric, King of Hungary (b. 1174, d. 1204), true age 13.0; in office from 1174 | https://en.wikipedia.org/wiki/Emeric,_King_of_Hungary | VERIFIED |
+| ENG ruler: Henry II | Henry II (Angevin Realm (Kingdom of England)), age 54 | Henry II of England (b. 1133, d. 1189), true age 54.6; in office from 1154 | https://en.wikipedia.org/wiki/Henry_II_of_England | VERIFIED |
+| ENG heir: Richard (the Lionheart) | Richard (the Lionheart) (Angevin Realm (Kingdom of England)), age 30 | manual check Wikidata search matched the wrong Richard; Richard I b. 8 September 1157, age 30 correct | https://en.wikipedia.org/wiki/Richard_I_of_England | VERIFIED |
+| SCO ruler: William the Lion | William the Lion (Kingdom of Scotland), age 44 | William the Lion (b. 1143, d. 1214), true age 44.8; in office from 1165 | https://en.wikipedia.org/wiki/William_the_Lion | VERIFIED |
+| WAL ruler: Rhys ap Gruffydd (the Lord Rhys) | Rhys ap Gruffydd (the Lord Rhys) (Welsh Princes (Deheubarth and Gwynedd)), age 55 | Rhys ap Gruffudd (b. 1132, d. 1197), true age 55.8 | https://en.wikipedia.org/wiki/Rhys_ap_Gruffudd | VERIFIED |
+| WAL heir: Gruffydd ap Rhys | Gruffydd ap Rhys (Welsh Princes (Deheubarth and Gwynedd)), age 32 | Gruffydd ap Rhys (b. 1090, d. 1137), true age 97.8 Search matched a different Gruffydd ap Rhys; not verified | https://en.wikipedia.org/wiki/Gruffydd_ap_Rhys | UNVERIFIED |
+| CON ruler: Conchobar Máenmaige Ua Conchobair | Conchobar Máenmaige Ua Conchobair (Kingdom of Connacht), age 30 | no Wikidata human found by label, alias or search | - | UNVERIFIED |
+| CON heir: Cathal Crobhdearg | Cathal Crobhdearg (Kingdom of Connacht), age 35 | no Wikidata human found by label, alias or search | - | UNVERIFIED |
+| MUN ruler: Domnall Mór Ua Briain | Domnall Mór Ua Briain (Kingdom of Thomond (Munster)), age 47 | no Wikidata human found by label, alias or search | - | UNVERIFIED |
+| ULS ruler: Áed Ua Néill | Áed Ua Néill (Kingdom of Ulster (Cenél nEógain)), age 35 | no Wikidata human found by label, alias or search | - | UNVERIFIED |
+| FRA ruler: Philip II Augustus | Philip II Augustus (Kingdom of France (Capetian domain)), age 22 | Philip II of France (b. 1165, d. 1223), true age 22.2; in office from 1180 | https://en.wikipedia.org/wiki/Philip_II_of_France | VERIFIED |
+| FRA heir: Louis (the Lion) | Louis (the Lion) (Kingdom of France (Capetian domain)), age 0 | Louis VIII of France (b. 1187, d. 1226), true age 0.1; in office from 1187 | https://en.wikipedia.org/wiki/Louis_VIII_of_France | VERIFIED |
+| FLA ruler: Philip of Alsace | Philip of Alsace (County of Flanders), age 44 | Philip I, Count of Flanders (b. 1142, d. 1191), true age 45.8; in office from 1168 Philip I, Count of Flanders (Philip of Alsace) b. 1142/43 | https://en.wikipedia.org/wiki/Philip_I_of_Flanders | VERIFIED |
+| FLA heir: Baldwin of Hainaut | Baldwin of Hainaut (County of Flanders), age 37 | Baldwin V, Count of Hainaut (b. 1150, d. 1195), true age 37.8; in office from 1187 | https://en.wikipedia.org/wiki/Baldwin_V_of_Hainaut | VERIFIED |
+| HAI ruler: Baldwin V of Hainaut | Baldwin V of Hainaut (County of Hainaut and Namur), age 37 | Baldwin V, Count of Hainaut (b. 1150, d. 1195), true age 37.8; in office from 1187 | https://en.wikipedia.org/wiki/Baldwin_V_of_Hainaut | VERIFIED |
+| HAI heir: Baldwin of Hainaut the Younger | Baldwin of Hainaut the Younger (County of Hainaut and Namur), age 15 | Baldwin I of Constantinople (b. 1172, d. 1205), true age 15.2 | https://en.wikipedia.org/wiki/Baldwin_I,_Latin_Emperor | VERIFIED |
+| CHM ruler: Henry II of Champagne | Henry II of Champagne (County of Champagne), age 21 | Henry II, Count of Champagne (b. 1166, d. 1197), true age 21.2; in office from 1181 | https://en.wikipedia.org/wiki/Henry_II_of_Champagne | VERIFIED |
+| CHM heir: Theobald of Champagne | Theobald of Champagne (County of Champagne), age 8 | Theobald III, Count of Champagne (b. 1179, d. 1201), true age 8.4 | https://en.wikipedia.org/wiki/Theobald_III_of_Champagne | VERIFIED |
+| BUR ruler: Hugh III of Burgundy | Hugh III of Burgundy (Duchy of Burgundy), age 45 | Hugh III, Duke of Burgundy (b. 1148, d. 1192), true age 39.8; in office from 1162 Hugh III b. 1142 (Wikipedia) vs 1148 (Wikidata); game keeps 45 | https://en.wikipedia.org/wiki/Hugh_III_of_Burgundy | VERIFIED |
+| BUR heir: Odo of Burgundy | Odo of Burgundy (Duchy of Burgundy), age 21 | Odo III, Duke of Burgundy (b. 1166, d. 1218), true age 21.8 | https://en.wikipedia.org/wiki/Odo_III_of_Burgundy | VERIFIED |
+| TOU ruler: Raymond V of Toulouse | Raymond V of Toulouse (County of Toulouse), age 53 | Raymond V, Count of Toulouse (b. 1134, d. 1194), true age 53.8; in office from 1148 | https://en.wikipedia.org/wiki/Raymond_V_of_Toulouse | VERIFIED |
+| TOU heir: Raymond of Toulouse | Raymond of Toulouse (County of Toulouse), age 31 | Raymond VI, Count of Toulouse (b. 1156, d. 1222), true age 30.9 | https://en.wikipedia.org/wiki/Raymond_VI_of_Toulouse | VERIFIED |
+| HRE ruler: Frederick I Barbarossa | Frederick I Barbarossa (Holy Roman Empire (Hohenstaufen)), age 65 | Frederick Barbarossa (b. 1122, d. 1190), true age 64.8; in office from 1155 | https://en.wikipedia.org/wiki/Frederick_Barbarossa | VERIFIED |
+| HRE heir: Henry VI | Henry VI (Holy Roman Empire (Hohenstaufen)), age 21 | Henry VI (b. 1165, d. 1197), true age 21.9; in office from 1186 | https://en.wikipedia.org/wiki/Henry_VI,_Holy_Roman_Emperor | VERIFIED |
+| WEL ruler: Henry the Lion | Henry the Lion (House of Welf (Brunswick and Lüneburg)), age 58 | Henry the Lion (b. 1129, d. 1195), true age 58.8; in office from 1129 | https://en.wikipedia.org/wiki/Henry_the_Lion | VERIFIED |
+| WEL heir: Henry of Brunswick | Henry of Brunswick (House of Welf (Brunswick and Lüneburg)), age 14 | Henry V, Count Palatine of the Rhine (b. 1174, d. 1227), true age 13.8 | https://en.wikipedia.org/wiki/Henry_V,_Count_Palatine_of_the_Rhine | VERIFIED |
+| BRA ruler: Otto II of Brandenburg | Otto II of Brandenburg (Margraviate of Brandenburg), age 40 | Otto II, Margrave of Meissen (b. 1125, d. 1190), true age 62.8 Search matched Otto II of Meissen, not Otto II of Brandenburg; not verified | https://en.wikipedia.org/wiki/Otto_II_of_Meissen | UNVERIFIED |
+| BAV ruler: Louis I of Bavaria (a minor) | Louis I of Bavaria (a minor) (Duchy of Bavaria), age 14 | Louis I, Duke of Bavaria (b. 1174, d. 1231), true age 12.8; in office from 1183 | https://en.wikipedia.org/wiki/Louis_I,_Duke_of_Bavaria | VERIFIED |
+| AUS ruler: Leopold V of Austria | Leopold V of Austria (Duchy of Austria), age 30 | Leopold V, Duke of Austria (b. 1157, d. 1195), true age 30.8; in office from 1177 | https://en.wikipedia.org/wiki/Leopold_V,_Duke_of_Austria | VERIFIED |
+| AUS heir: Frederick of Austria | Frederick of Austria (Duchy of Austria), age 12 | Frederick I, Duke of Austria (b. 1175, d. 1198), true age 12.8 | https://en.wikipedia.org/wiki/Frederick_I_of_Austria_(Babenberg) | VERIFIED |
+| STY ruler: Ottokar IV of Styria | Ottokar IV of Styria (Duchy of Styria), age 24 | Ottokar IV, Duke of Styria (b. 1163, d. 1192), true age 24.2 | https://en.wikipedia.org/wiki/Ottokar_IV_of_Styria | VERIFIED |
+| BOH ruler: Frederick of Bohemia | Frederick of Bohemia (Duchy of Bohemia), age 45 | Frederick, Duke of Bohemia (b. 1142, d. 1189), true age 45.8; in office from 1182 | https://en.wikipedia.org/wiki/Frederick,_Duke_of_Bohemia | VERIFIED |
+| BOH heir: Conrad II Otto | Conrad II Otto (Duchy of Bohemia), age 46 | age set to 46. Conrad II, Duke of Bohemia (b. 1141, d. 1191), true age 46.8; in office from 1136 Conrad II Otto b. c. 1136-1141: 30 -> 46 | https://en.wikipedia.org/wiki/Conrad_II_of_Bohemia | CORRECTED |
+| DEN ruler: Canute VI of Denmark | Canute VI of Denmark (Kingdom of Denmark), age 24 | Canute VI of Denmark (b. 1163, d. 1202), true age 24.8; in office from 1182 | https://en.wikipedia.org/wiki/Canute_VI_of_Denmark | VERIFIED |
+| DEN heir: Valdemar of Denmark | Valdemar of Denmark (Kingdom of Denmark), age 17 | manual check Wikidata match was a different Valdemar; Valdemar II b. 28 June 1170, age 17 correct | https://en.wikipedia.org/wiki/Valdemar_II_of_Denmark | VERIFIED |
+| POM ruler: Bogislaw I of Pomerania | Bogislaw I of Pomerania (Duchy of Pomerania (Danish vassal)), age 60 | Bogislaw I, Duke of Pomerania (b. 1130, d. 1187), true age 57.8 Bogislaw I b. c. 1127-1130 | https://en.wikipedia.org/wiki/Bogus%C5%82aw_I_of_Pomerania | VERIFIED |
+| POM heir: Bogislaw II | Bogislaw II (Duchy of Pomerania (Danish vassal)), age 10 | Bogislaw II, Duke of Pomerania (b. 1177, d. 1220), true age 10.8 | https://en.wikipedia.org/wiki/Bogislaw_II_of_Pomerania | VERIFIED |
+| NOR ruler: Sverre Sigurdsson | Sverre Sigurdsson (Kingdom of Norway (Sverre)), age 36 | Sverre of Norway (b. 1151, d. 1202), true age 36.8; in office from 1184 | https://en.wikipedia.org/wiki/Sverre_of_Norway | VERIFIED |
+| NOR heir: Haakon Sverresson | Haakon Sverresson (Kingdom of Norway (Sverre)), age 5 | age set to 5. Haakon III of Norway (b. 1182, d. 1204), true age 5.8 Haakon III b. c. 1182: 10 -> 5 | https://en.wikipedia.org/wiki/Haakon_III | CORRECTED |
+| SWE ruler: Knut Eriksson | Knut Eriksson (Kingdom of Sweden), age 45 | Canute I of Sweden (b. 1150, d. 1196), true age 37.8; in office from 1173 Knut Eriksson birth not documented (Wikidata 1150 vs game 45) | https://en.wikipedia.org/wiki/Knut_Eriksson | UNVERIFIED |
+| SWE heir: Eric Knutsson | Eric Knutsson (Kingdom of Sweden), age 7 | Eric X of Sweden (b. 1180, d. 1216), true age 7.8; in office from 1180 | https://en.wikipedia.org/wiki/Erik_Knutsson | VERIFIED |
+| KRA ruler: Casimir II the Just | Casimir II the Just (High Duchy of Kraków and Masovia), age 49 | Casimir II the Just (b. 1138, d. 1194), true age 49.8; in office from 1186 | https://en.wikipedia.org/wiki/Casimir_II_the_Just | VERIFIED |
+| KRA heir: Leszek the White | Leszek the White (High Duchy of Kraków and Masovia), age 3 | Leszek I the White (b. 1186, d. 1227), true age 1.8; in office from 1186 | https://en.wikipedia.org/wiki/Leszek_I_the_White | VERIFIED |
+| GPL ruler: Mieszko III the Old | Mieszko III the Old (Duchy of Greater Poland), age 61 | Mieszko III the Old (b. 1127, d. 1202), true age 60.8; in office from 1121 | https://en.wikipedia.org/wiki/Mieszko_III_of_Poland | VERIFIED |
+| GPL heir: Odo of Greater Poland | Odo of Greater Poland (Duchy of Greater Poland), age 37 | no Wikidata human found by label, alias or search | - | UNVERIFIED |
+| SIL ruler: Bolesław I the Tall | Bolesław I the Tall (Duchy of Silesia), age 60 | Bolesław I the Tall (b. 1127, d. 1201), true age 60.8 | https://en.wikipedia.org/wiki/Boles%C5%82aw_I_the_Tall | VERIFIED |
+| SIL heir: Henry the Bearded | Henry the Bearded (Duchy of Silesia), age 20 | Henry I the Bearded (b. 1165, d. 1238), true age 22.8 Henry the Bearded b. c. 1165-1170 (sources differ) | https://en.wikipedia.org/wiki/Henry_the_Bearded | UNVERIFIED |
+| KIE ruler: Svyatoslav Vsevolodovich | Svyatoslav Vsevolodovich (Principality of Kiev), age 62 | Sviatoslav III of Kiev (b. 1126, d. 1194), true age 61.8; in office from 1181 | https://en.wikipedia.org/wiki/Sviatoslav_III_of_Kiev | VERIFIED |
+| SMO ruler: David Rostislavich | David Rostislavich (Principality of Smolensk and Polotsk), age 47 | Davyd Rostislavich (b. 1140, d. 1197), true age 47.8 | https://en.wikipedia.org/wiki/Davyd_Rostislavich | VERIFIED |
+| CHR ruler: Yaroslav Vsevolodovich of Chernigov | Yaroslav Vsevolodovich of Chernigov (Principality of Chernigov and Seversk), age 48 | Yaroslav II Vsevolodovich (b. 1139, d. 1198), true age 48.8 | https://en.wikipedia.org/wiki/Yaroslav_II_Vsevolodovich | VERIFIED |
+| GAL ruler: Vladimir Yaroslavich of Galicia | Vladimir Yaroslavich of Galicia (Principality of Galicia and Volhynia), age 36 | no Wikidata human found by label, alias or search | - | UNVERIFIED |
+| VLA ruler: Vsevolod III the Big Nest | Vsevolod III the Big Nest (Grand Principality of Vladimir-Suzdal), age 33 | Vsevolod III the Big Nest (b. 1154, d. 1212), true age 33.0; in office from 1176 | https://en.wikipedia.org/wiki/Vsevolod_the_Big_Nest | VERIFIED |
+| VLA heir: Konstantin Vsevolodovich | Konstantin Vsevolodovich (Grand Principality of Vladimir-Suzdal), age 1 | Konstantin of Rostov (b. 1185, d. 1218), true age 2.4; in office from 1185 | https://en.wikipedia.org/wiki/Konstantin_of_Rostov | VERIFIED |
+| CUM ruler: Konchak Khan | Konchak Khan (Cuman-Kipchak Confederation), age 55 | Kontchak (b. 1150, d. 1203), true age 37.8 Konchak birth c. 1150 (Wikidata) conflicts with game; not accepted | https://en.wikipedia.org/wiki/K%C3%B6nchek_(Cuman) | UNVERIFIED |
+| PAP ruler: Gregory VIII (Alberto de Morra) | Gregory VIII (Alberto de Morra) (Papal States (Curia of Gregory VIII)), age 87 | age set to 87. Gregory VIII (b. 1100, d. 1187), true age 87.8; in office from 1187 Gregory VIII b. c. 1100: 80 -> 87 | https://en.wikipedia.org/wiki/Pope_Gregory_VIII | CORRECTED |
+| SIC ruler: William II the Good | William II the Good (Kingdom of Sicily), age 34 | William II of Sicily (b. 1153, d. 1189), true age 34.8 | https://en.wikipedia.org/wiki/William_II_of_Sicily | VERIFIED |
+| SIC heir: Tancred of Lecce | Tancred of Lecce (Kingdom of Sicily), age 49 | Tancred, King of Sicily (b. 1138, d. 1194), true age 49.8; in office from 1138 | https://en.wikipedia.org/wiki/Tancred_of_Sicily | VERIFIED |
+| MON ruler: William V of Montferrat (captive at Hattin) | William V of Montferrat (captive at Hattin) (Marquisate of Montferrat), age 72 | William V, Marquess of Montferrat (b. 1115, d. 1191), true age 72.8; in office from 1136 | https://en.wikipedia.org/wiki/William_V_of_Montferrat | VERIFIED |
+| MON heir: Boniface of Montferrat | Boniface of Montferrat (Marquisate of Montferrat), age 37 | Boniface I, Marquess of Montferrat (b. 1150, d. 1207), true age 37.8 | https://en.wikipedia.org/wiki/Boniface_I_of_Montferrat | VERIFIED |
+| VEN ruler: Orio Mastropiero (Doge) | Orio Mastropiero (Doge) (Republic of Venice), age 70 | Orio Mastropiero (b. 1150, d. 1192), true age 37.8; in office from 1178 Orio Mastropiero's birth year is not documented; Wikidata value 1150 not credible | https://en.wikipedia.org/wiki/Orio_Mastropiero | UNVERIFIED |
+| CAS ruler: Alfonso VIII of Castile | Alfonso VIII of Castile (Kingdom of Castile), age 32 | Alfonso VIII of Castile (b. 1155, d. 1214), true age 31.9; in office from 1158 | https://en.wikipedia.org/wiki/Alfonso_VIII_of_Castile | VERIFIED |
+| CAS heir: Berenguela of Castile | Berenguela of Castile (Kingdom of Castile), age 7 | Berengaria of Castile (b. 1180, d. 1246), true age 7.3 | https://en.wikipedia.org/wiki/Berengaria_of_Castile | VERIFIED |
+| LEO ruler: Ferdinand II of León | Ferdinand II of León (Kingdom of León and Galicia), age 50 | Ferdinand II of León (b. 1137, d. 1188), true age 50.8; in office from 1157 | https://en.wikipedia.org/wiki/Ferdinand_II_of_Le%C3%B3n | VERIFIED |
+| LEO heir: Alfonso IX of León | Alfonso IX of León (Kingdom of León and Galicia), age 16 | Alfonso IX of León (b. 1171, d. 1230), true age 16.2 | https://en.wikipedia.org/wiki/Alfonso_IX_of_Le%C3%B3n | VERIFIED |
+| NAV ruler: Sancho VI the Wise | Sancho VI the Wise (Kingdom of Navarre), age 55 | Sancho VI of Navarre (b. 1132, d. 1194), true age 55.5; in office from 1162 | https://en.wikipedia.org/wiki/Sancho_VI_of_Navarre | VERIFIED |
+| NAV heir: Sancho VII | Sancho VII (Kingdom of Navarre), age 33 | Sancho VII of Navarre (b. 1154, d. 1234), true age 33.8 | https://en.wikipedia.org/wiki/Sancho_VII_of_Navarre | VERIFIED |
+| ARA ruler: Alfonso II of Aragon | Alfonso II of Aragon (Crown of Aragon (Aragon, Catalonia and Provence)), age 30 | Alfonso II of Aragon (b. 1157, d. 1196), true age 30.5; in office from 1164 | https://en.wikipedia.org/wiki/Alfonso_II_of_Aragon | VERIFIED |
+| ARA heir: Peter II of Aragon | Peter II of Aragon (Crown of Aragon (Aragon, Catalonia and Provence)), age 9 | Peter II of Aragon (b. 1177, d. 1213), true age 10.8 | https://en.wikipedia.org/wiki/Peter_II_of_Aragon | VERIFIED |
+| POR ruler: Sancho I of Portugal | Sancho I of Portugal (Kingdom of Portugal), age 33 | Sancho I of Portugal (b. 1154, d. 1211), true age 32.9; in office from 1185 | https://en.wikipedia.org/wiki/Sancho_I_of_Portugal | VERIFIED |
+| POR heir: Afonso of Portugal | Afonso of Portugal (Kingdom of Portugal), age 2 | Afonso II of Portugal (b. 1185, d. 1223), true age 2.5 | https://en.wikipedia.org/wiki/Afonso_II_of_Portugal | VERIFIED |
+| ALM ruler: Abu Yusuf Yaqub al-Mansur | Abu Yusuf Yaqub al-Mansur (Almohad Caliphate), age 27 | Abu Yusuf Yaqub al-Mansur (b. 1160, d. 1199), true age 27.8; in office from 1184 | https://en.wikipedia.org/wiki/Yaqub_al-Mansur | VERIFIED |
+| ALM heir: Muhammad al-Nasir | Muhammad al-Nasir (Almohad Caliphate), age 5 | age set to 5. Muhammad al-Nasir (b. 1181, d. 1213), true age 6.8 Muhammad al-Nasir b. 1182: 10 -> 5 | https://en.wikipedia.org/wiki/Muhammad_al-Nasir | CORRECTED |
+| BGH ruler: Ali ibn Ghaniya | Ali ibn Ghaniya (Banu Ghaniya (Almoravid remnant)), age 40 | no Wikidata human found by label, alias or search | - | UNVERIFIED |
+| BGH heir: Yahya ibn Ghaniya | Yahya ibn Ghaniya (Banu Ghaniya (Almoravid remnant)), age 30 | no Wikidata human found by label, alias or search | - | UNVERIFIED |
+| GHR ruler: Mu'izz al-Din Muhammad of Ghor | Mu'izz al-Din Muhammad of Ghor (Ghurid Sultanate), age 38 | Muhammad of Ghor (b. 1144, d. 1206), true age 43.8; in office from 1173 Muhammad of Ghor birth c. 1144-1149 (sources differ) | https://en.wikipedia.org/wiki/Muhammad_of_Ghor | UNVERIFIED |
+| CHA ruler: Prithviraj III Chauhan | Prithviraj III Chauhan (Chahamana (Chauhan) Kingdom of Ajmer), age 21 | Prithviraj Chauhan (b. 1166, d. 1192), true age 21.8 | https://en.wikipedia.org/wiki/Prithviraj_Chauhan | VERIFIED |
+| GAH ruler: Jayachandra of Kannauj | Jayachandra of Kannauj (Gahadavala Kingdom of Kannauj), age 50 | no Wikidata human found by label, alias or search | - | UNVERIFIED |
+| SEN ruler: Lakshmana Sena | Lakshmana Sena (Sena Kingdom of Bengal), age 69 | age set to 69. Lakshman Sen (b. 1118, d. 1206), true age 69.8 Lakshmana Sena b. c. 1118: 60 -> 69 | https://en.wikipedia.org/wiki/Lakshmana_Sena | CORRECTED |
+| YAD ruler: Bhillama V Yadava | Bhillama V Yadava (Yadava Kingdom of Devagiri), age 35 | no Wikidata human found by label, alias or search | - | UNVERIFIED |
+| HOY ruler: Veera Ballala II | Veera Ballala II (Hoysala Kingdom), age 37 | no Wikidata human found by label, alias or search | - | UNVERIFIED |
+| CHO ruler: Kulottunga III Chola | Kulottunga III Chola (Chola Empire (late)), age 37 | Kulothunga Chola III (b. 1178, d. 1218), true age 9.8; in office from 1178 Wikidata birth equals accession year (placeholder) | https://en.wikipedia.org/wiki/Kulothunga_III | UNVERIFIED |
+| ZAG ruler: Lalibela | Lalibela (Zagwe Kingdom of Ethiopia), age 40 | no Wikidata human found by label, alias or search | - | UNVERIFIED |
+| SNG ruler: Emperor Xiaozong of Song | Emperor Xiaozong of Song (Southern Song Empire), age 60 | Emperor Xiaozong of Song (b. 1127, d. 1194), true age 59.8; in office from 1162 | https://en.wikipedia.org/wiki/Emperor_Xiaozong_of_Song | VERIFIED |
+| SNG heir: Zhao Dun (future Guangzong) | Zhao Dun (future Guangzong) (Southern Song Empire), age 40 | Emperor Guangzong of Song (b. 1147, d. 1200), true age 40.0 | https://en.wikipedia.org/wiki/Emperor_Guangzong_of_Song | VERIFIED |
+| JIN ruler: Shizong of Jin (Wanyan Yong) | Shizong of Jin (Wanyan Yong) (Jin Dynasty), age 64 | Emperor Shizong of Jin (b. 1123, d. 1189), true age 64.5; in office from 1161 | https://en.wikipedia.org/wiki/Emperor_Shizong_of_Jin | VERIFIED |
+| JIN heir: Madage (future Zhangzong) | Madage (future Zhangzong) (Jin Dynasty), age 19 | Emperor Zhangzong of Jin (b. 1168, d. 1209), true age 19.1; in office from 1168 | https://en.wikipedia.org/wiki/Emperor_Zhangzong_of_Jin | VERIFIED |
+| XIA ruler: Renzong of Western Xia (Li Renxiao) | Renzong of Western Xia (Li Renxiao) (Western Xia), age 63 | Emperor Renzong of Western Xia (b. 1124, d. 1193), true age 63.8; in office from 1139 | https://en.wikipedia.org/wiki/Emperor_Renzong_of_Western_Xia | VERIFIED |
+| KOR ruler: Myeongjong of Goryeo | Myeongjong of Goryeo (Goryeo), age 56 | Myeongjong (b. 1131, d. 1202), true age 55.9 | https://en.wikipedia.org/wiki/Myeongjong_of_Goryeo | VERIFIED |
+| MIN ruler: Minamoto no Yoritomo | Minamoto no Yoritomo (Kamakura Bakufu and the Kyoto court), age 40 | Minamoto no Yoritomo (b. 1147, d. 1199), true age 40.4; in office from 1147 | https://en.wikipedia.org/wiki/Minamoto_no_Yoritomo | VERIFIED |
+| FUJ ruler: Fujiwara no Hidehira | Fujiwara no Hidehira (Northern Fujiwara of Hiraizumi), age 65 | Fujiwara no Hidehira (b. 1122, d. 1187), true age 65.8; in office from 1170 | https://en.wikipedia.org/wiki/Fujiwara_no_Hidehira | VERIFIED |
+| FUJ heir: Fujiwara no Yasuhira | Fujiwara no Yasuhira (Northern Fujiwara of Hiraizumi), age 32 | Fujiwara no Yasuhira (b. 1155, d. 1189), true age 32.8 | https://en.wikipedia.org/wiki/Fujiwara_no_Yasuhira | VERIFIED |
+| KHM ruler: Jayavarman VII | Jayavarman VII (Khmer Empire (Jayavarman VII)), age 65 | Jayavarman VII (b. 1128, d. 1219), true age 59.8; in office from 1181 Jayavarman VII b. c. 1122-1128 | https://en.wikipedia.org/wiki/Jayavarman_VII | VERIFIED |
+| PAG ruler: Narapatisithu | Narapatisithu (Pagan Kingdom), age 49 | Narapatisithu (b. 1138, d. 1211), true age 49.2; in office from 1174 | https://en.wikipedia.org/wiki/Narapatisithu | VERIFIED |
+| DVT ruler: Lý Cao Tông | Lý Cao Tông (Đại Việt (Lý dynasty)), age 14 | Ly Cao Tong (b. 1173, d. 1210), true age 14.2 | https://en.wikipedia.org/wiki/L%C3%BD_Cao_T%C3%B4ng | VERIFIED |
+
+### Historical events
+
+| item | game value | verified value | source URL | status |
+|---|---|---|---|---|
+| tc_audita_tremendi | expected 1187-10-29 | 1187-10-29 article text | https://en.wikipedia.org/wiki/Audita_tremendi | VERIFIED |
+| tc_saladin_tithe | expected 1188-01-21 | not matched Third Crusade (Wikipedia): Gisors, 22 January 1188; game said 21 | https://en.wikipedia.org/wiki/Saladin_tithe | CORRECTED |
+| tc_tyre_defence | expected 1187-11-12, 1188-01-01 | 1187-11-12 wikidata; 1188-01-01 wikidata | https://en.wikipedia.org/wiki/Siege_of_Tyre_(1187) | VERIFIED |
+| tc_tyre_siege | expected 1187-11-12, 1188-01-01 | 1187-11-12 wikidata; 1188-01-01 wikidata | https://en.wikipedia.org/wiki/Siege_of_Tyre_(1187) | VERIFIED |
+| tc_mainz_curia | expected 1188-03-27 | 1188-03-27 article text | https://en.wikipedia.org/wiki/Curia_Christi | VERIFIED |
+| tc_henry_ii_dies | expected 1189-07-06 | 1189-07-06 article text | https://en.wikipedia.org/wiki/Henry_II_of_England | VERIFIED |
+| tc_sicily_succession | expected 1189-11-18 | not matched William II of Sicily (Wikipedia): died 11 November 1189 (some sources give 18 November); game said 18 | https://en.wikipedia.org/wiki/William_II_of_Sicily | CORRECTED |
+| tc_henry_vi_sicily | expected 1189 | 1189 article text | https://en.wikipedia.org/wiki/Constance_I_of_Sicily | VERIFIED |
+| tc_barbarossa_balkans | expected 1190-06-10, 1189-05 | 1190-06-10 article text; 1189-05 article text | https://en.wikipedia.org/wiki/Frederick_I,_Holy_Roman_Emperor | VERIFIED |
+| tc_isaac_dilemma | expected 1195 | 1195 article text | https://en.wikipedia.org/wiki/Isaac_II_Angelos | VERIFIED |
+| tc_acre_siege | expected 1189-08-28, 1191-07-12 | 1189-08-28 wikidata; 1191-07-12 wikidata | https://en.wikipedia.org/wiki/Siege_of_Acre_(1189–1191) | VERIFIED |
+| tc_saleph | expected 1190-06-10 | 1190-06-10 article text | https://en.wikipedia.org/wiki/Frederick_I,_Holy_Roman_Emperor | VERIFIED |
+| tc_cyprus_richard | expected 1199 | 1199 article text | https://en.wikipedia.org/wiki/Richard_I_of_England | VERIFIED |
+| tc_cyprus_isaac | expected 1191 | 1191 article text | https://en.wikipedia.org/wiki/Isaac_Komnenos_of_Cyprus | VERIFIED |
+| tc_arsuf | expected 1191-09-07 | 1191-09-07 wikidata | https://en.wikipedia.org/wiki/Battle_of_Arsuf | VERIFIED |
+| tc_conrad_murdered | expected 1192-04-28 | 1192-04-28 article text | https://en.wikipedia.org/wiki/Conrad_of_Montferrat | VERIFIED |
+| tc_ramla | expected 1192-09-02 | 1192-09-02 article text | https://en.wikipedia.org/wiki/Treaty_of_Jaffa_(1192) | VERIFIED |
+| tc_richard_captured | expected 1192-12, 1194-02 | 1194-02 article text | https://en.wikipedia.org/wiki/Richard_I_of_England | VERIFIED |
+| tc_saladin_dies | expected 1193-03-04 | 1193-03-04 article text | https://en.wikipedia.org/wiki/Saladin | VERIFIED |
+
+### Capitals of the great powers
+
+The capital city's Wikidata coordinates (P625) are compared with the centroid of every province; VERIFIED = the game's capital province is the nearest one. UNVERIFIED rows are stand-in provinces: the modern-geometry map has no province that contains the city (borders and centroids are approximate by design), so the nearest province differs.
+
+| item | game value | verified value | source URL | status |
+|---|---|---|---|---|
+| AYY capital | egy_cairo | Cairo lies in/nearest to egy_cairo | https://en.wikipedia.org/wiki/Cairo | VERIFIED |
+| JER capital | lbn_lebanon | Tyre, Lebanon: nearest province isr_galilee (46 km); game capital 96 km away; stand-in province | https://en.wikipedia.org/wiki/Tyre,_Lebanon | UNVERIFIED |
+| ENG capital | gbr_home_counties | London lies in/nearest to gbr_home_counties | https://en.wikipedia.org/wiki/London | VERIFIED |
+| FRA capital | fra_ile_de_france | Paris lies in/nearest to fra_ile_de_france | https://en.wikipedia.org/wiki/Paris | VERIFIED |
+| BYZ capital | tur_constantinople | Constantinople lies in/nearest to tur_constantinople | https://en.wikipedia.org/wiki/Constantinople | VERIFIED |
+| SIC capital | ita_sicily | Palermo lies in/nearest to ita_sicily | https://en.wikipedia.org/wiki/Palermo | VERIFIED |
+| ABB capital | irq_baghdad | Baghdad lies in/nearest to irq_baghdad | https://en.wikipedia.org/wiki/Baghdad | VERIFIED |
+| ROM capital | tur_central_anatolia | Konya lies in/nearest to tur_central_anatolia | https://en.wikipedia.org/wiki/Konya | VERIFIED |
+| GEO capital | geo_georgia | Tbilisi lies in/nearest to geo_georgia | https://en.wikipedia.org/wiki/Tbilisi | VERIFIED |
+| HUN capital | hun_transdanubia | Esztergom: nearest province svk_slovakia (115 km); game capital 126 km away; stand-in province | https://en.wikipedia.org/wiki/Esztergom | UNVERIFIED |
+| SNG capital | chn_hunan | Hangzhou lies in/nearest to chn_hunan | https://en.wikipedia.org/wiki/Hangzhou | VERIFIED |
+| JIN capital | chn_jilin | Beijing lies in/nearest to chn_jilin | https://en.wikipedia.org/wiki/Beijing | VERIFIED |
+| CAS capital | esp_old_castile | Burgos lies in/nearest to esp_old_castile | https://en.wikipedia.org/wiki/Burgos | VERIFIED |
+| ALM capital | mar_marrakesh | Marrakesh: nearest province mar_fez (406 km); game capital 461 km away; stand-in province | https://en.wikipedia.org/wiki/Marrakesh | UNVERIFIED |
+| VEN capital | ita_veneto | Venice lies in/nearest to ita_veneto | https://en.wikipedia.org/wiki/Venice | VERIFIED |
+| ANT capital | tur_cilicia | Antioch: nearest province syr_aleppo (103 km); game capital 168 km away; stand-in province | https://en.wikipedia.org/wiki/Antioch | UNVERIFIED |
+| KIE capital | ukr_kyiv | Kyiv lies in/nearest to ukr_kyiv | https://en.wikipedia.org/wiki/Kyiv | VERIFIED |
+| POR capital | prt_north_portugal | Coimbra lies in/nearest to prt_north_portugal | https://en.wikipedia.org/wiki/Coimbra | VERIFIED |
+| DEN capital | dnk_zealand | Roskilde lies in/nearest to dnk_zealand | https://en.wikipedia.org/wiki/Roskilde | VERIFIED |
+| VLA capital | rus_moscow | Vladimir, Russia lies in/nearest to rus_moscow | https://en.wikipedia.org/wiki/Vladimir,_Russia | VERIFIED |
+
+Province ownership, alliances, wars and truces: not machine-verifiable (modern-geometry provinces); ownership of the realm cores was reviewed against the Wikipedia articles of the polities and is reported in the Approximation notes above. Religion and culture of the great powers (catholic/orthodox/sunni/shia/buddhist..., culture groups) were read against the same articles; no contradicting value was found.
+<!-- L1-LOG-END -->

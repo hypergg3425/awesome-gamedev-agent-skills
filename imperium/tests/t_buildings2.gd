@@ -3,7 +3,7 @@ extends TestCase
 
 const LOCAL_READ := ["tax_mult", "food_mult", "prod_mult", "mine_mult", "wood_mult", "pop_cap", "trade_power", "merchant_share", "artisan_share", "clergy_share",
 	"manpower_mult", "admin_cap", "stability_local", "happiness_local", "research_pts", "literacy", "disease_resist", "pop_growth", "infra", "move_bonus",
-	"recruit_speed", "granary", "fort_level"]
+	"recruit_speed", "granary", "fort_level", "coal_use", "mat_coal"]
 
 func _country(s: Dictionary) -> String:
 	for cid in GS.alive_countries(s):

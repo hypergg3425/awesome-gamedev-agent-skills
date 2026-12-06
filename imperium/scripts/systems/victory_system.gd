@@ -98,52 +98,10 @@ static func progress(s: Dictionary, cid: String, agg: Dictionary = {}) -> Dictio
 	}
 
 static func check_objective(s: Dictionary, cid: String, ob: Dictionary) -> bool:
-	var c: Dictionary = s["countries"][cid]
-	match str(ob.get("type", "")):
-		"own_provinces":
-			var n := 0
-			for pid in GS.owned(s, cid):
-				for pat in ob.get("provinces", []):
-					if Util.glob_match(str(pat), pid):
-						n += 1
-						break
-			return n >= int(ob.get("count", 1))
-		"own_all":
-			for pat in ob.get("provinces", []):
-				for pid in Defs.province_ids:
-					if Util.glob_match(str(pat), pid) and s["provinces"][pid]["owner"] != cid:
-						return false
-			return true
-		"provinces_count": return GS.owned(s, cid).size() >= int(ob.get("count", 1))
-		"tech_avg": return TechSystem.avg_level(c) >= float(ob.get("level", 1))
-		"treasury": return float(c["gold"]) >= float(ob.get("amount", 0))
-		"survive_until": return int(s["turn"]) >= int(ob.get("turn", 0)) and c["alive"]
-		"alliance_with": return GS.allied(s, cid, str(ob.get("target", "")))
-		"vassalize": return s["countries"].get(str(ob.get("target", "")), {}).get("overlord", "") == cid
-		"destroy": return not s["countries"].get(str(ob.get("target", "")), {"alive": true})["alive"]
-		"capital_of":
-			var pid2 := str(ob.get("province", ""))
-			return s["provinces"].get(pid2, {}).get("owner", "") == cid
-		"wars_won": return float(c["stats"].get("wars_won", 0.0)) >= float(ob.get("count", 1))
-		"income": return income_of(s, cid) >= float(ob.get("amount", 0))
-	return false
+	return ObjectivesSystem.check(s, cid, ob)
 
 static func process_turn(s: Dictionary) -> void:
-	# objectives (tracked for the player(s))
-	for pl in s["players"]:
-		if not s["countries"].get(pl, {}).get("alive", false):
-			continue
-		for ob in s["objectives"]:
-			if ob.get("done", false):
-				continue
-			if check_objective(s, pl, ob):
-				ob["done"] = true
-				ob["done_turn"] = s["turn"]
-				GS.note(s, pl, "objective", "NOTE_OBJECTIVE_DONE", {"obj": ob.get("id", "")})
-				GS.history(s, pl, "objective", "HIST_OBJECTIVE", {"obj": ob.get("id", "")})
-				s["countries"][pl]["prestige"] = float(s["countries"][pl]["prestige"]) + 20.0
-			elif ob.has("by_turn") and int(s["turn"]) > int(ob["by_turn"]):
-				ob["failed"] = true
+	ObjectivesSystem.process_turn(s)
 	# standard victory conditions for every major power (AI too)
 	var winner := ""
 	var vtype := ""
@@ -171,18 +129,11 @@ static func process_turn(s: Dictionary) -> void:
 	if winner != "":
 		_end_game(s, winner, vtype)
 		return
-	# scenario objectives flagged as victory
-	for pl in s["players"]:
-		var all_victory := true
-		var any := false
-		for ob in s["objectives"]:
-			if ob.get("victory", false):
-				any = true
-				if not ob.get("done", false):
-					all_victory = false
-		if any and all_victory:
-			_end_game(s, pl, "scenario")
-			return
+	# scenario objectives flagged as victory (per country)
+	var sw := ObjectivesSystem.scenario_winner(s)
+	if sw != "":
+		_end_game(s, sw, "scenario")
+		return
 	# defeat
 	for pl in s["players"]:
 		if not s["countries"][pl]["alive"]:
@@ -234,7 +185,7 @@ static func score(s: Dictionary, cid: String) -> Dictionary:
 	parts["SCORE_MILITARY"] = float(st.get("battles_won", 0.0)) * 2.0 + float(st.get("wars_won", 0.0)) * 25.0
 	parts["SCORE_DIPLOMACY"] = float(st.get("alliances", 0.0)) * 8.0 + float(GS.vassals_of(s, cid).size()) * 15.0 + float(st.get("countries_annexed", 0.0)) * 20.0
 	var ob := 0.0
-	for o in s["objectives"]:
+	for o in ObjectivesSystem.objectives_of(s, cid):
 		if o.get("done", false) and cid in s["players"]:
 			ob += float(o.get("score", 100))
 	parts["SCORE_OBJECTIVES"] = ob

@@ -11,28 +11,9 @@ static func build(sheet: Sheet, screen: CampaignScreen) -> void:
 static func _objectives(b: VBoxContainer, screen: CampaignScreen) -> void:
 	var s: Dictionary = Game.state
 	var cid: String = Game.active_player
+	b.add_child(UI.label(Loc.t("OBJ_YOUR_GOALS"), "Sub"))
 	b.add_child(UI.label(Loc.t("OBJ_INTRO"), "Small", -1, true))
-	if s["objectives"].is_empty():
-		b.add_child(UI.label(Loc.t("UI_NONE"), "Small"))
-	for ob in s["objectives"]:
-		var box := Sheet.card(b)
-		var h := HBoxContainer.new()
-		var done: bool = ob.get("done", false)
-		var failed: bool = ob.get("failed", false)
-		h.add_child(UI.icon_rect("check" if done else ("cross" if failed else "objectives"), 28, UI.GOOD if done else (UI.BAD if failed else UI.GOLD_LIGHT)))
-		var nm := UI.label(Loc.tx(ob.get("name", ob.get("id", ""))), "Value")
-		nm.size_flags_horizontal = Control.SIZE_EXPAND_FILL
-		nm.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
-		h.add_child(nm)
-		box.add_child(h)
-		box.add_child(UI.label(Loc.tx(ob.get("desc", {})), "Tiny", -1, true))
-		var meta: Array = []
-		if ob.has("by_turn"):
-			meta.append(Loc.tf("OBJ_BY_TURN", {"n": int(ob["by_turn"]) + 1}))
-		meta.append(Loc.tf("OBJ_SCORE", {"n": int(ob.get("score", 100))}))
-		if ob.get("victory", false):
-			meta.append(Loc.t("OBJ_VICTORY"))
-		box.add_child(UI.label(" · ".join(meta), "Tiny"))
+	GoalCards.add_list(b, s, cid)
 
 static func _victory(b: VBoxContainer, screen: CampaignScreen) -> void:
 	var s: Dictionary = Game.state

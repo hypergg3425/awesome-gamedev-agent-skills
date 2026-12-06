@@ -109,11 +109,13 @@ func load_all() -> void:
 	tech_lines = t.get("lines", {})
 	techs.merge(_read_dict("res://data/technologies_modern.json").get("techs", {}))   # era-5 additions (tools/gen_modern_content.py)
 	units.merge(_read_dict("res://data/units_modern.json"))
+	buildings.merge(_read_dict("res://data/buildings_modern.json"))   # industrial / modern buildings (tools/gen_modern_buildings.py)
 	governments = _read_dict("res://data/governments.json")
 	reforms = _read_dict("res://data/reforms.json")
 	gov_transitions = _read_dict("res://data/government_transitions.json")
 	_load_dir_json("res://data/events", events, true)
 	_load_dir_json("res://data/scenarios", scenarios, false)
+	load_errors.append_array(ObjectivesSystem.merge_files(scenarios))   # data/scenarios/objectives/<id>.json (per-country goals)
 	scan_user_map_sets()
 	loaded = true
 

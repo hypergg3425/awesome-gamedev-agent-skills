@@ -176,3 +176,109 @@ Status: v2.0 reconstruction by workstream B1. Everything marked `approximate` in
 * **MAO - Early Maori Settlers of Aotearoa**: Maori iwi (tribes); Cook visited in 1769-1777.
 * **HIM - Himalayan Valleys (Nepal and Bhutan)**: A cultural group, not one state: the political map of this region and date is not securely documented, so no ruler is named.
 * **SAH - Tuareg and Saharan Oasis Chiefdoms**: A cultural group, not one state: the political map of this region and date is not securely documented, so no ruler is named.
+
+
+## Historical verification log (workstream L2, accessed 2026-12-05)
+
+Method: `tools/verify_history2.py persons|events` (Wikidata birth/death dates, Wikipedia reign text and article introductions; Wikidata/Wikipedia CC0 / CC BY-SA 4.0). Ages are computed for the scenario start month; where a source gives only a birth year the age is +-1. Status: VERIFIED = matches source, CORRECTED = game data changed, UNVERIFIED = not confirmed. Data keys `verified`/`verified_on` are set on checked rulers and events; events also carry `reference_url`.
+
+Coverage: persons {'VERIFIED': 41, 'UNVERIFIED': 8, 'CORRECTED': 15}; events {'VERIFIED': 14, 'CORRECTED': 3}; other items {'VERIFIED': 2, 'UNVERIFIED': 1}.
+
+### Rulers and heirs
+
+| item | game value | verified value | source URL | status |
+|---|---|---|---|---|
+| FRA ruler | Louis XVI, age 34 | b. 1754-08-23, d. 1793-01-21; age at start 34 ; reign: 10 May 1774 –  | https://en.wikipedia.org/wiki/Louis_XVI ; https://www.wikidata.org/wiki/Q7732 | VERIFIED |
+| FRA heir | Louis-Charles, Dauphin, age 4 | b. 1785-03-27, d. 1795-06-08; age at start 4 ; reign: 21 January 1793 – 8 June 1795 | https://en.wikipedia.org/wiki/Louis_XVII ; https://www.wikidata.org/wiki/Q49765 | VERIFIED |
+| SDG ruler | Comte de Peynier (governor), age 50 | birth/death not on Wikidata (Philippe-Henri de Peynier) | https://en.wikipedia.org/wiki/Philippe-Henri_de_Peynier | UNVERIFIED |
+| GBR ruler | George III, age 51 | b. 1738-05-24, d. 1820-01-29; age at start 51 ; reign: 25 October 1760 | https://en.wikipedia.org/wiki/George_III ; https://www.wikidata.org/wiki/Q127318 | VERIFIED |
+| GBR heir | George, Prince of Wales, age 27 -> George, Prince of Wales, age 26 | b. 1762-08-12, d. 1830-06-26; age at start 26 ; reign: 29 January 1820 –  | https://en.wikipedia.org/wiki/George_IV ; https://www.wikidata.org/wiki/Q130586 | CORRECTED |
+| IRL ruler | Marquess of Buckingham (Lord Lieutenant), age 36 | b. 1753-06-17, d. 1813-02-11; age at start 36 ; term_start: 19 December 1783 | https://en.wikipedia.org/wiki/George_Nugent-Temple-Grenville,_1st_Marquess_of_Buckingham ; https://www.wikidata.org/wiki/Q333744 | VERIFIED |
+| HAN ruler | George III (Elector, personal union), age 51 | b. 1738-05-24, d. 1820-01-29; age at start 51 ; reign: 25 October 1760 | https://en.wikipedia.org/wiki/George_III ; https://www.wikidata.org/wiki/Q127318 | VERIFIED |
+| EIC ruler | Lord Cornwallis, age 50 | b. 1738-12-31, d. 1805-10-05; age at start 50 | https://en.wikipedia.org/wiki/Charles_Cornwallis,_1st_Marquess_Cornwallis ; https://www.wikidata.org/wiki/Q164723 | VERIFIED |
+| AUT ruler | Joseph II, age 48 | b. 1741-03-13, d. 1790-02-20; age at start 48 ; reign: 27 March 1764 –  | https://en.wikipedia.org/wiki/Joseph_II ; https://www.wikidata.org/wiki/Q76555 | VERIFIED |
+| AUT heir | Leopold, age 42 | b. 1747-05-05, d. 1792-03-01; age at start 42 ; reign: 30 September 1790 –1 March 1792 | https://en.wikipedia.org/wiki/Leopold_II,_Holy_Roman_Emperor ; https://www.wikidata.org/wiki/Q151321 | VERIFIED |
+| RUS ruler | Catherine II the Great, age 60 | b. 1729-04-21, d. 1796-11-17; age at start 60 ; reign: 9 July 1762 –  | https://en.wikipedia.org/wiki/Catherine_the_Great ; https://www.wikidata.org/wiki/Q36450 | VERIFIED |
+| RUS heir | Paul, age 35 -> Paul, age 34 | b. 1754-09-20, d. 1801-03-11; age at start 34 ; reign: 17 (6) November 1796 –  | https://en.wikipedia.org/wiki/Paul_I_of_Russia ; https://www.wikidata.org/wiki/Q15189 | CORRECTED |
+| OTT ruler | Selim III, age 27 | b. 1761-12-24, d. 1808-07-29; age at start 27 ; reign: 7 April 1789  29 May 1807 | https://en.wikipedia.org/wiki/Selim_III ; https://www.wikidata.org/wiki/Q199633 | VERIFIED |
+| ALG ruler | Dey Muhammad ibn Uthman, age 70 | birth/death not on Wikidata (Muhammad ibn Uthman) | https://en.wikipedia.org/wiki/Muhammad_ibn_Uthman ; https://www.wikidata.org/wiki/Q119084395 | UNVERIFIED |
+| TUN ruler | Hammuda Pasha, age 30 -> Hammuda Pasha, age 29 | b. 1759-12-09, d. 1814-09-15; age at start 29 | https://en.wikipedia.org/wiki/Hammuda_ibn_Ali ; https://www.wikidata.org/wiki/Q1573956 | CORRECTED |
+| MOR ruler | Muhammad III ibn Abdallah, age 79 | b. 1710, d. 1790-04-09; age at start 79 ; reign: 1757–1790 | https://en.wikipedia.org/wiki/Muhammad_III_of_Morocco ; https://www.wikidata.org/wiki/Q548563 | VERIFIED |
+| SPA ruler | Charles IV, age 41 -> Charles IV, age 40 | b. 1748-11-11, d. 1819-01-20; age at start 40 ; reign: 14 December 1788 –  | https://en.wikipedia.org/wiki/Charles_IV_of_Spain ; https://www.wikidata.org/wiki/Q183226 | CORRECTED |
+| SPA heir | Ferdinand, age 4 | b. 1784-10-14, d. 1833-09-29; age at start 4 ; reign: 11 December 1813 – 29 September 1833 | https://en.wikipedia.org/wiki/Ferdinand_VII ; https://www.wikidata.org/wiki/Q186256 | VERIFIED |
+| POR ruler | Maria I, age 54 | b. 1734-12-17, d. 1816-03-20; age at start 54 ; reign: 24 February 1777 –  | https://en.wikipedia.org/wiki/Maria_I_of_Portugal ; https://www.wikidata.org/wiki/Q773874 | VERIFIED |
+| POR heir | John, Prince of Brazil, age 22 | b. 1767-05-13, d. 1826-03-10; age at start 22 ; reign: 20 March 1816 –  | https://en.wikipedia.org/wiki/John_VI_of_Portugal ; https://www.wikidata.org/wiki/Q676301 | VERIFIED |
+| NLD ruler | William V of Orange (Stadtholder), age 41 | b. 1748-03-08, d. 1806-04-09; age at start 41 ; reign: 22 October 1751 – 9 April 1806 | https://en.wikipedia.org/wiki/William_V,_Prince_of_Orange ; https://www.wikidata.org/wiki/Q312215 | VERIFIED |
+| NLD heir | William, age 17 -> William, age 16 | b. 1772-08-24, d. 1843-12-12; age at start 16 ; reign:  | https://en.wikipedia.org/wiki/William_I_of_the_Netherlands ; https://www.wikidata.org/wiki/Q2079957 | CORRECTED |
+| SWE ruler | Gustav III, age 43 | b. 1746-01-24, d. 1792-03-29; age at start 43 ; reign: 12 February 1771 – 29 March 1792 | https://en.wikipedia.org/wiki/Gustav_III ; https://www.wikidata.org/wiki/Q52930 | VERIFIED |
+| SWE heir | Gustav Adolf, age 11 -> Gustav Adolf, age 10 | b. 1778-11-01, d. 1837-02-07; age at start 10 ; reign: 29 March 1792 – 29 March 1809 | https://en.wikipedia.org/wiki/Gustav_IV_Adolf ; https://www.wikidata.org/wiki/Q52929 | CORRECTED |
+| DEN ruler | Crown Prince Frederick (regent for Christian VII), age 21 | b. 1768-01-28, d. 1839-12-03; age at start 21 ; reign:  | https://en.wikipedia.org/wiki/Frederick_VI_of_Denmark ; https://www.wikidata.org/wiki/Q155002 | VERIFIED |
+| POL ruler | Stanisław August Poniatowski, age 57 | b. 1732-01-17, d. 1798-02-12; age at start 57 ; reign: 7 September 1764 –  | https://en.wikipedia.org/wiki/Stanisław_August_Poniatowski ; https://www.wikidata.org/wiki/Q54019 | VERIFIED |
+| VEN ruler | Ludovico Manin (Doge), age 64 | b. 1725-05-14, d. 1802-10-24; age at start 64 ; reign:  | https://en.wikipedia.org/wiki/Ludovico_Manin ; https://www.wikidata.org/wiki/Q458677 | VERIFIED |
+| PAP ruler | Pius VI, age 71 | b. 1717-12-25, d. 1799-08-29; age at start 71 ; term_start: 15 February 1775 | https://en.wikipedia.org/wiki/Pope_Pius_VI ; https://www.wikidata.org/wiki/Q128019 | VERIFIED |
+| NAP ruler | Ferdinand IV, age 38 | b. 1751-01-12, d. 1825-01-04; age at start 38 ; reign: 12 December 1816 –  | https://en.wikipedia.org/wiki/Ferdinand_I_of_the_Two_Sicilies ; https://www.wikidata.org/wiki/Q312325 | VERIFIED |
+| NAP heir | Francis, age 12 -> Francis, age 11 | b. 1777-08-14, d. 1830-11-08; age at start 11 ; reign: 4 January 1825 –  | https://en.wikipedia.org/wiki/Francis_I_of_the_Two_Sicilies ; https://www.wikidata.org/wiki/Q312305 | CORRECTED |
+| SAV ruler | Victor Amadeus III, age 63 | b. 1726-06-26, d. 1796-10-16; age at start 63 ; reign: 20 February 1773   | https://en.wikipedia.org/wiki/Victor_Amadeus_III ; https://www.wikidata.org/wiki/Q312681 | VERIFIED |
+| BAV ruler | Charles Theodore, age 64 | b. 1724-12-11, d. 1799-02-16; age at start 64 ; reign: 31 December 1742 – 30 December 1777 | https://en.wikipedia.org/wiki/Charles_Theodore,_Elector_of_Bavaria ; https://www.wikidata.org/wiki/Q44961 | VERIFIED |
+| SAX ruler | Frederick Augustus III, age 38 | b. 1750-12-23, d. 1827-05-05; age at start 38 ; reign: 20 December 1806 –  | https://en.wikipedia.org/wiki/Frederick_Augustus_I_of_Saxony ; https://www.wikidata.org/wiki/Q53444 | VERIFIED |
+| USA ruler | George Washington, age 57 | b. 1732-02-22, d. 1799-12-14; age at start 57 ; term_start: April 30, 1789 | https://en.wikipedia.org/wiki/George_Washington ; https://www.wikidata.org/wiki/Q23 | VERIFIED |
+| MRT ruler | Madhavrao II (under Nana Phadnavis), age 15 | b. 1774-04-18, d. 1795-10-27; age at start 15 | https://en.wikipedia.org/wiki/Madhavrao_II ; https://www.wikidata.org/wiki/Q6727333 | VERIFIED |
+| MUG ruler | Shah Alam II, age 61 | b. 1728-06-25, d. 1806-11-19; age at start 61 ; reign: 10 October 1760 –  | https://en.wikipedia.org/wiki/Shah_Alam_II ; https://www.wikidata.org/wiki/Q719449 | VERIFIED |
+| MYS ruler | Tipu Sultan, age 38 -> Tipu Sultan, age 37 | b. 1751-11-20, d. 1799-05-04; age at start 37 ; reign:  | https://en.wikipedia.org/wiki/Tipu_Sultan ; https://www.wikidata.org/wiki/Q10088 | CORRECTED |
+| SKH ruler | Maha Singh Sukerchakia, age 29 -> Maha Singh Sukerchakia, age 33 | b. 1756, d. 1792-04; age at start 33 | https://en.wikipedia.org/wiki/Maha_Singh ; https://www.wikidata.org/wiki/Q6732667 | CORRECTED |
+| DUR ruler | Timur Shah Durrani, age 41 -> Timur Shah Durrani, age 43 | b. 1746, d. 1793-05-18; age at start 43 ; reign: November 1772 – 20 May 1793 | https://en.wikipedia.org/wiki/Timur_Shah_Durrani ; https://www.wikidata.org/wiki/Q167283 | CORRECTED |
+| QNG ruler | Qianlong Emperor, age 77 | b. 1711-09-25, d. 1799-02-07; age at start 77 ; reign: 18 October 1735 – 9 February 1796 | https://en.wikipedia.org/wiki/Qianlong_Emperor ; https://www.wikidata.org/wiki/Q19133 | VERIFIED |
+| KOR ruler | Jeongjo, age 36 | b. 1752-09-22, d. 1800-06-28; age at start 36 ; reign: 22 April 1776 – 18 August 1800 | https://en.wikipedia.org/wiki/Jeongjo_of_Joseon ; https://www.wikidata.org/wiki/Q26530 | VERIFIED |
+| JPN ruler | Tokugawa Ienari, age 16 -> Tokugawa Ienari, age 15 | b. 1773-11-18, d. 1841-03-22; age at start 15 ; term_start: 23 April 1787 | https://en.wikipedia.org/wiki/Tokugawa_Ienari ; https://www.wikidata.org/wiki/Q439717 | CORRECTED |
+| SIA ruler | Rama I (Phutthayotfa Chulalok), age 52 | b. 1737-03-20, d. 1809-09-07; age at start 52 ; reign: 6 April 1782 –  | https://en.wikipedia.org/wiki/Rama_I ; https://www.wikidata.org/wiki/Q310992 | VERIFIED |
+| BUR ruler | Bodawpaya, age 44 | b. 1745-03-11, d. 1819-06-05; age at start 44 ; reign: 11 February 1782 – 5 June 1819 | https://en.wikipedia.org/wiki/Bodawpaya ; https://www.wikidata.org/wiki/Q796571 | VERIFIED |
+| DAI ruler | Quang Trung (Nguyễn Huệ), age 36 | b. 1752, d. 1792-09-16; age at start 37 ; reign: 1788–1792 | https://en.wikipedia.org/wiki/Quang_Trung ; https://www.wikidata.org/wiki/Q379775 | VERIFIED |
+| ZND ruler | Lotf Ali Khan, age 20 | b. 1769, d. 1794; age at start 20 ; reign: 23 January 1789 – 20 March 1794 | https://en.wikipedia.org/wiki/Lotf_Ali_Khan ; https://www.wikidata.org/wiki/Q15859 | VERIFIED |
+| QAJ ruler | Agha Mohammad Khan, age 47 | b. 1742-03-14, d. 1797-06-17; age at start 47 ; reign: 1794 – 17 June 1797 | https://en.wikipedia.org/wiki/Agha_Mohammad_Khan_Qajar ; https://www.wikidata.org/wiki/Q324974 | VERIFIED |
+| GEO ruler | Erekle II, age 69 -> Erekle II, age 68 | b. 1720-11-07, d. 1798-01-11; age at start 68 ; reign: 8 January 1762 – 11 January 1798 | https://en.wikipedia.org/wiki/Heraclius_II_of_Georgia ; https://www.wikidata.org/wiki/Q379624 | CORRECTED |
+| SAU ruler | Abd al-Aziz ibn Muhammad, age 69 | b. 1721, d. 1803-11-01; age at start 68 ; reign: 1765 | https://en.wikipedia.org/wiki/Abdulaziz_bin_Muhammad_Al_Saud ; https://www.wikidata.org/wiki/Q307187 | VERIFIED |
+| PRU ruler | Frederick William II, age 44 | b. 1744-09-25, d. 1797-11-16; age at start 44 ; reign: 17 August 1786 – 16 November 1797 | https://en.wikipedia.org/wiki/Frederick_William_II_of_Prussia ; https://www.wikidata.org/wiki/Q152229 | VERIFIED |
+| PRU heir | Frederick William, age 18 | b. 1770-08-03, d. 1840-06-07; age at start 18 ; reign: 16 November 1797 –  | https://en.wikipedia.org/wiki/Frederick_William_III ; https://www.wikidata.org/wiki/Q37134 | VERIFIED |
+| ASN ruler | Asantehene Osei Kwame Panyin, age 25 | Wikidata birth/death (1800/1900) implausible; age not verified | https://en.wikipedia.org/wiki/Osei_Kwame_Panyin ; https://www.wikidata.org/wiki/Q1347501 | UNVERIFIED |
+| OYO ruler | Alaafin Abiodun (died 1789), age 60 | birth/death not on Wikidata (Abiodun) | https://en.wikipedia.org/wiki/Abiodun ; https://www.wikidata.org/wiki/Q27793522 | UNVERIFIED |
+| MER ruler | Andrianampoinimerina, age 44 | b. 1745, d. 1810; age at start 44 ; reign:  | https://en.wikipedia.org/wiki/Andrianampoinimerina ; https://www.wikidata.org/wiki/Q218622 | VERIFIED |
+| OMA ruler | Hamad bin Said Al Bu Said, age 30 | birth/death not on Wikidata (Hamad bin Said Al Bu Said) | https://en.wikipedia.org/wiki/Hamad_bin_Said_Al_Bu_Said | UNVERIFIED |
+| KWT ruler | Sheikh Abdullah I Al Sabah, age 50 | b. 1740, d. 1814-05-03; age at start 49 ; reign: 1762 – 3 May 1814 | https://en.wikipedia.org/wiki/Abdullah_I_Al-Sabah ; https://www.wikidata.org/wiki/Q3269513 | VERIFIED |
+| BKH ruler | Shah Murad, age 39 | b. 1749, d. 1800; age at start 40 ; reign: 1785 – 1799 | https://en.wikipedia.org/wiki/Shah_Murad ; https://www.wikidata.org/wiki/Q4521263 | VERIFIED |
+| NPL ruler | Rana Bahadur Shah (under regent Bahadur Shah), age 14 | b. 1775-05-25, d. 1806-04-25; age at start 14 ; reign: 17 November 1777 – 8 March 1799 | https://en.wikipedia.org/wiki/Rana_Bahadur_Shah ; https://www.wikidata.org/wiki/Q2714575 | VERIFIED |
+| AHM ruler | Gaurinath Singha, age 20 -> Gaurinath Singha, age 24 | b. 1765, d. 1794-12-19; age at start 24 ; reign: 13 December 1780  –  19 December 1794 | https://en.wikipedia.org/wiki/Gaurinath_Singha ; https://www.wikidata.org/wiki/Q7635246 | CORRECTED |
+| ETH ruler | Emperor Tekle Giyorgis I (puppet of the warlords), age 40 -> Emperor Tekle Giyorgis I (puppet of the warlords), age 38 | b. 1751, d. 1817-12-12; age at start 38 | https://en.wikipedia.org/wiki/Tekle_Giyorgis_I ; https://www.wikidata.org/wiki/Q888848 | CORRECTED |
+| DRF ruler | Sultan Abd al-Rahman al-Rashid, age 40 | birth/death not on Wikidata (Abd al-Rahman al-Rashid) | https://en.wikipedia.org/wiki/Abd_al-Rahman_al-Rashid | UNVERIFIED |
+| FTR ruler | Almamy Abdul Qadir Kan, age 50 | birth/death not on Wikidata (Abdul Kader Kan) | https://en.wikipedia.org/wiki/Abdul_Kader_Kan | UNVERIFIED |
+| KOK ruler | Narbuta Bi, age 45 | birth/death not on Wikidata (Narbuta Bi) | https://en.wikipedia.org/wiki/Narbuta_Bi | UNVERIFIED |
+| ACH ruler | Sultan Alauddin Muhammad Syah, age 40 -> Sultan Alauddin Muhammad Syah, age 29 | b. 1760, d. 1795; age at start 29 ; reign: 1781-1795 | https://en.wikipedia.org/wiki/Alauddin_Muhammad_Syah ; https://www.wikidata.org/wiki/Q18204967 | CORRECTED |
+
+### Historical events
+
+| item | game value | verified value | source URL | status |
+|---|---|---|---|---|
+| rev_valmy | Battle of Valmy, 20 September 1792 (cannonade) | date and actors match Wikipedia intro / Wikidata | https://en.wikipedia.org/wiki/Battle_of_Valmy | VERIFIED |
+| rev_louisiana | Louisiana Purchase Treaty, 30 April 1803 | date and actors match Wikipedia intro / Wikidata | https://en.wikipedia.org/wiki/Louisiana_Purchase | VERIFIED |
+| rev_tilsit | Treaties of Tilsit, 7 and 9 July 1807 | date and actors match Wikipedia intro / Wikidata | https://en.wikipedia.org/wiki/Treaties_of_Tilsit | VERIFIED |
+| rev_russia_1812 | Russian campaign of 1812; Battle of Borodino, 7 September 1812 | date and actors match Wikipedia intro / Wikidata | https://en.wikipedia.org/wiki/French_invasion_of_Russia | VERIFIED |
+| rev_leipzig | Battle of Leipzig, 16-19 October 1813 | date and actors match Wikipedia intro / Wikidata | https://en.wikipedia.org/wiki/Battle_of_Leipzig | VERIFIED |
+| rev_bastille | Storming of the Bastille, 14 July 1789 | date and actors match Wikipedia intro / Wikidata | https://en.wikipedia.org/wiki/Storming_of_the_Bastille | VERIFIED |
+| rev_us_funding | Report on Public Credit, January 1790 | date and actors match Wikipedia intro / Wikidata | https://en.wikipedia.org/wiki/First_Report_on_the_Public_Credit | VERIFIED |
+| rev_haiti | Slave uprising in Saint-Domingue, 22 August 1791 (Bois Caïman) -> Slave uprising in Saint-Domingue, began 22 August 1791 (Bois Caïman ceremony traditionally dated 14 August 1791) | uprising start 22 Aug 1791 (Wikidata P580); Bois Caïman ceremony is traditionally 14 Aug, not 22 Aug | https://en.wikipedia.org/wiki/Haitian_Revolution | CORRECTED |
+| rev_louis_xvi | Execution of Louis XVI, 21 January 1793 | date and actors match Wikipedia intro / Wikidata | https://en.wikipedia.org/wiki/Execution_of_Louis_XVI | VERIFIED |
+| rev_partition_1793 | Second Partition of Poland, 23 January 1793 | date and actors match Wikipedia intro / Wikidata | https://en.wikipedia.org/wiki/Second_Partition_of_Poland | VERIFIED |
+| rev_napoleon | Coronation of Napoleon I, 2 December 1804 | date and actors match Wikipedia intro / Wikidata | https://en.wikipedia.org/wiki/Coronation_of_Napoleon | VERIFIED |
+| rev_trafalgar | Battle of Trafalgar, 21 October 1805 | date and actors match Wikipedia intro / Wikidata | https://en.wikipedia.org/wiki/Battle_of_Trafalgar | VERIFIED |
+| rev_continental_system | Berlin Decree (Continental System), 21 November 1806 | date and actors match Wikipedia intro / Wikidata | https://en.wikipedia.org/wiki/Continental_System | VERIFIED |
+| rev_waterloo | Battle of Waterloo, 18 June 1815 | date and actors match Wikipedia intro / Wikidata | https://en.wikipedia.org/wiki/Battle_of_Waterloo | VERIFIED |
+| rev_vienna | Congress of Vienna, September 1814 - June 1815 -> Congress of Vienna, 1 November 1814 - 9 June 1815 (delegates arrived from September 1814; Final Act 9 June 1815) | Wikidata start 1814-11, Final Act signed 9 June 1815 | https://en.wikipedia.org/wiki/Congress_of_Vienna | CORRECTED |
+| rev_ayacucho | Battle of Ayacucho, 9 December 1824 | date and actors match Wikipedia intro / Wikidata | https://en.wikipedia.org/wiki/Battle_of_Ayacucho | VERIFIED |
+| rev_1848 | Revolutions of 1848, February-March 1848 -> Revolutions of 1848, January 1848 - October 1849 (main outbreaks February-March 1848) | Wikidata 1848-01-12 to 1849-10-04; game said Feb-Mar only | https://en.wikipedia.org/wiki/Revolutions_of_1848 | CORRECTED |
+
+### Polities, alliances, religion
+
+| item | game value | verified value | source URL | status |
+|---|---|---|---|---|
+| relations: Triple Alliance GBR-PRU-NLD (1788), FRA-SPA Family Compact, FRA-AUT 1756, AUT-RUS 1781, OTT vs RUS+AUT (1787-92), SWE vs RUS (1788-90) | as in data | consistent with Wikipedia articles on the Triple Alliance (1788), Pacte de Famille, Russo-Turkish War 1787-92, Russo-Swedish War 1788-90 | https://en.wikipedia.org/wiki/Triple_Alliance_(1788) | VERIFIED (from article text; not line-by-line) |
+| Ottoman sultan Selim III | acceded 7 Apr 1789 | Abdul Hamid I died 7 Apr 1789 | https://en.wikipedia.org/wiki/Selim_III | VERIFIED |
+| Saint-Domingue governor Peynier | Comte de Peynier | no Wikipedia page found by title | https://en.wikipedia.org/wiki/Saint-Domingue | UNVERIFIED |

@@ -274,3 +274,144 @@ Status: v2.0 reconstruction by workstream B1. Everything marked `approximate` in
 * **SOMA - Somali and Afar Peoples (Horn of Africa)**: A cultural group, not one state; no sources name its rulers for this date.
 * **SAF - Southern African Peoples (Bantu, Khoikhoi and San)**: Mapungubwe and Great Zimbabwe emerge only after c. 1075; no state is attested here for 1066.
 * **MDG - Peoples of Madagascar**: A cultural group, not one state; no sources name its rulers for this date.
+
+<!-- L1-LOG-BEGIN -->
+
+## Verification log (workstream L1, 2026-12-06)
+
+Start date %d-%02d. Method: `tools/verify_history.py` (Wikidata SPARQL + English Wikipedia API; polite cache), adjudications in `tools/history_check/verdicts.json`, applied by `tools/history_apply.py`. Status VERIFIED = person identified, alive at the start date, age within 2 years of the source birth year, and (where Wikidata has office dates) reigning; CORRECTED = game value changed to the source value; UNVERIFIED = not confirmable from the sources (kept as labelled approximation). Rulers named as an office or unnamed by design are not counted. Wikidata births that equal accession years are treated as placeholders.
+
+Counts (named rulers and heirs): CORRECTED 6, UNVERIFIED 51, VERIFIED 46.
+
+### Rulers and heirs
+
+| item | game value | verified value | source URL | status |
+|---|---|---|---|---|
+| ENG ruler: Harold Godwinson | Harold Godwinson (Kingdom of England), age 44 | Harold Godwinson (b. 1026, d. 1066), true age 40.7; in office from 1066 Birth c. 1022 (Wikipedia) vs 1026 (Wikidata); game keeps c. 1022 | https://en.wikipedia.org/wiki/Harold_Godwinson | VERIFIED |
+| ENG heir: Edgar Ætheling | Edgar Ætheling (Kingdom of England), age 15 | Edgar Ætheling (b. 1050, d. 1200), true age 16.7 | https://en.wikipedia.org/wiki/Edgar_%C3%86theling | VERIFIED |
+| NRM ruler: William the Bastard | William the Bastard (Duchy of Normandy), age 38 | William the Conqueror (b. 1028, d. 1087), true age 37.8; in office from 1035 | https://en.wikipedia.org/wiki/William_the_Conqueror | VERIFIED |
+| NRM heir: Robert Curthose | Robert Curthose (Duchy of Normandy), age 13 | age set to 13. Robert Curthose (b. 1054, d. 1134), true age 12.7 Robert Curthose b. c. 1051-1054: 15 -> 13 | https://en.wikipedia.org/wiki/Robert_Curthose | CORRECTED |
+| SCO ruler: Malcolm III | Malcolm III (Kingdom of Scotland), age 35 | Malcolm III of Scotland (b. 1031, d. 1093), true age 35.4; in office from 1058 | https://en.wikipedia.org/wiki/Malcolm_III_of_Scotland | VERIFIED |
+| MUN ruler: Toirdelbach Ua Briain | Toirdelbach Ua Briain (Kingdom of Munster), age 57 | Toirdelbach Ua Briain (b. 1009, d. 1086), true age 57.7 | https://en.wikipedia.org/wiki/Toirdelbach_Ua_Briain | VERIFIED |
+| LEI ruler: Diarmait mac Máel na mBó | Diarmait mac Máel na mBó (Kingdom of Leinster), age 56 | no Wikidata human found by label, alias or search | - | UNVERIFIED |
+| FRA ruler: Philip I (under regency) | Philip I (under regency) (Kingdom of France), age 14 | Philip I of France (b. 1052, d. 1108), true age 14.3; in office from 1060 | https://en.wikipedia.org/wiki/Philip_I_of_France | VERIFIED |
+| FLA ruler: Baldwin V | Baldwin V (County of Flanders), age 54 | Baldwin V of Flanders (b. 1012, d. 1067), true age 54.1; in office from 1012 | https://en.wikipedia.org/wiki/Baldwin_V_of_Flanders | VERIFIED |
+| FLA heir: Baldwin of Mons (future Baldwin VI) | Baldwin of Mons (future Baldwin VI) (County of Flanders), age 26 | age set to 36. Baldwin VI, Count of Flanders (b. 1030, d. 1070), true age 36.7; in office from 1030 Baldwin VI b. c. 1030: 26 -> 36 | https://en.wikipedia.org/wiki/Baldwin_VI_of_Flanders | CORRECTED |
+| AQU ruler: William VIII of Aquitaine | William VIII of Aquitaine (Duchy of Aquitaine), age 41 | William VIII, Duke of Aquitaine (b. 1027, d. 1086), true age 39.7 | https://en.wikipedia.org/wiki/William_VIII_of_Aquitaine | VERIFIED |
+| TOU ruler: William IV of Toulouse | William IV of Toulouse (County of Toulouse), age 33 | William IV, Count of Toulouse (b. 1045, d. 1094), true age 21.7 Birth c. 1040-1045 disputed; age approximate | https://en.wikipedia.org/wiki/William_IV_of_Toulouse | UNVERIFIED |
+| HRE ruler: Henry IV (under the influence of Archbishop Adalbert of Bremen) | Henry IV (under the influence of Archbishop Adalbert of Bremen) (Holy Roman Empire), age 15 | Henry IV (b. 1050, d. 1106), true age 15.8 | https://en.wikipedia.org/wiki/Henry_IV,_Holy_Roman_Emperor | VERIFIED |
+| BAV ruler: Otto of Nordheim | Otto of Nordheim (Duchy of Bavaria), age 46 | Otto of Nordheim (b. 1020, d. 1083), true age 46.7 | https://en.wikipedia.org/wiki/Otto_of_Nordheim | VERIFIED |
+| SAX ruler: Ordulf Billung | Ordulf Billung (Duchy of Saxony), age 46 | Ordulf (b. 1022, d. 1072), true age 44.7 | https://en.wikipedia.org/wiki/Ordulf,_Duke_of_Saxony | VERIFIED |
+| TUS ruler: Beatrice of Lorraine | Beatrice of Lorraine (Margraviate of Tuscany), age 46 | Beatrice of Lorraine (b. 1017, d. 1076), true age 49.7 Birth c. 1017-1020 (sources differ); age 46 within tolerance | https://en.wikipedia.org/wiki/Beatrice_of_Lorraine | VERIFIED |
+| TUS heir: Matilda of Canossa | Matilda of Canossa (Margraviate of Tuscany), age 20 | Matilda of Tuscany (b. 1040, d. 1115), true age 26.7; in office from 1046 Matilda of Tuscany b. 1046 (Wikipedia) vs 1040 (Wikidata); game 20 follows 1046 | https://en.wikipedia.org/wiki/Matilda_of_Tuscany | VERIFIED |
+| PAP ruler: Alexander II | Alexander II (Papal States), age 56 | Alexander II (b. 1010, d. 1073), true age 56.7; in office from 1061 | https://en.wikipedia.org/wiki/Pope_Alexander_II | VERIFIED |
+| VEN ruler: Domenico Contarini | Domenico Contarini (Republic of Venice), age 60 | no Wikidata human found by label, alias or search | - | UNVERIFIED |
+| NIT ruler: Robert Guiscard | Robert Guiscard (Norman Duchy of Apulia and Calabria), age 49 | Robert Guiscard (b. 1016, d. 1085), true age 50.7 | https://en.wikipedia.org/wiki/Robert_Guiscard | VERIFIED |
+| NIT heir: Bohemond of Taranto | Bohemond of Taranto (Norman Duchy of Apulia and Calabria), age 12 | age set to 12. Bohemond I of Antioch (b. 1054, d. 1111), true age 12.7 Bohemond b. c. 1054-1058 (sources differ): 8 -> 12 | https://en.wikipedia.org/wiki/Bohemond_I_of_Antioch | CORRECTED |
+| CAS ruler: Sancho II of Castile | Sancho II of Castile (Kingdom of Castile (León and Galicia held by his brothers)), age 28 | ruler replaced by Sancho II of Castile. age set to 30. Sancho II of León and Castile (b. 1036, d. 1072), true age 30.7; in office from 1065 1066 realm partitioned: Sancho II (b. c. 1036) holds Castile, Alfonso VI León; previous data showed Alfonso VI over a united Castile-León | https://en.wikipedia.org/wiki/Sancho_II_of_Castile_and_Le%C3%B3n | CORRECTED |
+| CAS heir: Alfonso VI of León | Alfonso VI of León (Kingdom of Castile (León and Galicia held by his brothers)), age 26 | Alfonso VI of León and Castile (b. 1040, d. 1109), true age 26.2; in office from 1065 | https://en.wikipedia.org/wiki/Alfonso_VI_of_Le%C3%B3n_and_Castile | VERIFIED |
+| NAV ruler: Sancho IV of Navarre | Sancho IV of Navarre (Kingdom of Navarre), age 27 | Sancho IV of Navarre (b. 1039, d. 1076), true age 27.7; in office from 1054 | https://en.wikipedia.org/wiki/Sancho_IV_of_Pamplona | VERIFIED |
+| ARA ruler: Sancho Ramírez | Sancho Ramírez (Kingdom of Aragon and County of Barcelona), age 23 | Sancho Ramírez (b. 1045, d. 1094), true age 21.7; in office from 1063 | https://en.wikipedia.org/wiki/Sancho_Ram%C3%ADrez | VERIFIED |
+| SEV ruler: al-Mu'tadid ibn Abbad | al-Mu'tadid ibn Abbad (Taifa of Seville), age 58 | no Wikidata human found by label, alias or search | - | UNVERIFIED |
+| TOL ruler: al-Ma'mun of Toledo | al-Ma'mun of Toledo (Taifa of Toledo and Valencia), age 50 | no Wikidata human found by label, alias or search | - | UNVERIFIED |
+| ALM ruler: Abu Bakr ibn Umar | Abu Bakr ibn Umar (Almoravid Emirate), age 46 | no Wikidata human found by label, alias or search | - | UNVERIFIED |
+| ZIR ruler: Tamim ibn al-Mu'izz | Tamim ibn al-Mu'izz (Zirid Emirate of Ifriqiya), age 35 | Tamim ibn al-Mu'izz (b. 1031, d. 1108), true age 34.8; in office from 1062 | https://en.wikipedia.org/wiki/Tamim_ibn_al-Mu%27izz | VERIFIED |
+| ZIR heir: Yahya ibn Tamim | Yahya ibn Tamim (Zirid Emirate of Ifriqiya), age 8 | Yahya ibn Tamim (b. 1065, d. 1116), true age 0.8 Yahya ibn Tamim birth year disputed (1065 vs c. 1074) | https://en.wikipedia.org/wiki/Yahya_ibn_Tamim | UNVERIFIED |
+| FAT ruler: al-Mustansir Billah | al-Mustansir Billah (Fatimid Caliphate), age 37 | Al-Mustansir (b. 1029, d. 1094), true age 37.2; in office from 1036 | https://en.wikipedia.org/wiki/Al-Mustansir_Billah | VERIFIED |
+| FAT heir: Nizar ibn al-Mustansir | Nizar ibn al-Mustansir (Fatimid Caliphate), age 21 | Nizar (b. 1045, d. 1097), true age 20.9; in office from 1045 | https://en.wikipedia.org/wiki/Nizar_ibn_al-Mustansir | VERIFIED |
+| BYZ ruler: Constantine X Doukas | Constantine X Doukas (Byzantine Empire), age 60 | Konstantinos X Doukas (b. 1006, d. 1067), true age 60.7; in office from 1059 | https://en.wikipedia.org/wiki/Constantine_X_Doukas | VERIFIED |
+| BYZ heir: Michael VII Doukas | Michael VII Doukas (Byzantine Empire), age 16 | Michael VII Doukas (b. 1059, d. 1090), true age 7.7 Michael VII b. c. 1050 (Wikipedia) vs 1059 (Wikidata); game 16 follows c. 1050 | https://en.wikipedia.org/wiki/Michael_VII_Doukas | VERIFIED |
+| SEL ruler: Alp Arslan | Alp Arslan (Great Seljuk Sultanate), age 37 | Alp Arslan (b. 1030, d. 1072), true age 36.7; in office from 1063 | https://en.wikipedia.org/wiki/Alp_Arslan | VERIFIED |
+| SEL heir: Malik-Shah | Malik-Shah (Great Seljuk Sultanate), age 11 | Malik-Shah I (b. 1055, d. 1092), true age 11.1 | https://en.wikipedia.org/wiki/Malik-Shah_I | VERIFIED |
+| GEO ruler: Bagrat IV | Bagrat IV (Kingdom of Georgia), age 48 | Bagrat IV of Georgia (b. 1018, d. 1072), true age 48.7 | https://en.wikipedia.org/wiki/Bagrat_IV_of_Georgia | VERIFIED |
+| GEO heir: George II of Georgia | George II of Georgia (Kingdom of Georgia), age 12 | George II of Georgia (b. 1054, d. 1112), true age 12.7; in office from 1054 | https://en.wikipedia.org/wiki/George_II_of_Georgia | VERIFIED |
+| POL ruler: Bolesław II the Bold | Bolesław II the Bold (Duchy of Poland), age 24 | Bolesław II the Generous (b. 1042, d. 1081), true age 24.7 | https://en.wikipedia.org/wiki/Boles%C5%82aw_II_the_Bold | VERIFIED |
+| BOH ruler: Vratislaus II | Vratislaus II (Duchy of Bohemia), age 34 | age set to 34. Vratislaus II of Bohemia (b. 1031, d. 1092), true age 35.7; in office from 1061 Vratislaus II b. c. 1032: age 31 -> 34 | https://en.wikipedia.org/wiki/Vratislaus_II_of_Bohemia | CORRECTED |
+| HUN ruler: Solomon (with Dukes Géza and Ladislaus) | Solomon (with Dukes Géza and Ladislaus) (Kingdom of Hungary), age 13 | Solomon (b. 1053, d. 1087), true age 13.7; in office from 1063 | https://en.wikipedia.org/wiki/Solomon,_King_of_Hungary | VERIFIED |
+| KIE ruler: Iziaslav I Yaroslavich | Iziaslav I Yaroslavich (Grand Principality of Kyiv), age 41 | Iziaslav I of Kiev (b. 1024, d. 1078), true age 42.7; in office from 1054 | https://en.wikipedia.org/wiki/Iziaslav_I_of_Kiev | VERIFIED |
+| KIE heir: Sviatopolk Iziaslavich | Sviatopolk Iziaslavich (Grand Principality of Kyiv), age 16 | Sviatopolk II of Kiev (b. 1050, d. 1113), true age 15.8 | https://en.wikipedia.org/wiki/Sviatopolk_II_of_Kiev | VERIFIED |
+| CHE ruler: Sviatoslav II Yaroslavich | Sviatoslav II Yaroslavich (Principality of Chernigov and Pereyaslavl), age 39 | Sviatoslav II of Kiev (b. 1027, d. 1076), true age 39.7; in office from 1027 | https://en.wikipedia.org/wiki/Sviatoslav_II_of_Kiev | VERIFIED |
+| NOR ruler: Harald Hardrada | Harald Hardrada (Kingdom of Norway), age 51 | Harald III of Norway (b. 1015, d. 1066), true age 51.7; in office from 1046 | https://en.wikipedia.org/wiki/Harald_Hardrada | VERIFIED |
+| NOR heir: Magnus Haraldsson | Magnus Haraldsson (Kingdom of Norway), age 18 | Magnus II of Norway (b. 1048, d. 1069), true age 18.7; in office from 1066 | https://en.wikipedia.org/wiki/Magnus_II_of_Norway | VERIFIED |
+| DEN ruler: Sweyn II Estridsson | Sweyn II Estridsson (Kingdom of Denmark), age 47 | Sweyn II of Denmark (b. 1020, d. 1076), true age 46.7; in office from 1047 | https://en.wikipedia.org/wiki/Sweyn_II_of_Denmark | VERIFIED |
+| DEN heir: Harald Hen | Harald Hen (Kingdom of Denmark), age 25 | Harald III of Denmark (b. 1041, d. 1080), true age 25.7 | https://en.wikipedia.org/wiki/Harald_Hen | VERIFIED |
+| SWE ruler: Stenkil | Stenkil (Kingdom of Sweden), age 40 | Stenkil (b. 1030, d. 1066), true age 36.7; in office from 1060 Stenkil birth unknown (Wikidata value is a placeholder) | https://en.wikipedia.org/wiki/Stenkil | UNVERIFIED |
+| BRI ruler: Conan II | Conan II (Duchy of Brittany), age 36 | age set to 36. Conan II, Duke of Brittany (b. 1030, d. 1066), true age 36.7 Conan II b. c. 1030 (Wikidata): age 33 -> 36 | https://en.wikipedia.org/wiki/Conan_II_of_Brittany | CORRECTED |
+| WAL ruler: Bleddyn ap Cynfyn | Bleddyn ap Cynfyn (Welsh Kingdoms (Gwynedd and Powys)), age 40 | no Wikidata human found by label, alias or search | - | UNVERIFIED |
+| CON ruler: Áed in Gai Bernaig Ua Conchobair | Áed in Gai Bernaig Ua Conchobair (Kingdom of Connacht), age 45 | no Wikidata human found by label, alias or search | - | UNVERIFIED |
+| CRO ruler: Petar Krešimir IV | Petar Krešimir IV (Kingdom of Croatia), age 46 | no Wikidata human found by label, alias or search | - | UNVERIFIED |
+| DUK ruler: Mihailo I Vojislavljević | Mihailo I Vojislavljević (Principality of Duklja), age 50 | no Wikidata human found by label, alias or search | - | UNVERIFIED |
+| OBO ruler: Kruto of Rügen | Kruto of Rügen (Obotrite Realm (pagan reaction)), age 45 | no Wikidata human found by label, alias or search | - | UNVERIFIED |
+| DEN2 ruler: Iqbal al-Dawla Ali | Iqbal al-Dawla Ali (Taifa of Denia and the Balearics), age 50 | no Wikidata human found by label, alias or search | - | UNVERIFIED |
+| SUL ruler: Ali al-Sulayhi | Ali al-Sulayhi (Sulayhid Emirate of Yemen), age 54 | no Wikidata human found by label, alias or search | - | UNVERIFIED |
+| HAM ruler: Buluggin ibn Muhammad | Buluggin ibn Muhammad (Hammadid Emirate), age 36 | no Wikidata human found by label, alias or search | - | UNVERIFIED |
+| GHN ruler: Tunka Manin | Tunka Manin (Ghana Empire (Wagadou)), age 45 | Tunka Manin (b. 1010, d. 1078), true age 56.7 Tunka Manin birth not securely documented | https://en.wikipedia.org/wiki/Tunka_Manin | UNVERIFIED |
+| MAK ruler: Georgios III of Makuria | Georgios III of Makuria (Kingdom of Makuria), age 45 | no Wikidata human found by label, alias or search | - | UNVERIFIED |
+| SNG ruler: Emperor Yingzong (Zhao Shu) | Emperor Yingzong (Zhao Shu) (Northern Song Empire), age 34 | Emperor Yingzong of Song (b. 1032, d. 1067), true age 34.6; in office from 1063 | https://en.wikipedia.org/wiki/Emperor_Yingzong_of_Song | VERIFIED |
+| SNG heir: Zhao Xu (future Shenzong) | Zhao Xu (future Shenzong) (Northern Song Empire), age 18 | Emperor Shenzong of Song (b. 1048, d. 1085), true age 18.3; in office from 1066 | https://en.wikipedia.org/wiki/Emperor_Shenzong_of_Song | VERIFIED |
+| LIA ruler: Emperor Daozong (Yelü Hongji) | Emperor Daozong (Yelü Hongji) (Liao (Khitan) Empire), age 34 | Emperor Daozong of Liao (b. 1032, d. 1101), true age 34.0; in office from 1055 | https://en.wikipedia.org/wiki/Emperor_Daozong_of_Liao | VERIFIED |
+| JUR ruler: Wanyan Wugunai | Wanyan Wugunai (Jurchen Tribes (Wanyan)), age 45 | Wugunai (b. 1021, d. 1074), true age 45.7 | https://en.wikipedia.org/wiki/Wugunai | VERIFIED |
+| XIA ruler: Emperor Yizong (Li Liangzuo) | Emperor Yizong (Li Liangzuo) (Western Xia (Tangut) Empire), age 19 | Emperor Yizong of Western Xia (b. 1047, d. 1068), true age 19.5 | https://en.wikipedia.org/wiki/Emperor_Yizong_of_Western_Xia | VERIFIED |
+| KKH ruler: Ibrahim Tamghach-Khan (Böritigin) | Ibrahim Tamghach-Khan (Böritigin) (Kara-Khanid Khanate), age 55 | Böritigin (b. 998, d. 1068), true age 68.7 Wikidata gives Boritigin (b. 998); dating of Ibrahim Tamghach-Khan's birth uncertain | https://en.wikipedia.org/wiki/B%C3%B6ritigin | UNVERIFIED |
+| GHZ ruler: Ibrahim of Ghazna | Ibrahim of Ghazna (Ghaznavid Sultanate), age 33 | Ibrahim of Ghazna (b. 1033, d. 1099), true age 33.7; in office from 1059 | https://en.wikipedia.org/wiki/Ibrahim_of_Ghazna | VERIFIED |
+| KSH ruler: Kalasha of Kashmir | Kalasha of Kashmir (Kingdom of Kashmir (Lohara dynasty)), age 40 | no Wikidata human found by label, alias or search | - | UNVERIFIED |
+| CND ruler: Kirtivarman Chandela | Kirtivarman Chandela (Chandela Kingdom), age 35 | no Wikidata human found by label, alias or search | - | UNVERIFIED |
+| CHK ruler: Karna Chaulukya (Karnadeva I) | Karna Chaulukya (Karnadeva I) (Chaulukya (Solanki) Kingdom of Gujarat), age 30 | no Wikidata human found by label, alias or search | - | UNVERIFIED |
+| PAL ruler: Vigrahapala III | Vigrahapala III (Pala Empire (Bengal and Bihar)), age 45 | Vigrahapala III (b. 1055, d. 1070), true age 11.7 Wikidata birth equals accession year (placeholder) | https://en.wikipedia.org/wiki/Vigrahapala_III | UNVERIFIED |
+| GNG ruler: Anantavarman Vajrahasta V | Anantavarman Vajrahasta V (Eastern Gangas and Somavamsis (Kalinga and Kosala)), age 45 | no Wikidata human found by label, alias or search | - | UNVERIFIED |
+| WCH ruler: Someshvara I (Ahavamalla) | Someshvara I (Ahavamalla) (Western Chalukya Empire), age 50 | Somesvara I (b. 1042, d. 1068), true age 24.7 Wikidata birth equals accession year (placeholder) | https://en.wikipedia.org/wiki/Someshvara_I | UNVERIFIED |
+| CHL ruler: Virarajendra Chola | Virarajendra Chola (Chola Empire), age 45 | Virarajendra Chola (b. 1063, d. 1070), true age 3.7; in office from 1063 Wikidata birth equals accession year (placeholder) | https://en.wikipedia.org/wiki/Virarajendra | UNVERIFIED |
+| PGN ruler: Anawrahta | Anawrahta (Pagan Kingdom), age 52 | Anawrahta (b. 1014, d. 1077), true age 52.3; in office from 1044 | https://en.wikipedia.org/wiki/Anawrahta | VERIFIED |
+| KHM ruler: Harshavarman III | Harshavarman III (Khmer Empire (Angkor)), age 30 | Harshavarman III (b. 1050), true age 16.7; in office from 1066 Wikidata birth 1050 is a placeholder; Harshavarman III r. 1066-1080 only checked by reign | https://en.wikipedia.org/wiki/Harshavarman_III | UNVERIFIED |
+| VIE ruler: Lý Thánh Tông | Lý Thánh Tông (Đại Việt (Lý dynasty)), age 43 | Lý Thánh Tông (b. 1023, d. 1072), true age 43.4 | https://en.wikipedia.org/wiki/L%C3%BD_Th%C3%A1nh_T%C3%B4ng | VERIFIED |
+| CHM ruler: Rudravarman III (Chế Củ) | Rudravarman III (Chế Củ) (Kingdom of Champa), age 35 | no Wikidata human found by label, alias or search | - | UNVERIFIED |
+| HEI ruler: Emperor Go-Reizei | Emperor Go-Reizei (Heian Japan (Fujiwara regency)), age 41 | Go-Reizei (b. 1025, d. 1068), true age 41.0; in office from 1045 | https://en.wikipedia.org/wiki/Emperor_Go-Reizei | VERIFIED |
+| GRY ruler: Munjong of Goryeo | Munjong of Goryeo (Goryeo Kingdom), age 47 | Munjong of Goryeo (b. 1020, d. 1083), true age 46.7 | https://en.wikipedia.org/wiki/Munjong_of_Goryeo | VERIFIED |
+
+### Historical events
+
+| item | game value | verified value | source URL | status |
+|---|---|---|---|---|
+| medieval_stamford_bridge | expected 1066-09-25 | 1066-09-25 wikidata | https://en.wikipedia.org/wiki/Battle_of_Stamford_Bridge | VERIFIED |
+| medieval_hastings_eng | expected 1066-10-14 | 1066-10-14 wikidata | https://en.wikipedia.org/wiki/Battle_of_Hastings | VERIFIED |
+| medieval_hastings_nrm | expected 1066-10-14 | 1066-10-14 wikidata | https://en.wikipedia.org/wiki/Battle_of_Hastings | VERIFIED |
+| medieval_harrying | expected 1069, 1070 | 1069 wikidata; 1070 wikidata | https://en.wikipedia.org/wiki/Harrying_of_the_North | VERIFIED |
+| medieval_domesday | expected 1086, 1085 | 1086 wikidata; 1085 article text | https://en.wikipedia.org/wiki/Domesday_Book | VERIFIED |
+| medieval_manzikert | expected 1071-08-26 | 1071-08-26 wikidata | https://en.wikipedia.org/wiki/Battle_of_Manzikert | VERIFIED |
+| medieval_canossa | expected 1077-01 | 1077-01 wikidata | https://en.wikipedia.org/wiki/Walk_to_Canossa | VERIFIED |
+| medieval_toledo | expected 1085-05-25 | 1085-05-25 article text | https://en.wikipedia.org/wiki/Siege_of_Toledo_(1085) | VERIFIED |
+| medieval_palermo | expected 1072-01-10, 1071 | 1072-01-10 wikidata; 1071 wikidata | https://en.wikipedia.org/wiki/Siege_of_Palermo_(1071–1072) | VERIFIED |
+| medieval_clermont | expected 1095-11-18, 1095-11-27 | 1095-11-18 wikidata; 1095-11-27 wikidata | https://en.wikipedia.org/wiki/Council_of_Clermont | VERIFIED |
+| medieval_dyrrhachium | expected 1081-10-18 | 1081-10-18 wikidata | https://en.wikipedia.org/wiki/Battle_of_Dyrrhachium_(1081) | VERIFIED |
+| medieval_jerusalem | expected 1099-07-15 | 1099-07-15 wikidata | https://en.wikipedia.org/wiki/Siege_of_Jerusalem_(1099) | VERIFIED |
+| medieval_worms_concordat | expected 1122-09-23 | 1122-09-23 wikidata | https://en.wikipedia.org/wiki/Concordat_of_Worms | VERIFIED |
+
+### Capitals of the great powers
+
+The capital city's Wikidata coordinates (P625) are compared with the centroid of every province; VERIFIED = the game's capital province is the nearest one. UNVERIFIED rows are stand-in provinces: the modern-geometry map has no province that contains the city (borders and centroids are approximate by design), so the nearest province differs.
+
+| item | game value | verified value | source URL | status |
+|---|---|---|---|---|
+| ENG capital | gbr_home_counties | London lies in/nearest to gbr_home_counties | https://en.wikipedia.org/wiki/London | VERIFIED |
+| NRM capital | fra_normandy | Rouen lies in/nearest to fra_normandy | https://en.wikipedia.org/wiki/Rouen | VERIFIED |
+| FRA capital | fra_ile_de_france | Paris lies in/nearest to fra_ile_de_france | https://en.wikipedia.org/wiki/Paris | VERIFIED |
+| PAP capital | ita_lazio | Rome lies in/nearest to ita_lazio | https://en.wikipedia.org/wiki/Rome | VERIFIED |
+| BYZ capital | tur_constantinople | Constantinople lies in/nearest to tur_constantinople | https://en.wikipedia.org/wiki/Constantinople | VERIFIED |
+| FAT capital | egy_cairo | Cairo lies in/nearest to egy_cairo | https://en.wikipedia.org/wiki/Cairo | VERIFIED |
+| SEL capital | irn_isfahan | Isfahan lies in/nearest to irn_isfahan | https://en.wikipedia.org/wiki/Isfahan | VERIFIED |
+| NOR capital | nor_south_norway | Nidaros: nearest province nor_west_norway (209 km); game capital 376 km away; stand-in province | https://en.wikipedia.org/wiki/Nidaros | UNVERIFIED |
+| DEN capital | dnk_zealand | Roskilde lies in/nearest to dnk_zealand | https://en.wikipedia.org/wiki/Roskilde | VERIFIED |
+| KIE capital | ukr_kyiv | Kyiv lies in/nearest to ukr_kyiv | https://en.wikipedia.org/wiki/Kyiv | VERIFIED |
+| HUN capital | hun_transdanubia | Székesfehérvár lies in/nearest to hun_transdanubia | https://en.wikipedia.org/wiki/Székesfehérvár | VERIFIED |
+| SIC capital | ita_sicily | Palermo lies in/nearest to ita_sicily | https://en.wikipedia.org/wiki/Palermo | VERIFIED |
+| NIT capital | ita_apulia | Melfi: nearest province ita_campania (69 km); game capital 99 km away; stand-in province | https://en.wikipedia.org/wiki/Melfi | UNVERIFIED |
+| ALM capital | mar_marrakesh | Marrakesh: nearest province mar_fez (406 km); game capital 461 km away; stand-in province | https://en.wikipedia.org/wiki/Marrakesh | UNVERIFIED |
+| VEN capital | ita_veneto | Venice lies in/nearest to ita_veneto | https://en.wikipedia.org/wiki/Venice | VERIFIED |
+| POL capital | pol_lesser_poland | Kraków lies in/nearest to pol_lesser_poland | https://en.wikipedia.org/wiki/Kraków | VERIFIED |
+| NAV capital | esp_navarre | Pamplona lies in/nearest to esp_navarre | https://en.wikipedia.org/wiki/Pamplona | VERIFIED |
+| SCO capital | gbr_lowland_scotland | Dunfermline lies in/nearest to gbr_lowland_scotland | https://en.wikipedia.org/wiki/Dunfermline | VERIFIED |
+| BOH capital | cze_bohemia | Prague lies in/nearest to cze_bohemia | https://en.wikipedia.org/wiki/Prague | VERIFIED |
+| TUS capital | ita_tuscany | Florence lies in/nearest to ita_tuscany | https://en.wikipedia.org/wiki/Florence | VERIFIED |
+
+Province ownership, alliances, wars and truces: not machine-verifiable (modern-geometry provinces); ownership of the realm cores was reviewed against the Wikipedia articles of the polities and is reported in the Approximation notes above. Religion and culture of the great powers (catholic/orthodox/sunni/shia/buddhist..., culture groups) were read against the same articles; no contradicting value was found.
+<!-- L1-LOG-END -->

@@ -1,0 +1,8 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" width="64" height="64">
+<g fill="none" stroke="#ffffff" stroke-width="4" stroke-linecap="round" stroke-linejoin="round">
+<path d="M20 8 L44 8 L44 54 L20 54 Z M23 26 L27 26 L27 29 L23 29 Z M30 26 L34 26 L34 29 L30 29 Z M37 26 L41 26 L41 29 L37 29 Z M23 33 L27 33 L27 36 L23 36 Z M30 33 L34 33 L34 36 L30 36 Z M37 33 L41 33 L41 36 L37 36 Z M23 40 L27 40 L27 43 L23 43 Z M30 40 L34 40 L34 43 L30 43 Z M37 40 L41 40 L41 43 L37 43 Z M29 11 L35 11 L35 15 L39 15 L39 21 L35 21 L35 25 L29 25 L29 21 L25 21 L25 15 L29 15 Z" fill="#ffffff" fill-rule="evenodd" stroke-width="1.2"/>
+<path d="M6 34 L20 34 L20 54 L6 54 Z M10 38 L16 38 L16 42 L10 42 Z" fill="#ffffff" fill-rule="evenodd" stroke-width="1.2"/>
+<path d="M44 34 L58 34 L58 54 L44 54 Z M48 38 L54 38 L54 42 L48 42 Z" fill="#ffffff" fill-rule="evenodd" stroke-width="1.2"/>
+<polyline points="6,55 58,55" stroke-width="3"/>
+</g>
+</svg>

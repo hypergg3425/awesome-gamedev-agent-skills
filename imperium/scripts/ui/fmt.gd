@@ -3,7 +3,7 @@ extends RefCounted
 ## Formatting helpers shared by panels.
 
 const FLAT_KEYS := ["stability", "admin_cap_flat", "stability_local", "fort_level", "infra", "trade_power", "naval_slots", "research_pts", "happiness",
-	"happiness_local", "general_skill", "legit", "legit_conquest", "move_bonus"]
+	"happiness_local", "general_skill", "legit", "legit_conquest", "move_bonus", "coal_use", "mat_coal"]
 const RES_ICON := {"gold": "gold", "food": "food", "manpower": "manpower", "iron": "iron", "wood": "wood", "stone": "stone", "coal": "coal", "lux": "luxury",
 	"admin": "admin", "prestige": "prestige"}
 const RES_COLOR := {"gold": Color("f0cf6a"), "food": Color("b7d98a"), "manpower": Color("f4ecd6"), "iron": Color("b8c4d6"), "wood": Color("c9a070"),

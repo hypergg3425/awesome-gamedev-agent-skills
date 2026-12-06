@@ -154,5 +154,167 @@
   "blockade": 1.6,
   "endurance": 8,
   "rough": 0.7
+ },
+ "attack_helicopter": {
+  "cultures": [],
+  "countries": [],
+  "transport": 0,
+  "naval": false,
+  "approximate": true,
+  "id": "attack_helicopter",
+  "cls": "cavalry",
+  "name": {
+   "en": "Attack Helicopters (abstraction)",
+   "tr": "Taarruz Helikopterleri (soyutlama)"
+  },
+  "fire": 20,
+  "shock": 12,
+  "defense": 5,
+  "morale": 8,
+  "move": 6,
+  "cost": {
+   "gold": 50,
+   "manpower": 1.0,
+   "iron": 1.4,
+   "coal": 0.9
+  },
+  "upkeep": 6.5,
+  "supply": 1.6,
+  "siege": 1,
+  "tech": [
+   "cavalry_doctrine",
+   4
+  ],
+  "tech_also": [
+   "industry",
+   4
+  ],
+  "year_min": 1960,
+  "tags": [
+   "air"
+  ]
+ },
+ "missile_battery": {
+  "cultures": [],
+  "countries": [],
+  "transport": 0,
+  "naval": false,
+  "approximate": true,
+  "id": "missile_battery",
+  "cls": "artillery",
+  "name": {
+   "en": "Missile Batteries",
+   "tr": "Füze Bataryaları"
+  },
+  "fire": 32,
+  "shock": 0,
+  "defense": 3,
+  "morale": 7,
+  "move": 3,
+  "cost": {
+   "gold": 48,
+   "manpower": 1.0,
+   "iron": 1.8,
+   "coal": 0.8
+  },
+  "upkeep": 7.0,
+  "supply": 1.4,
+  "siege": 8,
+  "tech": [
+   "artillery",
+   4
+  ],
+  "tech_also": [
+   "science",
+   3
+  ],
+  "year_min": 1960,
+  "tags": [
+   "firearm"
+  ]
+ },
+ "submarine": {
+  "cultures": [],
+  "countries": [],
+  "transport": 0,
+  "naval": true,
+  "approximate": true,
+  "id": "submarine",
+  "cls": "naval",
+  "name": {
+   "en": "Submarines",
+   "tr": "Denizaltılar"
+  },
+  "fire": 22,
+  "shock": 3,
+  "defense": 4,
+  "morale": 8,
+  "move": 5,
+  "cost": {
+   "gold": 48,
+   "manpower": 0,
+   "iron": 2.0,
+   "coal": 1.0
+  },
+  "upkeep": 5.8,
+  "supply": 0.8,
+  "siege": 0,
+  "tech": [
+   "naval_warfare",
+   4
+  ],
+  "tech_also": [
+   "industry",
+   4
+  ],
+  "year_min": 1915,
+  "role": "raider",
+  "raid": 3.2,
+  "escort": 0.2,
+  "blockade": 2.2,
+  "endurance": 9,
+  "rough": 0.5
+ },
+ "aircraft_carrier": {
+  "cultures": [],
+  "countries": [],
+  "transport": 8,
+  "naval": true,
+  "approximate": true,
+  "id": "aircraft_carrier",
+  "cls": "naval",
+  "name": {
+   "en": "Aircraft Carriers (abstraction)",
+   "tr": "Uçak Gemileri (soyutlama)"
+  },
+  "fire": 24,
+  "shock": 6,
+  "defense": 14,
+  "morale": 10,
+  "move": 5,
+  "cost": {
+   "gold": 130,
+   "manpower": 0,
+   "iron": 4.5,
+   "coal": 2.6
+  },
+  "upkeep": 12.0,
+  "supply": 1.0,
+  "siege": 0,
+  "tech": [
+   "naval_warfare",
+   4
+  ],
+  "tech_also": [
+   "engineering",
+   4
+  ],
+  "year_min": 1925,
+  "role": "line",
+  "raid": 1.0,
+  "escort": 1.6,
+  "blockade": 2.0,
+  "endurance": 8,
+  "rough": 0.8
  }
 }

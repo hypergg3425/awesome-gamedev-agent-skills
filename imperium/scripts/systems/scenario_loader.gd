@@ -289,10 +289,7 @@ static func build(def_in: Dictionary, player: String, difficulty: String = "norm
 	# 5. relations --------------------------------------------------------------------------------
 	_apply_relations(s, def.get("relations", {}))
 	# 6. objectives ---------------------------------------------------------------------------------
-	for o in def.get("objectives", []):
-		var ob: Dictionary = (o as Dictionary).duplicate(true)
-		ob["done"] = false
-		s["objectives"].append(ob)
+	ObjectivesSystem.adopt(s, def, player, true)   # global objectives + the first player's own; hotseat players adopt later
 	s["victory_cfg"] = def.get("victory", {})
 	s["scenario_events"] = def.get("events", [])
 	# market ------------------------------------------------------------------------------------------
@@ -490,6 +487,8 @@ static func _auto_buildings(s: Dictionary, cid: String, pid: String) -> void:
 	keys.sort()
 	while b.size() > slots:
 		b.erase(keys.pop_back())
+	if not native:
+		ModernBuildings.auto_place(s, cid, pid, b, slots)
 	p["buildings"] = b
 
 static func _make_armies(s: Dictionary, cid: String, cd: Dictionary) -> void:
