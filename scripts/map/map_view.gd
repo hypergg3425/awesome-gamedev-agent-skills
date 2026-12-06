@@ -24,6 +24,8 @@ var water_layer: Node2D
 var feature_layer: Node2D
 var relief_layer: Node2D
 var ocean_mat: ShaderMaterial
+var water_line_mat: ShaderMaterial   # coast bands (LineMesh)
+var coast_line_mat: ShaderMaterial    # shoreline (LineMesh)
 var relief: PackedFloat32Array = PackedFloat32Array()
 var color_img: Image
 var color_tex: ImageTexture
@@ -100,6 +102,7 @@ func setup(geom: MapGeometry, meta: Dictionary) -> void:
 	border_layer.set_script(preload("res://scripts/map/border_layer.gd"))
 	border_layer.view = self
 	world.add_child(border_layer)
+	_make_line_materials()
 	_build_coasts(geom)
 	feature_layer = Node2D.new()
 	feature_layer.set_script(preload("res://scripts/map/feature_layer.gd"))
@@ -124,17 +127,30 @@ func setup(geom: MapGeometry, meta: Dictionary) -> void:
 	_push_colors()
 	fit_world()
 
-func _grain_texture() -> NoiseTexture2D:
-	var nt := NoiseTexture2D.new()
-	var noise := FastNoiseLite.new()
-	noise.noise_type = FastNoiseLite.TYPE_SIMPLEX_SMOOTH
-	noise.frequency = 0.04
-	noise.fractal_octaves = 3
-	nt.noise = noise
-	nt.width = 256
-	nt.height = 256
-	nt.seamless = true
-	return nt
+static var _grain_shared: ImageTexture
+
+## One shared, mip-mapped 256x256 seamless noise (R8): the old per-material NoiseTexture2D was generated twice on every start
+## and had no mipmaps (shimmering grain when zoomed out).
+static func _grain_texture() -> ImageTexture:
+	if _grain_shared == null:
+		var noise := FastNoiseLite.new()
+		noise.noise_type = FastNoiseLite.TYPE_SIMPLEX_SMOOTH
+		noise.frequency = 0.04
+		noise.fractal_octaves = 3
+		var img := noise.get_seamless_image(256, 256)
+		img.convert(Image.FORMAT_R8)
+		img.generate_mipmaps()
+		_grain_shared = ImageTexture.create_from_image(img)
+	return _grain_shared
+
+## Shader of `path` with the quality `#define` for the active performance tier prepended.
+static func _variant(path: String, define: String) -> Shader:
+	var base: Shader = load(path)
+	if define == "":
+		return base
+	var sh := Shader.new()
+	sh.code = "#define %s\n%s" % [define, base.code]
+	return sh
 
 func _build_ocean() -> void:
 	var rect := Polygon2D.new()
@@ -142,7 +158,7 @@ func _build_ocean() -> void:
 	rect.polygon = PackedVector2Array([bounds.position - Vector2(pad, pad), Vector2(bounds.end.x + pad, bounds.position.y - pad),
 		bounds.end + Vector2(pad, pad), Vector2(bounds.position.x - pad, bounds.end.y + pad)])
 	var mat := ShaderMaterial.new()
-	mat.shader = load("res://assets/shaders/ocean.gdshader")
+	mat.shader = _variant("res://assets/shaders/ocean.gdshader", _ocean_define())
 	mat.set_shader_parameter("grain", _grain_texture())
 	rect.material = mat
 	ocean_mat = mat
@@ -151,10 +167,50 @@ func _build_ocean() -> void:
 func _on_setting_changed(key: String) -> void:
 	if key == "animations":
 		_apply_animation_setting()
+	if key == "performance" or key == "animations":
+		apply_quality()
 
 func _apply_animation_setting() -> void:
 	if ocean_mat:
 		ocean_mat.set_shader_parameter("animate", 1.0 if bool(Settings.get_value("animations")) else 0.0)
+
+func _make_line_materials() -> void:
+	var sh: Shader = load("res://assets/shaders/line.gdshader")
+	water_line_mat = ShaderMaterial.new()
+	water_line_mat.shader = sh
+	water_line_mat.set_shader_parameter("half_px", 11.0)
+	water_line_mat.set_shader_parameter("feather", 0.0)
+	coast_line_mat = ShaderMaterial.new()
+	coast_line_mat.shader = sh
+	coast_line_mat.set_shader_parameter("half_px", 0.65)
+	coast_line_mat.set_shader_parameter("col", border_colors["coast"])
+	apply_quality()
+
+## Applies the performance tier to the map layers (called on setup and when Settings "performance" changes).
+static func _relief_define() -> String:
+	match PerfProfile.relief_level():
+		PerfProfile.RELIEF_FULL:
+			return ""
+		PerfProfile.RELIEF_LITE:
+			return "RELIEF_LITE"
+	return "RELIEF_FLAT"
+
+static func _ocean_define() -> String:
+	if PerfProfile.ocean_animated():
+		return "OCEAN_ANIM"
+	return "" if PerfProfile.tier() != PerfProfile.LOW else "OCEAN_FLAT"
+
+func apply_quality() -> void:
+	if ocean_mat and province_mesh:
+		ocean_mat.shader = _variant("res://assets/shaders/ocean.gdshader", _ocean_define())
+		(province_mesh.material as ShaderMaterial).shader = _variant("res://assets/shaders/province_fill.gdshader", _relief_define())
+	var bands := PerfProfile.coast_bands()
+	water_line_mat.set_shader_parameter("inner_px", 5.5 if bands >= 2 else 0.0)
+	water_line_mat.set_shader_parameter("inner_alpha", 0.1033)
+	water_line_mat.set_shader_parameter("col", Color(0.38, 0.62, 0.72, 0.045))
+	coast_line_mat.set_shader_parameter("feather", 1.0 if PerfProfile.border_aa() else 0.0)
+	if water_layer:
+		water_layer.redraw_chunks()
 
 ## Coast polylines of every province grouped in chunks (culling): full detail for zoom >= 1, a decimated and smoothed
 ## (Chaikin) copy for the world view. Water bands go under the land, the shoreline over the provinces.
@@ -230,7 +286,7 @@ func _build_province_mesh() -> void:
 	color_img = Image.create(n_prov, 3, false, Image.FORMAT_RGBA8)
 	color_tex = ImageTexture.create_from_image(color_img)
 	var mat := ShaderMaterial.new()
-	mat.shader = load("res://assets/shaders/province_fill.gdshader")
+	mat.shader = _variant("res://assets/shaders/province_fill.gdshader", _relief_define())
 	mat.set_shader_parameter("colors", color_tex)
 	mat.set_shader_parameter("grain", _grain_texture())
 	province_mesh.material = mat
@@ -338,6 +394,10 @@ func _apply_camera() -> void:
 		_shader_zoom = zoom
 		(province_mesh.material as ShaderMaterial).set_shader_parameter("zoom", zoom)
 		ocean_mat.set_shader_parameter("zoom", zoom)
+		if feature_layer:
+			feature_layer.refresh_zoom()
+		water_line_mat.set_shader_parameter("px_to_world", 1.0 / zoom)
+		coast_line_mat.set_shader_parameter("px_to_world", 1.0 / zoom)
 	view_changed.emit()
 
 ## Overlay redraws are coalesced to ~30 Hz while the camera moves (a redraw walks every label and marker); otherwise immediate.
@@ -359,7 +419,8 @@ func _update_zoom_layers() -> void:
 	border_layer.queue_redraw_all()
 	water_layer.redraw_chunks()
 	feature_layer.queue_redraw()
-	var show_relief := MapZoom.show_relief(zoom)
+	feature_layer.refresh_zoom()
+	var show_relief := MapZoom.show_relief(zoom) and PerfProfile.relief_marks_percent() > 0
 	if show_relief:
 		relief_layer.ensure_built()
 	relief_layer.visible = show_relief

@@ -11,6 +11,7 @@ func add_coast_outline(chunks: Dictionary) -> void:
 		c.set_script(preload("res://scripts/map/coast_chunk.gd"))
 		c.view = view
 		c.outline = true
+		c.material = view.coast_line_mat
 		c.hi = chunks[k]["hi"]
 		c.lo = chunks[k]["lo"]
 		add_child(c)
@@ -26,7 +27,7 @@ func _draw() -> void:
 	var z := maxf(view.zoom, 0.05)
 	var prov_alpha := clampf(0.18 + 0.12 * log(z / 0.45) / log(2.0), 0.18, 0.7)
 	var pc: Color = view.border_colors["province"]
-	if view.seg_province.size() > 0:
+	if view.seg_province.size() > 0 and not (PerfProfile.tier() == PerfProfile.LOW and z < 1.0):
 		draw_multiline(view.seg_province, Color(pc.r, pc.g, pc.b, prov_alpha), 0.9 / z)
 	if view.seg_country.size() > 0:
 		draw_multiline(view.seg_country, Color(1, 0.97, 0.88, 0.22), 4.6 / z)
