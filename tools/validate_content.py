@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 """Validate scenario and event JSON without Godot.  Usage: validate_content.py [files...]"""
-import json, sys, glob, fnmatch, os
+import json, sys, glob, fnmatch, os, re
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 P = json.load(open(ROOT + '/data/map/provinces.json'))
 PIDS = [p['id'] for p in P]
@@ -30,7 +30,15 @@ OBJ_NUM = {'income_rank':'rank','tech_rank':'rank','army_rank':'rank','populatio
            'population_at_least':'amount','join_alliance_bloc':'share','reduce_debt':'amount','build_building_count':'count','culture_unity':'share','army_size':'count','navy_size':'count'}
 REWARD_KEYS = {'prestige','gold','legitimacy','temp_mod'}
 OBJ_KINDS = {'historical','challenge'}
+DATE_RE = re.compile(r'^\d{4}-\d{2}-\d{2}$')
 errs = []
+def verif(f, o, ctx):
+    """Optional historical-verification keys (workstream L1): verified (bool), verified_on (YYYY-MM-DD), source_url / reference_url (http URL)."""
+    if 'verified' in o and not isinstance(o['verified'], bool): E(f, f'{ctx}: verified must be a boolean')
+    if 'verified_on' in o and not (isinstance(o['verified_on'], str) and DATE_RE.match(o['verified_on'])): E(f, f'{ctx}: verified_on must be YYYY-MM-DD')
+    if o.get('verified') and 'verified_on' not in o: E(f, f'{ctx}: verified needs verified_on')
+    for k in ('source_url', 'reference_url'):
+        if k in o and not (isinstance(o[k], str) and o[k].startswith('http')): E(f, f'{ctx}: {k} must be an http(s) URL')
 def E(f, m): errs.append(f'{os.path.basename(f)}: {m}')
 def loc(f, v, ctx):
     if not isinstance(v, dict) or not v.get('en') or not v.get('tr'): E(f, f'{ctx}: needs en+tr')
@@ -137,6 +145,8 @@ def scen(f):
         if h is not None and (not h.get('name') or not isinstance(h.get('age'), int)): E(f, f'{cid}: heir needs name and integer age')
         if 'approximate' in c and not isinstance(c['approximate'], bool): E(f, f'{cid}: approximate must be a boolean')
         if 'note' in c: loc(f, c['note'], cid + '.note')
+        verif(f, c, cid)
+        verif(f, ru, cid + '.ruler')
     for pid, nd in d.get('province_names', {}).items():
         if pid not in PIDS: E(f, f'province_names: unknown province {pid}')
         loc(f, nd, 'province_names.' + pid)
@@ -183,6 +193,7 @@ def events(f):
         if e.get('category') not in CATS: E(f, f'{i}: category')
         loc(f, e.get('title'), i + '.title'); loc(f, e.get('text'), i + '.text')
         if e.get('historical') and not e.get('source'): E(f, f'{i}: historical needs source')
+        verif(f, e, i)
         t = e.get('trigger', {})
         conds(f, t.get('conds', []), CONDS, i)
         conds(f, e.get('pconds', []), PCONDS, i + '.pconds')

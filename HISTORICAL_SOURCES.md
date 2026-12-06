@@ -7,6 +7,18 @@ Status: **v2.0 audit snapshot.** This file lists only sources that are actually 
 * Province geometry and sea zones: Natural Earth (admin-0 50m, admin-1 10m, geography regions 10m, marine polys 10m, land 50m, lakes 50m) — public domain (https://www.naturalearthdata.com). Processed by `tools/gen_map_step1.py` / `gen_map_step2.py`.
 * **Limitation:** these are *modern* administrative regions grouped into 410 gameplay provinces. They are not reconstructions of historical borders for any of the dates. Province display names are modern/regional, not scenario-specific historical names. Access dates were not recorded when the data was fetched.
 
+## Workstream L1: real historical verification (2026-12-06)
+
+Scope: `medieval_europe` (1066), `third_crusade` (1187), `hundred_years_war` (1337), `fall_of_constantinople` (1453), `early_modern` (1519). Network access was available this time (English Wikipedia REST/API, Wikidata API and SPARQL; CC BY-SA 4.0 / CC0), accessed 2026-12-06.
+
+* Tools: `tools/verify_history.py` (rulers + heirs, events, capitals), `tools/history_apply.py` (applies adjudications from `tools/history_check/verdicts.json`, writes `verified` / `verified_on` / `source_url` into rulers and `reference_url` / `verified` / `verified_on` into historical events, regenerates the log tables). Inputs: `tools/history_check/overrides.json` (label hints), `events.json` (Wikipedia article + expected dates per event), `capitals.json`.
+* Per-scenario log tables (item | game value | verified value | source URL | status) are at the end of each `docs/scenarios/<id>.md` between the L1 markers.
+* Method for rulers: person resolved through Wikipedia/Wikidata, then checked for being alive at the start date, age within 2 years of the source birth year, and (where Wikidata has dated offices or a description span) reigning at the date. Wikidata birth values that equal accession years or clash with Wikipedia were not accepted; "wrong entity" matches were adjudicated by hand and marked manual.
+* Coverage (named rulers and heirs, 5 scenarios; 60 office/unnamed rulers excluded): 263 VERIFIED, 34 CORRECTED, 155 UNVERIFIED (mostly minor dynasties for which neither source gives a secure birth year, plus unnamed offices). Events: 75 historical events checked (72 matched a Wikidata date or the Wikipedia article text; 2 corrected: Gisors 22 Jan 1188, William II of Sicily died 11 Nov 1189; 1 day-of-month not confirmed). Capitals of ~100 great powers: nearest-province test against Wikidata city coordinates.
+* Material corrections: Castile in 1066 was partitioned (Sancho II, not a united Castile-León under Alfonso VI); Đại Việt in 1519 is under Lê Chiêu Tông (Lê Tương Dực was killed in 1516); Yuan capital is Dadu/Beijing (`chn_jilin`, "Jilin & Hebei"), not `chn_hunan`; about 40 ruler/heir ages (e.g. Bohemond III, Gregory VIII, Küçük Muhammad, Alexăndrel, Ferdinand-of-Naples-style heir ages) corrected to source birth years.
+* Still approximate by design: province geometry (modern), capital stand-in provinces, populations/treasuries/armies (gameplay estimates), alliance and war lists (not machine-checkable), religion/culture groups (game categories).
+* Limitations: SPARQL/Wikipedia lookups use English labels; tr.wikipedia titles were not re-pulled for every ruler (existing Turkish names retained).
+
 ## Scenarios (data/scenarios/*.json)
 
 v2.0 (workstream B1) replaced the generic "<Region> Peoples" filler with named historical polities. Each scenario has a dedicated source document with the main, geographic, ruler and political-structure references, the start-date rationale, a verification status and a country table:

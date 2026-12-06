@@ -119,7 +119,10 @@
      }
     ]
    }
-  ]
+  ],
+  "reference_url": "https://en.wikipedia.org/wiki/Battle_of_Sluys",
+  "verified": true,
+  "verified_on": "2026-12-06"
  },
  {
   "id": "hyw_orleans_fra",
@@ -238,7 +241,10 @@
     ],
     "ai_weight": 1
    }
-  ]
+  ],
+  "reference_url": "https://en.wikipedia.org/wiki/Siege_of_Orléans_(1428–1429)",
+  "verified": true,
+  "verified_on": "2026-12-06"
  },
  {
   "id": "hyw_orleans_eng",
@@ -359,7 +365,10 @@
     ],
     "ai_weight": 1
    }
-  ]
+  ],
+  "reference_url": "https://en.wikipedia.org/wiki/Siege_of_Orléans_(1428–1429)",
+  "verified": true,
+  "verified_on": "2026-12-06"
  },
  {
   "id": "hyw_troyes",
@@ -490,7 +499,10 @@
      }
     ]
    }
-  ]
+  ],
+  "reference_url": "https://en.wikipedia.org/wiki/Treaty_of_Troyes",
+  "verified": true,
+  "verified_on": "2026-12-06"
  },
  {
   "id": "medieval_dyrrhachium",
@@ -616,7 +628,10 @@
      }
     ]
    }
-  ]
+  ],
+  "reference_url": "https://en.wikipedia.org/wiki/Battle_of_Dyrrhachium_(1081)",
+  "verified": true,
+  "verified_on": "2026-12-06"
  },
  {
   "id": "medieval_jerusalem",
@@ -741,7 +756,10 @@
     ],
     "ai_weight": 1
    }
-  ]
+  ],
+  "reference_url": "https://en.wikipedia.org/wiki/Siege_of_Jerusalem_(1099)",
+  "verified": true,
+  "verified_on": "2026-12-06"
  },
  {
   "id": "medieval_worms_concordat",
@@ -863,7 +881,10 @@
     ],
     "ai_weight": 1
    }
-  ]
+  ],
+  "reference_url": "https://en.wikipedia.org/wiki/Concordat_of_Worms",
+  "verified": true,
+  "verified_on": "2026-12-06"
  },
  {
   "id": "em_pavia_fra",
@@ -980,7 +1001,10 @@
      }
     ]
    }
-  ]
+  ],
+  "reference_url": "https://en.wikipedia.org/wiki/Battle_of_Pavia",
+  "verified": true,
+  "verified_on": "2026-12-06"
  },
  {
   "id": "em_pavia_spa",
@@ -1071,7 +1095,10 @@
     ],
     "ai_weight": 1
    }
-  ]
+  ],
+  "reference_url": "https://en.wikipedia.org/wiki/Battle_of_Pavia",
+  "verified": true,
+  "verified_on": "2026-12-06"
  },
  {
   "id": "em_trent",
@@ -1202,7 +1229,10 @@
     ],
     "ai_weight": 1
    }
-  ]
+  ],
+  "reference_url": "https://en.wikipedia.org/wiki/Council_of_Trent",
+  "verified": true,
+  "verified_on": "2026-12-06"
  },
  {
   "id": "em_st_bartholomew",
@@ -1331,7 +1361,10 @@
     ],
     "ai_weight": 0.3
    }
-  ]
+  ],
+  "reference_url": "https://en.wikipedia.org/wiki/St._Bartholomew's_Day_massacre",
+  "verified": true,
+  "verified_on": "2026-12-06"
  },
  {
   "id": "em_utrecht",
@@ -1468,7 +1501,10 @@
      }
     ]
    }
-  ]
+  ],
+  "reference_url": "https://en.wikipedia.org/wiki/Union_of_Utrecht",
+  "verified": true,
+  "verified_on": "2026-12-06"
  },
  {
   "id": "rev_valmy",
