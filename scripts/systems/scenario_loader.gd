@@ -158,9 +158,14 @@ static func build(def_in: Dictionary, player: String, difficulty: String = "norm
 	if bool(def.get("native_fallback", true)):
 		var groups := {}
 		var group_names := {}
+		var rep_of := {}   # every child of a classic parent picks its native polity from the same representative province
+		for parent in Defs.parents:
+			var kids: Array = Defs.parents[parent]
+			for kid in kids:
+				rep_of[kid] = str(kids[0])
 		for pid in Defs.province_ids:
 			if not owner_of.has(pid):
-				var pd: Dictionary = Defs.provinces[pid]
+				var pd: Dictionary = Defs.provinces[str(rep_of.get(pid, pid))]
 				var key: String = str(pd["subregion"])
 				if pd["adm0"] == "ISL_POOL":
 					key = "Pool"
