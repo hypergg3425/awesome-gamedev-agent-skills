@@ -27,14 +27,7 @@ static func country(s: Dictionary, cid: String) -> Dictionary:
 	if c.is_empty():
 		return m
 	var gov: Dictionary = Defs.governments.get(c.get("gov", ""), {})
-	_add(m, gov.get("mods", {}))
-	for tid in c.get("researched", {}):
-		var t: Dictionary = Defs.techs.get(tid, {})
-		_add(m, t.get("effects", {}))
-	for rid in c.get("reforms", []):
-		var r: Dictionary = Defs.reforms.get(rid, {})
-		_add(m, r.get("advantages", {}))
-		_add(m, r.get("disadvantages", {}))
+	m = _static_part(s, cid, c, gov).duplicate()
 	_add(m, c.get("mods", {}))
 	_add(m, DoctrineSystem.mods_of(s, c))
 	for tm in c.get("temp_mods", []):
@@ -69,17 +62,41 @@ static func country(s: Dictionary, cid: String) -> Dictionary:
 	cache[cid] = m
 	return m
 
+## Government + technology + reform sums of a country, in the order Mods.country accumulates them. Researched techs only ever grow, so the
+## entry is validated by government, tech count and reform list (a state's `_c` dies with the state, so ids cannot clash across games).
+static func _static_part(s: Dictionary, cid: String, c: Dictionary, gov: Dictionary) -> Dictionary:
+	var cache: Dictionary = s["_c"].get("mods_static", {})
+	var researched: Dictionary = c.get("researched", {})
+	var reforms: Array = c.get("reforms", [])
+	var sig: Array = [c.get("gov", ""), researched.size(), reforms.hash()]
+	var hit: Variant = cache.get(cid)
+	if hit != null and hit["sig"] == sig:
+		return hit["m"]
+	var m := {}
+	_add(m, gov.get("mods", {}))
+	for tid in researched:
+		var t: Dictionary = Defs.techs.get(tid, {})
+		_add(m, t.get("effects", {}))
+	for rid in reforms:
+		var r: Dictionary = Defs.reforms.get(rid, {})
+		_add(m, r.get("advantages", {}))
+		_add(m, r.get("disadvantages", {}))
+	cache[cid] = {"sig": sig, "m": m}
+	s["_c"]["mods_static"] = cache
+	return m
+
 static func _add_national_buildings(s: Dictionary, cid: String, m: Dictionary) -> void:
 	var sums := {}
 	for pid in GS.owned(s, cid):
 		var p: Dictionary = s["provinces"][pid]
 		if p["controller"] != cid:
 			continue
-		for bid in p["buildings"]:
-			var eff: Dictionary = Defs.buildings.get(bid, {}).get("effects", {})
-			for k in NATIONAL:
-				if eff.has(k):
-					sums[k] = float(sums.get(k, 0.0)) + float(eff[k]) * float(p["buildings"][bid])
+		var nat: Dictionary = _entry(s, pid, p)
+		var keys: PackedStringArray = nat["nk"]
+		var vals: PackedFloat64Array = nat["nv"]
+		for i in keys.size():
+			var k := keys[i]
+			sums[k] = float(sums.get(k, 0.0)) + vals[i]
 	for k in sums:
 		var cap: float = NATIONAL[k]
 		var v: float = float(sums[k])
@@ -104,23 +121,33 @@ static func invalidate(s: Dictionary) -> void:
 ## Cached per province and re-validated on every call against the building set and development it was computed from, so direct
 ## edits to a province (editor, tests, events) can never leave a stale entry. Callers must treat the result as read-only.
 static func province(s: Dictionary, pid: String) -> Dictionary:
-	var p: Dictionary = s["provinces"][pid]
+	return _entry(s, pid, s["provinces"][pid])["m"]
+
+## Cache entry of a province: its local modifier sum "m" and the national-building contributions ("nk"/"nv", in building order) it feeds into Mods.country.
+static func _entry(s: Dictionary, pid: String, p: Dictionary) -> Dictionary:
 	var cache: Dictionary = s["_c"].get("pmods", {})
 	var buildings: Dictionary = p.get("buildings", {})
 	var dev := float(p.get("dev", 1.0))
 	var hit: Variant = cache.get(pid)
 	if hit != null and float(hit["dev"]) == dev and (hit["b"] as Dictionary) == buildings:
-		return hit["m"]
+		return hit
 	var m := {}
+	var nk := PackedStringArray()
+	var nv := PackedFloat64Array()
 	for bid in buildings:
 		var lv := int(buildings[bid])
-		var b: Dictionary = Defs.buildings.get(bid, {})
-		_add(m, b.get("effects", {}), float(lv))
+		var eff: Dictionary = Defs.buildings.get(bid, {}).get("effects", {})
+		_add(m, eff, float(lv))
+		for k in NATIONAL:
+			if eff.has(k):
+				nk.append(k)
+				nv.append(float(eff[k]) * float(buildings[bid]))
 	# dev gives a small base
 	m["infra"] = float(m.get("infra", 0.0)) + dev * 0.15
-	cache[pid] = {"b": buildings.duplicate(), "dev": dev, "m": m}
+	var e := {"b": buildings.duplicate(), "dev": dev, "m": m, "nk": nk, "nv": nv}
+	cache[pid] = e
 	s["_c"]["pmods"] = cache
-	return m
+	return e
 
 static func building_slots(p: Dictionary) -> int:
 	return 2 + int(floor(float(p.get("dev", 1.0))))

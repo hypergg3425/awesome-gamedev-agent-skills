@@ -55,7 +55,7 @@ static func rebuild_caches(s: Dictionary) -> void:
 	var old: Dictionary = s["_c"] if s.has("_c") else {}
 	s["_c"] = {"owned": owned, "controlled": ctrl, "armies_at": armies_at, "mods": {}, "mods_turn": -1}
 	# caches that only depend on data which never changes during a game session survive a rebuild
-	for keep in ["rng", "rel_keys", "rel_pairs", "pmods"]:
+	for keep in ["rng", "rel_keys", "rel_pairs", "pmods", "mods_static"]:
 		if old.has(keep):
 			s["_c"][keep] = old[keep]
 
