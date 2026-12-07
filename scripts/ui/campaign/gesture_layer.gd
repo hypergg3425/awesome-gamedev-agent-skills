@@ -13,7 +13,6 @@ signal gesture_started()
 
 const LONG_PRESS_SEC := 0.5
 const FEEDBACK_DELAY := 0.14
-const TAP_SLOP := 12.0
 const MARKER_RADIUS := 26.0
 
 var mapview: MapView
@@ -22,6 +21,8 @@ var touches: Dictionary = {}        # finger index -> screen position
 var press_pos := Vector2.ZERO
 var press_t := 0.0
 var moved := false
+var _tap := TapRecognizer.new()
+var _foreign: Dictionary = {}      # finger index -> true: landed while another finger was held on UI, never a map gesture
 var long_fired := false
 var pinching := false
 var pinch_dist := 0.0
@@ -71,8 +72,13 @@ func _to_map(p: Vector2) -> Vector2:
 
 func _touch(st: InputEventScreenTouch) -> void:
 	if st.pressed:
+		# TapGuard has already counted this finger: any further finger down that this layer does not own is held on UI
+		if TapGuard.fingers_down() > touches.size() + _foreign.size() + 1 and touches.is_empty():
+			_foreign[st.index] = true
+			return
 		touches[st.index] = st.position
 		if touches.size() == 1:
+			_tap.begin(st.position)
 			press_pos = st.position
 			press_t = Time.get_ticks_msec() / 1000.0
 			moved = false
@@ -86,13 +92,16 @@ func _touch(st: InputEventScreenTouch) -> void:
 		elif touches.size() == 2:
 			pinching = true
 			moved = true
+			_tap.cancel()
 			var ks := touches.keys()
 			pinch_dist = (touches[ks[0]] as Vector2).distance_to(touches[ks[1]])
 		set_process(true)
 	else:
+		if _foreign.erase(st.index) or not touches.has(st.index):
+			return
 		var was_single := touches.size() == 1 and not pinching
 		touches.erase(st.index)
-		if was_single and not moved and not long_fired:
+		if was_single and _tap.finish(st.position, LONG_PRESS_SEC) and not moved and not long_fired:
 			var pid := mapview.province_id_at_screen(_to_map(st.position))
 			if pid == "":
 				empty_tapped.emit()
@@ -111,6 +120,8 @@ func _touch(st: InputEventScreenTouch) -> void:
 func _drag(sd: InputEventScreenDrag) -> void:
 	if not touches.has(sd.index):
 		return
+	if touches.size() == 1 and _tap.move(sd.position) and not moved:
+		moved = true
 	touches[sd.index] = sd.position
 	if touches.size() >= 2:
 		var ks := touches.keys()
@@ -123,11 +134,10 @@ func _drag(sd: InputEventScreenDrag) -> void:
 		mapview.center -= sd.relative * 0.5 / mapview.zoom
 		mapview._apply_camera()
 		return
-	if not moved and sd.position.distance_to(press_pos) > TAP_SLOP:
-		moved = true
-		_ring_alpha = 0.0
-		queue_redraw()
 	if moved:
+		if _ring_alpha != 0.0:
+			_ring_alpha = 0.0
+			queue_redraw()
 		mapview.center -= sd.relative / mapview.zoom
 		_vel = _vel.lerp(sd.relative / mapview.zoom, 0.5)
 		mapview._apply_camera()

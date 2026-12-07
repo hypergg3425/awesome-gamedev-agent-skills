@@ -26,6 +26,7 @@ static func install(window: Window) -> void:
 	if _installed:
 		return
 	_installed = true
+	TapGuard.install(window.get_tree())
 	window.size_changed.connect(func() -> void: apply(window))
 	apply(window)
 
@@ -84,6 +85,13 @@ static func touch_min(window: Window = null) -> float:
 	# on very short windows (landscape phones, ~360 virtual px) a 72 px button would leave no room for the map: cap by height
 	var cap := clampf(virtual_size(window).y * 0.14, 44.0, 72.0)
 	return clampf(MIN_TOUCH_DP * (dpi() / 160.0) / target_scale(win), 44.0, cap)
+
+## Virtual pixels covered by `dp` density-independent pixels on the main window (movement slops, touch tolerances).
+static func dp_px(dp: float) -> float:
+	var loop := Engine.get_main_loop()
+	var win: Window = (loop as SceneTree).root if loop is SceneTree else null
+	var scale := target_scale(Vector2(win.size)) if win != null and win.size.x > 1 else 1.0
+	return dp * (dpi() / 160.0) / maxf(scale, 0.01)
 
 ## Usable width of a side panel (province panel, sheets) for a given available width.
 static func panel_width(avail_w: float, want: float, min_w: float = 320.0) -> float:

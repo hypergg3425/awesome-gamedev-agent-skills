@@ -8,7 +8,6 @@ extends Control
 signal picked(id: String)
 
 const FLAG_SIZE := Vector2(48.0, 32.0)
-const DEADZONE := 10.0
 
 var selected := ""
 var row_h := 60.0
@@ -19,6 +18,7 @@ var _vel := 0.0
 var _press_y := 0.0
 var _press_scroll := 0.0
 var _pressing := false
+var _tap := TapRecognizer.new()
 var _dragging := false
 var _last_y := 0.0
 var _filter := ""
@@ -134,18 +134,19 @@ func _gui_input(event: InputEvent) -> void:
 			if mb.pressed:
 				_pressing = true
 				_dragging = false
+				_tap.begin(mb.global_position)
 				_vel = 0.0
 				_press_y = mb.position.y
 				_last_y = mb.position.y
 				_press_scroll = _scroll
 			else:
-				if _pressing and not _dragging:
-					_tap(mb.position.y)
+				if _pressing and not _dragging and _tap.finish(mb.global_position):
+					_pick_at(mb.position.y)
 				_pressing = false
 				_dragging = false
 	elif event is InputEventMouseMotion and _pressing:
 		var mm := event as InputEventMouseMotion
-		if not _dragging and absf(mm.position.y - _press_y) > DEADZONE:
+		if not _dragging and _tap.move(mm.global_position):
 			_dragging = true
 		if _dragging:
 			_scroll = _press_scroll - (mm.position.y - _press_y)
@@ -159,7 +160,7 @@ func _scroll_by(d: float) -> void:
 	_clamp_scroll()
 	queue_redraw()
 
-func _tap(y: float) -> void:
+func _pick_at(y: float) -> void:
 	var i := row_at(y)
 	if i < 0 or str(_rows[i]["kind"]) != "row":
 		return

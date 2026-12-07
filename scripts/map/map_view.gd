@@ -8,7 +8,6 @@ signal province_long_pressed(pid: String)
 signal empty_tapped()
 signal view_changed()
 
-const TAP_MOVE_PX := 14.0
 const LONG_PRESS_MS := 550
 const GRID := 40.0
 const COAST_CHUNK := 600.0
@@ -552,7 +551,7 @@ func _gui_input(event: InputEvent) -> void:
 		var sd := event as InputEventScreenDrag
 		touches[sd.index] = sd.position
 		if touches.size() == 1:
-			if not press_moved and sd.position.distance_to(press_start) > TAP_MOVE_PX:
+			if not press_moved and sd.position.distance_to(press_start) > TapRecognizer.slop_px():
 				press_moved = true
 			if press_moved:
 				center -= sd.relative / zoom

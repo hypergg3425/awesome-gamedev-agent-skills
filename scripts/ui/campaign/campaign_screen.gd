@@ -154,6 +154,7 @@ func _tb() -> float:
 
 func _toggle_modes() -> void:
 	mode_strip.visible = not mode_strip.visible
+	_sync_chrome_visibility()
 	if mode_strip.visible:
 		Anim.pop_in(mode_strip)
 
@@ -196,6 +197,7 @@ func set_map_mode(m: String) -> void:
 	cmap.mode = m
 	fx.mode_flash()
 	mode_strip.visible = false
+	_sync_chrome_visibility()
 	UI.clear(mode_row)
 	_fill_mode_strip()
 	cmap.refresh()
@@ -289,7 +291,7 @@ func _sync_chrome_visibility() -> void:
 	var compact: bool = layout["compact"]
 	toolbar.visible = not (compact and sheet_open)
 	end_btn.visible = not (compact and sheet_open)
-	legend.visible = not sheet_open
+	legend.visible = not sheet_open and not mode_strip.visible   # the legend can be taller than its slot: it must not cover the mode buttons
 	if sheet_open and compact:
 		mode_strip.visible = false
 	province_panel.suppressed = sheet_open and bool(layout["sheet_hides_province"])
