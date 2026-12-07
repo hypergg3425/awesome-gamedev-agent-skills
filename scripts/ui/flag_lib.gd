@@ -52,6 +52,14 @@ static func kind_of(flag: Dictionary) -> String:
 			return str((e as Dictionary).get("kind", "generic"))
 	return str(flag.get("kind", "generic"))
 
+## Provenance: documented | heraldic | conventional | generated (see docs/FLAGS.md). Unknown flags count as generated.
+static func status_of(flag: Dictionary) -> String:
+	if flag.has("ref"):
+		var e: Variant = library().get(str(flag["ref"]), null)
+		if e is Dictionary:
+			return str((e as Dictionary).get("status", "generated"))
+	return "generated"
+
 const TEMPLATES: Array = ["plain", "pale", "fess", "cross", "saltire", "bend", "chevron", "bordure"]
 const EDITOR_CHARGES: Array = ["none", "star5", "crescent", "lion", "eagle", "fleur", "castle", "crown", "sun16", "ship", "cross", "dragon", "keys", "rose"]
 

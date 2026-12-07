@@ -99,7 +99,8 @@
     "verified": true,
     "verified_on": "2026-12-05"
    },
-   "flag_kind": "historical"
+   "flag_kind": "historical",
+   "flag_status": "documented"
   },
   "FRA": {
    "name": {
@@ -155,7 +156,8 @@
    "ai": "defensive",
    "stability": 55,
    "approximate": true,
-   "flag_kind": "historical"
+   "flag_kind": "historical",
+   "flag_status": "documented"
   },
   "RUS": {
    "name": {
@@ -218,7 +220,8 @@
     "verified": true,
     "verified_on": "2026-12-05"
    },
-   "flag_kind": "historical"
+   "flag_kind": "historical",
+   "flag_status": "documented"
   },
   "ITA": {
    "name": {
@@ -266,7 +269,8 @@
     "verified": true,
     "verified_on": "2026-12-05"
    },
-   "flag_kind": "historical"
+   "flag_kind": "historical",
+   "flag_status": "documented"
   },
   "OTT": {
    "name": {
@@ -315,7 +319,8 @@
     "dip": 5,
     "mil": 5
    },
-   "flag_kind": "historical"
+   "flag_kind": "historical",
+   "flag_status": "conventional"
   },
   "QAJ": {
    "name": {
@@ -351,7 +356,8 @@
    "ai": "isolationist",
    "stability": 55,
    "approximate": true,
-   "flag_kind": "historical"
+   "flag_kind": "historical",
+   "flag_status": "documented"
   },
   "AFG": {
    "name": {
@@ -387,7 +393,8 @@
    "ai": "isolationist",
    "stability": 55,
    "approximate": true,
-   "flag_kind": "heraldic_approx"
+   "flag_kind": "heraldic_approx",
+   "flag_status": "conventional"
   },
   "NPL": {
    "name": {
@@ -423,7 +430,8 @@
    "ai": "isolationist",
    "stability": 55,
    "approximate": true,
-   "flag_kind": "historical"
+   "flag_kind": "historical",
+   "flag_status": "documented"
   },
   "BTN": {
    "name": {
@@ -459,7 +467,8 @@
    "ai": "isolationist",
    "stability": 55,
    "approximate": true,
-   "flag_kind": "historical"
+   "flag_kind": "historical",
+   "flag_status": "documented"
   },
   "MNG": {
    "name": {
@@ -494,7 +503,8 @@
    "ai": "isolationist",
    "stability": 55,
    "approximate": true,
-   "flag_kind": "historical"
+   "flag_kind": "historical",
+   "flag_status": "documented"
   },
   "CHN": {
    "name": {
@@ -530,7 +540,8 @@
    "ai": "defensive",
    "stability": 55,
    "approximate": true,
-   "flag_kind": "historical"
+   "flag_kind": "historical",
+   "flag_status": "documented"
   },
   "JPN": {
    "name": {
@@ -578,7 +589,8 @@
     "verified": true,
     "verified_on": "2026-12-05"
    },
-   "flag_kind": "historical"
+   "flag_kind": "historical",
+   "flag_status": "documented"
   },
   "SIA": {
    "name": {
@@ -614,7 +626,8 @@
    "ai": "defensive",
    "stability": 55,
    "approximate": true,
-   "flag_kind": "historical"
+   "flag_kind": "historical",
+   "flag_status": "documented"
   },
   "IND": {
    "name": {
@@ -653,7 +666,8 @@
    "ai": "defensive",
    "stability": 55,
    "approximate": true,
-   "flag_kind": "historical"
+   "flag_kind": "historical",
+   "flag_status": "documented"
   },
   "CAN": {
    "name": {
@@ -689,7 +703,8 @@
    "ai": "defensive",
    "stability": 55,
    "approximate": true,
-   "flag_kind": "historical"
+   "flag_kind": "historical",
+   "flag_status": "documented"
   },
   "ESP": {
    "name": {
@@ -734,7 +749,8 @@
     "dip": 4,
     "mil": 6
    },
-   "flag_kind": "historical"
+   "flag_kind": "historical",
+   "flag_status": "documented"
   },
   "POR": {
    "name": {
@@ -774,7 +790,8 @@
    "ai": "defensive",
    "stability": 55,
    "approximate": true,
-   "flag_kind": "historical"
+   "flag_kind": "historical",
+   "flag_status": "documented"
   },
   "BEL": {
    "name": {
@@ -820,7 +837,8 @@
     "verified": true,
     "verified_on": "2026-12-05"
    },
-   "flag_kind": "historical"
+   "flag_kind": "historical",
+   "flag_status": "documented"
   },
   "NLD": {
    "name": {
@@ -858,7 +876,8 @@
    "ai": "isolationist",
    "stability": 55,
    "approximate": true,
-   "flag_kind": "historical"
+   "flag_kind": "historical",
+   "flag_status": "documented"
   },
   "CHE": {
    "name": {
@@ -891,7 +910,8 @@
    "ai": "isolationist",
    "stability": 55,
    "approximate": true,
-   "flag_kind": "historical"
+   "flag_kind": "historical",
+   "flag_status": "documented"
   },
   "DNK": {
    "name": {
@@ -938,7 +958,8 @@
     "verified": true,
     "verified_on": "2026-12-05"
    },
-   "flag_kind": "historical"
+   "flag_kind": "historical",
+   "flag_status": "documented"
   },
   "NOR": {
    "name": {
@@ -983,7 +1004,8 @@
     "verified": true,
     "verified_on": "2026-12-05"
    },
-   "flag_kind": "historical"
+   "flag_kind": "historical",
+   "flag_status": "documented"
   },
   "SWE": {
    "name": {
@@ -1028,7 +1050,8 @@
     "verified": true,
     "verified_on": "2026-12-05"
    },
-   "flag_kind": "historical"
+   "flag_kind": "historical",
+   "flag_status": "documented"
   },
   "GRE": {
    "name": {
@@ -1074,7 +1097,8 @@
     "verified": true,
     "verified_on": "2026-12-05"
    },
-   "flag_kind": "historical"
+   "flag_kind": "historical",
+   "flag_status": "documented"
   },
   "MNE": {
    "name": {
@@ -1119,7 +1143,8 @@
     "verified": true,
     "verified_on": "2026-12-05"
    },
-   "flag_kind": "historical"
+   "flag_kind": "historical",
+   "flag_status": "documented"
   },
   "ROU": {
    "name": {
@@ -1165,7 +1190,8 @@
     "verified": true,
     "verified_on": "2026-12-05"
    },
-   "flag_kind": "historical"
+   "flag_kind": "historical",
+   "flag_status": "documented"
   },
   "USA": {
    "name": {
@@ -1203,7 +1229,8 @@
    "ai": "isolationist",
    "stability": 55,
    "approximate": true,
-   "flag_kind": "historical"
+   "flag_kind": "historical",
+   "flag_status": "documented"
   },
   "MEX": {
    "name": {
@@ -1240,7 +1267,8 @@
    "ai": "defensive",
    "stability": 55,
    "approximate": true,
-   "flag_kind": "historical"
+   "flag_kind": "historical",
+   "flag_status": "documented"
   },
   "GTM": {
    "name": {
@@ -1275,7 +1303,8 @@
    "ai": "isolationist",
    "stability": 55,
    "approximate": true,
-   "flag_kind": "historical"
+   "flag_kind": "historical",
+   "flag_status": "documented"
   },
   "HND": {
    "name": {
@@ -1310,7 +1339,8 @@
    "ai": "isolationist",
    "stability": 55,
    "approximate": true,
-   "flag_kind": "historical"
+   "flag_kind": "historical",
+   "flag_status": "documented"
   },
   "SLV": {
    "name": {
@@ -1343,7 +1373,8 @@
    "ai": "isolationist",
    "stability": 55,
    "approximate": true,
-   "flag_kind": "historical"
+   "flag_kind": "historical",
+   "flag_status": "documented"
   },
   "NIC": {
    "name": {
@@ -1378,7 +1409,8 @@
    "ai": "isolationist",
    "stability": 55,
    "approximate": true,
-   "flag_kind": "historical"
+   "flag_kind": "historical",
+   "flag_status": "documented"
   },
   "CRI": {
    "name": {
@@ -1413,7 +1445,8 @@
    "ai": "isolationist",
    "stability": 55,
    "approximate": true,
-   "flag_kind": "historical"
+   "flag_kind": "historical",
+   "flag_status": "documented"
   },
   "PAN": {
    "name": {
@@ -1448,7 +1481,8 @@
    "ai": "isolationist",
    "stability": 55,
    "approximate": true,
-   "flag_kind": "historical"
+   "flag_kind": "historical",
+   "flag_status": "documented"
   },
   "CUB": {
    "name": {
@@ -1483,7 +1517,8 @@
    "ai": "isolationist",
    "stability": 55,
    "approximate": true,
-   "flag_kind": "historical"
+   "flag_kind": "historical",
+   "flag_status": "documented"
   },
   "HTI": {
    "name": {
@@ -1518,7 +1553,8 @@
    "ai": "isolationist",
    "stability": 55,
    "approximate": true,
-   "flag_kind": "historical"
+   "flag_kind": "historical",
+   "flag_status": "documented"
   },
   "DOM": {
    "name": {
@@ -1553,7 +1589,8 @@
    "ai": "isolationist",
    "stability": 55,
    "approximate": true,
-   "flag_kind": "historical"
+   "flag_kind": "historical",
+   "flag_status": "documented"
   },
   "COL": {
    "name": {
@@ -1588,7 +1625,8 @@
    "ai": "isolationist",
    "stability": 55,
    "approximate": true,
-   "flag_kind": "historical"
+   "flag_kind": "historical",
+   "flag_status": "documented"
   },
   "VEN": {
    "name": {
@@ -1623,7 +1661,8 @@
    "ai": "isolationist",
    "stability": 55,
    "approximate": true,
-   "flag_kind": "historical"
+   "flag_kind": "historical",
+   "flag_status": "documented"
   },
   "ECU": {
    "name": {
@@ -1658,7 +1697,8 @@
    "ai": "isolationist",
    "stability": 55,
    "approximate": true,
-   "flag_kind": "historical"
+   "flag_kind": "historical",
+   "flag_status": "documented"
   },
   "PER": {
    "name": {
@@ -1693,7 +1733,8 @@
    "ai": "defensive",
    "stability": 55,
    "approximate": true,
-   "flag_kind": "historical"
+   "flag_kind": "historical",
+   "flag_status": "documented"
   },
   "BRA": {
    "name": {
@@ -1728,7 +1769,8 @@
    "ai": "defensive",
    "stability": 55,
    "approximate": true,
-   "flag_kind": "historical"
+   "flag_kind": "historical",
+   "flag_status": "documented"
   },
   "BOL": {
    "name": {
@@ -1763,7 +1805,8 @@
    "ai": "isolationist",
    "stability": 55,
    "approximate": true,
-   "flag_kind": "historical"
+   "flag_kind": "historical",
+   "flag_status": "documented"
   },
   "PRY": {
    "name": {
@@ -1798,7 +1841,8 @@
    "ai": "isolationist",
    "stability": 55,
    "approximate": true,
-   "flag_kind": "historical"
+   "flag_kind": "historical",
+   "flag_status": "documented"
   },
   "URY": {
    "name": {
@@ -1833,7 +1877,8 @@
    "ai": "isolationist",
    "stability": 55,
    "approximate": true,
-   "flag_kind": "historical"
+   "flag_kind": "historical",
+   "flag_status": "documented"
   },
   "ARG": {
    "name": {
@@ -1868,7 +1913,8 @@
    "ai": "defensive",
    "stability": 55,
    "approximate": true,
-   "flag_kind": "historical"
+   "flag_kind": "historical",
+   "flag_status": "documented"
   },
   "CHL": {
    "name": {
@@ -1903,7 +1949,8 @@
    "ai": "defensive",
    "stability": 55,
    "approximate": true,
-   "flag_kind": "historical"
+   "flag_kind": "historical",
+   "flag_status": "documented"
   },
   "ETH": {
    "name": {
@@ -1939,7 +1986,8 @@
    "ai": "defensive",
    "stability": 55,
    "approximate": true,
-   "flag_kind": "historical"
+   "flag_kind": "historical",
+   "flag_status": "documented"
   },
   "LBR": {
    "name": {
@@ -1974,7 +2022,8 @@
    "ai": "isolationist",
    "stability": 55,
    "approximate": true,
-   "flag_kind": "historical"
+   "flag_kind": "historical",
+   "flag_status": "documented"
   },
   "GER": {
    "name": {
@@ -2034,7 +2083,8 @@
     "verified": true,
     "verified_on": "2026-12-05"
    },
-   "flag_kind": "historical"
+   "flag_kind": "historical",
+   "flag_status": "documented"
   },
   "AUH": {
    "name": {
@@ -2088,7 +2138,8 @@
     "verified": true,
     "verified_on": "2026-12-05"
    },
-   "flag_kind": "historical"
+   "flag_kind": "historical",
+   "flag_status": "documented"
   },
   "FIN": {
    "name": {
@@ -2123,7 +2174,8 @@
    "ai": "isolationist",
    "stability": 55,
    "approximate": true,
-   "flag_kind": "heraldic_approx"
+   "flag_kind": "heraldic_approx",
+   "flag_status": "heraldic"
   },
   "SNS": {
    "name": {
@@ -2158,7 +2210,8 @@
    "ai": "defensive",
    "stability": 55,
    "approximate": true,
-   "flag_kind": "heraldic_approx"
+   "flag_kind": "heraldic_approx",
+   "flag_status": "conventional"
   },
   "HEJ": {
    "name": {
@@ -2194,7 +2247,8 @@
    "ai": "defensive",
    "stability": 55,
    "approximate": true,
-   "flag_kind": "heraldic_approx"
+   "flag_kind": "heraldic_approx",
+   "flag_status": "conventional"
   },
   "NEJ": {
    "name": {
@@ -2231,7 +2285,8 @@
    "ai": "expansionist",
    "stability": 55,
    "approximate": true,
-   "flag_kind": "heraldic_approx"
+   "flag_kind": "heraldic_approx",
+   "flag_status": "conventional"
   },
   "YEM": {
    "name": {
@@ -2266,7 +2321,8 @@
    "ai": "isolationist",
    "stability": 55,
    "approximate": true,
-   "flag_kind": "heraldic_approx"
+   "flag_kind": "heraldic_approx",
+   "flag_status": "conventional"
   },
   "OMN": {
    "name": {
@@ -2302,7 +2358,8 @@
    "ai": "isolationist",
    "stability": 55,
    "approximate": true,
-   "flag_kind": "heraldic_approx"
+   "flag_kind": "heraldic_approx",
+   "flag_status": "conventional"
   },
   "EGY": {
    "name": {
@@ -2338,7 +2395,8 @@
    "ai": "defensive",
    "stability": 55,
    "approximate": true,
-   "flag_kind": "historical"
+   "flag_kind": "historical",
+   "flag_status": "documented"
   },
   "TIB": {
    "name": {
@@ -2373,7 +2431,8 @@
    "ai": "isolationist",
    "stability": 55,
    "approximate": true,
-   "flag_kind": "heraldic_approx"
+   "flag_kind": "heraldic_approx",
+   "flag_status": "conventional"
   },
   "SRW": {
    "name": {
@@ -2407,7 +2466,8 @@
    "ai": "isolationist",
    "stability": 55,
    "approximate": true,
-   "flag_kind": "historical"
+   "flag_kind": "historical",
+   "flag_status": "documented"
   },
   "NFL": {
    "name": {
@@ -2442,7 +2502,8 @@
    "ai": "isolationist",
    "stability": 55,
    "approximate": true,
-   "flag_kind": "historical"
+   "flag_kind": "historical",
+   "flag_status": "documented"
   },
   "AUS": {
    "name": {
@@ -2478,7 +2539,8 @@
    "ai": "defensive",
    "stability": 55,
    "approximate": true,
-   "flag_kind": "historical"
+   "flag_kind": "historical",
+   "flag_status": "documented"
   },
   "NZL": {
    "name": {
@@ -2513,7 +2575,8 @@
    "ai": "defensive",
    "stability": 55,
    "approximate": true,
-   "flag_kind": "historical"
+   "flag_kind": "historical",
+   "flag_status": "documented"
   },
   "ZAF": {
    "name": {
@@ -2548,7 +2611,8 @@
    "ai": "defensive",
    "stability": 55,
    "approximate": true,
-   "flag_kind": "historical"
+   "flag_kind": "historical",
+   "flag_status": "documented"
   },
   "MAR": {
    "name": {
@@ -2584,7 +2648,8 @@
    "ai": "isolationist",
    "stability": 55,
    "approximate": true,
-   "flag_kind": "heraldic_approx"
+   "flag_kind": "heraldic_approx",
+   "flag_status": "conventional"
   },
   "TUN": {
    "name": {
@@ -2618,7 +2683,8 @@
    "ai": "isolationist",
    "stability": 55,
    "approximate": true,
-   "flag_kind": "heraldic_approx"
+   "flag_kind": "heraldic_approx",
+   "flag_status": "conventional"
   },
   "LUX": {
    "name": {
@@ -2654,7 +2720,8 @@
    "ai": "isolationist",
    "stability": 55,
    "approximate": true,
-   "flag_kind": "historical"
+   "flag_kind": "historical",
+   "flag_status": "documented"
   },
   "SRB": {
    "name": {
@@ -2701,7 +2768,8 @@
     "verified": true,
     "verified_on": "2026-12-05"
    },
-   "flag_kind": "historical"
+   "flag_kind": "historical",
+   "flag_status": "documented"
   },
   "ALB": {
    "name": {
@@ -2737,7 +2805,8 @@
    "ai": "isolationist",
    "stability": 55,
    "approximate": true,
-   "flag_kind": "historical"
+   "flag_kind": "historical",
+   "flag_status": "conventional"
   },
   "BUL": {
    "name": {
@@ -2783,7 +2852,8 @@
     "verified": true,
     "verified_on": "2026-12-05"
    },
-   "flag_kind": "historical"
+   "flag_kind": "historical",
+   "flag_status": "documented"
   },
   "CON": {
    "name": {
@@ -2819,7 +2889,8 @@
    "ai": "aggressive",
    "stability": 55,
    "approximate": true,
-   "flag_kind": "historical"
+   "flag_kind": "historical",
+   "flag_status": "documented"
   }
  },
  "religion_overrides": {
