@@ -289,6 +289,9 @@ static func build(def_in: Dictionary, player: String, difficulty: String = "norm
 			continue
 		_make_armies(s, cid, cdefs.get(cid, {}))
 	GS.rebuild_caches(s)
+	for cid in s["countries"]:
+		if cid != "REB" and bool(s["countries"][cid]["alive"]):
+			StartEconomy.afford(s, cid)
 	# AI init + player flag
 	for cid in s["countries"]:
 		if cid == "REB":
@@ -338,8 +341,14 @@ static func _scenario_names(raw: Variant) -> Dictionary:
 
 static func _default_classes(pd: Dictionary, dev: float) -> Dictionary:
 	var urban := clampf(0.04 + 0.025 * dev, 0.03, 0.5)
-	return {"nobility": 0.02, "merchants": 0.01 + urban * 0.15, "peasants": 0.80 - urban * 0.5, "clergy": 0.015 + 0.004 * dev,
+	var raw := {"nobility": 0.02, "merchants": 0.01 + urban * 0.15, "peasants": 0.80 - urban * 0.5, "clergy": 0.015 + 0.004 * dev,
 		"artisans": 0.02 + urban * 0.35, "military": 0.01}
+	var total := 0.0
+	for k in raw:
+		total += float(raw[k])
+	for k in raw:
+		raw[k] = float(raw[k]) / total
+	return raw
 
 static func _make_country(s: Dictionary, cid: String, cd: Dictionary) -> Dictionary:
 	var gov: String = str(cd.get("gov", "feudal_kingdom"))

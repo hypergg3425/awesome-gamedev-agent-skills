@@ -257,7 +257,7 @@ static func apply_option(s: Dictionary, entry: Dictionary, option_id: String) ->
 				if pend[i]["uid"] == entry["uid"]:
 					pend.remove_at(i)
 					break
-			Mods.invalidate(s)
+			Mods.invalidate_countries(s, [entry["cid"], entry.get("other", "")])
 			return true
 	return false
 

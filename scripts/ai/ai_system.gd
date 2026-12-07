@@ -96,6 +96,9 @@ static func run(s: Dictionary, cid: String) -> void:
 	if (int(s["turn"]) + hash(cid)) % 3 != 0 and GS.owned(s, cid).size() <= 2 and GS.wars_of(s, cid).is_empty():
 		return
 	_economy(s, cid, ai, P, W, rng)
+	# a country at peace plans its research, forces and diplomacy every second turn (staggered by tag); wars are handled every turn
+	if (int(s["turn"]) + hash(cid)) % 2 == 1 and GS.wars_of(s, cid).is_empty():
+		return
 	_research(s, cid, ai, W, rng)
 	_military(s, cid, ai, P, W, rng)
 	_diplomacy(s, cid, ai, P, W, rng)
@@ -241,9 +244,12 @@ static func _build_one(s: Dictionary, cid: String, ai: Dictionary, P: Dictionary
 		considered += 1
 		if considered > int(7.0 * float(P["construct"])):
 			break
-		var pd: Dictionary = Defs.provinces[pid]
+		var slots_full := Mods.used_slots(p) >= Mods.building_slots(p)
 		for bid in Defs.buildings:
-			var bd: Dictionary = Defs.buildings[bid]
+			# can_build would reject these two anyway (no free slot for a new building / already at the top level): skip the full check
+			var have := ConstructionSystem.level_of(p, bid)
+			if (have == 0 and slots_full) or have >= int(Defs.buildings[bid]["max_level"]):
+				continue
 			var chk := ConstructionSystem.can_build(s, cid, pid, bid)
 			if not chk["ok"]:
 				continue
@@ -340,15 +346,9 @@ static func _research(s: Dictionary, cid: String, ai: Dictionary, W: Dictionary,
 		c["research"]["alloc"][b] = 1.6 if b in pref else 0.8
 
 ## --- military ----------------------------------------------------------------------------------------------------
-static func desired_regiments(s: Dictionary, cid: String, W: Dictionary, P: Dictionary, at_war: bool) -> float:
-	var pop := DiplomacySystem.total_pop(s, cid)
-	var base := pop * 0.0018 * float(W["army"]) * float(P["force"])
-	var rich := float(s["countries"][cid]["gold"]) > maxf(100.0, float(s["countries"][cid].get("budget", {}).get("income", 20.0))) * 6.0
-	if rich:
-		base *= 1.35
-	if at_war:
-		base *= 1.5
-	# threat awareness: neighbours' visible strength
+const THREAT_REFRESH := 3
+
+static func _neighbour_threat(s: Dictionary, cid: String) -> float:
 	var threat := 0.0
 	var seen := {}
 	var near := near_set(s, cid)
@@ -358,6 +358,23 @@ static func desired_regiments(s: Dictionary, cid: String, W: Dictionary, P: Dict
 			if o != cid and o != "" and not seen.has(o) and not s["countries"][o].get("native", false):
 				seen[o] = true
 				threat += visible_strength(s, cid, o, near) * (0.25 if GS.allied(s, cid, o) else (0.55 if GS.opinion(s, cid, o) > 20.0 else 0.8))
+	return threat
+
+static func desired_regiments(s: Dictionary, cid: String, W: Dictionary, P: Dictionary, at_war: bool) -> float:
+	var pop := DiplomacySystem.total_pop(s, cid)
+	var base := pop * 0.0018 * float(W["army"]) * float(P["force"])
+	var rich := float(s["countries"][cid]["gold"]) > maxf(100.0, float(s["countries"][cid].get("budget", {}).get("income", 20.0))) * 6.0
+	if rich:
+		base *= 1.35
+	if at_war:
+		base *= 1.5
+	# threat awareness: neighbours' visible strength (re-estimated every THREAT_REFRESH turns at peace, every turn in a war)
+	var ai: Dictionary = s["ai"][cid]
+	var threat := float(ai.get("threat", 0.0))
+	if at_war or not ai.has("threat_turn") or int(s["turn"]) - int(ai["threat_turn"]) >= THREAT_REFRESH:
+		threat = _neighbour_threat(s, cid)
+		ai["threat"] = threat
+		ai["threat_turn"] = int(s["turn"])
 	base = maxf(base, threat * 0.6)
 	return clampf(base, 3.0, 90.0)
 

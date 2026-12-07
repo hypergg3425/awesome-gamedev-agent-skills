@@ -514,6 +514,7 @@ static func lift_embargo(s: Dictionary, from: String, to: String) -> void:
 static func make_vassal(s: Dictionary, overlord: String, vassal: String, announce: bool = true) -> void:
 	var v: Dictionary = s["countries"][vassal]
 	v["overlord"] = overlord
+	GS.vassals_dirty(s)
 	v["vassal_since"] = s["turn"]
 	var r := GS.rel(s, overlord, vassal)
 	r["alliance"] = false
@@ -527,6 +528,7 @@ static func make_vassal(s: Dictionary, overlord: String, vassal: String, announc
 
 static func release_vassal(s: Dictionary, overlord: String, vassal: String) -> void:
 	s["countries"][vassal]["overlord"] = ""
+	GS.vassals_dirty(s)
 	GS.add_opinion(s, vassal, overlord, 30.0)
 	GS.history(s, overlord, "diplomacy", "HIST_VASSAL_RELEASED", {"other": vassal})
 
@@ -570,12 +572,14 @@ static func _kill_country(s: Dictionary, cid: String, by: String) -> void:
 	if not c["alive"]:
 		return
 	c["alive"] = false
+	GS.vassals_dirty(s)
 	c["destroyed_turn"] = s["turn"]
 	c["destroyed_by"] = by
 	for aid in GS.armies_of(s, cid).duplicate():
 		MilitarySystem.disband_army(s, aid)
 	for oid in GS.vassals_of(s, cid):
 		s["countries"][oid]["overlord"] = ""
+	GS.vassals_dirty(s)
 	# end wars
 	for wid in GS.wars_of(s, cid):
 		var w: Dictionary = s["wars"][wid]
@@ -1014,28 +1018,33 @@ static func _rel_pair(s: Dictionary, k: String) -> PackedStringArray:
 		pairs[k] = p
 	return p
 
+## Opinions drift toward their targets for one quarter of the relation records each turn (the record's slot is its sorted position),
+## each with DRIFT_PERIOD turns' worth of movement: the same speed on average at a quarter of the cost.
+const DRIFT_PERIOD := 4
+
 static func _drift_opinion(s: Dictionary, r: Dictionary, x: String, y: String) -> void:
 	var op: Dictionary = r["op"]
 	var cur := float(op.get(x, 0.0))
-	cur += clampf((_target_opinion_r(s, x, y, r) - cur) * 0.12, -8.0, 8.0)
+	var k := float(DRIFT_PERIOD)
+	cur += clampf((_target_opinion_r(s, x, y, r) - cur) * (1.0 - pow(0.88, k * 0.5)), -4.0 * k, 4.0 * k)
 	var imp: Dictionary = r["improving"]
 	if int(imp.get(x, 0)) > 0:
-		cur += 5.0
-		imp[x] = int(imp[x]) - 1
+		cur += 2.5 * k
+		imp[x] = maxi(0, int(imp[x]) - DRIFT_PERIOD / 2)
 	if GS.at_war(s, x, y):
-		cur -= 1.5
+		cur -= 0.75 * k
 	op[x] = clampf(cur, Const.OPINION_MIN, Const.OPINION_MAX)
 
 static func process_turn(s: Dictionary) -> void:
 	var alive := GS.alive_countries(s)
 	# opinions drift toward targets only for pairs that already have a relation record or share a border
 	var rels: Dictionary = s["relations"]
-	var half := int(s["turn"]) % 2
+	var slot := int(s["turn"]) % DRIFT_PERIOD
 	var cs: Dictionary = s["countries"]
 	var ki := -1
 	for k in _sorted_rel_keys(s):
 		ki += 1
-		if ki % 2 != half:
+		if ki % DRIFT_PERIOD != slot:
 			continue
 		var r: Dictionary = rels[k]
 		var ab: PackedStringArray = _rel_pair(s, k)
@@ -1046,7 +1055,7 @@ static func process_turn(s: Dictionary) -> void:
 		_drift_opinion(s, r, a, b)
 		_drift_opinion(s, r, b, a)
 		var warring := GS.at_war(s, a, b)
-		r["trust"] = clampf(float(r["trust"]) + (0.5 if r["alliance"] else (-0.2 if warring else 0.0)), 0.0, 100.0)
+		r["trust"] = clampf(float(r["trust"]) + float(DRIFT_PERIOD) * 0.5 * (0.5 if r["alliance"] else (-0.2 if warring else 0.0)), 0.0, 100.0)
 		# allies at war with each other break up
 		if r["alliance"] and warring:
 			r["alliance"] = false

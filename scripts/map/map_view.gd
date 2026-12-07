@@ -19,6 +19,7 @@ var province_mesh: MeshInstance2D
 var land_mesh: MeshInstance2D
 var lake_mesh: MeshInstance2D
 var border_layer: Node2D
+var border_lines: BorderLines
 var water_layer: Node2D
 var feature_layer: Node2D
 var relief_layer: Node2D
@@ -59,11 +60,6 @@ const OVERLAY_MOVING_MSEC := 33
 var _lp_fired := false
 var focus_tween: Tween
 
-# border data prepared by set_border_segments()
-var seg_province: PackedVector2Array = PackedVector2Array()
-var seg_country: PackedVector2Array = PackedVector2Array()
-var seg_coast: PackedVector2Array = PackedVector2Array()
-var seg_front: PackedVector2Array = PackedVector2Array()
 var border_colors := {"province": Color(0.12, 0.1, 0.08, 0.35), "country": Color(0.08, 0.06, 0.05, 0.95),
 	"coast": Color(0.05, 0.1, 0.16, 0.9), "front": Color(0.85, 0.15, 0.1, 0.95)}
 var _last_border_zoom_tier := -99
@@ -97,11 +93,14 @@ func setup(geom: MapGeometry, meta: Dictionary) -> void:
 	relief_layer.view = self
 	relief_layer.visible = false
 	world.add_child(relief_layer)
+	border_lines = BorderLines.new()
+	world.add_child(border_lines)
 	border_layer = Node2D.new()
 	border_layer.set_script(preload("res://scripts/map/border_layer.gd"))
 	border_layer.view = self
 	world.add_child(border_layer)
 	_make_line_materials()
+	border_lines.setup(self, geom)
 	_build_coasts(geom)
 	feature_layer = Node2D.new()
 	feature_layer.set_script(preload("res://scripts/map/feature_layer.gd"))
@@ -208,6 +207,9 @@ func apply_quality() -> void:
 	water_line_mat.set_shader_parameter("inner_alpha", 0.1033)
 	water_line_mat.set_shader_parameter("col", Color(0.38, 0.62, 0.72, 0.045))
 	coast_line_mat.set_shader_parameter("feather", 1.0 if PerfProfile.border_aa() else 0.0)
+	if border_lines:
+		border_lines.apply_quality()
+		border_lines.update_zoom(zoom)
 	if water_layer:
 		water_layer.redraw_chunks()
 
@@ -350,13 +352,9 @@ func push_colors() -> void:
 	_push_colors()
 
 ## --- borders ---------------------------------------------------------------------------------
-func set_border_segments(province: PackedVector2Array, country: PackedVector2Array, coast: PackedVector2Array,
-		front: PackedVector2Array = PackedVector2Array()) -> void:
-	seg_province = province
-	seg_country = country
-	seg_coast = coast
-	seg_front = front
-	border_layer.queue_redraw()
+## classes: BorderLines.CLS_* per border entry (see MapBorders.classify).
+func set_border_classes(classes: PackedByteArray) -> void:
+	border_lines.set_classes(classes)
 
 ## --- camera ----------------------------------------------------------------------------------
 func fit_world() -> void:
@@ -397,6 +395,7 @@ func _apply_camera() -> void:
 			feature_layer.refresh_zoom()
 		water_line_mat.set_shader_parameter("px_to_world", 1.0 / zoom)
 		coast_line_mat.set_shader_parameter("px_to_world", 1.0 / zoom)
+		border_lines.update_zoom(zoom)
 	view_changed.emit()
 
 ## Overlay redraws are coalesced to ~30 Hz while the camera moves (a redraw walks every label and marker); otherwise immediate.
@@ -416,6 +415,7 @@ func _update_zoom_layers() -> void:
 	if border_layer == null:
 		return
 	border_layer.queue_redraw_all()
+	border_lines.update_zoom(zoom)
 	water_layer.redraw_chunks()
 	feature_layer.queue_redraw()
 	feature_layer.refresh_zoom()

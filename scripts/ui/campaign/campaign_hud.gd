@@ -250,7 +250,7 @@ func update_from(s: Dictionary, c: Dictionary, pending_events: int) -> void:
 	_set_gold(g, net)
 	_set_chip("manpower", "%s/%s" % [UI.fmt(float(c["manpower"])), UI.fmt(float(c["manpower_max"]))])
 	var fb := float(b.get("food_balance", 0.0))
-	_set_chip("food", "%s %s" % [UI.fmt(float(c["stock"]["food"])), UI.signed(fb)], UI.GOOD if fb >= 0.0 else UI.BAD)
+	_set_chip("food", UI.food_text(float(c["stock"]["food"]), fb), UI.GOOD if fb >= 0.0 else UI.BAD)
 	var stab := float(c["stability"])
 	_set_chip("stability", "%d" % int(round(stab)), UI.color_for(stab - 40.0))
 	_set_chip("legitimacy", "%d" % int(round(float(c["legitimacy"]))))
@@ -260,7 +260,7 @@ func update_from(s: Dictionary, c: Dictionary, pending_events: int) -> void:
 	refs["d_legitimacy"].text = "%d" % int(round(float(c["legitimacy"])))
 	refs["d_prestige"].text = UI.fmt(float(c["prestige"]))
 	refs["d_manpower"].text = "%s / %s" % [UI.fmt(float(c["manpower"])), UI.fmt(float(c["manpower_max"]))]
-	refs["d_food"].text = "%s (%s)" % [UI.fmt(float(c["stock"]["food"])), UI.signed(fb)]
+	refs["d_food"].text = UI.food_text(float(c["stock"]["food"]), fb, true)
 	var evb: Button = refs["events_btn"]
 	evb.modulate = Color(1, 0.8, 0.3) if pending_events > 0 else Color.WHITE
 	var badge: Label = refs["events_badge"]

@@ -38,6 +38,9 @@ func _ready() -> void:
 	var debt_big := 0
 	var nan_found := 0
 	var tot_income := 0.0
+	var starving := 0
+	var bankrupt := 0
+	var net_neg := 0
 	var armies_n := 0
 	var regs := 0.0
 	for cid in alive:
@@ -50,12 +53,16 @@ func _ready() -> void:
 			if is_nan(float(c[k])) or is_inf(float(c[k])):
 				nan_found += 1
 		tot_income += float(c.get("budget", {}).get("income", 0.0))
+		starving += 1 if float(c.get("food_ratio", 1.0)) < 0.999 else 0
+		bankrupt += 1 if int(c.get("bankrupt_turns", 0)) > 0 else 0
+		net_neg += 1 if float(c.get("budget", {}).get("net", 0.0)) < 0.0 else 0
 	for aid in s["armies"]:
 		armies_n += 1
 		regs += UnitUtil.army_size(s["armies"][aid])
 	print("SIM %s seed=%d turns=%d time=%d ms (%.0f ms/turn)" % [sc, seed_v, turns, ms, float(ms) / turns])
 	print("  alive %d/%d  wars_total %d  active_wars_peak %d  battles %d  armies %d regiments %.0f" % [alive.size(), s["countries"].size() - 1, s["next_war_id"] - 1, max_wars, battles, armies_n, regs])
 	print("  gold<0: %d  debt>2000: %d  nan/inf: %d  mean income %.1f" % [gold_neg, debt_big, nan_found, tot_income / maxf(1.0, alive.size())])
+	print("  starving (food_ratio<1): %d  ever bankrupt: %d  net<0: %d  (of %d alive)" % [starving, bankrupt, net_neg, alive.size()])
 	var top: Array = []
 	for cid in alive:
 		top.append([GS.owned(s, cid).size(), cid, float(s["countries"][cid].get("budget", {}).get("income", 0.0)), float(s["countries"][cid]["gold"]), UnitUtil.country_regiments(s, cid)])

@@ -3095,6 +3095,18 @@
 "en": "Out of sight: no reliable reports of troops here.",
 "tr": "Görüş dışı: buradaki birlikler hakkında güvenilir haber yok."
 },
+"FOOD_LASTS_LT1": {
+"en": "under 1 mo",
+"tr": "1 aydan az"
+},
+"FOOD_LASTS_N": {
+"en": "lasts {n} mo",
+"tr": "{n} ay yeter"
+},
+"FOOD_STOCK_N": {
+"en": "stock {n}",
+"tr": "stok {n}"
+},
 "GAME_OVER": {
 "en": "The campaign is over.",
 "tr": "Senaryo sona erdi."
@@ -5130,6 +5142,10 @@
 "RES_GOLD": {
 "en": "Gold",
 "tr": "Altın"
+},
+"RES_IMPORTED": {
+"en": "Imported food (cost)",
+"tr": "İthal gıda (maliyet)"
 },
 "RES_IRON": {
 "en": "Iron",

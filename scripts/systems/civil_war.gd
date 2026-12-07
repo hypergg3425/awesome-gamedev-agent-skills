@@ -290,6 +290,7 @@ static func _vassal_independence(s: Dictionary, cid: String, rng: GameRng) -> vo
 	var p := 0.015 * clampf(-op / 60.0, 0.3, 2.0) * clampf(ratio * 2.0, 0.2, 2.0)
 	if rng.chance(p):
 		c["overlord"] = ""
+		GS.vassals_dirty(s)
 		var wid := DiplomacySystem.start_war(s, [cid], [ov], "independence", [], true)
 		s["wars"][wid]["civil"] = true
 		GS.note(s, ov, "diplomacy", "NOTE_VASSAL_REVOLT", {"other": cid})

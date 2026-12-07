@@ -105,7 +105,10 @@ static func _resources(b: VBoxContainer, screen: CampaignScreen) -> void:
 	Sheet.kv(fc, Loc.t("RES_ARMY_SUPPLY"), UI.fmt(float(bud.get("food_army", 0.0))))
 	Sheet.kv(fc, Loc.t("RES_STOCK"), UI.fmt(float(c["stock"]["food"])))
 	var fb := float(bud.get("food_balance", 0.0))
-	Sheet.kv(fc, Loc.t("RES_BALANCE"), UI.signed(fb), "", UI.color_for(fb))
+	Sheet.kv(fc, Loc.t("RES_BALANCE"), UI.food_text(float(c["stock"]["food"]), fb), "", UI.color_for(fb))
+	var imp_q := float(bud.get("food_import_qty", 0.0))
+	if imp_q > 0.0:
+		Sheet.kv(fc, Loc.t("RES_IMPORTED"), "%s (%s)" % [UI.fmt(imp_q), UI.fmt(float(bud.get("food_import", 0.0)))], "", UI.BAD)
 	if float(c.get("food_ratio", 1.0)) < 1.0:
 		fc.add_child(UI.label(Loc.tf("NOTE_FAMINE", {"pct": int((1.0 - float(c["food_ratio"])) * 100.0)}), "Bad"))
 	var mc := Sheet.card(b)
