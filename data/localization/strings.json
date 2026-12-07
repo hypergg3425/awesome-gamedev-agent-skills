@@ -4319,6 +4319,22 @@
 "en": "Unrest",
 "tr": "Huzursuzluk"
 },
+"NAME_CLAIMANT_OF": {
+"en": "Claimant of {name}",
+"tr": "{name} tahtının talibi"
+},
+"NAME_COUNCIL_OF": {
+"en": "Council of {name}",
+"tr": "{name} Konseyi"
+},
+"NAME_HEIR_OF": {
+"en": "Heir of {name}",
+"tr": "{name} varisi"
+},
+"NAME_HOUSE_OF": {
+"en": "House of {name}",
+"tr": "{name} Hanedanı"
+},
 "NAV_AT_SEA": {
 "en": "Away from port",
 "tr": "Limandan uzakta"

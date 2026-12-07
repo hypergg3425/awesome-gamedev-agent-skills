@@ -9218,7 +9218,7 @@
   },
   "eth_oromiya": {
    "en": "Oromiya (Amhara, Southern Nations, Nationalities and Peoples)",
-   "tr": "Oromia Bölgesi (Amhara, Southern Nations, Nationalities and Peoples)"
+   "tr": "Oromia Bölgesi (Amhara, Güney Milletler, Milliyetler ve Halklar)"
   },
   "eth_somali": {
    "en": "Somali (Dire Dawa, Harari People)",
@@ -9241,8 +9241,8 @@
    "tr": "Falkland Adaları"
   },
   "fra_ile_de_france": {
-   "en": "Île-de-France (Loiret, Seien-et-Marne)",
-   "tr": "Île-de-France (Loiret, Seien-et-Marne)"
+   "en": "Île-de-France (Loiret, Seine-et-Marne)",
+   "tr": "Île-de-France (Loiret, Seine-et-Marne)"
   },
   "fra_normandy": {
    "en": "Normandy (Seine-Maritime, Orne)",
@@ -9334,7 +9334,7 @@
   },
   "gbr_lowland_scotland": {
    "en": "Lowland Scotland (Argyll and Bute, Dumfries and Galloway)",
-   "tr": "Alçak İskoçya (Argyll and Bute, Dumfries and Galloway)"
+   "tr": "Alçak İskoçya (Argyll ve Bute, Dumfries ve Galloway)"
   },
   "gbr_highland_scotland": {
    "en": "Highland Scotland (Aberdeenshire, Eilean Siar)",
@@ -9478,7 +9478,7 @@
   },
   "ind_maharashtra": {
    "en": "Maharashtra (Dadra and Nagar Haveli and Daman and Diu)",
-   "tr": "Maharaştra (Dadra and Nagar Haveli and Daman and Diu)"
+   "tr": "Maharaştra (Dadra ve Nagar Haveli ile Daman ve Diu)"
   },
   "ind_odisha": {
    "en": "Odisha (Chhattisgarh)",
@@ -9538,7 +9538,7 @@
   },
   "irn_kerman": {
    "en": "Kerman & Baluchistan (Sistan and Baluchestan, Hormozgan)",
-   "tr": "Kirman ve Belucistan (Sistan and Baluchestan, Hormozgan)"
+   "tr": "Kirman ve Belucistan (Sistan ve Belucistan, Hormozgan)"
   },
   "irq_mosul": {
    "en": "Mosul (Ninawa, As-Sulaymaniyah)",
@@ -10042,7 +10042,7 @@
   },
   "rus_sakha_yakutia": {
    "en": "Sakha (Yakutia) (Irkutsk, Chukchi Autonomous Okrug)",
-   "tr": "Yakutistan (Irkutsk, Chukchi Autonomous Okrug)"
+   "tr": "Yakutistan (Irkutsk, Çukçi Özerk Okrugu)"
   },
   "rus_primor_ye": {
    "en": "Primor'ye (Sakhalin, Yevrey)",
@@ -10198,19 +10198,19 @@
   },
   "tur_constantinople": {
    "en": "Constantinople (Bursa, Istanbul)",
-   "tr": "İstanbul (Konstantiniyye) (Bursa, Istanbul)"
+   "tr": "İstanbul (Konstantiniyye) (Bursa, İstanbul)"
   },
   "tur_eastern_thrace": {
-   "en": "Eastern Thrace (Çanakkale, Tekirdag)",
-   "tr": "Doğu Trakya (Çanakkale, Tekirdag)"
+   "en": "Eastern Thrace (Çanakkale, Tekirdağ)",
+   "tr": "Doğu Trakya (Çanakkale, Tekirdağ)"
   },
   "tur_bithynia": {
-   "en": "Bithynia (Afyonkarahisar, Eskisehir)",
-   "tr": "Bitinya (Afyonkarahisar, Eskisehir)"
+   "en": "Bithynia (Afyonkarahisar, Eskişehir)",
+   "tr": "Bitinya (Afyonkarahisar, Eskişehir)"
   },
   "tur_aegean_anatolia": {
-   "en": "Aegean Anatolia (Antalya, Balikesir)",
-   "tr": "Ege Anadolusu (Antalya, Balikesir)"
+   "en": "Aegean Anatolia (Antalya, Balıkesir)",
+   "tr": "Ege Anadolusu (Antalya, Balıkesir)"
   },
   "tur_central_anatolia": {
    "en": "Central Anatolia (Konya, Ankara)",
@@ -10229,8 +10229,8 @@
    "tr": "Doğu Anadolu (Erzurum, Van)"
   },
   "tur_upper_mesopotamia": {
-   "en": "Southeast Anatolia (Sanliurfa, Diyarbakir)",
-   "tr": "Güneydoğu Anadolu (Sanliurfa, Diyarbakir)"
+   "en": "Southeast Anatolia (Şanlıurfa, Diyarbakır)",
+   "tr": "Güneydoğu Anadolu (Şanlıurfa, Diyarbakır)"
   },
   "twn_taiwan": {
    "en": "Taiwan",
@@ -10337,8 +10337,8 @@
    "tr": "Nghe An (Son La, Điện Biên)"
   },
   "vnm_gia_lai": {
-   "en": "Gia Lai (Đắk Lắk, Quàng Nam)",
-   "tr": "Gia Lai (Đắk Lắk, Quàng Nam)"
+   "en": "Gia Lai (Đắk Lắk, Quảng Nam)",
+   "tr": "Gia Lai (Đắk Lắk, Quảng Nam)"
   },
   "vut_vanuatu": {
    "en": "Vanuatu",

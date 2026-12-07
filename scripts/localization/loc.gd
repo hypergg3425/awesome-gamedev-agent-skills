@@ -67,6 +67,47 @@ func tx(v: Variant) -> String:
 		return t(v) if strings.has(v) else v
 	return ""
 
+## --- Turkish-aware helpers -----------------------------------------------------------------------
+const PERSON_TABLE := "res://data/names/person_tr.json"
+const PERSON_PREFIX := {"Council of ": "NAME_COUNCIL_OF", "House of ": "NAME_HOUSE_OF", "Claimant of ": "NAME_CLAIMANT_OF", "Heir of ": "NAME_HEIR_OF"}
+var _person: Dictionary = {}
+var _person_loaded := false
+
+## Display form of a person / dynasty / title string that scenario data and the simulation keep in English
+## (e.g. "President Donald Trump", "Kilij Arslan II", "Louis the Bold"). English returns the input unchanged.
+func person(en: String) -> String:
+	if lang != "tr" or en == "":
+		return en
+	if not _person_loaded:
+		_person_loaded = true
+		var parsed: Variant = JSON.parse_string(FileAccess.get_file_as_string(PERSON_TABLE))
+		if parsed is Dictionary:
+			_person = parsed
+	var hit: Variant = _person.get(en)
+	if hit != null:
+		return str(hit)
+	for pre in PERSON_PREFIX:
+		if en.begins_with(pre):
+			return tf(str(PERSON_PREFIX[pre]), {"name": person(en.substr(pre.length()))})
+	var i := en.rfind(" the ")
+	if i > 0:
+		var ep: Variant = _person.get(en.substr(i + 1))
+		if ep != null:
+			return "%s (%s)" % [person(en.substr(0, i)), str(ep)]
+	return en
+
+## Upper-case with Turkish i/I rules (i -> İ, ı -> I); plain to_upper() elsewhere.
+func upper(s: String) -> String:
+	if lang == "tr":
+		return s.replace("i", "İ").replace("ı", "I").to_upper()
+	return s.to_upper()
+
+## Lower-case with Turkish rules (I -> ı, İ -> i).
+func lower(s: String) -> String:
+	if lang == "tr":
+		return s.replace("I", "ı").replace("İ", "i").to_lower()
+	return s.to_lower()
+
 func has_key(key: String) -> bool:
 	return strings.has(key)
 

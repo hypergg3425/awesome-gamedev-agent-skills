@@ -117,7 +117,7 @@ static func _country_detail(b: VBoxContainer, screen: CampaignScreen, oid: Strin
 	h.add_child(FlagView.make(oc["flag"], Util.color_from(oc["color"]), Vector2(84, 56)))
 	var v := VBoxContainer.new()
 	v.add_child(UI.label(GS.country_name(s, oid), "Heading"))
-	v.add_child(UI.label("%s – %s" % [Defs.gov_name(oc["gov"]), str(oc["ruler"]["name"])], "Small"))
+	v.add_child(UI.label("%s – %s" % [Defs.gov_name(oc["gov"]), Loc.person(str(oc["ruler"]["name"]))], "Small"))
 	h.add_child(v)
 	top.add_child(h)
 	var op := GS.opinion(s, oid, me)
