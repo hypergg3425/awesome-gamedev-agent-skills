@@ -9,19 +9,9 @@ var show_province_labels := true
 var show_country_labels := true
 var last_draw_usec := 0         # CPU cost of the last _draw (measured by tests/map_shots)
 var last_city_glyphs := 0
-var _width_cache: Dictionary = {}
 
 func _ready() -> void:
 	font = ThemeDB.fallback_font
-
-## String width cache: text shaping is the dominant CPU cost of the label passes.
-func _tw(txt: String, fs: int) -> float:
-	var key := txt + "|" + str(fs)
-	if not _width_cache.has(key):
-		if _width_cache.size() > 4000:
-			_width_cache.clear()
-		_width_cache[key] = font.get_string_size(txt, HORIZONTAL_ALIGNMENT_LEFT, -1, fs).x
-	return _width_cache[key]
 
 func _draw() -> void:
 	if view == null:
@@ -37,8 +27,8 @@ func _draw() -> void:
 				continue
 			var txt: String = s["name_tr"] if Loc.lang == "tr" else s["name"]
 			var fs := int(clampf(float(s.get("size", 5)) * z * 1.1, 10, 22))
-			var w := _tw(txt, fs)
-			draw_string(font, sp - Vector2(w * 0.5, 0), txt.to_upper(), HORIZONTAL_ALIGNMENT_LEFT, -1, fs, Color(0.7, 0.8, 0.9, 0.35))
+			var w := MapText.width(font, txt, fs)
+			MapText.draw(self, font, sp - Vector2(w * 0.5, 0), txt.to_upper(), fs, Color(0.7, 0.8, 0.9, 0.35))
 	# country labels
 	if show_country_labels and z < MapZoom.COUNTRY_LABEL_MAX:
 		for c in data.get("country_labels", []):
@@ -48,11 +38,10 @@ func _draw() -> void:
 				continue
 			var fs := int(clampf(ext * 0.115, 11, 34))
 			var txt: String = c["text"]
-			var tw := _tw(txt, fs)
+			var tw := MapText.width(font, txt, fs)
 			var rot: float = c.get("rot", 0.0)
 			draw_set_transform(sp, rot, Vector2.ONE)
-			draw_string_outline(font, Vector2(-tw * 0.5, fs * 0.35), txt, HORIZONTAL_ALIGNMENT_LEFT, -1, fs, 4, Color(0.05, 0.04, 0.03, 0.55))
-			draw_string(font, Vector2(-tw * 0.5, fs * 0.35), txt, HORIZONTAL_ALIGNMENT_LEFT, -1, fs, Color(0.97, 0.93, 0.82, 0.88))
+			MapText.draw(self, font, Vector2(-tw * 0.5, fs * 0.35), txt, fs, Color(0.97, 0.93, 0.82, 0.88), 4, Color(0.05, 0.04, 0.03, 0.55))
 			draw_set_transform(Vector2.ZERO, 0.0, Vector2.ONE)
 	# province labels
 	if show_province_labels and z > MapZoom.PROVINCE_LABEL_MIN and not view.moving:
@@ -68,9 +57,8 @@ func _draw() -> void:
 				continue
 			var fs := int(clampf(wpx * 0.075, 10, 17))
 			var txt: String = Defs.province_name(Defs.province_ids[pi]).split(" (")[0]   # long scenario names: short form on the map, full name in panels
-			var tw := _tw(txt, fs)
-			draw_string_outline(font, sp + Vector2(-tw * 0.5, 18), txt, HORIZONTAL_ALIGNMENT_LEFT, -1, fs, 3, Color(0, 0, 0, 0.55))
-			draw_string(font, sp + Vector2(-tw * 0.5, 18), txt, HORIZONTAL_ALIGNMENT_LEFT, -1, fs, Color(1, 0.97, 0.88, 0.92))
+			var tw := MapText.width(font, txt, fs)
+			MapText.draw(self, font, sp + Vector2(-tw * 0.5, 18), txt, fs, Color(1, 0.97, 0.88, 0.92), 3, Color(0, 0, 0, 0.55))
 	# routes
 	for r in data.get("routes", []):
 		var pts: PackedVector2Array = PackedVector2Array()

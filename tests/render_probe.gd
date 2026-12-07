@@ -59,6 +59,7 @@ func _measure(cs: CampaignScreen, label: String, n: int, pan: bool) -> void:
 	var prim := 0
 	var obj := 0
 	var proc := 0.0
+	var ov_us := 0
 	for i in n:
 		if pan:
 			var mv := cs.mapview
@@ -77,15 +78,16 @@ func _measure(cs: CampaignScreen, label: String, n: int, pan: bool) -> void:
 		prim += int(RenderingServer.get_rendering_info(RenderingServer.RENDERING_INFO_TOTAL_PRIMITIVES_IN_FRAME))
 		obj += int(RenderingServer.get_rendering_info(RenderingServer.RENDERING_INFO_TOTAL_OBJECTS_IN_FRAME))
 		proc += Performance.get_monitor(Performance.TIME_PROCESS) * 1000.0
+		ov_us += cs.mapview.overlay.last_draw_usec
 	cs.mapview.moving = false
-	print("RP %-10s frame_ms=%.1f draw_calls=%d prims=%d objs=%d process_ms=%.2f nodes=%d redraw_wanted_idle=%d/%d vram_mb=%.0f" % [label, t_sum / n / 1000.0, dc / n, prim / n, obj / n, proc / n,
-		int(Performance.get_monitor(Performance.OBJECT_NODE_COUNT)), changed, n, Performance.get_monitor(Performance.RENDER_VIDEO_MEM_USED) / 1048576.0])
+	print("RP %-10s frame_ms=%.1f draw_calls=%d prims=%d objs=%d process_ms=%.2f nodes=%d redraw_wanted_idle=%d/%d vram_mb=%.0f overlay_cpu_ms=%.2f" % [label, t_sum / n / 1000.0, dc / n, prim / n, obj / n, proc / n,
+		int(Performance.get_monitor(Performance.OBJECT_NODE_COUNT)), changed, n, Performance.get_monitor(Performance.RENDER_VIDEO_MEM_USED) / 1048576.0, float(ov_us) / n / 1000.0])
 
 ## Draw calls with one layer hidden at a time (attribution), at world zoom and at mid zoom.
 func _layers(cs: CampaignScreen) -> void:
 	var mv := cs.mapview
 	var items := {"ocean": mv.world.get_child(0), "water": mv.water_layer, "land": mv.land_mesh, "provinces": mv.province_mesh, "lakes": mv.lake_mesh,
-		"relief": mv.relief_layer, "borders": mv.border_layer, "features": mv.feature_layer, "overlay": mv.overlay}
+		"relief": mv.relief_layer, "borders": mv.border_layer, "border_lines": mv.border_lines, "features": mv.feature_layer, "overlay": mv.overlay}
 	for zname in ["world", "mid"]:
 		if zname == "world":
 			mv.fit_world()

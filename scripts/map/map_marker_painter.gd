@@ -68,15 +68,13 @@ static func _city_label(ci: CanvasItem, font: Font, sp: Vector2, c: Dictionary, 
 		return
 	var fs := 11 if rank >= 2 else 10
 	var txt: String = c["name"]
-	ci.draw_string_outline(font, sp + Vector2(8.0 * sc, 4.0), txt, HORIZONTAL_ALIGNMENT_LEFT, -1, fs, 3, Color(0, 0, 0, 0.6))
-	ci.draw_string(font, sp + Vector2(8.0 * sc, 4.0), txt, HORIZONTAL_ALIGNMENT_LEFT, -1, fs, Color(1, 0.96, 0.82, 0.95))
+	MapText.draw(ci, font, sp + Vector2(8.0 * sc, 4.0), txt, fs, Color(1, 0.96, 0.82, 0.95), 3, Color(0, 0, 0, 0.6))
 	var more: Array = c["more"]
 	if z >= MapZoom.HIGH_ZOOM and not more.is_empty():
 		var i: int = Defs.province_index[c["pid"]]
 		if (view.prov_bbox[i] as Rect2).size.x * z >= 170.0:
 			var t2 := " · ".join(PackedStringArray(more))
-			ci.draw_string_outline(font, sp + Vector2(8.0 * sc, 16.0), t2, HORIZONTAL_ALIGNMENT_LEFT, -1, 9, 3, Color(0, 0, 0, 0.55))
-			ci.draw_string(font, sp + Vector2(8.0 * sc, 16.0), t2, HORIZONTAL_ALIGNMENT_LEFT, -1, 9, Color(0.86, 0.84, 0.76, 0.85))
+			MapText.draw(ci, font, sp + Vector2(8.0 * sc, 16.0), t2, 9, Color(0.86, 0.84, 0.76, 0.85), 3, Color(0, 0, 0, 0.55))
 
 static func _port_glyph(ci: CanvasItem, sp: Vector2, sc: float) -> void:
 	var r := 4.2 * sc

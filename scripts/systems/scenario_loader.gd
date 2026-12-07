@@ -289,6 +289,9 @@ static func build(def_in: Dictionary, player: String, difficulty: String = "norm
 			continue
 		_make_armies(s, cid, cdefs.get(cid, {}))
 	GS.rebuild_caches(s)
+	for cid in s["countries"]:
+		if cid != "REB" and bool(s["countries"][cid]["alive"]):
+			StartEconomy.afford(s, cid)
 	# AI init + player flag
 	for cid in s["countries"]:
 		if cid == "REB":

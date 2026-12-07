@@ -65,16 +65,20 @@ func test_food_shortage_has_consequences() -> void:
 		s["provinces"][pid]["devastation"] = 0.9
 	EconomySystem.invalidate_calc(s)
 	var pop0 := DiplomacySystem.total_pop(s, cid)
+	var min_ratio := 1.0
+	var hungry_seen := false
 	for i in 6:
 		s["_c"].erase("pop_total")
 		EconomySystem.process_turn(s, cid)
+		min_ratio = minf(min_ratio, float(c["food_ratio"]))
+		if i == 0:
+			hungry_seen = (PopulationSystem.unrest_target(s, GS.owned(s, cid)[0])["parts"] as Dictionary).has("UNREST_HUNGER")
 		PopulationSystem.process_turn(s)
 		EconomySystem.invalidate_calc(s)
-	ok(float(c["food_ratio"]) < 1.0, "food ratio below 1 under famine (%f)" % float(c["food_ratio"]))
+	ok(min_ratio < 1.0, "food ratio below 1 under famine (%f)" % min_ratio)   # devastation heals within a few turns, so the harvest recovers
 	s["_c"].erase("pop_total")
 	ok(DiplomacySystem.total_pop(s, cid) < pop0, "population declines during famine")
-	var hungry: Dictionary = PopulationSystem.unrest_target(s, GS.owned(s, cid)[0])["parts"]
-	ok(hungry.has("UNREST_HUNGER"), "hunger shows up as an unrest source")
+	ok(hungry_seen, "hunger shows up as an unrest source")
 
 func test_food_import_costs_gold() -> void:
 	var s := new_state()
