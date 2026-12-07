@@ -78,6 +78,8 @@ func _draw(ci: RID, rect: Rect2) -> void:
 			RenderingServer.canvas_item_add_polygon(ci, sp, PackedColorArray([Color(0, 0, 0, shadow * 0.33)]))
 	var half := border_w * 0.5
 	var body := rect.grow(-half)
+	if body.size.x < 2.0 or body.size.y < 2.0:
+		return
 	var pts := round_points(body, radius - half)
 	RenderingServer.canvas_item_add_polygon(ci, pts, _vertex_colors(pts, rect))
 	if gloss > 0.0 and rect.size.y > 12.0:
