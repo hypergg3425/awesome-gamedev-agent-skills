@@ -5,6 +5,9 @@ extends RefCounted
 
 const BASE_GROWTH := 0.0045      # per turn (season) at zero pressure
 const MIGRATION_RATE := 0.006
+## Each province is simulated every STEP turns and moves STEP turns' worth (provinces alternate by index parity), halving the cost of the
+## population pass; migration runs on even turns with double amounts.
+const STEP := 2
 
 static func pop_cap(s: Dictionary, pid: String) -> float:
 	var p: Dictionary = s["provinces"][pid]
@@ -97,6 +100,8 @@ static func process_turn(s: Dictionary) -> void:
 		var owner: String = p["owner"]
 		if owner == "" :
 			continue
+		if (int(Defs.province_index[pid]) + int(s["turn"])) % STEP != 0:
+			continue
 		var c: Dictionary = s["countries"].get(owner, {})
 		if c.is_empty() or not c.get("alive", false):
 			continue
@@ -113,33 +118,34 @@ static func process_turn(s: Dictionary) -> void:
 		var fr := float(c.get("food_ratio", 1.0))
 		if fr < 1.0:
 			growth -= (1.0 - fr) * 0.05
-			p["disease"] = minf(100.0, float(p["disease"]) + (1.0 - fr) * 8.0)
+			p["disease"] = minf(100.0, float(p["disease"]) + (1.0 - fr) * 8.0 * STEP)
 		# disease
 		var resist := clampf(float(pm.get("disease_resist", 0.0)) - float(m.get("disease", 0.0)), 0.0, 0.9)
 		var d := float(p["disease"])
 		var chance := 0.0035 * (0.4 + float(p["urban"]) * 4.0) * (1.0 - resist)
-		if d < 1.0 and rng.chance(chance):
+		if d < 1.0 and rng.chance(chance * STEP):
 			p["disease"] = 12.0 + rng.randf() * 18.0
 			if owner == s["player"]:
 				GS.note(s, owner, "disaster", "NOTE_OUTBREAK", {}, pid)
 		if d > 0.5:
 			growth -= d / 100.0 * 0.12 * (1.0 - resist)
-			p["disease"] = maxf(0.0, d * (0.82 - resist * 0.2) - 0.5)
+			var keep := 0.82 - resist * 0.2
+			p["disease"] = maxf(0.0, d * keep * keep - 0.5 * (1.0 + keep))
 		# war damage recovery
-		p["devastation"] = maxf(0.0, float(p["devastation"]) * 0.88 - 0.005)
+		p["devastation"] = maxf(0.0, float(p["devastation"]) * 0.7744 - 0.0094)
 		if p["controller"] != owner:
 			growth -= 0.004
-		pop = maxf(5.0, pop * (1.0 + growth))
+		pop = maxf(5.0, pop * (1.0 + growth) * (1.0 + growth))
 		p["pop"] = pop
 		# urbanisation & literacy
 		var dev := float(p["dev"])
 		var urb_cap := 0.1 + 0.04 * dev
-		p["urban"] = minf(urb_cap, float(p["urban"]) + 0.0006 * (0.5 + float(pm.get("trade_power", 0.0))) + 0.0002 * float(EconomySystem.province_calc(s, pid).get("ind", 0.0)))
-		var lit_gain := 0.0004 * (1.0 + float(m.get("literacy", 0.0)) * 20.0 + float(pm.get("literacy", 0.0)) * 15.0)
+		p["urban"] = minf(urb_cap, float(p["urban"]) + STEP * (0.0006 * (0.5 + float(pm.get("trade_power", 0.0))) + 0.0002 * float(EconomySystem.province_calc(s, pid).get("ind", 0.0))))
+		var lit_gain := STEP * 0.0004 * (1.0 + float(m.get("literacy", 0.0)) * 20.0 + float(pm.get("literacy", 0.0)) * 15.0)
 		p["literacy"] = minf(0.95, float(p["literacy"]) + lit_gain)
 		# natural development drift
 		if float(c["stability"]) > 55.0 and pop > cap * 0.75 and float(p["devastation"]) < 0.05 and float(p["unrest"]) < 30.0:
-			p["dev"] = minf(10.0, dev + 0.006)
+			p["dev"] = minf(10.0, dev + 0.006 * STEP)
 		# class structure follows development and buildings
 		var u := float(p["urban"])
 		var cl: Dictionary = p["classes"]
@@ -151,12 +157,11 @@ static func process_turn(s: Dictionary) -> void:
 		var rest := 1.0 - float(cl["merchants"]) - float(cl["artisans"]) - float(cl["clergy"]) - float(cl["nobility"]) - float(cl["military"])
 		cl["peasants"] = maxf(0.2, rest)
 		# unrest moves towards target
-		if (int(Defs.province_index[pid]) + int(s["turn"])) % 2 == 0:
-			if not unrest_bases.has(owner):
-				unrest_bases[owner] = unrest_base(s, owner)
-			var ut := unrest_target(s, pid, unrest_bases[owner])
-			p["unrest"] = clampf(lerpf(float(p["unrest"]), float(ut["total"]), 0.4), 0.0, 100.0)
-			p["stab"] = clampf(100.0 - float(p["unrest"]), 0.0, 100.0)
+		if not unrest_bases.has(owner):
+			unrest_bases[owner] = unrest_base(s, owner)
+		var ut := unrest_target(s, pid, unrest_bases[owner])
+		p["unrest"] = clampf(lerpf(float(p["unrest"]), float(ut["total"]), 0.4), 0.0, 100.0)
+		p["stab"] = clampf(100.0 - float(p["unrest"]), 0.0, 100.0)
 	# second pass: migration between provinces of the same owner
 	_migrate(s)
 
@@ -166,6 +171,8 @@ static func _attract(s: Dictionary, pid: String) -> float:
 	return (100.0 - float(p["unrest"])) / 100.0 * 0.5 + float(p["dev"]) * 0.04 - float(p["pop"]) / cap * 0.6 - float(p["devastation"]) * 0.8
 
 static func _migrate(s: Dictionary) -> void:
+	if int(s["turn"]) % 2 != 0:
+		return
 	var moves: Array = []
 	var att := {}
 	for pid in Defs.province_ids:
@@ -189,7 +196,7 @@ static func _migrate(s: Dictionary) -> void:
 	for mv in moves:
 		var src: Dictionary = s["provinces"][mv[0]]
 		var dst: Dictionary = s["provinces"][mv[1]]
-		var amt := minf(float(mv[2]), float(src["pop"]) * 0.03)
+		var amt := minf(float(mv[2]) * 2.0, float(src["pop"]) * 0.06)
 		if float(src["pop"]) - amt < 10.0:
 			continue
 		src["pop"] = float(src["pop"]) - amt

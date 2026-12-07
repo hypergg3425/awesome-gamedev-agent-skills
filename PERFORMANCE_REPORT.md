@@ -9,6 +9,34 @@
 | early_modern | 306 |
 Earlier single-process runs of the largest scenarios: 0.14–0.55 s/turn. Seven simultaneous runs on 4 cores inflate this to 0.42–0.64 s/turn (not representative). A mid-range phone is typically several times slower than this container's CPU; whether the "<2 s worst case" goal holds on a phone is **unknown**.
 
+## Workstream U: turn time, economy start, border rendering
+Same-session A/B on the shared 4-core container (`tests/perf.tscn`, 10 AI turns from the start, ms/turn mean; noise about +-10%). Baseline = tree before workstream U.
+| scenario / map | before | after | after: ai / military / economy / population / end |
+|---|---:|---:|---|
+| modern_world, extended | 1498 | 886 | 236 / 81 / 233 / 124 / 136 |
+| medieval_europe, extended | 771 | 672 | 190 / 69 / 185 / 93 / 78 |
+| world_conquest, extended | 837 | 557 | 139 / 55 / 186 / 97 / 41 |
+| medieval_europe, classic | 406 | 346 | 110 / 34 / 83 / 45 / 34 |
+| world_conquest, classic | 366 | 268 | 96 / 20 / 76 / 34 / 21 |
+**The target "modern_world/extended under 0.6 s" is NOT met** (about 0.89 s here; about -40% vs the baseline measured in the same session). Levers used: targeted
+`Mods.invalidate_countries` after events/tech (instead of wiping every country), opinion drift every `DRIFT_PERIOD` 4 turns with the same decay, an indexed `vassals_of`,
+AI skipping calm countries and caching neighbour threat for 3 turns (stored in state), population processed on alternating halves (`STEP` 2) with migration on even turns.
+Remaining cost is spread over AI, economy and the per-province calculation; further wins need a deeper rewrite of `_province_calc`.
+**Golden hashes changed on purpose** (20 turns, extended map, seed 1): modern_world 3654990534 -> 679431652 (new economy) -> 3832445740 (turn-time changes); medieval_europe
+2513346017 -> 3408485563 -> 1963079997; world_conquest 3456050405 -> 2198539244. Reasons: economy rebalance, drift/AI/population staggering, and the targeted
+invalidation (the old full invalidation acted as an accidental refresh). Save -> load -> continue stays identical (t_save, t_save2 pass).
+
+Rendering (xvfb 2000x900, software GL, `tests/render_probe.tscn perf=balanced set=extended`, world view / mid zoom): borders are now chunked LineMesh with AA, zoom-scaled
+width and a class lookup texture (ownership changes rewrite a tiny R8 texture), map labels use pooled TextLine.
+| metric | before | after |
+|---|---:|---:|
+| RenderingServer objects | 164988 / 167529 | 4077 / 6557 |
+| VRAM MB | 122 | 66 |
+| overlay CPU ms | 13.8 / 23.4 | 7.8 / 13.3 |
+| draw calls | 1329 / 2322 | 1335 / 2298 (unchanged: not reduced) |
+| frame ms (llvmpipe, relative only) | 202 / 167 | 214 / 136 |
+Phone performance was not measured.
+
 ## Memory leaks
 Shutdown leak (AudioStreamPlaybackOggVorbis / OggPacketSequence, 2 resources in use) found and fixed (AudioManager releases streams). After the fix, boot, test runner and the UI screenshot tool exit without ObjectDB or resource warnings. In-game memory growth over long sessions was **not** measured.
 

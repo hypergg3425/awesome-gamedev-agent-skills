@@ -117,6 +117,24 @@ static func get_mod(s: Dictionary, cid: String, key: String) -> float:
 static func invalidate(s: Dictionary) -> void:
 	GS.invalidate_mods(s)
 
+## Drops the cached modifiers, province calculations and administration capacity of the given countries only. For changes that
+## cannot reach another country's numbers (a tech, an event option's effects, a doctrine); anything wider uses `invalidate`.
+static func invalidate_countries(s: Dictionary, cids: Array) -> void:
+	var c: Dictionary = s["_c"]
+	if c.is_empty():
+		return
+	var mods: Dictionary = c.get("mods", {})
+	var pcalc: Dictionary = c.get("pcalc", {})
+	var adm: Dictionary = c.get("admin_cap", {})
+	for cid in cids:
+		if cid == "":
+			continue
+		mods.erase(cid)
+		adm.erase(cid)
+		if not pcalc.is_empty():
+			for pid in GS.owned(s, cid):
+				pcalc.erase(pid)
+
 ## --- province-local building modifiers -----------------------------------------------------
 ## Cached per province and re-validated on every call against the building set and development it was computed from, so direct
 ## edits to a province (editor, tests, events) can never leave a stale entry. Callers must treat the result as read-only.

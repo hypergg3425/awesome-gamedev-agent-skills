@@ -64,3 +64,6 @@ i.e. below the 0.6 s target, but with the machine in its slow state it is 0.71-0
 * Startup (desktop headless): engine + autoloads ready at ~0.8 s (an empty project: 0.04 s) — dominated by GDScript class registration; JSON data loads are 1-3 ms and map set loading 25-40 ms. Loading `campaign.tscn` costs 0.5-0.65 s the first time. Not measured on a device.
 * Map overlay: a redraw walks all labels/markers; during pan/pinch/inertia it is now limited to ~30 redraws per second and the province-label pass (the densest) is skipped until the camera stops. `tests/map_shots.tscn` still prints the overlay draw cost.
 * **Phone proxy (an estimate, not a measurement):** `tests/perf_phone.tscn` multiplies the measured turn time by 3 / 4.5 / 6. With a 0.7 s desktop turn that gives worst turns of 2.6 / 3.9 / 5.2 s, i.e. the "<2 s worst case on a phone" goal is **not** shown to hold on the 1062-province map; on the 410-province classic map (about 0.5 s) a 3x phone would be borderline. Real devices were never available.
+
+## Workstream U update
+Turn-time levers (targeted mod invalidation, drift period, vassal index, AI calm skip, population staggering), numbers and changed golden hashes: see PERFORMANCE_REPORT.md, section Workstream U. Economy start calibration: docs/ECONOMY_START.md.
