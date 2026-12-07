@@ -34,6 +34,7 @@ func test_research_completes_and_changes_gameplay() -> void:
 	for k in c["tech_level"].keys():
 		c["tech_level"][k] = 0
 	c["gold"] = 1000.0
+	Mods.invalidate(s)
 	var food0 := float(Mods.get_mod(s, cid, "food"))
 	TechSystem.start_research(s, cid, "agriculture_1")
 	var n := 0
