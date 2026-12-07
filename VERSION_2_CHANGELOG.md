@@ -6,6 +6,7 @@
 * Diplomacy panel shows foreign strength as an approximate range unless allied / vassal.
 
 ## Added
+* Ads rework: banner removed; one interstitial every 5th campaign turn at a safe moment (persisted counter, 60 s minimum gap, preload, audio mute + pause restored, consent-gated), Google test ids everywhere except release exports; `t_ads` rewritten with a fake backend. See docs/ADMOB_SETUP.md.
 * Interactive 12-step tutorial (EN/TR), skippable, replayable from Settings and the pause menu; `tutorial_done` is now a real setting.
 * AI personalities `naval_trade` and `coalition_builder` (now 9 total, as documented) with distinct behaviour.
 * Hotseat test suite; tutorial, AI-personality and ads-policy test suites.
@@ -24,7 +25,7 @@
 * Audio shutdown leak (see audit #15). Stale victory test. Missing `victory_type` default. Missing `crown` icon.
 
 ## Reverted / not done
-* An interstitial-ad implementation was started and **reverted** because the v2.0 brief requires banner-only advertising; the interstitial unit id is intentionally not used.
+* (superseded) The earlier banner-only ad policy was replaced by interstitial-only advertising, see below.
 
 
 ## v2 integration (2026-11-28) — merged workstreams

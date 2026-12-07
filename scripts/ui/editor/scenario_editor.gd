@@ -22,7 +22,6 @@ var status: Label
 
 func _ready() -> void:
 	theme = UI.theme()
-	Ads.show_banner()
 	_load_model()
 	mapview = MapView.new()
 	mapview.set_anchors_preset(Control.PRESET_FULL_RECT)

@@ -54,10 +54,8 @@ func _ready() -> void:
 		elif k == "text_scale":
 			theme = UI.rebuild_theme()
 			_rebuild_static())
-	Ads.state_changed.connect(func(_s: String) -> void: _apply_layout())
 	get_viewport().size_changed.connect(_apply_layout)
 	Audio.play_music("music_campaign")
-	Ads.show_banner()
 	await get_tree().process_frame
 	_apply_layout()
 	mapview.fit_world()
@@ -65,9 +63,6 @@ func _ready() -> void:
 	_refresh_all()
 	_show_pending_events()
 	Tutorial.start(self)
-
-func _exit_tree() -> void:
-	Ads.hide_banner()
 
 ## --- construction ---------------------------------------------------------------------------------
 func _build() -> void:

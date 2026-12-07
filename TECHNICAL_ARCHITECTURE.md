@@ -6,7 +6,7 @@ UI (scripts/ui/*, scenes/*)  ──cmd_*──▶  Game (autoload GameManager)  
         ▲                                   │ signals (state_changed, notes…)         ▲
         └───────────────────────────────────┘                                         └─ Saves (JSON, versioned)
 Defs (autoload): immutable content tables from data/*.json      Loc: EN/TR      Settings: user://settings.json
-Ads (autoload): banner only      Audio (autoload): buses, music/SFX
+Ads (autoload): interstitial/5 turns     Audio (autoload): buses, music/SFX
 ```
 * **State** (`scripts/core/gs.gd`): `{meta, turn, date, countries, provinces, armies, wars, diplomacy, events, objectives, rng, _c(cache, never saved)}`. Pure JSON types. Armies/countries/provinces keyed by string ids.
 * **Turn** (`turn_manager.gd`): 3 months per turn. Order (see `TurnManager.end_turn`): AI decisions and recruit queues → army movement → battles → sieges → supply → rebels → trade routing → per-country economy, construction, research → population → politics → market update → diplomacy upkeep → events/victory/statistics → quantize. Alternating-half updates (opinions, unrest) and caches keep a 410-province turn at ≈0.15–0.55 s on desktop.

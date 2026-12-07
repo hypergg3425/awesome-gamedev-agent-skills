@@ -22,7 +22,6 @@ func _ready() -> void:
 	if def.is_empty():
 		Nav.go(get_tree(), "scenarios")
 		return
-	Ads.show_banner()
 	var def_player := str(def.get("default_player", def["countries"].keys()[0]))
 	state = ScenarioLoader.build(def, def_player, "normal", 1)
 	Game.state = state

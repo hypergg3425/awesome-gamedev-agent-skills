@@ -1,174 +1,185 @@
 extends Node
-## AdManager (autoload "Ads"). Anchored adaptive BANNER at the bottom of the screen only.
-## Everything ad related lives here; gameplay code only reads reserved_height() so that its layout
-## keeps clear of the banner. The AdMob plugin (Poing Studios godot-admob-plugin v5.x) is bound
-## dynamically: when it is not installed (desktop, headless, plugin-less builds) the manager reports
-## "unavailable" and the game is unaffected. Consent uses Google's UMP through the same plugin.
+## AdManager (autoload "Ads"). One full-screen interstitial every AdConfig.INTERVAL_TURNS turns the player ends, in
+## campaign play only. No banner exists. The manager listens to Game.turn_ended, keeps a persisted turn counter
+## (Settings "ad_turn_counter"), preloads the ad, and shows it at a safe moment: after the turn has finished
+## processing, never over a dialog / battle report / tutorial, never while a finger is down, never twice within
+## AdConfig.MIN_GAP_MSEC. While the ad is up game audio is muted and the tree is paused; both are restored.
+## Any problem (no plugin, no consent, not loaded, load failure) is a silent no-op: the game is never affected.
 
 signal state_changed(state: String)
 
-var state := "idle"       # idle | unavailable | consent | initializing | loading | loaded | failed | hidden
-var consent_status := "unknown"
-var privacy_options_required := false
+var state := "idle"    # idle | unavailable | consent | loading | loaded | showing | failed
 var last_error := ""
-var _classes := {}
-var _ad_view: Object = null
-var _initialized := false
-var _wanted_visible := false
-var _banner_px := 0
-const FALLBACK_DP := 50.0
-const BANNER_WIDTH_DP := 320     ## anchored adaptive banner of a fixed 320 dp width: ~50 dp tall instead of the full-width tall one
+var backend: AdBackend = null
+var clock: Callable = Time.get_ticks_msec          ## injectable for tests
+var context: Callable = Callable()                 ## injectable for tests: returns the dictionary documented at _ui_context()
+var game_paused := false
+
+var _can_request := false
+var _loaded := false
+var _loading := false
+var _pending_since := -1
+var _last_shown := -1
+var _next_load_at := 0
+var _touches := 0
+var _saved_master_mute := false
+var _saved_tree_paused := false
 
 func _ready() -> void:
 	process_mode = Node.PROCESS_MODE_ALWAYS
-	if not _platform_ok():
+	if OS.get_name() not in ["Android", "iOS"] or not bool(Settings.get_value("ads_enabled")):
 		_set_state("unavailable")
 		return
-	if not _bind_plugin():
-		_set_state("unavailable")
+	var plugin := PluginAdBackend.new()
+	if not plugin.is_available():
 		last_error = "AdMob plugin not installed"
+		_set_state("unavailable")
 		return
-	_start()
+	attach_backend(plugin)
+	_connect_game.call_deferred()
 
-func _platform_ok() -> bool:
-	return OS.get_name() in ["Android", "iOS"] and bool(Settings.get_value("ads_enabled"))
+func _connect_game() -> void:
+	Game.turn_ended.connect(func(_summary: Dictionary) -> void: on_turn_ended())
 
-func _bind_plugin() -> bool:
-	for gc in ProjectSettings.get_global_class_list():
-		_classes[str(gc["class"])] = str(gc["path"])
-	for need in ["AdView", "AdSize", "AdPosition", "AdRequest", "AdListener", "MobileAds", "UserMessagingPlatform", "ConsentRequestParameters", "RequestConfiguration"]:
-		if not _classes.has(need):
-			return false
-	return true
-
-func _cls(name: String) -> GDScript:
-	return load(_classes[name])
+## Start the consent / init / preload sequence on `b`. Also the seam used by tests (fake backend).
+func attach_backend(b: AdBackend) -> void:
+	backend = b
+	if not b.is_available():
+		_set_state("unavailable")
+		return
+	_set_state("consent")
+	b.start(func(allowed: bool) -> void:
+		_can_request = allowed
+		_set_state("idle" if allowed else "unavailable"))
 
 func _set_state(s: String) -> void:
 	state = s
 	state_changed.emit(s)
 
-## --- consent + init -----------------------------------------------------------------------------
-func _start() -> void:
-	_set_state("consent")
-	var ump: Object = _cls("UserMessagingPlatform")
-	var params: Object = _cls("ConsentRequestParameters").new()
-	# the game is not child-directed; no under-age flag is set
-	var ci: Object = ump.consent_information
-	ci.update(params, func() -> void: _on_consent_info_ok(), func(err: Object) -> void: _on_consent_failed(err))
+var consent_status: String:
+	get:
+		return backend.consent_status if backend != null else "unknown"
+var privacy_options_required: bool:
+	get:
+		return backend != null and backend.privacy_options_required
 
-func _on_consent_info_ok() -> void:
-	var ump: Object = _cls("UserMessagingPlatform")
-	_refresh_consent_flags()
-	var ci: Object = ump.consent_information
-	if bool(ci.get_is_consent_form_available()):
-		ump.load_consent_form(func(form: Object) -> void:
-			var st := int(ci.get_consent_status())
-			# 2 == REQUIRED according to ConsentInformation.ConsentStatus
-			if st == 2:
-				form.show(func(_e: Object) -> void:
-					_refresh_consent_flags()
-					_init_sdk()
-			)
-			else:
-				_init_sdk(),
-		func(_err: Object) -> void: _init_sdk())
-	else:
-		_init_sdk()
-
-func _on_consent_failed(err: Object) -> void:
-	last_error = str(err.message) if err != null and "message" in err else "consent update failed"
-	# ads may still be requested; UMP state decides personalisation. Never block the game.
-	_init_sdk()
-
-func _refresh_consent_flags() -> void:
-	var ci: Object = _cls("UserMessagingPlatform").consent_information
-	consent_status = ["unknown", "not_required", "required", "obtained"][clampi(int(ci.get_consent_status()), 0, 3)]
-	privacy_options_required = int(ci.get_privacy_options_requirement_status()) == 2
-
-func _init_sdk() -> void:
-	if _initialized:
-		return
-	_initialized = true
-	_set_state("initializing")
-	var mobile_ads: GDScript = _cls("MobileAds")
-	var rc: Object = _cls("RequestConfiguration").new()
-	rc.max_ad_content_rating = "T"      # a strategy game with historical warfare: no mature-rated ads
-	mobile_ads.set_request_configuration(rc)
-	mobile_ads.initialize()
-	if _wanted_visible:
-		_load_banner()
-	else:
-		_set_state("hidden")
-
-## --- banner ---------------------------------------------------------------------------------------------
-func show_banner() -> void:
-	_wanted_visible = true
-	if state in ["unavailable", "consent", "initializing"]:
-		return
-	if _ad_view == null:
-		_load_banner()
-	else:
-		_ad_view.show()
-		if state == "hidden":
-			_set_state("loaded")
-
-func hide_banner() -> void:
-	_wanted_visible = false
-	if _ad_view != null:
-		_ad_view.hide()
-		_set_state("hidden")
-
-func _load_banner() -> void:
-	if _ad_view != null or not _classes.has("AdView"):
-		return
-	_set_state("loading")
-	var size: Object = _cls("AdSize").get_current_orientation_anchored_adaptive_banner_ad_size(BANNER_WIDTH_DP)
-	var position: Variant = _cls("AdPosition").BOTTOM
-	_ad_view = _cls("AdView").new(AdConfig.banner_unit(), size, position)
-	var listener: Object = _cls("AdListener").new()
-	listener.on_ad_loaded = func() -> void:
-		_banner_px = int(_ad_view.get_height_in_pixels()) if _ad_view else 0
-		_set_state("loaded")
-	listener.on_ad_failed_to_load = func(err: Object) -> void:
-		last_error = str(err.message) if err != null and "message" in err else "load failed"
-		_destroy_banner()
-		_set_state("failed")
-		# retry later without blocking anything
-		get_tree().create_timer(60.0).timeout.connect(func() -> void:
-			if _wanted_visible and state == "failed":
-				_load_banner())
-	_ad_view.ad_listener = listener
-	_ad_view.load_ad(_cls("AdRequest").new())
-
-func _destroy_banner() -> void:
-	if _ad_view != null:
-		_ad_view.destroy()
-		_ad_view = null
-
-func _exit_tree() -> void:
-	_destroy_banner()
-
-## Height (in the game's virtual pixels) the UI must keep free at the bottom of the screen.
-func reserved_height() -> float:
-	if state in ["unavailable", "failed", "idle"] or not _wanted_visible:
-		return 0.0
-	var win := DisplayServer.window_get_size()
-	var vs := get_viewport().get_visible_rect().size
-	var ratio := vs.y / maxf(float(win.y), 1.0)
-	var h: float
-	if _banner_px > 0:
-		h = float(_banner_px) * ratio
-	else:
-		# not measured yet: reserve the typical adaptive banner height (dp -> px via screen scale)
-		h = FALLBACK_DP * Layout.dpi() / 160.0 * ratio
-	return clampf(h, 0.0, vs.y * 0.2)
-
-## UMP privacy options form (required to be reachable from settings when privacy_options_required).
 func show_privacy_options() -> void:
-	if state == "unavailable":
-		return
-	_cls("UserMessagingPlatform").show_privacy_options_form(func(_e: Object) -> void: _refresh_consent_flags())
+	if backend != null:
+		backend.show_privacy_options()
 
 func status_text_key() -> String:
 	return "ADS_STATE_" + state.to_upper()
+
+## Banners were removed; kept only because UI.bottom_reserve() still reads it. Always zero.
+func reserved_height() -> float:
+	return 0.0
+
+## --- turn counting + scheduling -----------------------------------------------------------------------------------
+func turn_counter() -> int:
+	return int(Settings.get_value("ad_turn_counter"))
+
+## Called once per fully processed turn. Counts it (unless tutorial / not campaign) and arms a show when due.
+func on_turn_ended() -> void:
+	var ctx := _ui_context()
+	if not bool(ctx["campaign"]) or bool(ctx["tutorial"]):
+		return
+	var n := turn_counter() + 1
+	Settings.set_value("ad_turn_counter", n)
+	if AdPolicy.is_due(n):
+		_pending_since = int(clock.call())
+	if n % AdConfig.INTERVAL_TURNS >= AdConfig.INTERVAL_TURNS - 2 or n % AdConfig.INTERVAL_TURNS == 0:
+		_preload()     # two turns ahead, so the ad is ready (and fresh: loaded ads expire) when it is due
+
+func _process(_dt: float) -> void:
+	tick()
+
+## Polled; shows the armed ad as soon as the moment is safe, drops it after SAFE_WAIT_MSEC.
+func tick() -> void:
+	if _pending_since < 0 or state == "showing":
+		return
+	var now := int(clock.call())
+	if now - _pending_since > AdConfig.SAFE_WAIT_MSEC:
+		_pending_since = -1
+		return
+	if not _loaded:
+		_preload()
+		return
+	if now - _pending_since < AdConfig.SETTLE_MSEC or not AdPolicy.gap_ok(now, _last_shown) or not _safe_now():
+		return
+	_show()
+
+func _safe_now() -> bool:
+	var ctx := _ui_context()
+	return bool(ctx["campaign"]) and not bool(ctx["tutorial"]) and not bool(ctx["dialog"]) and not bool(ctx["busy"]) \
+		and not bool(ctx["touching"]) and _touches == 0
+
+## {campaign, tutorial, dialog, busy, touching}: campaign = a live campaign screen with state; dialog = any modal
+## (event, battle report, request, pause menu) open; busy = turn resolving, game over or events pending.
+func _ui_context() -> Dictionary:
+	if context.is_valid():
+		return context.call()
+	var scene := get_tree().current_scene if is_inside_tree() else null
+	var campaign := scene is CampaignScreen and Game.has_state()
+	var ctx := {"campaign": campaign, "tutorial": false, "dialog": false, "busy": false,
+		"touching": Input.is_mouse_button_pressed(MOUSE_BUTTON_LEFT)}
+	if campaign:
+		var cs: CampaignScreen = scene
+		ctx["dialog"] = cs.overlay_layer.get_child_count() > 0
+		for c in cs.get_children():
+			if c is Tutorial:
+				ctx["tutorial"] = true
+		ctx["busy"] = Game.turn_busy or bool(Game.state.get("game_over", false)) or not Game.pending_events().is_empty()
+	return ctx
+
+func _input(e: InputEvent) -> void:
+	if e is InputEventScreenTouch:
+		_touches += 1 if (e as InputEventScreenTouch).pressed else -1
+		_touches = maxi(_touches, 0)
+
+## --- load / show ----------------------------------------------------------------------------------------------------
+func _preload() -> void:
+	if _loaded or _loading or not _can_request or backend == null or int(clock.call()) < _next_load_at:
+		return
+	_loading = true
+	_set_state("loading")
+	backend.load_interstitial(AdConfig.interstitial_unit(),
+		func() -> void:
+			_loading = false
+			_loaded = true
+			_set_state("loaded"),
+		func(msg: String) -> void:
+			_loading = false
+			last_error = msg
+			_next_load_at = int(clock.call()) + AdConfig.RETRY_LOAD_MSEC
+			_set_state("failed"))
+
+func _show() -> void:
+	_pending_since = -1
+	_loaded = false
+	_last_shown = int(clock.call())
+	_set_state("showing")
+	_enter_ad()
+	backend.show_interstitial(func() -> void: pass, func() -> void: _leave_ad(), func(msg: String) -> void:
+		last_error = msg
+		_leave_ad())
+
+## Mute game audio and pause the game for the duration of the ad; _leave_ad() restores the previous values.
+func _enter_ad() -> void:
+	var master := AudioServer.get_bus_index("Master")
+	_saved_master_mute = AudioServer.is_bus_mute(master)
+	AudioServer.set_bus_mute(master, true)
+	game_paused = true
+	if is_inside_tree():
+		_saved_tree_paused = get_tree().paused
+		get_tree().paused = true
+
+func _leave_ad() -> void:
+	AudioServer.set_bus_mute(AudioServer.get_bus_index("Master"), _saved_master_mute)
+	game_paused = false
+	if is_inside_tree():
+		get_tree().paused = _saved_tree_paused
+	_set_state("idle")
+
+func _exit_tree() -> void:
+	if backend != null:
+		backend.destroy()

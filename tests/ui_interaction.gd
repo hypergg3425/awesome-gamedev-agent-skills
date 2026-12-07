@@ -3,7 +3,7 @@ extends Node
 ## viewport, so they exercise the same GUI routing as a finger on a phone: toolbar taps, sheets, province selection,
 ## one-finger pan, pinch zoom, long press, accidental-gesture guard, End turn, back button, tutorial skip and replay.
 ## Run: xvfb-run -a -s "-screen 0 2560x1440x24" godot --path . --rendering-driver opengl3 res://tests/ui_interaction.tscn
-##      [-- size=1280x720 touch=1 ad_reserve=50 lang=tr]     Exit code 0 = all assertions passed.
+##      [-- size=1280x720 touch=1 lang=tr]     Exit code 0 = all assertions passed.
 
 var checks := 0
 var failures: Array = []
@@ -103,10 +103,6 @@ func _ready() -> void:
 		Layout.override_mobile = true
 		# a phone with fewer pixels has a lower dpi at the same physical size (420 dpi at 900 px of height)
 		Layout.override_dpi = clampf(420.0 * float(get_window().size.y) / 900.0, 160.0, 420.0)
-	if args.has("ad_reserve"):
-		Ads.state = "loaded"
-		Ads._wanted_visible = true
-		Ads._banner_px = int(float(args["ad_reserve"]) * Layout.dpi() / 160.0)
 	if args.has("lang"):
 		Settings.set_value("language", args["lang"], false)
 		Loc.set_language(args["lang"])

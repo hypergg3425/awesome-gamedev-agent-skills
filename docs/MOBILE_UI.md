@@ -23,10 +23,8 @@ edits, item lists keep STOP. `UI.scroll`, `Dialogs.frame`, `Sheet` (body + tab s
 The country list (`CountryList`) is a custom virtualised control with its own drag + inertia.
 Tests: `tests/ui_interaction.gd` (`_test_touch_scroll`, `_test_country_select`).
 
-## 3. Ad banner
-Banner only. `AdManager` now requests an anchored adaptive banner of **320 dp width** (about 50 dp tall) instead of the full-width one,
-and the fallback reservation uses the real screen density (`Layout.dpi()/160`). `UI.bottom_reserve()` returns the banner height in
-virtual px; Campaign layout, menus (`Nav.safe_root`), dialogs and the tutorial subtract it. `ui_layout_check` takes `ad_reserve=<dp>`.
+## 3. Ads
+The ad banner was removed (interstitial-only advertising, see docs/ADMOB_SETUP.md). `Ads.reserved_height()` always returns 0; UI code that still subtracts `UI.bottom_reserve()` is a no-op.
 
 ## 4. Toolbar captions
 Toolbar buttons show icon above a short caption (`TB_*` keys, tooltip keeps the full name). Buttons are `CampaignLayout.TOOL_W_MIN` (96) wide.
@@ -61,5 +59,4 @@ jitter, army select/toggle, drag with army selected, 6 px jitter / 25 px move / 
 Known limit: touch handling of third-party ScrollContainers relies on the engine's own deadzone cancel (TouchScroll).
 
 ## Known limits
-* Banner height is measured by the plugin on a device; the emulated value in tests is `ad_reserve` dp.
 * Smallest text (Tiny) is ~10 dp on a 420 dpi phone.

@@ -116,6 +116,7 @@ jobs:
         run: |
           echo "$ANDROID_KEYSTORE_BASE64" | base64 -d > "$RUNNER_TEMP/release.keystore"
           export GODOT_ANDROID_KEYSTORE_RELEASE_PATH="$RUNNER_TEMP/release.keystore"
+          tools/ci/set_admob_app_id.sh release     # production AdMob app id only in the release manifest
           godot --headless --path . --export-release "Android Release (AAB)" build/android/imperium-release.aab
           test -s build/android/imperium-release.aab
           jarsigner -verify build/android/imperium-release.aab

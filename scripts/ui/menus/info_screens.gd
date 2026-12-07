@@ -5,7 +5,6 @@ extends RefCounted
 static func _frame(host: Control, title_key: String) -> VBoxContainer:
 	host.theme = UI.theme()
 	Nav.background(host, "res://assets/backgrounds/menu_bg.png", 0.7)
-	Ads.show_banner()
 	var root := Nav.safe_root(host)
 	var v := VBoxContainer.new()
 	root.add_child(v)

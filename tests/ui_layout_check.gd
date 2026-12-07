@@ -6,8 +6,8 @@ extends Node
 ##   * key chrome (HUD, toolbar, End-turn, province panel, sheet, mode strip, move bar, popups) never overlap,
 ##   * buttons meet the touch-target minimum and the tutorial card never covers its highlighted target.
 ## Run: xvfb-run -a -s "-screen 0 2560x1440x24" godot --path . --rendering-driver opengl3 res://tests/ui_layout_check.tscn
-##      [-- sizes=800x360,1280x720 only=campaign,menu touch=1 lang=tr scale=1.3 notch=1 ad_reserve=50 verbose=1]
-##      ad_reserve=<dp> simulates an AdMob banner of that height in dp (default: 100 physical px). touch=1 emulates a phone whose dpi scales with
+##      [-- sizes=800x360,1280x720 only=campaign,menu touch=1 lang=tr scale=1.3 notch=1 verbose=1]
+##      touch=1 emulates a phone whose dpi scales with
 ##      the window height (420 dpi at 900 px); dpi=<n> pins it instead.
 ## Exit code 0 = all assertions passed.
 
@@ -24,8 +24,6 @@ var checks := 0
 var screens_checked := 0
 var _screen: Control
 var _cur_size := ""
-var _banner_px := 0
-var ad_reserve_dp := -1.0
 var fixed_dpi := false
 
 func _ready() -> void:
@@ -39,7 +37,6 @@ func _ready() -> void:
 	touch = str(args.get("touch", "0")) == "1"
 	notch = str(args.get("notch", "0")) == "1"
 	verbose = str(args.get("verbose", "0")) == "1"
-	ad_reserve_dp = float(args.get("ad_reserve", "-1"))
 	if args.has("lang"):
 		Settings.set_value("language", args["lang"], false)
 		Loc.set_language(args["lang"])
@@ -83,10 +80,7 @@ func _resize(sz: String) -> void:
 	await _frames(4)
 
 func _set_env() -> void:
-	# simulate an ad banner (100 physical px) and, optionally, a camera notch
-	Ads.state = "loaded"
-	Ads._wanted_visible = true
-	Ads._banner_px = 100 if ad_reserve_dp < 0.0 else int(ad_reserve_dp * Layout.dpi() / 160.0)
+	# optionally simulate a camera notch (there is no ad banner any more)
 	UI.insets_override = {"left": 40.0, "top": 0.0, "right": 40.0, "bottom": 18.0} if notch else {}
 
 func _show(scene: Node) -> void:

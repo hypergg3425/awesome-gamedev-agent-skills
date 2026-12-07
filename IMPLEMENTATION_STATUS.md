@@ -24,7 +24,7 @@ Legend: ✅ implemented + automated tests · 🟢 implemented, verified by headl
 | Save: atomic writes, verified .bak healing, `.corrupt` retention, v1→v4 migration, lifecycle autosave, hotseat seat persisted | ✅ | `t_save`, `t_save2` |
 | Scenario editor model API (+ names, objectives, events, map_set) | ✅🟢 | `t_editor2`; custom map geometry import = documented stub interface only |
 | Hotseat | ✅ | `t_hotseat` |
-| Advertising: banner only (developer app id + production banner unit in release builds; test unit in debug) | 🟡❓ | `t_ads`; plugin v5.1.0; never run on a device |
+| Advertising: interstitial only, every 5th turn, no banner (production app id + interstitial unit in release builds only; Google test ids in debug/tests) | 🟡❓ | `t_ads`; plugin v5.1.0; never run on a device |
 | Android: debug APK (119.6 MB) + release AAB (64.1 MB, **throw-away key**) built with the real toolchain | 🟡❓ | statically inspected; never installed or run |
 | Online multiplayer | ⛔ | future work; not claimed |
 | Performance on a phone | ❓ | desktop only; see PERFORMANCE_REPORT.md |
