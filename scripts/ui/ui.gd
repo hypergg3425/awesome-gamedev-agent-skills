@@ -310,9 +310,13 @@ static func _circle_tex(d: int, c: Color) -> Texture2D:
 	return ImageTexture.create_from_image(img)
 
 ## --- widget helpers ----------------------------------------------------------------------------
+## Cinzel draws lower-case letters as small capitals with an undotted i, so Turkish headings are set in
+## upper case (i -> İ, ı -> I) to keep the two letters distinct.
+const CAPS_VARIATIONS: Array[String] = ["Title", "Heading", "Sub", "InkHeading", "Hero"]
+
 static func label(text: String, variation: String = "", align: int = -1, wrap: bool = false) -> Label:
 	var l := Label.new()
-	l.text = text
+	l.text = Loc.upper(text) if Loc.lang == "tr" and variation in CAPS_VARIATIONS else text
 	if variation != "":
 		l.theme_type_variation = variation
 	if align >= 0:

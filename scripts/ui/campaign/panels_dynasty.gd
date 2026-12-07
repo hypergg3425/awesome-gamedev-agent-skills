@@ -10,7 +10,7 @@ static func build(sheet: Sheet, _screen: CampaignScreen) -> void:
 	sheet.add_tab("claims", "DYN_TAB_CLAIMS", func(b: VBoxContainer) -> void: _claims(b))
 
 static func _person(parent: Control, r: Dictionary, rel: String, extra: String = "") -> void:
-	var line := "%s  ·  %s  ·  %s %d" % [str(r["name"]), rel, Loc.t("C_AGE"), int(float(r["age"]))]
+	var line := "%s  ·  %s  ·  %s %d" % [Loc.person(str(r["name"])), rel, Loc.t("C_AGE"), int(float(r["age"]))]
 	parent.add_child(UI.label(line, "Value", -1, true))
 	parent.add_child(UI.label("%s %d   %s %d   %s %d   ♥ %d%s" % [Loc.t("SKILL_ADM"), int(r["adm"]), Loc.t("SKILL_DIP"), int(r["dip"]), Loc.t("SKILL_MIL"), int(r["mil"]), int(float(r.get("health", 80.0))), extra], "Tiny", -1, true))
 
@@ -19,7 +19,7 @@ static func _house(b: VBoxContainer) -> void:
 	var c: Dictionary = Game.pc()
 	var d := DynastySystem.st(c)
 	var top := Sheet.card(b)
-	top.add_child(UI.label(str(d["name"]) if str(d["name"]) != "" else Defs.gov_name(c["gov"]), "Heading"))
+	top.add_child(UI.label(Loc.person(str(d["name"])) if str(d["name"]) != "" else Defs.gov_name(c["gov"]), "Heading"))
 	top.add_child(UI.label(Loc.t("DYN_LAW_" + str(d["law"]).to_upper()), "Small", -1, true))
 	if not DynastySystem.is_hereditary(c):
 		top.add_child(UI.label(Loc.t("DYN_NOT_HEREDITARY"), "Small", -1, true))
@@ -29,14 +29,14 @@ static func _house(b: VBoxContainer) -> void:
 	Sheet.header(rc, Loc.t("C_RULER"))
 	_person(rc, c["ruler"], Loc.t("DYN_REL_RULER"), "   ⚠" if bool(c["ruler"].get("ill", false)) else "")
 	if d["consort"] is Dictionary:
-		rc.add_child(UI.label("%s: %s (%d)" % [Loc.t("DYN_CONSORT"), str(d["consort"]["name"]), int(float(d["consort"]["age"]))], "Tiny", -1, true))
+		rc.add_child(UI.label("%s: %s (%d)" % [Loc.t("DYN_CONSORT"), Loc.person(str(d["consort"]["name"])), int(float(d["consort"]["age"]))], "Tiny", -1, true))
 	if int(c.get("regency", 0)) > 0 and d["regent"] is Dictionary:
-		rc.add_child(UI.label(Loc.tf("DYN_REGENT", {"name": str(d["regent"]["name"]), "n": int(c["regency"])}), "Warn", -1, true))
+		rc.add_child(UI.label(Loc.tf("DYN_REGENT", {"name": Loc.person(str(d["regent"]["name"])), "n": int(c["regency"])}), "Warn", -1, true))
 	var cr: Variant = d["crisis"]
 	if cr is Dictionary:
 		var cc := Sheet.card(b)
 		Sheet.header(cc, Loc.t("DYN_DISPUTE"))
-		cc.add_child(UI.label(Loc.tf("DYN_DISPUTE_TEXT", {"rival": str(cr["rival"]["name"]), "n": maxi(0, int(cr["ends"]) - int(s["turn"]))}), "Small", -1, true))
+		cc.add_child(UI.label(Loc.tf("DYN_DISPUTE_TEXT", {"rival": Loc.person(str(cr["rival"]["name"])), "n": maxi(0, int(cr["ends"]) - int(s["turn"]))}), "Small", -1, true))
 		var bo := UI.button(Loc.tf("DYN_BUY_OFF", {"cost": int(DynastySystem.crisis_cost(s, Game.active_player))}), func() -> void: Game.cmd_buy_off_rival(), "Primary")
 		bo.disabled = float(c["gold"]) < DynastySystem.crisis_cost(s, Game.active_player)
 		cc.add_child(bo)
@@ -81,7 +81,7 @@ static func _marriage(b: VBoxContainer, sheet: Sheet) -> void:
 			_royal = int(ids[0])
 		for r in avail:
 			var rid := int(r["id"])
-			var bt := UI.button("%s (%d)" % [str(r["name"]), int(float(r["age"]))], func() -> void:
+			var bt := UI.button("%s (%d)" % [Loc.person(str(r["name"])), int(float(r["age"]))], func() -> void:
 				_royal = rid
 				sheet.refresh(), "Primary" if rid == _royal else "Tab")
 			pick.add_child(bt)

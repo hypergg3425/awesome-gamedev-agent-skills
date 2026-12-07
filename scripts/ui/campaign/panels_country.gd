@@ -29,13 +29,13 @@ static func _overview(b: VBoxContainer, screen: CampaignScreen) -> void:
 	var pr := HBoxContainer.new()
 	pr.add_child(PortraitView.make(ru, c))
 	rc.add_child(pr)
-	Sheet.kv(rc, Loc.t("C_NAME"), "%s %s" % [str(ru["name"]), ("(" + str(c["dynasty"]) + ")") if str(c["dynasty"]) != "" else ""])
+	Sheet.kv(rc, Loc.t("C_NAME"), "%s %s" % [Loc.person(str(ru["name"])), ("(" + Loc.person(str(c["dynasty"])) + ")") if str(c["dynasty"]) != "" else ""])
 	Sheet.kv(rc, Loc.t("C_AGE"), str(int(float(ru["age"]))))
 	Sheet.kv(rc, Loc.t("SKILL_ADM"), "%d" % int(ru["adm"]), Loc.t("TIP_SKILL_ADM"))
 	Sheet.kv(rc, Loc.t("SKILL_DIP"), "%d" % int(ru["dip"]), Loc.t("TIP_SKILL_DIP"))
 	Sheet.kv(rc, Loc.t("SKILL_MIL"), "%d" % int(ru["mil"]), Loc.t("TIP_SKILL_MIL"))
 	if c["heir"] != null:
-		Sheet.kv(rc, Loc.t("C_HEIR"), "%s (%d)" % [str(c["heir"]["name"]), int(float(c["heir"]["age"]))])
+		Sheet.kv(rc, Loc.t("C_HEIR"), "%s (%d)" % [Loc.person(str(c["heir"]["name"])), int(float(c["heir"]["age"]))])
 	elif "succession_crisis" in Defs.governments[c["gov"]].get("features", []):
 		var w := UI.label(Loc.t("C_NO_HEIR"), "Warn")
 		rc.add_child(w)

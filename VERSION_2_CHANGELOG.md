@@ -45,3 +45,9 @@
 * **HUD:** toolbar captions; treasury chip with separate net-per-turn (arrow, green/red); single toast layer.
 * **Country select:** virtualised list with flag, name, government and rank, search, recommended first; new heraldic fallback flags.
 * **Turkish:** "Kampanya" -> "Senaryo Modu" / "Yeni Senaryo" / "Senaryoyu başlat" (and related strings).
+
+## Turkish audit (workstream X)
+* **Ruler / heir / dynasty names** are now localized at display time: `Loc.person()` looks the canonical English string up in `data/names/person_tr.json` (built by `tools/names/person_tr.py`: titles from a title table, regnal numerals "II. Mehmed", epithets, "of Place", historical spellings such as "II. Kılıç Arslan", "Selahaddin Eyyubi", "Melikşah"; modern leaders "Cumhurbaşkanı Donald Trump", "Başbakan ...", "Kral ..."). Generated names (council / house / heir / claimant / "X the Bold") are composed through `NAME_*` keys and the epithet table.
+* **Headings:** Cinzel draws lower case as small capitals with an undotted i, so Turkish `Title/Heading/Sub/Hero/InkHeading` labels are upper-cased with `Loc.upper()` (i -> İ, ı -> I).
+* **Data fixes:** "İstihkâm Birlikleri", Turkish province spellings (Tekirdağ, Eskişehir, Balıkesir, Şanlıurfa, Diyarbakır, İstanbul), English fragments in Turkish province names, "Ormanlar Gölü", "Moravya Markgrafı", Seine-et-Marne / Quảng Nam spelling.
+* **Tooling:** `tools/audit_turkish.py` (scanner), `tests/t_turkish.gd`.

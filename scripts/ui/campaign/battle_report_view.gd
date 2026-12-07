@@ -135,7 +135,7 @@ static func _page(v: VBoxContainer, s: Dictionary, r: Dictionary) -> void:
 		v.add_child(UI.label("• " + Loc.t(str(rs)), "Small", -1, true))
 	# every factor with its numeric contribution (percent change of the side's effectiveness)
 	for ev in r.get("events", []):
-		v.add_child(UI.label("• " + Loc.tf("BR_EVENT_" + str(ev["kind"]).to_upper(), {"name": str(ev["name"]), "country": GS.country_name(s, str(ev["owner"]))}), "Small", -1, true))
+		v.add_child(UI.label("• " + Loc.tf("BR_EVENT_" + str(ev["kind"]).to_upper(), {"name": Loc.person(str(ev["name"])), "country": GS.country_name(s, str(ev["owner"]))}), "Small", -1, true))
 	var grid := GridContainer.new()
 	grid.columns = 3
 	grid.add_theme_constant_override("h_separation", 24)

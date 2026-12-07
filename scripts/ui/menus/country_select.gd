@@ -187,7 +187,7 @@ func choose(cid: String) -> void:
 	info.add_child(h)
 	info.add_child(UI.hsep())
 	var bud := EconomySystem.budget(state, cid)
-	Sheet.kv(info, Loc.t("C_RULER"), "%s (%d)" % [str(c["ruler"]["name"]), int(float(c["ruler"]["age"]))])
+	Sheet.kv(info, Loc.t("C_RULER"), "%s (%d)" % [Loc.person(str(c["ruler"]["name"])), int(float(c["ruler"]["age"]))])
 	Sheet.kv(info, Loc.t("C_PROVINCES"), str(GS.owned(state, cid).size()))
 	Sheet.kv(info, Loc.t("C_POPULATION"), UI.fmt(DiplomacySystem.total_pop(state, cid) * 1000.0))
 	Sheet.kv(info, Loc.t("C_INCOME"), "%.0f" % float(bud["income"]))

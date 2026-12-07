@@ -62,7 +62,7 @@ unit('field_guns', 'artillery', 'Field Guns', 'Sahra Topları', 17, 1, 3, 6, 2, 
 unit('rifled_artillery', 'artillery', 'Rifled Artillery', 'Yivli Toplar', 24, 1, 4, 7, 2, 36, 2.1, 1.0, siege=9, tech=['artillery', 4], mats=dict(iron=1.8, coal=0.3))
 # engineers
 unit('sappers', 'engineer', 'Sappers', 'Lağımcılar', 0, 2, 4, 5, 2, 14, 0.8, 0.8, siege=4, tech=['fortification', 1], mats=dict(wood=0.3))
-unit('field_engineers', 'engineer', 'Field Engineers', 'Istihkam Birlikleri', 2, 2, 5, 6, 2, 18, 1.0, 0.8, siege=8, tech=['fortification', 3], mats=dict(wood=0.3, iron=0.2))
+unit('field_engineers', 'engineer', 'Field Engineers', 'İstihkâm Birlikleri', 2, 2, 5, 6, 2, 18, 1.0, 0.8, siege=8, tech=['fortification', 3], mats=dict(wood=0.3, iron=0.2))
 # naval (a "regiment" here is a squadron of ships; no manpower pool drain, uses gold + wood)
 unit('cog', 'naval', 'Cogs', 'Kogalar', 1, 2, 3, 4, 3, 14, 0.8, 0.5, mats=dict(wood=1.0), naval=True, cap=3)
 unit('galley', 'naval', 'Galleys', 'Kadırgalar', 3, 5, 3, 5, 3, 16, 0.9, 0.5, mats=dict(wood=1.0), naval=True, cap=1)
