@@ -60,7 +60,7 @@ static func show_event(host: Control, s: Dictionary, entry: Dictionary, on_done:
 		var available: bool = o in opts
 		var ob := Button.new()
 		ob.focus_mode = Control.FOCUS_NONE
-		ob.custom_minimum_size = Vector2(0, 56)
+		ob.custom_minimum_size = Vector2(0, Layout.ctl_px())
 		ob.clip_text = false
 		ob.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
 		ob.text = Loc.tx(o["name"])

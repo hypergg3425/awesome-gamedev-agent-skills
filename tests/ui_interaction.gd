@@ -579,12 +579,42 @@ func _test_end_turn() -> void:
 		var ev: Dictionary = Game.pending_events()[0]
 		var e: Dictionary = Defs.events[ev["id"]]
 		Game.cmd_event_choice(ev["uid"], e["options"][0]["id"])
+	# army tap state: select an own army, start a move preview, end the turn -> everything is reset
+	var army_pid := ""
+	var army_id := ""
+	var far_pid := ""
+	for aid in Game.state["armies"]:
+		var a: Dictionary = Game.state["armies"][aid]
+		if a["owner"] == Game.active_player and str(a["loc"]) != "" and army_pid == "":
+			army_pid = str(a["loc"])
+			army_id = str(aid)
+	if army_pid != "":
+		for nb in Defs.neighbors(army_pid):
+			if far_pid == "" and Game.state["provinces"][nb]["owner"] == Game.active_player:
+				far_pid = nb
+		cs.select_army(army_id)
+		if far_pid != "":
+			cs._preview_move(army_id, far_pid)
+			_ok(cs.move_bar.visible, "move preview open before ending the turn")
+		_ok(Game.selected_army == army_id, "army selected before ending the turn")
 	await _tap_control(cs.end_btn)
 	await get_tree().create_timer(1.5).timeout
 	await _frames(3)
 	_ok(int(Game.state["turn"]) == turn0 + 1, "End turn button advances the turn (%d -> %d)" % [turn0, int(Game.state["turn"])])
+	if army_pid != "":
+		_ok(Game.selected_army == "" and not cs.move_bar.visible and cs._pending_move.is_empty(), "ending the turn resets the army tap state (army '%s', preview %s)" % [Game.selected_army, cs.move_bar.visible])
 	for c in cs.overlay_layer.get_children():
 		c.queue_free()
+	await _clean_slate()
+	if army_pid != "":
+		var a2: Dictionary = Game.state["armies"].get(army_id, {})
+		if not a2.is_empty() and str(a2["loc"]) != "":
+			var p2 := await _province_pos(str(a2["loc"]))
+			await _tap(p2)
+			_ok(Game.selected_army == army_id, "first tap after the turn selects the army again (got '%s')" % Game.selected_army)
+			await _tap(p2)
+			_ok(Game.selected_army == "" and Game.selected_province == str(a2["loc"]), "second tap selects the land")
+	await _clean_slate()
 
 ## --- touch scrolling (finger drag must scroll even when it starts on a button; a tap must still press) ----------------
 func _scrollable_content(n: int) -> Array:

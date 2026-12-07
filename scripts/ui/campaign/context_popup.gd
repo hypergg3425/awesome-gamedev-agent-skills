@@ -61,7 +61,7 @@ func build(kind: String) -> void:
 	tv.add_child(nm)
 	tv.add_child(UI.label(GS.country_name(s, owner), "Tiny"))
 	head.add_child(tv)
-	head.add_child(UI.icon_button("close", func() -> void: dismiss(), Loc.t("UI_CLOSE"), 40.0))
+	head.add_child(UI.icon_button("close", func() -> void: dismiss(), Loc.t("UI_CLOSE")))
 	v.add_child(head)
 	v.add_child(UI.hsep())
 	var pd: Dictionary = Defs.provinces[pid]
@@ -87,7 +87,7 @@ func build(kind: String) -> void:
 	acts.add_child(open)
 	acts.add_child(UI.icon_button("zoom_in", func() -> void:
 		dismiss()
-		screen.mapview.focus_province(pid, 4.5), Loc.t("UI_FOCUS"), 52.0))
+		screen.mapview.focus_province(pid, 4.5), Loc.t("UI_FOCUS")))
 	v.add_child(acts)
 
 func _army_row(v: VBoxContainer, s: Dictionary, aid: String, emphasise: bool) -> void:

@@ -50,7 +50,7 @@ static func _relations(b: VBoxContainer, screen: CampaignScreen) -> void:
 		var oc: Dictionary = s["countries"][oid]
 		var h := Button.new()
 		h.theme_type_variation = "Tab"
-		h.custom_minimum_size = Vector2(0, 58)
+		h.custom_minimum_size = Vector2(0, Layout.ctl_px() + 14.0)
 		h.focus_mode = Control.FOCUS_NONE
 		var hb := HBoxContainer.new()
 		hb.mouse_filter = Control.MOUSE_FILTER_IGNORE
@@ -62,7 +62,9 @@ static func _relations(b: VBoxContainer, screen: CampaignScreen) -> void:
 		var nm := UI.label(GS.country_name(s, oid), "Value")
 		nm.size_flags_horizontal = Control.SIZE_EXPAND_FILL
 		nm.mouse_filter = Control.MOUSE_FILTER_IGNORE
-		nm.clip_text = true
+		nm.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART   # long names wrap to a second line instead of ending in "..."
+		nm.vertical_alignment = VERTICAL_ALIGNMENT_CENTER
+		nm.add_theme_font_size_override("font_size", UI.fs(20 if nm.text.length() <= 18 else 16))
 		hb.add_child(nm)
 		var ic := _status_icons(s, me, oid)
 		hb.add_child(ic)
@@ -114,9 +116,10 @@ static func _country_detail(b: VBoxContainer, screen: CampaignScreen, oid: Strin
 	var top := Sheet.card(b)
 	var h := HBoxContainer.new()
 	h.add_theme_constant_override("separation", 12)
-	h.add_child(FlagView.make(oc["flag"], Util.color_from(oc["color"]), Vector2(84, 56)))
+	h.add_child(FlagView.make(oc["flag"], Util.color_from(oc["color"]), Vector2(64, 42) if Layout.is_touch_device() else Vector2(84, 56)))
 	var v := VBoxContainer.new()
-	v.add_child(UI.label(GS.country_name(s, oid), "Heading"))
+	v.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+	v.add_child(UI.label(GS.country_name(s, oid), "Heading", -1, true))
 	v.add_child(UI.label("%s – %s" % [Defs.gov_name(oc["gov"]), str(oc["ruler"]["name"])], "Small"))
 	h.add_child(v)
 	top.add_child(h)

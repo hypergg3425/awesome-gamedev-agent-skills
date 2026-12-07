@@ -56,7 +56,7 @@ static func _branch(b: VBoxContainer, screen: CampaignScreen, branch: String) ->
 			var chk := TechSystem.can_research(s, cid, tid)
 			var btn := Button.new()
 			btn.focus_mode = Control.FOCUS_NONE
-			btn.custom_minimum_size = Vector2(0, 74)
+			btn.custom_minimum_size = Vector2(0, Layout.ctl_px() + 16.0)
 			btn.size_flags_horizontal = Control.SIZE_EXPAND_FILL
 			btn.theme_type_variation = "Primary" if done else ("" if chk["ok"] or tid == cur else "Tab")
 			btn.text = "%s\n%s" % [Fmt.roman(lv), "✓" if done else (str(int(TechSystem.cost_rp(s, cid, tid))) if true else "")]

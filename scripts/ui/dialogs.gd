@@ -85,7 +85,7 @@ static func _title_row(head: VBoxContainer, title: String, close: Callable = Cal
 	t.size_flags_horizontal = Control.SIZE_EXPAND_FILL
 	h.add_child(t)
 	if close.is_valid():
-		h.add_child(UI.icon_button("close", close, Loc.t("UI_CLOSE"), 48.0))
+		h.add_child(UI.icon_button("close", close, Loc.t("UI_CLOSE")))
 	head.add_child(h)
 	head.add_child(UI.hsep())
 

@@ -130,6 +130,23 @@ func _country_button(tb: float) -> Button:
 	refs["country_btn"] = b
 	return b
 
+## Country button: wide enough for the whole (short) name; when the name would take more than ~36% of the bar its font
+## shrinks (down to 14 px) instead of ending in an ellipsis.
+func _size_country(bar_w: float) -> void:
+	var nm: Label = refs["name"]
+	var btn: Control = refs["country_btn"]
+	var font := nm.get_theme_font("font")
+	var chrome := touch_size() * 0.95 + 6.0 + 6.0 + 14.0   # flag + insets + gap
+	var max_w := maxf(COUNTRY_BTN_W, bar_w * 0.36)
+	var fsize := UI.fs(21)
+	var floor_fs := mini(fsize, 14)
+	var text_w := font.get_string_size(nm.text, HORIZONTAL_ALIGNMENT_LEFT, -1, fsize).x
+	while text_w + chrome > max_w and fsize > floor_fs:
+		fsize -= 1
+		text_w = font.get_string_size(nm.text, HORIZONTAL_ALIGNMENT_LEFT, -1, fsize).x
+	nm.add_theme_font_size_override("font_size", fsize)
+	btn.custom_minimum_size.x = clampf(text_w + chrome, COUNTRY_BTN_W, max_w)
+
 func _date_block() -> Control:
 	var v := VBoxContainer.new()
 	v.add_theme_constant_override("separation", -2)
@@ -243,6 +260,7 @@ func update_from(s: Dictionary, c: Dictionary, pending_events: int) -> void:
 	var b: Dictionary = c.get("budget", {})
 	(refs["flag"] as FlagView).setup(c.get("flag", {}), Util.color_from(c.get("color", "#888888")))
 	refs["name"].text = Loc.tx(c.get("short", c.get("name", "")))
+	_size_country(maxf(size.x, 800.0))
 	refs["date"].text = GS.date_string(s)
 	refs["turn"].text = Loc.tf("UI_TURN_N", {"n": int(s["turn"]) + 1})
 	var net := float(b.get("net", 0.0))
@@ -289,7 +307,7 @@ func fit(width: float, wide_inline: bool) -> void:
 	order.append(refs["date_block"])
 	order.append(refs["name"])   # very narrow phones: the flag alone identifies the country
 	var country_btn: Control = refs["country_btn"]
-	country_btn.custom_minimum_size.x = COUNTRY_BTN_W
+	_size_country(width)
 	var avail := width - 24.0
 	for c in order:
 		if box.get_combined_minimum_size().x <= avail:

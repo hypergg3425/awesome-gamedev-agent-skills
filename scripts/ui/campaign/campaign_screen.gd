@@ -553,6 +553,7 @@ func _run_end_turn() -> void:
 	spin.queue_free()
 	_busy = false
 	if res.get("passed", false):
+		reset_tap_state()
 		_hotseat_handoff()
 		return
 	_after_turn(res)
@@ -590,7 +591,16 @@ func _hotseat_handoff() -> void:
 	overlay_layer.add_child(dim)
 	cmap.refresh()
 
+## Forgets the army-selection tap sequence (selected unit, pending move preview): the next tap on a land with one of
+## your units selects the unit again, and only the tap after that selects the land.
+func reset_tap_state() -> void:
+	if move_bar != null and move_bar.visible:
+		_cancel_move_preview()
+	_pending_move = {}
+	Game.select_army("")
+
 func _after_turn(res: Dictionary) -> void:
+	reset_tap_state()
 	_queue_refresh()
 	var me := Game.active_player
 	fx.turn_banner(GS.date_string(Game.state))
