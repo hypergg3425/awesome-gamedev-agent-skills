@@ -631,7 +631,8 @@ func _test_touch_scroll() -> void:
 	await _frames(2)
 	_ok(sc.scroll_vertical > 80, "finger drag starting on a button scrolls the list (scroll=%d)" % sc.scroll_vertical)
 	_ok(int(presses[0]) == 0, "a scrolling drag does not press the button under the finger (%d presses)" % int(presses[0]))
-	# dragging back down scrolls the other way
+	# dragging back down scrolls the other way (let the kinetic scroll of the first drag settle first)
+	await get_tree().create_timer(0.6).timeout
 	var before := sc.scroll_vertical
 	await _touch(0, from, true)
 	await _drag(0, from, from + Vector2(0, 100))
