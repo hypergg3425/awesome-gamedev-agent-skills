@@ -30,8 +30,29 @@ func test_font_floor_on_touch_only() -> void:
 	Layout.override_mobile = false
 	ok(UI.fs(10) < Layout.MIN_TOUCH_FONT, "desktop: no floor")
 
-func test_bottom_reserve_matches_ads() -> void:
-	near(UI.bottom_reserve(), Ads.reserved_height(), 0.001, "UI.bottom_reserve mirrors Ads.reserved_height")
+func test_no_bottom_reserve() -> void:
+	near(UI.bottom_reserve(), 0.0, 0.001, "no banner: nothing is reserved at the bottom")
+
+func test_project_is_1920x1080_landscape() -> void:
+	eq(int(ProjectSettings.get_setting("display/window/size/viewport_width")), 1920, "viewport width")
+	eq(int(ProjectSettings.get_setting("display/window/size/viewport_height")), 1080, "viewport height")
+	eq(Layout.BASE, Vector2(1920.0, 1080.0), "Layout.BASE matches the project viewport")
+	var o := int(ProjectSettings.get_setting("display/window/handheld/orientation"))
+	ok(o == 0 or o == 2 or o == 4, "orientation is a landscape mode (%d)" % o)
+
+func test_desktop_grid_is_independent_of_the_1920_base() -> void:
+	Layout.override_mobile = false
+	near(Layout.target_scale(Vector2(1920, 1080)), 1.5, 0.001, "1920x1080 desktop lays out a 1280x720 grid")
+	near(Layout.target_scale(Vector2(2400, 1080)), 1.5, 0.001, "2400x1080: height limits the scale")
+	near(Layout.target_scale(Vector2(1024, 768)), 0.9, 0.001, "1024x768: never below 0.9")
+
+func test_compact_controls_are_smaller_than_primary_chrome() -> void:
+	Layout.override_mobile = true
+	Layout.override_dpi = 420.0
+	ok(Layout.ctl_px() >= 40.0 and Layout.ctl_px() <= 56.0, "ctl_px %.1f in 40..56" % Layout.ctl_px())
+	ok(Layout.ctl_px() <= Layout.touch_px() + 0.01, "panel controls never exceed primary chrome")
+	Layout.override_mobile = false
+	Layout.override_dpi = 0.0
 
 func test_turkish_folding_for_search() -> void:
 	eq(CountryList.fold("Osmanlı İmparatorluğu"), "osmanli imparatorlugu", "Turkish letters folded")

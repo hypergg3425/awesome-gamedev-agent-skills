@@ -61,7 +61,7 @@ func _choice(parent: Control, label_key: String, key: String, values: Array, pre
 		ob.add_item(Loc.t(prefix + suffix), i)
 		if v == cur:
 			ob.selected = i
-	ob.custom_minimum_size = Vector2(0, 52)
+	ob.custom_minimum_size = Vector2(0, Layout.ctl_px())
 	ob.item_selected.connect(func(i: int) -> void: Settings.set_value(key, values[i]))
 	parent.add_child(ob)
 
@@ -71,7 +71,7 @@ func _build() -> void:
 	ob.add_item("English", 0)
 	ob.add_item("Türkçe", 1)
 	ob.selected = 0 if Loc.lang == "en" else 1
-	ob.custom_minimum_size = Vector2(0, 52)
+	ob.custom_minimum_size = Vector2(0, Layout.ctl_px())
 	ob.item_selected.connect(func(i: int) -> void: Settings.set_value("language", "en" if i == 0 else "tr"))
 	lang.add_child(ob)
 	var snd := _section("SET_AUDIO")

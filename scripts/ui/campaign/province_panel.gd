@@ -17,7 +17,7 @@ func _init(p_screen: CampaignScreen) -> void:
 	screen = p_screen
 	theme_type_variation = "Sheet"
 	var root := VBoxContainer.new()
-	root.add_theme_constant_override("separation", 6)
+	root.add_theme_constant_override("separation", 3)
 	add_child(root)
 	head = HBoxContainer.new()
 	head.add_theme_constant_override("separation", 8)
@@ -28,10 +28,10 @@ func _init(p_screen: CampaignScreen) -> void:
 	title.size_flags_horizontal = Control.SIZE_EXPAND_FILL
 	title.clip_text = true
 	head.add_child(title)
-	head.add_child(UI.icon_button("zoom_in", func() -> void: screen.mapview.focus_province(pid, 4.5), Loc.t("UI_FOCUS"), 46.0))
+	head.add_child(UI.icon_button("zoom_in", func() -> void: screen.mapview.focus_province(pid, 4.5), Loc.t("UI_FOCUS"), Layout.tab_px()))
 	head.add_child(UI.icon_button("close", func() -> void:
 		dismiss()
-		screen.cmap.select(""), Loc.t("UI_CLOSE"), 46.0))
+		screen.cmap.select(""), Loc.t("UI_CLOSE"), Layout.tab_px()))
 	tabs_row = HBoxContainer.new()
 	tabs_row.add_theme_constant_override("separation", 4)
 	root.add_child(tabs_row)
@@ -40,14 +40,14 @@ func _init(p_screen: CampaignScreen) -> void:
 		var b := UI.button(Loc.t(t[1]), func() -> void:
 			tab = id
 			refresh(), "Tab")
-		b.custom_minimum_size = Vector2(0, 46)
+		b.custom_minimum_size = Vector2(0, Layout.tab_px())
 		b.clip_text = true
 		b.size_flags_horizontal = Control.SIZE_EXPAND_FILL
 		b.set_meta("tab", id)
 		b.set_meta("key", t[1])
 		tabs_row.add_child(b)
 	body = VBoxContainer.new()
-	body.add_theme_constant_override("separation", 6)
+	body.add_theme_constant_override("separation", 4)
 	root.add_child(UI.scroll(body))
 	Loc.language_changed.connect(func(_l: String) -> void:
 		for b in tabs_row.get_children():
@@ -86,6 +86,7 @@ func refresh() -> void:
 	var p: Dictionary = s["provinces"][pid]
 	var owner: String = p["owner"]
 	title.text = Defs.province_name(pid)
+	_fit_title.call_deferred()
 	flag.setup(s["countries"][owner].get("flag", {}), Util.color_from(s["countries"][owner].get("color", "#888")))
 	for b in tabs_row.get_children():
 		(b as Button).theme_type_variation = "Primary" if b.get_meta("tab") == tab else "Tab"
@@ -112,6 +113,12 @@ func _shrinkable(n: Node) -> void:
 			(ch as Label).clip_text = true
 			(ch as Label).text_overrun_behavior = TextServer.OVERRUN_TRIM_ELLIPSIS
 		_shrinkable(ch)
+
+## The province name is one line when it fits (smaller font if needed), two lines otherwise - never an ellipsis.
+func _fit_title() -> void:
+	if not is_inside_tree() or title.size.x < 20.0:
+		return
+	UI.fit_font(title, title.size.x, UI.fs(21), 15)
 
 func _info(s: Dictionary, p: Dictionary) -> void:
 	var pd: Dictionary = Defs.provinces[pid]

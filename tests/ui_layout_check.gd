@@ -1,13 +1,13 @@
 extends Node
 ## Automated layout assertions. Instantiates every main screen, campaign sheet/tab, dialog and tutorial step at a list of
 ## window sizes and asserts that
-##   * no control with visible text lies outside the viewport (minus safe-area insets and the ad banner) or outside its
+##   * no control with visible text lies outside the viewport (minus safe-area insets) or outside its
 ##     clipping / panel ancestor,
 ##   * key chrome (HUD, toolbar, End-turn, province panel, sheet, mode strip, move bar, popups) never overlap,
 ##   * buttons meet the touch-target minimum and the tutorial card never covers its highlighted target.
 ## Run: xvfb-run -a -s "-screen 0 2560x1440x24" godot --path . --rendering-driver opengl3 res://tests/ui_layout_check.tscn
-##      [-- sizes=800x360,1280x720 only=campaign,menu touch=1 lang=tr scale=1.3 notch=1 ad_reserve=50 verbose=1]
-##      ad_reserve=<dp> simulates an AdMob banner of that height in dp (default: 100 physical px). touch=1 emulates a phone whose dpi scales with
+##      [-- sizes=800x360,1280x720 only=campaign,menu touch=1 lang=tr scale=1.3 notch=1 verbose=1]
+##      touch=1 emulates a phone whose dpi scales with
 ##      the window height (420 dpi at 900 px); dpi=<n> pins it instead.
 ## Exit code 0 = all assertions passed.
 
@@ -24,8 +24,6 @@ var checks := 0
 var screens_checked := 0
 var _screen: Control
 var _cur_size := ""
-var _banner_px := 0
-var ad_reserve_dp := -1.0
 var fixed_dpi := false
 
 func _ready() -> void:
@@ -39,12 +37,10 @@ func _ready() -> void:
 	touch = str(args.get("touch", "0")) == "1"
 	notch = str(args.get("notch", "0")) == "1"
 	verbose = str(args.get("verbose", "0")) == "1"
-	ad_reserve_dp = float(args.get("ad_reserve", "-1"))
 	if args.has("lang"):
 		Settings.set_value("language", args["lang"], false)
 		Loc.set_language(args["lang"])
-	if args.has("scale"):
-		Settings.set_value("text_scale", float(args["scale"]), false)
+	Settings.set_value("text_scale", float(args.get("scale", "1.0")), false)
 	Settings.set_value("animations", false, false)
 	Settings.set_value("tutorial_done", true, false)
 	if args.has("dpi"):
@@ -83,10 +79,7 @@ func _resize(sz: String) -> void:
 	await _frames(4)
 
 func _set_env() -> void:
-	# simulate an ad banner (100 physical px) and, optionally, a camera notch
-	Ads.state = "loaded"
-	Ads._wanted_visible = true
-	Ads._banner_px = 100 if ad_reserve_dp < 0.0 else int(ad_reserve_dp * Layout.dpi() / 160.0)
+	# optionally simulate a camera notch
 	UI.insets_override = {"left": 40.0, "top": 0.0, "right": 40.0, "bottom": 18.0} if notch else {}
 
 func _show(scene: Node) -> void:
@@ -372,12 +365,28 @@ func _check_chrome(ctx: String, cs: CampaignScreen) -> void:
 			var overlap := inter.size.x > 1.0 and inter.size.y > 1.0 and a.intersects(b)
 			_assert(not overlap, "%s: %s %s overlaps %s %s" % [ctx, keys[i], a, keys[j], b])
 	_check_captions(ctx, cs)
+	_check_content_share(ctx, cs)
 	# chrome touch targets
 	var tb := Layout.touch_min(get_window()) if touch else 44.0
 	for b in cs.toolbar.get_children() + cs.mode_row.get_children() + [cs.end_btn]:
 		if _vis(b):
 			var bs: Vector2 = (b as Control).size
 			_assert(minf(bs.x, bs.y) >= tb - 0.5, "%s: chrome button %s %s below touch minimum %.0f" % [ctx, b.name, bs, tb])
+
+## Panels must spend their height on content: the scrolling viewport of the province panel / open sheet takes most of it.
+func _check_content_share(ctx: String, cs: CampaignScreen) -> void:
+	var pp := cs.province_panel
+	if _vis(pp) and pp.size.y >= 300.0:
+		var vp := pp.body.get_parent() as Control
+		_assert(vp.size.y >= pp.size.y * 0.55, "%s: province panel content viewport %.0f of %.0f px is under 55%%" % [ctx, vp.size.y, pp.size.y])
+		if verbose:
+			print("  content share %s province: %.0f/%.0f" % [ctx, vp.size.y, pp.size.y])
+	if cs.open_sheet_name != "":
+		var sh: Sheet = cs.sheets[cs.open_sheet_name]
+		if _vis(sh) and sh.size.y >= 240.0:
+			_assert(sh.scroller.size.y >= sh.size.y * 0.6, "%s: sheet content viewport %.0f of %.0f px is under 60%%" % [ctx, sh.scroller.size.y, sh.size.y])
+			if verbose:
+				print("  content share %s sheet: %.0f/%.0f" % [ctx, sh.scroller.size.y, sh.size.y])
 
 ## Captioned toolbar buttons must show their whole caption (no ellipsis), whatever the language and window width.
 func _check_captions(ctx: String, cs: CampaignScreen) -> void:

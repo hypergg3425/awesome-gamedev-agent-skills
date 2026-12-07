@@ -1,9 +1,17 @@
 extends Node
-## Renders the main screens and saves PNGs (run under Xvfb). Usage: ui_shots.tscn -- <outprefix> [lang]
+## Renders the main screens and saves PNGs (run under Xvfb). Usage: ui_shots.tscn -- <outprefix> [lang] [touch=1] [only=campaign,province_info,sheet_politics,country,...]
 
 var out := "/tmp/claude-0/ui"
 
+var only: Array = []
+
+func _want(name: String) -> bool:
+	return only.is_empty() or name in only
+
 func _snap(name: String) -> void:
+	if not _want(name):
+		return
+	OS.low_processor_usage_mode = false   # an idle screen would otherwise never reach frame_post_draw
 	for i in 3:
 		await get_tree().process_frame
 	await RenderingServer.frame_post_draw
@@ -16,6 +24,13 @@ func _show(scene: Node) -> void:
 		c.queue_free()
 	add_child(scene)
 
+func _battle(cs: CampaignScreen) -> void:
+	var me: String = Game.active_player
+	var rep := {"attackers": {"owners": [me]}, "defenders": {"owners": ["ENG"]}, "winner": "attacker", "terrain": "plains", "weather": 1, "width": 20, "fort": 1.5,
+		"start_a": 12.0, "start_d": 9.0, "loss_a": 2.0, "loss_d": 5.0, "end_a": 10.0, "end_d": 4.0, "pid": Game.pc().get("capital", ""),
+		"reasons": ["BR_WHY_NUMBERS", "BR_WHY_TERRAIN"], "factors": {"BR_F_FIRE": [10.0, 7.0], "BR_F_SHOCK": [8.0, 9.0]}}
+	BattleReportView.show_reports(cs.overlay_layer, Game.state, [rep], func() -> void: pass)
+
 func _ready() -> void:
 	var args := OS.get_cmdline_user_args()
 	if args.size() > 0:
@@ -27,14 +42,14 @@ func _ready() -> void:
 		if a == "touch=1":
 			Layout.override_mobile = true
 			Layout.override_dpi = 420.0
-		elif a.begins_with("ad_reserve="):
-			Ads.state = "loaded"
-			Ads._wanted_visible = true
-			Ads._banner_px = int(a.get_slice("=", 1))
+		elif a.begins_with("only="):
+			only = a.get_slice("=", 1).split(",", false)
 	Layout.install(get_window())
 	get_tree().root.theme = UI.theme()
 	Defs.load_geometry()
 	Settings.set_value("animations", false, false)
+	Settings.set_value("tutorial_done", true, false)
+	Settings.set_value("text_scale", 1.0, false)
 	var menu: Control = load("res://scenes/menus/main_menu.tscn").instantiate()
 	_show(menu)
 	await _snap("menu")
@@ -59,12 +74,26 @@ func _ready() -> void:
 		await _snap("sheet_" + sh)
 	cscr.close_sheets()
 	cscr.select_province("fra_normandy")
+	await _snap("province_info")
 	cscr.province_panel.tab = "build"
 	cscr.province_panel.refresh()
 	await _snap("province_build")
 	cscr.province_panel.tab = "army"
 	cscr.province_panel.refresh()
 	await _snap("province_army")
+	cscr.province_panel.dismiss()
+	var dlg_shots := {
+		"dialog_settings": func() -> void: SettingsPanel.show_dialog(cscr.overlay_layer),
+		"dialog_load": func() -> void: SaveLoadDialog.show_load(cscr.overlay_layer, func() -> void: pass),
+		"dialog_event": func() -> void: EventDialog.show_event(cscr.overlay_layer, Game.state, {"id": Defs.events.keys()[0], "uid": "shot", "cid": Game.active_player, "pid": "", "other": ""}, func() -> void: pass),
+		"dialog_battle": func() -> void: _battle(cscr),
+	}
+	for k in dlg_shots:
+		if _want(k):
+			(dlg_shots[k] as Callable).call()
+			await _snap(k)
+			for c in cscr.overlay_layer.get_children():
+				c.queue_free()
 	cscr.set_map_mode("economic")
 	cscr.mapview.focus_on(Vector2(100, -520), 3.6, false)
 	await _snap("map_economic")

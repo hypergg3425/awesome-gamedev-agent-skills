@@ -120,7 +120,7 @@ static func _page(v: VBoxContainer, s: Dictionary, r: Dictionary) -> void:
 	anim.rep = r
 	anim.col_a = Util.color_from(s["countries"][owners_a[0]]["color"])
 	anim.col_d = Util.color_from(s["countries"][owners_d[0]]["color"])
-	anim.custom_minimum_size = Vector2(0, 150)
+	anim.custom_minimum_size = Vector2(0, 100 if Layout.is_touch_device() else 150)
 	v.add_child(anim)
 	if bool(Settings.get_value("animations")):
 		var tw := anim.create_tween()

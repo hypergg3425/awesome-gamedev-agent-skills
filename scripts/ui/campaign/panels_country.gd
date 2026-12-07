@@ -14,9 +14,10 @@ static func _overview(b: VBoxContainer, screen: CampaignScreen) -> void:
 	var top := Sheet.card(b)
 	var h := HBoxContainer.new()
 	h.add_theme_constant_override("separation", 14)
-	h.add_child(FlagView.make(c["flag"], Util.color_from(c["color"]), Vector2(96, 64)))
+	h.add_child(FlagView.make(c["flag"], Util.color_from(c["color"]), Vector2(72, 48) if Layout.is_touch_device() else Vector2(96, 64)))
 	var v := VBoxContainer.new()
-	v.add_child(UI.label(GS.country_name(s, cid), "Heading"))
+	v.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+	v.add_child(UI.label(GS.country_name(s, cid), "Heading", -1, true))
 	v.add_child(UI.stat("g_" + str(c["gov"]), Defs.gov_name(c["gov"]), Color("f4ecd6"), "", "Value"))
 	h.add_child(v)
 	top.add_child(h)

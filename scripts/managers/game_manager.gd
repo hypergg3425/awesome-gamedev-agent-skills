@@ -148,6 +148,7 @@ func end_turn() -> Dictionary:
 	turn_busy = true
 	var summary := TurnManager.end_turn(state)
 	turn_busy = false
+	selected_army = ""   # a new turn starts with a clean first-tap behaviour (see CampaignScreen.reset_tap_state)
 	hotseat_index = 0
 	state.erase("hotseat_index")
 	active_player = state["player"] if state["players"].size() <= 1 else state["players"][0]
