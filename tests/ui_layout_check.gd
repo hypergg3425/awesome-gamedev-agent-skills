@@ -371,9 +371,22 @@ func _check_chrome(ctx: String, cs: CampaignScreen) -> void:
 			var inter := a.intersection(b)
 			var overlap := inter.size.x > 1.0 and inter.size.y > 1.0 and a.intersects(b)
 			_assert(not overlap, "%s: %s %s overlaps %s %s" % [ctx, keys[i], a, keys[j], b])
+	_check_captions(ctx, cs)
 	# chrome touch targets
 	var tb := Layout.touch_min(get_window()) if touch else 44.0
 	for b in cs.toolbar.get_children() + cs.mode_row.get_children() + [cs.end_btn]:
 		if _vis(b):
 			var bs: Vector2 = (b as Control).size
 			_assert(minf(bs.x, bs.y) >= tb - 0.5, "%s: chrome button %s %s below touch minimum %.0f" % [ctx, b.name, bs, tb])
+
+## Captioned toolbar buttons must show their whole caption (no ellipsis), whatever the language and window width.
+func _check_captions(ctx: String, cs: CampaignScreen) -> void:
+	for b in cs.toolbar.get_children():
+		var btn := b as Button
+		if btn == null or not _vis(btn) or btn.text == "":
+			continue
+		var font := btn.get_theme_font("font")
+		var fsize := btn.get_theme_font_size("font_size")
+		var need := font.get_string_size(btn.text, HORIZONTAL_ALIGNMENT_LEFT, -1, fsize).x
+		var room := btn.size.x - btn.get_theme_stylebox("normal").get_minimum_size().x
+		_assert(need <= room + 0.5, "%s: toolbar caption '%s' needs %.0f px but only %.0f fit (would be ellipsised)" % [ctx, btn.text, need, room])

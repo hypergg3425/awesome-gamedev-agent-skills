@@ -23,10 +23,7 @@ static func build(b: VBoxContainer, _screen: CampaignScreen) -> void:
 				continue
 			var d: Dictionary = DoctrineSystem.get_def(did)
 			var box := Sheet.card(b)
-			var h := HBoxContainer.new()
-			var nm := UI.label(DoctrineSystem.doctrine_name(did), "Value")
-			nm.size_flags_horizontal = Control.SIZE_EXPAND_FILL
-			h.add_child(nm)
+			box.add_child(UI.label(DoctrineSystem.doctrine_name(did), "Value", -1, true))   # wraps: a long name must not force the sheet wider than its slot
 			var chk := DoctrineSystem.can_switch(s, me, did)
 			var unlocked := DoctrineSystem.is_unlocked(s, me, did)
 			var did2: String = did
@@ -34,8 +31,8 @@ static func build(b: VBoxContainer, _screen: CampaignScreen) -> void:
 			var btn := UI.button(Loc.tf("DOC_ADOPT", {"cost": int(cost["gold"])}), func() -> void: Game.cmd_set_doctrine(did2), "Primary" if chk["ok"] else "")
 			btn.disabled = not chk["ok"]
 			btn.custom_minimum_size = Vector2(150, 44)
-			h.add_child(btn)
-			box.add_child(h)
+			btn.size_flags_horizontal = Control.SIZE_SHRINK_BEGIN
+			box.add_child(btn)
 			box.add_child(UI.label(Loc.tx(d["desc"]), "Tiny", -1, true))
 			box.add_child(UI.label(Fmt.effects_text(d["mods"]), "Small", -1, true))
 			if not unlocked:

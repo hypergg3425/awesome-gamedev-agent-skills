@@ -36,6 +36,7 @@ static func show_save(host: Control) -> void:
 			else:
 				Dialogs.confirm(host, Loc.t("SAVE_OVERWRITE"), Loc.t("SAVE_OVERWRITE_Q"), doit, "", true), "")
 		b.custom_minimum_size = Vector2(0, 70)
+		b.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART   # a long scenario name wraps instead of widening the dialog
 		b.alignment = HORIZONTAL_ALIGNMENT_LEFT
 		box.add_child(b)
 
@@ -68,6 +69,7 @@ static func show_load(host: Control, on_loaded: Callable) -> void:
 			else:
 				Dialogs.info(host, Loc.t("SAVE_LOAD_FAILED"), NoteFmt.error_text(str(r.get("reason", "")))), "Primary" if sl == "last" else "")
 		b.custom_minimum_size = Vector2(0, 72)
+		b.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
 		b.size_flags_horizontal = Control.SIZE_EXPAND_FILL
 		b.alignment = HORIZONTAL_ALIGNMENT_LEFT
 		b.disabled = bool(m.get("corrupt", false))

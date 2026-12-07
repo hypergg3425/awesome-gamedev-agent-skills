@@ -17,6 +17,7 @@ var _more: Button
 var _inline_secondary: Array = []
 var _hide_order: Array = []
 var _wide := true
+const COUNTRY_BTN_W := 170.0
 
 func _init() -> void:
 	theme_type_variation = "Hud"
@@ -101,7 +102,7 @@ func _country_button(tb: float) -> Button:
 	var b := Button.new()
 	b.theme_type_variation = "Flat"
 	b.focus_mode = Control.FOCUS_NONE
-	b.custom_minimum_size = Vector2(170, tb)
+	b.custom_minimum_size = Vector2(COUNTRY_BTN_W, tb)
 	b.clip_contents = true
 	b.tooltip_text = Loc.t("PANEL_COUNTRY")
 	var hb := HBoxContainer.new()
@@ -287,8 +288,12 @@ func fit(width: float, wide_inline: bool) -> void:
 	order.append_array(_hide_order)
 	order.append(refs["date_block"])
 	order.append(refs["name"])   # very narrow phones: the flag alone identifies the country
+	var country_btn: Control = refs["country_btn"]
+	country_btn.custom_minimum_size.x = COUNTRY_BTN_W
 	var avail := width - 24.0
 	for c in order:
 		if box.get_combined_minimum_size().x <= avail:
 			break
 		(c as Control).visible = false
+		if c == refs["name"]:
+			country_btn.custom_minimum_size.x = touch_size() * 0.95 + 16.0   # flag only: the button must shrink with its caption

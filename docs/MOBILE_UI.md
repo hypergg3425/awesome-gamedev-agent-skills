@@ -40,6 +40,26 @@ HUD chip: coin + balance, below it a smaller `+70/turn` with an up/down arrow, g
 ## 7. Country select
 Virtualised `CountryList`: flag + name + "government - rank" per row, recommended nations first (default player + 4 strongest), search box (Turkish-folding), real flag textures; missing flag spec falls back to a generated heraldic emblem (`FlagLib.emblem`), never a flat rectangle.
 
+## 8. Touch input correctness (workstream T)
+Rule: something is a tap/press only if it really was one. A finger drag (map pan, list scroll, pinch, long press, swipe over buttons) never selects a
+province, selects or moves an army, presses/toggles a button, switches a tab or closes a dialog; a real tap with small finger jitter always registers.
+* `TapRecognizer` (scripts/ui/tap_recognizer.gd) is the single decision: a press is a tap only if it stays within `SLOP_DP = 10 dp` (converted with the real
+  density via `Layout.dp_px`, clamped to 10..24 virtual px) and, where given, ends within a maximum duration. Used by `GestureLayer` (map, max duration =
+  long-press time), `CountryList`, `MapView`'s legacy handler and `TapGuard`.
+* `TapGuard` (scripts/ui/tap_guard.gd, installed by `Layout.install`) hooks every `BaseButton` (buttons, toggles, check boxes, option buttons, tab buttons).
+  Buttons already act on release (default `action_mode`); the guard additionally cancels the pending press once the finger leaves the slop circle, so a
+  drag that starts *and ends* on a button (toolbar / tab strip swipe) does nothing. In this engine controls receive `InputEventScreenTouch/Drag` directly
+  (no emulated mouse events for touches), so the guard listens to both touch and mouse events. It also counts the fingers that are down.
+* `GestureLayer`: a second finger cancels the single-finger tap (pinch end never taps the land under the last finger); a finger that lands on the map while
+  another is held on UI is ignored; release after a long press never taps; releases of unknown indices are ignored.
+* Dialog backdrops (`Dialogs.overlay`) swallow touches but have no tap-to-dismiss, so a drag or tap on them cannot close a dialog or reach the map.
+* Map-mode strip: the legend is hidden while the strip is open (it used to cover mode buttons), buttons shrink instead of running under the province
+  panel, and on phones the province panel steps aside while the strip is open. Doctrine cards stack name/button (a long name no longer forces the sheet wider).
+* Captions: toolbar "Diplomacy/Diplomasi" is now "Envoys/Elçilik" (tooltip keeps the full name); `ui_layout_check` asserts that no toolbar caption is ellipsised.
+Tests: `tests/ui_interaction.gd::_test_tap_correctness` (drag on province, 5 px jitter, two-finger lift, finger on a button + finger on the map, long press with
+jitter, army select/toggle, drag with army selected, 6 px jitter / 25 px move / swipe on a button, check-box toggling, backdrop drag/tap).
+Known limit: touch handling of third-party ScrollContainers relies on the engine's own deadzone cancel (TouchScroll).
+
 ## Known limits
 * Banner height is measured by the plugin on a device; the emulated value in tests is `ad_reserve` dp.
 * Smallest text (Tiny) is ~10 dp on a 420 dpi phone.

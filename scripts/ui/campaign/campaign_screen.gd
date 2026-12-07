@@ -185,7 +185,7 @@ func _fill_mode_strip() -> void:
 		else:
 			b = UI.button(name, func() -> void: set_map_mode(mm), sel, "mode_" + mm)
 			b.tooltip_text = name
-			b.custom_minimum_size = Vector2(CampaignLayout.MODE_BTN_W, float(layout.get("tb", _tb())))
+			b.custom_minimum_size = Vector2(float(layout.get("mode_btn_w", CampaignLayout.MODE_BTN_W)), float(layout.get("tb", _tb())))
 			b.add_theme_font_size_override("font_size", UI.fs(12))
 			b.add_theme_constant_override("icon_max_width", 20)
 			b.add_theme_constant_override("h_separation", 4)
@@ -242,7 +242,7 @@ func _apply_layout() -> void:
 	var tb: float = layout["tb"]
 	_place(hud, layout["hud"])
 	hud.custom_minimum_size = Vector2(0, tb + 10.0)
-	hud.fit(hud.size.x, (layout["avail"] as Rect2).size.x >= 1180.0)
+	_fit_hud()
 	var drop_w := maxf(hud.detail.get_combined_minimum_size().x, 300.0)
 	hud.detail.position = Vector2((layout["hud"] as Rect2).end.x - drop_w - 8.0, (layout["hud"] as Rect2).end.y + 4.0)
 	hud.detail.size = Vector2(drop_w, hud.detail.get_combined_minimum_size().y)
@@ -256,6 +256,9 @@ func _apply_layout() -> void:
 		UI.clear(mode_row)
 		_fill_mode_strip()
 	mode_row.columns = int(layout["mode_cols"])
+	if not _mode_compact:
+		for mb in mode_row.get_children():
+			(mb as Control).custom_minimum_size.x = float(layout["mode_btn_w"])
 	_place(mode_strip, layout["modes"])
 	legend.position = (layout["legend"] as Rect2).position
 	var drop := (layout["toast"] as Rect2)
@@ -294,7 +297,8 @@ func _sync_chrome_visibility() -> void:
 	legend.visible = not sheet_open and not mode_strip.visible   # the legend can be taller than its slot: it must not cover the mode buttons
 	if sheet_open and compact:
 		mode_strip.visible = false
-	province_panel.suppressed = sheet_open and bool(layout["sheet_hides_province"])
+	# phones: the mode strip spans the screen like a sheet, the province panel steps aside while it is open
+	province_panel.suppressed = (sheet_open and bool(layout["sheet_hides_province"])) or (compact and mode_strip.visible)
 	province_panel.apply_visibility()
 
 ## --- sheets --------------------------------------------------------------------------------------------------------------
@@ -379,7 +383,13 @@ func update_hud() -> void:
 	hud.update_from(Game.state, c, Game.pending_events().size())
 	end_btn.disabled = bool(Game.state.get("game_over", false)) or _busy
 	if not layout.is_empty():
-		hud.fit(hud.size.x, (layout["avail"] as Rect2).size.x >= 1180.0)
+		_fit_hud()
+
+## Hides low-priority HUD elements until the bar fits, then restores its slot width (a panel never shrinks by itself
+## after its content minimum dropped, which left the bar wider than the screen on narrow phones).
+func _fit_hud() -> void:
+	hud.fit((layout["hud"] as Rect2).size.x, (layout["avail"] as Rect2).size.x >= 1180.0)
+	hud.size.x = (layout["hud"] as Rect2).size.x
 
 func _focus_player() -> void:
 	var cap: String = Game.pc().get("capital", "")
@@ -650,6 +660,7 @@ func on_back_requested() -> void:
 		hud.close_detail()
 	elif mode_strip.visible:
 		mode_strip.visible = false
+		_sync_chrome_visibility()
 	elif move_bar.visible:
 		_cancel_move_preview()
 	elif open_sheet_name != "":
