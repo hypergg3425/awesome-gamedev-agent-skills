@@ -4,7 +4,7 @@ ENTRIES = [
     # toolbar captions (short; the full name stays in the tooltip)
     ("TB_ECONOMY", "Treasury", "Hazine"),
     ("TB_MILITARY", "Army", "Ordu"),
-    ("TB_DIPLOMACY", "Diplomacy", "Diplomasi"),
+    ("TB_DIPLOMACY", "Envoys", "Elçilik"),
     ("TB_TECH", "Tech", "Bilim"),
     ("TB_POLITICS", "People", "Halk"),
     ("TB_ESPIONAGE", "Spies", "Casusluk"),

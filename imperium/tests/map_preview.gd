@@ -19,8 +19,7 @@ func _ready() -> void:
 		owners.append(a3)
 	mv.push_colors()
 	var mb := MapBorders.new(geom)
-	var s := mb.build(owners)
-	mv.set_border_segments(s["province"], s["country"], s["coast"])
+	mv.set_border_classes(mb.classify(owners))
 	var lbl := {}
 	var clist := []
 	var groups := {}

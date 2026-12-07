@@ -111,4 +111,4 @@ static func _badge(ci: CanvasItem, font: Font, p: Vector2, sc: float, n: int, ri
 	var r := (6.2 + 1.2 * float(maxi(txt.length() - 2, 0))) * sc
 	ci.draw_circle(p, r + 1.0, rim if rim != INK else Color(0.95, 0.92, 0.85, 0.9))
 	ci.draw_circle(p, r, Color(0.1, 0.08, 0.06, 0.96))
-	ci.draw_string(font, p + Vector2(-r - 4.0, 3.6 * sc), txt, HORIZONTAL_ALIGNMENT_CENTER, (r + 4.0) * 2.0, int(clampf(10.0 * sc, 9.0, 14.0)), Color(1, 0.97, 0.88))
+	MapText.draw(ci, font, p + Vector2(-r - 4.0, 3.6 * sc), txt, int(clampf(10.0 * sc, 9.0, 14.0)), Color(1, 0.97, 0.88), 0, Color.BLACK, (r + 4.0) * 2.0)

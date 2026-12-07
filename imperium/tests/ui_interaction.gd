@@ -127,6 +127,7 @@ func _ready() -> void:
 	await _test_touch_scroll()   # before the pinch test: a two-finger gesture leaves Godot's mouse-from-touch emulation on finger 1
 	await _test_pan_and_pinch()
 	await _test_long_press()
+	await _test_tap_correctness()
 	await _test_ui_guard()
 	await _test_map_modes()
 	await _test_back_button()
@@ -203,11 +204,40 @@ func _test_select_province() -> void:
 	# tapping empty sea clears the selection
 	cs.mapview.focus_on(Vector2(-300, 700), 1.0, false)
 	await _frames(2)
-	var sea := Vector2(200, 400) + cs.mapview.global_position
-	var before := Game.selected_province
-	if cs.mapview.province_id_at_screen(sea) == "":
+	var sea := _free_map_point(true)
+	_ok(sea.x >= 0.0, "found a sea point clear of the chrome")
+	if sea.x >= 0.0:
+		var before := Game.selected_province
 		await _tap(sea)
 		_ok(not cs.province_panel.visible, "tap on empty sea closes the province panel (was '%s')" % before)
+
+## Screen rectangles of the campaign chrome that a finger would hit before the map.
+func _chrome_rects() -> Array:
+	var rects: Array = []
+	for c: Control in [cs.hud, cs.toolbar, cs.end_btn, cs.province_panel, cs.mode_strip, cs.legend, cs.move_bar, cs.toast_box, cs.hud.detail]:
+		if c != null and c.is_visible_in_tree():
+			rects.append(c.get_global_rect().grow(6.0))
+	return rects
+
+## A map point that no chrome covers; with `sea` it also holds no province, otherwise it lies on land. (-1,-1) when none.
+func _free_map_point(sea: bool) -> Vector2:
+	var area := Rect2(cs.mapview.global_position, cs.mapview.size)
+	var chrome := _chrome_rects()
+	var y := area.position.y + 12.0
+	while y < area.end.y - 12.0:
+		var x := area.position.x + 12.0
+		while x < area.end.x - 12.0:
+			var p := Vector2(x, y)
+			var hit := false
+			for r: Rect2 in chrome:
+				if r.has_point(p):
+					hit = true
+					break
+			if not hit and (cs.mapview.province_id_at_screen(p - cs.mapview.global_position) == "") == sea:
+				return p
+			x += 24.0
+		y += 24.0
+	return Vector2(-1, -1)
 
 func _test_pan_and_pinch() -> void:
 	cs.province_panel.dismiss()
@@ -307,6 +337,133 @@ func _test_long_press() -> void:
 	cs.on_back_requested()
 	await _frames(2)
 	_ok(cs.ui_root.get_node_or_null("ContextPopup") == null, "back button dismisses the popup")
+
+## --- tap correctness: only a real tap may act; drags, pinches and long presses never do -----------------------------
+## Finger down at `from`, moves by `delta` in small steps, lifts. Returns the lift position.
+func _gesture(from: Vector2, delta: Vector2, steps: int = 4) -> Vector2:
+	await _touch(0, from, true)
+	if delta != Vector2.ZERO:
+		await _drag(0, from, from + delta, steps)
+	await _touch(0, from + delta, false)
+	await _frames(2)
+	return from + delta
+
+func _clean_slate() -> void:
+	for c in cs.overlay_layer.get_children():
+		c.queue_free()
+	cs.close_sheets()
+	cs.province_panel.dismiss()
+	Game.select_army("")
+	Game.selected_province = ""
+	await _frames(3)
+
+func _test_tap_correctness() -> void:
+	await _clean_slate()
+	var slop := TapRecognizer.slop_px()
+	_ok(slop >= 10.0 and slop <= 24.0, "tap slop is %.1f virtual px (10..24)" % slop)
+	# --- map: drag starting on a province never selects it
+	var pos := await _province_pos("fra_normandy")
+	await _gesture(pos, Vector2(0, 90))
+	_ok(Game.selected_province == "", "drag starting on a province does not select it (selected '%s')" % Game.selected_province)
+	# a tiny jitter still taps
+	pos = await _province_pos("fra_normandy")
+	await _gesture(pos, Vector2(5, 3), 2)
+	_ok(Game.selected_province == "fra_normandy", "tap with 5 px jitter still selects the province (selected '%s')" % Game.selected_province)
+	await _clean_slate()
+	# --- map: two fingers on a province that lift without moving are not a tap
+	pos = await _province_pos("fra_normandy")
+	await _touch(0, pos, true)
+	await _touch(1, pos + Vector2(60, 0), true)
+	await _touch(1, pos + Vector2(60, 0), false)
+	await _touch(0, pos, false)
+	await _frames(2)
+	_ok(Game.selected_province == "", "pinch end / two-finger touch does not tap the province under the lifted finger")
+	# a finger that lands on the map while another is held on a button is not a map tap
+	var tb0: Button = cs.toolbar.get_child(0)
+	var bp := _center(tb0)
+	await _touch(1, bp, true)
+	pos = await _province_pos("fra_normandy")
+	await _touch(0, pos, true)
+	await _touch(0, pos, false)
+	await _touch(1, bp, false)
+	await _frames(2)
+	_ok(Game.selected_province == "", "a second finger landing while one is held on a button does not select a province")
+	await _clean_slate()
+	# --- long press with a little jitter: popup, no selection, release does not tap
+	pos = await _province_pos("fra_normandy")
+	await _touch(0, pos, true)
+	await _drag(0, pos, pos + Vector2(4, 2), 2)
+	await get_tree().create_timer(GestureLayer.LONG_PRESS_SEC + 0.25).timeout
+	await _frames(2)
+	var popup: Node = cs.ui_root.get_node_or_null("ContextPopup")
+	await _touch(0, pos + Vector2(4, 2), false)
+	_ok(popup != null and Game.selected_province == "", "long press with jitter opens the popup and the release does not select")
+	cs.on_back_requested()
+	await _clean_slate()
+	# --- own army: tap selects it, tapping its province again selects the land (toggle)
+	var army_pid := ""
+	var army_id := ""
+	for aid in Game.state["armies"]:
+		var a: Dictionary = Game.state["armies"][aid]
+		if a["owner"] == Game.active_player and str(a["loc"]) != "" and army_pid == "":
+			army_pid = str(a["loc"])
+			army_id = str(aid)
+	if army_pid != "":
+		pos = await _province_pos(army_pid)
+		await _tap(pos)
+		_ok(Game.selected_army == army_id, "tap on a province with an own army selects the army (got '%s')" % Game.selected_army)
+		await _tap(pos)
+		_ok(Game.selected_army == "" and Game.selected_province == army_pid, "tapping the selected army's province again selects the land")
+		# a drag over another land with the army selected must not start a move preview
+		await _tap(pos)
+		var other := _free_map_point(false)
+		if other.x >= 0.0:
+			await _gesture(other, Vector2(80, 0))
+			_ok(not cs.move_bar.visible, "drag with an army selected does not preview a move")
+		await _clean_slate()
+	# --- buttons: press fires on release, only for a real tap
+	var btn := tb0
+	var c := _center(btn)
+	await _gesture(c, Vector2(6, 0), 2)
+	_ok(cs.open_sheet_name == str(btn.get_meta("sheet")), "tap with 6 px jitter presses the toolbar button (sheet '%s')" % cs.open_sheet_name)
+	await _clean_slate()
+	await _gesture(c, Vector2(25, 0))
+	_ok(cs.open_sheet_name == "", "a 25 px move that ends on the button cancels the press (sheet '%s')" % cs.open_sheet_name)
+	await _gesture(c, Vector2(0, -25))
+	_ok(cs.open_sheet_name == "", "a vertical 25 px move cancels the press too")
+	await _gesture(c, Vector2(220, 0), 6)
+	_ok(cs.open_sheet_name == "", "a swipe across the toolbar does not open anything")
+	# toggles keep their state when the finger drags
+	var host := Control.new()
+	host.set_anchors_preset(Control.PRESET_FULL_RECT)
+	host.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	var chk := CheckBox.new()
+	chk.text = "Toggle me please"
+	chk.custom_minimum_size = Vector2(220, 56)
+	chk.position = Vector2(300, 150)
+	host.add_child(chk)
+	cs.overlay_layer.add_child(host)
+	await _frames(3)
+	var cc := _center(chk)
+	await _gesture(cc, Vector2(30, 0))
+	_ok(not chk.button_pressed, "a dragging finger does not toggle a check box")
+	await _gesture(cc, Vector2(4, 0), 2)
+	_ok(chk.button_pressed, "a jittery tap toggles the check box")
+	await _gesture(cc, Vector2(0, 40))
+	_ok(chk.button_pressed, "a drag does not toggle it back")
+	host.queue_free()
+	await _frames(2)
+	# --- dialog backdrop: neither a drag nor a tap dismisses it or reaches the map behind it
+	var dismissed: Array = [false]
+	var dim := Dialogs.overlay(cs.overlay_layer, func() -> void: dismissed[0] = true)
+	await _frames(3)
+	var corner := Vector2(40, get_viewport().get_visible_rect().size.y * 0.5)
+	await _gesture(corner, Vector2(0, 100))
+	await _tap(corner)
+	_ok(is_instance_valid(dim) and not dim.is_queued_for_deletion() and not dismissed[0], "dragging or tapping a dialog backdrop does not dismiss it")
+	_ok(Game.selected_province == "", "taps on a dialog backdrop do not reach the map")
+	dim.queue_free()
+	await _clean_slate()
 
 func _test_ui_guard() -> void:
 	# a drag that starts on a toolbar button must not pan the map
@@ -474,7 +631,8 @@ func _test_touch_scroll() -> void:
 	await _frames(2)
 	_ok(sc.scroll_vertical > 80, "finger drag starting on a button scrolls the list (scroll=%d)" % sc.scroll_vertical)
 	_ok(int(presses[0]) == 0, "a scrolling drag does not press the button under the finger (%d presses)" % int(presses[0]))
-	# dragging back down scrolls the other way
+	# dragging back down scrolls the other way (let the kinetic scroll of the first drag settle first)
+	await get_tree().create_timer(0.6).timeout
 	var before := sc.scroll_vertical
 	await _touch(0, from, true)
 	await _drag(0, from, from + Vector2(0, 100))

@@ -440,6 +440,15 @@ static func signed(v: float, d: int = 0) -> String:
 	var s := Util.fmt_signed(v, d)
 	return s
 
+## Food as a player reads it: a surplus is just the balance per turn (the granary caps the stock, so the stock is not shown);
+## a deficit shows the balance and how many months the stockpile lasts (one turn = one season = 3 months).
+static func food_text(stock: float, balance: float, with_stock: bool = false) -> String:
+	if balance >= 0.0:
+		return ("%s  %s" % [signed(balance), Loc.tf("FOOD_STOCK_N", {"n": fmt(stock)})]) if with_stock else signed(balance)
+	var months := maxf(stock, 0.0) / -balance * 3.0
+	var runway := Loc.t("FOOD_LASTS_LT1") if months < 1.0 else Loc.tf("FOOD_LASTS_N", {"n": int(months)})
+	return "%s · %s" % [signed(balance), runway]
+
 static func color_for(v: float) -> Color:
 	return GOOD if v > 0.0 else (BAD if v < 0.0 else Color("f4ecd6"))
 

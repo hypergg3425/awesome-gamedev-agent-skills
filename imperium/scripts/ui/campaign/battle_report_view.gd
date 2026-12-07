@@ -100,12 +100,14 @@ static func _page(v: VBoxContainer, s: Dictionary, r: Dictionary) -> void:
 		for o in owners:
 			var hh := HBoxContainer.new()
 			hh.add_child(FlagView.make(s["countries"][o]["flag"], Util.color_from(s["countries"][o]["color"]), Vector2(44, 29)))
-			hh.add_child(UI.label(GS.country_name(s, o), "Value"))
+			var cn := UI.label(GS.country_name(s, o), "Value", -1, true)
+			cn.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+			hh.add_child(cn)
 			col.add_child(hh)
 		var start := float(r["start_" + side])
 		var loss := float(r["loss_" + side])
-		col.add_child(UI.label(Loc.tf("BR_STRENGTH", {"start": int(round(start)), "loss": int(round(loss * 10.0)) / 10.0, "end": int(round(float(r["end_" + side])))}), "Small"))
-		col.add_child(UI.label(Loc.tf("BR_MEN", {"n": UI.fmt(loss * 1000.0)}), "Small"))
+		col.add_child(UI.label(Loc.tf("BR_STRENGTH", {"start": int(round(start)), "loss": int(round(loss * 10.0)) / 10.0, "end": int(round(float(r["end_" + side])))}), "Small", -1, true))
+		col.add_child(UI.label(Loc.tf("BR_MEN", {"n": UI.fmt(loss * 1000.0)}), "Small", -1, true))
 		var ci: Dictionary = r.get("commanders", {}).get(side, {})
 		if not ci.is_empty():
 			var tn: Array = []

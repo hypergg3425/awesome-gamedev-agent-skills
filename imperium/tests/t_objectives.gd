@@ -99,6 +99,7 @@ func test_trade_alliance_vassal_counts() -> void:
 	ok(ObjectivesSystem.condition(s, "FRA", {"type": "alliances_count", "count": 1}), "alliances_count")
 	ok(ObjectivesSystem.condition(s, "FRA", {"type": "join_alliance_bloc", "share": 0.01}, ObjectivesSystem.make_ctx(s)), "bloc share counts allies")
 	s["countries"][other]["overlord"] = "FRA"
+	GS.vassals_dirty(s)
 	ok(ObjectivesSystem.condition(s, "FRA", {"type": "vassals_count", "count": 1}), "vassals_count")
 	ok(ObjectivesSystem.condition(s, "FRA", {"type": "vassalize", "target": other}), "vassalize")
 	s["countries"][other]["alive"] = false

@@ -3,9 +3,22 @@ extends RefCounted
 ## Deterministic national economy. All numbers per turn (one season). Everything here is a pure
 ## function of the state (plus the state's seeded RNG), so it is fully testable.
 
-const TAX_PER_KPOP := 0.016
+const TAX_PER_KPOP := 0.026
 const FOOD_PER_KPOP := 1.0
 const MANPOWER_RATE := 0.010
+## Food a province's people find without ploughland (herding, fishing, foraging, gardens), per head per turn. Prevents arid/mountain
+## provinces (whose population is already scaled by fertility) from starving on paper; farming on top of it is what feeds cities.
+const SUBSISTENCE_FOOD := 0.38
+## Gold per unit of food bought abroad at the base market price (1 unit of food ~ the tax a head pays; the market multiplies it).
+const IMPORT_GOLD_PER_FOOD := 0.010
+## At most this share of consumption can be bought abroad in one turn; the rest of a shortage is hunger.
+const IMPORT_CAP_SHARE := 0.35
+## Administration: gold per province-weight per turn; a province weighs by its population (a sparsely settled province needs little bureaucracy).
+const ADMIN_COST := 0.45
+const ADMIN_POP_REF := 150.0
+## Crown/communal lands, tolls and fees every polity has regardless of its provinces' size: flat per state plus per province (equal for AI and player).
+const DOMAIN_BASE := 0.6
+const DOMAIN_PER_PROVINCE := 0.12
 const BASE_PRICE := {"food": 1.2, "iron": 4.0, "wood": 2.0, "stone": 3.0, "coal": 3.0, "lux": 8.0}
 
 static func labor(pop: float) -> float:
@@ -45,7 +58,7 @@ static func _province_calc(s: Dictionary, pid: String) -> Dictionary:
 	r["tax"] = pop * tax_rate * TAX_PER_KPOP * tax_mult * stab_f * (1.0 - devast)
 	var peas := float(cls.get("peasants", 0.7))
 	var fert := float(pd["fert"])
-	r["food_prod"] = pop * peas * fert * 1.9 * (1.0 + float(m.get("food", 0.0)) + float(pm.get("food_mult", 0.0))) * (1.0 - devast)
+	r["food_prod"] = pop * (peas * fert * 1.9 + SUBSISTENCE_FOOD) * (1.0 + float(m.get("food", 0.0)) + float(pm.get("food_mult", 0.0))) * (1.0 - devast)
 	var lab := labor(pop) * (1.0 - devast)
 	var mine_mult := 1.0 + float(m.get("mine", 0.0)) + float(pm.get("mine_mult", 0.0))
 	var prodm := 1.0 + float(m.get("prod", 0.0))
@@ -119,7 +132,7 @@ static func budget(s: Dictionary, cid: String) -> Dictionary:
 	var b := {"tax": 0.0, "production": 0.0, "trade": 0.0, "export": 0.0, "tribute": 0.0, "loot": 0.0, "income": 0.0,
 		"army": 0.0, "navy": 0.0, "buildings": 0.0, "admin": 0.0, "interest": 0.0, "subsidy": 0.0, "food_import": 0.0, "spy": 0.0,
 		"expenses": 0.0, "net": 0.0, "food_prod": 0.0, "food_cons": 0.0, "food_army": 0.0, "mats": {"iron": 0.0, "wood": 0.0, "stone": 0.0, "coal": 0.0, "lux": 0.0},
-		"manpower": 0.0, "pop": 0.0, "provinces": 0, "coal_need": 0.0}
+		"manpower": 0.0, "pop": 0.0, "provinces": 0, "admin_w": 0.0, "coal_need": 0.0}
 	var ac := admin_capacity(s, cid)
 	var over := float(ac["overextension"])
 	var trade_res := TradeSystem.country_trade(s, cid)
@@ -128,6 +141,7 @@ static func budget(s: Dictionary, cid: String) -> Dictionary:
 		var pc := province_calc(s, pid)
 		b["pop"] += float(p["pop"])
 		b["provinces"] += 1
+		b["admin_w"] += clampf(float(p["pop"]) / ADMIN_POP_REF, 0.25, 1.5)
 		b["buildings"] += float(pc["upkeep"])
 		b["coal_need"] += float(pc.get("coal_need", 0.0))
 		if p["controller"] != cid:
@@ -153,7 +167,7 @@ static func budget(s: Dictionary, cid: String) -> Dictionary:
 	if c["overlord"] != "":
 		var ob := float(b["tax"]) + float(b["production"]) + float(b["trade"])
 		b["subsidy"] = ob * 0.12
-	b["tax"] = float(b["tax"]) * FactionsSystem.tax_factor(c)
+	b["tax"] = float(b["tax"]) * FactionsSystem.tax_factor(c) + DOMAIN_BASE + DOMAIN_PER_PROVINCE * float(b["provinces"])
 	# army upkeep
 	var fund := float(c["army_funding"])
 	var upm := 1.0 + float(m.get("army_upkeep", 0.0))
@@ -166,7 +180,7 @@ static func budget(s: Dictionary, cid: String) -> Dictionary:
 			b["army"] += u
 		b["food_army"] += UnitUtil.army_size(a) * 0.8 if a["loc"] != "" and s["provinces"][a["loc"]]["controller"] == cid else 0.0
 	# recruitment queue is paid up-front; admin
-	b["admin"] = 0.8 * pow(maxf(float(b["provinces"]), 1.0), 1.15) * (1.0 + float(m.get("corruption", 0.0))) * (1.0 + over * 0.5) * clampf(1.0 + (FactionsSystem.corruption(c) - 20.0) / 100.0 * 0.4, 0.9, 1.4)
+	b["admin"] = ADMIN_COST * maxf(float(b["admin_w"]), 0.25) * pow(maxf(float(b["provinces"]), 1.0), 0.15) * (1.0 + float(m.get("corruption", 0.0))) * (1.0 + over * 0.5) * clampf(1.0 + (FactionsSystem.corruption(c) - 20.0) / 100.0 * 0.4, 0.9, 1.4)
 	b["spy"] = EspionageSystem.upkeep(s, cid)
 	# interest
 	b["interest"] = float(c["debt"]) * interest_rate(s, cid)
@@ -174,8 +188,11 @@ static func budget(s: Dictionary, cid: String) -> Dictionary:
 	var food_bal := float(b["food_prod"]) - float(b["food_cons"]) - float(b["food_army"])
 	b["food_balance"] = food_bal
 	var stock_f := float(c["stock"]["food"])
+	b["food_import_qty"] = 0.0
 	if food_bal < 0.0 and stock_f + food_bal < 0.0 and bool(c.get("import_food", true)) and TradeSystem.has_market_access(s, cid):
-		b["food_import"] = minf(-(stock_f + food_bal), maxf(200.0, 0.35 * float(b["food_cons"]))) * float(s["market"].get("food", {}).get("price", 1.2)) * 1.5
+		var qty := minf(-(stock_f + food_bal), IMPORT_CAP_SHARE * (float(b["food_cons"]) + float(b["food_army"])))
+		b["food_import_qty"] = qty
+		b["food_import"] = qty * import_unit_price(s)
 	# surplus sales (materials above reserve)
 	b["export"] = export_value(s, cid, b)
 	b["income"] = float(b["tax"]) + float(b["production"]) + float(b["trade"]) + float(b["export"]) + float(b["tribute"]) + float(b["loot"])
@@ -185,6 +202,11 @@ static func budget(s: Dictionary, cid: String) -> Dictionary:
 	b["admin_cap"] = ac["cap"]
 	b["admin_used"] = ac["used"]
 	return b
+
+## Gold per unit of imported food: base scale times the market's relative food price (bounded) and a 50% foreign-merchant premium.
+static func import_unit_price(s: Dictionary) -> float:
+	var rel := clampf(float(s["market"].get("food", {}).get("price", BASE_PRICE["food"])) / float(BASE_PRICE["food"]), 0.5, 3.0)
+	return IMPORT_GOLD_PER_FOOD * rel * 1.5
 
 static func reserve_target(s: Dictionary, cid: String) -> float:
 	return 40.0 + 6.0 * float(GS.owned(s, cid).size())
@@ -249,16 +271,14 @@ static func process_turn(s: Dictionary, cid: String) -> Dictionary:
 	if stock < 0.0:
 		# try to import (costed inside budget())
 		var shortage := -stock
-		var imported := 0.0
-		if float(b["food_import"]) > 0.0:
-			imported = shortage
-			c["gold"] = float(c["gold"]) - 0.0  # cost already counted in expenses
-			stock = 0.0
+		var imported := minf(shortage, float(b.get("food_import_qty", 0.0)))   # the import cost is already in the expenses
+		if imported > 0.0:
 			c["flags"]["food_imported"] = int(s["turn"])
-		else:
+		shortage -= imported
+		stock = 0.0
+		if shortage > 0.001:
 			var need := float(b["food_cons"]) + float(b["food_army"])
 			c["food_ratio"] = clampf(1.0 - shortage / maxf(need, 1.0), 0.0, 1.0)
-			stock = 0.0
 			GS.note(s, cid, "economy", "NOTE_FAMINE", {"pct": int((1.0 - float(c["food_ratio"])) * 100.0)})
 	c["stock"]["food"] = minf(stock, granary_cap)
 	# food surplus above the granary is sold cheaply

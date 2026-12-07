@@ -128,6 +128,7 @@ func _build_ui() -> void:
 	hot_label = UI.label("", "Tiny", -1, true)
 	rbody.add_child(hot_label)
 	var hot := UI.button(Loc.t("CS_ADD_HOTSEAT"), func() -> void: _add_hotseat(), "", "country")
+	hot.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART   # a long translation wraps instead of widening the panel past the screen
 	rbody.add_child(hot)
 	start_btn = UI.button(Loc.t("CS_START"), func() -> void: _start(), "Primary", "next")
 	start_btn.custom_minimum_size = Vector2(0, 56)

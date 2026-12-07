@@ -17,6 +17,7 @@ var _more: Button
 var _inline_secondary: Array = []
 var _hide_order: Array = []
 var _wide := true
+const COUNTRY_BTN_W := 170.0
 
 func _init() -> void:
 	theme_type_variation = "Hud"
@@ -101,7 +102,7 @@ func _country_button(tb: float) -> Button:
 	var b := Button.new()
 	b.theme_type_variation = "Flat"
 	b.focus_mode = Control.FOCUS_NONE
-	b.custom_minimum_size = Vector2(170, tb)
+	b.custom_minimum_size = Vector2(COUNTRY_BTN_W, tb)
 	b.clip_contents = true
 	b.tooltip_text = Loc.t("PANEL_COUNTRY")
 	var hb := HBoxContainer.new()
@@ -249,7 +250,7 @@ func update_from(s: Dictionary, c: Dictionary, pending_events: int) -> void:
 	_set_gold(g, net)
 	_set_chip("manpower", "%s/%s" % [UI.fmt(float(c["manpower"])), UI.fmt(float(c["manpower_max"]))])
 	var fb := float(b.get("food_balance", 0.0))
-	_set_chip("food", "%s %s" % [UI.fmt(float(c["stock"]["food"])), UI.signed(fb)], UI.GOOD if fb >= 0.0 else UI.BAD)
+	_set_chip("food", UI.food_text(float(c["stock"]["food"]), fb), UI.GOOD if fb >= 0.0 else UI.BAD)
 	var stab := float(c["stability"])
 	_set_chip("stability", "%d" % int(round(stab)), UI.color_for(stab - 40.0))
 	_set_chip("legitimacy", "%d" % int(round(float(c["legitimacy"]))))
@@ -259,7 +260,7 @@ func update_from(s: Dictionary, c: Dictionary, pending_events: int) -> void:
 	refs["d_legitimacy"].text = "%d" % int(round(float(c["legitimacy"])))
 	refs["d_prestige"].text = UI.fmt(float(c["prestige"]))
 	refs["d_manpower"].text = "%s / %s" % [UI.fmt(float(c["manpower"])), UI.fmt(float(c["manpower_max"]))]
-	refs["d_food"].text = "%s (%s)" % [UI.fmt(float(c["stock"]["food"])), UI.signed(fb)]
+	refs["d_food"].text = UI.food_text(float(c["stock"]["food"]), fb, true)
 	var evb: Button = refs["events_btn"]
 	evb.modulate = Color(1, 0.8, 0.3) if pending_events > 0 else Color.WHITE
 	var badge: Label = refs["events_badge"]
@@ -287,8 +288,12 @@ func fit(width: float, wide_inline: bool) -> void:
 	order.append_array(_hide_order)
 	order.append(refs["date_block"])
 	order.append(refs["name"])   # very narrow phones: the flag alone identifies the country
+	var country_btn: Control = refs["country_btn"]
+	country_btn.custom_minimum_size.x = COUNTRY_BTN_W
 	var avail := width - 24.0
 	for c in order:
 		if box.get_combined_minimum_size().x <= avail:
 			break
 		(c as Control).visible = false
+		if c == refs["name"]:
+			country_btn.custom_minimum_size.x = touch_size() * 0.95 + 16.0   # flag only: the button must shrink with its caption

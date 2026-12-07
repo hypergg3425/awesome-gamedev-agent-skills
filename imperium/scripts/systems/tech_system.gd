@@ -30,7 +30,7 @@ static func grant(s: Dictionary, cid: String, tid: String) -> void:
 	c["researched"][tid] = true
 	var ln: String = t["line"]
 	c["tech_level"][ln] = maxi(int(c["tech_level"].get(ln, 0)), int(t["level"]))
-	Mods.invalidate(s)
+	Mods.invalidate_countries(s, [cid])
 
 ## Grant every tech up to `lv` in a line (used for scenario setup).
 static func grant_line_to(s: Dictionary, cid: String, line: String, lv: int) -> void:

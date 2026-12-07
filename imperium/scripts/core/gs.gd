@@ -278,13 +278,26 @@ static func allied(s: Dictionary, a: String, b: String) -> bool:
 static func overlord_of(s: Dictionary, cid: String) -> String:
 	return str(s["countries"].get(cid, {}).get("overlord", ""))
 
+## Vassals of `cid` in country-key order. Indexed once per `_c` build (every rebuild_caches creates a new one); code that changes an
+## overlord link or a country's `alive` flag calls `vassals_dirty`.
 static func vassals_of(s: Dictionary, cid: String) -> Array:
-	var out: Array = []
-	for oid in s["countries"]:
-		var c: Dictionary = s["countries"][oid]
-		if c.get("alive", false) and c.get("overlord", "") == cid:
-			out.append(oid)
-	return out
+	var c: Dictionary = s["_c"]
+	var idx: Dictionary = c.get("vassal_idx", {})
+	if idx.is_empty() and not c.has("vassal_idx"):
+		for oid in s["countries"]:
+			var cc: Dictionary = s["countries"][oid]
+			if cc.get("alive", false):
+				var ov: String = cc.get("overlord", "")
+				if ov != "":
+					if idx.has(ov):
+						(idx[ov] as Array).append(oid)
+					else:
+						idx[ov] = [oid]
+		c["vassal_idx"] = idx
+	return (idx.get(cid, []) as Array).duplicate()
+
+static func vassals_dirty(s: Dictionary) -> void:
+	(s["_c"] as Dictionary).erase("vassal_idx")
 
 ## Round every float in the state to a 1e-6 grid. Applied at the end of each turn and right after
 ## loading a save, so that JSON float round-trips (which can differ in the last bit) can never make

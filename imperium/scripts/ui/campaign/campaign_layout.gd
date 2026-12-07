@@ -83,6 +83,11 @@ static func compute(vs: Vector2, ins: Dictionary, banner: float, tool_count: int
 	var mode_cols := mini(mode_count, MODE_COLUMNS)
 	while mode_cols < mini(mode_count, MODE_COLUMNS_MAX) and float(int(ceil(float(mode_count) / float(mode_cols)))) * (btn + 4.0) + 12.0 > mode_room:
 		mode_cols += 1   # short screens: more columns instead of more rows
+	# the province panel can be open while the strip is: shrink the (text-clipped) buttons instead of running under it
+	var mode_x := toolbar.end.x + MARGIN if vertical else toolbar.position.x
+	var mode_room_w := province.position.x - MARGIN - mode_x
+	if not compact and float(mode_cols) * (mode_btn + 4.0) + 20.0 > mode_room_w:
+		mode_btn = maxf(btn, (mode_room_w - 20.0) / float(mode_cols) - 4.0)
 	var mode_rows := int(ceil(float(mode_count) / float(mode_cols)))
 	var mode_w := float(mode_cols) * (mode_btn + 4.0) + 20.0
 	var mode_h := float(mode_rows) * (btn + 4.0) + 12.0
@@ -107,4 +112,4 @@ static func compute(vs: Vector2, ins: Dictionary, banner: float, tool_count: int
 	if province.intersects(end):   # tiny landscape phones: the province panel yields to the End-turn button
 		province.size.y = maxf(60.0, end.position.y - MARGIN - province.position.y)
 	return {"avail": a, "hud": hud, "toolbar": toolbar, "toolbar_vertical": vertical, "end": end, "province": province, "sheet": sheet,
-		"sheet_hides_province": hides, "modes": modes, "mode_cols": mode_cols, "legend": legend, "toast": toast, "move": move, "tb": btn, "tool_w": bw, "tool_rows": rows, "compact": compact, "province_open": province_open}
+		"sheet_hides_province": hides, "modes": modes, "mode_cols": mode_cols, "mode_btn_w": mode_btn, "legend": legend, "toast": toast, "move": move, "tb": btn, "tool_w": bw, "tool_rows": rows, "compact": compact, "province_open": province_open}

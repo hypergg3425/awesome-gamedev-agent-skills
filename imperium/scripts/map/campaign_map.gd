@@ -68,8 +68,7 @@ func _rebuild_borders(s: Dictionary) -> void:
 		var ca: String = s["provinces"][Defs.province_ids[a]]["controller"]
 		var cb2: String = s["provinces"][Defs.province_ids[b]]["controller"]
 		return ca != cb2 and GS.at_war(s, ca, cb2)
-	var segs := borders.build(owners, front)
-	view.set_border_segments(segs["province"], segs["country"], segs["coast"], segs["front"])
+	view.set_border_classes(borders.classify(owners, front))
 
 func _label_signature(s: Dictionary) -> int:
 	var h := 7

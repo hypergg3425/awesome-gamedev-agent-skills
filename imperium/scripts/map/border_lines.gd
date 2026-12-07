@@ -1,0 +1,96 @@
+class_name BorderLines
+extends Node2D
+## Province / country / front borders as static anti-aliased LineMeshes (a few culled chunks, one draw call each) drawn with border_line.gdshader (the
+## widths are shader uniforms in screen pixels, so a zoom change touches uniforms only). The mesh is built once from the shared
+## border polylines; ownership changes only rewrite the per-border class texture (province / country / front).
+
+const TEX_W := 128
+const CELL := 600.0
+const CLS_PROVINCE := 0
+const CLS_COUNTRY := 1
+const CLS_FRONT := 2
+
+var view: MapView
+var _mat: ShaderMaterial
+var _img: Image
+var _tex: ImageTexture
+var n_entries := 0
+var _has_front := false
+var _has_country := false
+var vertex_count := 0
+
+func setup(v: MapView, geom: MapGeometry) -> void:
+	view = v
+	n_entries = geom.borders.size()
+	# chunks of at most CELL x CELL world units (culling; one mesh stays far below the 65k-vertex index limit of small canvas meshes)
+	var cells := {}
+	for k in n_entries:
+		for l in geom.borders[k]["lines"]:
+			var pts: PackedVector2Array = l
+			if pts.size() < 2:
+				continue
+			var key := Vector2i(int(floor(pts[0].x / CELL)), int(floor(pts[0].y / CELL)))
+			if not cells.has(key):
+				cells[key] = {"lines": [], "ids": PackedInt32Array()}
+			(cells[key]["lines"] as Array).append(pts)
+			(cells[key]["ids"] as PackedInt32Array).append(k)
+	for key in cells:
+		var mesh := LineMesh.build(cells[key]["lines"], cells[key]["ids"])
+		vertex_count += mesh.surface_get_array_len(0)
+		var chunk := Node2D.new()
+		chunk.set_script(preload("res://scripts/map/mesh_chunk.gd"))
+		chunk.mesh = mesh
+		chunk.use_parent_material = true
+		add_child(chunk)
+	var rows := maxi(1, int(ceil(float(n_entries) / TEX_W)))
+	_img = Image.create(TEX_W, rows, false, Image.FORMAT_R8)
+	_tex = ImageTexture.create_from_image(_img)
+	_mat = ShaderMaterial.new()
+	_mat.shader = load("res://assets/shaders/border_line.gdshader")
+	_mat.set_shader_parameter("cls_tex", _tex)
+	material = _mat   # shared by the chunk children (canvas items inherit the parent's material)
+	apply_colors()
+	apply_quality()
+	update_zoom(view.zoom)
+
+## classes: one byte per border entry (CLS_*). Rewrites only the lookup texture.
+func set_classes(classes: PackedByteArray) -> void:
+	if _img == null:
+		return
+	var data := PackedByteArray()
+	data.resize(TEX_W * _img.get_height())
+	for i in mini(classes.size(), data.size()):
+		data[i] = classes[i]
+	_img.set_data(TEX_W, _img.get_height(), false, Image.FORMAT_R8, data)
+	_tex.update(_img)
+	_has_front = classes.count(CLS_FRONT) > 0
+	_has_country = classes.count(CLS_COUNTRY) > 0
+	update_zoom(view.zoom)
+
+func apply_colors() -> void:
+	if _mat == null:
+		return
+	var bc: Dictionary = view.border_colors
+	_mat.set_shader_parameter("country_col", bc["country"])
+	_mat.set_shader_parameter("front_col", bc["front"])
+
+func apply_quality() -> void:
+	if _mat != null:
+		_mat.set_shader_parameter("feather", 1.0 if PerfProfile.border_aa() else 0.0)
+
+## Zoom dependent look: the province line fades in with the zoom; the low tier hides it in the world view.
+func update_zoom(z: float) -> void:
+	if _mat == null:
+		return
+	z = maxf(z, 0.05)
+	var pc: Color = view.border_colors["province"]
+	var prov_alpha := clampf(0.18 + 0.12 * log(z / 0.45) / log(2.0), 0.18, 0.7)
+	_mat.set_shader_parameter("prov_col", Color(pc.r, pc.g, pc.b, prov_alpha))
+	_mat.set_shader_parameter("prov_visible", 0.0 if (PerfProfile.tier() == PerfProfile.LOW and z < 1.0) else 1.0)
+	_mat.set_shader_parameter("px_to_world", 1.0 / z)
+	var widest := 0.45
+	if _has_country:
+		widest = 2.3
+	if _has_front:
+		widest = 3.5
+	_mat.set_shader_parameter("max_half", widest)
