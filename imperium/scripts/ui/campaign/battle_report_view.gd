@@ -120,7 +120,7 @@ static func _page(v: VBoxContainer, s: Dictionary, r: Dictionary) -> void:
 	anim.rep = r
 	anim.col_a = Util.color_from(s["countries"][owners_a[0]]["color"])
 	anim.col_d = Util.color_from(s["countries"][owners_d[0]]["color"])
-	anim.custom_minimum_size = Vector2(0, 150)
+	anim.custom_minimum_size = Vector2(0, 100 if Layout.is_touch_device() else 150)
 	v.add_child(anim)
 	if bool(Settings.get_value("animations")):
 		var tw := anim.create_tween()
@@ -135,7 +135,7 @@ static func _page(v: VBoxContainer, s: Dictionary, r: Dictionary) -> void:
 		v.add_child(UI.label("• " + Loc.t(str(rs)), "Small", -1, true))
 	# every factor with its numeric contribution (percent change of the side's effectiveness)
 	for ev in r.get("events", []):
-		v.add_child(UI.label("• " + Loc.tf("BR_EVENT_" + str(ev["kind"]).to_upper(), {"name": str(ev["name"]), "country": GS.country_name(s, str(ev["owner"]))}), "Small", -1, true))
+		v.add_child(UI.label("• " + Loc.tf("BR_EVENT_" + str(ev["kind"]).to_upper(), {"name": Loc.person(str(ev["name"])), "country": GS.country_name(s, str(ev["owner"]))}), "Small", -1, true))
 	var grid := GridContainer.new()
 	grid.columns = 3
 	grid.add_theme_constant_override("h_separation", 24)

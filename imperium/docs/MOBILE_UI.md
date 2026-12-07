@@ -6,9 +6,7 @@ Findings from a real-phone test (~2000x900 px Android phone, landscape, Turkish)
 * **Cause of the "huge" UI:** the project stretches a 1280x720 base viewport (`canvas_items`, `expand`) and `Layout.apply()`
   then set one virtual pixel = 1 dp (`dpi/160`, clamped so that at least 360 virtual px of height remain). A 420 dpi
   2000x900 phone therefore got 800x360 virtual px, i.e. 22 px body text became 55 physical px (22 dp).
-* **Fix:** `Layout.DENSITY = 1.6`: on touch devices one virtual pixel is 1/1.6 dp. The same phone now lays out ~1220x549
-  virtual px (~1.5x more content). Body text is ~14 dp, touch targets stay >= 44 dp (`Layout.MIN_TOUCH_DP`, caps by screen
-  height), the smallest font on touch devices is 16 virtual px (`Layout.MIN_TOUCH_FONT`, ~10 dp; applied by `UI.fs`).
+* **Fix (v1):** `Layout.DENSITY = 1.6`. **Superseded by section 9** (DENSITY 1.8, compact controls).
   Desktop behaviour is unchanged. The 360-virtual-px height floor still applies, so tiny windows (800x360, 854x393) lay out as before.
 * **Sharpness:** stretch mode stays `canvas_items` (text and procedural panel frames are re-rasterised at the final physical
   size, no bitmap scaling). Icons: SVG import scale 2.0 (128 px rasters instead of 64 px) with mipmaps, and the project default
@@ -23,10 +21,9 @@ edits, item lists keep STOP. `UI.scroll`, `Dialogs.frame`, `Sheet` (body + tab s
 The country list (`CountryList`) is a custom virtualised control with its own drag + inertia.
 Tests: `tests/ui_interaction.gd` (`_test_touch_scroll`, `_test_country_select`).
 
-## 3. Ad banner
-Banner only. `AdManager` now requests an anchored adaptive banner of **320 dp width** (about 50 dp tall) instead of the full-width one,
-and the fallback reservation uses the real screen density (`Layout.dpi()/160`). `UI.bottom_reserve()` returns the banner height in
-virtual px; Campaign layout, menus (`Nav.safe_root`), dialogs and the tutorial subtract it. `ui_layout_check` takes `ad_reserve=<dp>`.
+## 3. Ad banner (removed in v2)
+The banner ad is gone: `UI.bottom_reserve()` is a constant 0 and no layout leaves an empty strip at the bottom (the call sites in Campaign
+layout, `Nav.safe_root`, `Dialogs` and the tutorial still subtract it, so they need no change). The test parameter `ad_reserve` no longer exists.
 
 ## 4. Toolbar captions
 Toolbar buttons show icon above a short caption (`TB_*` keys, tooltip keeps the full name). Buttons are `CampaignLayout.TOOL_W_MIN` (96) wide.
@@ -61,5 +58,29 @@ jitter, army select/toggle, drag with army selected, 6 px jitter / 25 px move / 
 Known limit: touch handling of third-party ScrollContainers relies on the engine's own deadzone cancel (TouchScroll).
 
 ## Known limits
-* Banner height is measured by the plugin on a device; the emulated value in tests is `ad_reserve` dp.
 * Smallest text (Tiny) is ~10 dp on a 420 dpi phone.
+
+## 9. Resolution and panel compaction (workstream V)
+Phone test (2000x900, TR) showed side panels with ~110 px tall tab rows and 1-2 visible rows, low-contrast bar labels and truncated names.
+* **Resolution:** the project is a 1920x1080 landscape design: `display/window/size/viewport_*` = 1920x1080, `canvas_items` + `expand`,
+  `handheld/orientation = 4` (sensor landscape; the Android template takes the manifest orientation from this setting, the export preset has no own field).
+  `Layout.BASE` is 1920x1080. Because every pixel constant in `scripts/ui` was authored for a 1280x720 grid, `Layout.apply()` keeps that grid:
+  `content_scale_factor = target_scale / base_scale`, with `target_scale` = `min(w/1280, h/720)` (>= 0.9) on desktop (`Layout.DESKTOP_REF`) and
+  `dpi/160/DENSITY` on touch. So a 1920x1080 window still lays out 1280x720 virtual px, and phones keep their physical sizes; `Layout.dp_px`, the tap
+  slop (`TapRecognizer`/`TapGuard`), toasts, map labels and the map camera (`MapView.fit_world` works on the control size) need no per-device change.
+* **Density:** `DENSITY` 1.6 -> 1.8 (a 420 dpi 2000x900 phone lays out ~1372x617 virtual px; body text ~12 dp, `MIN_TOUCH_FONT` 17 ~ 9.4 dp).
+  On touch devices `Layout.size_class` is always COMPACT below 700 virtual px of height (phones keep the compact layout).
+* **Control heights** (virtual px at 420 dpi in brackets): `touch_min()` primary chrome (HUD chips, toolbar, End turn) = 40 dp capped at 10% of the screen
+  height (62); `ctl_px()` = 0.87 x that (54): buttons, list rows, save slots; `tab_px()` = 0.85 x ctl (46): tab strips and panel-header icon buttons.
+  All are >= 40 px, a deliberate trade-off against the 44 dp rule: ~30-34 dp on a 420 dpi phone, because panels must show content (the old 72 px
+  tabs took a third of the province panel). Spacing on touch is tighter (theme separations 4/8, card margin 8, sheet margin 10, button vertical margin 3).
+* **Result (2000x900 touch, `ui_layout_check verbose=1`):** province panel content viewport 337 of 452 px (75%), sheets 461 of 527 (87%);
+  the province panel shows ~9 rows of info instead of 2-5. `ui_layout_check` asserts >= 55% / 60%.
+* **Contrast:** `UI.progress` labels are white, `Small`, with a dark outline and clip/ellipsis (gold bars were unreadable with the dim `Tiny` colour).
+* **Names:** the HUD country button sizes itself to the full short name and shrinks the font (down to 14) instead of ellipsising; `CountryList` shrinks
+  the name font to 14 px and then wraps onto two lines (no sub line); diplomacy rows wrap; the province title fits by font size or wraps (`UI.fit_font`);
+  `Sheet.kv` splits the row width by text length so long values wrap less.
+* **Army tap state:** the end of a turn (`Game.end_turn` + `CampaignScreen.reset_tap_state`, also on hot-seat hand-off) clears the selected army and the
+  pending move preview, so the next turn starts with the first-tap rule (tap = select unit, second tap = select land). Test: `ui_interaction::_test_end_turn`.
+* Test tooling: `ui_shots` takes `only=<names>`; run tests with `XDG_DATA_HOME` pointing at a scratch dir (the shared user `settings.cfg` carried `text_scale=1.3`),
+  `ui_layout_check` now forces `text_scale` 1.0 unless `scale=` is given.

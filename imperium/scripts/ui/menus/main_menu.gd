@@ -7,7 +7,6 @@ func _ready() -> void:
 	theme = UI.theme()
 	MenuBackground.attach(self)
 	Audio.play_music("music_menu")
-	Ads.show_banner()
 	var root := Nav.safe_root(self)
 	var vs := get_viewport_rect().size
 	var compact := Layout.compact(vs)

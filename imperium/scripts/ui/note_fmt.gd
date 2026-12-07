@@ -33,6 +33,8 @@ static func resolve_params(s: Dictionary, params: Dictionary) -> Dictionary:
 				out[k] = Loc.t("ESP_OP_" + str(v).to_upper()) if Loc.has_key("ESP_OP_" + str(v).to_upper()) else str(v)
 			"reason":
 				out[k] = Loc.t("CWR_" + str(v).to_upper()) if Loc.has_key("CWR_" + str(v).to_upper()) else str(v)
+			"ruler", "name", "rival":
+				out[k] = Loc.person(str(v))
 			"won":
 				out[k] = Loc.t("UI_VICTORY") if bool(v) else Loc.t("UI_DEFEAT")
 			_:

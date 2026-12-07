@@ -20,6 +20,7 @@ const DEFAULTS := {
 	"army_markers": true,
 	"fog_of_war": true,
 	"ads_enabled": true,
+	"ad_turn_counter": 0,
 	"autosave": true,
 	"difficulty": "normal",
 	"tutorial_done": false,

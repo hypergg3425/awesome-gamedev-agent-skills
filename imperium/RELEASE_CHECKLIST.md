@@ -22,12 +22,14 @@ Legend: [x] done in the authoring environment · [ ] you (or CI) still have to d
 2. Back it up offline. Enrol in **Play App Signing**.
 3. CI secrets: `ANDROID_KEYSTORE_BASE64` (`base64 -w0 upload.keystore`), `ANDROID_KEYSTORE_PASSWORD`, `ANDROID_KEY_ALIAS`. Locally use `GODOT_ANDROID_KEYSTORE_RELEASE_PATH/USER/PASSWORD`.
 
-## AdMob (see docs/ADMOB_SETUP.md)
-- [x] AdMob app id (`…~1173982760`) in `project.godot`; production banner unit (`…/8669329404`) in `AdConfig` — used by release exports only, debug builds use Google's test unit
+## AdMob (see docs/ADMOB_SETUP.md) - interstitial only, no banner
+- [x] Production app id (`...~1173982760`) is applied to the release AAB only (`tools/ci/set_admob_app_id.sh release`); `project.godot` and debug builds carry Google's test app id
+- [x] Production interstitial unit (`.../8579111329`) in `AdConfig`, selected only by release template exports; debug/editor/tests use Google's test unit (`t_ads`)
+- [ ] Release AAB: `aapt2 dump xmltree` shows the production `APPLICATION_ID`; debug APK shows the test one
 - [ ] Link the AdMob app to the Play listing after the first upload
 - [ ] UMP consent message published (EEA/UK/CH); consent form appears with a test geography
-- [ ] Test banner visible, anchored at the bottom, not covering controls, correct with notch/gesture bar, orientation changes
-- [x] Banner-only: `t_ads` fails if interstitial/rewarded/app-open classes are referenced in `scripts/ads` (the plugin library itself still ships unused scripts for them)
+- [ ] On a device with test ads: interstitial appears after turns 5, 10, 15 only; never over a battle report/event/tutorial; audio muted during and restored after; game resumes exactly; not twice within 60 s; no banner anywhere
+- [x] `t_ads` fails if banner / rewarded / app-open / native ad code appears in `scripts/ads`
 
 ## Play Console
 - [ ] Target API level ≥ 36 (preset uses 36 — re-check Google's current deadline, it changes yearly)

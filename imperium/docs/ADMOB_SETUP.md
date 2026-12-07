@@ -1,26 +1,34 @@
-# AdMob setup (banner only)
+# AdMob setup (interstitial only)
 
-**Policy of this project:** one adaptive banner anchored at the bottom. No interstitial, rewarded or app-open ads exist in the code. Ads are shown only on menu / campaign screens (never covering controls: the UI reserves `Ads.reserved_height()` at the bottom). Everything lives in `scripts/ads/ad_manager.gd`; ids in `scripts/ads/ad_config.gd`.
+**Policy of this project (owner decision, supersedes the earlier banner-only rule):** NO banner. One full-screen **interstitial** after every 5th turn the player ends, in campaign play only. No rewarded, app-open or native ads. Code: `scripts/ads/` (`ad_manager.gd` autoload `Ads` = scheduling and safe-moment rules, `ad_policy.gd` = pure decisions, `ad_backend.gd` = SDK interface, `plugin_ad_backend.gd` = Poing Studios plugin binding, `ad_config.gd` = ids and constants).
+
+## Behaviour
+* `Ads` listens to `Game.turn_ended`; the counter `Settings.ad_turn_counter` (user://settings.cfg) counts turns the player ended in the campaign. It is not part of the game save and is not reset by scene changes, new games or loading a save. Turns while the tutorial is showing are not counted.
+* Turns 5, 10, 15, ... arm an ad. It is preloaded two turns ahead (turn 3, 4 of each cycle) so it is ready and fresh when due.
+* Shown only at a safe moment: >= 0.7 s after the turn finished, campaign screen active, no overlay dialog (event, battle report, diplomacy request, pause menu, confirmation), no pending event, no tutorial, game not over, no finger/mouse held. If no safe moment comes within 20 s the ad is dropped (not shown late).
+* At least 60 s between two interstitials. While an ad is up the Master audio bus is muted and the scene tree paused; both are restored to their previous values when it is dismissed or fails to show.
+* No-op (game unaffected) when: no plugin (desktop, headless, plugin-less builds), `ads_enabled` setting false, UMP consent not settled (`required`/`unknown` after the consent flow; only `not_required`/`obtained` allow requests), ad not loaded, load/show failure (load retried after 30 s).
+* Consent: Google UMP via the plugin, unchanged (not child-directed, `max_ad_content_rating = "T"`); *Settings -> Privacy options* reopens the form when Google requires it.
 
 ## Identifiers
 | What | Value | Where |
 |---|---|---|
-| AdMob application id | `ca-app-pub-1178249482215901~1173982760` | `project.godot` → `[admob] general/android/app_id` (written into the manifest at export; verified in the built APK with `aapt2 dump xmltree`) |
-| Production banner unit | `ca-app-pub-1178249482215901/8669329404` | `AdConfig.PRODUCTION_BANNER_UNIT` |
-| Test banner unit | `ca-app-pub-3940256099942544/9214589741` (Google) | `AdConfig.TEST_BANNER_UNIT` |
+| Production application id | `ca-app-pub-1178249482215901~1173982760` | `AdConfig.PRODUCTION_APP_ID`; written into `project.godot` only for the release AAB by `tools/ci/set_admob_app_id.sh release` |
+| Production interstitial unit | `ca-app-pub-1178249482215901/8579111329` | `AdConfig.PRODUCTION_INTERSTITIAL_UNIT` |
+| Test application id | `ca-app-pub-3940256099942544~3347511713` (Google) | committed value of `project.godot` `[admob] general/android/app_id` (debug APKs, editor) |
+| Test interstitial unit | `ca-app-pub-3940256099942544/1033173712` (Google) | `AdConfig.TEST_INTERSTITIAL_UNIT` |
 
-`AdConfig.banner_unit()` returns the **test** unit whenever `OS.is_debug_build()` (editor, debug APK) or `USE_TEST_ADS` is true, and the production unit only in release exports. This prevents clicking your own live ads while developing (an AdMob policy violation). The application id is the real one in all builds — that is Google's recommended way to run test units against your own app.
-The developer also created an interstitial unit; it is intentionally **not used** (v2.0 requirement: banner only).
-Desktop/headless runs never load ads: `Ads.state == "unavailable"`.
+Production ids are selected **only** when `OS.has_feature("release")` (release template export) and the custom feature `test_ads` is not set. The editor, every debug export and every headless test use Google's test ids (clicking or loading your own live ads in development violates AdMob policy). To QA a release build with test ads add the custom feature `test_ads` to that export preset and run `tools/ci/set_admob_app_id.sh test`.
+The old banner unit (`.../8669329404`) is no longer used anywhere.
 
 ## Plugin
-The plugin (Poing Studios, MIT) is **not committed**. `tools/ci/install_admob.sh <tag>` (pinned: **v5.1.0**) copies `addons/admob`, downloads the Android native library zip of that release, enables the editor plugin and (optionally) writes `admob/general/android/app_id`. Manually: Asset Library → "AdMob" (Poing Studios) → enable plugin → *Project → Tools → AdMob Manager → Android → Download & Install*; export with **Use Gradle Build** (already set in `export_presets.cfg`).
+Not committed. `tools/ci/install_admob.sh v5.1.0` copies `addons/admob`, downloads the Android native library for the Godot version, and enables the editor plugin (its export plugin writes `com.google.android.gms.ads.APPLICATION_ID` into the manifest from `admob/general/android/app_id`). Export with **Use Gradle Build**. The release job in `.github/workflows/build.yml` calls `set_admob_app_id.sh release` before `--export-release`.
 
-The binding in `ad_manager.gd` was checked against the plugin source of **v5.1.0** (the pinned release) and v5.2.0-nightly; the banner/UMP/MobileAds/AdSize/RequestConfiguration classes are identical in both. The v5.1.0 asset `android-template-v4.7.2.zip` exists and was used in a real Gradle export (see TEST_REPORT.md): `AdView(unit, AdSize, AdPosition)`, `AdSize.get_current_orientation_anchored_adaptive_banner_ad_size(-1)`, `AdListener` callables, `MobileAds.initialize/set_request_configuration`, `UserMessagingPlatform.consent_information.update/load_consent_form`, `ConsentForm.show`, `show_privacy_options_form`. A desktop run with the plugin installed exercised creation, listener callbacks and hide/show without script errors (native calls are no-ops there).
+API used, read from the v5.1.0 sources (not invented): `InterstitialAdLoader.load(unit, AdRequest, InterstitialAdLoadCallback)` with `on_ad_loaded(InterstitialAd)` / `on_ad_failed_to_load(LoadAdError)`; `InterstitialAd.full_screen_content_callback` (`FullScreenContentCallback.on_ad_showed_full_screen_content / on_ad_dismissed_full_screen_content / on_ad_failed_to_show_full_screen_content`), `show()`, `destroy()` (required after dismiss or failed show); `MobileAds.initialize/set_request_configuration`; `UserMessagingPlatform.consent_information.update/load_consent_form`, `ConsentForm.show`, `show_privacy_options_form`.
 
 ## Remaining steps for the developer
 1. In AdMob: link the app to its Play listing after the first upload; publish the UMP consent message (EEA/UK/CH).
-2. Fill and host `docs/PRIVACY_POLICY_TEMPLATE.md`; answer Play *Data safety* (advertising ID/device identifiers shared with Google for advertising).
+2. Fill and host `docs/PRIVACY_POLICY_TEMPLATE.md`; answer Play *Data safety* (advertising ID/device identifiers shared with Google).
 
 ## What is NOT verified
-The APK/AAB were built, but **no emulator or device was available**: banner display, adaptive sizing, safe-area behaviour, the UMP form and test-ad loading at runtime are **unverified**. Use the device checklist in `docs/RELEASE_CHECKLIST.md`.
+`tests/t_ads.gd` proves the policy with a fake backend. No emulator or device was available: real interstitial loading/showing with the test unit, the pause/mute behaviour around the native ad Activity, the UMP form and the production ids on a real device are **unverified**. Run the device checklist in `RELEASE_CHECKLIST.md`.

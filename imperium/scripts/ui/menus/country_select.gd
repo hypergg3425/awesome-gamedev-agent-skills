@@ -22,7 +22,6 @@ func _ready() -> void:
 	if def.is_empty():
 		Nav.go(get_tree(), "scenarios")
 		return
-	Ads.show_banner()
 	var def_player := str(def.get("default_player", def["countries"].keys()[0]))
 	state = ScenarioLoader.build(def, def_player, "normal", 1)
 	Game.state = state
@@ -60,7 +59,7 @@ func _build_ui() -> void:
 	var bh := HBoxContainer.new()
 	bar.add_child(bh)
 	var compact := Layout.compact(get_viewport_rect().size)
-	bh.add_child(UI.icon_button("back", func() -> void: Nav.go(get_tree(), "scenarios"), Loc.t("UI_BACK"), 48.0 if compact else 52.0))
+	bh.add_child(UI.icon_button("back", func() -> void: Nav.go(get_tree(), "scenarios"), Loc.t("UI_BACK")))
 	var ttl := UI.label("%s – %s" % [Loc.tx(def["name"]), Loc.t("CS_TITLE")], "Sub" if compact else "Heading")
 	ttl.clip_text = true
 	ttl.text_overrun_behavior = TextServer.OVERRUN_TRIM_ELLIPSIS
@@ -82,11 +81,11 @@ func _build_ui() -> void:
 	search = LineEdit.new()
 	search.placeholder_text = Loc.t("CS_SEARCH")
 	search.clear_button_enabled = true
-	search.custom_minimum_size = Vector2(0, maxf(Layout.touch_min(get_window()), 44.0))
+	search.custom_minimum_size = Vector2(0, Layout.ctl_px())
 	search.text_changed.connect(func(t: String) -> void: list.set_filter(t))
 	lv.add_child(search)
 	list = CountryList.new()
-	list.row_h = maxf(Layout.touch_min(get_window()), 58.0)
+	list.row_h = clampf(Layout.touch_min(get_window()), 50.0, 58.0)
 	list.size_flags_vertical = Control.SIZE_EXPAND_FILL
 	list.picked.connect(func(cid: String) -> void:
 		choose(cid)
@@ -118,7 +117,7 @@ func _build_ui() -> void:
 			difficulty = dn
 			diff_desc.text = Loc.t("DIFFD_" + dn.to_upper())
 			_refresh_diff(dh), "Primary" if dn == difficulty else "Tab")
-		db.custom_minimum_size = Vector2(0, 46)
+		db.custom_minimum_size = Vector2(0, Layout.ctl_px())
 		db.clip_text = true
 		db.size_flags_horizontal = Control.SIZE_EXPAND_FILL
 		db.set_meta("d", dn)
@@ -131,7 +130,7 @@ func _build_ui() -> void:
 	hot.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART   # a long translation wraps instead of widening the panel past the screen
 	rbody.add_child(hot)
 	start_btn = UI.button(Loc.t("CS_START"), func() -> void: _start(), "Primary", "next")
-	start_btn.custom_minimum_size = Vector2(0, 56)
+	start_btn.custom_minimum_size = Vector2(0, Layout.ctl_px() + 6.0)
 	rv.add_child(start_btn)
 	h.add_child(right)
 	_fill_list()
@@ -188,7 +187,7 @@ func choose(cid: String) -> void:
 	info.add_child(h)
 	info.add_child(UI.hsep())
 	var bud := EconomySystem.budget(state, cid)
-	Sheet.kv(info, Loc.t("C_RULER"), "%s (%d)" % [str(c["ruler"]["name"]), int(float(c["ruler"]["age"]))])
+	Sheet.kv(info, Loc.t("C_RULER"), "%s (%d)" % [Loc.person(str(c["ruler"]["name"])), int(float(c["ruler"]["age"]))])
 	Sheet.kv(info, Loc.t("C_PROVINCES"), str(GS.owned(state, cid).size()))
 	Sheet.kv(info, Loc.t("C_POPULATION"), UI.fmt(DiplomacySystem.total_pop(state, cid) * 1000.0))
 	Sheet.kv(info, Loc.t("C_INCOME"), "%.0f" % float(bud["income"]))

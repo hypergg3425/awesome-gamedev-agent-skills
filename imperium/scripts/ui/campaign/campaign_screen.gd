@@ -54,10 +54,8 @@ func _ready() -> void:
 		elif k == "text_scale":
 			theme = UI.rebuild_theme()
 			_rebuild_static())
-	Ads.state_changed.connect(func(_s: String) -> void: _apply_layout())
 	get_viewport().size_changed.connect(_apply_layout)
 	Audio.play_music("music_campaign")
-	Ads.show_banner()
 	await get_tree().process_frame
 	_apply_layout()
 	mapview.fit_world()
@@ -65,9 +63,6 @@ func _ready() -> void:
 	_refresh_all()
 	_show_pending_events()
 	Tutorial.start(self)
-
-func _exit_tree() -> void:
-	Ads.hide_banner()
 
 ## --- construction ---------------------------------------------------------------------------------
 func _build() -> void:
@@ -558,6 +553,7 @@ func _run_end_turn() -> void:
 	spin.queue_free()
 	_busy = false
 	if res.get("passed", false):
+		reset_tap_state()
 		_hotseat_handoff()
 		return
 	_after_turn(res)
@@ -595,7 +591,16 @@ func _hotseat_handoff() -> void:
 	overlay_layer.add_child(dim)
 	cmap.refresh()
 
+## Forgets the army-selection tap sequence (selected unit, pending move preview): the next tap on a land with one of
+## your units selects the unit again, and only the tap after that selects the land.
+func reset_tap_state() -> void:
+	if move_bar != null and move_bar.visible:
+		_cancel_move_preview()
+	_pending_move = {}
+	Game.select_army("")
+
 func _after_turn(res: Dictionary) -> void:
+	reset_tap_state()
 	_queue_refresh()
 	var me := Game.active_player
 	fx.turn_banner(GS.date_string(Game.state))

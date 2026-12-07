@@ -360,7 +360,7 @@ func set_border_classes(classes: PackedByteArray) -> void:
 func fit_world() -> void:
 	var s := size
 	if s.x < 10:
-		s = Vector2(1280, 720)
+		s = Layout.DESKTOP_REF
 	min_zoom = maxf(s.x / (bounds.size.x * 1.05), s.y / (bounds.size.y * 1.05)) * 0.9
 	zoom = min_zoom * 1.0
 	center = bounds.get_center()

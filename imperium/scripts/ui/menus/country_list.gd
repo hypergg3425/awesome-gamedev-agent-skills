@@ -8,6 +8,7 @@ extends Control
 signal picked(id: String)
 
 const FLAG_SIZE := Vector2(48.0, 32.0)
+const NAME_MIN_PX := 14   ## smallest name font before the name wraps onto two lines
 
 var selected := ""
 var row_h := 60.0
@@ -178,6 +179,20 @@ func _process(_dt: float) -> void:
 			_vel = 0.0
 		queue_redraw()
 
+## Splits `text` at a space into two lines so that the first fits `w` (the rest goes to line two).
+static func split_two(font: Font, text: String, fsize: int, w: float) -> Array[String]:
+	var words := text.split(" ")
+	var first := ""
+	var i := 0
+	while i < words.size():
+		var cand := words[i] if first == "" else first + " " + words[i]
+		if first != "" and font.get_string_size(cand, HORIZONTAL_ALIGNMENT_LEFT, -1, fsize).x > w:
+			break
+		first = cand
+		i += 1
+	var rest := " ".join(words.slice(i))
+	return [first, rest]
+
 static func _ellipsize(font: Font, text: String, fsize: int, w: float) -> String:
 	if font.get_string_size(text, HORIZONTAL_ALIGNMENT_LEFT, -1, fsize).x <= w:
 		return text
@@ -225,8 +240,18 @@ func _draw() -> void:
 			draw_rect(fr, Color(0, 0, 0, 0.55), false, 1.0)
 			var right := size.x - 12.0 - (22.0 if bool(e.get("recommended", false)) and gold_ic != null else 0.0)
 			var avail := right - tx
-			draw_string(name_font, Vector2(tx, y + h * 0.5 - 2.0), _ellipsize(name_font, str(e["name"]), name_sz, avail), HORIZONTAL_ALIGNMENT_LEFT, -1, name_sz, Color("f4ecd6"))
-			draw_string(sub_font, Vector2(tx, y + h * 0.5 + float(sub_sz) + 1.0), _ellipsize(sub_font, str(e["sub"]), sub_sz, avail), HORIZONTAL_ALIGNMENT_LEFT, -1, sub_sz, Color("b9b19a"))
+			var nm := str(e["name"])
+			var fit_sz := name_sz
+			while fit_sz > NAME_MIN_PX and name_font.get_string_size(nm, HORIZONTAL_ALIGNMENT_LEFT, -1, fit_sz).x > avail:
+				fit_sz -= 1
+			if name_font.get_string_size(nm, HORIZONTAL_ALIGNMENT_LEFT, -1, fit_sz).x <= avail:
+				draw_string(name_font, Vector2(tx, y + h * 0.5 - 2.0), nm, HORIZONTAL_ALIGNMENT_LEFT, -1, fit_sz, Color("f4ecd6"))
+				draw_string(sub_font, Vector2(tx, y + h * 0.5 + float(sub_sz) + 1.0), _ellipsize(sub_font, str(e["sub"]), sub_sz, avail), HORIZONTAL_ALIGNMENT_LEFT, -1, sub_sz, Color("b9b19a"))
+			else:
+				# still too long at the smallest size: two lines, no sub line (the name matters more)
+				var lines := split_two(name_font, nm, NAME_MIN_PX, avail)
+				draw_string(name_font, Vector2(tx, y + h * 0.5 - 3.0), lines[0], HORIZONTAL_ALIGNMENT_LEFT, -1, NAME_MIN_PX, Color("f4ecd6"))
+				draw_string(name_font, Vector2(tx, y + h * 0.5 + float(NAME_MIN_PX) - 1.0), _ellipsize(name_font, lines[1], NAME_MIN_PX, avail), HORIZONTAL_ALIGNMENT_LEFT, -1, NAME_MIN_PX, Color("f4ecd6"))
 			if bool(e.get("recommended", false)) and gold_ic != null:
 				draw_texture_rect(gold_ic, Rect2(size.x - 30.0, y + (h - 20.0) * 0.5, 20.0, 20.0), false, UI.GOLD_LIGHT)
 		y += h

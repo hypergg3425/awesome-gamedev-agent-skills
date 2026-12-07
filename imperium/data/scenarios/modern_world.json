@@ -66,7 +66,8 @@
     "mil": 4
    },
    "pop_mult": 1.2377,
-   "flag_kind": "historical"
+   "flag_kind": "historical",
+   "flag_status": "documented"
   },
   "IRL": {
    "name": {
@@ -103,7 +104,8 @@
    "stability": 55,
    "approximate": false,
    "pop_mult": 3.5147,
-   "flag_kind": "historical"
+   "flag_kind": "historical",
+   "flag_status": "documented"
   },
   "FRA": {
    "name": {
@@ -140,7 +142,8 @@
    "stability": 55,
    "approximate": false,
    "pop_mult": 1.2939,
-   "flag_kind": "historical"
+   "flag_kind": "historical",
+   "flag_status": "documented"
   },
   "DEU": {
    "name": {
@@ -177,7 +180,8 @@
    "stability": 55,
    "approximate": false,
    "pop_mult": 1.2721,
-   "flag_kind": "historical"
+   "flag_kind": "historical",
+   "flag_status": "documented"
   },
   "NLD": {
    "name": {
@@ -226,7 +230,8 @@
     "tr": "Ekim 2025 seçiminin ardından hükûmet kurma çalışmaları sürüyordu; hükûmet başkanı girdisi makam tanımıdır."
    },
    "pop_mult": 1.762,
-   "flag_kind": "historical"
+   "flag_kind": "historical",
+   "flag_status": "documented"
   },
   "BEL": {
    "name": {
@@ -271,7 +276,8 @@
     "mil": 5
    },
    "pop_mult": 1.4565,
-   "flag_kind": "historical"
+   "flag_kind": "historical",
+   "flag_status": "documented"
   },
   "LUX": {
    "name": {
@@ -316,7 +322,8 @@
     "mil": 4
    },
    "pop_mult": 5.6805,
-   "flag_kind": "historical"
+   "flag_kind": "historical",
+   "flag_status": "documented"
   },
   "CHE": {
    "name": {
@@ -353,7 +360,8 @@
    "stability": 55,
    "approximate": false,
    "pop_mult": 2.3139,
-   "flag_kind": "historical"
+   "flag_kind": "historical",
+   "flag_status": "documented"
   },
   "AUT": {
    "name": {
@@ -390,7 +398,8 @@
    "stability": 55,
    "approximate": false,
    "pop_mult": 1.8756,
-   "flag_kind": "historical"
+   "flag_kind": "historical",
+   "flag_status": "documented"
   },
   "ITA": {
    "name": {
@@ -427,7 +436,8 @@
    "stability": 55,
    "approximate": false,
    "pop_mult": 1.0543,
-   "flag_kind": "historical"
+   "flag_kind": "historical",
+   "flag_status": "documented"
   },
   "ESP": {
    "name": {
@@ -472,7 +482,8 @@
     "mil": 7
    },
    "pop_mult": 1.0597,
-   "flag_kind": "historical"
+   "flag_kind": "historical",
+   "flag_status": "documented"
   },
   "PRT": {
    "name": {
@@ -510,7 +521,8 @@
    "stability": 55,
    "approximate": false,
    "pop_mult": 0.978,
-   "flag_kind": "historical"
+   "flag_kind": "historical",
+   "flag_status": "documented"
   },
   "MLT": {
    "name": {
@@ -552,7 +564,8 @@
    },
    "playable": true,
    "pop_mult": 8.0,
-   "flag_kind": "historical"
+   "flag_kind": "historical",
+   "flag_status": "documented"
   },
   "GRC": {
    "name": {
@@ -589,7 +602,8 @@
    "stability": 55,
    "approximate": false,
    "pop_mult": 0.9513,
-   "flag_kind": "historical"
+   "flag_kind": "historical",
+   "flag_status": "documented"
   },
   "CYP": {
    "name": {
@@ -630,7 +644,8 @@
     "tr": "Kuzey üçte biri tanınmayan \"Kuzey Kıbrıs Türk Cumhuriyeti\" tarafından yönetilir ve BM tampon bölgesi vardır; tek Kıbrıs bölgesi burada bölünmemiştir. Tarafsız anlatım."
    },
    "pop_mult": 1.4439,
-   "flag_kind": "historical"
+   "flag_kind": "historical",
+   "flag_status": "documented"
   },
   "ALB": {
    "name": {
@@ -667,7 +682,8 @@
    "stability": 55,
    "approximate": false,
    "pop_mult": 0.5706,
-   "flag_kind": "historical"
+   "flag_kind": "historical",
+   "flag_status": "heraldic"
   },
   "MKD": {
    "name": {
@@ -704,7 +720,8 @@
    "stability": 55,
    "approximate": false,
    "pop_mult": 0.507,
-   "flag_kind": "historical"
+   "flag_kind": "historical",
+   "flag_status": "documented"
   },
   "KOS": {
    "name": {
@@ -743,7 +760,8 @@
     "tr": "2008'de bağımsızlığını ilan etti; yaklaşık 100 BM üyesi tanır, Sırbistan, Rusya ve Çin tanımaz. Fiili denetimi elinde tuttuğu için burada ayrı devlet olarak yönetilir. Tarafsız anlatım."
    },
    "pop_mult": 0.4997,
-   "flag_kind": "historical"
+   "flag_kind": "historical",
+   "flag_status": "documented"
   },
   "SRB": {
    "name": {
@@ -782,7 +800,8 @@
     "tr": "Kosova'nın bağımsızlığını tanımaz ve toprağı Sırbistan'ın parçası sayar (talep tarafsız olarak listelenmiştir)."
    },
    "pop_mult": 0.5892,
-   "flag_kind": "historical"
+   "flag_kind": "historical",
+   "flag_status": "documented"
   },
   "MNE": {
    "name": {
@@ -819,7 +838,8 @@
    "stability": 55,
    "approximate": false,
    "pop_mult": 1.0585,
-   "flag_kind": "historical"
+   "flag_kind": "historical",
+   "flag_status": "documented"
   },
   "BIH": {
    "name": {
@@ -858,7 +878,8 @@
     "tr": "Dönüşümlü başkanlı üçlü başkanlık konseyi; iki entite (Federasyon, Sırp Cumhuriyeti) burada tek bölgeyi paylaşır."
    },
    "pop_mult": 0.528,
-   "flag_kind": "historical"
+   "flag_kind": "historical",
+   "flag_status": "documented"
   },
   "HRV": {
    "name": {
@@ -895,7 +916,8 @@
    "stability": 55,
    "approximate": false,
    "pop_mult": 0.9492,
-   "flag_kind": "historical"
+   "flag_kind": "historical",
+   "flag_status": "documented"
   },
   "SVN": {
    "name": {
@@ -932,7 +954,8 @@
    "stability": 55,
    "approximate": false,
    "pop_mult": 1.4481,
-   "flag_kind": "historical"
+   "flag_kind": "historical",
+   "flag_status": "documented"
   },
   "HUN": {
    "name": {
@@ -969,7 +992,8 @@
    "stability": 55,
    "approximate": false,
    "pop_mult": 0.9062,
-   "flag_kind": "historical"
+   "flag_kind": "historical",
+   "flag_status": "documented"
   },
   "SVK": {
    "name": {
@@ -1006,7 +1030,8 @@
    "stability": 55,
    "approximate": false,
    "pop_mult": 0.9564,
-   "flag_kind": "historical"
+   "flag_kind": "historical",
+   "flag_status": "documented"
   },
   "CZE": {
    "name": {
@@ -1047,7 +1072,8 @@
     "tr": "Ekim 2025 seçiminin ardından yeni hükûmet; yaklaşık."
    },
    "pop_mult": 1.0133,
-   "flag_kind": "historical"
+   "flag_kind": "historical",
+   "flag_status": "documented"
   },
   "POL": {
    "name": {
@@ -1084,7 +1110,8 @@
    "stability": 55,
    "approximate": false,
    "pop_mult": 0.7697,
-   "flag_kind": "historical"
+   "flag_kind": "historical",
+   "flag_status": "documented"
   },
   "LTU": {
    "name": {
@@ -1121,7 +1148,8 @@
    "stability": 55,
    "approximate": false,
    "pop_mult": 1.0916,
-   "flag_kind": "historical"
+   "flag_kind": "historical",
+   "flag_status": "documented"
   },
   "LVA": {
    "name": {
@@ -1158,7 +1186,8 @@
    "stability": 55,
    "approximate": false,
    "pop_mult": 1.0988,
-   "flag_kind": "historical"
+   "flag_kind": "historical",
+   "flag_status": "documented"
   },
   "EST": {
    "name": {
@@ -1195,7 +1224,8 @@
    "stability": 55,
    "approximate": false,
    "pop_mult": 1.532,
-   "flag_kind": "historical"
+   "flag_kind": "historical",
+   "flag_status": "documented"
   },
   "FIN": {
    "name": {
@@ -1233,7 +1263,8 @@
    "stability": 55,
    "approximate": false,
    "pop_mult": 1.7166,
-   "flag_kind": "historical"
+   "flag_kind": "historical",
+   "flag_status": "documented"
   },
   "SWE": {
    "name": {
@@ -1278,7 +1309,8 @@
     "mil": 5
    },
    "pop_mult": 1.8591,
-   "flag_kind": "historical"
+   "flag_kind": "historical",
+   "flag_status": "documented"
   },
   "NOR": {
    "name": {
@@ -1323,7 +1355,8 @@
     "mil": 4
    },
    "pop_mult": 2.9581,
-   "flag_kind": "historical"
+   "flag_kind": "historical",
+   "flag_status": "documented"
   },
   "DNK": {
    "name": {
@@ -1368,7 +1401,8 @@
     "mil": 7
    },
    "pop_mult": 2.3605,
-   "flag_kind": "historical"
+   "flag_kind": "historical",
+   "flag_status": "documented"
   },
   "ISL": {
    "name": {
@@ -1405,7 +1439,8 @@
    "stability": 55,
    "approximate": false,
    "pop_mult": 2.1027,
-   "flag_kind": "historical"
+   "flag_kind": "historical",
+   "flag_status": "documented"
   },
   "GRL": {
    "name": {
@@ -1446,7 +1481,8 @@
     "tr": "Danimarka Krallığı içinde özyönetimli bölge; vasal olarak modellenmiştir."
    },
    "pop_mult": 0.3459,
-   "flag_kind": "historical"
+   "flag_kind": "historical",
+   "flag_status": "documented"
   },
   "BLR": {
    "name": {
@@ -1483,7 +1519,8 @@
    "stability": 55,
    "approximate": false,
    "pop_mult": 0.3956,
-   "flag_kind": "historical"
+   "flag_kind": "historical",
+   "flag_status": "documented"
   },
   "UKR": {
    "name": {
@@ -1524,7 +1561,8 @@
     "tr": "410 bölgeli katmandaki tüm Ukrayna eyaletleri uluslararası kabul gören sınırlara göre Ukrayna'ya aittir; Rusya'nın denetimindeki alanlar (2014'ten beri Kırım dahil) ve cephe hattı bu çözünürlükte çizilemez. Yaklaşık."
    },
    "pop_mult": 0.2232,
-   "flag_kind": "historical"
+   "flag_kind": "historical",
+   "flag_status": "documented"
   },
   "MDA": {
    "name": {
@@ -1565,7 +1603,8 @@
     "tr": "Transdinyester merkezî hükümetin denetimi dışındadır; ayrı çizilmemiştir. Tarafsız anlatım."
    },
    "pop_mult": 0.4374,
-   "flag_kind": "historical"
+   "flag_kind": "historical",
+   "flag_status": "documented"
   },
   "ROU": {
    "name": {
@@ -1602,7 +1641,8 @@
    "stability": 55,
    "approximate": false,
    "pop_mult": 0.7768,
-   "flag_kind": "historical"
+   "flag_kind": "historical",
+   "flag_status": "documented"
   },
   "BGR": {
    "name": {
@@ -1641,7 +1681,8 @@
     "tr": "Başlangıç tarihi civarında hükûmet ve cumhurbaşkanlığı değişkendi (yaklaşık); yönetici girdisi makam tanımıdır."
    },
    "pop_mult": 0.8218,
-   "flag_kind": "historical"
+   "flag_kind": "historical",
+   "flag_status": "documented"
   },
   "RUS": {
    "name": {
@@ -1683,7 +1724,8 @@
     "tr": "2022'den beri süren Ukrayna savaşı (durum yaklaşık). Rusya dört Ukrayna bölgesini ve Kırım'ı kendi toprağı sayar; devletlerin çoğu ve BM Genel Kurulu bunu tanımaz. Cephe hattı çizilmeden, talepli bir savaş olarak modellenmiştir."
    },
    "pop_mult": 0.4169,
-   "flag_kind": "historical"
+   "flag_kind": "historical",
+   "flag_status": "documented"
   },
   "GEO": {
    "name": {
@@ -1724,7 +1766,8 @@
     "tr": "Abhazya ve Güney Osetya merkezî hükümetin denetimi dışındadır; ayrı çizilmemiştir. Tarafsız anlatım."
    },
    "pop_mult": 0.512,
-   "flag_kind": "historical"
+   "flag_kind": "historical",
+   "flag_status": "documented"
   },
   "ARM": {
    "name": {
@@ -1761,7 +1804,8 @@
    "stability": 55,
    "approximate": false,
    "pop_mult": 0.5277,
-   "flag_kind": "historical"
+   "flag_kind": "historical",
+   "flag_status": "documented"
   },
   "AZE": {
    "name": {
@@ -1799,7 +1843,8 @@
    "stability": 55,
    "approximate": false,
    "pop_mult": 0.3558,
-   "flag_kind": "historical"
+   "flag_kind": "historical",
+   "flag_status": "documented"
   },
   "TUR": {
    "name": {
@@ -1837,7 +1882,8 @@
    "approximate": false,
    "tech_mod": 1,
    "pop_mult": 0.501,
-   "flag_kind": "historical"
+   "flag_kind": "historical",
+   "flag_status": "documented"
   },
   "KAZ": {
    "name": {
@@ -1874,7 +1920,8 @@
    "stability": 55,
    "approximate": false,
    "pop_mult": 0.6793,
-   "flag_kind": "historical"
+   "flag_kind": "historical",
+   "flag_status": "documented"
   },
   "UZB": {
    "name": {
@@ -1911,7 +1958,8 @@
    "stability": 55,
    "approximate": false,
    "pop_mult": 0.1719,
-   "flag_kind": "historical"
+   "flag_kind": "historical",
+   "flag_status": "documented"
   },
   "TKM": {
    "name": {
@@ -1949,7 +1997,8 @@
    "stability": 55,
    "approximate": false,
    "pop_mult": 0.4701,
-   "flag_kind": "historical"
+   "flag_kind": "historical",
+   "flag_status": "documented"
   },
   "KGZ": {
    "name": {
@@ -1986,7 +2035,8 @@
    "stability": 55,
    "approximate": false,
    "pop_mult": 0.1762,
-   "flag_kind": "historical"
+   "flag_kind": "historical",
+   "flag_status": "documented"
   },
   "TJK": {
    "name": {
@@ -2023,7 +2073,8 @@
    "stability": 55,
    "approximate": false,
    "pop_mult": 0.1228,
-   "flag_kind": "historical"
+   "flag_kind": "historical",
+   "flag_status": "documented"
   },
   "AFG": {
    "name": {
@@ -2064,7 +2115,8 @@
     "tr": "Ağustos 2021'den beri Taliban \"İslam Emirliği\"; devletlerin çoğunca resmen tanınmaz. Teokrasi biçimine eşlenmiştir."
    },
    "pop_mult": 0.0469,
-   "flag_kind": "historical"
+   "flag_kind": "historical",
+   "flag_status": "documented"
   },
   "PAK": {
    "name": {
@@ -2105,7 +2157,8 @@
     "tr": "Azad Keşmir ve Gilgit-Baltistan'ı yönetir; Keşmir Hindistan ile anlaşmazlık konusudur. Yönetim: seçilmiş başbakan ve güçlü genelkurmay başkanı (yaklaşık)."
    },
    "pop_mult": 0.0727,
-   "flag_kind": "historical"
+   "flag_kind": "historical",
+   "flag_status": "documented"
   },
   "IND": {
    "name": {
@@ -2146,7 +2199,8 @@
     "tr": "Keşmir bölgesi Hindistan, Pakistan ve Çin tarafından yönetilir; Hindistan ve Pakistan bölgenin tamamı üzerinde hak iddia eder. Katman yönetilen kısımları ayıramaz. Tarafsız anlatım."
    },
    "pop_mult": 0.0789,
-   "flag_kind": "historical"
+   "flag_kind": "historical",
+   "flag_status": "documented"
   },
   "NPL": {
    "name": {
@@ -2185,7 +2239,8 @@
     "tr": "Eylül 2025 karışıklıklarının ardından geçici hükümet; yaklaşık."
    },
    "pop_mult": 0.0906,
-   "flag_kind": "historical"
+   "flag_kind": "historical",
+   "flag_status": "documented"
   },
   "BTN": {
    "name": {
@@ -2230,7 +2285,8 @@
     "mil": 5
    },
    "pop_mult": 0.4297,
-   "flag_kind": "historical"
+   "flag_kind": "historical",
+   "flag_status": "documented"
   },
   "BGD": {
    "name": {
@@ -2271,7 +2327,8 @@
     "tr": "Muhammed Yunus başkanlığında geçici hükümet; seçimler 2026 başına planlanmıştır (yaklaşık)."
    },
    "pop_mult": 0.0896,
-   "flag_kind": "historical"
+   "flag_kind": "historical",
+   "flag_status": "documented"
   },
   "LKA": {
    "name": {
@@ -2308,7 +2365,8 @@
    "stability": 55,
    "approximate": false,
    "pop_mult": 0.1934,
-   "flag_kind": "historical"
+   "flag_kind": "historical",
+   "flag_status": "documented"
   },
   "MDV": {
    "name": {
@@ -2350,7 +2408,8 @@
    },
    "playable": true,
    "pop_mult": 6.1116,
-   "flag_kind": "historical"
+   "flag_kind": "historical",
+   "flag_status": "documented"
   },
   "CHN": {
    "name": {
@@ -2392,7 +2451,8 @@
     "tr": "Tek partili devlet (cumhuriyet biçimine eşlenmiştir). Tayvan, Himalaya sınırı ve deniz yetki alanı anlaşmazlıkları talepler katmanında tarafsız bir dille verilmiştir."
    },
    "pop_mult": 0.2299,
-   "flag_kind": "historical"
+   "flag_kind": "historical",
+   "flag_status": "documented"
   },
   "TWN": {
    "name": {
@@ -2433,7 +2493,8 @@
     "tr": "Tayvan ve çevre adaları yönetir; Tayvan'ın statüsü tartışmalıdır (Çin Halk Cumhuriyeti üzerinde hak iddia eder). Taraf tutmadan, tarafsız anlatılmıştır."
    },
    "pop_mult": 0.7126,
-   "flag_kind": "historical"
+   "flag_kind": "historical",
+   "flag_status": "documented"
   },
   "MNG": {
    "name": {
@@ -2474,7 +2535,8 @@
     "tr": "Hükûmetler 2025'te sık değişti; yaklaşık."
    },
    "pop_mult": 0.4738,
-   "flag_kind": "historical"
+   "flag_kind": "historical",
+   "flag_status": "documented"
   },
   "PRK": {
    "name": {
@@ -2516,7 +2578,8 @@
     "tr": "Kalıtsal liderlikte tek partili devlet (askerî yönetim biçimine eşlenmiştir)."
    },
    "pop_mult": 0.0776,
-   "flag_kind": "historical"
+   "flag_kind": "historical",
+   "flag_status": "documented"
   },
   "KOR": {
    "name": {
@@ -2553,7 +2616,8 @@
    "stability": 55,
    "approximate": false,
    "pop_mult": 0.7378,
-   "flag_kind": "historical"
+   "flag_kind": "historical",
+   "flag_status": "documented"
   },
   "JPN": {
    "name": {
@@ -2602,7 +2666,8 @@
     "tr": "İmparatorluk Hanedanı ve seçilmiş başbakan; mevcut yasaya göre varis imparatorun kardeşidir. Başbakan adı yaklaşık (2025 sonbaharında değişti)."
    },
    "pop_mult": 0.5583,
-   "flag_kind": "historical"
+   "flag_kind": "historical",
+   "flag_status": "documented"
   },
   "VNM": {
    "name": {
@@ -2639,7 +2704,8 @@
    "stability": 55,
    "approximate": false,
    "pop_mult": 0.1649,
-   "flag_kind": "historical"
+   "flag_kind": "historical",
+   "flag_status": "documented"
   },
   "LAO": {
    "name": {
@@ -2676,7 +2742,8 @@
    "stability": 55,
    "approximate": false,
    "pop_mult": 0.1763,
-   "flag_kind": "historical"
+   "flag_kind": "historical",
+   "flag_status": "documented"
   },
   "KHM": {
    "name": {
@@ -2714,7 +2781,8 @@
    "stability": 55,
    "approximate": false,
    "pop_mult": 0.1686,
-   "flag_kind": "historical"
+   "flag_kind": "historical",
+   "flag_status": "documented"
   },
   "THA": {
    "name": {
@@ -2754,7 +2822,8 @@
     "tr": "Anayasal monarşi; başbakan 2025'te değişti (yaklaşık)."
    },
    "pop_mult": 0.2232,
-   "flag_kind": "historical"
+   "flag_kind": "historical",
+   "flag_status": "documented"
   },
   "MMR": {
    "name": {
@@ -2795,7 +2864,8 @@
     "tr": "Askerî yönetim; 2021'den beri direniş güçleri ve etnik silahlı örgütlerle iç savaş, bu çözünürlükte çizilmemiştir. Yaklaşık."
    },
    "pop_mult": 0.0768,
-   "flag_kind": "historical"
+   "flag_kind": "historical",
+   "flag_status": "documented"
   },
   "MYS": {
    "name": {
@@ -2833,7 +2903,8 @@
    "stability": 55,
    "approximate": false,
    "pop_mult": 0.5194,
-   "flag_kind": "historical"
+   "flag_kind": "historical",
+   "flag_status": "documented"
   },
   "BRN": {
    "name": {
@@ -2878,7 +2949,8 @@
     "mil": 4
    },
    "pop_mult": 2.1133,
-   "flag_kind": "historical"
+   "flag_kind": "historical",
+   "flag_status": "documented"
   },
   "IDN": {
    "name": {
@@ -2915,7 +2987,8 @@
    "stability": 55,
    "approximate": false,
    "pop_mult": 0.1784,
-   "flag_kind": "historical"
+   "flag_kind": "historical",
+   "flag_status": "documented"
   },
   "TLS": {
    "name": {
@@ -2952,7 +3025,8 @@
    "stability": 55,
    "approximate": false,
    "pop_mult": 0.2216,
-   "flag_kind": "historical"
+   "flag_kind": "historical",
+   "flag_status": "documented"
   },
   "PHL": {
    "name": {
@@ -2989,7 +3063,8 @@
    "stability": 55,
    "approximate": false,
    "pop_mult": 0.154,
-   "flag_kind": "historical"
+   "flag_kind": "historical",
+   "flag_status": "documented"
   },
   "PNG": {
    "name": {
@@ -3026,7 +3101,8 @@
    "stability": 55,
    "approximate": false,
    "pop_mult": 0.2585,
-   "flag_kind": "historical"
+   "flag_kind": "historical",
+   "flag_status": "documented"
   },
   "AUS": {
    "name": {
@@ -3063,7 +3139,8 @@
    "stability": 55,
    "approximate": false,
    "pop_mult": 1.8538,
-   "flag_kind": "historical"
+   "flag_kind": "historical",
+   "flag_status": "documented"
   },
   "NZL": {
    "name": {
@@ -3100,7 +3177,8 @@
    "stability": 55,
    "approximate": false,
    "pop_mult": 1.8421,
-   "flag_kind": "historical"
+   "flag_kind": "historical",
+   "flag_status": "documented"
   },
   "FJI": {
    "name": {
@@ -3137,7 +3215,8 @@
    "stability": 55,
    "approximate": false,
    "pop_mult": 0.5189,
-   "flag_kind": "historical"
+   "flag_kind": "historical",
+   "flag_status": "documented"
   },
   "SLB": {
    "name": {
@@ -3174,7 +3253,8 @@
    "stability": 55,
    "approximate": false,
    "pop_mult": 0.4341,
-   "flag_kind": "historical"
+   "flag_kind": "historical",
+   "flag_status": "documented"
   },
   "VUT": {
    "name": {
@@ -3209,7 +3289,8 @@
    "stability": 55,
    "approximate": false,
    "pop_mult": 0.6102,
-   "flag_kind": "historical"
+   "flag_kind": "historical",
+   "flag_status": "documented"
   },
   "NCL": {
    "name": {
@@ -3248,7 +3329,8 @@
     "tr": "Kendi kaderini tayin süreci olan Fransız toprağı; Fransa'nın vasalı olarak modellenmiştir."
    },
    "pop_mult": 2.6808,
-   "flag_kind": "historical"
+   "flag_kind": "historical",
+   "flag_status": "documented"
   },
   "MEL": {
    "name": {
@@ -3288,7 +3370,8 @@
    },
    "playable": true,
    "pop_mult": 8.0,
-   "flag_kind": "heraldic_approx"
+   "flag_kind": "heraldic_approx",
+   "flag_status": "conventional"
   },
   "MIC": {
    "name": {
@@ -3328,7 +3411,8 @@
    },
    "playable": true,
    "pop_mult": 8.0,
-   "flag_kind": "heraldic_approx"
+   "flag_kind": "heraldic_approx",
+   "flag_status": "generated"
   },
   "IRN": {
    "name": {
@@ -3369,7 +3453,8 @@
     "tr": "Dinî lider altında teokratik cumhuriyet (teokrasi biçimine eşlenmiştir)."
    },
    "pop_mult": 0.238,
-   "flag_kind": "historical"
+   "flag_kind": "historical",
+   "flag_status": "documented"
   },
   "IRQ": {
    "name": {
@@ -3410,7 +3495,8 @@
     "tr": "Kasım 2025 seçiminin ardından hükûmet kurma çalışmaları sürüyordu; yaklaşık."
    },
    "pop_mult": 0.3076,
-   "flag_kind": "historical"
+   "flag_kind": "historical",
+   "flag_status": "documented"
   },
   "SYR": {
    "name": {
@@ -3451,7 +3537,8 @@
     "tr": "Aralık 2024'ten beri geçiş yönetimi (lider Ahmed eş-Şara); kuzeydoğu ve güneyin denetimi tartışmalıdır. Yaklaşık."
    },
    "pop_mult": 0.0996,
-   "flag_kind": "historical"
+   "flag_kind": "historical",
+   "flag_status": "documented"
   },
   "LBN": {
    "name": {
@@ -3488,7 +3575,8 @@
    "stability": 55,
    "approximate": false,
    "pop_mult": 0.2444,
-   "flag_kind": "historical"
+   "flag_kind": "historical",
+   "flag_status": "documented"
   },
   "ISR": {
    "name": {
@@ -3530,7 +3618,8 @@
     "tr": "Başkent eyaleti \"Yahuda ve Kudüs\"tür; Kudüs, Batı Şeria ve Gazze'nin statüsü tartışmalıdır ve 410 bölgeli katmanda ayrı çizilemez (Filistinli bir siyasi birim görünmez). 2023'ten beri süren Gazze savaşı iki çizilmiş devlet arasındaki savaş olarak modellenmemiştir. Yaklaşık."
    },
    "pop_mult": 1.8361,
-   "flag_kind": "historical"
+   "flag_kind": "historical",
+   "flag_status": "documented"
   },
   "JOR": {
    "name": {
@@ -3575,7 +3664,8 @@
     "mil": 7
    },
    "pop_mult": 0.2705,
-   "flag_kind": "historical"
+   "flag_kind": "historical",
+   "flag_status": "documented"
   },
   "SAU": {
    "name": {
@@ -3624,7 +3714,8 @@
     "tr": "Mutlak monarşi; Kral Selman yaşlıdır, fiilî yönetici Veliaht Prens Muhammed bin Selman'dır."
    },
    "pop_mult": 0.7326,
-   "flag_kind": "historical"
+   "flag_kind": "historical",
+   "flag_status": "documented"
   },
   "YEM": {
    "name": {
@@ -3665,7 +3756,8 @@
     "tr": "Uluslararası alanda tanınan konsey ile Sana'yı ve kuzeybatıyı denetleyen Husi hareketi karşı karşıyadır; tek bölge bölünmeyi gösteremez. Yaklaşık."
    },
    "pop_mult": 0.0508,
-   "flag_kind": "historical"
+   "flag_kind": "historical",
+   "flag_status": "documented"
   },
   "OMN": {
    "name": {
@@ -3708,7 +3800,8 @@
     "mil": 7
    },
    "pop_mult": 0.7854,
-   "flag_kind": "historical"
+   "flag_kind": "historical",
+   "flag_status": "documented"
   },
   "ARE": {
    "name": {
@@ -3746,7 +3839,8 @@
    "stability": 55,
    "approximate": false,
    "pop_mult": 1.2833,
-   "flag_kind": "historical"
+   "flag_kind": "historical",
+   "flag_status": "documented"
   },
   "QAT": {
    "name": {
@@ -3784,7 +3878,8 @@
    "stability": 55,
    "approximate": false,
    "pop_mult": 2.0968,
-   "flag_kind": "historical"
+   "flag_kind": "historical",
+   "flag_status": "documented"
   },
   "KWT": {
    "name": {
@@ -3822,7 +3917,8 @@
    "stability": 55,
    "approximate": false,
    "pop_mult": 1.1051,
-   "flag_kind": "historical"
+   "flag_kind": "historical",
+   "flag_status": "documented"
   },
   "EGY": {
    "name": {
@@ -3859,7 +3955,8 @@
    "stability": 55,
    "approximate": false,
    "pop_mult": 0.1549,
-   "flag_kind": "historical"
+   "flag_kind": "historical",
+   "flag_status": "documented"
   },
   "LBY": {
    "name": {
@@ -3900,7 +3997,8 @@
     "tr": "Trablus merkezli, uluslararası alanda tanınan Ulusal Birlik Hükümeti; gerçek otorite milisler arasında parçalıdır. Yaklaşık."
    },
    "pop_mult": 3.0022,
-   "flag_kind": "historical"
+   "flag_kind": "historical",
+   "flag_status": "documented"
   },
   "HOR": {
    "name": {
@@ -3940,7 +4038,8 @@
     "tr": "Libya 2014'ten beri Trablus merkezli hükümet ile doğudaki yönetim (Temsilciler Meclisi / Hafter) arasında bölünmüştür. Fizan yaklaşık olarak doğuya verilmiştir."
    },
    "pop_mult": 0.4141,
-   "flag_kind": "historical"
+   "flag_kind": "historical",
+   "flag_status": "documented"
   },
   "TUN": {
    "name": {
@@ -3977,7 +4076,8 @@
    "stability": 55,
    "approximate": false,
    "pop_mult": 0.2157,
-   "flag_kind": "historical"
+   "flag_kind": "historical",
+   "flag_status": "documented"
   },
   "DZA": {
    "name": {
@@ -4014,7 +4114,8 @@
    "stability": 55,
    "approximate": false,
    "pop_mult": 0.2902,
-   "flag_kind": "historical"
+   "flag_kind": "historical",
+   "flag_status": "documented"
   },
   "MAR": {
    "name": {
@@ -4064,7 +4165,8 @@
     "tr": "Statüsü çözülmemiş Batı Sahra'nın büyük bölümünü yönetir (Polisario Cephisi / SADR bunu tartışır). Fiili yönetici olarak Fas denetiminde gösterilmiştir; tarafsız anlatım."
    },
    "pop_mult": 0.1982,
-   "flag_kind": "historical"
+   "flag_kind": "historical",
+   "flag_status": "documented"
   },
   "MRT": {
    "name": {
@@ -4101,7 +4203,8 @@
    "stability": 55,
    "approximate": false,
    "pop_mult": 0.2852,
-   "flag_kind": "historical"
+   "flag_kind": "historical",
+   "flag_status": "documented"
   },
   "MLI": {
    "name": {
@@ -4142,7 +4245,8 @@
     "tr": "Askerî geçiş hükûmeti; cihatçı isyan bir ülke olarak modellenmemiştir. Sahel Devletleri İttifakı üyesi."
    },
    "pop_mult": 0.1042,
-   "flag_kind": "historical"
+   "flag_kind": "historical",
+   "flag_status": "documented"
   },
   "NER": {
    "name": {
@@ -4183,7 +4287,8 @@
     "tr": "Askerî geçiş hükûmeti; Sahel Devletleri İttifakı üyesi."
    },
    "pop_mult": 0.0755,
-   "flag_kind": "historical"
+   "flag_kind": "historical",
+   "flag_status": "documented"
   },
   "BFA": {
    "name": {
@@ -4224,7 +4329,8 @@
     "tr": "Askerî geçiş hükûmeti; Sahel Devletleri İttifakı üyesi."
    },
    "pop_mult": 0.0829,
-   "flag_kind": "historical"
+   "flag_kind": "historical",
+   "flag_status": "documented"
   },
   "TCD": {
    "name": {
@@ -4261,7 +4367,8 @@
    "stability": 55,
    "approximate": false,
    "pop_mult": 0.0882,
-   "flag_kind": "historical"
+   "flag_kind": "historical",
+   "flag_status": "documented"
   },
   "SDN": {
    "name": {
@@ -4302,7 +4409,8 @@
     "tr": "Nisan 2023'ten beri ordu ile Hızlı Destek Kuvvetleri arasında iç savaş; katman bölünmeyi gösteremez. Yaklaşık."
    },
    "pop_mult": 0.0592,
-   "flag_kind": "historical"
+   "flag_kind": "historical",
+   "flag_status": "documented"
   },
   "SDS": {
    "name": {
@@ -4337,7 +4445,8 @@
    "stability": 55,
    "approximate": false,
    "pop_mult": 0.055,
-   "flag_kind": "historical"
+   "flag_kind": "historical",
+   "flag_status": "documented"
   },
   "ETH": {
    "name": {
@@ -4378,7 +4487,8 @@
     "tr": "Federal devlet; iç çatışmalar ve Eritre ile gerginlik savaş olarak modellenmemiştir. Yaklaşık."
    },
    "pop_mult": 0.0723,
-   "flag_kind": "historical"
+   "flag_kind": "historical",
+   "flag_status": "documented"
   },
   "ERI": {
    "name": {
@@ -4415,7 +4525,8 @@
    "stability": 55,
    "approximate": false,
    "pop_mult": 0.0641,
-   "flag_kind": "historical"
+   "flag_kind": "historical",
+   "flag_status": "documented"
   },
   "DJI": {
    "name": {
@@ -4452,7 +4563,8 @@
    "stability": 55,
    "approximate": false,
    "pop_mult": 0.4828,
-   "flag_kind": "historical"
+   "flag_kind": "historical",
+   "flag_status": "documented"
   },
   "SOM": {
    "name": {
@@ -4493,7 +4605,8 @@
     "tr": "Özerk Puntland ve kendini ilan etmiş Somaliland ile federal hükümet; bunlar ayrı çizilmemiştir. Yaklaşık."
    },
    "pop_mult": 0.0992,
-   "flag_kind": "historical"
+   "flag_kind": "historical",
+   "flag_status": "documented"
   },
   "KEN": {
    "name": {
@@ -4530,7 +4643,8 @@
    "stability": 55,
    "approximate": false,
    "pop_mult": 0.1078,
-   "flag_kind": "historical"
+   "flag_kind": "historical",
+   "flag_status": "documented"
   },
   "UGA": {
    "name": {
@@ -4567,7 +4681,8 @@
    "stability": 55,
    "approximate": false,
    "pop_mult": 0.0698,
-   "flag_kind": "historical"
+   "flag_kind": "historical",
+   "flag_status": "documented"
   },
   "TZA": {
    "name": {
@@ -4604,7 +4719,8 @@
    "stability": 55,
    "approximate": false,
    "pop_mult": 0.0862,
-   "flag_kind": "historical"
+   "flag_kind": "historical",
+   "flag_status": "documented"
   },
   "RWA": {
    "name": {
@@ -4641,7 +4757,8 @@
    "stability": 55,
    "approximate": false,
    "pop_mult": 0.0952,
-   "flag_kind": "historical"
+   "flag_kind": "historical",
+   "flag_status": "documented"
   },
   "BDI": {
    "name": {
@@ -4678,7 +4795,8 @@
    "stability": 55,
    "approximate": false,
    "pop_mult": 0.0334,
-   "flag_kind": "historical"
+   "flag_kind": "historical",
+   "flag_status": "documented"
   },
   "COD": {
    "name": {
@@ -4719,7 +4837,8 @@
     "tr": "Doğudaki silahlı çatışma (M23 ve diğerleri) bu çözünürlükte çizilmemiştir. Yaklaşık."
    },
    "pop_mult": 0.0604,
-   "flag_kind": "historical"
+   "flag_kind": "historical",
+   "flag_status": "documented"
   },
   "COG": {
    "name": {
@@ -4756,7 +4875,8 @@
    "stability": 55,
    "approximate": false,
    "pop_mult": 0.2201,
-   "flag_kind": "historical"
+   "flag_kind": "historical",
+   "flag_status": "documented"
   },
   "GAB": {
    "name": {
@@ -4793,7 +4913,8 @@
    "stability": 55,
    "approximate": false,
    "pop_mult": 0.6845,
-   "flag_kind": "historical"
+   "flag_kind": "historical",
+   "flag_status": "documented"
   },
   "GNQ": {
    "name": {
@@ -4831,7 +4952,8 @@
    "stability": 55,
    "approximate": false,
    "pop_mult": 0.7434,
-   "flag_kind": "historical"
+   "flag_kind": "historical",
+   "flag_status": "documented"
   },
   "CMR": {
    "name": {
@@ -4868,7 +4990,8 @@
    "stability": 55,
    "approximate": false,
    "pop_mult": 0.1136,
-   "flag_kind": "historical"
+   "flag_kind": "historical",
+   "flag_status": "documented"
   },
   "CAF": {
    "name": {
@@ -4905,7 +5028,8 @@
    "stability": 55,
    "approximate": false,
    "pop_mult": 0.0811,
-   "flag_kind": "historical"
+   "flag_kind": "historical",
+   "flag_status": "documented"
   },
   "NGA": {
    "name": {
@@ -4942,7 +5066,8 @@
    "stability": 55,
    "approximate": false,
    "pop_mult": 0.0507,
-   "flag_kind": "historical"
+   "flag_kind": "historical",
+   "flag_status": "documented"
   },
   "BEN": {
    "name": {
@@ -4979,7 +5104,8 @@
    "stability": 55,
    "approximate": false,
    "pop_mult": 0.1249,
-   "flag_kind": "historical"
+   "flag_kind": "historical",
+   "flag_status": "documented"
   },
   "TGO": {
    "name": {
@@ -5017,7 +5143,8 @@
    "stability": 55,
    "approximate": false,
    "pop_mult": 0.1009,
-   "flag_kind": "historical"
+   "flag_kind": "historical",
+   "flag_status": "documented"
   },
   "GHA": {
    "name": {
@@ -5054,7 +5181,8 @@
    "stability": 55,
    "approximate": false,
    "pop_mult": 0.1278,
-   "flag_kind": "historical"
+   "flag_kind": "historical",
+   "flag_status": "documented"
   },
   "CIV": {
    "name": {
@@ -5091,7 +5219,8 @@
    "stability": 55,
    "approximate": false,
    "pop_mult": 0.1703,
-   "flag_kind": "historical"
+   "flag_kind": "historical",
+   "flag_status": "documented"
   },
   "LBR": {
    "name": {
@@ -5128,7 +5257,8 @@
    "stability": 55,
    "approximate": false,
    "pop_mult": 0.0943,
-   "flag_kind": "historical"
+   "flag_kind": "historical",
+   "flag_status": "documented"
   },
   "SLE": {
    "name": {
@@ -5165,7 +5295,8 @@
    "stability": 55,
    "approximate": false,
    "pop_mult": 0.0862,
-   "flag_kind": "historical"
+   "flag_kind": "historical",
+   "flag_status": "documented"
   },
   "GIN": {
    "name": {
@@ -5202,7 +5333,8 @@
    "stability": 55,
    "approximate": false,
    "pop_mult": 0.1343,
-   "flag_kind": "historical"
+   "flag_kind": "historical",
+   "flag_status": "documented"
   },
   "GNB": {
    "name": {
@@ -5241,7 +5373,8 @@
     "tr": "Kasım 2025 darbesinin ardından askerî geçiş; adı geçen lider yaklaşık."
    },
    "pop_mult": 0.1508,
-   "flag_kind": "historical"
+   "flag_kind": "historical",
+   "flag_status": "documented"
   },
   "GMB": {
    "name": {
@@ -5278,7 +5411,8 @@
    "stability": 55,
    "approximate": false,
    "pop_mult": 0.1217,
-   "flag_kind": "historical"
+   "flag_kind": "historical",
+   "flag_status": "documented"
   },
   "SEN": {
    "name": {
@@ -5315,7 +5449,8 @@
    "stability": 55,
    "approximate": false,
    "pop_mult": 0.1253,
-   "flag_kind": "historical"
+   "flag_kind": "historical",
+   "flag_status": "documented"
   },
   "AGO": {
    "name": {
@@ -5352,7 +5487,8 @@
    "stability": 55,
    "approximate": false,
    "pop_mult": 0.2015,
-   "flag_kind": "historical"
+   "flag_kind": "historical",
+   "flag_status": "documented"
   },
   "ZMB": {
    "name": {
@@ -5389,7 +5525,8 @@
    "stability": 55,
    "approximate": false,
    "pop_mult": 0.1038,
-   "flag_kind": "historical"
+   "flag_kind": "historical",
+   "flag_status": "documented"
   },
   "MWI": {
    "name": {
@@ -5426,7 +5563,8 @@
    "stability": 55,
    "approximate": false,
    "pop_mult": 0.0546,
-   "flag_kind": "historical"
+   "flag_kind": "historical",
+   "flag_status": "documented"
   },
   "MOZ": {
    "name": {
@@ -5463,7 +5601,8 @@
    "stability": 55,
    "approximate": false,
    "pop_mult": 0.0665,
-   "flag_kind": "historical"
+   "flag_kind": "historical",
+   "flag_status": "documented"
   },
   "ZWE": {
    "name": {
@@ -5500,7 +5639,8 @@
    "stability": 55,
    "approximate": false,
    "pop_mult": 0.1545,
-   "flag_kind": "historical"
+   "flag_kind": "historical",
+   "flag_status": "documented"
   },
   "BWA": {
    "name": {
@@ -5537,7 +5677,8 @@
    "stability": 55,
    "approximate": false,
    "pop_mult": 0.5495,
-   "flag_kind": "historical"
+   "flag_kind": "historical",
+   "flag_status": "documented"
   },
   "NAM": {
    "name": {
@@ -5574,7 +5715,8 @@
    "stability": 55,
    "approximate": false,
    "pop_mult": 0.3787,
-   "flag_kind": "historical"
+   "flag_kind": "historical",
+   "flag_status": "documented"
   },
   "ZAF": {
    "name": {
@@ -5611,7 +5753,8 @@
    "stability": 55,
    "approximate": false,
    "pop_mult": 0.2957,
-   "flag_kind": "historical"
+   "flag_kind": "historical",
+   "flag_status": "documented"
   },
   "LSO": {
    "name": {
@@ -5649,7 +5792,8 @@
    "stability": 55,
    "approximate": false,
    "pop_mult": 0.1379,
-   "flag_kind": "historical"
+   "flag_kind": "historical",
+   "flag_status": "documented"
   },
   "SWZ": {
    "name": {
@@ -5687,7 +5831,8 @@
    "stability": 55,
    "approximate": false,
    "pop_mult": 0.464,
-   "flag_kind": "historical"
+   "flag_kind": "historical",
+   "flag_status": "documented"
   },
   "MDG": {
    "name": {
@@ -5728,7 +5873,8 @@
     "tr": "Ekim 2025 el koymasının ardından askerî öncülüklü yönetim; yaklaşık."
    },
    "pop_mult": 0.047,
-   "flag_kind": "historical"
+   "flag_kind": "historical",
+   "flag_status": "documented"
   },
   "USA": {
    "name": {
@@ -5771,7 +5917,8 @@
     "tr": "\"Polinezya Adaları\" bölgesi ABD'ye (Hawaii) verilmiştir; diğer Pasifik devletleri çizilmemiştir. Başkent, katmanda Michigan etiketli bölgededir (katman Washington D.C.'yi en yakın bölge çekirdeğine atar)."
    },
    "pop_mult": 1.2931,
-   "flag_kind": "historical"
+   "flag_kind": "historical",
+   "flag_status": "documented"
   },
   "CAN": {
    "name": {
@@ -5808,7 +5955,8 @@
    "stability": 55,
    "approximate": false,
    "pop_mult": 1.3104,
-   "flag_kind": "historical"
+   "flag_kind": "historical",
+   "flag_status": "documented"
   },
   "PRI": {
    "name": {
@@ -5849,7 +5997,8 @@
     "tr": "Commonwealth statüsünde ABD toprağı; ABD'nin vasalı olarak modellenmiştir."
    },
    "pop_mult": 1.6158,
-   "flag_kind": "historical"
+   "flag_kind": "historical",
+   "flag_status": "documented"
   },
   "MEX": {
    "name": {
@@ -5884,7 +6033,8 @@
    "stability": 55,
    "approximate": false,
    "pop_mult": 0.3935,
-   "flag_kind": "historical"
+   "flag_kind": "historical",
+   "flag_status": "documented"
   },
   "GTM": {
    "name": {
@@ -5921,7 +6071,8 @@
    "stability": 55,
    "approximate": false,
    "pop_mult": 0.3082,
-   "flag_kind": "historical"
+   "flag_kind": "historical",
+   "flag_status": "documented"
   },
   "BLZ": {
    "name": {
@@ -5958,7 +6109,8 @@
    "stability": 55,
    "approximate": false,
    "pop_mult": 0.9891,
-   "flag_kind": "historical"
+   "flag_kind": "historical",
+   "flag_status": "documented"
   },
   "HND": {
    "name": {
@@ -5999,7 +6151,8 @@
     "tr": "2025 sonundaki seçimin ardından devir teslim süreci; görevdeki cumhurbaşkanı gösterilmiştir. Yaklaşık."
    },
    "pop_mult": 0.2285,
-   "flag_kind": "historical"
+   "flag_kind": "historical",
+   "flag_status": "documented"
   },
   "SLV": {
    "name": {
@@ -6036,7 +6189,8 @@
    "stability": 55,
    "approximate": false,
    "pop_mult": 0.3468,
-   "flag_kind": "historical"
+   "flag_kind": "historical",
+   "flag_status": "documented"
   },
   "NIC": {
    "name": {
@@ -6073,7 +6227,8 @@
    "stability": 55,
    "approximate": false,
    "pop_mult": 0.2032,
-   "flag_kind": "historical"
+   "flag_kind": "historical",
+   "flag_status": "documented"
   },
   "CRI": {
    "name": {
@@ -6110,7 +6265,8 @@
    "stability": 55,
    "approximate": false,
    "pop_mult": 0.8354,
-   "flag_kind": "historical"
+   "flag_kind": "historical",
+   "flag_status": "documented"
   },
   "PAN": {
    "name": {
@@ -6147,7 +6303,8 @@
    "stability": 55,
    "approximate": false,
    "pop_mult": 0.9203,
-   "flag_kind": "historical"
+   "flag_kind": "historical",
+   "flag_status": "documented"
   },
   "CUB": {
    "name": {
@@ -6184,7 +6341,8 @@
    "stability": 55,
    "approximate": false,
    "pop_mult": 0.1148,
-   "flag_kind": "historical"
+   "flag_kind": "historical",
+   "flag_status": "documented"
   },
   "JAM": {
    "name": {
@@ -6221,7 +6379,8 @@
    "stability": 55,
    "approximate": false,
    "pop_mult": 0.4477,
-   "flag_kind": "historical"
+   "flag_kind": "historical",
+   "flag_status": "documented"
   },
   "BHS": {
    "name": {
@@ -6258,7 +6417,8 @@
    "stability": 55,
    "approximate": false,
    "pop_mult": 2.7333,
-   "flag_kind": "historical"
+   "flag_kind": "historical",
+   "flag_status": "documented"
   },
   "HTI": {
    "name": {
@@ -6299,7 +6459,8 @@
     "tr": "Çete şiddeti ortasında geçiş konseyi; başkentin denetimi kısmidir. Yaklaşık."
    },
    "pop_mult": 0.1309,
-   "flag_kind": "historical"
+   "flag_kind": "historical",
+   "flag_status": "documented"
   },
   "DOM": {
    "name": {
@@ -6336,7 +6497,8 @@
    "stability": 55,
    "approximate": false,
    "pop_mult": 0.4677,
-   "flag_kind": "historical"
+   "flag_kind": "historical",
+   "flag_status": "documented"
   },
   "TTO": {
    "name": {
@@ -6373,7 +6535,8 @@
    "stability": 55,
    "approximate": false,
    "pop_mult": 1.2316,
-   "flag_kind": "historical"
+   "flag_kind": "historical",
+   "flag_status": "documented"
   },
   "CRB": {
    "name": {
@@ -6413,7 +6576,8 @@
    },
    "playable": true,
    "pop_mult": 8.0,
-   "flag_kind": "heraldic_approx"
+   "flag_kind": "heraldic_approx",
+   "flag_status": "generated"
   },
   "COL": {
    "name": {
@@ -6450,7 +6614,8 @@
    "stability": 55,
    "approximate": false,
    "pop_mult": 0.2787,
-   "flag_kind": "historical"
+   "flag_kind": "historical",
+   "flag_status": "documented"
   },
   "VEN": {
    "name": {
@@ -6489,7 +6654,8 @@
     "tr": "Liderlik ve meşruiyet tartışmalıdır; yönetici girdisi bir kişi değil makam tanımıdır. Yaklaşık."
    },
    "pop_mult": 0.1778,
-   "flag_kind": "historical"
+   "flag_kind": "historical",
+   "flag_status": "documented"
   },
   "GUY": {
    "name": {
@@ -6526,7 +6692,8 @@
    "stability": 55,
    "approximate": false,
    "pop_mult": 0.9516,
-   "flag_kind": "historical"
+   "flag_kind": "historical",
+   "flag_status": "documented"
   },
   "SUR": {
    "name": {
@@ -6563,7 +6730,8 @@
    "stability": 55,
    "approximate": false,
    "pop_mult": 0.3717,
-   "flag_kind": "historical"
+   "flag_kind": "historical",
+   "flag_status": "documented"
   },
   "ECU": {
    "name": {
@@ -6600,7 +6768,8 @@
    "stability": 55,
    "approximate": false,
    "pop_mult": 0.2817,
-   "flag_kind": "historical"
+   "flag_kind": "historical",
+   "flag_status": "documented"
   },
   "PER": {
    "name": {
@@ -6641,7 +6810,8 @@
     "tr": "Cumhurbaşkanlığı Ekim 2025'te el değiştirdi; yaklaşık."
    },
    "pop_mult": 0.3457,
-   "flag_kind": "historical"
+   "flag_kind": "historical",
+   "flag_status": "documented"
   },
   "BRA": {
    "name": {
@@ -6678,7 +6848,8 @@
    "stability": 55,
    "approximate": false,
    "pop_mult": 0.3324,
-   "flag_kind": "historical"
+   "flag_kind": "historical",
+   "flag_status": "documented"
   },
   "BOL": {
    "name": {
@@ -6715,7 +6886,8 @@
    "stability": 55,
    "approximate": false,
    "pop_mult": 0.2374,
-   "flag_kind": "historical"
+   "flag_kind": "historical",
+   "flag_status": "documented"
   },
   "PRY": {
    "name": {
@@ -6752,7 +6924,8 @@
    "stability": 55,
    "approximate": false,
    "pop_mult": 0.3367,
-   "flag_kind": "historical"
+   "flag_kind": "historical",
+   "flag_status": "documented"
   },
   "URY": {
    "name": {
@@ -6789,7 +6962,8 @@
    "stability": 55,
    "approximate": false,
    "pop_mult": 1.073,
-   "flag_kind": "historical"
+   "flag_kind": "historical",
+   "flag_status": "documented"
   },
   "ARG": {
    "name": {
@@ -6826,7 +7000,8 @@
    "stability": 55,
    "approximate": false,
    "pop_mult": 0.5139,
-   "flag_kind": "historical"
+   "flag_kind": "historical",
+   "flag_status": "documented"
   },
   "CHL": {
    "name": {
@@ -6867,7 +7042,8 @@
     "tr": "Aralık 2025'te seçilen yeni cumhurbaşkanı Mart 2026'da göreve başlar; görevdeki cumhurbaşkanı gösterilmiştir. Yaklaşık."
    },
    "pop_mult": 0.5046,
-   "flag_kind": "historical"
+   "flag_kind": "historical",
+   "flag_status": "documented"
   },
   "FLK": {
    "name": {
@@ -6908,7 +7084,8 @@
     "tr": "Arjantin'in hak iddia ettiği Britanya denizaşırı toprağı; Birleşik Krallık'ın vasalı olarak modellenmiştir. Tarafsız anlatım."
    },
    "pop_mult": 0.8767,
-   "flag_kind": "historical"
+   "flag_kind": "historical",
+   "flag_status": "documented"
   }
  },
  "religion_overrides": {
@@ -9218,7 +9395,7 @@
   },
   "eth_oromiya": {
    "en": "Oromiya (Amhara, Southern Nations, Nationalities and Peoples)",
-   "tr": "Oromia Bölgesi (Amhara, Southern Nations, Nationalities and Peoples)"
+   "tr": "Oromia Bölgesi (Amhara, Güney Milletler, Milliyetler ve Halklar)"
   },
   "eth_somali": {
    "en": "Somali (Dire Dawa, Harari People)",
@@ -9241,8 +9418,8 @@
    "tr": "Falkland Adaları"
   },
   "fra_ile_de_france": {
-   "en": "Île-de-France (Loiret, Seien-et-Marne)",
-   "tr": "Île-de-France (Loiret, Seien-et-Marne)"
+   "en": "Île-de-France (Loiret, Seine-et-Marne)",
+   "tr": "Île-de-France (Loiret, Seine-et-Marne)"
   },
   "fra_normandy": {
    "en": "Normandy (Seine-Maritime, Orne)",
@@ -9334,7 +9511,7 @@
   },
   "gbr_lowland_scotland": {
    "en": "Lowland Scotland (Argyll and Bute, Dumfries and Galloway)",
-   "tr": "Alçak İskoçya (Argyll and Bute, Dumfries and Galloway)"
+   "tr": "Alçak İskoçya (Argyll ve Bute, Dumfries ve Galloway)"
   },
   "gbr_highland_scotland": {
    "en": "Highland Scotland (Aberdeenshire, Eilean Siar)",
@@ -9478,7 +9655,7 @@
   },
   "ind_maharashtra": {
    "en": "Maharashtra (Dadra and Nagar Haveli and Daman and Diu)",
-   "tr": "Maharaştra (Dadra and Nagar Haveli and Daman and Diu)"
+   "tr": "Maharaştra (Dadra ve Nagar Haveli ile Daman ve Diu)"
   },
   "ind_odisha": {
    "en": "Odisha (Chhattisgarh)",
@@ -9538,7 +9715,7 @@
   },
   "irn_kerman": {
    "en": "Kerman & Baluchistan (Sistan and Baluchestan, Hormozgan)",
-   "tr": "Kirman ve Belucistan (Sistan and Baluchestan, Hormozgan)"
+   "tr": "Kirman ve Belucistan (Sistan ve Belucistan, Hormozgan)"
   },
   "irq_mosul": {
    "en": "Mosul (Ninawa, As-Sulaymaniyah)",
@@ -10042,7 +10219,7 @@
   },
   "rus_sakha_yakutia": {
    "en": "Sakha (Yakutia) (Irkutsk, Chukchi Autonomous Okrug)",
-   "tr": "Yakutistan (Irkutsk, Chukchi Autonomous Okrug)"
+   "tr": "Yakutistan (Irkutsk, Çukçi Özerk Okrugu)"
   },
   "rus_primor_ye": {
    "en": "Primor'ye (Sakhalin, Yevrey)",
@@ -10198,19 +10375,19 @@
   },
   "tur_constantinople": {
    "en": "Constantinople (Bursa, Istanbul)",
-   "tr": "İstanbul (Konstantiniyye) (Bursa, Istanbul)"
+   "tr": "İstanbul (Konstantiniyye) (Bursa, İstanbul)"
   },
   "tur_eastern_thrace": {
-   "en": "Eastern Thrace (Çanakkale, Tekirdag)",
-   "tr": "Doğu Trakya (Çanakkale, Tekirdag)"
+   "en": "Eastern Thrace (Çanakkale, Tekirdağ)",
+   "tr": "Doğu Trakya (Çanakkale, Tekirdağ)"
   },
   "tur_bithynia": {
-   "en": "Bithynia (Afyonkarahisar, Eskisehir)",
-   "tr": "Bitinya (Afyonkarahisar, Eskisehir)"
+   "en": "Bithynia (Afyonkarahisar, Eskişehir)",
+   "tr": "Bitinya (Afyonkarahisar, Eskişehir)"
   },
   "tur_aegean_anatolia": {
-   "en": "Aegean Anatolia (Antalya, Balikesir)",
-   "tr": "Ege Anadolusu (Antalya, Balikesir)"
+   "en": "Aegean Anatolia (Antalya, Balıkesir)",
+   "tr": "Ege Anadolusu (Antalya, Balıkesir)"
   },
   "tur_central_anatolia": {
    "en": "Central Anatolia (Konya, Ankara)",
@@ -10229,8 +10406,8 @@
    "tr": "Doğu Anadolu (Erzurum, Van)"
   },
   "tur_upper_mesopotamia": {
-   "en": "Southeast Anatolia (Sanliurfa, Diyarbakir)",
-   "tr": "Güneydoğu Anadolu (Sanliurfa, Diyarbakir)"
+   "en": "Southeast Anatolia (Şanlıurfa, Diyarbakır)",
+   "tr": "Güneydoğu Anadolu (Şanlıurfa, Diyarbakır)"
   },
   "twn_taiwan": {
    "en": "Taiwan",
@@ -10337,8 +10514,8 @@
    "tr": "Nghe An (Son La, Điện Biên)"
   },
   "vnm_gia_lai": {
-   "en": "Gia Lai (Đắk Lắk, Quàng Nam)",
-   "tr": "Gia Lai (Đắk Lắk, Quàng Nam)"
+   "en": "Gia Lai (Đắk Lắk, Quảng Nam)",
+   "tr": "Gia Lai (Đắk Lắk, Quảng Nam)"
   },
   "vut_vanuatu": {
    "en": "Vanuatu",

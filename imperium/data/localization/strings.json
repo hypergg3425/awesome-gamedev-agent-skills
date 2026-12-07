@@ -228,20 +228,24 @@
 "tr": "gizli"
 },
 "ADS_STATE_IDLE": {
-"en": "idle",
-"tr": "beklemede"
+"en": "waiting for the next ad",
+"tr": "sıradaki reklam bekleniyor"
 },
 "ADS_STATE_INITIALIZING": {
 "en": "starting",
 "tr": "başlatılıyor"
 },
 "ADS_STATE_LOADED": {
-"en": "showing",
-"tr": "gösteriliyor"
+"en": "ready",
+"tr": "hazır"
 },
 "ADS_STATE_LOADING": {
 "en": "loading",
 "tr": "yükleniyor"
+},
+"ADS_STATE_SHOWING": {
+"en": "showing",
+"tr": "gösteriliyor"
 },
 "ADS_STATE_UNAVAILABLE": {
 "en": "not available on this device",
@@ -4319,6 +4323,22 @@
 "en": "Unrest",
 "tr": "Huzursuzluk"
 },
+"NAME_CLAIMANT_OF": {
+"en": "Claimant of {name}",
+"tr": "{name} tahtının talibi"
+},
+"NAME_COUNCIL_OF": {
+"en": "Council of {name}",
+"tr": "{name} Konseyi"
+},
+"NAME_HEIR_OF": {
+"en": "Heir of {name}",
+"tr": "{name} varisi"
+},
+"NAME_HOUSE_OF": {
+"en": "House of {name}",
+"tr": "{name} Hanedanı"
+},
 "NAV_AT_SEA": {
 "en": "Away from port",
 "tr": "Limandan uzakta"
@@ -5396,12 +5416,12 @@
 "tr": "Hakkında"
 },
 "SET_ADS_INFO": {
-"en": "The game shows one small banner at the bottom of the screen. There are no pop-up, video or forced ads, and ads never interrupt play.",
-"tr": "Oyun ekranın altında tek bir küçük afiş gösterir. Açılır pencere, video veya zorunlu reklam yoktur; reklamlar oyunu asla kesmez."
+"en": "The game shows one full-screen ad after every 5th turn you end. It never appears during a battle report, an event, the tutorial or while you are touching the screen, at most once a minute, and the game is paused and muted while it plays. There are no banners and no other ad formats.",
+"tr": "Oyun, bitirdiğiniz her 5. turdan sonra tam ekran bir reklam gösterir. Savaş raporu, olay, öğretici sırasında veya ekrana dokunurken asla çıkmaz, dakikada en fazla bir kez görünür ve oynarken oyun duraklatılır ve sessize alınır. Afiş reklam ve başka reklam türü yoktur."
 },
 "SET_ADS_STATUS": {
-"en": "Banner status",
-"tr": "Afiş durumu"
+"en": "Ad status",
+"tr": "Reklam durumu"
 },
 "SET_ADS_TEST": {
 "en": "Test ads are active (development build).",

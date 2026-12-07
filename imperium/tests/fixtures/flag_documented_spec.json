@@ -1,0 +1,2512 @@
+{
+"afg": {
+"ar": 1.5,
+"shape": "rect",
+"ops": 3,
+"first": [
+"f",
+"#ffffff"
+]
+},
+"ago": {
+"ar": 1.5,
+"shape": "rect",
+"ops": 4,
+"first": [
+"h",
+"#cc092f",
+"#000000"
+]
+},
+"are": {
+"ar": 2.0,
+"shape": "rect",
+"ops": 2,
+"first": [
+"h",
+"#00732f",
+"#ffffff",
+"#000000"
+]
+},
+"arg": {
+"ar": 1.5,
+"shape": "rect",
+"ops": 2,
+"first": [
+"h",
+"sky",
+"argent",
+"sky"
+]
+},
+"arm": {
+"ar": 2.0,
+"shape": "rect",
+"ops": 1,
+"first": [
+"h",
+"#d90012",
+"#0033a0",
+"#f2a800"
+]
+},
+"auh_blackyellow": {
+"ar": 1.5,
+"shape": "rect",
+"ops": 1,
+"first": [
+"h",
+"or",
+"sable"
+]
+},
+"aus": {
+"ar": 2.0,
+"shape": "rect",
+"ops": 8,
+"first": [
+"f",
+"#00008b"
+]
+},
+"aus_bindenschild": {
+"ar": 1.5,
+"shape": "rect",
+"ops": 1,
+"first": [
+"h",
+"gules",
+"argent",
+"gules"
+]
+},
+"aze": {
+"ar": 2.0,
+"shape": "rect",
+"ops": 3,
+"first": [
+"h",
+"#00b5e2",
+"#ef3340",
+"#509e2f"
+]
+},
+"bdi": {
+"ar": 1.5,
+"shape": "rect",
+"ops": 8,
+"first": [
+"f",
+"#ce1126"
+]
+},
+"bel_tricolor": {
+"ar": 1.15,
+"shape": "rect",
+"ops": 1,
+"first": [
+"v",
+"sable",
+"or",
+"gules"
+]
+},
+"ben": {
+"ar": 1.5,
+"shape": "rect",
+"ops": 4,
+"first": [
+"f",
+"#fcd116"
+]
+},
+"bfa": {
+"ar": 1.5,
+"shape": "rect",
+"ops": 2,
+"first": [
+"h",
+"#ef2b2d",
+"#009e49"
+]
+},
+"bgd": {
+"ar": 1.67,
+"shape": "rect",
+"ops": 2,
+"first": [
+"f",
+"#006a4e"
+]
+},
+"bhs": {
+"ar": 2.0,
+"shape": "rect",
+"ops": 2,
+"first": [
+"h",
+"#00778b",
+"#ffc72c",
+"#00778b"
+]
+},
+"bih": {
+"ar": 2.0,
+"shape": "rect",
+"ops": 10,
+"first": [
+"f",
+"#002395"
+]
+},
+"blr": {
+"ar": 2.0,
+"shape": "rect",
+"ops": 5,
+"first": [
+"h",
+"#c8313e:2",
+"#4aa657:1"
+]
+},
+"blz": {
+"ar": 1.5,
+"shape": "rect",
+"ops": 5,
+"first": [
+"f",
+"#003f87"
+]
+},
+"bol": {
+"ar": 1.5,
+"shape": "rect",
+"ops": 1,
+"first": [
+"h",
+"gules",
+"yellow",
+"green"
+]
+},
+"bra_1889": {
+"ar": 1.5,
+"shape": "rect",
+"ops": 3,
+"first": [
+"f",
+"green"
+]
+},
+"bra_2026": {
+"ar": 1.43,
+"shape": "rect",
+"ops": 8,
+"first": [
+"f",
+"#009c3b"
+]
+},
+"brn": {
+"ar": 2.0,
+"shape": "rect",
+"ops": 5,
+"first": [
+"f",
+"#f7e017"
+]
+},
+"btn": {
+"ar": 1.5,
+"shape": "rect",
+"ops": 3,
+"first": [
+"f",
+"#ff8000"
+]
+},
+"bul_1879": {
+"ar": 1.5,
+"shape": "rect",
+"ops": 1,
+"first": [
+"h",
+"argent",
+"green",
+"gules"
+]
+},
+"bul_1914": {
+"ar": 1.5,
+"shape": "rect",
+"ops": 1,
+"first": [
+"h",
+"#ffffff",
+"#00966e",
+"#d62612"
+]
+},
+"bwa": {
+"ar": 1.5,
+"shape": "rect",
+"ops": 3,
+"first": [
+"f",
+"#75aadb"
+]
+},
+"caf": {
+"ar": 1.5,
+"shape": "rect",
+"ops": 3,
+"first": [
+"h",
+"#003082",
+"#ffffff",
+"#289728",
+"#ffce00"
+]
+},
+"can": {
+"ar": 2.0,
+"shape": "rect",
+"ops": 2,
+"first": [
+"v",
+"#d52b1e:1",
+"#ffffff:2",
+"#d52b1e:1"
+]
+},
+"can_ensign": {
+"ar": 1.5,
+"shape": "rect",
+"ops": 3,
+"first": [
+"f",
+"gules"
+]
+},
+"chl": {
+"ar": 1.5,
+"shape": "rect",
+"ops": 2,
+"first": [
+"h",
+"argent",
+"gules"
+]
+},
+"chn": {
+"ar": 1.5,
+"shape": "rect",
+"ops": 6,
+"first": [
+"f",
+"#de2910"
+]
+},
+"chn_1912": {
+"ar": 1.5,
+"shape": "rect",
+"ops": 1,
+"first": [
+"h",
+"#cc0000",
+"#ffcc00",
+"#0033cc",
+"#ffffff",
+"#000000"
+]
+},
+"civ": {
+"ar": 1.5,
+"shape": "rect",
+"ops": 1,
+"first": [
+"v",
+"#f77f00",
+"#ffffff",
+"#009e60"
+]
+},
+"cmr": {
+"ar": 1.5,
+"shape": "rect",
+"ops": 2,
+"first": [
+"v",
+"#007a5e",
+"#ce1126",
+"#fcd116"
+]
+},
+"cod": {
+"ar": 1.33,
+"shape": "rect",
+"ops": 4,
+"first": [
+"f",
+"#007fff"
+]
+},
+"cog": {
+"ar": 1.5,
+"shape": "rect",
+"ops": 3,
+"first": [
+"f",
+"#fbde4a"
+]
+},
+"col": {
+"ar": 1.5,
+"shape": "rect",
+"ops": 1,
+"first": [
+"h",
+"#fcd116:2",
+"#003893",
+"#ce1126"
+]
+},
+"col_tricolor": {
+"ar": 1.5,
+"shape": "rect",
+"ops": 1,
+"first": [
+"h",
+"yellow:2",
+"azure",
+"gules"
+]
+},
+"congo_free": {
+"ar": 1.5,
+"shape": "rect",
+"ops": 2,
+"first": [
+"f",
+"azure"
+]
+},
+"cri": {
+"ar": 1.5,
+"shape": "rect",
+"ops": 1,
+"first": [
+"h",
+"azure",
+"argent",
+"gules:2",
+"argent",
+"azure"
+]
+},
+"cub": {
+"ar": 2.0,
+"shape": "rect",
+"ops": 3,
+"first": [
+"h",
+"#002a8f",
+"#ffffff",
+"#002a8f",
+"#ffffff",
+"#002a8f"
+]
+},
+"cyp": {
+"ar": 1.5,
+"shape": "rect",
+"ops": 3,
+"first": [
+"f",
+"argent"
+]
+},
+"cze": {
+"ar": 1.5,
+"shape": "rect",
+"ops": 2,
+"first": [
+"h",
+"#ffffff",
+"#d7141a"
+]
+},
+"den_dannebrog": {
+"ar": 1.32,
+"shape": "rect",
+"ops": 2,
+"first": [
+"f",
+"gules"
+]
+},
+"deu": {
+"ar": 1.5,
+"shape": "rect",
+"ops": 1,
+"first": [
+"h",
+"sable",
+"#dd0000",
+"#ffce00"
+]
+},
+"dji": {
+"ar": 1.6,
+"shape": "rect",
+"ops": 3,
+"first": [
+"h",
+"#6ab2e7",
+"#12ad2b"
+]
+},
+"dom": {
+"ar": 1.5,
+"shape": "rect",
+"ops": 4,
+"first": [
+"f",
+"azure"
+]
+},
+"dza": {
+"ar": 1.5,
+"shape": "rect",
+"ops": 3,
+"first": [
+"v",
+"#006233",
+"#ffffff"
+]
+},
+"ecu": {
+"ar": 1.5,
+"shape": "rect",
+"ops": 2,
+"first": [
+"h",
+"#ffdd00:2",
+"#034ea2",
+"#ed1c24"
+]
+},
+"egy": {
+"ar": 1.5,
+"shape": "rect",
+"ops": 2,
+"first": [
+"h",
+"#ce1126",
+"#ffffff",
+"#000000"
+]
+},
+"egy_khedive": {
+"ar": 1.5,
+"shape": "rect",
+"ops": 7,
+"first": [
+"f",
+"gules"
+]
+},
+"eic": {
+"ar": 1.5,
+"shape": "rect",
+"ops": 2,
+"first": [
+"h",
+"gules",
+"argent",
+"gules",
+"argent",
+"gules",
+"argent",
+"gules",
+"argent",
+"gules",
+"argent",
+"gules",
+"argent",
+"gules"
+]
+},
+"eng_stgeorge": {
+"ar": 1.5,
+"shape": "rect",
+"ops": 2,
+"first": [
+"f",
+"argent"
+]
+},
+"eri": {
+"ar": 2.0,
+"shape": "rect",
+"ops": 4,
+"first": [
+"f",
+"#4189dd"
+]
+},
+"esp": {
+"ar": 1.5,
+"shape": "rect",
+"ops": 1,
+"first": [
+"h",
+"#aa151b:1",
+"#f1bf00:2",
+"#aa151b:1"
+]
+},
+"esp_1785": {
+"ar": 1.5,
+"shape": "rect",
+"ops": 3,
+"first": [
+"h",
+"gules:1",
+"or:2",
+"gules:1"
+]
+},
+"esp_burgundy": {
+"ar": 1.5,
+"shape": "rect",
+"ops": 25,
+"first": [
+"f",
+"argent"
+]
+},
+"est": {
+"ar": 1.57,
+"shape": "rect",
+"ops": 1,
+"first": [
+"h",
+"#0072ce",
+"#000000",
+"#ffffff"
+]
+},
+"eth": {
+"ar": 2.0,
+"shape": "rect",
+"ops": 3,
+"first": [
+"h",
+"#078930",
+"#fcdd09",
+"#da121a"
+]
+},
+"eth_tricolor": {
+"ar": 1.5,
+"shape": "rect",
+"ops": 1,
+"first": [
+"h",
+"green",
+"yellow",
+"gules"
+]
+},
+"fin": {
+"ar": 1.64,
+"shape": "rect",
+"ops": 2,
+"first": [
+"f",
+"#ffffff"
+]
+},
+"fji": {
+"ar": 2.0,
+"shape": "rect",
+"ops": 4,
+"first": [
+"f",
+"#68bfe5"
+]
+},
+"flk": {
+"ar": 2.0,
+"shape": "rect",
+"ops": 4,
+"first": [
+"f",
+"#012169"
+]
+},
+"fr_tricolor": {
+"ar": 1.5,
+"shape": "rect",
+"ops": 1,
+"first": [
+"v",
+"azure",
+"argent",
+"gules"
+]
+},
+"gab": {
+"ar": 1.33,
+"shape": "rect",
+"ops": 1,
+"first": [
+"h",
+"#009e60",
+"#fcd116",
+"#3a75c4"
+]
+},
+"gen_cross": {
+"ar": 1.5,
+"shape": "rect",
+"ops": 2,
+"first": [
+"f",
+"argent"
+]
+},
+"geo": {
+"ar": 1.5,
+"shape": "rect",
+"ops": 6,
+"first": [
+"f",
+"#ffffff"
+]
+},
+"ger_1867": {
+"ar": 1.5,
+"shape": "rect",
+"ops": 1,
+"first": [
+"h",
+"sable",
+"argent",
+"gules"
+]
+},
+"gha": {
+"ar": 1.5,
+"shape": "rect",
+"ops": 2,
+"first": [
+"h",
+"#ce1126",
+"#fcd116",
+"#006b3f"
+]
+},
+"gin": {
+"ar": 1.5,
+"shape": "rect",
+"ops": 1,
+"first": [
+"v",
+"#ce1126",
+"#fcd116",
+"#009460"
+]
+},
+"gmb": {
+"ar": 1.5,
+"shape": "rect",
+"ops": 1,
+"first": [
+"h",
+"#ce1126:6",
+"#ffffff:1",
+"#0c1c8c:4",
+"#ffffff:1",
+"#3a7728:6"
+]
+},
+"gnb": {
+"ar": 2.0,
+"shape": "rect",
+"ops": 5,
+"first": [
+"f",
+"#fcd116"
+]
+},
+"gnq": {
+"ar": 1.5,
+"shape": "rect",
+"ops": 2,
+"first": [
+"h",
+"#3e9a00",
+"#ffffff",
+"#e32118"
+]
+},
+"granada_nasrid": {
+"ar": 1.5,
+"shape": "rect",
+"ops": 3,
+"first": [
+"f",
+"gules"
+]
+},
+"gre_1863": {
+"ar": 1.5,
+"shape": "rect",
+"ops": 2,
+"first": [
+"h",
+"azure",
+"argent",
+"azure",
+"argent",
+"azure",
+"argent",
+"azure",
+"argent",
+"azure"
+]
+},
+"greek_cross": {
+"ar": 1.5,
+"shape": "rect",
+"ops": 2,
+"first": [
+"f",
+"#0d5eaf"
+]
+},
+"grl": {
+"ar": 1.5,
+"shape": "rect",
+"ops": 3,
+"first": [
+"h",
+"#ffffff",
+"#d00c33"
+]
+},
+"gtm": {
+"ar": 1.6,
+"shape": "rect",
+"ops": 2,
+"first": [
+"v",
+"#4997d0",
+"#ffffff",
+"#4997d0"
+]
+},
+"gtm_1871": {
+"ar": 1.5,
+"shape": "rect",
+"ops": 1,
+"first": [
+"v",
+"sky",
+"argent",
+"sky"
+]
+},
+"guy": {
+"ar": 1.67,
+"shape": "rect",
+"ops": 4,
+"first": [
+"f",
+"#009e49"
+]
+},
+"hanse": {
+"ar": 1.5,
+"shape": "rect",
+"ops": 1,
+"first": [
+"h",
+"argent",
+"gules"
+]
+},
+"hnd": {
+"ar": 1.5,
+"shape": "rect",
+"ops": 6,
+"first": [
+"h",
+"azure",
+"argent",
+"azure"
+]
+},
+"hnd_1914": {
+"ar": 1.5,
+"shape": "rect",
+"ops": 6,
+"first": [
+"h",
+"#0073cf",
+"#ffffff",
+"#0073cf"
+]
+},
+"hrv": {
+"ar": 2.0,
+"shape": "rect",
+"ops": 2,
+"first": [
+"h",
+"#ff0000",
+"#ffffff",
+"#171796"
+]
+},
+"hti": {
+"ar": 1.5,
+"shape": "rect",
+"ops": 1,
+"first": [
+"h",
+"azure",
+"gules"
+]
+},
+"hti_2026": {
+"ar": 1.5,
+"shape": "rect",
+"ops": 3,
+"first": [
+"h",
+"#00209f",
+"#d21034"
+]
+},
+"hti_empire": {
+"ar": 1.5,
+"shape": "rect",
+"ops": 1,
+"first": [
+"v",
+"sable",
+"gules"
+]
+},
+"hun": {
+"ar": 2.0,
+"shape": "rect",
+"ops": 1,
+"first": [
+"h",
+"#ce2939",
+"#ffffff",
+"#477050"
+]
+},
+"idn": {
+"ar": 1.5,
+"shape": "rect",
+"ops": 1,
+"first": [
+"h",
+"#ff0000",
+"#ffffff"
+]
+},
+"ind": {
+"ar": 1.5,
+"shape": "rect",
+"ops": 2,
+"first": [
+"h",
+"#ff9933",
+"#ffffff",
+"#138808"
+]
+},
+"irl": {
+"ar": 2.0,
+"shape": "rect",
+"ops": 1,
+"first": [
+"v",
+"#169b62",
+"#ffffff",
+"#ff883e"
+]
+},
+"irn": {
+"ar": 1.75,
+"shape": "rect",
+"ops": 2,
+"first": [
+"h",
+"#239f40",
+"#ffffff",
+"#da0000"
+]
+},
+"irq": {
+"ar": 1.5,
+"shape": "rect",
+"ops": 1,
+"first": [
+"h",
+"#ce1126",
+"#ffffff",
+"#000000"
+]
+},
+"isl": {
+"ar": 1.39,
+"shape": "rect",
+"ops": 3,
+"first": [
+"f",
+"#02529c"
+]
+},
+"isr": {
+"ar": 1.45,
+"shape": "rect",
+"ops": 5,
+"first": [
+"f",
+"#ffffff"
+]
+},
+"ita": {
+"ar": 1.5,
+"shape": "rect",
+"ops": 1,
+"first": [
+"v",
+"#009246",
+"#ffffff",
+"#ce2b37"
+]
+},
+"ita_napoleon": {
+"ar": 1.5,
+"shape": "rect",
+"ops": 3,
+"first": [
+"f",
+"gules"
+]
+},
+"ita_savoy": {
+"ar": 1.5,
+"shape": "rect",
+"ops": 3,
+"first": [
+"v",
+"green",
+"argent",
+"gules"
+]
+},
+"jam": {
+"ar": 2.0,
+"shape": "rect",
+"ops": 4,
+"first": [
+"f",
+"#009b3a"
+]
+},
+"jor": {
+"ar": 2.0,
+"shape": "rect",
+"ops": 3,
+"first": [
+"h",
+"#000000",
+"#ffffff",
+"#007a3d"
+]
+},
+"jpn_hinomaru": {
+"ar": 1.5,
+"shape": "rect",
+"ops": 2,
+"first": [
+"f",
+"argent"
+]
+},
+"kaz": {
+"ar": 2.0,
+"shape": "rect",
+"ops": 4,
+"first": [
+"f",
+"#00afca"
+]
+},
+"ken": {
+"ar": 1.5,
+"shape": "rect",
+"ops": 3,
+"first": [
+"h",
+"#000000:6",
+"#ffffff:1",
+"#bb0000:6",
+"#ffffff:1",
+"#006600:6"
+]
+},
+"kgz": {
+"ar": 1.67,
+"shape": "rect",
+"ops": 3,
+"first": [
+"f",
+"#e8112d"
+]
+},
+"khm": {
+"ar": 1.5,
+"shape": "rect",
+"ops": 2,
+"first": [
+"h",
+"#032ea1:1",
+"#e00025:2",
+"#032ea1:1"
+]
+},
+"kor_taegukgi": {
+"ar": 1.5,
+"shape": "rect",
+"ops": 20,
+"first": [
+"f",
+"argent"
+]
+},
+"kos": {
+"ar": 1.4,
+"shape": "rect",
+"ops": 7,
+"first": [
+"f",
+"#244aa5"
+]
+},
+"kotte_lion": {
+"ar": 1.5,
+"shape": "rect",
+"ops": 2,
+"first": [
+"f",
+"maroon"
+]
+},
+"kwt": {
+"ar": 2.0,
+"shape": "rect",
+"ops": 2,
+"first": [
+"h",
+"#007a3d",
+"#ffffff",
+"#ce1126"
+]
+},
+"lao": {
+"ar": 1.5,
+"shape": "rect",
+"ops": 2,
+"first": [
+"h",
+"#ce1126:1",
+"#002868:2",
+"#ce1126:1"
+]
+},
+"lbn": {
+"ar": 1.5,
+"shape": "rect",
+"ops": 2,
+"first": [
+"h",
+"#ed1c24:1",
+"#ffffff:2",
+"#ed1c24:1"
+]
+},
+"lby": {
+"ar": 2.0,
+"shape": "rect",
+"ops": 3,
+"first": [
+"h",
+"#e70013:1",
+"#000000:2",
+"#239e46:1"
+]
+},
+"liberia": {
+"ar": 1.5,
+"shape": "rect",
+"ops": 2,
+"first": [
+"h",
+"gules",
+"argent",
+"gules",
+"argent",
+"gules",
+"argent",
+"gules",
+"argent",
+"gules",
+"argent",
+"gules"
+]
+},
+"lka": {
+"ar": 2.0,
+"shape": "rect",
+"ops": 6,
+"first": [
+"f",
+"#ffbe29"
+]
+},
+"lso": {
+"ar": 1.5,
+"shape": "rect",
+"ops": 1,
+"first": [
+"h",
+"#00209f",
+"#ffffff:2",
+"#009543"
+]
+},
+"ltu": {
+"ar": 1.67,
+"shape": "rect",
+"ops": 1,
+"first": [
+"h",
+"#fdb913",
+"#006a44",
+"#c1272d"
+]
+},
+"lux": {
+"ar": 2.0,
+"shape": "rect",
+"ops": 1,
+"first": [
+"h",
+"#ed2939",
+"#ffffff",
+"#00a1de"
+]
+},
+"lux_1914": {
+"ar": 1.5,
+"shape": "rect",
+"ops": 1,
+"first": [
+"h",
+"#ed2939",
+"#ffffff",
+"#00a1de"
+]
+},
+"lva": {
+"ar": 2.0,
+"shape": "rect",
+"ops": 1,
+"first": [
+"h",
+"#9e3039:2",
+"#ffffff:1",
+"#9e3039:2"
+]
+},
+"mar": {
+"ar": 1.5,
+"shape": "rect",
+"ops": 3,
+"first": [
+"f",
+"#c1272d"
+]
+},
+"maratha": {
+"ar": 1.5,
+"shape": "pennant",
+"ops": 3,
+"first": [
+"f",
+"saffron"
+]
+},
+"mda": {
+"ar": 2.0,
+"shape": "rect",
+"ops": 2,
+"first": [
+"v",
+"#0046ae",
+"#ffcc00",
+"#cc092f"
+]
+},
+"mdg": {
+"ar": 1.5,
+"shape": "rect",
+"ops": 3,
+"first": [
+"f",
+"#ffffff"
+]
+},
+"mdv": {
+"ar": 1.5,
+"shape": "rect",
+"ops": 3,
+"first": [
+"f",
+"#d21034"
+]
+},
+"mewar_sun": {
+"ar": 1.5,
+"shape": "rect",
+"ops": 2,
+"first": [
+"f",
+"saffron"
+]
+},
+"mex_1914": {
+"ar": 1.5,
+"shape": "rect",
+"ops": 2,
+"first": [
+"v",
+"#006847",
+"#ffffff",
+"#ce1126"
+]
+},
+"mex_tricolor": {
+"ar": 1.5,
+"shape": "rect",
+"ops": 2,
+"first": [
+"v",
+"green",
+"argent",
+"gules"
+]
+},
+"mkd": {
+"ar": 2.0,
+"shape": "rect",
+"ops": 4,
+"first": [
+"f",
+"#d20000"
+]
+},
+"mli": {
+"ar": 1.5,
+"shape": "rect",
+"ops": 1,
+"first": [
+"v",
+"#14b53a",
+"#fcd116",
+"#ce1126"
+]
+},
+"mlt": {
+"ar": 1.5,
+"shape": "rect",
+"ops": 2,
+"first": [
+"v",
+"#ffffff",
+"#cf142b"
+]
+},
+"mmr": {
+"ar": 1.5,
+"shape": "rect",
+"ops": 2,
+"first": [
+"h",
+"#fecb00",
+"#34b233",
+"#ea2839"
+]
+},
+"mne": {
+"ar": 2.0,
+"shape": "rect",
+"ops": 3,
+"first": [
+"f",
+"#c40308"
+]
+},
+"mne_tricolor": {
+"ar": 1.5,
+"shape": "rect",
+"ops": 2,
+"first": [
+"h",
+"gules",
+"azure",
+"argent"
+]
+},
+"mng": {
+"ar": 2.0,
+"shape": "rect",
+"ops": 6,
+"first": [
+"v",
+"#c4272f",
+"#015197",
+"#c4272f"
+]
+},
+"mos_george": {
+"ar": 1.5,
+"shape": "rect",
+"ops": 3,
+"first": [
+"f",
+"gules"
+]
+},
+"moz": {
+"ar": 1.5,
+"shape": "rect",
+"ops": 3,
+"first": [
+"h",
+"#007168:5",
+"#ffffff:1",
+"#000000:5",
+"#ffffff:1",
+"#fce100:5"
+]
+},
+"mrt": {
+"ar": 1.5,
+"shape": "rect",
+"ops": 5,
+"first": [
+"f",
+"#006233"
+]
+},
+"mwi": {
+"ar": 1.5,
+"shape": "rect",
+"ops": 3,
+"first": [
+"h",
+"#000000",
+"#ce1126",
+"#339e35"
+]
+},
+"mys": {
+"ar": 2.0,
+"shape": "rect",
+"ops": 2,
+"first": [
+"h",
+"#cc0001",
+"#ffffff",
+"#cc0001",
+"#ffffff",
+"#cc0001",
+"#ffffff",
+"#cc0001",
+"#ffffff",
+"#cc0001",
+"#ffffff",
+"#cc0001",
+"#ffffff",
+"#cc0001",
+"#ffffff"
+]
+},
+"nam": {
+"ar": 1.5,
+"shape": "rect",
+"ops": 5,
+"first": [
+"f",
+"#009543"
+]
+},
+"nepal_double": {
+"ar": 0.82,
+"shape": "nepal",
+"ops": 4,
+"first": [
+"f",
+"crimson"
+]
+},
+"ner": {
+"ar": 1.17,
+"shape": "rect",
+"ops": 2,
+"first": [
+"h",
+"#e05206",
+"#ffffff",
+"#0db02b"
+]
+},
+"nfl_ensign": {
+"ar": 2.0,
+"shape": "rect",
+"ops": 3,
+"first": [
+"f",
+"#c8102e"
+]
+},
+"nga": {
+"ar": 2.0,
+"shape": "rect",
+"ops": 1,
+"first": [
+"v",
+"#008751",
+"#ffffff",
+"#008751"
+]
+},
+"nic": {
+"ar": 1.5,
+"shape": "rect",
+"ops": 1,
+"first": [
+"h",
+"azure",
+"argent",
+"azure"
+]
+},
+"nld_staten": {
+"ar": 1.5,
+"shape": "rect",
+"ops": 1,
+"first": [
+"h",
+"gules",
+"argent",
+"azure"
+]
+},
+"nor": {
+"ar": 1.37,
+"shape": "rect",
+"ops": 3,
+"first": [
+"f",
+"#ba0c2f"
+]
+},
+"nzl": {
+"ar": 2.0,
+"shape": "rect",
+"ops": 6,
+"first": [
+"f",
+"#00247d"
+]
+},
+"omn": {
+"ar": 2.0,
+"shape": "rect",
+"ops": 3,
+"first": [
+"h",
+"#ffffff",
+"#db161b",
+"#008000"
+]
+},
+"pak": {
+"ar": 1.5,
+"shape": "rect",
+"ops": 4,
+"first": [
+"f",
+"#01411c"
+]
+},
+"pan": {
+"ar": 1.5,
+"shape": "rect",
+"ops": 5,
+"first": [
+"f",
+"#ffffff"
+]
+},
+"par": {
+"ar": 1.5,
+"shape": "rect",
+"ops": 1,
+"first": [
+"h",
+"gules",
+"argent",
+"azure"
+]
+},
+"per": {
+"ar": 1.5,
+"shape": "rect",
+"ops": 1,
+"first": [
+"v",
+"gules",
+"argent",
+"gules"
+]
+},
+"phl": {
+"ar": 2.0,
+"shape": "rect",
+"ops": 6,
+"first": [
+"h",
+"#0038a8",
+"#ce1126"
+]
+},
+"png": {
+"ar": 1.33,
+"shape": "rect",
+"ops": 6,
+"first": [
+"f",
+"#000000"
+]
+},
+"pol": {
+"ar": 1.6,
+"shape": "rect",
+"ops": 1,
+"first": [
+"h",
+"#ffffff",
+"#dc143c"
+]
+},
+"por_1830": {
+"ar": 1.5,
+"shape": "rect",
+"ops": 3,
+"first": [
+"v",
+"azure",
+"argent"
+]
+},
+"por_braganza": {
+"ar": 1.5,
+"shape": "rect",
+"ops": 3,
+"first": [
+"f",
+"argent"
+]
+},
+"pri": {
+"ar": 1.5,
+"shape": "rect",
+"ops": 3,
+"first": [
+"h",
+"#ed0000",
+"#ffffff",
+"#ed0000",
+"#ffffff",
+"#ed0000"
+]
+},
+"prk": {
+"ar": 2.0,
+"shape": "rect",
+"ops": 3,
+"first": [
+"h",
+"#024fa2:6",
+"#ffffff:1",
+"#ed1c27:16",
+"#ffffff:1",
+"#024fa2:6"
+]
+},
+"prt": {
+"ar": 1.5,
+"shape": "rect",
+"ops": 4,
+"first": [
+"v",
+"#046a38:2",
+"#da291c:3"
+]
+},
+"pry": {
+"ar": 1.5,
+"shape": "rect",
+"ops": 3,
+"first": [
+"h",
+"#d52b1e",
+"#ffffff",
+"#0038a8"
+]
+},
+"qajar_ls": {
+"ar": 1.5,
+"shape": "rect",
+"ops": 3,
+"first": [
+"h",
+"green",
+"argent",
+"gules"
+]
+},
+"qat": {
+"ar": 2.55,
+"shape": "rect",
+"ops": 2,
+"first": [
+"f",
+"#ffffff"
+]
+},
+"qing_dragon": {
+"ar": 1.5,
+"shape": "rect",
+"ops": 3,
+"first": [
+"f",
+"yellow"
+]
+},
+"qing_dragon_tri": {
+"ar": 1.5,
+"shape": "pennant",
+"ops": 3,
+"first": [
+"f",
+"yellow"
+]
+},
+"red_ensign_star": {
+"ar": 2.0,
+"shape": "rect",
+"ops": 4,
+"first": [
+"f",
+"#c8102e"
+]
+},
+"rou_tricolor": {
+"ar": 1.5,
+"shape": "rect",
+"ops": 1,
+"first": [
+"v",
+"azure",
+"or",
+"gules"
+]
+},
+"rus": {
+"ar": 1.5,
+"shape": "rect",
+"ops": 1,
+"first": [
+"h",
+"#ffffff",
+"#0039a6",
+"#d52b1e"
+]
+},
+"rus_1858": {
+"ar": 1.5,
+"shape": "rect",
+"ops": 1,
+"first": [
+"h",
+"sable",
+"or",
+"argent"
+]
+},
+"rus_1914": {
+"ar": 1.5,
+"shape": "rect",
+"ops": 1,
+"first": [
+"h",
+"#000000",
+"#fcd116",
+"#ffffff"
+]
+},
+"rwa": {
+"ar": 1.5,
+"shape": "rect",
+"ops": 2,
+"first": [
+"h",
+"#00a1de:2",
+"#fad201:1",
+"#20603d:1"
+]
+},
+"sarawak": {
+"ar": 1.5,
+"shape": "rect",
+"ops": 4,
+"first": [
+"f",
+"#c8102e"
+]
+},
+"sarawak_brooke": {
+"ar": 1.5,
+"shape": "rect",
+"ops": 4,
+"first": [
+"f",
+"sable"
+]
+},
+"sau": {
+"ar": 1.5,
+"shape": "rect",
+"ops": 2,
+"first": [
+"f",
+"#006c35"
+]
+},
+"sdn": {
+"ar": 2.0,
+"shape": "rect",
+"ops": 2,
+"first": [
+"h",
+"#d21034",
+"#ffffff",
+"#000000"
+]
+},
+"sds": {
+"ar": 2.0,
+"shape": "rect",
+"ops": 3,
+"first": [
+"h",
+"#000000:3",
+"#ffffff:0.5",
+"#da121a:3",
+"#ffffff:0.5",
+"#078930:3"
+]
+},
+"sen": {
+"ar": 1.5,
+"shape": "rect",
+"ops": 2,
+"first": [
+"v",
+"#00853f",
+"#fdef42",
+"#e31b23"
+]
+},
+"ser_cross": {
+"ar": 1.5,
+"shape": "rect",
+"ops": 6,
+"first": [
+"f",
+"gules"
+]
+},
+"ser_tricolor": {
+"ar": 1.5,
+"shape": "rect",
+"ops": 1,
+"first": [
+"h",
+"gules",
+"azure",
+"argent"
+]
+},
+"siam_chakra": {
+"ar": 1.5,
+"shape": "rect",
+"ops": 2,
+"first": [
+"f",
+"gules"
+]
+},
+"siam_elephant": {
+"ar": 1.5,
+"shape": "rect",
+"ops": 2,
+"first": [
+"f",
+"gules"
+]
+},
+"sikh_khanda": {
+"ar": 1.5,
+"shape": "pennant",
+"ops": 2,
+"first": [
+"f",
+"saffron"
+]
+},
+"slb": {
+"ar": 2.0,
+"shape": "rect",
+"ops": 8,
+"first": [
+"f",
+"#0051ba"
+]
+},
+"sle": {
+"ar": 1.5,
+"shape": "rect",
+"ops": 1,
+"first": [
+"h",
+"#1eb53a",
+"#ffffff",
+"#0072c6"
+]
+},
+"slv": {
+"ar": 1.5,
+"shape": "rect",
+"ops": 1,
+"first": [
+"h",
+"azure",
+"argent",
+"azure"
+]
+},
+"som": {
+"ar": 1.5,
+"shape": "rect",
+"ops": 2,
+"first": [
+"f",
+"#4189dd"
+]
+},
+"srb": {
+"ar": 1.5,
+"shape": "rect",
+"ops": 3,
+"first": [
+"h",
+"#c6363c",
+"#0c4076",
+"#ffffff"
+]
+},
+"sur": {
+"ar": 1.5,
+"shape": "rect",
+"ops": 2,
+"first": [
+"h",
+"#377e3f:2",
+"#ffffff:1",
+"#b40a2d:4",
+"#ffffff:1",
+"#377e3f:2"
+]
+},
+"svk": {
+"ar": 1.5,
+"shape": "rect",
+"ops": 3,
+"first": [
+"h",
+"#ffffff",
+"#0b4ea2",
+"#ee1c25"
+]
+},
+"svn": {
+"ar": 1.5,
+"shape": "rect",
+"ops": 2,
+"first": [
+"h",
+"#ffffff",
+"#005da4",
+"#ed1c24"
+]
+},
+"swe_cross": {
+"ar": 1.6,
+"shape": "rect",
+"ops": 2,
+"first": [
+"f",
+"azure"
+]
+},
+"swi_old": {
+"ar": 1.5,
+"shape": "rect",
+"ops": 2,
+"first": [
+"f",
+"gules"
+]
+},
+"swi_square": {
+"ar": 1.0,
+"shape": "rect",
+"ops": 2,
+"first": [
+"f",
+"gules"
+]
+},
+"swz": {
+"ar": 1.5,
+"shape": "rect",
+"ops": 2,
+"first": [
+"h",
+"#3e5eb9:1",
+"#ffd900:0.3",
+"#b10c0c:3",
+"#ffd900:0.3",
+"#3e5eb9:1"
+]
+},
+"syr": {
+"ar": 1.5,
+"shape": "rect",
+"ops": 4,
+"first": [
+"h",
+"#007a3d",
+"#ffffff",
+"#000000"
+]
+},
+"tcd": {
+"ar": 1.5,
+"shape": "rect",
+"ops": 1,
+"first": [
+"v",
+"#002664",
+"#fecb00",
+"#c60c30"
+]
+},
+"tgo": {
+"ar": 1.62,
+"shape": "rect",
+"ops": 2,
+"first": [
+"h",
+"#006a4e",
+"#ffce00",
+"#006a4e",
+"#ffce00",
+"#006a4e"
+]
+},
+"tha": {
+"ar": 1.5,
+"shape": "rect",
+"ops": 1,
+"first": [
+"h",
+"#a51931:1",
+"#f4f5f8:1",
+"#2d2a4a:2",
+"#f4f5f8:1",
+"#a51931:1"
+]
+},
+"tjk": {
+"ar": 2.0,
+"shape": "rect",
+"ops": 9,
+"first": [
+"h",
+"#cc0000:2",
+"#ffffff:3",
+"#006600:2"
+]
+},
+"tkm": {
+"ar": 1.5,
+"shape": "rect",
+"ops": 8,
+"first": [
+"f",
+"#00843d"
+]
+},
+"tls": {
+"ar": 2.0,
+"shape": "rect",
+"ops": 4,
+"first": [
+"f",
+"#dc241f"
+]
+},
+"transvaal": {
+"ar": 1.5,
+"shape": "rect",
+"ops": 2,
+"first": [
+"h",
+"gules",
+"argent",
+"azure"
+]
+},
+"tto": {
+"ar": 1.67,
+"shape": "rect",
+"ops": 3,
+"first": [
+"f",
+"#ce1126"
+]
+},
+"tun": {
+"ar": 1.5,
+"shape": "rect",
+"ops": 4,
+"first": [
+"f",
+"#e70013"
+]
+},
+"tur": {
+"ar": 1.5,
+"shape": "rect",
+"ops": 3,
+"first": [
+"f",
+"#e30a17"
+]
+},
+"twn": {
+"ar": 1.5,
+"shape": "rect",
+"ops": 2,
+"first": [
+"f",
+"#fe0000"
+]
+},
+"tza": {
+"ar": 1.5,
+"shape": "rect",
+"ops": 4,
+"first": [
+"f",
+"#1eb53a"
+]
+},
+"uga": {
+"ar": 1.5,
+"shape": "rect",
+"ops": 3,
+"first": [
+"h",
+"#000000",
+"#fcdc04",
+"#d90000",
+"#000000",
+"#fcdc04",
+"#d90000"
+]
+},
+"uk_1914": {
+"ar": 1.5,
+"shape": "rect",
+"ops": 5,
+"first": [
+"f",
+"azure"
+]
+},
+"uk_union_1606": {
+"ar": 1.5,
+"shape": "rect",
+"ops": 4,
+"first": [
+"f",
+"azure"
+]
+},
+"uk_union_1801": {
+"ar": 1.5,
+"shape": "rect",
+"ops": 5,
+"first": [
+"f",
+"azure"
+]
+},
+"ukr": {
+"ar": 1.5,
+"shape": "rect",
+"ops": 1,
+"first": [
+"h",
+"#0057b7",
+"#ffd700"
+]
+},
+"uru": {
+"ar": 1.5,
+"shape": "rect",
+"ops": 2,
+"first": [
+"h",
+"argent",
+"azure",
+"argent",
+"azure",
+"argent",
+"azure",
+"argent",
+"azure",
+"argent"
+]
+},
+"ury": {
+"ar": 1.5,
+"shape": "rect",
+"ops": 2,
+"first": [
+"h",
+"#ffffff",
+"#0038a8",
+"#ffffff",
+"#0038a8",
+"#ffffff",
+"#0038a8",
+"#ffffff",
+"#0038a8",
+"#ffffff"
+]
+},
+"usa_1777": {
+"ar": 1.5,
+"shape": "rect",
+"ops": 2,
+"first": [
+"h",
+"gules",
+"argent",
+"gules",
+"argent",
+"gules",
+"argent",
+"gules",
+"argent",
+"gules",
+"argent",
+"gules",
+"argent",
+"gules"
+]
+},
+"usa_1795": {
+"ar": 1.5,
+"shape": "rect",
+"ops": 2,
+"first": [
+"h",
+"gules",
+"argent",
+"gules",
+"argent",
+"gules",
+"argent",
+"gules",
+"argent",
+"gules",
+"argent",
+"gules",
+"argent",
+"gules",
+"argent",
+"gules"
+]
+},
+"usa_1867": {
+"ar": 1.5,
+"shape": "rect",
+"ops": 2,
+"first": [
+"h",
+"gules",
+"argent",
+"gules",
+"argent",
+"gules",
+"argent",
+"gules",
+"argent",
+"gules",
+"argent",
+"gules",
+"argent",
+"gules"
+]
+},
+"usa_1896": {
+"ar": 1.5,
+"shape": "rect",
+"ops": 2,
+"first": [
+"h",
+"gules",
+"argent",
+"gules",
+"argent",
+"gules",
+"argent",
+"gules",
+"argent",
+"gules",
+"argent",
+"gules",
+"argent",
+"gules"
+]
+},
+"usa_1912": {
+"ar": 1.9,
+"shape": "rect",
+"ops": 2,
+"first": [
+"h",
+"#b22234",
+"#ffffff",
+"#b22234",
+"#ffffff",
+"#b22234",
+"#ffffff",
+"#b22234",
+"#ffffff",
+"#b22234",
+"#ffffff",
+"#b22234",
+"#ffffff",
+"#b22234"
+]
+},
+"usa_2026": {
+"ar": 1.9,
+"shape": "rect",
+"ops": 2,
+"first": [
+"h",
+"#b22234",
+"#ffffff",
+"#b22234",
+"#ffffff",
+"#b22234",
+"#ffffff",
+"#b22234",
+"#ffffff",
+"#b22234",
+"#ffffff",
+"#b22234",
+"#ffffff",
+"#b22234"
+]
+},
+"uzb": {
+"ar": 2.0,
+"shape": "rect",
+"ops": 5,
+"first": [
+"h",
+"#0099b5:3",
+"#ce1126:0.2",
+"#ffffff:3",
+"#ce1126:0.2",
+"#1eb53a:3"
+]
+},
+"ven": {
+"ar": 1.5,
+"shape": "rect",
+"ops": 8,
+"first": [
+"h",
+"yellow",
+"azure",
+"gules"
+]
+},
+"ven_2026": {
+"ar": 1.5,
+"shape": "rect",
+"ops": 9,
+"first": [
+"h",
+"#ffcc00",
+"#00247d",
+"#cf142b"
+]
+},
+"ven_lion": {
+"ar": 1.5,
+"shape": "rect",
+"ops": 2,
+"first": [
+"f",
+"gules"
+]
+},
+"viet_yellow": {
+"ar": 1.5,
+"shape": "rect",
+"ops": 4,
+"first": [
+"f",
+"yellow"
+]
+},
+"vnm": {
+"ar": 1.5,
+"shape": "rect",
+"ops": 2,
+"first": [
+"f",
+"#da251d"
+]
+},
+"vut": {
+"ar": 1.9,
+"shape": "rect",
+"ops": 3,
+"first": [
+"h",
+"#d21034",
+"#009543"
+]
+},
+"wur_blackred": {
+"ar": 1.5,
+"shape": "rect",
+"ops": 1,
+"first": [
+"h",
+"sable",
+"gules"
+]
+},
+"yem": {
+"ar": 1.5,
+"shape": "rect",
+"ops": 1,
+"first": [
+"h",
+"#ce1126",
+"#ffffff",
+"#000000"
+]
+},
+"zaf": {
+"ar": 1.5,
+"shape": "rect",
+"ops": 4,
+"first": [
+"h",
+"#e03c31",
+"#001489"
+]
+},
+"zaf_1914": {
+"ar": 2.0,
+"shape": "rect",
+"ops": 3,
+"first": [
+"f",
+"#c8102e"
+]
+},
+"zmb": {
+"ar": 1.5,
+"shape": "rect",
+"ops": 5,
+"first": [
+"f",
+"#198a00"
+]
+},
+"zwe": {
+"ar": 2.0,
+"shape": "rect",
+"ops": 5,
+"first": [
+"h",
+"#319208",
+"#ffd200",
+"#de2010",
+"#000000",
+"#de2010",
+"#ffd200",
+"#319208"
+]
+}
+}

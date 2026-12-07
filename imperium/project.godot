@@ -27,10 +27,10 @@ Game="*res://scripts/managers/game_manager.gd"
 
 [display]
 
-window/size/viewport_width=1280
-window/size/viewport_height=720
-window/size/window_width_override=1280
-window/size/window_height_override=720
+window/size/viewport_width=1920
+window/size/viewport_height=1080
+window/size/window_width_override=1920
+window/size/window_height_override=1080
 window/stretch/mode="canvas_items"
 window/stretch/aspect="expand"
 window/handheld/orientation=4
@@ -59,4 +59,4 @@ environment/defaults/default_clear_color=Color(0.07, 0.11, 0.2, 1)
 
 [admob]
 
-general/android/app_id="ca-app-pub-1178249482215901~1173982760"
+general/android/app_id="ca-app-pub-3940256099942544~3347511713"

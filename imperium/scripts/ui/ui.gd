@@ -69,9 +69,10 @@ static func fs(n: int) -> int:
 	var v := int(round(float(n) * scale()))
 	return maxi(v, Layout.MIN_TOUCH_FONT) if Layout.is_touch_device() else v
 
-## Virtual pixels the UI must keep free at the bottom of the screen for the ad banner (0 when no banner is shown).
+## Virtual pixels reserved at the bottom of the screen. There is no banner ad any more, so this is always 0; kept so
+## layouts that subtract it (campaign, dialogs, menus, tutorial) stay unchanged.
 static func bottom_reserve() -> float:
-	return Ads.reserved_height()
+	return 0.0
 
 ## --- safe area -------------------------------------------------------------------------------
 ## Returns insets in viewport (virtual) pixels: {left, top, right, bottom}
@@ -122,7 +123,13 @@ static func rebuild_theme() -> Theme:
 static func _fb(top: Color, bottom: Color, border: Color, bw: float = 2.0, radius: float = 8.0, margin: float = 10.0) -> FrameStyle:
 	return FrameStyle.make(top, bottom, border, bw, radius, margin)
 
+## Tight spacing on phones: panels must show content, not padding.
+static func _tight() -> bool:
+	return Layout.is_touch_device()
+
 static func _button_styles(t: Theme, type: String, base: Color, border: Color, margin: float = 14.0, radius: float = 8.0) -> void:
+	if _tight():
+		margin = minf(margin, 10.0)
 	var n := _fb(base.lightened(0.10), base.darkened(0.12), border.darkened(0.25), 2.0, radius, margin)
 	n.gloss = 0.10
 	var h := _fb(base.lightened(0.22), base.lightened(0.02), border, 2.0, radius, margin)
@@ -135,6 +142,10 @@ static func _button_styles(t: Theme, type: String, base: Color, border: Color, m
 	t.set_stylebox("pressed", type, p)
 	t.set_stylebox("disabled", type, d)
 	t.set_stylebox("focus", type, f)
+	if _tight():
+		for st: FrameStyle in [n, h, p, d, f]:
+			st.content_margin_top = 3.0
+			st.content_margin_bottom = 3.0
 
 static func _panel_style(top: Color, bottom: Color, border: Color, bw: float, radius: float, margin: float, inner: Color = Color(0, 0, 0, 0), corner: int = 0, shadow: float = 0.0) -> FrameStyle:
 	var s := _fb(top, bottom, border, bw, radius, margin)
@@ -150,7 +161,7 @@ static func _build_theme(t: Theme) -> void:
 	t.set_color("font_color", "Label", Color("efe6cf"))
 	t.set_color("font_shadow_color", "Label", Color(0, 0, 0, 0))
 	var big := 0.82 if Layout.is_touch_device() else 1.0   # display type is one step smaller on phones (they are held close)
-	for v in [["Title", "title", int(44.0 * big), GOLD_LIGHT], ["Heading", "heading", int(28.0 * big), GOLD_LIGHT], ["Sub", "heading", 21, GOLD], ["Small", "ui", 17, Color("cfc7b0")],
+	for v in [["Title", "title", int(44.0 * big), GOLD_LIGHT], ["Heading", "heading", int(28.0 * big), GOLD_LIGHT], ["Sub", "heading", 21, GOLD], ["Small", "ui", 18 if _tight() else 17, Color("cfc7b0")],
 			["Tiny", "ui", 14, Color("a9a28d")], ["Value", "ui_bold", 20, Color("f4ecd6")], ["Num", "ui_bold", 22, Color("f4ecd6")], ["Ink", "body", 22, INK],
 			["InkHeading", "heading", int(26.0 * big), BURGUNDY], ["Good", "ui_bold", 19, GOOD], ["Bad", "ui_bold", 19, BAD], ["Warn", "ui_bold", 19, WARN],
 			["Eyebrow", "ui_bold", 13, GOLD], ["Hero", "title", int(64.0 * big), GOLD_LIGHT]]:
@@ -202,10 +213,11 @@ static func _build_theme(t: Theme) -> void:
 	# panels
 	t.add_type("Sheet")
 	t.set_type_variation("Sheet", "PanelContainer")
-	t.set_stylebox("panel", "Sheet", _panel_style(Color("172644"), Color("0e182f"), GOLD.darkened(0.1), 2.0, 12.0, 16.0, Color(0.79, 0.64, 0.29, 0.35), FrameStyle.Corner.FLOURISH, 0.55))
+	var pad := 10.0 if _tight() else 16.0
+	t.set_stylebox("panel", "Sheet", _panel_style(Color("172644"), Color("0e182f"), GOLD.darkened(0.1), 2.0, 12.0, pad, Color(0.79, 0.64, 0.29, 0.35), FrameStyle.Corner.FLOURISH, 0.55))
 	t.add_type("Card")
 	t.set_type_variation("Card", "PanelContainer")
-	var card := _panel_style(Color(0.13, 0.2, 0.35, 0.94), Color(0.09, 0.14, 0.27, 0.94), Color(0.5, 0.42, 0.2, 0.7), 1.0, 8.0, 12.0)
+	var card := _panel_style(Color(0.13, 0.2, 0.35, 0.94), Color(0.09, 0.14, 0.27, 0.94), Color(0.5, 0.42, 0.2, 0.7), 1.0, 8.0, 8.0 if _tight() else 12.0)
 	card.gloss = 0.05
 	t.set_stylebox("panel", "Card", card)
 	t.add_type("CardAccent")
@@ -239,8 +251,8 @@ static func _build_theme(t: Theme) -> void:
 	t.set_icon("grabber", "HSlider", grab)
 	t.set_icon("grabber_highlight", "HSlider", grab)
 	t.set_icon("grabber_disabled", "HSlider", grab)
-	t.set_constant("separation", "VBoxContainer", 8)
-	t.set_constant("separation", "HBoxContainer", 10)
+	t.set_constant("separation", "VBoxContainer", 4 if _tight() else 8)
+	t.set_constant("separation", "HBoxContainer", 8 if _tight() else 10)
 	t.set_stylebox("panel", "TooltipPanel", box(Color(0.05, 0.08, 0.16, 0.97), GOLD, 1, 6, 10))
 	t.set_font("font", "TooltipLabel", font("ui"))
 	t.set_font_size("font_size", "TooltipLabel", fs(17))
@@ -258,6 +270,13 @@ static func _build_theme(t: Theme) -> void:
 	t.set_font("font", "CheckBox", font("ui"))
 	t.set_font_size("font_size", "CheckBox", fs(20))
 	t.set_constant("v_separation", "CheckButton", 10)
+	# toggles: the row is a tap target, so it keeps a >= 40 px height whatever the font
+	for tt in ["CheckButton", "CheckBox"]:
+		for st in ["normal", "pressed", "hover", "hover_pressed", "disabled"]:
+			var cbx := StyleBoxEmpty.new()
+			cbx.content_margin_top = 8.0
+			cbx.content_margin_bottom = 8.0
+			t.set_stylebox(st, tt, cbx)
 	t.set_stylebox("panel", "PopupMenu", box(Color(0.06, 0.1, 0.2, 0.98), GOLD, 1, 6, 8))
 	t.set_font("font", "PopupMenu", font("ui"))
 	t.set_font_size("font_size", "PopupMenu", fs(20))
@@ -291,9 +310,13 @@ static func _circle_tex(d: int, c: Color) -> Texture2D:
 	return ImageTexture.create_from_image(img)
 
 ## --- widget helpers ----------------------------------------------------------------------------
+## Cinzel draws lower-case letters as small capitals with an undotted i, so Turkish headings are set in
+## upper case (i -> İ, ı -> I) to keep the two letters distinct.
+const CAPS_VARIATIONS: Array[String] = ["Title", "Heading", "Sub", "InkHeading", "Hero"]
+
 static func label(text: String, variation: String = "", align: int = -1, wrap: bool = false) -> Label:
 	var l := Label.new()
-	l.text = text
+	l.text = Loc.upper(text) if Loc.lang == "tr" and variation in CAPS_VARIATIONS else text
 	if variation != "":
 		l.theme_type_variation = variation
 	if align >= 0:
@@ -305,7 +328,7 @@ static func label(text: String, variation: String = "", align: int = -1, wrap: b
 static func button(text: String, cb: Callable = Callable(), variation: String = "", icon_id: String = "") -> Button:
 	var b := Button.new()
 	b.text = text
-	b.custom_minimum_size = Vector2(0, maxf(52.0, Layout.touch_px()))
+	b.custom_minimum_size = Vector2(0, Layout.ctl_px() if Layout.is_touch_device() else 48.0)
 	b.focus_mode = Control.FOCUS_NONE
 	if variation != "":
 		b.theme_type_variation = variation
@@ -318,11 +341,11 @@ static func button(text: String, cb: Callable = Callable(), variation: String = 
 			cb.call())
 	return b
 
-static func icon_button(icon_id: String, cb: Callable = Callable(), tip: String = "", size: float = 56.0, variation: String = "") -> Button:
+static func icon_button(icon_id: String, cb: Callable = Callable(), tip: String = "", size: float = 0.0, variation: String = "") -> Button:
 	var b := Button.new()
 	b.icon = icon(icon_id)
 	b.expand_icon = true
-	var edge := maxf(size, Layout.touch_px())
+	var edge := Layout.ctl_px() if size <= 0.0 else maxf(size, 40.0)
 	b.custom_minimum_size = Vector2(edge, edge)
 	b.focus_mode = Control.FOCUS_NONE
 	b.tooltip_text = tip
@@ -412,16 +435,33 @@ static func progress(value: float, max_v: float, color: Color = GOLD, text: Stri
 	p.max_value = max_v
 	p.value = value
 	p.show_percentage = false
-	p.custom_minimum_size = Vector2(0, 18)
+	p.custom_minimum_size = Vector2(0, 26 if text != "" else 18)
 	var fill := box(color, Color(0, 0, 0, 0), 0, 5, 2)
 	p.add_theme_stylebox_override("fill", fill)
 	if text != "":
 		p.show_percentage = false
-		var l := label(text, "Tiny", HORIZONTAL_ALIGNMENT_CENTER)
+		var l := label(text, "Small", HORIZONTAL_ALIGNMENT_CENTER)
+		## bright text with a dark outline: readable on the gold / green / red fills and on the dark trough alike
+		l.add_theme_color_override("font_color", Color.WHITE)
+		l.add_theme_color_override("font_outline_color", Color(0.03, 0.04, 0.09, 0.95))
+		l.add_theme_constant_override("outline_size", 5)
+		l.clip_text = true
+		l.text_overrun_behavior = TextServer.OVERRUN_TRIM_ELLIPSIS
 		l.set_anchors_preset(Control.PRESET_FULL_RECT)
 		l.vertical_alignment = VERTICAL_ALIGNMENT_CENTER
 		p.add_child(l)
 	return p
+
+## Shrinks `l`'s font (from `max_px` down to `min_px`) until its text fits `width` on one line; at the minimum size it wraps
+## to two lines instead of being cut off. Returns the chosen size.
+static func fit_font(l: Label, width: float, max_px: int, min_px: int) -> int:
+	var f := l.get_theme_font("font")
+	var px := max_px
+	while px > min_px and f.get_string_size(l.text, HORIZONTAL_ALIGNMENT_LEFT, -1, px).x > width:
+		px -= 1
+	l.add_theme_font_size_override("font_size", px)
+	l.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART if f.get_string_size(l.text, HORIZONTAL_ALIGNMENT_LEFT, -1, px).x > width else TextServer.AUTOWRAP_OFF
+	return px
 
 static func scroll(child: Control, min_h: float = 0.0) -> ScrollContainer:
 	var s := TouchScroll.new()

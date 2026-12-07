@@ -14,9 +14,10 @@ static func _overview(b: VBoxContainer, screen: CampaignScreen) -> void:
 	var top := Sheet.card(b)
 	var h := HBoxContainer.new()
 	h.add_theme_constant_override("separation", 14)
-	h.add_child(FlagView.make(c["flag"], Util.color_from(c["color"]), Vector2(96, 64)))
+	h.add_child(FlagView.make(c["flag"], Util.color_from(c["color"]), Vector2(72, 48) if Layout.is_touch_device() else Vector2(96, 64)))
 	var v := VBoxContainer.new()
-	v.add_child(UI.label(GS.country_name(s, cid), "Heading"))
+	v.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+	v.add_child(UI.label(GS.country_name(s, cid), "Heading", -1, true))
 	v.add_child(UI.stat("g_" + str(c["gov"]), Defs.gov_name(c["gov"]), Color("f4ecd6"), "", "Value"))
 	h.add_child(v)
 	top.add_child(h)
@@ -28,13 +29,13 @@ static func _overview(b: VBoxContainer, screen: CampaignScreen) -> void:
 	var pr := HBoxContainer.new()
 	pr.add_child(PortraitView.make(ru, c))
 	rc.add_child(pr)
-	Sheet.kv(rc, Loc.t("C_NAME"), "%s %s" % [str(ru["name"]), ("(" + str(c["dynasty"]) + ")") if str(c["dynasty"]) != "" else ""])
+	Sheet.kv(rc, Loc.t("C_NAME"), "%s %s" % [Loc.person(str(ru["name"])), ("(" + Loc.person(str(c["dynasty"])) + ")") if str(c["dynasty"]) != "" else ""])
 	Sheet.kv(rc, Loc.t("C_AGE"), str(int(float(ru["age"]))))
 	Sheet.kv(rc, Loc.t("SKILL_ADM"), "%d" % int(ru["adm"]), Loc.t("TIP_SKILL_ADM"))
 	Sheet.kv(rc, Loc.t("SKILL_DIP"), "%d" % int(ru["dip"]), Loc.t("TIP_SKILL_DIP"))
 	Sheet.kv(rc, Loc.t("SKILL_MIL"), "%d" % int(ru["mil"]), Loc.t("TIP_SKILL_MIL"))
 	if c["heir"] != null:
-		Sheet.kv(rc, Loc.t("C_HEIR"), "%s (%d)" % [str(c["heir"]["name"]), int(float(c["heir"]["age"]))])
+		Sheet.kv(rc, Loc.t("C_HEIR"), "%s (%d)" % [Loc.person(str(c["heir"]["name"])), int(float(c["heir"]["age"]))])
 	elif "succession_crisis" in Defs.governments[c["gov"]].get("features", []):
 		var w := UI.label(Loc.t("C_NO_HEIR"), "Warn")
 		rc.add_child(w)

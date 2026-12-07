@@ -8,7 +8,6 @@ var selected := ""
 func _ready() -> void:
 	theme = UI.theme()
 	Nav.background(self, "res://assets/backgrounds/menu_bg.png", 0.6)
-	Ads.show_banner()
 	var root := Nav.safe_root(self)
 	var v := VBoxContainer.new()
 	root.add_child(v)
