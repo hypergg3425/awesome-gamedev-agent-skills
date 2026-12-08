@@ -25,7 +25,7 @@ static func build_credits(host: Control) -> void:
 		["CREDITS_MAPDATA", "Natural Earth (public domain) — naturalearthdata.com"],
 		["CREDITS_FONTS", "Cinzel, EB Garamond, Noto Sans (SIL Open Font License 1.1)"],
 		["CREDITS_ADS", "Godot AdMob plugin by Poing Studios (MIT License) — Google Mobile Ads SDK / UMP"],
-		["CREDITS_ART", "Original, procedurally generated icons, illustrations, flags and ornaments (project licence)"],
+		["CREDITS_ART", "Original, procedurally generated icons, illustrations, painted flags and ornaments (project licence)"],
 		["CREDITS_AUDIO", "Original, procedurally synthesised music and sound effects (project licence)"],
 		["CREDITS_HISTORY", "Historical scenarios are approximations on modern-geometry regions; see each scenario's note"],
 	]
@@ -33,6 +33,10 @@ static func build_credits(host: Control) -> void:
 		var c := Sheet.card(b)
 		c.add_child(UI.label(Loc.t(r[0]), "Sub"))
 		c.add_child(UI.label(r[1], "Small", -1, true))
+	var fc := Sheet.card(b)
+	fc.add_child(UI.label(Loc.t("CREDITS_FLAGS"), "Sub"))
+	fc.add_child(UI.label(Loc.t("CREDITS_FLAGS_TEXT"), "Small", -1, true))
+	fc.add_child(UI.label("\n".join(FlagLib.credit_lines()), "Tiny", -1, true))
 	b.add_child(UI.label("v%s · %s" % [Const.VERSION, Engine.get_version_info()["string"]], "Tiny"))
 
 static func build_achievements(host: Control) -> void:

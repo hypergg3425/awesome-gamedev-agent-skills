@@ -283,7 +283,7 @@
    },
    "color": "#c65974",
    "flag": {
-    "ref": "ott_crescent"
+    "ref": "img_ottoman_empire"
    },
    "religion": "sunni",
    "gov": "absolute_monarchy",
@@ -320,7 +320,7 @@
     "mil": 5
    },
    "flag_kind": "historical",
-   "flag_status": "conventional"
+   "flag_status": "documented"
   },
   "QAJ": {
    "name": {
@@ -370,7 +370,7 @@
    },
    "color": "#c6ab59",
    "flag": {
-    "ref": "afghan_black"
+    "ref": "img_emirate_of_afghanistan"
    },
    "religion": "sunni",
    "gov": "absolute_monarchy",
@@ -2261,7 +2261,7 @@
    },
    "color": "#99cadb",
    "flag": {
-    "ref": "nejd_1914"
+    "ref": "img_emirate_of_nejd_and_hasa"
    },
    "religion": "sunni",
    "gov": "absolute_monarchy",
@@ -2335,7 +2335,7 @@
    },
    "color": "#c659ab",
    "flag": {
-    "ref": "oman_red"
+    "ref": "img_sultanate_of_muscat_and_oman"
    },
    "religion": "sunni",
    "gov": "absolute_monarchy",
@@ -2662,7 +2662,7 @@
    },
    "color": "#59c690",
    "flag": {
-    "ref": "barbary_crescent"
+    "ref": "img_beylik_of_tunis"
    },
    "religion": "sunni",
    "gov": "absolute_monarchy",
@@ -2683,8 +2683,8 @@
    "ai": "isolationist",
    "stability": 55,
    "approximate": true,
-   "flag_kind": "heraldic_approx",
-   "flag_status": "conventional"
+   "flag_kind": "historical",
+   "flag_status": "documented"
   },
   "LUX": {
    "name": {
