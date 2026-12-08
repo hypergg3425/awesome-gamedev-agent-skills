@@ -1,0 +1,241 @@
+class_name TurnRun
+extends RefCounted
+## One turn resolved as a sequence of small steps, so a front end can run them across frames (a phone must never freeze for a whole turn).
+## The steps run in exactly the order of the former monolithic TurnManager.end_turn, on the main thread, so the result is identical
+## however the steps are grouped into frames. `advance(budget_ms)` runs steps until the budget is spent; `TurnManager.end_turn` runs them all.
+
+const SLICE_MS := 12.0   ## a per-country phase yields after this long (results never depend on where it yields)
+
+var s: Dictionary
+var summary := {"battles": [], "turn": 0, "timing": {}}
+var done := false
+## Longest single slice per step name (ms), for profiling.
+var slice_ms := {}
+var _steps: Array[Callable] = []
+var _step := 0
+var _i := 0   ## position inside a chunked step
+var _alive: Array = []
+var _production := {}
+var _t0 := 0
+var _phase := ""
+
+func _init(state: Dictionary) -> void:
+	s = state
+	if bool(s["game_over"]):
+		summary = {"ok": false, "reason": "GAME_OVER"}
+		done = true
+		return
+	summary["turn"] = s["turn"]
+	_steps = [_begin, _ai, _recruit, _military_move, _military_fight, _supply, _naval, _military_rest, _pcalc, _trade, _economy, _population, _politics, _market,
+		_diplomacy, _events, _victory, _finish_balance, _caches, _quantize_core, _quantize_relations, _quantize_rest]
+
+## Progress 0..1 over the steps (chunked steps count their fraction).
+func progress() -> float:
+	return 1.0 if done else clampf((float(_step) + _frac()) / float(_steps.size()), 0.0, 1.0)
+
+func _frac() -> float:
+	return clampf(float(_i) / float(maxi(_alive.size(), 1)), 0.0, 0.99) if _i > 0 else 0.0
+
+## Runs steps until `budget_ms` has elapsed (at least one step). Returns true when the turn is complete.
+func advance(budget_ms: float) -> bool:
+	var start := Time.get_ticks_usec()
+	while not done:
+		_run_step()
+		if float(Time.get_ticks_usec() - start) / 1000.0 >= budget_ms:
+			break
+	return done
+
+func _run_step() -> void:
+	var t0 := Time.get_ticks_usec()
+	var finished: bool = _steps[_step].call()
+	var name := String(_steps[_step].get_method())
+	slice_ms[name] = maxf(float(slice_ms.get(name, 0.0)), float(Time.get_ticks_usec() - t0) / 1000.0)
+	if finished:
+		_step += 1
+		_i = 0
+		if _step >= _steps.size():
+			summary["ok"] = true
+			done = true
+
+func _spent(t0: int) -> bool:
+	return float(Time.get_ticks_usec() - t0) / 1000.0 >= SLICE_MS
+
+func _lap(key: String) -> void:
+	summary["timing"][key] = int(summary["timing"].get(key, 0)) + Time.get_ticks_msec() - _t0
+	_t0 = Time.get_ticks_msec()
+
+func _begin() -> bool:
+	SimExt.ensure(s)
+	_t0 = Time.get_ticks_msec()
+	s["_c"]["battles_turn"] = []
+	s["_c"]["demand"] = {}
+	GS.rebuild_caches(s)
+	Mods.invalidate(s)
+	_alive = GS.alive_countries(s)
+	return true
+
+## 1. AI decisions (orders are executed in the movement phase below)
+func _ai() -> bool:
+	var t0 := Time.get_ticks_usec()
+	while _i < _alive.size() and not _spent(t0):
+		var cid: String = _alive[_i]
+		_i += 1
+		if cid not in s["players"]:
+			AISystem.run(s, cid)
+	if _i < _alive.size():
+		return false
+	_lap("ai")
+	return true
+
+## 2. recruitment queues, movement, battles, sieges, supply
+func _recruit() -> bool:
+	var t0 := Time.get_ticks_usec()
+	while _i < _alive.size() and not _spent(t0):
+		MilitarySystem.process_recruit_queue(s, _alive[_i])
+		_i += 1
+	return _i >= _alive.size()
+
+func _military_move() -> bool:
+	MilitarySystem.move_all(s)
+	GS.rebuild_caches(s)
+	return true
+
+func _military_fight() -> bool:
+	summary["battles"] = MilitarySystem.resolve_battles(s)
+	MilitarySystem.process_sieges(s)
+	GS.rebuild_caches(s)
+	return true
+
+func _supply() -> bool:
+	MilitarySystem.process_supply(s)
+	return true
+
+func _naval() -> bool:
+	NavalSystem.process_turn(s)
+	return true
+
+func _military_rest() -> bool:
+	MilitarySystem.rebels_upkeep(s)
+	GS.rebuild_caches(s)
+	_lap("military")
+	return true
+
+## Warms the per-province economy cache (the same values the lazy lookups would compute) in slices.
+func _pcalc() -> bool:
+	var ids: Array = Defs.province_ids
+	var t0 := Time.get_ticks_usec()
+	while _i < ids.size() and not _spent(t0):
+		var pid: String = ids[_i]
+		if s["provinces"][pid]["owner"] != "" and s["provinces"][pid]["owner"] != "REB":
+			EconomySystem.province_calc(s, pid)
+		_i += 1
+	return _i >= ids.size()
+
+## 3. economy of every country (trade cache is refreshed after occupation changes)
+func _trade() -> bool:
+	TradeSystem.compute(s)
+	_alive = GS.alive_countries(s)
+	return true
+
+func _economy() -> bool:
+	var t0 := Time.get_ticks_usec()
+	while _i < _alive.size() and not _spent(t0):
+		var cid: String = _alive[_i]
+		_i += 1
+		var b := EconomySystem.process_turn(s, cid)
+		if b.is_empty():
+			continue
+		for k in b["mats"]:
+			_production[k] = float(_production.get(k, 0.0)) + float(b["mats"][k])
+		_production["food"] = float(_production.get("food", 0.0)) + float(b["food_prod"])
+		ConstructionSystem.process_turn(s, cid)
+		TechSystem.process_turn(s, cid)
+		SimExt.economy_phase(s, cid)
+	if _i < _alive.size():
+		return false
+	_lap("economy")
+	return true
+
+## 4. population and politics
+func _population() -> bool:
+	PopulationSystem.process_turn(s)
+	EconomySystem.invalidate_calc(s)
+	_alive = GS.alive_countries(s)
+	return true
+
+func _politics() -> bool:
+	var t0 := Time.get_ticks_usec()
+	while _i < _alive.size() and not _spent(t0):
+		PoliticsSystem.process_turn(s, _alive[_i])
+		_i += 1
+	return _i >= _alive.size()
+
+func _market() -> bool:
+	SimExt.world_phase(s)
+	var demand: Dictionary = s["_c"].get("demand", {})
+	demand["food"] = float(demand.get("food", 0.0)) + DiplomacySystem.total_pop(s, "") * 0.0
+	var tot_pop := 0.0
+	for cid in GS.alive_countries(s):
+		tot_pop += DiplomacySystem.total_pop(s, cid)
+	demand["food"] = tot_pop * 0.97
+	demand["iron"] = float(demand.get("iron", 0.0)) + TurnManager.UnitUtil_total_regiments(s) * 0.15
+	TradeSystem.update_market(s, _production, demand)
+	_lap("population")
+	return true
+
+## 5. diplomacy upkeep, events, victory
+func _diplomacy() -> bool:
+	DiplomacySystem.process_turn(s)
+	DiplomacySystem.check_destroyed(s)
+	return true
+
+func _events() -> bool:
+	EventSystem.process_turn(s)
+	var keep: Array = []   # expire stale proposals
+	for r in s["pending_requests"]:
+		if int(s["turn"]) - int(r["turn"]) <= 8:
+			keep.append(r)
+	s["pending_requests"] = keep
+	return true
+
+func _victory() -> bool:
+	VictorySystem.process_turn(s)
+	VictorySystem.snapshot(s)
+	_lap("end")
+	return true
+
+## a country that ended the turn overdrawn (a late-phase expense after its economy ran) takes the shortfall as a loan, like the economy phase does
+func _finish_balance() -> bool:
+	for cid in GS.alive_countries(s):
+		var cc: Dictionary = s["countries"][cid]
+		if float(cc["gold"]) < 0.0:
+			cc["debt"] = float(cc["debt"]) - float(cc["gold"])
+			cc["gold"] = 0.0
+	s["turn"] = int(s["turn"]) + 1
+	return true
+
+func _caches() -> bool:
+	GS.rebuild_caches(s)
+	NavalSystem.ensure_fields(s)   # countries created during the turn (civil wars, independence) get the same defaults a loaded save would add
+	return true
+
+## Quantising in three slices (same result as one GS.quantize(s)): the big top-level tables are separate steps.
+const _CORE := ["countries", "provinces"]
+
+func _quantize_core() -> bool:
+	for k in _CORE:
+		if s.has(k):
+			GS.quantize_key(s, k)
+	return true
+
+func _quantize_relations() -> bool:
+	if s.has("relations"):
+		GS.quantize_key(s, "relations")
+	return true
+
+func _quantize_rest() -> bool:
+	for k in s:
+		if k != "relations" and k not in _CORE:
+			GS.quantize_key(s, k)
+	GS.save_rng(s)
+	return true

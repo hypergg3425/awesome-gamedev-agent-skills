@@ -55,7 +55,7 @@ static func rebuild_caches(s: Dictionary) -> void:
 	var old: Dictionary = s["_c"] if s.has("_c") else {}
 	s["_c"] = {"owned": owned, "controlled": ctrl, "armies_at": armies_at, "mods": {}, "mods_turn": -1}
 	# caches that only depend on data which never changes during a game session survive a rebuild
-	for keep in ["rng", "rel_keys", "rel_pairs", "pmods", "mods_static"]:
+	for keep in ["rng", "rel_keys", "rel_pairs", "pmods", "mods_static", "tech_avail"]:
 		if old.has(keep):
 			s["_c"][keep] = old[keep]
 
@@ -302,6 +302,21 @@ static func vassals_dirty(s: Dictionary) -> void:
 ## Round every float in the state to a 1e-6 grid. Applied at the end of each turn and right after
 ## loading a save, so that JSON float round-trips (which can differ in the last bit) can never make
 ## a restored campaign diverge from an uninterrupted one.
+## Quantises one top-level table of the state exactly as quantize(s) does for that key (the caches `_c` are skipped).
+static func quantize_key(s: Dictionary, k: String) -> void:
+	if k == "_c":
+		return
+	var x: Variant = s[k]
+	if x is float:
+		var q := snappedf(x, 0.000001)
+		if q != x:
+			s[k] = q
+	elif x is Dictionary or x is Array:
+		if k == "relations" and s.has("countries"):
+			_quantize_relations(x)
+		else:
+			quantize(x)
+
 static func quantize(v: Variant) -> Variant:
 	if v is float:
 		return snappedf(v, 0.000001)

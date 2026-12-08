@@ -1062,10 +1062,12 @@ static func process_turn(s: Dictionary) -> void:
 	# first contact: make sure bordering countries have relation records
 	if int(s["turn"]) % 4 == 0:
 		for a in alive:
+			var met := {}   # each neighbour once, in first-seen order (record creation order is part of the saved state)
 			for pid in GS.owned(s, a):
 				for nb in Defs.neighbors(pid):
 					var o: String = s["provinces"][nb]["owner"]
-					if o != a and o != "" and o != "REB" and o > a:
+					if o != a and o != "" and o != "REB" and o > a and not met.has(o):
+						met[o] = true
 						GS.rel(s, a, o)
 	# infamy decays
 	for cid in alive:

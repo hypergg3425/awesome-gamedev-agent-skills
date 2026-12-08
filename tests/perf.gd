@@ -12,9 +12,23 @@ func _ready() -> void:
 	var sums := {}
 	var worst := 0
 	var total := 0
+	var worst_slice := 0.0   # steady state (turn 2 onwards); the first turn also builds lazy tables
+	var first_slice := 0.0
+	var step_max := {}
 	for i in turns:
 		var t0 := Time.get_ticks_msec()
-		var r := TurnManager.end_turn(s)
+		var run := TurnManager.begin_turn(s)
+		while not run.done:
+			var ts := Time.get_ticks_usec()
+			run.advance(0.0)
+			var sl := float(Time.get_ticks_usec() - ts) / 1000.0
+			if i == 0:
+				first_slice = maxf(first_slice, sl)
+			else:
+				worst_slice = maxf(worst_slice, sl)
+		var r := run.summary
+		for k in (run.slice_ms if i > 0 else {}):
+			step_max[k] = maxf(float(step_max.get(k, 0.0)), float(run.slice_ms[k]))
 		var dt := Time.get_ticks_msec() - t0
 		total += dt
 		worst = maxi(worst, dt)
@@ -30,5 +44,10 @@ func _ready() -> void:
 	var parts: Array = []
 	for k in sums:
 		parts.append("%s %.0f" % [k, float(sums[k]) / turns])
-	print("PERF %s map=%s countries=%d turns=%d mean=%.0f ms worst=%d | %s | save %d ms load %d ms" % [sc, Defs.map_set, GS.alive_countries(s).size(), turns, float(total) / turns, worst, " ".join(parts), save_ms, load_ms])
+	print("PERF %s map=%s countries=%d turns=%d mean=%.0f ms worst=%d | %s | save %d ms load %d ms | worst slice %.0f ms (first turn %.0f)" % [sc, Defs.map_set, GS.alive_countries(s).size(), turns, float(total) / turns, worst, " ".join(parts), save_ms, load_ms, worst_slice, first_slice])
+	var sm: Array = []
+	for k in step_max:
+		if float(step_max[k]) > 20.0:
+			sm.append("%s %.0f" % [k, step_max[k]])
+	print("PERF-SLICES >20ms: ", ", ".join(sm))
 	get_tree().quit()

@@ -87,3 +87,44 @@ Baseline 1664 ms/turn (extended), now ~1180-1430 ms/turn depending on machine lo
 Real phone frame rate, battery, GPU memory, APK size effect of the import changes (icons at scale 2 roughly double their texture size). Phone turn time is an estimate only (3-6x desktop => 3.5-7 s for modern_world extended).
 ### Tests
 `tests/t_perf_guard.gd` (30 checks: tier policy, classic default path builds + saves, MapView item budget < 160, still-sea shader, idle-sleep rule, generous turn budget). Existing suites smoke/save/save2/scripts/loc/maprender/map600/naval pass.
+
+
+## Workstream Z: turn time, frame slicing, autosave (desktop, headless, shared 4-core machine, noise about +-10%)
+### Profile before changing anything (modern_world, extended, turn ~10, `tests/perf_detail`, `perf_ai`, `perf_fine`)
+ms/turn: AI run 240 (of which AI economy 34 incl. building search ~50 on build turns, research 21, military 62, espionage 18, naval AI 17), trade.compute 164
+(of which cold per-province calc `_province_calc` about 66, Dijkstra+payouts about 66), diplomacy 106 (opinion drift of a quarter of ~9k relation records, first-contact
+scan every 4th turn), military 80, GS.quantize 79 (relations 35, countries 22, provinces 13), politics 68 (class_targets 21, factions 18), economy budgets 52, population 50,
+events 32, victory 26, rebuild_caches 9 (called 5 times per turn). Per turn the cost is spread over ~15 subsystems at 3-10% each: no single dominant hot spot is left
+after workstream U. Save/load (modern_world, 5 MB JSON): save 285 ms, load 300 ms, and **an autosave wrote the state twice (auto slot + `last`) = 984 ms on the main thread every turn**.
+
+### Changes
+* `TurnRun` (scripts/systems/turn_run.gd): the turn is a list of ~22 steps (AI, recruit, movement, battles, supply, naval, per-province economy warm-up, trade, economy,
+  population, politics, market, diplomacy, events, victory, caches, quantize in 3 slices). Per-country phases yield after 12 ms. `TurnManager.end_turn` runs them all
+  (same order, same result: 60-turn state hashes below), `Game.end_turn_sliced` runs about 40 ms of steps per rendered frame and the end-turn overlay shows a percentage.
+  Longest single slice (steady state): 65-105 ms desktop (first turn up to 130 ms because lazy tables are built) instead of one 550-1100 ms block.
+* Autosave: serialised once for both slots (984 -> 267 ms), and `Saves.autosave_async` (used by the end-turn flow): the main thread only deep-copies the pure-data
+  state (35-90 ms), a WorkerThreadPool job stringifies and writes it; any other save/load/list calls `Saves.flush()` first. File content is identical (test in t_perf_guard).
+* Small CPU wins, all behaviour-neutral (identical state hash): AI research skips the tech-availability scan when it cannot afford any tech, `TechSystem.available` cached
+  by (researched count, year, lead) -> research 21 -> 3 ms; AI building search tests country-level requirements once per country (`ConstructionSystem.country_buildable`);
+  `can_build(..., want_params=false)` avoids localised text for refusals the AI never reads; first-contact scan deduplicates neighbours.
+* Tools: `tests/perf.tscn` now reports worst slice and the slowest steps, `tests/perf_fine.tscn` and `tests/perf_save.tscn` are new finer profilers; `t_perf_guard` has per-scenario turn limits and a slice limit; `t_turn_slices` proves sliced == monolithic.
+
+### Honest result
+The micro-optimisations are within measurement noise on total turn time (same-session A/B, 12 turns modern_world extended: base 848/765 ms, now 896/836 ms; the slicing adds a little
+bookkeeping). **The requested "<600 ms for every scenario" is NOT met on modern_world (about 800-900 ms) and the stretch goal (<400 ms) is not met.** What is met: no
+single frame-blocking step longer than about 100 ms desktop (about 0.4-0.5 s on a phone 4-5x slower, an estimate, not a measurement), and the per-turn autosave no longer freezes the UI
+(about 4 s phone-equivalent before, about 0.15-0.4 s after). Further total-time cuts need a deeper change (staggering whole systems every 2nd turn changes balance, or an incremental
+province-calc / trade-graph cache with a proper dirty protocol); not attempted here.
+
+### Equivalence check (60 turns, extended map, seed 1, `tests/golden.tscn`, all countries AI): state hash before == after, so wars, economy and every other field are bit-identical
+medieval_europe 3553890886, modern_world 25854419, third_crusade 488285084, early_modern 95685448 (identical on the pre-Z tree and on this branch). No golden hash had to change; no gameplay behaviour changed.
+Suites run and passing: smoke save save2 scripts loc economy economy2 population ai diplomacy events scenarios_modern naval perf_guard map600 vision objectives tech tech2 turn_slices.
+### Final numbers (this branch, perf.tscn 10 turns, extended; before = pre-Z measured in the same session)
+| scenario | before ms/turn | after ms/turn | worst slice | phone estimate (x4.5) worst slice |
+|---|---:|---:|---:|---:|
+| modern_world | 854 | 785-850 | 104 | about 0.47 s |
+| medieval_europe | 659 | 540-610 | 65-166 | about 0.3-0.5 s |
+| early_modern | 662 | 540-590 | 88-150 | about 0.4-0.7 s |
+| world_conquest | 586 | 480-540 | 70-143 | about 0.3-0.6 s |
+| third_crusade | 741 | 560-650 | 65-143 | about 0.3-0.6 s |
+(the larger "worst slice" values are first-turn lazy-table builds; range = different runs on a noisy machine.)

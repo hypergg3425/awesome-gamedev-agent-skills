@@ -33,44 +33,88 @@ var test_fail := ""
 ## Atomic save: write <slot>.json.tmp, read it back and verify, move the previous file to .bak and only then
 ## move the verified temp file into place. A failure at any stage leaves the previous save untouched.
 func save_slot(slot: String, state: Dictionary) -> Dictionary:
+	flush()
+	var doc := build_doc(export_state(state), meta_of(state))
+	var res := write_doc(slot, doc, test_fail)
+	if res["ok"]:
+		saved.emit(slot)
+	return res
+
+## The save file text: full precision + insertion order (a loaded campaign must continue exactly like the original) plus checksum.
+## Pure function of its arguments, so it may run on a worker thread when given a private copy of the state.
+static func build_doc(exported: Dictionary, meta: Dictionary) -> String:
+	var body := JSON.stringify(exported, "", false, true)
+	return JSON.stringify({"format": "imperium-save", "version": Const.SAVE_VERSION, "meta": meta, "crc": body.hash(), "len": body.length(), "state_json": body})
+
+static func write_doc(slot: String, doc: String, fail_mode: String = "") -> Dictionary:
 	DirAccess.make_dir_recursive_absolute(DIR)
-	# full precision + insertion order: a loaded campaign must continue exactly like the original
-	var body := JSON.stringify(export_state(state), "", false, true)
-	var doc := JSON.stringify({"format": "imperium-save", "version": Const.SAVE_VERSION, "meta": meta_of(state), "crc": body.hash(), "len": body.length(), "state_json": body})
 	var path := slot_path(slot)
 	var tmp := path + ".tmp"
-	var f := FileAccess.open(tmp, FileAccess.WRITE) if test_fail != "write" else null
+	var f := FileAccess.open(tmp, FileAccess.WRITE) if fail_mode != "write" else null
 	if f == null:
 		return {"ok": false, "reason": "SAVE_ERR_WRITE"}
-	f.store_string(doc.substr(0, doc.length() / 2) if test_fail == "truncate" else doc)
+	f.store_string(doc.substr(0, doc.length() / 2) if fail_mode == "truncate" else doc)
 	f.close()
 	if FileAccess.get_file_as_string(tmp) != doc:
 		DirAccess.remove_absolute(tmp)
 		return {"ok": false, "reason": "SAVE_ERR_WRITE"}
 	var da := DirAccess.open(DIR)
-	if da == null or test_fail == "rename":
+	if da == null or fail_mode == "rename":
 		DirAccess.remove_absolute(tmp)
 		return {"ok": false, "reason": "SAVE_ERR_WRITE"}
-	var had_old := FileAccess.file_exists(path)
-	if had_old:
+	if FileAccess.file_exists(path):
 		# the old file is only a verified save (it was verified when written), so it becomes the backup
 		DirAccess.copy_absolute(path, path + ".bak")
 	if da.rename(slot + ".json.tmp", slot + ".json") != OK:
 		DirAccess.remove_absolute(tmp)
 		return {"ok": false, "reason": "SAVE_ERR_WRITE"}
-	saved.emit(slot)
 	return {"ok": true}
 
 func autosave(state: Dictionary) -> void:
+	flush()
 	var idx := int(state.get("turn", 0)) % AUTOSLOTS + 1
-	save_slot("auto_%d" % idx, state)
-	save_slot("last", state)
+	var doc := build_doc(export_state(state), meta_of(state))   # serialised once, written to both slots
+	for slot in ["auto_%d" % idx, "last"]:
+		if write_doc(slot, doc, test_fail)["ok"]:
+			saved.emit(slot)
+
+var _task := -1
+var _task_slots: Array = []
+
+## Autosave without freezing the game: the state is copied on the main thread (a pure-data deep copy), then serialised and written by a
+## worker. The file content is identical to autosave(). Any other save or load first waits for the running job (flush).
+func autosave_async(state: Dictionary) -> void:
+	flush()
+	var idx := int(state.get("turn", 0)) % AUTOSLOTS + 1
+	var snap := export_state(state).duplicate(true)
+	var meta := meta_of(state)
+	_task_slots = ["auto_%d" % idx, "last"]
+	var slots := _task_slots.duplicate()
+	_task = WorkerThreadPool.add_task(func() -> void:
+		var doc := build_doc(snap, meta)
+		for slot in slots:
+			write_doc(slot, doc))
+
+## Waits for a running background autosave (cheap when there is none).
+func flush() -> void:
+	if _task < 0:
+		return
+	WorkerThreadPool.wait_for_task_completion(_task)
+	_task = -1
+	for slot in _task_slots:
+		saved.emit(slot)
+	_task_slots = []
+
+func _notification(what: int) -> void:
+	if what == NOTIFICATION_WM_CLOSE_REQUEST or what == NOTIFICATION_PREDELETE:
+		flush()
 
 ## Cheap safety save used when the app is backgrounded or closed.
 func autosave_quick(state: Dictionary) -> Dictionary:
 	return save_slot("last", state)
 
 func list_saves() -> Array:
+	flush()
 	var out: Array = []
 	var dir := DirAccess.open(DIR)
 	if dir == null:
@@ -87,6 +131,7 @@ func list_saves() -> Array:
 	return out
 
 func read_meta(slot: String) -> Dictionary:
+	flush()
 	var path := slot_path(slot)
 	if not FileAccess.file_exists(path):
 		return {}
@@ -99,9 +144,11 @@ func read_meta(slot: String) -> Dictionary:
 	return {"corrupt": true, "turn": 0, "ts": 0}
 
 func has_save(slot: String) -> bool:
+	flush()
 	return FileAccess.file_exists(slot_path(slot))
 
 func delete_slot(slot: String) -> void:
+	flush()
 	var p := slot_path(slot)
 	if FileAccess.file_exists(p):
 		DirAccess.remove_absolute(p)
@@ -110,6 +157,7 @@ func delete_slot(slot: String) -> void:
 
 ## Load with automatic fallback to the backup. Returns {ok, state, recovered, reason}
 func load_slot(slot: String) -> Dictionary:
+	flush()
 	var res := _load_file(slot_path(slot))
 	if res["ok"]:
 		res["recovered"] = false
