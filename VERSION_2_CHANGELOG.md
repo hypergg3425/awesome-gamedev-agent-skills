@@ -1,5 +1,8 @@
 # Version 2.0 changelog (work completed so far — see VERSION_2_AUDIT.md §4 for what is NOT done)
 
+## Verified real flags (workstream Y2)
+* 77 polities now show their real flag/banner/arms picture from Wikimedia Commons (`assets/flags/`, <= 256 px PNG, 1.6 MB), found through Wikidata P41/P94 and the English Wikipedia infobox, licence-checked (public domain / CC0 / CC BY / CC BY-SA). Manifest `data/flags_sources.json`, attributions `docs/FLAG_CREDITS.md` and the Credits screen. 259 polities were searched and have nothing usable (`verified_absent`, with reasons). Pipeline in `tools/flags/verify/`, tests `t_flags_real`.
+
 ## Fog of war and army tokens (workstream O)
 * New `VisionSystem` and Settings toggle "Fog of war" (default on): distant foreign armies, fleets, battles and sieges are hidden; see docs/FOG_OF_WAR.md.
 * Army / fleet markers redrawn as heraldic banner shields with swords / ship icon, count badge, gold / green / red rims and zoom-dependent dots.

@@ -4,6 +4,8 @@ extends TestCase
 const KINDS := ["historical", "heraldic_approx", "generic"]
 
 func _spec_valid(spec: Dictionary) -> bool:
+	if spec.has("image"):
+		return ResourceLoader.exists(str(spec["image"]))
 	if not (spec.get("ops") is Array) or (spec["ops"] as Array).is_empty():
 		return false
 	for op in _all_ops(spec["ops"]):
@@ -49,7 +51,7 @@ func test_library_specs_and_rendering() -> void:
 		var small := FlagPaint.render(spec, 46, 31)
 		ok(small.get_width() == 46 and small.get_height() == 31, "%s small size" % id)
 		var hoist := small.get_pixel(int(46.0 * (0.5 - 0.5 * minf(1.0, float(spec.get("ar", 1.5)) / 1.5))) + 2, 15)
-		ok(hoist.a > 0.9, "%s hoist opaque" % id)
+		ok(hoist.a > 0.9 or spec.has("image"), "%s hoist opaque" % id)
 		ok(_distinct_colours(FlagPaint.render(spec, 96, 64)) >= 1, "%s renders" % id)
 
 func test_rich_flags_are_not_flat() -> void:

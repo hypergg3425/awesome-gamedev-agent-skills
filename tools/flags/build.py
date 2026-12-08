@@ -8,6 +8,7 @@ import mapping
 import status as st
 import mapping_modern, defs_modern  # noqa
 import defs_emblems, emblems  # noqa
+import real
 
 ROOT = os.path.abspath(os.path.join(os.path.dirname(__file__), "..", ".."))
 CHRISTIAN = {"catholic", "orthodox", "protestant"}
@@ -21,7 +22,10 @@ def hexrgb(h):
 
 
 def status(fid):
-    return st.status_of(fid, FLAGS[fid]["kind"])
+    return FLAGS[fid].get("status") or st.status_of(fid, FLAGS[fid]["kind"])
+
+
+ABSENT = {}   # generated flag id -> manifest polity id (searched, nothing usable: verified_absent)
 
 
 def main():
@@ -36,6 +40,11 @@ def main():
             if fid is None:
                 fid = emblems.make(tag, c["name"]["en"], c["color"], c.get("religion", ""), c.get("culture", ""), tag in mapping.STEPPE)
             assert fid in FLAGS, (sc, tag, fid)
+            ofid, pid = real.override(c["name"]["en"], d["start"]["year"], status(fid))
+            if ofid:
+                fid = ofid
+            elif pid and status(fid) == "generated":
+                ABSENT[fid] = pid
             mapped[tag] = fid
             assignments.append((sc, tag, c["name"]["en"], fid))
         if sc.startswith(("modern", "july")):
@@ -61,7 +70,7 @@ def main():
         json.loads(new)
         if new != txt:
             open(f, "w", encoding="utf-8").write(new)
-    lib = {k: {"kind": v["kind"], "status": status(k), "name": v["name"], "ar": v["ar"], "shape": v["shape"], "ops": v["ops"]} for k, v in sorted(FLAGS.items())}
+    lib = {k: lib_entry(k, v) for k, v in sorted(FLAGS.items())}
     used = {a[3] for a in assignments}
     lib = {k: v for k, v in lib.items() if k in used}
     json.dump({"version": 1, "flags": lib}, open(os.path.join(ROOT, "data/flags.json"), "w"), separators=(",", ":"), ensure_ascii=False)
@@ -75,6 +84,21 @@ def main():
         sc[status(a[3])] = sc.get(status(a[3]), 0) + 1
     print("status per country entry:", sc)
     print(len(lib), "flags;", len(assignments), "country entries;", kinds)
+
+
+def lib_entry(k, v):
+    e = {"kind": v["kind"], "status": status(k), "name": v["name"], "ar": v["ar"], "shape": v["shape"], "ops": v["ops"]}
+    if "image" in v:
+        e["image"] = v["image"]
+        e["source"] = v["source"]
+        if v.get("plain"):
+            e["plain"] = True
+        if v.get("backdrop"):
+            e["backdrop"] = v["backdrop"]
+    if k in ABSENT:
+        e["verified_absent"] = True
+        e["polity"] = ABSENT[k]
+    return e
 
 
 def _strs(ops, out):
@@ -93,7 +117,7 @@ def write_fixture(lib):
     """Checked-in spec for documented flags: aspect, shape and the first (field) op; compared by tests/t_flags_status.gd."""
     fx = {}
     for k, v in sorted(lib.items()):
-        if v["status"] == "documented":
+        if v["status"] == "documented" and "image" not in v:
             first = v["ops"][0]
             fx[k] = {"ar": v["ar"], "shape": v["shape"], "ops": len(v["ops"]), "first": [first[0]] + [a for a in first[1:] if isinstance(a, str)]}
     os.makedirs(os.path.join(ROOT, "tests/fixtures"), exist_ok=True)
@@ -104,6 +128,8 @@ def write_docs(assignments, used):
     users = {}
     for sc, tag, name, fid in assignments:
         users.setdefault(fid, []).append("%s:%s" % (sc[:3], tag))
+    n_img = sum(1 for a in assignments if a[3].startswith("img_"))
+    n_abs = sum(1 for a in assignments if a[3] in ABSENT)
     cnt = {}
     for sc_, tag_, name_, fid_ in assignments:
         cnt[status(fid_)] = cnt.get(status(fid_), 0) + 1
@@ -117,8 +143,14 @@ def write_docs(assignments, used):
          "Country entries per status (all scenarios, %d entries): %s." % (len(assignments), ", ".join("%s %d" % (k, cnt.get(k, 0)) for k in st.STATUSES)), "",
          "### Seljuks (the audit trigger)", "",
          "No Seljuk flag of either the Great Seljuk Sultanate or the Sultanate of Rum is attested: Wikipedia's articles carry no flag, the only chronicle 'banner' is the sultan's banner lost at Basiani (1203, colour unrecorded), and Flags of the World lists the Great Seljuk flag as 'alleged'. What IS attested are motifs: the double-headed eagle (Konya walls, Kubadabad tiles, copper coins of Mas'ud II), the sun-lion (dirhams of Kaykhusraw II) and the horseman-archer / bow-and-arrow (coins; Oghuz tribal tamga). The earlier red field with a golden sun was not a Seljuk design and was replaced: Rum = black double-headed eagle on gold (`seljuk_rum`), Great Seljuk = white double-headed eagle with black bow and arrow on blue (`seljuk_eagle`, after FOTW's alleged flag). Both are `conventional`, confidence low.", "",
+         "Re-checked on 2026-12-08 (WS-Y2): Wikidata Seljuk Empire Q3708094 and Sultanate of Rum Q975405 carry no flag (P41) or arms (P94), and neither English Wikipedia infobox shows a flag. Commons holds only unsourced modern reconstructions (Flag of the Seljuks.svg, Flag of Sultanate of Rum.svg, Flag of Rum.jpg ...); they cite no contemporary source and were not bundled. The labelling above therefore stands (`data/flags_sources.json`, polities `seljuk_empire` and `sultanate_of_rum`).", "",
          "Sources: https://en.wikipedia.org/wiki/Sultanate_of_Rum, https://en.wikipedia.org/wiki/Seljuk_Empire, https://www.fotw.info/FLagS/tr_imp1.html, https://dergipark.org.tr/en/pub/usad/article/299565 (all accessed 2026-12-07). Licence: designs only; all pictures are original procedural drawings (PD-compatible geometry/heraldry; CC0 for our code).", "",
-         "Source links in the table are either curated (Wikipedia/FOTW article) or a Wikimedia Commons search for 'Flag of <name>' to locate the public-domain reference; 'none' for generated placeholders.", "",
+         "Source links in the table are curated (Wikipedia/FOTW article), the exact Wikimedia Commons file page for verified real images (`img_*`), or - for procedurally drawn flags nobody has re-checked yet - a Wikimedia Commons search link (marked `search`, NOT verified); 'none' for generated placeholders.", "",
+         "## Verified real flags (WS-Y2)", "",
+         "Every polity that was `generated` or `conventional` was looked up on Wikidata (P41 flag, P94 coat of arms), the English Wikipedia infobox (image_flag, flag_s*, image_coat ...) and Wikimedia Commons (licence metadata via the Commons API). Findings are in `data/flags_sources.json` (polity -> file, Commons page, Wikidata QID, licence, author, retrieval date, status), attributions in `docs/FLAG_CREDITS.md` (also shown in the in-game Credits screen). Only public domain / CC0 / CC BY / CC BY-SA files are bundled, downsized to PNG <= 256 px (`assets/flags/`).",
+         "* `img_<polity>` flags show the real Commons picture (aspect preserved, no distortion). Status `documented` = flag really used in the period; `conventional` = Wikipedia/Commons depiction or reconstruction (e.g. after the Catalan Atlas); `heraldic` = arms / dynastic emblem. A picture is only used for scenarios inside its `years` range (anachronism rule).",
+         "* A polity with no usable file keeps a generated emblem and is recorded as `status: generated, verified_absent: true` with the searched URLs and the reason (most medieval states had no flag; collectives of peoples never did). `FlagLib.verified_absent()` exposes it.",
+         "* %d country entries now show a verified real picture; %d generated entries are verified absent (searched, nothing usable) out of %d polities in the manifest." % (n_img, n_abs, len(real.POL)), "",
          "Review tooling: `godot --headless --path . res://tools/flag_sheet.tscn -- /tmp/claude-0/flagsheets` renders labelled contact sheets per scenario (PNG + index txt, status bar colour); `tests/t_flags_status.gd` checks statuses, the documented-flag spec fixture (`tests/fixtures/flag_documented_spec.json`, generated by build.py), flat/duplicate flags and the Seljuk designs.", "",
          "Every country in all 10 scenarios references a flag in `data/flags.json` (`\"flag\": {\"ref\": id}`) and carries `flag_kind`:",
          "* `historical`: the real flag/banner/arms-banner of the polity at the scenario date (or the nearest well-attested one), drawn originally.",
@@ -140,11 +172,21 @@ def write_docs(assignments, used):
         u = users[k]
         us = ", ".join(u[:8]) + (" +%d more" % (len(u) - 8) if len(u) > 8 else "")
         stt = status(k)
-        src, lic = st.source_of(k, v["name"], stt)
+        if k.startswith("img_"):
+            src, lic = v["source"], real.POL[k[4:]]["licence"]
+        else:
+            src, lic = st.source_of(k, v["name"], stt)
         L.append("| %s | %s | %s | %s | %s | %s | %s | %s | %s |" % (k, stt, v["kind"], v["name"], v["note"].replace("|", "/"), v["conf"], src, lic, us))
     n = sum(len(users[k]) for k in gen)
+    absent_rows = ["", "## Verified absent (searched, nothing usable)", "",
+                   "Polities with `verified_absent` in `data/flags_sources.json`: no flag, banner or arms picture with an acceptable licence exists on Wikidata (P41/P94), the English Wikipedia infobox or Commons that depicts them in the scenario periods; they keep a generated emblem (or, when marked retained, their conventional procedural drawing).", "",
+                   "| polity | Wikidata | reason | retained |", "|---|---|---|---|"]
+    for pid, e in sorted(real.POL.items()):
+        if e.get("verified_absent"):
+            absent_rows.append("| %s | %s | %s | %s |" % (e["title"], e.get("wikidata", "-"), e["reason"].replace("|", "/")[:160], "conventional drawing" if e.get("retained_procedural") else "generated emblem"))
     L += ["", "## Generic / steppe banners", "", "%d country entries use %d generated emblem banners: `em_*` = conventional emblem tied to the polity (kind heraldic_approx, see `THEMED` in tools/flags/emblems.py for the reason per tag), `gn_*` = pool-chosen emblem (kind generic). Confidence: none claimed." % (n, len(gen)), "",
           "## Per-country assignment", "", "| scenario | tag | name | flag id |", "|---|---|---|---|"]
+    L[len(L) - 4:len(L) - 4] = absent_rows
     for sc, tag, name, fid in assignments:
         L.append("| %s | %s | %s | %s |" % (sc, tag, name, fid))
     open(os.path.join(ROOT, "docs/FLAGS.md"), "w").write("\n".join(L) + "\n")

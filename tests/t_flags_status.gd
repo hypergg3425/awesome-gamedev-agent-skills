@@ -6,7 +6,7 @@ const STATUSES := ["documented", "heraldic", "conventional", "generated"]
 const FIXTURE := "res://tests/fixtures/flag_documented_spec.json"
 ## Related polities that intentionally fly the same banner in a scenario: "<scenario>/<ref>".
 ## Documented flags that really are the same design at small size (Genoa = St George cross, Union Flag variants, tricolours whose arms are omitted).
-const TWINS := ["gen_cross", "par", "slv", "uk_union_1801", "yem", "zaf_1914"]
+const TWINS := ["img_emirate_of_nejd", "gen_cross", "par", "slv", "uk_union_1801", "yem", "zaf_1914"]
 const SHARED := ["age_of_revolutions/fr_modern", "age_of_revolutions/ott_crescent", "age_of_revolutions/barbary_crescent", "age_of_revolutions/qajar_early",
 	"austerlitz/ott_crescent", "austerlitz/barbary_crescent", "early_modern/esp_burgundy", "early_modern/ott_crescent", "fall_of_constantinople/ara_pales",
 	"fall_of_constantinople/timurid_rings", "hundred_years_war/fr_ancient", "industrial_era/col_tricolor", "july_crisis_1914/mex_1914", "modern_world/fr_tricolor",
@@ -45,7 +45,7 @@ func test_documented_flags_match_checked_in_spec() -> void:
 	var lib := FlagLib.library()
 	var documented := 0
 	for id in lib:
-		if str(lib[id].get("status", "")) != "documented":
+		if str(lib[id].get("status", "")) != "documented" or lib[id].has("image"):
 			continue
 		documented += 1
 		ok(fx.has(id), "%s documented flag is in the spec fixture" % id)
@@ -72,7 +72,7 @@ func test_render_smoke_and_distinct_documented() -> void:
 		for y in range(0, 32, 2):
 			for x in range(0, 48, 2):
 				colours[img.get_pixel(x, y).to_html(false)] = true
-		ok(colours.size() >= 3, "%s is not a flat rectangle (%d colours)" % [id, colours.size()])
+		ok(colours.size() >= 3 or bool(lib[id].get("plain", false)), "%s is not a flat rectangle (%d colours)" % [id, colours.size()])
 		if str(lib[id].get("status", "")) == "documented":
 			var s := _sig(img)
 			ok(not seen.has(s) or id in TWINS, "documented %s renders differently from %s" % [id, seen.get(s, "")])

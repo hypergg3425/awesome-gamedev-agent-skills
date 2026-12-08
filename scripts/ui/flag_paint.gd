@@ -50,8 +50,48 @@ static func shape_poly(shape: String) -> PackedVector2Array:
 			return PackedVector2Array([Vector2(0, 0), Vector2(1, 0), Vector2(1, 0.33), Vector2(0.7, 0.33), Vector2(0.7, 0.66), Vector2(1, 0.66), Vector2(1, 1), Vector2(0, 1)])
 	return PackedVector2Array([Vector2(0, 0), Vector2(1, 0), Vector2(1, 1), Vector2(0, 1)])
 
+static var _src: Dictionary = {}
+
+## Verified real image (Wikimedia Commons PNG under assets/flags/, see data/flags_sources.json): aspect-preserving fit,
+## Lanczos/cubic resample, thin outline like the painted flags. Falls back to a grey frame if the file cannot be loaded.
+static func render_image_flag(spec: Dictionary, w: int, h: int) -> Image:
+	var path := str(spec.get("image", ""))
+	if not _src.has(path):
+		var tex: Texture2D = load(path) as Texture2D if ResourceLoader.exists(path) else null
+		_src[path] = tex.get_image() if tex != null else null
+	var out := Image.create_empty(w, h, false, Image.FORMAT_RGBA8)
+	var src: Image = _src[path]
+	if src == null:
+		out.fill(Color(0.5, 0.5, 0.5))
+		return out
+	var ar := float(src.get_width()) / float(src.get_height())
+	var fw := w
+	var fh := roundi(float(w) / ar)
+	if fh > h:
+		fh = h
+		fw = roundi(float(h) * ar)
+	fw = maxi(fw, 2)
+	fh = maxi(fh, 2)
+	var img := src.duplicate() as Image
+	if img.is_compressed():
+		img.decompress()
+	img.convert(Image.FORMAT_RGBA8)
+	img.resize(fw, fh, Image.INTERPOLATE_LANCZOS if fw < src.get_width() else Image.INTERPOLATE_CUBIC)
+	var o := Vector2i((w - fw) / 2, (h - fh) / 2)
+	if spec.has("backdrop"):   # coats of arms come on transparent ground: seat them on a parchment banner
+		out.fill_rect(Rect2i(o.x, o.y, fw, fh), Color.html(str(spec["backdrop"])))
+	out.blend_rect(img, Rect2i(0, 0, fw, fh), o)
+	var edge := Color(0.08, 0.06, 0.05, 0.9)
+	out.fill_rect(Rect2i(o.x, o.y, fw, 1), edge)
+	out.fill_rect(Rect2i(o.x, o.y + fh - 1, fw, 1), edge)
+	out.fill_rect(Rect2i(o.x, o.y, 1, fh), edge)
+	out.fill_rect(Rect2i(o.x + fw - 1, o.y, 1, fh), edge)
+	return out
+
 ## Render into a w x h image (flag letter-boxed to its aspect ratio, centred).
 static func render(spec: Dictionary, w: int, h: int) -> Image:
+	if spec.has("image"):
+		return render_image_flag(spec, w, h)
 	var ss := ss_for(w)
 	var cw := w * ss
 	var ch := h * ss

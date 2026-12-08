@@ -72,5 +72,5 @@ def source_of(fid: str, name: str, status: str):
     if status == "generated":
         return ("none (generated placeholder)", "own work, CC0")
     if status == "documented":
-        return (COMMONS + q, "PD (simple geometry / pre-1900 design), drawn procedurally")
-    return (COMMONS + q, "PD (pre-1900 heraldry), drawn procedurally")
+        return ("search: " + COMMONS + q, "PD (simple geometry / pre-1900 design), drawn procedurally")
+    return ("search: " + COMMONS + q, "PD (pre-1900 heraldry), drawn procedurally")

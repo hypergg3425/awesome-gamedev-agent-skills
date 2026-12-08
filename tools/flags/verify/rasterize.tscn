@@ -1,0 +1,6 @@
+[gd_scene load_steps=2 format=3]
+
+[ext_resource type="Script" path="res://tools/flags/verify/rasterize.gd" id="1"]
+
+[node name="Rasterize" type="Node"]
+script = ExtResource("1")
