@@ -237,6 +237,7 @@ static func _build_one(s: Dictionary, cid: String, ai: Dictionary, P: Dictionary
 	var best := {}
 	var best_score := 0.0
 	var considered := 0
+	var buildable := ConstructionSystem.country_buildable(s, cid)
 	for pid in owned:
 		var p: Dictionary = s["provinces"][pid]
 		if p["controller"] != cid or (p["queue"] as Array).size() >= ConstructionSystem.max_queue(s, cid):
@@ -245,12 +246,14 @@ static func _build_one(s: Dictionary, cid: String, ai: Dictionary, P: Dictionary
 		if considered > int(7.0 * float(P["construct"])):
 			break
 		var slots_full := Mods.used_slots(p) >= Mods.building_slots(p)
-		for bid in Defs.buildings:
+		for bid in buildable:
 			# can_build would reject these two anyway (no free slot for a new building / already at the top level): skip the full check
 			var have := ConstructionSystem.level_of(p, bid)
 			if (have == 0 and slots_full) or have >= int(Defs.buildings[bid]["max_level"]):
 				continue
-			var chk := ConstructionSystem.can_build(s, cid, pid, bid)
+			if ConstructionSystem.province_refuses(p, pid, bid):
+				continue
+			var chk := ConstructionSystem.can_build(s, cid, pid, bid, false)
 			if not chk["ok"]:
 				continue
 			var cost := float(chk["cost"].get("gold", 30.0))
@@ -312,6 +315,17 @@ static func _building_score(s: Dictionary, cid: String, pid: String, bid: String
 		_: sc = AiModernBuildings.score(s, cid, pid, bid, W, at_war, frontier)
 	return sc
 
+static var _min_tech_gold_v := -1.0
+static var _min_tech_gold_n := -1
+
+static func _min_tech_gold() -> float:
+	if _min_tech_gold_n != Defs.techs.size() or _min_tech_gold_v < 0.0:
+		_min_tech_gold_n = Defs.techs.size()
+		_min_tech_gold_v = 1e9
+		for tid in Defs.techs:
+			_min_tech_gold_v = minf(_min_tech_gold_v, float(Defs.techs[tid]["cost_gold"]))
+	return _min_tech_gold_v
+
 static func _research(s: Dictionary, cid: String, ai: Dictionary, W: Dictionary, rng: GameRng) -> void:
 	var c: Dictionary = s["countries"][cid]
 	var pers: String = ai["personality"]
@@ -320,8 +334,10 @@ static func _research(s: Dictionary, cid: String, ai: Dictionary, W: Dictionary,
 		"isolationist": ["economic", "society"], "naval_trade": ["economic", "administration"], "coalition_builder": ["administration", "society"]}.get(pers, ["economic", "military"])
 	var avail: Array = []
 	var avail_ready := false
+	# nothing can be started without the cheapest tech fee plus the reserve: skip the (costly) availability scan then
+	var gold_ok := float(c["gold"]) >= _min_tech_gold() + 30.0
 	for b in Const.BRANCHES:
-		if str(c["research"]["current"].get(b, "")) != "":
+		if not gold_ok or str(c["research"]["current"].get(b, "")) != "":
 			continue
 		if not avail_ready:
 			avail = TechSystem.available(s, cid)

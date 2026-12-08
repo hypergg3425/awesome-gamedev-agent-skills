@@ -41,6 +41,18 @@ static func power(uid: String) -> float:
 
 ## best available unit in a class by power per gold
 static func best_of(s: Dictionary, cid: String, cls: String) -> String:
+	# answers depend on the date, the country's tech levels, special units and culture only: cached per country under that signature
+	var c: Dictionary = s["countries"][cid]
+	var sig: Array = [int(s["turn"]), (c["tech_level"] as Dictionary).hash(), (c.get("special_units", []) as Array).hash(), str(c.get("culture", ""))]
+	var cache: Dictionary = s["_c"].get("best_of", {})
+	var hit: Variant = cache.get(cid)
+	if hit == null or hit["sig"] != sig:
+		hit = {"sig": sig, "by_cls": {}}
+		cache[cid] = hit
+		s["_c"]["best_of"] = cache
+	var by_cls: Dictionary = hit["by_cls"]
+	if by_cls.has(cls):
+		return by_cls[cls]
 	var best := ""
 	var bp := -1.0
 	for uid in Defs.units:
@@ -52,6 +64,7 @@ static func best_of(s: Dictionary, cid: String, cls: String) -> String:
 		if pw > bp:
 			bp = pw
 			best = uid
+	by_cls[cls] = best
 	return best
 
 static func army_size(a: Dictionary) -> float:

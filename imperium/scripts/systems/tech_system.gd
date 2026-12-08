@@ -184,6 +184,12 @@ static func available(s: Dictionary, cid: String) -> Array:
 	var researched: Dictionary = c["researched"]
 	var lead := research_lead(s, cid)   # also refreshes the cached year
 	var year := int(s["_c"]["year"])
+	# researched techs only ever grow, so (count, year, lead) identifies the answer; the cache lives in `_c` and dies with the state
+	var cache: Dictionary = s["_c"].get("tech_avail", {})
+	var sig: Array = [researched.size(), year, lead]
+	var hit: Variant = cache.get(cid)
+	if hit != null and hit["sig"] == sig:
+		return (hit["out"] as Array).duplicate()
 	for tid in Defs.techs:
 		if researched.has(tid):
 			continue
@@ -196,6 +202,8 @@ static func available(s: Dictionary, cid: String) -> Array:
 		if ok and float(int(t.get("era_year", 0)) - year) <= lead:
 			out.append(tid)
 	out.sort()
+	cache[cid] = {"sig": sig, "out": out.duplicate()}
+	s["_c"]["tech_avail"] = cache
 	return out
 
 ## Convert gold into research points (a deliberate, diminishing-returns sink for surplus treasure).

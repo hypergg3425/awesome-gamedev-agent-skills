@@ -117,12 +117,12 @@ static func eligible(s: Dictionary, cid: String, e: Dictionary) -> bool:
 		return false
 	if int(s["turn"]) < int(tr.get("min_turn", 0)):
 		return false
-	var d := GS.date_of(s)
-	var now := _date_num(d)
-	if tr.has("date_from") and now + 2 < _date_num(tr["date_from"]):
-		return false
-	if tr.has("date_to") and now > _date_num(tr["date_to"]):
-		return false
+	if tr.has("date_from") or tr.has("date_to"):
+		var now := _date_num(GS.date_of(s))
+		if tr.has("date_from") and now + 2 < _date_num(tr["date_from"]):
+			return false
+		if tr.has("date_to") and now > _date_num(tr["date_to"]):
+			return false
 	var key: String = str(e["id"]) + "|" + cid
 	var fired: Dictionary = s["events"]["fired"]
 	if fired.has(key):
@@ -159,7 +159,15 @@ static func process_turn(s: Dictionary) -> void:
 			continue
 		if tr.has("date_to") and now > _date_num(tr["date_to"]):
 			continue
+		if int(s["turn"]) < int(tr.get("min_turn", 0)):
+			continue   # eligible() would refuse it for every country
 		evs.append(e)
+	# per-event facts read in the country loop (an event limited to named countries is skipped without calling eligible)
+	var ev_hist: Array = []
+	var ev_only: Array = []
+	for e in evs:
+		ev_hist.append(bool(e.get("historical", false)))
+		ev_only.append(e.get("trigger", {}).get("countries"))
 	# queued follow-up events first
 	var q: Array = s["events"]["queue"]
 	s["events"]["queue"] = []
@@ -172,9 +180,13 @@ static func process_turn(s: Dictionary) -> void:
 			continue
 		var fired_this := false
 		var random_turn := (int(s["turn"]) + hash(cid)) % 3 == 0
-		for e in evs:
-			var hist := bool(e.get("historical", false))
+		for ei in evs.size():
+			var e: Dictionary = evs[ei]
+			var hist: bool = ev_hist[ei]
 			if (fired_this or not random_turn) and not hist:
+				continue
+			var only: Variant = ev_only[ei]
+			if only != null and cid not in only:
 				continue
 			if not eligible(s, cid, e):
 				continue

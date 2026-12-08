@@ -21,6 +21,23 @@ static func cost_of(s: Dictionary, cid: String, bid: String, level: int) -> Dict
 		out[k] = snappedf(float(b["cost"][k]) * mult, 0.1)
 	return out
 
+## cost_of memoised per country while its cost modifiers are unchanged; the result is shared, so only callers that never modify it
+## (the AI's can_build(..., false)) use it.
+static func _cost_cached(s: Dictionary, cid: String, bid: String, level: int) -> Dictionary:
+	var m := Mods.country(s, cid)
+	var sig: Array = [float(m.get("build_cost", 0.0)), float(m.get("cost_inflation", 0.0))]
+	var cache: Dictionary = s["_c"].get("bcost", {})
+	var hit: Variant = cache.get(cid)
+	if hit == null or hit["sig"] != sig:
+		hit = {"sig": sig, "c": {}}
+		cache[cid] = hit
+		s["_c"]["bcost"] = cache
+	var key := bid + str(level)
+	var by: Dictionary = hit["c"]
+	if not by.has(key):
+		by[key] = cost_of(s, cid, bid, level)
+	return by[key]
+
 static func time_of(s: Dictionary, cid: String, bid: String, level: int) -> int:
 	var b: Dictionary = Defs.buildings[bid]
 	var m := Mods.country(s, cid)
@@ -30,8 +47,51 @@ static func time_of(s: Dictionary, cid: String, bid: String, level: int) -> int:
 static func max_queue(s: Dictionary, cid: String) -> int:
 	return 1 + (1 if TechSystem.level(s["countries"][cid], "engineering") >= 2 else 0)
 
+## Building ids (in `Defs.buildings` order) that pass the country-level requirements of can_build (tech, era, government); the
+## per-province checks still run in can_build. Cached per turn in `_c` (techs and government only change through events that
+## invalidate the modifier caches, which rebuild `_c`).
+static func country_buildable(s: Dictionary, cid: String) -> Array:
+	var cache: Dictionary = s["_c"].get("buildable", {})
+	var hit: Variant = cache.get(cid)
+	var c: Dictionary = s["countries"][cid]
+	var sig: Array = [int(s["turn"]), (c["researched"] as Dictionary).size(), c["gov"]]
+	if hit != null and hit["sig"] == sig:
+		return hit["ids"]
+	var year := int(GS.date_of(s)["year"])
+	var out: Array = []
+	for bid in Defs.buildings:
+		var b: Dictionary = Defs.buildings[bid]
+		var req: Dictionary = b["requires"]
+		if req.has("tech") and TechSystem.level(c, req["tech"][0]) < int(req["tech"][1]):
+			continue
+		if req.has("year") and year < int(req["year"]):
+			continue
+		if c["gov"] == "tribal_confederation" and (bid in ["university", "trading_center", "admin_center", "railway", "canal", "bridge", "cultural_institution", "arsenal", "military_academy"] or bool(b.get("modern", false))):
+			continue
+		out.append(bid)
+	cache[cid] = {"sig": sig, "ids": out}
+	s["_c"]["buildable"] = cache
+	return out
+
+## True when a province-level rule of can_build already refuses the building (queued, siege, terrain, coast, prerequisite, development); lets
+## callers that scan many buildings skip the full check. Never refuses something can_build would accept.
+static func province_refuses(p: Dictionary, pid: String, bid: String) -> bool:
+	if p.get("siege") != null or queued_level(p, bid) > 0:
+		return true
+	var req: Dictionary = Defs.buildings[bid]["requires"]
+	if req.is_empty():
+		return false
+	if req.has("terrain") and Defs.provinces[pid]["terrain"] not in req["terrain"]:
+		return true
+	if req.get("coastal", false) and not Defs.provinces[pid]["coastal"]:
+		return true
+	if req.has("building") and level_of(p, req["building"][0]) < int(req["building"][1]):
+		return true
+	return req.has("min_dev") and float(p["dev"]) < float(req["min_dev"])
+
 ## Returns {ok, reason, params, cost, level, time, shortage}
-static func can_build(s: Dictionary, cid: String, pid: String, bid: String) -> Dictionary:
+## `want_params` false skips building the (localised) parameter text of a refusal; the AI only reads `ok`.
+static func can_build(s: Dictionary, cid: String, pid: String, bid: String, want_params: bool = true) -> Dictionary:
 	var c: Dictionary = s["countries"][cid]
 	var p: Dictionary = s["provinces"].get(pid, {})
 	var b: Dictionary = Defs.buildings.get(bid, {})
@@ -52,6 +112,8 @@ static func can_build(s: Dictionary, cid: String, pid: String, bid: String) -> D
 		return {"ok": false, "reason": "BUILD_ERR_QUEUE_FULL"}
 	var req: Dictionary = b["requires"]
 	if req.has("tech") and TechSystem.level(c, req["tech"][0]) < int(req["tech"][1]):
+		if not want_params:
+			return {"ok": false, "reason": "BUILD_ERR_TECH"}
 		return {"ok": false, "reason": "BUILD_ERR_TECH", "params": {"tech": "%s %d" % [Loc.tx(Defs.tech_lines[req["tech"][0]]["name"]), int(req["tech"][1])]}}
 	if req.has("year") and int(GS.date_of(s)["year"]) < int(req["year"]):
 		return {"ok": false, "reason": "BUILD_ERR_ERA", "params": {"year": int(req["year"])}}
@@ -60,6 +122,8 @@ static func can_build(s: Dictionary, cid: String, pid: String, bid: String) -> D
 	if req.get("coastal", false) and not Defs.provinces[pid]["coastal"]:
 		return {"ok": false, "reason": "BUILD_ERR_COASTAL"}
 	if req.has("building") and level_of(p, req["building"][0]) < int(req["building"][1]):
+		if not want_params:
+			return {"ok": false, "reason": "BUILD_ERR_BUILDING"}
 		return {"ok": false, "reason": "BUILD_ERR_BUILDING", "params": {"b": Defs.building_name(req["building"][0])}}
 	if req.has("min_dev") and float(p["dev"]) < float(req["min_dev"]):
 		return {"ok": false, "reason": "BUILD_ERR_DEV", "params": {"dev": req["min_dev"]}}
@@ -67,7 +131,7 @@ static func can_build(s: Dictionary, cid: String, pid: String, bid: String) -> D
 		return {"ok": false, "reason": "BUILD_ERR_SLOTS"}
 	if c["gov"] == "tribal_confederation" and (bid in ["university", "trading_center", "admin_center", "railway", "canal", "bridge", "cultural_institution", "arsenal", "military_academy"] or bool(b.get("modern", false))):
 		return {"ok": false, "reason": "BUILD_ERR_GOV"}
-	var cost := cost_of(s, cid, bid, lvl)
+	var cost := cost_of(s, cid, bid, lvl) if want_params else _cost_cached(s, cid, bid, lvl)
 	var shortage := {}
 	if float(c["gold"]) < float(cost.get("gold", 0.0)):
 		return {"ok": false, "reason": "ERR_NO_GOLD", "params": {"need": int(cost["gold"])}, "cost": cost, "level": lvl, "time": time_of(s, cid, bid, lvl)}
@@ -77,7 +141,7 @@ static func can_build(s: Dictionary, cid: String, pid: String, bid: String) -> D
 		var have := float(c["stock"].get(k, 0.0))
 		if have < float(cost[k]):
 			shortage[k] = float(cost[k]) - have
-	return {"ok": true, "reason": "", "cost": cost, "level": lvl, "time": time_of(s, cid, bid, lvl), "shortage": shortage}
+	return {"ok": true, "reason": "", "cost": cost, "level": lvl, "time": time_of(s, cid, bid, lvl) if want_params else 0, "shortage": shortage}
 
 static func buy_cost(s: Dictionary, shortage: Dictionary) -> float:
 	var g := 0.0

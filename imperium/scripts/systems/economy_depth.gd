@@ -8,6 +8,7 @@ extends RefCounted
 
 const PHASES := ["normal", "boom", "slump", "crisis"]
 const MAX_LOG := 16
+const IND_WEIGHT := {"workshop": 1.0, "factory": 2.5, "mine": 0.6, "sawmill": 0.4, "railway": 0.8, "bank": 0.3, "stock_exchange": 0.5, "shipyard": 0.4}
 const SPEC_BUILDINGS := {"granary": ["farm", "granary", "canal"], "timber": ["sawmill"], "ore": ["mine"], "luxury": ["market", "port"], "entrepot": ["market", "port", "trading_center"], "manufacturing": ["workshop", "factory"]}
 
 static func new_state() -> Dictionary:
@@ -29,7 +30,7 @@ static func province_stats(p: Dictionary, pd: Dictionary, pm: Dictionary, m: Dic
 		var lv := float(p["buildings"][bid])
 		var b: Dictionary = Defs.buildings.get(bid, {})
 		jobs += float(b.get("jobs", 1.0)) * lv * (1.0 + 0.15 * dev)
-		ind += lv * float({"workshop": 1.0, "factory": 2.5, "mine": 0.6, "sawmill": 0.4, "railway": 0.8, "bank": 0.3, "stock_exchange": 0.5, "shipyard": 0.4}.get(bid, 0.0))
+		ind += lv * float(IND_WEIGHT.get(bid, 0.0))
 	jobs *= 1.0 + float(m.get("employment", 0.0))
 	var emp := clampf(jobs / maxf(labor, 0.1), 0.3, 1.0)
 	ind *= 0.5 + float(p.get("literacy", 0.05)) * 2.0
@@ -37,20 +38,33 @@ static func province_stats(p: Dictionary, pd: Dictionary, pm: Dictionary, m: Dic
 
 ## The province's regional specialisation: the resource stream it is naturally best at.
 static func specialisation(p: Dictionary, pd: Dictionary, r: Dictionary) -> Dictionary:
-	var scores := {
-		"granary": float(pd["fert"]) * 1.2,
-		"timber": float(pd["wood"]) * 1.3,
-		"ore": (float(pd["iron"]) + float(pd["stone"]) + float(pd["coal"])) * 0.55,
-		"luxury": float(pd["lux"]) * 2.0,
-		"entrepot": float(p.get("urban", 0.05)) * 3.0 + (0.5 if bool(pd.get("coastal", false)) else 0.0) * 0.5,
-		"manufacturing": float(p["classes"].get("artisans", 0.03)) * 4.0,
-	}
+	# candidates in the order granary, timber, ore, luxury, entrepot, manufacturing; the first strictly highest score above 0.45 wins
 	var best := ""
 	var bv := 0.45
-	for k in scores:
-		if float(scores[k]) > bv:
-			bv = float(scores[k])
-			best = k
+	var v := float(pd["fert"]) * 1.2
+	if v > bv:
+		bv = v
+		best = "granary"
+	v = float(pd["wood"]) * 1.3
+	if v > bv:
+		bv = v
+		best = "timber"
+	v = (float(pd["iron"]) + float(pd["stone"]) + float(pd["coal"])) * 0.55
+	if v > bv:
+		bv = v
+		best = "ore"
+	v = float(pd["lux"]) * 2.0
+	if v > bv:
+		bv = v
+		best = "luxury"
+	v = float(p.get("urban", 0.05)) * 3.0 + (0.5 if bool(pd.get("coastal", false)) else 0.0) * 0.5
+	if v > bv:
+		bv = v
+		best = "entrepot"
+	v = float(p["classes"].get("artisans", 0.03)) * 4.0
+	if v > bv:
+		bv = v
+		best = "manufacturing"
 	if best == "":
 		return {"id": "", "bonus": 0.0}
 	var match_lv := 0.0

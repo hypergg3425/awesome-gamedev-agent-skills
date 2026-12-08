@@ -60,6 +60,39 @@ static func status_of(flag: Dictionary) -> String:
 			return str((e as Dictionary).get("status", "generated"))
 	return "generated"
 
+## True when the polity was searched on Wikidata/Wikipedia/Commons and no usable real flag exists (a generated emblem is shown).
+static func verified_absent(flag: Dictionary) -> bool:
+	if flag.has("ref"):
+		var e: Variant = library().get(str(flag["ref"]), null)
+		if e is Dictionary:
+			return bool((e as Dictionary).get("verified_absent", false))
+	return false
+
+## Verified real picture (res:// PNG from Wikimedia Commons) or "" for painted flags.
+static func image_of(flag: Dictionary) -> String:
+	if flag.has("ref"):
+		var e: Variant = library().get(str(flag["ref"]), null)
+		if e is Dictionary:
+			return str((e as Dictionary).get("image", ""))
+	return ""
+
+## Attribution lines (polity, Commons file, author, licence) for the files whose licence requires credit (CC BY / CC BY-SA).
+static func credit_lines() -> PackedStringArray:
+	var out := PackedStringArray()
+	var f := FileAccess.open("res://data/flags_sources.json", FileAccess.READ)
+	if f == null:
+		return out
+	var man: Variant = JSON.parse_string(f.get_as_text())
+	if not (man is Dictionary):
+		return out
+	var pol: Dictionary = (man as Dictionary).get("polities", {})
+	for pid in pol:
+		var e: Dictionary = pol[pid]
+		if e.has("image") and str(e.get("licence", "")).begins_with("CC BY"):
+			out.append("%s: %s by %s (%s)" % [e["title"], e["commons_file"], e["author"], e["licence"]])
+	out.sort()
+	return out
+
 const TEMPLATES: Array = ["plain", "pale", "fess", "cross", "saltire", "bend", "chevron", "bordure"]
 const EDITOR_CHARGES: Array = ["none", "star5", "crescent", "lion", "eagle", "fleur", "castle", "crown", "sun16", "ship", "cross", "dragon", "keys", "rose"]
 

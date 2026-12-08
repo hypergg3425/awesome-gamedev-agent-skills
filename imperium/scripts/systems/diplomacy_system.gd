@@ -1054,6 +1054,7 @@ static func process_turn(s: Dictionary) -> void:
 			continue
 		_drift_opinion(s, r, a, b)
 		_drift_opinion(s, r, b, a)
+		GS.rel_touch_key(s, k)
 		var warring := GS.at_war(s, a, b)
 		r["trust"] = clampf(float(r["trust"]) + float(DRIFT_PERIOD) * 0.5 * (0.5 if r["alliance"] else (-0.2 if warring else 0.0)), 0.0, 100.0)
 		# allies at war with each other break up
@@ -1062,10 +1063,12 @@ static func process_turn(s: Dictionary) -> void:
 	# first contact: make sure bordering countries have relation records
 	if int(s["turn"]) % 4 == 0:
 		for a in alive:
+			var met := {}   # each neighbour once, in first-seen order (record creation order is part of the saved state)
 			for pid in GS.owned(s, a):
 				for nb in Defs.neighbors(pid):
 					var o: String = s["provinces"][nb]["owner"]
-					if o != a and o != "" and o != "REB" and o > a:
+					if o != a and o != "" and o != "REB" and o > a and not met.has(o):
+						met[o] = true
 						GS.rel(s, a, o)
 	# infamy decays
 	for cid in alive:
