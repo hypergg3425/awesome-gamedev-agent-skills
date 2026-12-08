@@ -120,16 +120,43 @@ func _military_rest() -> bool:
 	_lap("military")
 	return true
 
-## Warms the per-province economy cache (the same values the lazy lookups would compute) in slices.
+## Warms the per-province economy cache. `_province_calc` is a pure read of the state, so after the lazily filled caches it reads (country and
+## province modifiers) are warmed here on the main thread, the provinces are computed by worker threads in fixed chunks and stored by the
+## main thread: the values are exactly those the lazy lookups would produce.
+const _CALC_CHUNKS := 8
+var _calc_out: Array = []
+var _calc_todo: Array = []
+
+func _calc_range(chunk: int) -> void:
+	var out: Array = _calc_out[chunk]
+	var n := _calc_todo.size()
+	for i in range(chunk * n / _CALC_CHUNKS, (chunk + 1) * n / _CALC_CHUNKS):
+		out.append(EconomySystem._province_calc(s, _calc_todo[i]))
+
 func _pcalc() -> bool:
-	var ids: Array = Defs.province_ids
-	var t0 := Time.get_ticks_usec()
-	while _i < ids.size() and not _spent(t0):
-		var pid: String = ids[_i]
-		if s["provinces"][pid]["owner"] != "" and s["provinces"][pid]["owner"] != "REB":
-			EconomySystem.province_calc(s, pid)
-		_i += 1
-	return _i >= ids.size()
+	var cache: Dictionary = s["_c"].get("pcalc", {})
+	s["_c"]["pcalc"] = cache
+	_calc_todo = []
+	for pid in Defs.province_ids:
+		var o: String = s["provinces"][pid]["owner"]
+		if o != "" and o != "REB" and not cache.has(pid):
+			Mods.country(s, o)
+			Mods.province(s, pid)
+			_calc_todo.append(pid)
+	_calc_out = []
+	for c in _CALC_CHUNKS:
+		_calc_out.append([])
+	var group := WorkerThreadPool.add_group_task(_calc_range, _CALC_CHUNKS, -1, true)
+	WorkerThreadPool.wait_for_group_task_completion(group)
+	var n := _calc_todo.size()
+	for c in _CALC_CHUNKS:
+		var out: Array = _calc_out[c]
+		var base := c * n / _CALC_CHUNKS
+		for k in out.size():
+			cache[_calc_todo[base + k]] = out[k]
+	_calc_todo = []
+	_calc_out = []
+	return true
 
 ## 3. economy of every country (trade cache is refreshed after occupation changes)
 func _trade() -> bool:

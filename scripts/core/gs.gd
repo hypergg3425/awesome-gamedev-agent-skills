@@ -34,9 +34,17 @@ static func rebuild_caches(s: Dictionary) -> void:
 	for cid in s["countries"]:
 		owned[cid] = []
 		ctrl[cid] = []
+	var sig := 0   # digest of everything the diplomacy index reads from provinces: owners, claims, cores
 	for pid in s["provinces"]:
 		var p: Dictionary = s["provinces"][pid]
 		var o: String = p.get("owner", "")
+		sig = sig * 31 + o.hash()
+		var cl: Variant = p.get("claims")
+		if cl != null and not (cl as Array).is_empty():
+			sig = sig * 31 + (cl as Array).hash()
+		var co: Variant = p.get("cores")
+		if co != null and not (co as Array).is_empty():
+			sig = sig * 31 + (co as Array).hash()
 		if o != "" and owned.has(o):
 			owned[o].append(pid)
 		var c: String = p.get("controller", o)
@@ -55,9 +63,15 @@ static func rebuild_caches(s: Dictionary) -> void:
 	var old: Dictionary = s["_c"] if s.has("_c") else {}
 	s["_c"] = {"owned": owned, "controlled": ctrl, "armies_at": armies_at, "mods": {}, "mods_turn": -1}
 	# caches that only depend on data which never changes during a game session survive a rebuild
-	for keep in ["rng", "rel_keys", "rel_pairs", "pmods", "mods_static", "tech_avail"]:
+	for keep in ["rng", "rel_keys", "rel_pairs", "pmods", "mods_static", "tech_avail", "rel_dirty"]:
 		if old.has(keep):
 			s["_c"][keep] = old[keep]
+	s["_c"]["prov_sig"] = sig
+	# the diplomacy index depends only on that digest and the (static) map links
+	if old.get("prov_sig", -1) == sig:
+		for same in ["dipl_idx", "near"]:   # `near` (provinces within two steps of a country's land) also depends only on ownership
+			if old.has(same):
+				s["_c"][same] = old[same]
 
 static func owned(s: Dictionary, cid: String) -> Array:
 	var c: Dictionary = s["_c"]
@@ -271,6 +285,19 @@ static func opinion(s: Dictionary, from: String, to: String) -> float:
 static func add_opinion(s: Dictionary, from: String, to: String, v: float) -> void:
 	var r := rel(s, from, to)
 	r["op"][from] = clampf(float(r["op"].get(from, 0.0)) + v, Const.OPINION_MIN, Const.OPINION_MAX)
+	rel_touch(s, from, to)
+
+## Every code path that writes a float into a relation record (opinion, trust, gifted) marks the pair here, so the end-of-turn
+## quantisation only visits records that can have changed. Absent set = nothing known: the next pass visits all records and starts it.
+static func rel_touch(s: Dictionary, a: String, b: String) -> void:
+	var d: Variant = s["_c"].get("rel_dirty")
+	if d != null:
+		(d as Dictionary)[Util.pair_key(a, b)] = true
+
+static func rel_touch_key(s: Dictionary, k: String) -> void:
+	var d: Variant = s["_c"].get("rel_dirty")
+	if d != null:
+		(d as Dictionary)[k] = true
 
 static func allied(s: Dictionary, a: String, b: String) -> bool:
 	return a != b and bool(rel(s, a, b)["alliance"])
@@ -313,7 +340,7 @@ static func quantize_key(s: Dictionary, k: String) -> void:
 			s[k] = q
 	elif x is Dictionary or x is Array:
 		if k == "relations" and s.has("countries"):
-			_quantize_relations(x)
+			_quantize_relations_dirty(s, x)
 		else:
 			quantize(x)
 
@@ -350,6 +377,19 @@ static func quantize(v: Variant) -> Variant:
 ## Relation records are ~9k small dictionaries on the extended map; their layout is fixed (floats only in op/trust/gifted), so
 ## they get a specialised pass. A record with extra fields falls back to the generic walk.
 const _REL_FIELDS := 16
+
+static func _quantize_relations_dirty(s: Dictionary, rels: Dictionary) -> void:
+	var d: Variant = s["_c"].get("rel_dirty")
+	if d == null:
+		_quantize_relations(rels)
+		s["_c"]["rel_dirty"] = {}
+		return
+	var one := {}
+	for k in d:
+		if rels.has(k):
+			one[k] = rels[k]
+	_quantize_relations(one)
+	(d as Dictionary).clear()
 
 static func _quantize_relations(rels: Dictionary) -> void:
 	for k in rels:

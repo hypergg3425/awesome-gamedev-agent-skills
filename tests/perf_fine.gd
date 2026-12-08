@@ -91,4 +91,39 @@ func _ready() -> void:
 	t = Time.get_ticks_usec()
 	VictorySystem.snapshot(s)
 	print("VICT snapshot %.1f" % [(Time.get_ticks_usec() - t) / 1000.0])
+	var pids: Array = []
+	for pid in Defs.province_ids:
+		if s["provinces"][pid]["owner"] != "" and s["provinces"][pid]["owner"] != "REB":
+			pids.append(pid)
+	var sink := 0.0
+	t = Time.get_ticks_usec()
+	for pid in pids:
+		sink += float(Mods.country(s, s["provinces"][pid]["owner"]).size())
+	print("MICRO Mods.country x%d %.1f ms" % [pids.size(), (Time.get_ticks_usec() - t) / 1000.0])
+	t = Time.get_ticks_usec()
+	for pid in pids:
+		sink += float(Mods.province(s, pid).size())
+	print("MICRO Mods.province %.1f ms" % [(Time.get_ticks_usec() - t) / 1000.0])
+	t = Time.get_ticks_usec()
+	for pid in pids:
+		sink += FactionsSystem.tax_cap(s["countries"][s["provinces"][pid]["owner"]])
+	print("MICRO tax_cap %.1f ms" % [(Time.get_ticks_usec() - t) / 1000.0])
+	t = Time.get_ticks_usec()
+	for pid in pids:
+		var p: Dictionary = s["provinces"][pid]
+		var ow: String = p["owner"]
+		sink += float(EconomyDepth.province_stats(p, Defs.provinces[pid], Mods.province(s, pid), Mods.country(s, ow)).size())
+	print("MICRO province_stats %.1f ms" % [(Time.get_ticks_usec() - t) / 1000.0])
+	t = Time.get_ticks_usec()
+	for pid in pids:
+		sink += float(EconomyDepth.specialisation(s["provinces"][pid], Defs.provinces[pid], {}).size())
+	print("MICRO specialisation %.1f ms" % [(Time.get_ticks_usec() - t) / 1000.0])
+	t = Time.get_ticks_usec()
+	for pid in pids:
+		sink += float(EconomySystem._province_calc(s, pid).size())
+	print("MICRO _province_calc total %.1f ms" % [(Time.get_ticks_usec() - t) / 1000.0])
+	t = Time.get_ticks_usec()
+	for pid in pids:
+		sink += float(s["provinces"][pid]["pop"])
+	print("MICRO empty loop %.1f ms" % [(Time.get_ticks_usec() - t) / 1000.0])
 	get_tree().quit()

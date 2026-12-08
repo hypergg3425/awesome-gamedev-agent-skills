@@ -42,3 +42,34 @@ func test_progress_monotonic() -> void:
 		ok(run.progress() >= last, "progress never goes back")
 		last = run.progress()
 	eq(run.progress(), 1.0, "progress ends at 1")
+
+func test_threaded_province_calc_equals_sequential() -> void:
+	var s := new_state("early_modern", "", "normal", 24)
+	s["players"] = []
+	for i in 3:
+		TurnManager.end_turn(s)
+	EconomySystem.invalidate_calc(s)
+	var run := TurnManager.begin_turn(s)
+	run._begin()
+	run._pcalc()
+	var cache: Dictionary = s["_c"]["pcalc"]
+	var checked := 0
+	for pid in Defs.province_ids:
+		var o: String = s["provinces"][pid]["owner"]
+		if o == "" or o == "REB":
+			continue
+		eq(JSON.stringify(cache[pid]), JSON.stringify(EconomySystem._province_calc(s, pid)), "province %s: worker-thread value equals a fresh sequential one" % pid)
+		checked += 1
+	ok(checked > 100, "many provinces compared (%d)" % checked)
+
+## Every float written during a turn must already be on the 1e-6 grid, i.e. the dirty-record quantisation of relations missed nothing:
+## quantising the whole state again changes nothing.
+func test_state_is_quantised_fixed_point() -> void:
+	var s := new_state("medieval_europe", "", "normal", 25)
+	s["players"] = []
+	for i in 12:
+		TurnManager.end_turn(s)
+	var before := JSON.stringify(Saves.export_state(s), "", false, true).hash()
+	var copy: Dictionary = Saves.export_state(s).duplicate(true)
+	GS.quantize(copy)
+	eq(JSON.stringify(copy, "", false, true).hash(), before, "a full quantise pass after 12 turns changes nothing")

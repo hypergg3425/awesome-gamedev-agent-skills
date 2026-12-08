@@ -251,6 +251,8 @@ static func _build_one(s: Dictionary, cid: String, ai: Dictionary, P: Dictionary
 			var have := ConstructionSystem.level_of(p, bid)
 			if (have == 0 and slots_full) or have >= int(Defs.buildings[bid]["max_level"]):
 				continue
+			if ConstructionSystem.province_refuses(p, pid, bid):
+				continue
 			var chk := ConstructionSystem.can_build(s, cid, pid, bid, false)
 			if not chk["ok"]:
 				continue
