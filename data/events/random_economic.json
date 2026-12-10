@@ -9,7 +9,7 @@
   },
   "text": {
    "en": "Warehouses in {country} fill with unsold goods while merchants shut their doors. Coin is scarce, and everyone blames someone else.",
-   "tr": "{country}'de ambarlar satılmamış mallarla doluyor, tüccarlar dükkân kapatıyor. Akçe kıt ve herkes suçu başkasına atıyor."
+   "tr": "{country:loc} ambarlar satılmamış mallarla doluyor, tüccarlar dükkân kapatıyor. Akçe kıt ve herkes suçu başkasına atıyor."
   },
   "image": "trade",
   "trigger": {
@@ -129,7 +129,7 @@
   },
   "text": {
    "en": "A great banking house lending to half the merchants of {country} has failed, and depositors besiege other counting-houses demanding their money.",
-   "tr": "{country}'deki tüccarların yarısına kredi veren büyük bir banka iflas etti; mevduat sahipleri diğer sarrafları kuşatıp paralarını istiyor."
+   "tr": "{country:loc}ki tüccarların yarısına kredi veren büyük bir banka iflas etti; mevduat sahipleri diğer sarrafları kuşatıp paralarını istiyor."
   },
   "image": "trade",
   "trigger": {
@@ -248,7 +248,7 @@
   },
   "text": {
    "en": "Bread, cloth and iron cost more every season in {country}. Clerks argue that too much coin chases too few goods.",
-   "tr": "{country}'de ekmek, kumaş ve demir her mevsim daha pahalı. Kâtipler, çok az mala çok fazla paranın kovaladığını söylüyor."
+   "tr": "{country:loc} ekmek, kumaş ve demir her mevsim daha pahalı. Kâtipler, çok az mala çok fazla paranın kovaladığını söylüyor."
   },
   "image": "trade",
   "trigger": {
@@ -360,7 +360,7 @@
   },
   "text": {
    "en": "Caravans and ships crowd the markets of {country}. Customs officers report record receipts and merchants plan new ventures.",
-   "tr": "{country}'nin pazarlarında kervanlar ve gemiler birbirine giriyor. Gümrük memurları rekor gelir bildiriyor, tüccarlar yeni girişimler planlıyor."
+   "tr": "{country:gen} pazarlarında kervanlar ve gemiler birbirine giriyor. Gümrük memurları rekor gelir bildiriyor, tüccarlar yeni girişimler planlıyor."
   },
   "image": "trade",
   "trigger": {
@@ -476,7 +476,7 @@
   },
   "text": {
    "en": "The guilds of {country} petition the crown: grant them monopolies, they say, and they will pay handsomely for the privilege.",
-   "tr": "{country}'nin loncaları taca başvuruyor: kendilerine tekel tanınırsa bu ayrıcalık için cömertçe ödeyeceklerini söylüyorlar."
+   "tr": "{country:gen} loncaları taca başvuruyor: kendilerine tekel tanınırsa bu ayrıcalık için cömertçe ödeyeceklerini söylüyorlar."
   },
   "image": "trade",
   "trigger": {
@@ -586,7 +586,7 @@
   },
   "text": {
    "en": "Collectors have been beaten out of villages in {country}. The rumour goes that the crown's new levies are an outrage against ancient custom.",
-   "tr": "{country}'de tahsildarlar köylerden dövülerek kovuldu. Söylentiye göre tacın yeni vergileri eski âdetlere bir saldırıdır."
+   "tr": "{country:loc} tahsildarlar köylerden dövülerek kovuldu. Söylentiye göre tacın yeni vergileri eski âdetlere bir saldırıdır."
   },
   "image": "trade",
   "trigger": {
@@ -806,7 +806,7 @@
   },
   "text": {
    "en": "Fine weather and good rains have filled the barns of {country}. Peasants sing in the fields and granaries creak under the weight.",
-   "tr": "Güzel hava ve bol yağmur {country}'nin ambarlarını doldurdu. Köylüler tarlada şarkı söylüyor, tahıl ambarları ağırlıktan gıcırdıyor."
+   "tr": "Güzel hava ve bol yağmur {country:gen} ambarlarını doldurdu. Köylüler tarlada şarkı söylüyor, tahıl ambarları ağırlıktan gıcırdıyor."
   },
   "image": "trade",
   "trigger": {

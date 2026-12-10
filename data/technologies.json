@@ -519,7 +519,7 @@
    "level": 3,
    "name": {
     "en": "Commissariat",
-    "tr": "İaşe Teşkilatı"
+    "tr": "İkmal Teşkilatı"
    },
    "line_name": {
     "en": "Logistics",
@@ -2707,7 +2707,7 @@
    },
    "desc": {
     "en": "Cheap earthworks protect towns and garrisons.",
-    "tr": "Ucuz toprak tahkimatlar kasabaları ve garnizonları korur."
+    "tr": "Ucuz toprak kaleler kasabaları ve garnizonları korur."
    },
    "line_name": {
     "en": "Fortification",
@@ -3340,7 +3340,7 @@
    },
    "desc": {
     "en": "A secret office reads foreign letters and recruits agents.",
-    "tr": "Gizli bir daire yabancı mektupları okur ve ajan devşirir."
+    "tr": "Gizli bir daire yabancı mektupları okur ve casus devşirir."
    },
    "line_name": {
     "en": "Public Administration",
@@ -3370,7 +3370,7 @@
    },
    "desc": {
     "en": "A disciplined household strengthens the crown's authority and trains its heirs.",
-    "tr": "Disiplinli bir saray teşkilatı tacın otoritesini güçlendirir ve veliahtları yetiştirir."
+    "tr": "Disiplinli bir saray teşkilatı tacın otoritesini güçlendirir ve varisleri yetiştirir."
    },
    "line_name": {
     "en": "Centralization",

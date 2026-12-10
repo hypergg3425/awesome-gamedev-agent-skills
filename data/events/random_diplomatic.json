@@ -219,7 +219,7 @@
   },
   "text": {
    "en": "Envoys from {other}, laden with samples of silk, spice and fine metalwork, ask for trading rights in the ports and markets of {country}.",
-   "tr": "{other} elçileri, ipek, baharat ve işlenmiş maden örnekleriyle yüklü olarak {country}'nin liman ve pazarlarında ticaret hakkı istiyor."
+   "tr": "{other} elçileri, ipek, baharat ve işlenmiş maden örnekleriyle yüklü olarak {country:gen} liman ve pazarlarında ticaret hakkı istiyor."
   },
   "image": "trade",
   "trigger": {
@@ -376,7 +376,7 @@
     },
     "tip": {
      "en": "Manpower -1, Prestige +10, relations -10.",
-     "tr": "İşgücü -1, Prestij +10, ilişkiler -10."
+     "tr": "İnsan gücü -1, Prestij +10, ilişkiler -10."
     },
     "effects": [
      {
@@ -434,7 +434,7 @@
   },
   "text": {
    "en": "A clerk in the chancellery of {country} is found passing papers to an agent of {other}. The affair is whispered through every court.",
-   "tr": "{country} divanında bir kâtibin, {other} ajanına evrak sızdırdığı ortaya çıktı. Olay her sarayda fısıltıyla dolaşıyor."
+   "tr": "{country} divanında bir kâtibin, {other} casusuna evrak sızdırdığı ortaya çıktı. Olay her sarayda fısıltıyla dolaşıyor."
   },
   "image": "court",
   "trigger": {
@@ -503,7 +503,7 @@
     "id": "turn",
     "name": {
      "en": "Turn the spy into a double agent",
-     "tr": "Casusu çifte ajana çevir"
+     "tr": "Casusu çifte casusa çevir"
     },
     "tip": {
      "en": "Research +20, Legitimacy +2, risk of relations -8.",
@@ -538,7 +538,7 @@
   },
   "text": {
    "en": "The ruler of {other} announces a state visit to {country}, with a great retinue. Expectations of lavish hospitality are high.",
-   "tr": "{other} hükümdarı büyük bir maiyetle {country}'ye resmî ziyaret yapacağını bildirdi. Cömert bir ağırlama bekleniyor."
+   "tr": "{other} hükümdarı büyük bir maiyetle {country:dat} resmî ziyaret yapacağını bildirdi. Cömert bir ağırlama bekleniyor."
   },
   "image": "diplomacy",
   "trigger": {
@@ -850,7 +850,7 @@
     },
     "tip": {
      "en": "Manpower +1, Military -3.",
-     "tr": "İşgücü +1, Asker -3."
+     "tr": "İnsan gücü +1, Asker -3."
     },
     "effects": [
      {
@@ -991,7 +991,7 @@
   },
   "text": {
    "en": "A haughty letter from {other} demands gifts and tribute from {country} as proof of respect, and hints at armies at the border.",
-   "tr": "{other}'dan gelen kibirli bir mektup, saygı göstergesi olarak {country}'den hediye ve haraç istiyor, sınırdaki ordulardan söz ediyor."
+   "tr": "{other:abl} gelen kibirli bir mektup, saygı göstergesi olarak {country:abl} hediye ve haraç istiyor, sınırdaki ordulardan söz ediyor."
   },
   "image": "diplomacy",
   "trigger": {
@@ -1109,7 +1109,7 @@
   },
   "text": {
    "en": "A deposed prince of {other} arrives in {country} begging for protection. His presence would please some courtiers and enrage the ruler he fled.",
-   "tr": "{other}'nin tahttan indirilmiş bir prensi, koruma dilenerek {country}'ye geldi. Varlığı bazı saraylıları memnun, kaçtığı hükümdarı ise öfkelendirecek."
+   "tr": "{other:gen} tahttan indirilmiş bir prensi, koruma dilenerek {country:dat} geldi. Varlığı bazı saraylıları memnun, kaçtığı hükümdarı ise öfkelendirecek."
   },
   "image": "court",
   "trigger": {
@@ -1207,7 +1207,7 @@
   },
   "text": {
    "en": "An embassy from a far country presents {ruler} with strange animals, jewelled caskets and rare books, seeking friendly relations.",
-   "tr": "Uzak bir ülkenin elçiliği, dostane ilişkiler arayarak {ruler}'e garip hayvanlar, mücevherli sandıklar ve nadir kitaplar sunuyor."
+   "tr": "Uzak bir ülkenin elçiliği, dostane ilişkiler arayarak {ruler:dat} garip hayvanlar, mücevherli sandıklar ve nadir kitaplar sunuyor."
   },
   "image": "diplomacy",
   "trigger": {

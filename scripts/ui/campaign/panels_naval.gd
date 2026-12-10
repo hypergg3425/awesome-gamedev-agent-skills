@@ -10,9 +10,9 @@ static func build(b: VBoxContainer, screen: CampaignScreen) -> void:
 	var top := Sheet.card(b)
 	Sheet.header(top, Loc.t("NAV_OVERVIEW"))
 	Sheet.kv(top, Loc.t("NAV_TRANSPORT"), UI.fmt(float(sum["transport"])), Loc.t("NAV_TRANSPORT_TIP"))
-	Sheet.kv(top, Loc.t("NAV_MERCHANT"), "%d%%" % int(float(sum["merchant"]) * 100.0))
-	Sheet.kv(top, Loc.t("NAV_RAID_LOSS"), "%.1f%%" % (float(sum["raid_loss"]) * 100.0), Loc.t("NAV_RAID_TIP"), UI.BAD if float(sum["raid_loss"]) > 0.0 else Color("f4ecd6"))
-	Sheet.kv(top, Loc.t("NAV_CONVOY"), "%s  (+%.1f%%)" % [UI.fmt(float(sum["convoy_escort"])), float(sum["convoy_saved"]) * 100.0], Loc.t("NAV_CONVOY_TIP"))
+	Sheet.kv(top, Loc.t("NAV_MERCHANT"), Util.pct_n(float(sum["merchant"]) * 100.0))
+	Sheet.kv(top, Loc.t("NAV_RAID_LOSS"), Util.pct_n(float(sum["raid_loss"]) * 100.0, 1), Loc.t("NAV_RAID_TIP"), UI.BAD if float(sum["raid_loss"]) > 0.0 else Color("f4ecd6"))
+	Sheet.kv(top, Loc.t("NAV_CONVOY"), "%s  (%s)" % [UI.fmt(float(sum["convoy_escort"])), Util.pct_n(float(sum["convoy_saved"]) * 100.0, 1, true)], Loc.t("NAV_CONVOY_TIP"))
 	var names: Array = []
 	for pid in sum["blockaded"]:
 		names.append(Defs.province_name(pid))
@@ -68,7 +68,7 @@ static func _fleet_card(b: VBoxContainer, screen: CampaignScreen, s: Dictionary,
 		sq.append("%s %s" % [Loc.t("ROLE_" + str(q["role"]).to_upper()), UI.fmt(float(q["n"]))])
 	Sheet.kv(box, Loc.t("NAV_SQUADRONS"), ", ".join(sq))
 	Sheet.kv(box, Loc.t("MIL_GENERAL"), Fmt.general_text(a["general"]).replace(Loc.t("MIL_NO_GENERAL"), Loc.t("NAV_NO_ADMIRAL")))
-	box.add_child(UI.progress(float(a["morale"]), 100.0, UI.GOOD if float(a["morale"]) > 55.0 else UI.WARN, "%s %d%%" % [Loc.t("MIL_MORALE"), int(a["morale"])]))
+	box.add_child(UI.progress(float(a["morale"]), 100.0, UI.GOOD if float(a["morale"]) > 55.0 else UI.WARN, "%s %s" % [Loc.t("MIL_MORALE"), Util.pct_n(float(a["morale"]))]))
 	Sheet.kv(box, Loc.t("MIL_DISCIPLINE"), "%d   %s %d" % [int(float(a.get("discipline", 50.0))), Loc.t("MIL_XP"), int(float(a["xp"]))])
 	Sheet.kv(box, Loc.t("NAV_AT_SEA"), Loc.tf("NAV_AT_SEA_FMT", {"n": int(a.get("at_sea", 0)), "supply": int(float(a.get("supply", 1.0)) * 100.0)}))
 	if a["transit"] != null:

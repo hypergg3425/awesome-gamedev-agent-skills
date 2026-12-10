@@ -9,7 +9,7 @@
   },
   "text": {
    "en": "In the villages of {country}, men gather after dark to speak of unpaid labour, seized pastures and the justice of the pitchfork.",
-   "tr": "{country}'nin köylerinde adamlar karanlık çökünce toplanıp karşılıksız angaryadan, el konulan meralardan ve tırpanın adaletinden söz ediyor."
+   "tr": "{country:gen} köylerinde adamlar karanlık çökünce toplanıp karşılıksız angaryadan, el konulan meralardan ve tırpanın adaletinden söz ediyor."
   },
   "image": "uprising",
   "trigger": {
@@ -94,7 +94,7 @@
     },
     "tip": {
      "en": "Stability +2, Peasants -6, Manpower -1.",
-     "tr": "İstikrar +2, Köylü -6, İşgücü -1."
+     "tr": "İstikrar +2, Köylü -6, İnsan gücü -1."
     },
     "effects": [
      {
@@ -147,7 +147,7 @@
   },
   "text": {
    "en": "Processions of two rival faiths met at a crossroads in {province}, and what began as shouting ended with broken heads and burning shops.",
-   "tr": "{province}'de iki rakip inancın alayları bir kavşakta karşılaştı; bağırışmayla başlayan olay kırık başlar ve yanan dükkânlarla bitti."
+   "tr": "{province:loc} iki rakip inancın alayları bir kavşakta karşılaştı; bağırışmayla başlayan olay kırık başlar ve yanan dükkânlarla bitti."
   },
   "image": "church",
   "trigger": {
@@ -265,7 +265,7 @@
   },
   "text": {
    "en": "A wandering preacher is drawing crowds in {country}, denouncing the wealth of the clergy and proclaiming a purer way. The bishops demand action.",
-   "tr": "Gezgin bir vaiz {country}'de kalabalıkları toplayıp din adamlarının servetini kınıyor ve daha arı bir yol ilan ediyor. Piskoposlar harekete geçilmesini istiyor."
+   "tr": "Gezgin bir vaiz {country:loc} kalabalıkları toplayıp din adamlarının servetini kınıyor ve daha arı bir yol ilan ediyor. Piskoposlar harekete geçilmesini istiyor."
   },
   "image": "church",
   "trigger": {
@@ -380,7 +380,7 @@
   },
   "text": {
    "en": "Thousands of the faithful from {country} prepare for a long pilgrimage. They ask the crown for safe-conduct, bread and a blessing.",
-   "tr": "{country}'nin binlerce müminî uzun bir hac yolculuğuna hazırlanıyor. Taçtan güvenli geçiş, ekmek ve bir dua istiyorlar."
+   "tr": "{country:gen} binlerce müminî uzun bir hac yolculuğuna hazırlanıyor. Taçtan güvenli geçiş, ekmek ve bir dua istiyorlar."
   },
   "image": "church",
   "trigger": {
@@ -487,7 +487,7 @@
   },
   "text": {
    "en": "Sailors and caravaneers have carried a deadly sickness into {country}. Bodies are carted from the towns at dawn, and doors are marked with chalk.",
-   "tr": "Denizciler ve kervancılar ölümcül bir hastalığı {country}'ye taşıdı. Kasabalardan şafak vakti cesetler arabalarla çıkarılıyor, kapılar tebeşirle işaretleniyor."
+   "tr": "Denizciler ve kervancılar ölümcül bir hastalığı {country:dat} taşıdı. Kasabalardan şafak vakti cesetler arabalarla çıkarılıyor, kapılar tebeşirle işaretleniyor."
   },
   "image": "plague",
   "trigger": {
@@ -599,7 +599,7 @@
   },
   "text": {
    "en": "A fever has taken hold in the crowded streets of {province}. The sick are shut in their homes and trade falls quiet.",
-   "tr": "{province}'nin kalabalık sokaklarında bir humma yayıldı. Hastalar evlerine kapatılıyor, ticaret sessizleşiyor."
+   "tr": "{province:gen} kalabalık sokaklarında bir humma yayıldı. Hastalar evlerine kapatılıyor, ticaret sessizleşiyor."
   },
   "image": "plague",
   "trigger": {
@@ -934,7 +934,7 @@
   },
   "text": {
    "en": "A violent earthquake struck {province}. Walls and bridges collapsed, and survivors camp in fields under the open sky.",
-   "tr": "Şiddetli bir deprem {province}'yi vurdu. Surlar ve köprüler yıkıldı, hayatta kalanlar açık gökyüzü altında tarlalarda kamp kuruyor."
+   "tr": "Şiddetli bir deprem {province:acc} vurdu. Surlar ve köprüler yıkıldı, hayatta kalanlar açık gökyüzü altında tarlalarda kamp kuruyor."
   },
   "image": "storm",
   "trigger": {
@@ -1168,7 +1168,7 @@
   },
   "text": {
    "en": "Columns of destitute families, driven from their homes by war and hunger elsewhere, arrive at the frontiers of {country}.",
-   "tr": "Başka yerlerde savaş ve açlık yüzünden yurtlarından sürülen yoksul aile kafileleri {country}'nin sınırlarına varıyor."
+   "tr": "Başka yerlerde savaş ve açlık yüzünden yurtlarından sürülen yoksul aile kafileleri {country:gen} sınırlarına varıyor."
   },
   "image": "diplomacy",
   "trigger": {
@@ -1271,7 +1271,7 @@
   },
   "text": {
    "en": "A circle of scholars in {country} asks for a charter and a house of their own where they may study, argue and publish their findings.",
-   "tr": "{country}'deki bir âlimler çevresi, çalışabilecekleri, tartışabilecekleri ve bulgularını yayımlayabilecekleri bir ferman ve kendi mekânlarını istiyor."
+   "tr": "{country:loc}ki bir âlimler çevresi, çalışabilecekleri, tartışabilecekleri ve bulgularını yayımlayabilecekleri bir ferman ve kendi mekânlarını istiyor."
   },
   "image": "science",
   "trigger": {
@@ -1378,7 +1378,7 @@
   },
   "text": {
    "en": "Printers have set up workshops in {country}, producing books, almanacs and broadsheets faster than any scribe. Authorities are unsure whether to fear or welcome them.",
-   "tr": "Matbaacılar {country}'de atölye açtı; kitap, takvim ve bildirileri hiçbir kâtibin yetişemeyeceği hızda basıyorlar. Yetkililer onlardan korkmalı mı, onları desteklemeli mi bilemiyor."
+   "tr": "Matbaacılar {country:loc} atölye açtı; kitap, takvim ve bildirileri hiçbir kâtibin yetişemeyeceği hızda basıyorlar. Yetkililer onlardan korkmalı mı, onları desteklemeli mi bilemiyor."
   },
   "image": "science",
   "trigger": {
@@ -1495,7 +1495,7 @@
   },
   "text": {
    "en": "Newsheets now circulate in the cafes of {country}, mocking ministers and debating the affairs of state. Public opinion has become a force of its own.",
-   "tr": "{country}'nin kahvehanelerinde gazeteler dolaşıyor; bakanlarla alay edip devlet işlerini tartışıyor. Kamuoyu başlı başına bir güç haline geldi."
+   "tr": "{country:gen} kahvehanelerinde gazeteler dolaşıyor; bakanlarla alay edip devlet işlerini tartışıyor. Kamuoyu başlı başına bir güç haline geldi."
   },
   "image": "court",
   "trigger": {
@@ -1611,7 +1611,7 @@
   },
   "text": {
    "en": "A painter and architect of great renown has arrived at the court of {ruler}, offering to adorn the capital if the crown will fund the work.",
-   "tr": "Büyük şöhretli bir ressam ve mimar {ruler}'in sarayına gelip hazine masrafı üstlenirse başkenti süsleyeceğini söylüyor."
+   "tr": "Büyük şöhretli bir ressam ve mimar {ruler:gen} sarayına gelip hazine gideri üstlenirse başkenti süsleyeceğini söylüyor."
   },
   "image": "court",
   "trigger": {
@@ -1701,7 +1701,7 @@
     },
     "tip": {
      "en": "Prestige -5, no cost.",
-     "tr": "Prestij -5, masraf yok."
+     "tr": "Prestij -5, gider yok."
     },
     "effects": [
      {
@@ -1728,7 +1728,7 @@
   },
   "text": {
    "en": "A young officer of {country} has won fame in a skirmish by reckless courage and clever tactics. Soldiers will follow him anywhere.",
-   "tr": "{country}'nin genç bir subayı, cüretkâr yiğitliği ve akıllı taktikleriyle bir çatışmada ün kazandı. Askerler onu her yere izler."
+   "tr": "{country:gen} genç bir subayı, cüretkâr yiğitliği ve akıllı taktikleriyle bir çatışmada ün kazandı. Askerler onu her yere izler."
   },
   "image": "battle",
   "trigger": {
@@ -1790,7 +1790,7 @@
     },
     "tip": {
      "en": "Research +20, Manpower +1.",
-     "tr": "Araştırma +20, İşgücü +1."
+     "tr": "Araştırma +20, İnsan gücü +1."
     },
     "effects": [
      {
@@ -1839,7 +1839,7 @@
   },
   "text": {
    "en": "A craftsman in {country} has stumbled on a better method of working metal, spinning thread or reckoning accounts. Word of it spreads among the guilds.",
-   "tr": "{country}'de bir usta, madeni işlemenin, iplik eğirmenin veya hesap tutmanın daha iyi bir yolunu tesadüfen buldu. Haberi loncalar arasında yayılıyor."
+   "tr": "{country:loc} bir usta, madeni işlemenin, iplik eğirmenin veya hesap tutmanın daha iyi bir yolunu tesadüfen buldu. Haberi loncalar arasında yayılıyor."
   },
   "image": "science",
   "trigger": {
@@ -1941,7 +1941,7 @@
   },
   "text": {
    "en": "Thousands of workers in the mills and foundries of {country} have downed tools, demanding shorter hours and a living wage.",
-   "tr": "{country}'nin fabrika ve dökümhanelerinde binlerce işçi, daha kısa mesai ve geçimlik ücret talep ederek işi bıraktı."
+   "tr": "{country:gen} fabrika ve dökümhanelerinde binlerce işçi, daha kısa mesai ve geçimlik ücret talep ederek işi bıraktı."
   },
   "image": "uprising",
   "trigger": {

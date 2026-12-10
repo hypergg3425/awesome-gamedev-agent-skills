@@ -10,7 +10,7 @@
  },
  "note": {
   "en": "Borders are approximated on the modern 410-region layer: each region goes to the realm that held most of it in July 1914, so e.g. \"Congress Poland\", Galicia or Alsace-Lorraine are only roughly drawn. Rulers and ages follow standard references and are marked approximate where unsure; abilities, treasuries, army sizes and every number are gameplay estimates, not statistics. Colonial empires are folded into the metropolitan power except India, the dominions, Egypt and protectorates (shown as vassals). Mobilisation plans appear as optional objectives. Mexico is split between the Huerta government and the Constitutionalists. Warlord China, the Balkan irredentisms and many local polities are simplified. Historical events carry sources; all others are labelled random.",
-  "tr": "Sınırlar modern 410 bölgeli katmanda yaklaşıktır: her bölge Temmuz 1914'te çoğunu elinde tutan devlete verilmiştir; örneğin \"Kongre Polonyası\", Galiçya ya da Alsas-Loren ancak kabaca çizilir. Hükümdarlar ve yaşlar standart kaynakları izler, emin olunmayanlar yaklaşık işaretlidir; yetenekler, hazineler, ordu büyüklükleri ve tüm sayılar istatistik değil oyun tahminidir. Sömürge imparatorlukları, Hindistan, dominyonlar, Mısır ve himaye altındaki devletler (vasal olarak gösterilir) dışında ana devlete katılmıştır. Seferberlik planları isteğe bağlı hedefler olarak görünür. Meksika, Huerta hükümeti ile Anayasacılar arasında bölünmüştür. Savaş ağaları Çin'i, Balkan irredentizmleri ve birçok yerel yapı basitleştirilmiştir. Tarihî olayların kaynağı vardır; diğerleri rastgele olarak etiketlidir."
+  "tr": "Sınırlar modern 410 bölgeli katmanda yaklaşıktır: her bölge Temmuz 1914'te çoğunu elinde tutan devlete verilmiştir; örneğin \"Kongre Polonyası\", Galiçya ya da Alsas-Loren ancak kabaca çizilir. Hükümdarlar ve yaşlar standart kaynakları izler, emin olunmayanlar yaklaşık işaretlidir; yetenekler, hazineler, ordu büyüklükleri ve tüm sayılar istatistik değil oyun tahminidir. Sömürge imparatorlukları, Hindistan, dominyonlar, Mısır ve himaye altındaki devletler (vasal olarak gösterilir) dışında ana devlete katılmıştır. Seferberlik planları isteğe bağlı hedefler olarak görünür. Meksika, Huerta hükûmeti ile Anayasacılar arasında bölünmüştür. Savaş ağaları Çin'i, Balkan irredentizmleri ve birçok yerel yapı basitleştirilmiştir. Tarihî olayların kaynağı vardır; diğerleri rastgele olarak etiketlidir."
  },
  "start": {
   "year": 1914,
@@ -1235,11 +1235,11 @@
   "MEX": {
    "name": {
     "en": "Mexico (Huerta government)",
-    "tr": "Meksika (Huerta hükümeti)"
+    "tr": "Meksika (Huerta hükûmeti)"
    },
    "short": {
     "en": "Mexico (Huerta government)",
-    "tr": "Meksika (Huerta hükümeti)"
+    "tr": "Meksika (Huerta hükûmeti)"
    },
    "color": "#8c2c2c",
    "flag": {

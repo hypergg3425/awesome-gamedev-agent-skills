@@ -240,7 +240,7 @@
     },
     "tip": {
      "en": "The heir learns statecraft.",
-     "tr": "Veliaht devlet yönetimini öğrenir."
+     "tr": "Varis devlet yönetimini öğrenir."
     },
     "effects": [
      {
@@ -269,7 +269,7 @@
     },
     "tip": {
      "en": "The heir learns war.",
-     "tr": "Veliaht savaşı öğrenir."
+     "tr": "Varis savaşı öğrenir."
     },
     "effects": [
      {
@@ -303,7 +303,7 @@
     },
     "tip": {
      "en": "The heir learns diplomacy and piety.",
-     "tr": "Veliaht diplomasi ve takvayı öğrenir."
+     "tr": "Varis diplomasi ve takvayı öğrenir."
     },
     "effects": [
      {
@@ -374,11 +374,11 @@
     "id": "vassal",
     "name": {
      "en": "Raise him to a vassal duke",
-     "tr": "Onu tabi dük yap"
+     "tr": "Onu vasal dük yap"
     },
     "tip": {
      "en": "The province becomes a loyal vassal state.",
-     "tr": "Eyalet sadık bir tabi devlet olur."
+     "tr": "Eyalet sadık bir vasal devlet olur."
     },
     "effects": [
      {
@@ -887,7 +887,7 @@
   "historical": false,
   "title": {
    "en": "Foreign Agents at Court",
-   "tr": "Sarayda Yabancı Ajanlar"
+   "tr": "Sarayda Yabancı Casuslar"
   },
   "text": {
    "en": "The chamberlain of {country} reports that a servant in the royal household has been passing letters to {other}. More may be hidden in the chancery.",
@@ -1325,7 +1325,7 @@
     },
     "tip": {
      "en": "The government becomes a constitutional monarchy.",
-     "tr": "Hükümet meşrutî monarşiye dönüşür."
+     "tr": "Hükûmet meşrutî monarşiye dönüşür."
     },
     "effects": [
      {
@@ -1670,7 +1670,7 @@
     },
     "tip": {
      "en": "They become your vassal.",
-     "tr": "Tabiniz olurlar."
+     "tr": "Vasalınız olurlar."
     },
     "effects": [
      {
@@ -1927,7 +1927,7 @@
   },
   "text": {
    "en": "The crews of the fleet of {country} have gone unpaid and their rations have rotted. A delegation of sailors asks to speak to the admiral, and then to {ruler}.",
-   "tr": "{country} donanmasının mürettebatı maaş alamadı, erzakları çürüdü. Bir denizci heyeti amirale, sonra da {ruler}'e konuşmak istiyor."
+   "tr": "{country} donanmasının mürettebatı maaş alamadı, erzakları çürüdü. Bir denizci heyeti amirale, sonra da {ruler:dat} konuşmak istiyor."
   },
   "image": "storm",
   "trigger": {

@@ -164,7 +164,7 @@ static func date_string(s: Dictionary) -> String:
 	var mi: int = int(d["month"]) - 1
 	var mname: String = months[mi] if months.size() == 12 else str(d["month"])
 	var yr := int(d["year"])
-	var yrs := str(yr) if yr > 0 else str(-yr) + " BC"
+	var yrs := str(yr) if yr > 0 else str(-yr) + " " + Loc.t("DATE_BC")
 	return "%s %s" % [mname, yrs]
 
 ## --- logging -------------------------------------------------------------------------------

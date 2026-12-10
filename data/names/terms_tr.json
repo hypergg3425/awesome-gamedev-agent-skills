@@ -1,0 +1,2246 @@
+{
+"demonyms": {
+"Abbasids": [
+"Abbasid",
+"Abbâsî"
+],
+"Aceh": [
+"Acehnese",
+"Açe"
+],
+"Adal": [
+"Adal",
+"Adal"
+],
+"Afghanistan": [
+"Afghan",
+"Afgan"
+],
+"Ahlat": [
+"Ahlat",
+"Ahlat"
+],
+"Ahom": [
+"Ahom",
+"Ahom"
+],
+"Ainu": [
+"Ainu",
+"Aynu"
+],
+"Aksum": [
+"Aksumite",
+"Aksum"
+],
+"Alania": [
+"Alan",
+"Alan"
+],
+"Albania": [
+"Albanian",
+"Arnavut"
+],
+"Algeria": [
+"Algerian",
+"Cezayir"
+],
+"Algiers": [
+"Algerian",
+"Cezayir"
+],
+"Almohads": [
+"Almohad",
+"Muvahhid"
+],
+"Almoravids": [
+"Almoravid",
+"Murabıt"
+],
+"Alodia": [
+"Alodian",
+"Aloda"
+],
+"Angola": [
+"Angolan",
+"Angola"
+],
+"Anjou": [
+"Angevin",
+"Anjou"
+],
+"Antioch": [
+"Antiochene",
+"Antakya"
+],
+"Aq Qoyunlu": [
+"Aq Qoyunlu",
+"Akkoyunlu"
+],
+"Aquitaine": [
+"Aquitanian",
+"Akitanya"
+],
+"Aragon": [
+"Aragonese",
+"Aragon"
+],
+"Argentina": [
+"Argentine",
+"Arjantin"
+],
+"Argentine Republic": [
+"Argentine",
+"Arjantin"
+],
+"Arghuns": [
+"Arghun",
+"Argun"
+],
+"Armenia": [
+"Armenian",
+"Ermeni"
+],
+"Artuqids": [
+"Artuqid",
+"Artuklu"
+],
+"Asante": [
+"Asante",
+"Aşanti"
+],
+"Ashikaga": [
+"Ashikaga",
+"Aşikaga"
+],
+"Australia": [
+"Australian",
+"Avustralya"
+],
+"Austria": [
+"Austrian",
+"Avusturya"
+],
+"Austria-Hungary": [
+"Austro-Hungarian",
+"Avusturya-Macaristan"
+],
+"Ava": [
+"Ava",
+"Ava"
+],
+"Aydin": [
+"Aydinid",
+"Aydın"
+],
+"Ayutthaya": [
+"Ayutthayan",
+"Ayutthaya"
+],
+"Ayyubids": [
+"Ayyubid",
+"Eyyubî"
+],
+"Azerbaijan": [
+"Azerbaijani",
+"Azerbaycan"
+],
+"Aztecs": [
+"Aztec",
+"Aztek"
+],
+"Bahamas": [
+"Bahamian",
+"Bahama"
+],
+"Bahmanis": [
+"Bahmani",
+"Behmenî"
+],
+"Bangladesh": [
+"Bangladeshi",
+"Bangladeş"
+],
+"Banjar": [
+"Banjarese",
+"Banjar"
+],
+"Banu Ghaniya": [
+"Banu Ghaniya",
+"Beni Ganiye"
+],
+"Batavian Republic": [
+"Batavian",
+"Batav"
+],
+"Bavaria": [
+"Bavarian",
+"Bavyera"
+],
+"Belarus": [
+"Belarusian",
+"Belarus"
+],
+"Belgium": [
+"Belgian",
+"Belçika"
+],
+"Belize": [
+"Belizean",
+"Belize"
+],
+"Bengal": [
+"Bengali",
+"Bengal"
+],
+"Benin": [
+"Beninese",
+"Benin"
+],
+"Bhutan": [
+"Bhutanese",
+"Butan"
+],
+"Bijapur": [
+"Bijapuri",
+"Bicapur"
+],
+"Boers": [
+"Boer",
+"Boer"
+],
+"Bohemia": [
+"Bohemian",
+"Bohemya"
+],
+"Bolivia": [
+"Bolivian",
+"Bolivya"
+],
+"Bornu": [
+"Bornu",
+"Bornu"
+],
+"Bosnia": [
+"Bosnian",
+"Bosna"
+],
+"Bosnia and Herzegovina": [
+"Bosnian",
+"Bosna"
+],
+"Botswana": [
+"Botswanan",
+"Botsvana"
+],
+"Brandenburg": [
+"Brandenburgian",
+"Brandenburg"
+],
+"Brazil": [
+"Brazilian",
+"Brezilya"
+],
+"Britain": [
+"British",
+"İngiliz"
+],
+"British Empire": [
+"British",
+"İngiliz"
+],
+"British India": [
+"British Indian",
+"İngiliz-Hint"
+],
+"Brittany": [
+"Breton",
+"Bretanya"
+],
+"Brunei": [
+"Bruneian",
+"Brunei"
+],
+"Brunswick": [
+"Brunswick",
+"Braunschweig"
+],
+"Brunswick-Lüneburg": [
+"Brunswick-Lüneburg",
+"Braunschweig-Lüneburg"
+],
+"Buganda": [
+"Bugandan",
+"Buganda"
+],
+"Bukhara": [
+"Bukharan",
+"Buhara"
+],
+"Bulgaria": [
+"Bulgarian",
+"Bulgar"
+],
+"Burgundy": [
+"Burgundian",
+"Burgonya"
+],
+"Burkina Faso": [
+"Burkinabe",
+"Burkina Faso"
+],
+"Burma": [
+"Burmese",
+"Burma"
+],
+"Burundi": [
+"Burundian",
+"Burundi"
+],
+"Byzantium": [
+"Byzantine",
+"Bizans"
+],
+"Cambodia": [
+"Cambodian",
+"Kamboçya"
+],
+"Cameroon": [
+"Cameroonian",
+"Kamerun"
+],
+"Canada": [
+"Canadian",
+"Kanada"
+],
+"Castile": [
+"Castilian",
+"Kastilya"
+],
+"Catalonia": [
+"Catalan",
+"Katalan"
+],
+"Central African Republic": [
+"Central African",
+"Orta Afrika"
+],
+"Chad": [
+"Chadian",
+"Çad"
+],
+"Chagatai": [
+"Chagatai",
+"Çağatay"
+],
+"Chahamanas": [
+"Chahamana",
+"Çahamana"
+],
+"Chalukyas": [
+"Chalukya",
+"Çaluka"
+],
+"Champa": [
+"Cham",
+"Çampa"
+],
+"Champagne": [
+"Champenois",
+"Şampanya"
+],
+"Chandelas": [
+"Chandela",
+"Chandela"
+],
+"Chaulukyas": [
+"Chaulukya",
+"Çauluka"
+],
+"Chernigov": [
+"Chernigov",
+"Çernigov"
+],
+"Chile": [
+"Chilean",
+"Şili"
+],
+"Chimu": [
+"Chimú",
+"Çimu"
+],
+"China": [
+"Chinese",
+"Çin"
+],
+"Chobanids": [
+"Chobanid",
+"Çobanoğulları"
+],
+"Cholas": [
+"Chola",
+"Çola"
+],
+"Chuzan": [
+"Chūzan",
+"Çuzan"
+],
+"Cilicia": [
+"Cilician",
+"Kilikya"
+],
+"Colombia": [
+"Colombian",
+"Kolombiya"
+],
+"Confederate Ireland": [
+"Confederate Irish",
+"İrlanda Konfederasyonu"
+],
+"Congo": [
+"Congolese",
+"Kongo"
+],
+"Congo Free State": [
+"Congolese",
+"Kongo"
+],
+"Connacht": [
+"Connacht",
+"Connacht"
+],
+"Cossack Hetmanate": [
+"Cossack",
+"Kazak Hetmanlığı"
+],
+"Costa Rica": [
+"Costa Rican",
+"Kosta Rika"
+],
+"Crimea": [
+"Crimean",
+"Kırım"
+],
+"Croatia": [
+"Croatian",
+"Hırvat"
+],
+"Cuba": [
+"Cuban",
+"Küba"
+],
+"Cumans": [
+"Cuman",
+"Kuman"
+],
+"Cusco": [
+"Cuscan",
+"Kuzko"
+],
+"Cyprus": [
+"Cypriot",
+"Kıbrıs"
+],
+"Czechia": [
+"Czech",
+"Çek"
+],
+"Côte d'Ivoire": [
+"Ivorian",
+"Fildişi Sahili"
+],
+"DR Congo": [
+"Congolese",
+"Kongo"
+],
+"Dahomey": [
+"Dahomean",
+"Dahomey"
+],
+"Dai Viet": [
+"Vietnamese",
+"Vietnam"
+],
+"Dali": [
+"Dali",
+"Dali"
+],
+"Darfur": [
+"Darfuri",
+"Darfur"
+],
+"Deccan": [
+"Deccan",
+"Dekkan"
+],
+"Delhi": [
+"Delhi",
+"Delhi"
+],
+"Demak": [
+"Demak",
+"Demak"
+],
+"Denia": [
+"Denian",
+"Denia"
+],
+"Denmark": [
+"Danish",
+"Danimarka"
+],
+"Denmark-Norway": [
+"Dano-Norwegian",
+"Danimarka-Norveç"
+],
+"Diriyah": [
+"Diriyah",
+"Dirîyye"
+],
+"Djibouti": [
+"Djiboutian",
+"Cibuti"
+],
+"Dominican Republic": [
+"Dominican",
+"Dominik"
+],
+"Dominion of Canada": [
+"Canadian",
+"Kanada"
+],
+"Dominion of New Zealand": [
+"New Zealand",
+"Yeni Zelanda"
+],
+"Dominion of Newfoundland": [
+"Newfoundland",
+"Newfoundland"
+],
+"Duklja": [
+"Dukljan",
+"Dukla"
+],
+"Durrani": [
+"Durrani",
+"Durrani"
+],
+"Dutch Republic": [
+"Dutch",
+"Hollanda"
+],
+"Dzungars": [
+"Dzungar",
+"Cungar"
+],
+"East Java": [
+"East Javanese",
+"Doğu Cava"
+],
+"Ecuador": [
+"Ecuadorian",
+"Ekvador"
+],
+"Egypt": [
+"Egyptian",
+"Mısır"
+],
+"El Salvador": [
+"Salvadoran",
+"El Salvador"
+],
+"Eldiguzids": [
+"Eldiguzid",
+"Eldigüzlü"
+],
+"England": [
+"English",
+"İngiliz"
+],
+"Equatorial Guinea": [
+"Equatorial Guinean",
+"Ekvator Ginesi"
+],
+"Eretna": [
+"Eretnid",
+"Eretna"
+],
+"Eritrea": [
+"Eritrean",
+"Eritre"
+],
+"Estonia": [
+"Estonian",
+"Estonya"
+],
+"Eswatini": [
+"Swazi",
+"Esvatini"
+],
+"Ethiopia": [
+"Ethiopian",
+"Habeş"
+],
+"Ethiopian Empire": [
+"Ethiopian",
+"Habeş"
+],
+"Etruria": [
+"Etrurian",
+"Etrurya"
+],
+"Falkland Islands": [
+"Falkland",
+"Falkland"
+],
+"Fatimids": [
+"Fatimid",
+"Fâtımî"
+],
+"Fezzan": [
+"Fezzan",
+"Fizan"
+],
+"Fiji": [
+"Fijian",
+"Fiji"
+],
+"Finland": [
+"Finnish",
+"Fin"
+],
+"Flanders": [
+"Flemish",
+"Flandre"
+],
+"Florence": [
+"Florentine",
+"Floransa"
+],
+"France": [
+"French",
+"Fransız"
+],
+"French Republic": [
+"French",
+"Fransız"
+],
+"Funj": [
+"Funj",
+"Funj"
+],
+"Futa Jallon": [
+"Futa Jallon",
+"Futa Callon"
+],
+"Futa Toro": [
+"Futa Toro",
+"Futa Toro"
+],
+"Gabon": [
+"Gabonese",
+"Gabon"
+],
+"Gaelic Ireland": [
+"Gaelic Irish",
+"Gal İrlanda"
+],
+"Gahadavalas": [
+"Gahadavala",
+"Gahadavala"
+],
+"Galicia": [
+"Galician",
+"Galiçya"
+],
+"Galicia-Volhynia": [
+"Galician-Volhynian",
+"Galiçya-Volhinya"
+],
+"Gambia": [
+"Gambian",
+"Gambiya"
+],
+"Gao": [
+"Gao",
+"Gao"
+],
+"Genoa": [
+"Genoese",
+"Cenova"
+],
+"Georgia": [
+"Georgian",
+"Gürcü"
+],
+"German Empire": [
+"German",
+"Alman"
+],
+"Germany": [
+"German",
+"Alman"
+],
+"Ghana": [
+"Ghanaian",
+"Gana"
+],
+"Ghaznavids": [
+"Ghaznavid",
+"Gazneli"
+],
+"Ghurids": [
+"Ghurid",
+"Gurlu"
+],
+"Golden Horde": [
+"Golden Horde",
+"Altın Orda"
+],
+"Gorkha": [
+"Gorkha",
+"Gorkha"
+],
+"Goryeo": [
+"Goryeo",
+"Koryo"
+],
+"Granada": [
+"Granadan",
+"Gırnata"
+],
+"Great Horde": [
+"Great Horde",
+"Büyük Orda"
+],
+"Greater Poland": [
+"Greater Polish",
+"Büyük Polonya"
+],
+"Greece": [
+"Greek",
+"Yunan"
+],
+"Greenland": [
+"Greenlandic",
+"Grönland"
+],
+"Guatemala": [
+"Guatemalan",
+"Guatemala"
+],
+"Guinea": [
+"Guinean",
+"Gine"
+],
+"Guinea-Bissau": [
+"Bissau-Guinean",
+"Gine-Bissau"
+],
+"Guyana": [
+"Guyanese",
+"Guyana"
+],
+"Habsburgs": [
+"Habsburg",
+"Habsburg"
+],
+"Hafsids": [
+"Hafsid",
+"Hafsî"
+],
+"Hainaut": [
+"Hainaut",
+"Hainaut"
+],
+"Haiti": [
+"Haitian",
+"Haiti"
+],
+"Hammadids": [
+"Hammadid",
+"Hammâdî"
+],
+"Hanover": [
+"Hanoverian",
+"Hannover"
+],
+"Hanseatic League": [
+"Hanseatic",
+"Hansa"
+],
+"Hanthawaddy": [
+"Hanthawaddy",
+"Hanthawaddy"
+],
+"Haudenosaunee": [
+"Haudenosaunee",
+"Haudenosaunee"
+],
+"Hausa states": [
+"Hausa",
+"Hausa"
+],
+"Hesse-Kassel": [
+"Hessian",
+"Hessen"
+],
+"Hiraizumi": [
+"Hiraizumi",
+"Hiraizumi"
+],
+"Holy Roman Empire": [
+"Imperial",
+"İmparatorluk"
+],
+"Honduras": [
+"Honduran",
+"Honduras"
+],
+"Hoysalas": [
+"Hoysala",
+"Hoysala"
+],
+"Hungary": [
+"Hungarian",
+"Macar"
+],
+"Hōjō": [
+"Hōjō",
+"Hōjō"
+],
+"Iceland": [
+"Icelandic",
+"İzlanda"
+],
+"Ifat": [
+"Ifat",
+"İfat"
+],
+"Imamate of Yemen": [
+"Yemeni",
+"Yemen"
+],
+"Imerina": [
+"Merina",
+"İmerina"
+],
+"Inca": [
+"Inca",
+"İnka"
+],
+"India": [
+"Indian",
+"Hint"
+],
+"Indonesia": [
+"Indonesian",
+"Endonezya"
+],
+"Injuids": [
+"Injuid",
+"İncüoğulları"
+],
+"Iran": [
+"Iranian",
+"İran"
+],
+"Iraq": [
+"Iraqi",
+"Irak"
+],
+"Iraqi Seljuks": [
+"Seljuk",
+"Selçuklu"
+],
+"Ireland": [
+"Irish",
+"İrlanda"
+],
+"Israel": [
+"Israeli",
+"İsrail"
+],
+"Italy": [
+"Italian",
+"İtalyan"
+],
+"Jalayirids": [
+"Jalayirid",
+"Celâyirli"
+],
+"Jamaica": [
+"Jamaican",
+"Jamaika"
+],
+"Japan": [
+"Japanese",
+"Japon"
+],
+"Jerusalem": [
+"Jerusalemite",
+"Kudüs"
+],
+"Jin": [
+"Jin",
+"Jin"
+],
+"Johor-Riau": [
+"Johorese",
+"Johor"
+],
+"Jolof": [
+"Jolof",
+"Colof"
+],
+"Jordan": [
+"Jordanian",
+"Ürdün"
+],
+"Joseon": [
+"Joseon",
+"Joseon"
+],
+"Jurchens": [
+"Jurchen",
+"Curçen"
+],
+"Kabul": [
+"Kabul",
+"Kabil"
+],
+"Kalinga": [
+"Kalinga",
+"Kalinga"
+],
+"Kamakura": [
+"Kamakura",
+"Kamakura"
+],
+"Kanem": [
+"Kanem",
+"Kanem"
+],
+"Kanto": [
+"Kantō",
+"Kanto"
+],
+"Kara Koyunlu": [
+"Kara Koyunlu",
+"Karakoyunlu"
+],
+"Karakhanids": [
+"Karakhanid",
+"Karahanlı"
+],
+"Karaman": [
+"Karamanid",
+"Karaman"
+],
+"Kartids": [
+"Kartid",
+"Kert"
+],
+"Kashgaria": [
+"Kashgarian",
+"Kaşgar"
+],
+"Kashmir": [
+"Kashmiri",
+"Keşmir"
+],
+"Kazakhs": [
+"Kazakh",
+"Kazak"
+],
+"Kazakhstan": [
+"Kazakh",
+"Kazak"
+],
+"Kazan": [
+"Kazan",
+"Kazan"
+],
+"Kenya": [
+"Kenyan",
+"Kenya"
+],
+"Khalkha": [
+"Khalkha",
+"Halha"
+],
+"Khiva": [
+"Khivan",
+"Hive"
+],
+"Khmer": [
+"Khmer",
+"Khmer"
+],
+"Khwarazm": [
+"Khwarazmian",
+"Harezm"
+],
+"Kiev": [
+"Kievan",
+"Kiev"
+],
+"Kilwa": [
+"Kilwan",
+"Kilve"
+],
+"Kokand": [
+"Kokandi",
+"Hokand"
+],
+"Kongo": [
+"Kongolese",
+"Kongo"
+],
+"Korea": [
+"Korean",
+"Kore"
+],
+"Kosovo": [
+"Kosovar",
+"Kosova"
+],
+"Kotte": [
+"Kotte",
+"Kotte"
+],
+"Kraków": [
+"Kraków",
+"Krakov"
+],
+"Kuwait": [
+"Kuwaiti",
+"Kuveyt"
+],
+"Kyivan Rus": [
+"Kyivan",
+"Kiev Rus"
+],
+"Kyrgyzstan": [
+"Kyrgyz",
+"Kırgız"
+],
+"Lan Xang": [
+"Lan Xang",
+"Lan Xang"
+],
+"Laos": [
+"Lao",
+"Laos"
+],
+"Latvia": [
+"Latvian",
+"Letonya"
+],
+"Lebanon": [
+"Lebanese",
+"Lübnan"
+],
+"Leinster": [
+"Leinster",
+"Leinster"
+],
+"Lesotho": [
+"Basotho",
+"Lesotho"
+],
+"León": [
+"Leonese",
+"León"
+],
+"Liao": [
+"Liao",
+"Liao"
+],
+"Liberia": [
+"Liberian",
+"Liberya"
+],
+"Libya": [
+"Libyan",
+"Libya"
+],
+"Lithuania": [
+"Lithuanian",
+"Litvan"
+],
+"Lithuanians": [
+"Lithuanian",
+"Litvan"
+],
+"Livonia": [
+"Livonian",
+"Livonya"
+],
+"Lombard League": [
+"Lombard",
+"Lombard"
+],
+"Lorraine": [
+"Lorrainer",
+"Lorraine"
+],
+"Lunda": [
+"Lunda",
+"Lunda"
+],
+"Luxembourg": [
+"Luxembourgish",
+"Lüksemburg"
+],
+"Madagascar": [
+"Malagasy",
+"Madagaskar"
+],
+"Madurai": [
+"Madurai",
+"Madurai"
+],
+"Majapahit": [
+"Majapahit",
+"Majapahit"
+],
+"Makuria": [
+"Makurian",
+"Makuria"
+],
+"Malacca": [
+"Malaccan",
+"Malaka"
+],
+"Malawi": [
+"Malawian",
+"Malavi"
+],
+"Malaysia": [
+"Malaysian",
+"Malezya"
+],
+"Maldives": [
+"Maldivian",
+"Maldiv"
+],
+"Mali": [
+"Malian",
+"Mali"
+],
+"Malta": [
+"Maltese",
+"Malta"
+],
+"Mamluks": [
+"Mamluk",
+"Memlük"
+],
+"Maori": [
+"Maori",
+"Maori"
+],
+"Marathas": [
+"Maratha",
+"Marata"
+],
+"Mardin": [
+"Mardin",
+"Mardin"
+],
+"Marinids": [
+"Marinid",
+"Merinî"
+],
+"Mataram": [
+"Mataram",
+"Mataram"
+],
+"Mauritania": [
+"Mauritanian",
+"Moritanya"
+],
+"Mecca": [
+"Meccan",
+"Mekke"
+],
+"Mecklenburg": [
+"Mecklenburgian",
+"Mecklenburg"
+],
+"Mewar": [
+"Mewari",
+"Mevar"
+],
+"Mexico": [
+"Mexican",
+"Meksika"
+],
+"Milan": [
+"Milanese",
+"Milano"
+],
+"Ming": [
+"Ming",
+"Ming"
+],
+"Ming China": [
+"Ming",
+"Ming"
+],
+"Moghulistan": [
+"Moghul",
+"Moğolistan"
+],
+"Moldavia": [
+"Moldavian",
+"Boğdan"
+],
+"Moldova": [
+"Moldovan",
+"Moldova"
+],
+"Mongolia": [
+"Mongolian",
+"Moğol"
+],
+"Mongols": [
+"Mongol",
+"Moğol"
+],
+"Montenegro": [
+"Montenegrin",
+"Karadağ"
+],
+"Montferrat": [
+"Montferrat",
+"Montferrat"
+],
+"Morocco": [
+"Moroccan",
+"Fas"
+],
+"Mosul": [
+"Mosul",
+"Musul"
+],
+"Mozambique": [
+"Mozambican",
+"Mozambik"
+],
+"Mughals": [
+"Mughal",
+"Babür"
+],
+"Muisca": [
+"Muisca",
+"Muiska"
+],
+"Munster": [
+"Munster",
+"Munster"
+],
+"Muromachi Japan": [
+"Japanese",
+"Japon"
+],
+"Muscat and Oman": [
+"Omani",
+"Umman"
+],
+"Muscovy": [
+"Muscovite",
+"Moskova"
+],
+"Muslim Sicily": [
+"Sicilian Muslim",
+"Sicilya Müslüman"
+],
+"Mutapa": [
+"Mutapan",
+"Mutapa"
+],
+"Muzaffarids": [
+"Muzaffarid",
+"Muzafferî"
+],
+"Myanmar": [
+"Burmese",
+"Myanmar"
+],
+"Mysore": [
+"Mysorean",
+"Maysur"
+],
+"Najd": [
+"Najdi",
+"Necid"
+],
+"Namibia": [
+"Namibian",
+"Namibya"
+],
+"Naples": [
+"Neapolitan",
+"Napoli"
+],
+"Navarre": [
+"Navarrese",
+"Navarra"
+],
+"Nayakas": [
+"Nayaka",
+"Nayaka"
+],
+"Ndebele": [
+"Ndebele",
+"Ndebele"
+],
+"Nejd and Hasa": [
+"Najdi",
+"Necid"
+],
+"Nepal": [
+"Nepalese",
+"Nepal"
+],
+"Nepal and Bhutan": [
+"Nepalese",
+"Nepal"
+],
+"Netherlands": [
+"Dutch",
+"Hollanda"
+],
+"New Caledonia": [
+"New Caledonian",
+"Yeni Kaledonya"
+],
+"New Zealand": [
+"New Zealand",
+"Yeni Zelanda"
+],
+"Nicaragua": [
+"Nicaraguan",
+"Nikaragua"
+],
+"Niger": [
+"Nigerien",
+"Nijer"
+],
+"Nigeria": [
+"Nigerian",
+"Nijerya"
+],
+"Norman Italy": [
+"Norman",
+"Norman"
+],
+"Normandy": [
+"Norman",
+"Normandiya"
+],
+"North Korea": [
+"North Korean",
+"Kuzey Kore"
+],
+"North Macedonia": [
+"North Macedonian",
+"Kuzey Makedonya"
+],
+"Norway": [
+"Norwegian",
+"Norveç"
+],
+"Novgorod": [
+"Novgorodian",
+"Novgorod"
+],
+"Nyamwezi": [
+"Nyamwezi",
+"Nyamwezi"
+],
+"Obotrites": [
+"Obotrite",
+"Obotrit"
+],
+"Odisha": [
+"Odia",
+"Odişa"
+],
+"Oirats": [
+"Oirat",
+"Oyrat"
+],
+"Oman": [
+"Omani",
+"Umman"
+],
+"Oriental Republic of Uruguay": [
+"Uruguayan",
+"Uruguay"
+],
+"Ottoman Empire": [
+"Ottoman",
+"Osmanlı"
+],
+"Ottomans": [
+"Ottoman",
+"Osmanlı"
+],
+"Oyo": [
+"Oyo",
+"Oyo"
+],
+"Pagan": [
+"Pagan",
+"Pagan"
+],
+"Pakistan": [
+"Pakistani",
+"Pakistan"
+],
+"Palas": [
+"Pala",
+"Pala"
+],
+"Palatinate": [
+"Palatine",
+"Pfalz"
+],
+"Panama": [
+"Panamanian",
+"Panama"
+],
+"Papacy": [
+"Papal",
+"Papalık"
+],
+"Papal States": [
+"Papal",
+"Papalık"
+],
+"Papua New Guinea": [
+"Papua New Guinean",
+"Papua Yeni Gine"
+],
+"Paraguay": [
+"Paraguayan",
+"Paraguay"
+],
+"Pasai": [
+"Pasai",
+"Pasai"
+],
+"Pegu": [
+"Peguan",
+"Pegu"
+],
+"Persia": [
+"Persian",
+"Fars"
+],
+"Peru": [
+"Peruvian",
+"Peru"
+],
+"Philippines": [
+"Philippine",
+"Filipin"
+],
+"Pinya": [
+"Pinya",
+"Pinya"
+],
+"Pisa": [
+"Pisan",
+"Pisa"
+],
+"Poland": [
+"Polish",
+"Leh"
+],
+"Poland-Lithuania": [
+"Polish-Lithuanian",
+"Leh-Litvan"
+],
+"Pomerania": [
+"Pomeranian",
+"Pomeranya"
+],
+"Pomeranians": [
+"Pomeranian",
+"Pomeranya"
+],
+"Portugal": [
+"Portuguese",
+"Portekiz"
+],
+"Portuguese Republic": [
+"Portuguese",
+"Portekiz"
+],
+"Prussia": [
+"Prussian",
+"Prusya"
+],
+"Prussians": [
+"Prussian",
+"Prusya"
+],
+"Puerto Rico": [
+"Puerto Rican",
+"Porto Riko"
+],
+"Qajar Persia": [
+"Qajar",
+"Kaçar"
+],
+"Qara Khitai": [
+"Qara Khitai",
+"Karahıtay"
+],
+"Qarmatians": [
+"Qarmatian",
+"Karmatî"
+],
+"Qatar": [
+"Qatari",
+"Katar"
+],
+"Qing": [
+"Qing",
+"Çing"
+],
+"Qing China": [
+"Qing",
+"Çing"
+],
+"Raj of Sarawak": [
+"Sarawak",
+"Sarawak"
+],
+"Rajputs": [
+"Rajput",
+"Racput"
+],
+"Riau-Lingga": [
+"Riau-Lingga",
+"Riau-Lingga"
+],
+"Romania": [
+"Romanian",
+"Rumen"
+],
+"Rozvi": [
+"Rozvi",
+"Rozvi"
+],
+"Rum Seljuks": [
+"Seljuk",
+"Selçuklu"
+],
+"Russia": [
+"Russian",
+"Rus"
+],
+"Russian Empire": [
+"Russian",
+"Rus"
+],
+"Rwanda": [
+"Rwandan",
+"Ruanda"
+],
+"Rwanda-Burundi": [
+"Rwandan-Burundian",
+"Ruanda-Burundi"
+],
+"Ryukyu": [
+"Ryukyuan",
+"Ryukyu"
+],
+"Safavids": [
+"Safavid",
+"Safevî"
+],
+"Saint-Domingue": [
+"Saint-Dominguan",
+"Saint-Domingue"
+],
+"Samarkand": [
+"Samarkandi",
+"Semerkant"
+],
+"Sarawak": [
+"Sarawak",
+"Sarawak"
+],
+"Sarbadars": [
+"Sarbadar",
+"Serbedar"
+],
+"Sardinia": [
+"Sardinian",
+"Sardinya"
+],
+"Saudi Arabia": [
+"Saudi",
+"Suudi"
+],
+"Savoy": [
+"Savoyard",
+"Savoya"
+],
+"Savoy-Sardinia": [
+"Sardinian",
+"Sardinya"
+],
+"Saxony": [
+"Saxon",
+"Saksonya"
+],
+"Scotland": [
+"Scottish",
+"İskoç"
+],
+"Segou": [
+"Segou",
+"Segu"
+],
+"Seljuks": [
+"Seljuk",
+"Selçuklu"
+],
+"Senas": [
+"Sena",
+"Sena"
+],
+"Senegal": [
+"Senegalese",
+"Senegal"
+],
+"Senussi Order": [
+"Senussi",
+"Senûsî"
+],
+"Serbia": [
+"Serbian",
+"Sırp"
+],
+"Seville": [
+"Sevillian",
+"Sevilla"
+],
+"Siam": [
+"Siamese",
+"Siyam"
+],
+"Sibir": [
+"Sibir",
+"Sibir"
+],
+"Sicily": [
+"Sicilian",
+"Sicilya"
+],
+"Sierra Leone": [
+"Sierra Leonean",
+"Sierra Leone"
+],
+"Sikhs": [
+"Sikh",
+"Sih"
+],
+"Silesia": [
+"Silesian",
+"Silezya"
+],
+"Sindh": [
+"Sindhi",
+"Sind"
+],
+"Slovakia": [
+"Slovak",
+"Slovak"
+],
+"Slovenia": [
+"Slovenian",
+"Sloven"
+],
+"Smolensk": [
+"Smolensk",
+"Smolensk"
+],
+"Sokoto": [
+"Sokoto",
+"Sokoto"
+],
+"Solomon Islands": [
+"Solomon Islands",
+"Solomon Adaları"
+],
+"Somalia": [
+"Somali",
+"Somali"
+],
+"Song": [
+"Song",
+"Song"
+],
+"Song China": [
+"Song",
+"Song"
+],
+"Songhai": [
+"Songhai",
+"Songhay"
+],
+"South Africa": [
+"South African",
+"Güney Afrika"
+],
+"South Korea": [
+"South Korean",
+"Güney Kore"
+],
+"South Sudan": [
+"South Sudanese",
+"Güney Sudan"
+],
+"Southern Court": [
+"Southern Court",
+"Güney Sarayı"
+],
+"Southern Ming": [
+"Southern Ming",
+"Güney Ming"
+],
+"Spain": [
+"Spanish",
+"İspanyol"
+],
+"Sri Lanka": [
+"Sri Lankan",
+"Sri Lanka"
+],
+"Srivijaya": [
+"Srivijaya",
+"Srivijaya"
+],
+"Styria": [
+"Styrian",
+"Steiermark"
+],
+"Sudan": [
+"Sudanese",
+"Sudan"
+],
+"Sukhothai": [
+"Sukhothai",
+"Sukhothai"
+],
+"Suriname": [
+"Surinamese",
+"Surinam"
+],
+"Sweden": [
+"Swedish",
+"İsveç"
+],
+"Sweden-Norway": [
+"Swedish-Norwegian",
+"İsveç-Norveç"
+],
+"Swiss Confederation": [
+"Swiss",
+"İsviçre"
+],
+"Switzerland": [
+"Swiss",
+"İsviçre"
+],
+"Syria": [
+"Syrian",
+"Suriye"
+],
+"Taiwan": [
+"Taiwanese",
+"Tayvan"
+],
+"Tajikistan": [
+"Tajik",
+"Tacik"
+],
+"Takrur": [
+"Takrur",
+"Takrur"
+],
+"Tanzania": [
+"Tanzanian",
+"Tanzanya"
+],
+"Ternate": [
+"Ternate",
+"Ternate"
+],
+"Teutonic Order": [
+"Teutonic",
+"Töton"
+],
+"Thailand": [
+"Thai",
+"Tayland"
+],
+"Thomond": [
+"Thomond",
+"Thomond"
+],
+"Tibet": [
+"Tibetan",
+"Tibet"
+],
+"Tidore": [
+"Tidore",
+"Tidore"
+],
+"Timbuktu": [
+"Timbuktu",
+"Timbuktu"
+],
+"Timor-Leste": [
+"Timorese",
+"Doğu Timor"
+],
+"Timurids": [
+"Timurid",
+"Timur"
+],
+"Tlemcen": [
+"Tlemcen",
+"Tilimsan"
+],
+"Togo": [
+"Togolese",
+"Togo"
+],
+"Toledo": [
+"Toledan",
+"Toledo"
+],
+"Toltecs": [
+"Toltec",
+"Tolteks"
+],
+"Toucouleur Empire": [
+"Toucouleur",
+"Tukuler"
+],
+"Toulouse": [
+"Toulousain",
+"Toulouse"
+],
+"Transvaal": [
+"Transvaal",
+"Transvaal"
+],
+"Transylvania": [
+"Transylvanian",
+"Erdel"
+],
+"Trebizond": [
+"Trapezuntine",
+"Trabzon"
+],
+"Trinidad and Tobago": [
+"Trinidadian",
+"Trinidad ve Tobago"
+],
+"Tripoli": [
+"Tripolitan",
+"Trablus"
+],
+"Tunis": [
+"Tunisian",
+"Tunus"
+],
+"Tunisia": [
+"Tunisian",
+"Tunus"
+],
+"Turkmenistan": [
+"Turkmen",
+"Türkmen"
+],
+"Turkmens": [
+"Turkmen",
+"Türkmen"
+],
+"Tuscany": [
+"Tuscan",
+"Toskana"
+],
+"Two Sicilies": [
+"Two Sicilies",
+"İki Sicilya"
+],
+"Türkiye": [
+"Turkish",
+"Türk"
+],
+"Uganda": [
+"Ugandan",
+"Uganda"
+],
+"Ukraine": [
+"Ukrainian",
+"Ukrayna"
+],
+"Ulster": [
+"Ulster",
+"Ulster"
+],
+"Union of South Africa": [
+"South African",
+"Güney Afrika"
+],
+"United Arab Emirates": [
+"Emirati",
+"Birleşik Arap Emirlikleri"
+],
+"United Kingdom": [
+"British",
+"İngiliz"
+],
+"United States": [
+"American",
+"Amerikan"
+],
+"United States of America": [
+"American",
+"Amerikan"
+],
+"United States of Brazil": [
+"Brazilian",
+"Brezilya"
+],
+"Uruguay": [
+"Uruguayan",
+"Uruguay"
+],
+"Uzbekistan": [
+"Uzbek",
+"Özbek"
+],
+"Uzbeks": [
+"Uzbek",
+"Özbek"
+],
+"Vanuatu": [
+"Vanuatuan",
+"Vanuatu"
+],
+"Venezuela": [
+"Venezuelan",
+"Venezuela"
+],
+"Venice": [
+"Venetian",
+"Venedik"
+],
+"Vietnam": [
+"Vietnamese",
+"Vietnam"
+],
+"Vijayanagara": [
+"Vijayanagara",
+"Vicayanagara"
+],
+"Vladimir-Suzdal": [
+"Vladimir-Suzdal",
+"Vladimir-Suzdal"
+],
+"Volga Bulgaria": [
+"Volga Bulgar",
+"Volga Bulgar"
+],
+"Wadai": [
+"Wadai",
+"Vadai"
+],
+"Wales": [
+"Welsh",
+"Galler"
+],
+"Wallachia": [
+"Wallachian",
+"Eflak"
+],
+"Welf": [
+"Welf",
+"Welf"
+],
+"Western Xia": [
+"Western Xia",
+"Batı Xia"
+],
+"Württemberg": [
+"Württemberger",
+"Württemberg"
+],
+"Yadavas": [
+"Yadava",
+"Yadava"
+],
+"Yarkent": [
+"Yarkent",
+"Yarkent"
+],
+"Yemen": [
+"Yemeni",
+"Yemen"
+],
+"Yuan China": [
+"Yuan",
+"Yuan"
+],
+"Zagwe": [
+"Zagwe",
+"Zagwe"
+],
+"Zambia": [
+"Zambian",
+"Zambiya"
+],
+"Zand Persia": [
+"Zand",
+"Zend"
+],
+"Zanzibar": [
+"Zanzibari",
+"Zanzibar"
+],
+"Zeta": [
+"Zeta",
+"Zeta"
+],
+"Zimbabwe": [
+"Zimbabwean",
+"Zimbabve"
+],
+"Zirids": [
+"Zirid",
+"Zîrî"
+],
+"Đàng Ngoài": [
+"Đàng Ngoài",
+"Đàng Ngoài"
+],
+"Đàng Trong": [
+"Đàng Trong",
+"Đàng Trong"
+],
+"Đại Việt": [
+"Vietnamese",
+"Vietnam"
+]
+},
+"given": {
+"Abbas": "Abbas",
+"Abdullah": "Abdullah",
+"Adelheid": "Adelheid",
+"Alberto": "Alberto",
+"Albrecht": "Albrecht",
+"Alexei": "Aleksey",
+"Alfonso": "Alfonso",
+"Alp": "Alp",
+"Andronikos": "Andronikos",
+"Anna": "Anna",
+"Aron": "Aron",
+"Ayse": "Ayşe",
+"Bayezid": "Bayezid",
+"Bela": "Béla",
+"Boleslaw": "Boleslav",
+"Carlo": "Carlo",
+"Casimir": "Kazimierz",
+"Catherine": "Katerina",
+"Charles": "Şarl",
+"Chengzu": "Chengzu",
+"Dagan": "Dagan",
+"Darius": "Dara",
+"David": "Davit",
+"Edward": "Edward",
+"Eero": "Eero",
+"Eleanor": "Eleonor",
+"Eric": "Erik",
+"Fatima": "Fatma",
+"Ferdinand": "Ferdinand",
+"Frederick": "Frederik",
+"Giorgi": "Giorgi",
+"Giovanni": "Giovanni",
+"Guangxu": "Guangxu",
+"Harald": "Harald",
+"Harsha": "Harşa",
+"Hasan": "Hasan",
+"Henri": "Anri",
+"Henry": "Henry",
+"Hideyoshi": "Hideyoshi",
+"Hongwu": "Hongwu",
+"Ieyasu": "İeyasu",
+"Ilya": "İlya",
+"Ingrid": "Ingrid",
+"Ioannis": "İoannis",
+"Isabella": "İzabella",
+"Ivan": "İvan",
+"Jaroslav": "Yaroslav",
+"Jean": "Jan",
+"Kangxi": "Kangxi",
+"Konrad": "Konrad",
+"Lajos": "Lajos",
+"Leila": "Leyla",
+"Levan": "Levan",
+"Louis": "Louis",
+"Magnus": "Magnus",
+"Mansur": "Mansur",
+"Mara": "Mara",
+"Margaret": "Margaret",
+"Maria": "Maria",
+"Matilda": "Matilda",
+"Mehmed": "Mehmed",
+"Mei": "Mei",
+"Mikhail": "Mihail",
+"Milos": "Miloš",
+"Murad": "Murad",
+"Mutsuhito": "Mutsuhito",
+"Nilo": "Nilo",
+"Nobunaga": "Nobunaga",
+"Otto": "Otto",
+"Pedro": "Pedro",
+"Philippe": "Filip",
+"Prithvi": "Prithvi",
+"Raimond": "Raymond",
+"Rajendra": "Rajendra",
+"Richard": "Richard",
+"Sato": "Sato",
+"Selim": "Selim",
+"Sofia": "Sofya",
+"Stefan": "Stefan",
+"Tahmasp": "Tahmasb",
+"Taizong": "Taizong",
+"Takauji": "Takauji",
+"Tamar": "Tamar",
+"Tapio": "Tapio",
+"Teku": "Teku",
+"Theodora": "Theodora",
+"Vikram": "Vikram",
+"Vladimir": "Vladimir",
+"Wanli": "Wanli",
+"Wilhelm": "Wilhelm",
+"William": "William",
+"Wladyslaw": "Władysław",
+"Yoritomo": "Yoritomo",
+"Yusuf": "Yusuf",
+"Zoe": "Zoe"
+},
+"persons": {
+"Abbas Mirza's Nizam-i Jadid": "Abbas Mirza'nın Nizam-ı Cedid Ordusu",
+"Admiral Federico Gravina": "Amiral Federico Gravina",
+"Admiral Pierre de Villeneuve": "Amiral Pierre de Villeneuve",
+"André Masséna's Army of Italy": "André Masséna'nın İtalya Ordusu",
+"Archduke Charles": "Arşidük Charles",
+"Archduke John": "Arşidük Johann",
+"Archduke Leopold Wilhelm": "Arşidük Leopold Wilhelm",
+"Bavarian army (Deroy)": "Bavyera ordusu (Deroy)",
+"Bohdan Khmelnytsky's host (Maksym Kryvonis)": "Bohdan Hmelnitski'nin ordusu (Maksym Kryvonis)",
+"Bohemond III's household": "III. Bohemond'un muhafız birliği",
+"Carl Gustaf Wrangel": "Carl Gustaf Wrangel",
+"Conrad's garrison of Tyre": "Conrad'ın Sûr garnizonu",
+"Crown regimentarz Prince Dominik Zasławski": "Kron regimentarz Prens Dominik Zasławski",
+"Duke of Brunswick (Karl Wilhelm Ferdinand)": "Braunschweig Dükü (Karl Wilhelm Ferdinand)",
+"Duke of Hamilton's Engager army": "Hamilton Dükü'nün Engager ordusu",
+"Frederick Henry's veterans (Prince William's staff)": "Frederik Hendrik'in kıdemli birlikleri (Prens William'ın kurmayı)",
+"Frederick of Swabia": "Swabyalı Frederick",
+"Friedrich von Buxhoeveden": "Friedrich von Buxhoeveden",
+"Gazi Hüseyin Pasha (Candia expedition)": "Gazi Hüseyin Paşa (Girit seferi)",
+"Gebhard von Blücher": "Gebhard von Blücher",
+"Gerard Lake": "Gerard Lake",
+"Giovanni Giustiniani": "Giovanni Giustiniani",
+"Guillaume des Barres": "Guillaume des Barres",
+"Gyrth Godwinson": "Gyrth Godwinson",
+"Hans Christoff von Königsmarck": "Hans Christoff von Königsmarck",
+"Harald Hardrada": "Harald Hardrada",
+"Henri Christophe": "Henri Christophe",
+"Henry of Grosmont": "Grosmontlu Henry",
+"Horatio Nelson": "Horatio Nelson",
+"Jean Bureau": "Jean Bureau",
+"Jeremi Wiśniowiecki": "Jeremi Wiśniowiecki",
+"John Lambert": "John Lambert",
+"John Talbot": "John Talbot",
+"John of Austria the Younger": "Genç Avusturyalı Juan",
+"Jost Maximilian von Gronsfeld": "Jost Maximilian von Gronsfeld",
+"Karađorđe's uprising army": "Karadorde'nin isyan ordusu",
+"Karl Mack von Leiberich": "Karl Mack von Leiberich",
+"Kaykhusraw's army": "Keyhüsrev'in ordusu",
+"Louis II de Bourbon, Duke of Enghien (the Great Condé)": "II. Louis de Bourbon, Enghien Dükü (Büyük Condé)",
+"Louis III of Thuringia": "Thüringenli III. Louis",
+"Malik-Shah of Sivas": "Sivaslı Melikşah",
+"Margaritus of Brindisi": "Brindisili Margaritus",
+"Marquis of Leganés' Catalan army": "Leganés Markisi'nin Katalan ordusu",
+"Marshal Mortier's corps": "Mareşal Mortier'nin kolordusu",
+"Mikhail Kutuzov": "Mihail Kutuzov",
+"Napoleon's Grande Armée (Soult, Ney, Davout, Murat)": "Napolyon'un Büyük Ordusu (Soult, Ney, Davout, Murat)",
+"Oliver Cromwell": "Oliver Cromwell",
+"Oliver Ingham": "Oliver Ingham",
+"Owen Roe O'Neill": "Owen Roe O'Neill",
+"Pasha of Rumelia (name uncertain)": "Rumeli Paşası (adı belirsiz)",
+"Pavel Tsitsianov": "Pavel Tsitsianov",
+"Peter Melander (Holzappel)": "Peter Melander (Holzappel)",
+"Prague's defenders (Ottavio Piccolomini's staff)": "Prag savunucuları (Ottavio Piccolomini'nin kurmayı)",
+"Prince Dorgon's banner armies": "Prens Dorgon'un sancak orduları",
+"Ranulf de Glanvill": "Ranulf de Glanvill",
+"Raoul of Brienne": "Brienneli Raoul",
+"Richard of Poitou's household": "Poitoulu Richard'ın muhafız birliği",
+"Roger Borsa": "Roger Borsa",
+"Saladin's field army (al-Adil)": "Selahaddin'in sahra ordusu (el-Âdil)",
+"Sir John Moore": "Sör John Moore",
+"Taqi al-Din": "Takiyyüddin",
+"Thomas Fairfax": "Thomas Fairfax",
+"Thomas Palaiologos": "Thomas Palaiologos",
+"Tugay Bey": "Tugay Bey",
+"Turenne (Henri de La Tour d'Auvergne)": "Turenne (Henri de La Tour d'Auvergne)",
+"William Marshal": "William Marshal",
+"William fitzOsbern": "William fitzOsbern",
+"Zaganos Pasha": "Zaganos Paşa",
+"al-Aziz Uthman's Egyptian army": "el-Azîz Osman'ın Mısır ordusu"
+},
+"title_suffix": {
+"Count of ": " Kontu",
+"Duke of ": " Dükü",
+"Earl of ": " Kontu",
+"Marquis of ": " Markisi"
+},
+"titles": {
+"Admiral ": "Amiral ",
+"Archduke ": "Arşidük ",
+"Baron ": "Baron ",
+"Bey ": "Bey ",
+"Bishop ": "Piskopos ",
+"Captain ": "Yüzbaşı ",
+"Cardinal ": "Kardinal ",
+"Count ": "Kont ",
+"Emir ": "Emir ",
+"General ": "General ",
+"Khan ": "Han ",
+"Lady ": "Leydi ",
+"Lord ": "Lord ",
+"Marshal ": "Mareşal ",
+"Pasha ": "Paşa ",
+"Pope ": "Papa ",
+"Prince ": "Prens ",
+"Princess ": "Prenses ",
+"Saint ": "Aziz ",
+"Shah ": "Şah ",
+"Sir ": "Sör ",
+"Sultan ": "Sultan "
+}
+}
