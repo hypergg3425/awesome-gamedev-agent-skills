@@ -55,6 +55,17 @@ static func _signature(s: Dictionary, group: Array) -> int:
 		h = (h * 31 + hash(tid) + int((net[tid] as Dictionary).get("lvl", 0))) & 0x7fffffff
 	return h
 
+## Provinces one hop away: land neighbours and the far shore of a strait (a sea border within sight).
+static func _reach(pid: String) -> Array:
+	var sl: Array = Defs.sea_links(pid)
+	if sl.is_empty():
+		return Defs.neighbors(pid)
+	var out: Array = Defs.neighbors(pid).duplicate()
+	for l in sl:
+		if l[1] == "strait":
+			out.append(l[0])
+	return out
+
 ## {"land": {pid: true}, "naval": {pid: true}} for the viewer. Cheap enough to rebuild per army move (see tests).
 static func compute(s: Dictionary, viewer: String) -> Dictionary:
 	var cache: Dictionary = s["_c"].get("vision", {})
@@ -101,7 +112,7 @@ static func compute(s: Dictionary, viewer: String) -> Dictionary:
 		for pid in buckets[r]:
 			if int(best[pid]) != r:
 				continue
-			for nb in Defs.neighbors(pid):
+			for nb in _reach(pid):
 				if int(best.get(nb, -1)) < r - 1:
 					best[nb] = r - 1
 					(buckets[r - 1] as Array).append(nb)

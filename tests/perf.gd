@@ -8,6 +8,8 @@ func _ready() -> void:
 	var turns := int(a[1]) if a.size() > 1 else 10
 	var def: Dictionary = Defs.all_scenarios()[sc]
 	var s := ScenarioLoader.build(def, def["default_player"], "normal", int(a[2]) if a.size() > 2 else 1)
+	if a.size() > 3 and a[3] == "regional":
+		RegionScope.apply(s, RegionScope.MODE_REGIONAL)
 	s["players"] = []
 	var sums := {}
 	var worst := 0
@@ -44,7 +46,7 @@ func _ready() -> void:
 	var parts: Array = []
 	for k in sums:
 		parts.append("%s %.0f" % [k, float(sums[k]) / turns])
-	print("PERF %s map=%s countries=%d turns=%d mean=%.0f ms worst=%d | %s | save %d ms load %d ms | worst slice %.0f ms (first turn %.0f)" % [sc, Defs.map_set, GS.alive_countries(s).size(), turns, float(total) / turns, worst, " ".join(parts), save_ms, load_ms, worst_slice, first_slice])
+	print("PERF %s scope=%s map=%s countries=%d turns=%d mean=%.0f ms worst=%d | %s | save %d ms load %d ms | worst slice %.0f ms (first turn %.0f)" % [sc, RegionScope.mode_of(s), Defs.map_set, GS.alive_countries(s).size(), turns, float(total) / turns, worst, " ".join(parts), save_ms, load_ms, worst_slice, first_slice])
 	var sm: Array = []
 	for k in step_max:
 		if float(step_max[k]) > 20.0:

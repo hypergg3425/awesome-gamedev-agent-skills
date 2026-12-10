@@ -234,6 +234,8 @@ static func link_between(a: String, b: String) -> Array:
 
 static func can_enter(s: Dictionary, owner: String, pid: String) -> bool:
 	var p: Dictionary = s["provinces"][pid]
+	if p.get("outer", false):
+		return false   # outer world of a regional map scope: a frozen frontier
 	var o: String = p["owner"]
 	var c: String = p["controller"]
 	if o == owner or c == owner:
@@ -322,6 +324,8 @@ static func find_path(s: Dictionary, aid: String, target: String) -> Dictionary:
 		return {"ok": false, "reason": "ERR_INVALID"}
 	var naval: bool = bool(a.get("naval", false))
 	var owner: String = a["owner"]
+	if s["provinces"][target].get("outer", false):
+		return {"ok": false, "reason": "MOVE_ERR_OUT_OF_THEATRE"}
 	if not naval and not can_enter(s, owner, target):
 		return {"ok": false, "reason": "MOVE_ERR_NO_ACCESS"}
 	var can_embark := false
@@ -358,7 +362,7 @@ static func find_path(s: Dictionary, aid: String, target: String) -> Dictionary:
 		for e in edges:
 			var v: String = e[0]
 			if naval:
-				if not Defs.provinces[v]["coastal"]:
+				if not Defs.provinces[v]["coastal"] or s["provinces"][v].get("outer", false):
 					continue
 			else:
 				if not can_enter(s, owner, v):
@@ -790,9 +794,7 @@ static func siege_points(s: Dictionary, armies: Array) -> float:
 	return pts
 
 static func process_sieges(s: Dictionary) -> void:
-	var provs: Array = []
-	for pid in s["provinces"]:
-		provs.append(pid)
+	var provs: Array = RegionScope.active_pids(s).duplicate()
 	provs.sort()
 	for pid in provs:
 		var p: Dictionary = s["provinces"][pid]

@@ -129,6 +129,10 @@ static func compute(s: Dictionary) -> Dictionary:
 	for i in n:
 		var pid: String = ids[i]
 		var p: Dictionary = s["provinces"][pid]
+		if p.get("outer", false):   # frozen outer world: no hubs, no routes, no payouts
+			own[i] = ""
+			ctl[i] = ""
+			continue
 		own[i] = p["owner"]
 		ctl[i] = p["controller"]
 		if p["owner"] == "":
@@ -179,7 +183,7 @@ static func compute(s: Dictionary) -> Dictionary:
 		var pid: String = ids[i]
 		var p: Dictionary = s["provinces"][pid]
 		var owner: String = p["owner"]
-		if owner == "" or owner == "REB":
+		if owner == "" or owner == "REB" or p.get("outer", false):
 			continue
 		var cv := float(EconomySystem.province_calc(s, pid)["commerce"])
 		commerce_total += cv

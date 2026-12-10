@@ -22,7 +22,8 @@ static func prov(s: Dictionary, pid: String) -> Dictionary:
 static func alive_countries(s: Dictionary) -> Array:
 	var out: Array = []
 	for cid in s["countries"]:
-		if s["countries"][cid].get("alive", false) and cid != "REB":
+		var c: Dictionary = s["countries"][cid]
+		if c.get("alive", false) and cid != "REB" and not c.get("outer", false):   # outer world (map scope) is frozen
 			out.append(cid)
 	out.sort()
 	return out
@@ -63,7 +64,7 @@ static func rebuild_caches(s: Dictionary) -> void:
 	var old: Dictionary = s["_c"] if s.has("_c") else {}
 	s["_c"] = {"owned": owned, "controlled": ctrl, "armies_at": armies_at, "mods": {}, "mods_turn": -1}
 	# caches that only depend on data which never changes during a game session survive a rebuild
-	for keep in ["rng", "rel_keys", "rel_pairs", "pmods", "mods_static", "tech_avail", "rel_dirty"]:
+	for keep in ["rng", "rel_keys", "rel_pairs", "pmods", "mods_static", "tech_avail", "rel_dirty", "scope_pids"]:
 		if old.has(keep):
 			s["_c"][keep] = old[keep]
 	s["_c"]["prov_sig"] = sig
@@ -341,6 +342,11 @@ static func quantize_key(s: Dictionary, k: String) -> void:
 	elif x is Dictionary or x is Array:
 		if k == "relations" and s.has("countries"):
 			_quantize_relations_dirty(s, x)
+		elif (k == "countries" or k == "provinces") and x is Dictionary and str(s.get("scope", {}).get("mode", "")) == "regional":
+			for id in x:   # the frozen outer world is stored quantised already
+				var e: Variant = x[id]
+				if e is Dictionary and not bool((e as Dictionary).get("outer", false)):
+					quantize(e)
 		else:
 			quantize(x)
 

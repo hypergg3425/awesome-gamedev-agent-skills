@@ -1,0 +1,23 @@
+# -*- coding: utf-8 -*-
+ENTRIES = [
+("SCOPE_TITLE", "Map scope", "Harita kapsamı"),
+("SCOPE_REGIONAL", "Regional", "Bölgesel"),
+("SCOPE_WORLD", "Whole world", "Tüm dünya"),
+("SCOPE_FAST", "Faster: your region and its neighbours are played, the rest is a frozen backdrop.", "Daha hızlı: bölgeniz ve komşuları oynanır, geri kalanı donmuş bir fon olarak kalır."),
+("SCOPE_SLOW", "Slower on phones: every polity on the map is simulated.", "Telefonlarda daha yavaş: haritadaki her devlet simüle edilir."),
+("SCOPE_INFO", "{polities} polities and {provinces} of {all} provinces are in play.", "{polities} devlet ve {all} eyaletten {provinces} tanesi oyunda."),
+("SCOPE_OUTER", "Outer world", "Dış dünya"),
+("SCOPE_OUTER_TAP", "Outer world: this land lies beyond the theatre of this campaign and is frozen.", "Dış dünya: bu topraklar seferin harekât alanının dışında ve donmuş durumda."),
+("SCOPE_ACTIVE", "Map scope: regional ({polities} polities in play). Outer world is frozen.", "Harita kapsamı: bölgesel ({polities} devlet oyunda). Dış dünya donmuş durumda."),
+("SET_SCOPE", "Map scope (new games)", "Harita kapsamı (yeni oyunlar)"),
+("SET_SCOPE_AUTO", "Auto", "Otomatik"),
+("SET_SCOPE_REGIONAL", "Regional", "Bölgesel"),
+("SET_SCOPE_WORLD", "Whole world", "Tüm dünya"),
+("SET_SCOPE_HINT", "Large scenarios can play on your region only (faster, recommended on phones). Auto picks Regional for big scenarios on phones.", "Büyük senaryolar yalnızca bölgenizde oynanabilir (daha hızlı, telefonlarda önerilir). Otomatik, telefonlarda büyük senaryolar için Bölgesel'i seçer."),
+("MOVE_ERR_OUT_OF_THEATRE", "That land lies in the outer world, beyond this theatre.", "Bu topraklar harekât alanının dışında, dış dünyada."),
+("WAR_ERR_OUT_OF_THEATRE", "That state lies in the outer world, beyond this theatre.", "Bu devlet harekât alanının dışında, dış dünyada."),
+("FOG_SEEN", "seen: about {lo}-{hi}", "görülen: yaklaşık {lo}-{hi}"),
+("FOG_LAST", "last seen turn {turn}: about {lo}-{hi}", "son görülen (tur {turn}): yaklaşık {lo}-{hi}"),
+("FOG_UNKNOWN", "Unknown", "Bilinmiyor"),
+("SET_FOG_INFO", "Fog of war: you see foreign armies and fleets only for yourself, allies, vassals and your overlord, in the land next to your provinces and armies (one step, two for forts of level 3 and skilled generals), across straits, and where spies or fleets watch. Elsewhere you see the last known position, or nothing.", "Savaş sisi: yabancı ordu ve donanmaları yalnızca kendiniz, müttefikleriniz, vasalleriniz ve hükümdarınız için; eyaletlerinizin ve ordularınızın yanındaki topraklarda (bir adım, 3. seviye kaleler ve usta komutanlarla iki adım), boğazların karşı yakasında ve casusların ya da donanmaların gözetlediği yerlerde görürsünüz. Başka yerde son bilinen konumu görürsünüz, yoksa hiçbir şey."),
+]

@@ -97,7 +97,7 @@ static func adopt(s: Dictionary, def: Dictionary, cid: String, include_global: b
 		var ob: Dictionary = (o as Dictionary).duplicate(true)
 		if not is_global(ob):
 			ob["for"] = [cid]
-		if have.has(_key(ob, cid)):
+		if have.has(_key(ob, cid)) or out_of_scope(s, ob):
 			continue
 		ob["done"] = false
 		_capture_base(s, cid, ob)
@@ -188,6 +188,31 @@ static func culture_share(s: Dictionary, cid: String) -> float:
 		if str(s["provinces"][pid].get("culture", "")) == cul:
 			n += 1
 	return float(n) / float(own.size())
+
+## Regional map scope: an objective whose targets lie (partly) in the frozen outer world can never be met, so it is not offered.
+static func out_of_scope(s: Dictionary, ob: Dictionary) -> bool:
+	if not RegionScope.is_regional(s):
+		return false
+	match str(ob.get("type", "")):
+		"own_all":
+			for pid in matched_provinces(ob):
+				if RegionScope.is_outer_province(s, pid):
+					return true
+		"own_provinces", "control_provinces":
+			var n := 0
+			for pid in matched_provinces(ob):
+				if not RegionScope.is_outer_province(s, pid):
+					n += 1
+			return n < int(ob.get("count", 1))
+		"capital_of":
+			return RegionScope.is_outer_province(s, str(ob.get("province", "")))
+		"alliance_with", "vassalize", "destroy":
+			return RegionScope.is_outer_country(s, str(ob.get("target", "")))
+	return false
+
+## Drops the adopted objectives that became unreachable when the scope was applied.
+static func filter_scope(s: Dictionary) -> void:
+	s["objectives"] = (s["objectives"] as Array).filter(func(o: Variant) -> bool: return not out_of_scope(s, o as Dictionary))
 
 static func matched_provinces(ob: Dictionary) -> Array:
 	var out: Array = []

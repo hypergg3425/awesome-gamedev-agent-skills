@@ -137,7 +137,7 @@ func _pcalc() -> bool:
 	var cache: Dictionary = s["_c"].get("pcalc", {})
 	s["_c"]["pcalc"] = cache
 	_calc_todo = []
-	for pid in Defs.province_ids:
+	for pid in RegionScope.active_pids(s):
 		var o: String = s["provinces"][pid]["owner"]
 		if o != "" and o != "REB" and not cache.has(pid):
 			Mods.country(s, o)

@@ -43,7 +43,7 @@ static func _relations(b: VBoxContainer, screen: CampaignScreen) -> void:
 			key = 4
 		if str(oid).begins_with("NAT_"):
 			key = 5
-		list.append([key, -DiplomacySystem.power_score(s, oid), oid])
+		list.append([key, -FogIntel.safe_power(s, me, oid, FogUI.on(s)), oid])
 	list.sort()
 	for it in list:
 		var oid: String = it[2]
@@ -128,9 +128,7 @@ static func _country_detail(b: VBoxContainer, screen: CampaignScreen, oid: Strin
 	Sheet.kv(top, Loc.t("DIPLO_THEIR_OPINION"), "%+d" % int(GS.opinion(s, me, oid)))
 	Sheet.kv(top, Loc.t("DIPLO_TRUST"), "%d" % int(float(r["trust"])))
 	Sheet.kv(top, Loc.t("C_PROVINCES"), str(GS.owned(s, oid).size()))
-	var mil := AISystem.visible_strength(s, me, oid)
-	var exact: bool = not FogUI.on(s) or oid == me or GS.allied(s, me, oid) or GS.overlord_of(s, oid) == me or GS.overlord_of(s, me) == oid
-	Sheet.kv(top, Loc.t("C_MILITARY"), "%s %s" % [UI.fmt(mil) if exact else FogUI.approx_text(mil), Loc.t("UI_REGIMENTS")])
+	Sheet.kv(top, Loc.t("C_MILITARY"), FogUI.strength_text(FogIntel.strength(s, me, oid, FogUI.on(s))))
 	Sheet.kv(top, Loc.t("C_RELIGION"), Fmt.religion_name(oc["religion"]))
 	Sheet.kv(top, Loc.t("C_INFAMY"), "%d" % int(float(oc.get("infamy", 0.0))))
 	var ol := GS.overlord_of(s, oid)

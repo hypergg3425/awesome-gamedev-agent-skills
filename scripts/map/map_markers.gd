@@ -27,6 +27,8 @@ static func cities(s: Dictionary, prov_center: Array) -> Array:
 	for i in Defs.province_ids.size():
 		var pid: String = Defs.province_ids[i]
 		var p: Dictionary = s["provinces"][pid]
+		if p.get("outer", false):
+			continue   # frozen outer world: no city glyphs or labels
 		var pd: Dictionary = Defs.provinces[pid]
 		var names: Array = pd.get("cities", [])
 		var rank := city_rank(s, pid)
@@ -155,6 +157,14 @@ static func army_tokens(s: Dictionary, viewer: String, selected_army: String, pr
 		groups[k]["n"] = float(groups[k]["n"]) + UnitUtil.army_size(a)
 		if aid == selected_army:
 			groups[k]["sel"] = true
+	if fog:   # last-known positions of forces that left the viewer's sight (faded, no count)
+		for g in FogIntel.ghosts(s, viewer, true):
+			var gk: String = str(g["pid"]) + "|" + str(g["owner"]) + ("|n" if g["naval"] else "")
+			if groups.has(gk) or not Defs.province_index.has(g["pid"]):
+				continue
+			groups[gk] = {"pid": g["pid"], "pos": prov_center[Defs.province_index[g["pid"]]], "owner": g["owner"], "n": 0.0, "naval": g["naval"], "sel": false,
+				"own": false, "shared": false, "hostile": false, "ghost": true, "turn": int(g["turn"]), "color": MapModes.country_color(s, str(g["owner"])), "slot": 0, "slots": 1}
+			order.append(gk)
 	var by_pid := {}
 	for k in order:
 		var g: Dictionary = groups[k]

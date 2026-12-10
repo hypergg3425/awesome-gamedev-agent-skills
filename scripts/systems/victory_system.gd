@@ -7,7 +7,7 @@ const HOLD_TURNS := 16
 const MIN_VICTORY_TURN := 60
 
 static func total_provinces(s: Dictionary) -> int:
-	return Defs.province_ids.size()
+	return RegionScope.active_pids(s).size()   # a regional map scope counts the theatre only
 
 static func major(s: Dictionary, cid: String) -> bool:
 	var c: Dictionary = s["countries"][cid]

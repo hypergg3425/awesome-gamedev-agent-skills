@@ -16,6 +16,7 @@ const DEFAULTS := {
 	"confirm_actions": true,
 	"performance": "auto",
 	"map_detail": "auto",
+	"map_scope": "auto",
 	"fps_cap": 0,
 	"army_markers": true,
 	"fog_of_war": true,
