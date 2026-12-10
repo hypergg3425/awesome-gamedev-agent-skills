@@ -9,6 +9,7 @@ const MAX_CACHE := 320
 static var _lib: Dictionary = {}
 static var _loaded := false
 static var _tex: Dictionary = {}
+static var _retired: Dictionary = {}   ## previous generation: still alive for one more eviction so freshly queued draw commands never see a freed texture
 
 static func library() -> Dictionary:
 	if not _loaded:
@@ -175,7 +176,8 @@ static func texture(flag: Dictionary, fallback: Color, w: int, h: int) -> ImageT
 	if _tex.has(key):
 		return _tex[key]
 	if _tex.size() >= MAX_CACHE:
-		_tex.clear()
+		_retired = _tex   # NOT freed: a Control that drew it earlier may still hold the RID in its canvas item (freed RID = white rectangle on screen)
+		_tex = {}
 	var img := render_image(flag, fallback, w, h)
 	img.generate_mipmaps()
 	var t := ImageTexture.create_from_image(img)
@@ -184,3 +186,4 @@ static func texture(flag: Dictionary, fallback: Color, w: int, h: int) -> ImageT
 
 static func clear_cache() -> void:
 	_tex.clear()
+	_retired.clear()

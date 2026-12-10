@@ -52,15 +52,24 @@ static func shape_poly(shape: String) -> PackedVector2Array:
 
 static var _src: Dictionary = {}
 
+## Decode the PNG bytes directly. The files are imported with importer=keep (see assets/flags/*.png.import) so they ship in the
+## export as plain files; load()/Texture2D.get_image() is avoided because on a GPU renderer it is a texture read-back.
+static func load_flag_source(path: String) -> Image:
+	if not _src.has(path):
+		var img: Image = null
+		if FileAccess.file_exists(path):
+			var im := Image.new()
+			if im.load_png_from_buffer(FileAccess.get_file_as_bytes(path)) == OK:
+				img = im
+		_src[path] = img
+	return _src[path]
+
 ## Verified real image (Wikimedia Commons PNG under assets/flags/, see data/flags_sources.json): aspect-preserving fit,
 ## Lanczos/cubic resample, thin outline like the painted flags. Falls back to a grey frame if the file cannot be loaded.
 static func render_image_flag(spec: Dictionary, w: int, h: int) -> Image:
 	var path := str(spec.get("image", ""))
-	if not _src.has(path):
-		var tex: Texture2D = load(path) as Texture2D if ResourceLoader.exists(path) else null
-		_src[path] = tex.get_image() if tex != null else null
 	var out := Image.create_empty(w, h, false, Image.FORMAT_RGBA8)
-	var src: Image = _src[path]
+	var src: Image = load_flag_source(path)
 	if src == null:
 		out.fill(Color(0.5, 0.5, 0.5))
 		return out
