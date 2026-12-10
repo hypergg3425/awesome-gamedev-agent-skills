@@ -41,6 +41,15 @@ Rendering: software rasteriser at 3-4x supersampling, Lanczos downscale, subtle 
 
 All drawings are original vector code (no copied artwork). Inscriptions (Arabic mottos etc.) are deliberately not rendered.
 
+## Device bugs fixed in v2.7 (WS-AA): white flags on a real phone
+
+Symptom (Android, modern_world): Turkiye, Azerbaijan, Iran, Greece ... were plain white rectangles in the HUD and the diplomacy list while flags in a freshly opened dialog looked fine. They are painted flags, not images, so the PNG import was never the problem.
+* **Root cause:** `FlagLib` keeps at most `MAX_CACHE` (320) textures and used to `clear()` the whole dictionary when full. A `FlagView` that had already drawn keeps only the texture RID in its canvas item; once the cache dropped the last reference the `ImageTexture` was freed and the renderer fell back to the default white texture, until the control happened to redraw. Opening a list of ~190 countries at several pixel sizes (phone dpi makes every size distinct) overflowed the cache and whitened the HUD flag and the first rows. Desktop test scenes never exceeded the cache.
+* **Fix:** `FlagView` holds a reference to the texture it drew (`_shown`), `CountryList` holds the textures of the current draw, and `FlagLib` keeps the previous generation alive (`_retired`) when evicting. `FlagView` also draws an aspect-correct rectangle (`fit_rect`) and is created with SHRINK_CENTER size flags so a container never stretches it.
+* **Proof:** `tests/flag_gpu_probe.tscn` (real renderer, xvfb) draws a flag, churns the cache and compares screenshots: before the fix mean pixel difference 0.109 (white), after 0.0000. `tests/t_flags_render.gd::test_cache_eviction_keeps_held_textures` covers it headless.
+* **Image flags (hardening):** `assets/flags/*.png.import` use `importer="keep"`: the PNGs ship as plain files and `FlagPaint.load_flag_source` decodes them with `Image.load_png_from_buffer` (no `Texture2D.get_image()` GPU read-back, no VRAM-compressed variant). `tools/pack_test.sh` exports a PCK with the Android preset filters and runs `flags_render` and `flags_real` from that pack (3435 checks, 0 failures).
+* **Test:** `t_flags_render` renders every library flag (and every scenario country) at two sizes and fails on blank / plain white / uniform / grey-fallback images (stddev check); `ui_layout_check` asserts the same for every visible `FlagView` plus aspect within 5%.
+
 ## Spec language
 
 `{ar, shape: rect|swallow|pennant|tails|banner|nepal, ops:[[op,...],...]}`. Coordinates are fractions of the current frame; thickness/charge sizes are fractions of frame height. Colours: tincture names (gules, azure, or, argent, sable, vert, purpure...) or `#rrggbb`.

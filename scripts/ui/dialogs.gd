@@ -39,7 +39,7 @@ static func dismiss_top(host: Control) -> bool:
 		return true
 	return false
 
-## Builds dim -> safe margin -> centred Sheet panel -> [header slot, scroll(content)]. Returns {box, head, panel, dim}.
+## Builds dim -> safe margin -> centred Sheet panel -> [header slot, scroll(content), footer slot]. Returns {box, head, foot, panel, dim}.
 static func frame(dim: Control, width: float) -> Dictionary:
 	var area := free_area(dim.get_parent() as Control)
 	var m := MarginContainer.new()
@@ -69,15 +69,18 @@ static func frame(dim: Control, width: float) -> Dictionary:
 	v.add_theme_constant_override("separation", 12)
 	v.size_flags_horizontal = Control.SIZE_EXPAND_FILL
 	sc.add_child(v)
+	var foot := VBoxContainer.new()   # fixed footer (action buttons) below the scrolling body; empty for most dialogs
+	outer.add_child(foot)
 	var max_h := area.size.y - 2.0 * MARGIN - 40.0
 	var fit := func() -> void:
-		var head_h := head.get_combined_minimum_size().y + 8.0
+		var head_h := head.get_combined_minimum_size().y + foot.get_combined_minimum_size().y + 8.0
 		sc.custom_minimum_size.y = minf(v.get_combined_minimum_size().y, maxf(80.0, max_h - head_h - 40.0))
 	v.minimum_size_changed.connect(fit)
 	head.minimum_size_changed.connect(fit)
+	foot.minimum_size_changed.connect(fit)
 	fit.call_deferred()
 	Anim.pop_in.call_deferred(pc)
-	return {"box": v, "head": head, "panel": pc, "dim": dim}
+	return {"box": v, "head": head, "foot": foot, "panel": pc, "dim": dim}
 
 static func _title_row(head: VBoxContainer, title: String, close: Callable = Callable()) -> void:
 	var h := HBoxContainer.new()

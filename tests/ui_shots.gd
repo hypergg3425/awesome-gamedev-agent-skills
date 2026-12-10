@@ -1,9 +1,11 @@
 extends Node
-## Renders the main screens and saves PNGs (run under Xvfb). Usage: ui_shots.tscn -- <outprefix> [lang] [touch=1] [only=campaign,province_info,sheet_politics,country,...]
+## Renders the main screens and saves PNGs (run under Xvfb). Usage: ui_shots.tscn -- <outprefix> [lang] [touch=1] [size=WxH scenario=id:TAG only=campaign,province_info,sheet_politics,country,...]
 
 var out := "/tmp/claude-0/ui"
 
 var only: Array = []
+var scen := "early_modern"
+var player := "FRA"
 
 func _want(name: String) -> bool:
 	return only.is_empty() or name in only
@@ -24,12 +26,8 @@ func _show(scene: Node) -> void:
 		c.queue_free()
 	add_child(scene)
 
-func _battle(cs: CampaignScreen) -> void:
-	var me: String = Game.active_player
-	var rep := {"attackers": {"owners": [me]}, "defenders": {"owners": ["ENG"]}, "winner": "attacker", "terrain": "plains", "weather": 1, "width": 20, "fort": 1.5,
-		"start_a": 12.0, "start_d": 9.0, "loss_a": 2.0, "loss_d": 5.0, "end_a": 10.0, "end_d": 4.0, "pid": Game.pc().get("capital", ""),
-		"reasons": ["BR_WHY_NUMBERS", "BR_WHY_TERRAIN"], "factors": {"BR_F_FIRE": [10.0, 7.0], "BR_F_SHOCK": [8.0, 9.0]}}
-	BattleReportView.show_reports(cs.overlay_layer, Game.state, [rep], func() -> void: pass)
+func _battle(cs: CampaignScreen, naval := false) -> void:
+	BattleReportView.show_reports(cs.overlay_layer, Game.state, [UiFixtures.battle_report(Game.state, Game.active_player, naval)], func() -> void: pass)
 
 func _ready() -> void:
 	var args := OS.get_cmdline_user_args()
@@ -42,6 +40,12 @@ func _ready() -> void:
 		if a == "touch=1":
 			Layout.override_mobile = true
 			Layout.override_dpi = 420.0
+		elif a.begins_with("size="):
+			var p := a.get_slice("=", 1).split("x")
+			get_window().size = Vector2i(int(p[0]), int(p[1]))
+		elif a.begins_with("scenario="):
+			scen = a.get_slice("=", 1).get_slice(":", 0)
+			player = a.get_slice("=", 1).get_slice(":", 1)
 		elif a.begins_with("only="):
 			only = a.get_slice("=", 1).split(",", false)
 	Layout.install(get_window())
@@ -57,12 +61,12 @@ func _ready() -> void:
 	var sel: Control = load("res://scenes/menus/scenario_select.tscn").instantiate()
 	_show(sel)
 	await _snap("scenarios")
-	Nav.scenario_id = "early_modern"
+	Nav.scenario_id = scen
 	var cs: Control = load("res://scenes/menus/country_select.tscn").instantiate()
 	_show(cs)
 	await get_tree().create_timer(0.3).timeout
 	await _snap("country")
-	var r: Dictionary = Game.new_game("early_modern", "FRA", "normal", 5)
+	var r: Dictionary = Game.new_game(scen, player, "normal", 5)
 	print("new_game ", r)
 	var camp: Control = load("res://scenes/campaign/campaign.tscn").instantiate()
 	_show(camp)
@@ -73,7 +77,7 @@ func _ready() -> void:
 		cscr.open_sheet(sh)
 		await _snap("sheet_" + sh)
 	cscr.close_sheets()
-	cscr.select_province("fra_normandy")
+	cscr.select_province(Game.pc().get("capital", ""))
 	await _snap("province_info")
 	cscr.province_panel.tab = "build"
 	cscr.province_panel.refresh()
@@ -87,6 +91,8 @@ func _ready() -> void:
 		"dialog_load": func() -> void: SaveLoadDialog.show_load(cscr.overlay_layer, func() -> void: pass),
 		"dialog_event": func() -> void: EventDialog.show_event(cscr.overlay_layer, Game.state, {"id": Defs.events.keys()[0], "uid": "shot", "cid": Game.active_player, "pid": "", "other": ""}, func() -> void: pass),
 		"dialog_battle": func() -> void: _battle(cscr),
+		"dialog_naval": func() -> void: _battle(cscr, true),
+		"dialog_proposal": func() -> void: DiplomacyPrompts.show_request(cscr.overlay_layer, UiFixtures.proposal(Game.state, Game.active_player)),
 	}
 	for k in dlg_shots:
 		if _want(k):

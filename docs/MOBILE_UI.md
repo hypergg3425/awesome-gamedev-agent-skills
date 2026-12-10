@@ -84,3 +84,15 @@ Phone test (2000x900, TR) showed side panels with ~110 px tall tab rows and 1-2 
   pending move preview, so the next turn starts with the first-tap rule (tap = select unit, second tap = select land). Test: `ui_interaction::_test_end_turn`.
 * Test tooling: `ui_shots` takes `only=<names>`; run tests with `XDG_DATA_HOME` pointing at a scratch dir (the shared user `settings.cfg` carried `text_scale=1.3`),
   `ui_layout_check` now forces `text_scale` 1.0 unless `scale=` is given.
+
+## Real-device defects (WS-AA, v2.7)
+Found on a 2000x900 Turkish phone after every headless / xvfb test passed:
+* **White flags** - flag texture cache eviction (see docs/FLAGS.md "Device bugs"). `tests/flag_gpu_probe.tscn` reproduces it on a real renderer.
+* **One-letter-per-line labels / stretched flag** (proposal dialog): a wrapping `Label` inside an `HBoxContainer` has ~0 minimum width, so it was squeezed to
+  one character while the row grew tall and stretched the flag. `UI.label(..., wrap=true)` now sets EXPAND_FILL and a 96 px minimum width; `FlagView.make`
+  uses SHRINK_CENTER and draws `fit_rect()` (flag aspect). `ui_layout_check::_check_label_shape/_check_flag` assert: wrapping label >= 6 chars wide, short
+  labels not taller than 6 lines, no flag control off its designed aspect by > 5%, no blank flag.
+* **Battle report clipped**: `Dialogs.frame` now has a fixed footer slot (`foot`); `BattleReportView` puts title + verdict in the fixed header, the scrolling body
+  in the middle (no nested scroll for the factor table) and the Next/Close button in the footer; the stray yellow "clash" dashes are gone and the unit-square
+  area is sized from the unit count. Covered for land, naval, proposal and the longest event in `ui_layout_check` (`UiFixtures` in `tests/ui_fixtures.gd`).
+* Tooling: `ui_shots` takes `size=WxH scenario=id:TAG`; `tools/pack_test.sh` runs suites from an exported PCK (`test_runner` now accepts `*.gd.remap`).

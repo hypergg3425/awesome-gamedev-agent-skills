@@ -1,3 +1,4 @@
+class_name TFlagsRender
 extends TestCase
 ## Every flag in the library, rendered from its data, must be a real picture: not blank, not one flat colour, not the grey
 ## "could not load" fallback. Image flags must decode from the plain PNG bytes (importer=keep), which also holds in an exported pack
