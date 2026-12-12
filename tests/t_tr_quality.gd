@@ -267,3 +267,41 @@ func test_numbers_and_plurals_have_no_english_plural_forms() -> void:
 			if rx.search(str(Loc.strings[k].get(lang, ""))) != null:
 				bad.append("%s[%s]" % [k, lang])
 	ok(bad.is_empty(), "'(s)' style plurals (%d): %s" % [bad.size(), str(bad.slice(0, 6))])
+
+## No English epithet ("the Bold", "the Long Marches") may reach a Turkish battle report or ruler / general label.
+func test_no_english_epithet_in_turkish_names() -> void:
+	var prev := Loc.lang
+	Loc.set_language("tr")
+	var names: Array = []
+	for sn in PoliticsSystem.SURN:
+		names.append("Aron " + str(sn))
+	var n_real := 0
+	for sid in Defs.all_scenarios():
+		var s := new_state(str(sid))
+		for cid in GS.alive_countries(s):
+			if cid == "REB":
+				continue
+			var c: Dictionary = s["countries"][cid]
+			names.append(str(c["ruler"]["name"]))
+			var dyn: Variant = c.get("dyn")
+			if dyn is Dictionary:
+				for r in (dyn as Dictionary).get("royals", []):
+					names.append(str((r as Dictionary)["name"]))
+			for i in 3:
+				names.append(str(Commanders.make(s, cid, 5, i == 2)["name"]))
+		for aid in s["armies"]:
+			var g: Variant = s["armies"][aid].get("general")
+			if g is Dictionary:
+				names.append(str((g as Dictionary)["name"]))
+				n_real += 1
+	var rx := RegEx.create_from_string("(^| )the ")
+	var leaks: Array = []
+	for nm in names:
+		var shown := Loc.person(str(nm))
+		if rx.search(shown) != null:
+			leaks.append("%s -> %s" % [nm, shown])
+	var rep_name := Loc.person(str(Combat.commander_info({"gen": {"name": "Hasan Pasha the Bold", "tac": 4, "traits": []}}).get("name", "")))
+	ok(rep_name != "" and rx.search(rep_name) == null, "battle report commander name localised: %s" % rep_name)
+	Loc.set_language(prev)
+	ok(names.size() > 200, "checked %d names (%d real generals)" % [names.size(), n_real])
+	ok(leaks.is_empty(), "English epithets in Turkish names (%d): %s" % [leaks.size(), str(leaks.slice(0, 8))])

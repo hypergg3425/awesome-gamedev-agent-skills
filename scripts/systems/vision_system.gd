@@ -12,7 +12,8 @@ extends RefCounted
 ##     (range 0, no outward ring) in both modes
 ##   * the country modifier "vision_range" (techs / buildings) adds hops to the viewer's own reach
 ##   * spy networks: level >= 2 shows the target's capital region, level >= 4 the whole target
-##   * fleets watch their sea zone: foreign fleets in ports of that zone are visible
+##   * the viewer's own fleets watch their sea zone: foreign fleets in ports of that zone are visible. Allied / vassal
+##     fleets reveal only the port they stand in (like any allied army), never the rest of their zone
 ## The result is cached in state["_c"]["vision"], keyed by viewer and a signature of everything it depends on.
 
 const OFF := "off"
@@ -151,13 +152,12 @@ static func compute(s: Dictionary, viewer: String) -> Dictionary:
 		land[pid] = true
 	var naval := land.duplicate()
 	var zones := {}
-	for cid in group:
-		for aid in (GS.armies_by_owner(s).get(cid, []) as Array):
-			var a2: Dictionary = s["armies"][aid]
-			if bool(a2.get("naval", false)):
-				var z := SeaZones.zone_of_fleet(a2)
-				if z != "":
-					zones[z] = true
+	for aid in (GS.armies_by_owner(s).get(viewer, []) as Array):
+		var a2: Dictionary = s["armies"][aid]
+		if bool(a2.get("naval", false)):
+			var z := SeaZones.zone_of_fleet(a2)
+			if z != "":
+				zones[z] = true
 	for z in zones:
 		for pid in SeaZones.members(z):
 			naval[pid] = true
