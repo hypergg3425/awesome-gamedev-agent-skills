@@ -215,6 +215,8 @@ func apply_quality() -> void:
 		border_lines.update_zoom(zoom)
 	if water_layer:
 		water_layer.redraw_chunks()
+	if feature_layer:
+		feature_layer.refresh_zoom()
 
 ## Coast polylines of every province grouped in chunks (culling): full detail for zoom >= 1, a decimated and smoothed
 ## (Chaikin) copy for the world view. Water bands go under the land, the shoreline over the provinces.

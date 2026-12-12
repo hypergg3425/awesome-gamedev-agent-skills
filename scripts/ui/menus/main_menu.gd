@@ -154,7 +154,9 @@ func _utility_row() -> Control:
 
 func _continue() -> void:
 	var r: Dictionary = Game.load_game("last")
-	if r.get("ok", false):
+	if r.get("ok", false) and r.has("fell_back_to"):
+		Dialogs.confirm(self, Loc.t("SAVE_RECOVERED"), Loc.t("SAVE_FELL_BACK"), func() -> void: Nav.go(get_tree(), "campaign"), Loc.t("MENU_CONTINUE"), true)
+	elif r.get("ok", false):
 		Nav.go(get_tree(), "campaign")
 	else:
 		Dialogs.info(self, Loc.t("SAVE_LOAD_FAILED"), NoteFmt.error_text(str(r.get("reason", ""))))

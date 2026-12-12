@@ -169,3 +169,35 @@ Golden state hashes (60 turns, extended, seed 1) are unchanged: medieval_europe 
 | third_crusade | 613 ms | 242 ms | 185 / 50 | 112 / 156 |
 
 modern_world Regional is under the 300 ms target (worst single turn 390 ms, first turn). Remaining cost is the in-theatre AI/economy plus fixed per-turn passes over all 1452 provinces (cache rebuild, trade array setup). Phone figures are not measured (no device); expect roughly the same ratio. Render cost was not measured on a GPU: the shared province mesh is unchanged, the saving is camera limits (the view fits the ~30 % theatre, so far fewer labels/cities/borders are in view), no outer labels/cities/tokens and hidden outer-internal borders.
+
+## Workstream AE: turn-time attempt, device diagnostics, auto quality, save robustness
+### Turn time (modern_world, extended map, Whole world scope, 176 polities)
+Method: `tests/perf.tscn -- modern_world 10 1` (10 AI-only turns from the start, seed 1, headless desktop, 4 shared cores). `TurnRun` now records the time of every step
+(`step_total_ms`, printed as `PERF-STEPS`, mean of turns 2..10) and puts it in the turn summary (`summary["step_ms"]`, used by the in-game overlay and the log).
+A/B: the pre-AE tree (git archive of de7ae07 plus only the two timing lines) and this tree were run interleaved on the same machine, 5 pairs.
+| | before | after |
+|---|---:|---:|
+| mean ms/turn (5 runs, range) | 878 (860-915) | 857 (835-876) |
+| quantize steps (3 steps -> 1 parallel step), ms | 42 + 10 + 12 = 64 | 39-48 |
+| _ai / _trade / _economy / _politics / _diplomacy / _population / _pcalc, ms | 185 / 87 / 73 / 65 / 80 / 50 / 67-72 | unchanged within noise (184 / 88 / 72-74 / 66 / 81 / 52 / 63-74) |
+**The <600 ms target is NOT met (about 860 ms, -2.4% only).** What changed (all exact, golden hashes identical before/after: modern_world 20 turns 564781310, medieval_europe 2046731488):
+* `GS.quantize` of `countries` and `provinces` (6 id chunks each) plus relations and the remaining top-level tables run as one worker-thread group task (disjoint subtrees), -20 ms on a quiet machine.
+* `DoctrineSystem`: sorted id lists cached, composition shares computed once per review instead of once per candidate doctrine (about -3 ms/turn in a real run; a probe that
+  ran the review on every country every turn overstated it at 16 ms, because the review only runs every 4th turn per country).
+Profile of where the rest goes (temporary timers, not kept): AI 185 ms = build search 57, military 90 (threat estimate 31: 171 `visible_strength` calls/turn at ~150 us each, almost all inside `EspionageSystem.refine_strength`
+-> `Mods.country` of the target being rebuilt lazily after each cache wipe; naval 15; orders 13), AI economy 61, diplomacy 21. Per-province passes (pcalc, trade payouts, population, quantize) are about 300 ms together.
+Not done, and why: the price-dependent per-province calc and the per-turn country-mod cache cannot be reused across turns without changing results (mods depend on stability, which politics changes every turn);
+staggering politics/economy halves of the polities changes trajectories and needs rate compensation for every counter (see round 2 above). Dormant micro-states are already cheap (65 polities with 1-2 provinces cost 7 + 16 + 17 ms for
+economy, politics, AI together), so skipping them would not reach 600 ms. Reaching 600 ms needs native code or a deliberate balance change, not more micro-optimisation.
+
+### Device diagnostics (Settings > Developer; off by default)
+* `Diag` autoload: rotating log `user://logs/imperium.log` (192 KB x 4 files) with a session header (model, OS, CPU, RAM, renderer, GPU, screen, build), engine/GDScript errors and warnings (`DiagLogger`, an `OS.add_logger` Logger, queue drained on the main thread), one line per turn (total ms, slowest step), pause/resume lines.
+* Overlay (`DebugOverlay`, Settings "debug_overlay"): frame ms / fps / worst of the last 120 frames, quality tier, last turn ms and slowest step, static memory, texture memory, object count. Ignores input. Viewed at 854x393 touch layout (screenshots from `tests/ui_diag_shot.tscn`).
+* "Export diagnostics" writes `user://logs/diagnostics_<time>.txt` (device, quality, frame stats, memory, last 30 turns, last 200 log lines; the newest 5 files are kept) and copies the first 6000 characters to the clipboard. There is no Android share sheet (that needs a plugin); the dialog shows the file path.
+* Not measured: anything on a real phone. Desktop xvfb frame times are software GL and meaningless.
+### Auto quality
+`PerfProfile.auto_tier_for`: phones with less than 3.5 GB RAM (`OS.get_memory_info`) or fewer than 6 cores are Low. Low now also skips rivers and UI tweens (on top of: flat relief/ocean, no coast bands, no AA lines, no particles, 30 fps, classic map).
+While the player pans/zooms on a phone in auto mode, `AutoQuality` judges 40-frame windows; three consecutive windows above 38 ms average drop one tier (at most two), re-applied to the map live and logged. An explicit tier choice is never overridden. Thresholds are estimates.
+### Save robustness
+`t_crash_robust`: kill at every stage of the atomic write (half temp file, complete unmoved temp file, half backup), kill between the two autosave slots, app pause/resume while `autosave_async` runs, overlapping async autosaves, 14 structurally damaged but checksum-valid save bodies, random byte damage, failed `Game.load_game` leaves the running campaign untouched, `load_best` falls back to an autosave.
+The structural cases found a real bug: a checksum-valid save with a wrong top-level type (e.g. `countries` a string or `{}`) raised script errors inside `RegionScope.migrate` / `validate_state`; `Saves.shape_errors` now rejects them as SAVE_ERR_INVALID before anything touches them. Continue now falls back to the newest valid autosave when `last` is unreadable (with a notice).

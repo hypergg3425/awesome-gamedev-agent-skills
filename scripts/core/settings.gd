@@ -25,6 +25,7 @@ const DEFAULTS := {
 	"autosave": true,
 	"difficulty": "normal",
 	"tutorial_done": false,
+	"debug_overlay": false,
 }
 
 var values: Dictionary = {}
