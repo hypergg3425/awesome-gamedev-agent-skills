@@ -92,7 +92,7 @@ func new_game(scenario_id: String, player: String, difficulty: String = "normal"
 	return {"ok": true}
 
 func load_game(slot: String) -> Dictionary:
-	var r: Dictionary = Saves.load_slot(slot)
+	var r: Dictionary = Saves.load_best(slot)
 	if not r["ok"]:
 		return r
 	state = r["state"]

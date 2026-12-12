@@ -37,6 +37,10 @@ static func fmt_num(v: float, decimals: int = 0) -> String:
 		s = _group(int(round(a)), tr)
 	return ("-" + s) if neg else s
 
+## Plain decimal text in the active locale ("1.5" en, "1,5" tr), no grouping or abbreviation.
+static func dec(v: float, decimals: int = 1) -> String:
+	return _decimal(("%." + str(decimals) + "f") % v, Loc.lang == "tr")
+
 static func _decimal(txt: String, tr: bool) -> String:
 	return txt.replace(".", ",") if tr else txt
 

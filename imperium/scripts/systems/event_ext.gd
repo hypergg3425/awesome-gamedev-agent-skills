@@ -240,6 +240,17 @@ static func signed(v: float) -> String:
 	var r := roundf(v * 10.0) / 10.0
 	return ("+%s" % str(r).trim_suffix(".0")) if r > 0.0 else str(r).trim_suffix(".0")
 
+## A modifier value: fractions are shown as a locale-formatted percentage, larger numbers as plain signed values.
+static func _mod_text(v: float) -> String:
+	if absf(v) < 1.0:
+		return _pct_text(v * 100.0)
+	return signed(v)
+
+## Signed percentage in locale format with a decimal only when needed ("+%10", "-5,5%").
+static func _pct_text(pct: float) -> String:
+	var r := roundf(pct * 10.0) / 10.0
+	return Util.pct_n(r, 0 if is_equal_approx(r, roundf(r)) else 1, true)
+
 static func describe(fx: Dictionary) -> String:
 	var t := str(fx.get("type", ""))
 	var key := "EVFX_" + t
@@ -255,8 +266,9 @@ static func describe(fx: Dictionary) -> String:
 			var parts: Array = []
 			for k in (fx.get("mods", {}) as Dictionary):
 				var mk := "MOD_" + str(k).to_upper()
-				parts.append("%s %s" % [Loc.t(mk) if Loc.strings.get(mk) != null else str(k), signed(float(fx["mods"][k]) * (100.0 if absf(float(fx["mods"][k])) < 1.0 else 1.0)) + ("%" if absf(float(fx["mods"][k])) < 1.0 else "")])
+				parts.append("%s %s" % [Loc.t(mk) if Loc.strings.get(mk) != null else str(k), _mod_text(float(fx["mods"][k]))])
 			p["x"] = ", ".join(parts)
+		"pop_pct", "province_pop_pct": p["v"] = _pct_text(float(fx.get("value", 0)))
 		"add_regiments": p["x"] = Loc.tx(Defs.units.get(str(fx.get("unit", "")), {}).get("name", str(fx.get("unit", ""))))
 	return Loc.tf(key, p)
 

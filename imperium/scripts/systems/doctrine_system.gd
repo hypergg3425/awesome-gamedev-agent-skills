@@ -25,12 +25,18 @@ static func get_def(did: String) -> Dictionary:
 static func doctrine_name(did: String) -> String:
 	return Loc.tx(get_def(did).get("name"))
 
+static var _slot_ids: Dictionary = {}
+
+## Sorted doctrine ids of a slot (cached; treat the result as read-only).
 static func ids_for_slot(slot: String) -> Array:
+	if _slot_ids.has(slot):
+		return _slot_ids[slot]
 	var out: Array = []
 	for did in defs():
 		if str(defs()[did]["slot"]) == slot:
 			out.append(did)
 	out.sort()
+	_slot_ids[slot] = out
 	return out
 
 static func is_unlocked(s: Dictionary, cid: String, did: String) -> bool:
@@ -155,9 +161,9 @@ static func adopt(s: Dictionary, cid: String, to: String) -> Dictionary:
 
 ## --- AI -----------------------------------------------------------------------------------------------
 ## Score a doctrine for a country's actual army and personality.
-static func ai_score(s: Dictionary, cid: String, did: String, pers: String) -> float:
+static func ai_score(s: Dictionary, cid: String, did: String, pers: String, comp: Dictionary = {}) -> float:
 	var m: Dictionary = get_def(did).get("mods", {})
-	var shares := _composition_shares(s, cid)
+	var shares: Dictionary = comp if not comp.is_empty() else _composition_shares(s, cid)
 	var off: float = {"aggressive": 1.4, "expansionist": 1.3, "opportunistic": 1.1, "defensive": 0.7, "isolationist": 0.6}.get(pers, 1.0)
 	var dfn: float = {"defensive": 1.5, "isolationist": 1.4, "aggressive": 0.7}.get(pers, 1.0)
 	var sc := 0.0
@@ -206,17 +212,18 @@ static func ai_review(s: Dictionary, cid: String, pers: String) -> String:
 	var c: Dictionary = s["countries"][cid]
 	if int(s["turn"]) % 4 != int(cid.hash() % 4):
 		return ""
+	var comp := _composition_shares(s, cid)
 	for slot in SLOTS:
 		if slot == "naval" and UnitUtil.country_regiments(s, cid, true) < 1.0:
 			continue
 		var cur := current(c, slot)
-		var cur_sc := ai_score(s, cid, cur, pers) if cur != "" else -1.0
+		var cur_sc := ai_score(s, cid, cur, pers, comp) if cur != "" else -1.0
 		var best := ""
 		var bs := cur_sc
 		for did in available(s, cid, slot):
 			if did == cur:
 				continue
-			var sc := ai_score(s, cid, did, pers)
+			var sc := ai_score(s, cid, did, pers, comp)
 			if sc > bs:
 				bs = sc
 				best = did

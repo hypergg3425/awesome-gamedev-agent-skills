@@ -19,12 +19,15 @@ const DEFAULTS := {
 	"map_scope": "auto",
 	"fps_cap": 0,
 	"army_markers": true,
-	"fog_of_war": true,
+	"fog_mode": "standard",
 	"ads_enabled": true,
 	"ad_turn_counter": 0,
 	"autosave": true,
 	"difficulty": "normal",
 	"tutorial_done": false,
+	"debug_overlay": false,
+	"hints_on": true,
+	"hints_seen": [],
 }
 
 var values: Dictionary = {}
@@ -53,6 +56,8 @@ func load_settings() -> void:
 	var cf := ConfigFile.new()
 	if cf.load(PATH) != OK:
 		return
+	if not cf.has_section_key("settings", "fog_mode") and cf.has_section_key("settings", "fog_of_war"):
+		values["fog_mode"] = VisionSystem.mode_from_legacy(bool(cf.get_value("settings", "fog_of_war")))
 	for k in DEFAULTS.keys():
 		if cf.has_section_key("settings", k):
 			var v: Variant = cf.get_value("settings", k)
@@ -67,6 +72,8 @@ func save_settings() -> void:
 	cf.save(PATH)
 
 func apply_runtime() -> void:
+	var fm := str(values.get("fog_mode", VisionSystem.STANDARD))
+	VisionSystem.mode = fm if fm in VisionSystem.MODES else VisionSystem.STANDARD
 	Engine.max_fps = PerfProfile.fps_cap()
 	# redraw only when something changed (the animated sea is the one thing that never settles, see PerfProfile)
 	OS.low_processor_usage_mode = PerfProfile.idle_sleep_allowed()

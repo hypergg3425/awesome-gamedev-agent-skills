@@ -49,7 +49,7 @@ static func _overview(b: VBoxContainer, screen: CampaignScreen) -> void:
 	Sheet.kv(st, Loc.t("C_RELIGION"), Fmt.religion_name(c["religion"]))
 	Sheet.kv(st, Loc.t("C_INCOME"), UI.signed(float(bud.get("net", 0.0)), 1), "", UI.color_for(float(bud.get("net", 0.0))))
 	Sheet.kv(st, Loc.t("C_MILITARY"), "%s %s" % [UI.fmt(UnitUtil.country_regiments(s, cid)), Loc.t("UI_REGIMENTS")])
-	Sheet.kv(st, Loc.t("C_TECH"), "%.1f / 4" % TechSystem.avg_level(c))
+	Sheet.kv(st, Loc.t("C_TECH"), "%s / 4" % Util.dec(TechSystem.avg_level(c), 1))
 	Sheet.kv(st, Loc.t("C_STABILITY"), "%d" % int(c["stability"]))
 	Sheet.kv(st, Loc.t("C_LEGITIMACY"), "%d" % int(c["legitimacy"]))
 	Sheet.kv(st, Loc.t("C_PRESTIGE"), UI.fmt(float(c["prestige"])))

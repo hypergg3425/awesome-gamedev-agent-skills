@@ -112,7 +112,7 @@ func _secondary_items() -> Array:
 		["MENU_CUSTOM", "editor", func() -> void:
 			Nav.mode = "custom"
 			Nav.go(get_tree(), "scenarios")],
-		["MENU_EDITOR", "construction", func() -> void:
+		["MENU_EDITOR_SHORT", "construction", func() -> void:
 			EditorState.new_scenario = true
 			Nav.go(get_tree(), "editor")],
 		["MENU_ACHIEVEMENTS", "achievements", func() -> void: Nav.go(get_tree(), "achievements")],
@@ -154,7 +154,9 @@ func _utility_row() -> Control:
 
 func _continue() -> void:
 	var r: Dictionary = Game.load_game("last")
-	if r.get("ok", false):
+	if r.get("ok", false) and r.has("fell_back_to"):
+		Dialogs.confirm(self, Loc.t("SAVE_RECOVERED"), Loc.t("SAVE_FELL_BACK"), func() -> void: Nav.go(get_tree(), "campaign"), Loc.t("MENU_CONTINUE"), true)
+	elif r.get("ok", false):
 		Nav.go(get_tree(), "campaign")
 	else:
 		Dialogs.info(self, Loc.t("SAVE_LOAD_FAILED"), NoteFmt.error_text(str(r.get("reason", ""))))

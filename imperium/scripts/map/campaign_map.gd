@@ -27,7 +27,7 @@ func attach(v: MapView, geom: MapGeometry) -> void:
 
 ## Fog of war applies when the setting is on and the viewer is a live human player (not an observer / AI-only run).
 func fog_on() -> bool:
-	return Game.has_state() and VisionSystem.fog_active(Game.state, Game.active_player, bool(Settings.get_value("fog_of_war")))
+	return Game.has_state() and VisionSystem.fog_active(Game.state, Game.active_player, VisionSystem.setting_on())
 
 func color_of(cid: String, fallback: Color = Color(0.4, 0.4, 0.4)) -> Color:
 	return MapModes.country_color(Game.state, cid, fallback)

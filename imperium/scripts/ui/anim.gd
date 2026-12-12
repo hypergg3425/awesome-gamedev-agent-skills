@@ -5,7 +5,7 @@ extends RefCounted
 ## UI never feels slow even on low-end phones; looping effects return their Tween so the owner can kill it.
 
 static func enabled() -> bool:
-	return bool(Settings.get_value("animations"))
+	return PerfProfile.ui_animations()
 
 static func _center_pivot(c: Control) -> void:
 	c.pivot_offset = c.size * 0.5

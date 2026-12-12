@@ -848,8 +848,8 @@
 "tr": "Bayraklar"
 },
 "CREDITS_FLAGS_TEXT": {
-"en": "Historical flag, banner and coat-of-arms pictures come from Wikimedia Commons (public domain, CC0, CC BY or CC BY-SA); other flags are original drawings. Attribution required by CC BY / CC BY-SA files:",
-"tr": "Tarihî bayrak, sancak ve arma görselleri Wikimedia Commons'tan alınmıştır (kamu malı, CC0, CC BY veya CC BY-SA); diğer bayraklar özgün çizimlerdir. CC BY / CC BY-SA dosyaları için gerekli atıflar:"
+"en": "Historical flag, banner and coat-of-arms pictures come from Wikimedia Commons (public domain, CC0, CC BY or CC BY-SA); all other flags are original drawings: modern flags follow their published specification, heraldic and conventional ones are modern depictions, and placeholder emblems are invented and not claimed to be historical flags. Attribution required by CC BY / CC BY-SA files:",
+"tr": "Tarihî bayrak, sancak ve arma görselleri Wikimedia Commons'tan alınmıştır (kamu malı, CC0, CC BY veya CC BY-SA); diğer tüm bayraklar özgün çizimlerdir: çağdaş bayraklar yayımlanmış şartnamelerine göre, armalı ve geleneksel olanlar modern tasvirlerdir; yer tutucu amblemler uydurmadır ve tarihî bayrak olarak sunulmaz. CC BY / CC BY-SA dosyaları için gerekli atıflar:"
 },
 "CREDITS_FONTS": {
 "en": "Typefaces",
@@ -1131,6 +1131,18 @@
 "en": "Development limit reached (improve administration and engineering).",
 "tr": "Gelişmişlik sınırına ulaşıldı (idare ve mühendisliği geliştirin)."
 },
+"DIAG_EXPORT_FAIL": {
+"en": "The diagnostics file could not be written.",
+"tr": "Tanılama dosyası yazılamadı."
+},
+"DIAG_EXPORT_OK": {
+"en": "Saved to:\n{path}\nThe start of the text was also copied to the clipboard, so you can paste it into a message.",
+"tr": "Şuraya kaydedildi:\n{path}\nMetnin başı panoya da kopyalandı; bir mesaja yapıştırabilirsiniz."
+},
+"DIAG_EXPORT_T": {
+"en": "Diagnostics exported",
+"tr": "Tanılama dışa aktarıldı"
+},
 "DIFFD_EASY": {
 "en": "The AI hesitates and plans poorly. No resource bonuses of any kind.",
 "tr": "Yapay zekâ tereddüt eder ve zayıf plan yapar. Hiçbir kaynak bonusu yoktur."
@@ -1253,7 +1265,7 @@
 },
 "DIPLO_THEIR_OPINION": {
 "en": "Your standing in their eyes",
-"tr": "Gözlerindeki konumunuz"
+"tr": "Onların gözündeki konumunuz"
 },
 "DIPLO_TRUCE": {
 "en": "Truce",
@@ -2008,8 +2020,8 @@
 "tr": "Başlangıç yılı"
 },
 "ED_STATUS": {
-"en": "{n} problem(s)",
-"tr": "{n} sorun"
+"en": "Problems: {n}",
+"tr": "Sorun sayısı: {n}"
 },
 "ED_TAB_COUNTRIES": {
 "en": "Countries",
@@ -2520,8 +2532,8 @@
 "tr": "İnsan gücü {v}"
 },
 "EVFX_pop_pct": {
-"en": "Population {v}%",
-"tr": "Nüfus {v}%"
+"en": "Population {v}",
+"tr": "Nüfus {v}"
 },
 "EVFX_prestige": {
 "en": "Prestige {v}",
@@ -2536,8 +2548,8 @@
 "tr": "Tahribat {v}"
 },
 "EVFX_province_pop_pct": {
-"en": "Province population {v}%",
-"tr": "Eyalet nüfusu {v}%"
+"en": "Province population {v}",
+"tr": "Eyalet nüfusu {v}"
 },
 "EVFX_province_unrest": {
 "en": "Unrest {v}",
@@ -2668,8 +2680,8 @@
 "tr": "Kullanılamaz: koşullar sağlanmıyor"
 },
 "EVT_PENDING": {
-"en": "{n} event(s) await your decision.",
-"tr": "{n} olay kararınızı bekliyor."
+"en": "Events awaiting your decision: {n}",
+"tr": "Kararınızı bekleyen olay sayısı: {n}"
 },
 "EVT_RANDOM": {
 "en": "RANDOM EVENT",
@@ -3207,6 +3219,26 @@
 "en": "{n} turns",
 "tr": "{n} tur"
 },
+"HINT_BUILD": {
+"en": "Hint: nothing is under construction. Select one of your provinces and open Build to grow your economy.",
+"tr": "İpucu: hiçbir şey inşa edilmiyor. Eyaletlerinizden birini seçip İnşaat sekmesinden ekonominizi büyütün."
+},
+"HINT_LOW_GOLD": {
+"en": "Hint: your treasury is running dry. Lower spending in Treasury, raise taxes, or pause construction.",
+"tr": "İpucu: hazineniz tükeniyor. Hazine'den harcamaları kısın, vergiyi artırın veya inşaatı durdurun."
+},
+"HINT_RESEARCH": {
+"en": "Hint: a research branch is idle. Open Tech and pick a technology so no research points are wasted.",
+"tr": "İpucu: bir araştırma kolu boşta. Bilim'i açıp bir teknoloji seçin ki araştırma puanları boşa gitmesin."
+},
+"HINT_UNREST": {
+"en": "Hint: a province is restless. Open it and check unrest; garrisons, lower taxes or a local building can calm it.",
+"tr": "İpucu: bir eyalette huzursuzluk var. Eyaleti açıp huzursuzluğa bakın; garnizon, düşük vergi veya yerel bir yapı yatıştırabilir."
+},
+"HINT_WAR": {
+"en": "Hint: you are at war. Gather your armies, move them onto enemy provinces, and check Envoys for peace terms.",
+"tr": "İpucu: savaştasınız. Ordularınızı toplayıp düşman eyaletlerine sürün; barış şartları için Elçilik'e bakın."
+},
 "HIST_ALLIANCE": {
 "en": "Alliance with {other}.",
 "tr": "{other} ile ittifak."
@@ -3686,6 +3718,10 @@
 "MENU_EDITOR": {
 "en": "Map & scenario editor",
 "tr": "Harita ve senaryo düzenleyici"
+},
+"MENU_EDITOR_SHORT": {
+"en": "Map editor",
+"tr": "Harita editörü"
 },
 "MENU_LOAD": {
 "en": "Load game",
@@ -4811,6 +4847,30 @@
 "en": "Your goals",
 "tr": "Hedefleriniz"
 },
+"OVL_FRAME": {
+"en": "Frame {ms} ms ({fps} fps), worst {worst} ms",
+"tr": "Kare {ms} ms ({fps} k/sn), en kötü {worst} ms"
+},
+"OVL_MEM": {
+"en": "Memory {mem} MB, textures {tex} MB, objects {obj}",
+"tr": "Bellek {mem} MB, doku {tex} MB, nesne {obj}"
+},
+"OVL_NO_TURN": {
+"en": "No turn played yet",
+"tr": "Henüz tur oynanmadı"
+},
+"OVL_SLOWEST": {
+"en": "Slowest step {step} {ms} ms",
+"tr": "En yavaş adım {step} {ms} ms"
+},
+"OVL_TIER": {
+"en": "quality {tier}",
+"tr": "kalite {tier}"
+},
+"OVL_TURN": {
+"en": "Last turn {ms} ms",
+"tr": "Son tur {ms} ms"
+},
 "PANEL_COUNTRY": {
 "en": "Country",
 "tr": "Devlet"
@@ -4948,8 +5008,8 @@
 "tr": "Diplomatik teklif"
 },
 "PTAB_ARMY": {
-"en": "Armies",
-"tr": "Ordular"
+"en": "Army",
+"tr": "Ordu"
 },
 "PTAB_BUILD": {
 "en": "Build",
@@ -5303,6 +5363,10 @@
 "en": "The file could not be written.",
 "tr": "Dosya yazılamadı."
 },
+"SAVE_FELL_BACK": {
+"en": "The last save was damaged, so an older autosave was loaded instead.",
+"tr": "Son kayıt hasarlıydı; bunun yerine daha eski bir otomatik kayıt yüklendi."
+},
 "SAVE_LAST": {
 "en": "Latest save",
 "tr": "Son kayıt"
@@ -5519,17 +5583,45 @@
 "en": "Ad consent",
 "tr": "Reklam onayı"
 },
+"SET_DEVELOPER": {
+"en": "Developer",
+"tr": "Geliştirici"
+},
+"SET_DEV_EXPORT": {
+"en": "Export diagnostics",
+"tr": "Tanılama dosyasını dışa aktar"
+},
+"SET_DEV_HINT": {
+"en": "Shows frame time, last turn time and memory on screen, and keeps a log file that you can export and send to the developer. Off by default.",
+"tr": "Ekranda kare süresini, son tur süresini ve belleği gösterir; geliştiriciye gönderebileceğiniz bir günlük dosyası tutar. Varsayılan olarak kapalıdır."
+},
+"SET_DEV_OVERLAY": {
+"en": "Performance overlay",
+"tr": "Performans göstergesi"
+},
 "SET_DISPLAY": {
 "en": "Display & accessibility",
 "tr": "Görüntü ve erişilebilirlik"
 },
 "SET_FOG": {
-"en": "Fog of war (hide distant armies)",
-"tr": "Savaş sisi (uzak orduları gizle)"
+"en": "Fog of war",
+"tr": "Savaş sisi"
 },
-"SET_FOG_INFO": {
-"en": "Fog of war: you see foreign armies and fleets only for yourself, allies, vassals and your overlord, in the land next to your provinces and armies (one step, two for forts of level 3 and skilled generals), across straits, and where spies or fleets watch. Elsewhere you see the last known position, or nothing.",
-"tr": "Savaş sisi: yabancı ordu ve donanmaları yalnızca kendiniz, müttefikleriniz, vasalleriniz ve hükümdarınız için; eyaletlerinizin ve ordularınızın yanındaki topraklarda (bir adım, 3. seviye kaleler ve usta komutanlarla iki adım), boğazların karşı yakasında ve casusların ya da donanmaların gözetlediği yerlerde görürsünüz. Başka yerde son bilinen konumu görürsünüz, yoksa hiçbir şey."
+"SET_FOG_HINT": {
+"en": "Standard: you see enemy units up to 2 provinces beyond your land and armies; allies show only their own land and armies. Strict: 1 province.",
+"tr": "Standart: topraklarınızın ve ordularınızın 2 eyalet ötesindeki birlikleri görürsünüz; müttefikler yalnızca kendi topraklarını ve ordularını gösterir. Sıkı: 1 eyalet."
+},
+"SET_FOG_OFF": {
+"en": "Off (see all armies)",
+"tr": "Kapalı (tüm ordular görünür)"
+},
+"SET_FOG_STANDARD": {
+"en": "Standard",
+"tr": "Standart"
+},
+"SET_FOG_STRICT": {
+"en": "Strict",
+"tr": "Sıkı"
 },
 "SET_FPS": {
 "en": "Frame rate",
@@ -5558,6 +5650,10 @@
 "SET_GRAPHICS_HINT": {
 "en": "Lower quality saves battery on older phones.",
 "tr": "Düşük kalite eski telefonlarda pil tasarrufu sağlar."
+},
+"SET_HINTS": {
+"en": "Show helpful hints",
+"tr": "Yardımcı ipuçlarını göster"
 },
 "SET_LANGUAGE": {
 "en": "Language",
@@ -5633,15 +5729,15 @@
 },
 "SET_QUALITY_0": {
 "en": "Low (30 fps)",
-"tr": "Düşük (30 fps)"
+"tr": "Düşük (30 kare/sn)"
 },
 "SET_QUALITY_1": {
 "en": "Medium (60 fps)",
-"tr": "Orta (60 fps)"
+"tr": "Orta (60 kare/sn)"
 },
 "SET_QUALITY_2": {
 "en": "High (60 fps)",
-"tr": "Yüksek (60 fps)"
+"tr": "Yüksek (60 kare/sn)"
 },
 "SET_SCOPE": {
 "en": "Map scope (new games)",
@@ -5777,7 +5873,7 @@
 },
 "STAT_BATTLES": {
 "en": "Battles",
-"tr": "Savaşlar"
+"tr": "Muharebeler"
 },
 "STAT_BUILDINGS": {
 "en": "Buildings constructed",

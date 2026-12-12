@@ -403,7 +403,7 @@ static func _military(s: Dictionary, cid: String, ai: Dictionary, P: Dictionary,
 	var have := my_regiments(s, cid) + float((c["recruit_queue"] as Array).size())
 	var want := desired_regiments(s, cid, W, P, at_war)
 	# budget: do not spend more than a share of income on upkeep
-	var upkeep_share := (float(b.get("army", 0.0)) + float(b.get("navy", 0.0))) / income
+	var upkeep_share := (float(b.get("army", 0.0)) + float(b.get("navy", 0.0))) / maxf(1.0, float(b.get("income", 20.0)))   # real income: tiny remnant states must not borrow the 10-gold floor
 	var max_share := 0.62 if at_war else (0.38 + (0.12 if float(c["gold"]) > income * 8.0 else 0.0))
 	if have < want and upkeep_share < max_share and float(c["manpower"]) >= 1.0 and float(c["gold"]) > 25.0:
 		var n_try := 3 if at_war else 2
@@ -416,8 +416,10 @@ static func _military(s: Dictionary, cid: String, ai: Dictionary, P: Dictionary,
 				continue
 			if not MilitarySystem.recruit(s, cid, pid, uid)["ok"]:
 				break
-	# overspending: disband the weakest when broke in peace
-	if not at_war and float(c["gold"]) < 0.0 and float(b.get("net", 0.0)) < 0.0 and rng.chance(0.3):
+	# overspending: disband the weakest when broke (a state already in default may do so even at war); the treasury
+	# never stays below zero after the turn's loan/default step, so "broke" means debt or a recent default
+	var broke := float(c["gold"]) < 0.0 or float(c["debt"]) > 0.0 or int(c["bankrupt_turns"]) > 0
+	if (not at_war or int(c["bankrupt_turns"]) > 0) and broke and float(b.get("net", 0.0)) < 0.0 and rng.chance(0.3):
 		var armies := GS.armies_of(s, cid)
 		var worst := ""
 		var wp := 1e9

@@ -1,0 +1,73 @@
+extends Node
+## Long AI-vs-AI balance probe: samples land concentration, bankruptcy, stuck wars and rebel armies every 50 turns.
+## godot --headless --path . res://tests/sim_balance.tscn -- <scenario> <turns> <seed> [difficulty]
+
+func _ready() -> void:
+	var a := OS.get_cmdline_user_args()
+	var sc := a[0] if a.size() > 0 else "early_modern"
+	var turns := int(a[1]) if a.size() > 1 else 200
+	var seed_v := int(a[2]) if a.size() > 2 else 1
+	var diff := a[3] if a.size() > 3 else "normal"
+	var def: Dictionary = Defs.all_scenarios()[sc]
+	var s := ScenarioLoader.build(def, def["default_player"], diff, seed_v)
+	s["players"] = []
+	var t0 := Time.get_ticks_msec()
+	var peak_share := 0.0
+	var peak_cid := ""
+	for i in turns:
+		var r := TurnManager.end_turn(s)
+		if not r.get("ok", false):
+			print("  STOP turn %d: %s game_over=%s %s %s" % [i + 1, str(r).left(120), str(s["game_over"]), str(s.get("victory_type", "")), str(s.get("winner", ""))])
+			print("SAMPLE %s seed=%d t=%d %s" % [sc, seed_v, i, JSON.stringify(_sample(s))])
+			break
+		if (i + 1) % 50 == 0 or i + 1 == turns:
+			var m := _sample(s)
+			print("SAMPLE %s seed=%d t=%d %s" % [sc, seed_v, i + 1, JSON.stringify(m)])
+			if float(m["top_share"]) > peak_share:
+				peak_share = float(m["top_share"])
+				peak_cid = str(m["top"])
+	print("DONE %s seed=%d turns=%d peak_share=%.2f (%s) %d ms valid=%s" % [sc, seed_v, turns, peak_share, peak_cid, Time.get_ticks_msec() - t0, str(Saves.validate_state(s).is_empty())])
+	get_tree().quit(0)
+
+func _sample(s: Dictionary) -> Dictionary:
+	var alive := GS.alive_countries(s)
+	var best := ""
+	var best_n := 0
+	var bankrupt := 0
+	var debt := 0
+	for cid in alive:
+		var n := GS.owned(s, cid).size()
+		if n > best_n:
+			best_n = n
+			best = cid
+		var c: Dictionary = s["countries"][cid]
+		if int(c.get("bankrupt_turns", 0)) > 0:
+			bankrupt += 1
+			if OS.get_environment("SIM_VERBOSE") != "":
+				var b: Dictionary = c.get("budget", {})
+				print("   BANKRUPT %s provs=%d native=%s gold=%.0f debt=%.0f income=%.1f net=%.1f exp=%s turns=%d gov=%s" % [cid, n, str(c.get("native", false)), float(c["gold"]), float(c["debt"]), float(b.get("income", 0.0)), float(b.get("net", 0.0)), str(b.get("expenses", b.get("expense", "?"))), int(c["bankrupt_turns"]), str(c.get("government", ""))])
+		debt += 1 if float(c["debt"]) > 2000.0 else 0
+	var owned_total := 0
+	for pid in s["provinces"]:
+		if str(s["provinces"][pid]["owner"]) != "":
+			owned_total += 1
+	var agg := VictorySystem.aggregate(s)
+	var econ_share := snappedf(float(agg["inc1"]) / maxf(float(agg["world_inc"]), 1.0), 0.01)
+	var econ_ratio := snappedf(float(agg["inc1"]) / maxf(float(agg["inc2"]), 1.0), 0.1)
+	var wars_active := 0
+	var wars_old := 0
+	for wid in s["wars"]:
+		var w: Dictionary = s["wars"][wid]
+		if not bool(w.get("ended", false)):
+			wars_active += 1
+			if int(s["turn"]) - int(w["start_turn"]) > 40:
+				wars_old += 1
+	var rebels := 0
+	var rebel_provs := 0
+	for aid in s["armies"]:
+		if str(s["armies"][aid]["owner"]) == "REB":
+			rebels += 1
+	for pid in s["provinces"]:
+		if str(s["provinces"][pid]["owner"]) == "REB":
+			rebel_provs += 1
+	return {"alive": alive.size(), "top": best, "top_provs": best_n, "owned_provs": owned_total, "top_share": snappedf(float(best_n) / maxf(1.0, float(owned_total)), 0.01), "tech_leader": agg["tech1_cid"], "tech_avg": snappedf(float(agg["tech1"]), 0.01), "tech_2nd": snappedf(float(agg["tech2"]), 0.01), "econ_leader": agg["inc1_cid"], "econ_share": econ_share, "econ_ratio": econ_ratio, "bankrupt": bankrupt, "debt2k": debt, "wars": wars_active, "wars_gt40": wars_old, "rebel_armies": rebels, "rebel_provs": rebel_provs}

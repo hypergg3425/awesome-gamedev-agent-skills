@@ -68,7 +68,7 @@ static func _stability(b: VBoxContainer, screen: CampaignScreen) -> void:
 	var fac := Sheet.card(b)
 	Sheet.header(fac, Loc.t("STAB_FACTORS"))
 	var m := Mods.country(s, cid)
-	Sheet.kv(fac, Loc.t("STAB_FACTION"), "%.0f" % float(c.get("faction_sat", 50.0)))
+	Sheet.kv(fac, Loc.t("STAB_FACTION"), Util.dec(float(c.get("faction_sat", 50.0)), 0))
 	Sheet.kv(fac, Loc.t("STAB_GOV"), UI.signed(float(m.get("stability", 0.0)) * 3.0, 0))
 	Sheet.kv(fac, Loc.t("STAB_WAR"), UI.signed(-float(c["war_exhaustion"]) * 0.2, 1))
 	var ac := EconomySystem.admin_capacity(s, cid)

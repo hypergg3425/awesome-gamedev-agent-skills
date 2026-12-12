@@ -350,6 +350,10 @@ static func quantize_key(s: Dictionary, k: String) -> void:
 		else:
 			quantize(x)
 
+## Quantises one entry of a table (a country or province record); thread-safe for distinct entries.
+static func quantize_entry(tbl: Dictionary, id: Variant) -> void:
+	quantize(tbl[id])
+
 static func quantize(v: Variant) -> Variant:
 	if v is float:
 		return snappedf(v, 0.000001)

@@ -40,7 +40,7 @@ static func show_end(screen: CampaignScreen) -> void:
 	var st: Dictionary = s["countries"][me]["stats"]
 	Sheet.kv(cv, Loc.t("STAT_CONQUERED"), UI.fmt(float(st.get("provinces_conquered", 0.0))))
 	Sheet.kv(cv, Loc.t("STAT_BATTLES"), "%d / %d" % [int(st.get("battles_won", 0.0)), int(st.get("battles", 0.0))])
-	Sheet.kv(cv, Loc.t("STAT_DURATION"), Loc.tf("STAT_YEARS", {"n": "%.1f" % (float(s["turn"]) * 3.0 / 12.0)}))
+	Sheet.kv(cv, Loc.t("STAT_DURATION"), Loc.tf("STAT_YEARS", {"n": Util.dec(float(s["turn"]) * 3.0 / 12.0, 1)}))
 	v.add_child(card)
 	var h := HBoxContainer.new()
 	h.add_theme_constant_override("separation", 12)

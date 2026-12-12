@@ -6,8 +6,11 @@ static func show_dialog(host: Control) -> void:
 	var dlg := Dialogs.custom(host, Loc.t("MENU_SETTINGS"), 760.0)
 	var box: VBoxContainer = dlg["box"]
 	var sp := SettingsPanel.new()
+	sp.host = host
 	box.add_child(sp)
 	box.add_child(UI.button(Loc.t("UI_CLOSE"), func() -> void: dlg["close"].call(), "Primary"))
+
+var host: Control   ## where nested dialogs (export result) are shown
 
 func _init() -> void:
 	add_theme_constant_override("separation", 10)
@@ -99,10 +102,13 @@ func _build() -> void:
 	disp.add_child(tsl)
 	var game := _section("SET_GAMEPLAY")
 	_toggle(game, "confirm_actions", "SET_CONFIRM")
-	_toggle(game, "fog_of_war", "SET_FOG")
-	game.add_child(UI.label(Loc.t("SET_FOG_INFO"), "Tiny", -1, true))
+	_choice(game, "SET_FOG", "fog_mode", VisionSystem.MODES, "SET_FOG_")
+	game.add_child(UI.label(Loc.t("SET_FOG_HINT"), "Tiny", -1, true))
 	_toggle(game, "autosave", "SET_AUTOSAVE")
-	game.add_child(UI.button(Loc.t("TUT_REPLAY"), func() -> void: Settings.set_value("tutorial_done", false), "", "info"))
+	_toggle(game, "hints_on", "SET_HINTS")
+	game.add_child(UI.button(Loc.t("TUT_REPLAY"), func() -> void:
+		Settings.set_value("hints_seen", [])
+		Settings.set_value("tutorial_done", false), "", "info"))
 	var perf := _section("SET_PERFORMANCE")
 	_choice(perf, "SET_PERF_TIER", "performance", PerfProfile.TIERS, "SET_PERF_")
 	perf.add_child(UI.label(Loc.t("SET_PERF_HINT"), "Tiny", -1, true))
@@ -111,6 +117,10 @@ func _build() -> void:
 	_choice(perf, "SET_SCOPE", "map_scope", RegionScope.MODES, "SET_SCOPE_")
 	perf.add_child(UI.label(Loc.t("SET_SCOPE_HINT"), "Tiny", -1, true))
 	_choice(perf, "SET_FPS", "fps_cap", PerfProfile.FPS_CHOICES, "SET_FPS_")
+	var dev := _section("SET_DEVELOPER")
+	_toggle(dev, "debug_overlay", "SET_DEV_OVERLAY")
+	dev.add_child(UI.label(Loc.t("SET_DEV_HINT"), "Tiny", -1, true))
+	dev.add_child(UI.button(Loc.t("SET_DEV_EXPORT"), _export_diagnostics, "", "info"))
 	var ads := _section("SET_PRIVACY")
 	ads.add_child(UI.label(Loc.t("SET_ADS_INFO"), "Small", -1, true))
 	ads.add_child(UI.label("%s: %s" % [Loc.t("SET_ADS_STATUS"), Loc.t(Ads.status_text_key())], "Tiny"))
@@ -121,3 +131,10 @@ func _build() -> void:
 		ads.add_child(UI.button(Loc.t("SET_PRIVACY_OPTIONS"), func() -> void: Ads.show_privacy_options(), "", "info"))
 	var about := _section("SET_ABOUT")
 	about.add_child(UI.label("IMPERIUM: " + Loc.t("APP_SUBTITLE") + "  v" + Const.VERSION + "  (Godot " + Engine.get_version_info()["string"] + ")", "Tiny", -1, true))
+
+func _export_diagnostics() -> void:
+	var path: String = Diag.export_diagnostics()
+	if path == "":
+		Dialogs.info(host if host != null else self, Loc.t("DIAG_EXPORT_T"), Loc.t("DIAG_EXPORT_FAIL"))
+	else:
+		Dialogs.info(host if host != null else self, Loc.t("DIAG_EXPORT_T"), Loc.tf("DIAG_EXPORT_OK", {"path": ProjectSettings.globalize_path(path)}))

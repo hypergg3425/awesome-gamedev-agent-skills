@@ -211,10 +211,10 @@ func choose(cid: String) -> void:
 	Sheet.kv(info, Loc.t("C_RULER"), "%s (%d)" % [Loc.person(str(c["ruler"]["name"])), int(float(c["ruler"]["age"]))])
 	Sheet.kv(info, Loc.t("C_PROVINCES"), str(GS.owned(state, cid).size()))
 	Sheet.kv(info, Loc.t("C_POPULATION"), UI.fmt(DiplomacySystem.total_pop(state, cid) * 1000.0))
-	Sheet.kv(info, Loc.t("C_INCOME"), "%.0f" % float(bud["income"]))
+	Sheet.kv(info, Loc.t("C_INCOME"), Util.dec(float(bud["income"]), 0))
 	Sheet.kv(info, Loc.t("C_MILITARY"), "%s %s" % [UI.fmt(UnitUtil.country_regiments(state, cid)), Loc.t("UI_REGIMENTS")])
 	Sheet.kv(info, Loc.t("C_RELIGION"), Fmt.religion_name(c["religion"]))
-	Sheet.kv(info, Loc.t("C_TECH"), "%.1f / 4" % TechSystem.avg_level(c))
+	Sheet.kv(info, Loc.t("C_TECH"), "%s / 4" % Util.dec(TechSystem.avg_level(c), 1))
 	# difficulty hint from relative power
 	var rank := 0
 	var me := DiplomacySystem.power_score(state, cid)

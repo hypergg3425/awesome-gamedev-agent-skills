@@ -4,7 +4,7 @@ extends RefCounted
 ## hidden foreign armies are never instantiated, listed or animated.
 
 static func on(s: Dictionary) -> bool:
-	return VisionSystem.fog_active(s, Game.active_player, bool(Settings.get_value("fog_of_war")))
+	return VisionSystem.fog_active(s, Game.active_player, VisionSystem.setting_on())
 
 ## Armies at a province that the active player may see (everything when fog is off).
 static func armies_at(s: Dictionary, pid: String) -> Array:

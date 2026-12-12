@@ -5,8 +5,10 @@ extends PanelContainer
 var screen: CampaignScreen
 var pid := ""
 var tab := "info"
+var root: VBoxContainer
 var head: HBoxContainer
 var tabs_row: HBoxContainer
+var head_gap: Control   ## fills the header while the name sits on its own row (narrow panels)
 var body: VBoxContainer
 var title: Label
 var flag: FlagView
@@ -16,7 +18,7 @@ var suppressed := false
 func _init(p_screen: CampaignScreen) -> void:
 	screen = p_screen
 	theme_type_variation = "Sheet"
-	var root := VBoxContainer.new()
+	root = VBoxContainer.new()
 	root.add_theme_constant_override("separation", 3)
 	add_child(root)
 	head = HBoxContainer.new()
@@ -26,8 +28,11 @@ func _init(p_screen: CampaignScreen) -> void:
 	head.add_child(flag)
 	title = UI.label("", "Sub")
 	title.size_flags_horizontal = Control.SIZE_EXPAND_FILL
-	title.clip_text = true
 	head.add_child(title)
+	head_gap = Control.new()
+	head_gap.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+	head_gap.visible = false
+	head.add_child(head_gap)
 	head.add_child(UI.icon_button("zoom_in", func() -> void: screen.mapview.focus_province(pid, 4.5), Loc.t("UI_FOCUS"), Layout.tab_px()))
 	head.add_child(UI.icon_button("close", func() -> void:
 		dismiss()
@@ -116,9 +121,34 @@ func _shrinkable(n: Node) -> void:
 
 ## The province name is one line when it fits (smaller font if needed), two lines otherwise - never an ellipsis.
 func _fit_title() -> void:
+	if not is_inside_tree():
+		return
+	# a phone-width panel has no room for the name beside flag + two buttons: give it a row of its own
+	var narrow := size.x < 420.0
+	if narrow != (title.get_parent() == root):
+		title.reparent(root if narrow else head, false)
+		if narrow:
+			root.move_child(title, head.get_index() + 1)
+		else:
+			head.move_child(title, 1)
+		head_gap.visible = narrow
+		title.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+		await get_tree().process_frame
 	if not is_inside_tree() or title.size.x < 20.0:
 		return
-	UI.fit_font(title, title.size.x, UI.fs(21), 15)
+	# the small-caps title face is wider than the plain text: measure the upper-case form, wrap rather than trim
+	var f := title.get_theme_font("font")
+	var width := title.size.x
+	var px := UI.fs(21)
+	while px > 15 and f.get_string_size(title.text.to_upper(), HORIZONTAL_ALIGNMENT_LEFT, -1, px).x > width:
+		px -= 1
+	title.add_theme_font_size_override("font_size", px)
+	title.clip_text = false
+	title.text_overrun_behavior = TextServer.OVERRUN_NO_TRIMMING
+	var wraps := f.get_string_size(title.text.to_upper(), HORIZONTAL_ALIGNMENT_LEFT, -1, px).x > width
+	title.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART if wraps else TextServer.AUTOWRAP_OFF
+	# a wrapped label inside a squeezed header otherwise keeps a one-pixel height and the name vanishes
+	title.custom_minimum_size.y = f.get_multiline_string_size(title.text.to_upper(), HORIZONTAL_ALIGNMENT_LEFT, width, px).y if wraps else 0.0
 
 func _info(s: Dictionary, p: Dictionary) -> void:
 	var pd: Dictionary = Defs.provinces[pid]
@@ -133,7 +163,7 @@ func _info(s: Dictionary, p: Dictionary) -> void:
 	var terr := UI.stat("terrain_" + str(pd["terrain"]), Fmt.terrain_name(str(pd["terrain"])), Color("d8d0b8"), "", "Small")
 	box.add_child(terr)
 	Sheet.kv(box, Loc.t("P_POP"), UI.fmt(float(p["pop"]) * 1000.0), Loc.t("TIP_POP"))
-	Sheet.kv(box, Loc.t("P_DEV"), "%.1f" % float(p["dev"]), Loc.t("TIP_DEV"))
+	Sheet.kv(box, Loc.t("P_DEV"), Util.dec(float(p["dev"]), 1), Loc.t("TIP_DEV"))
 	Sheet.kv(box, Loc.t("P_CULTURE"), Fmt.culture_name(str(p["culture"])) if Loc.has_key("CULT_" + str(p["culture"]).to_upper()) else str(p["culture"]))
 	Sheet.kv(box, Loc.t("P_RELIGION"), Fmt.religion_name(str(p["religion"])) if Loc.has_key("REL_" + str(p["religion"]).to_upper()) else str(p["religion"]))
 	var ut := PopulationSystem.unrest_target(s, pid)
@@ -145,20 +175,20 @@ func _info(s: Dictionary, p: Dictionary) -> void:
 	box.add_child(ub)
 	var eco := Sheet.card(body)
 	Sheet.header(eco, Loc.t("P_ECONOMY"))
-	Sheet.kv(eco, Loc.t("P_TAX"), "%.1f" % float(calc["tax"]))
-	Sheet.kv(eco, Loc.t("P_PRODUCTION"), "%.1f" % float(calc["production"]))
-	Sheet.kv(eco, Loc.t("P_COMMERCE"), "%.1f" % float(calc["commerce"]))
-	Sheet.kv(eco, Loc.t("P_MANPOWER"), "%.1f" % float(calc["manpower"]))
+	Sheet.kv(eco, Loc.t("P_TAX"), Util.dec(float(calc["tax"]), 1))
+	Sheet.kv(eco, Loc.t("P_PRODUCTION"), Util.dec(float(calc["production"]), 1))
+	Sheet.kv(eco, Loc.t("P_COMMERCE"), Util.dec(float(calc["commerce"]), 1))
+	Sheet.kv(eco, Loc.t("P_MANPOWER"), Util.dec(float(calc["manpower"]), 1))
 	Sheet.kv(eco, Loc.t("P_FOOD"), UI.signed(float(calc["food_prod"]) - float(calc["food_cons"]), 0), "", UI.color_for(float(calc["food_prod"]) - float(calc["food_cons"])))
 	for r in ["iron", "wood", "stone", "coal", "lux"]:
 		var amt := float(calc["mats"][r])
 		if amt >= 0.05:
-			eco.add_child(UI.stat(Fmt.RES_ICON[r], "%.1f / %s" % [amt, Loc.t("UI_TURN_SHORT")], Fmt.RES_COLOR[r], Loc.t("RES_" + r.to_upper()), "Small"))
+			eco.add_child(UI.stat(Fmt.RES_ICON[r], "%s / %s" % [Util.dec(amt, 1), Loc.t("UI_TURN_SHORT")], Fmt.RES_COLOR[r], Loc.t("RES_" + r.to_upper()), "Small"))
 	var mil := Sheet.card(body)
 	Sheet.header(mil, Loc.t("P_DEFENCE"))
-	Sheet.kv(mil, Loc.t("P_FORT"), "%.1f" % Mods.fort_level(s, pid))
+	Sheet.kv(mil, Loc.t("P_FORT"), Util.dec(Mods.fort_level(s, pid), 1))
 	if me_can_see_supply():
-		Sheet.kv(mil, Loc.t("P_SUPPLY"), "%.1f" % MilitarySystem.supply_cap(s, Game.active_player, pid))
+		Sheet.kv(mil, Loc.t("P_SUPPLY"), Util.dec(MilitarySystem.supply_cap(s, Game.active_player, pid), 1))
 	if p.get("siege") != null:
 		mil.add_child(UI.progress(float(p["siege"]["progress"]), 1.0, UI.BAD, Loc.t("P_SIEGE")))
 	var claims: Array = p["claims"]

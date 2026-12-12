@@ -76,6 +76,7 @@ CHOICES = {
     "Mataram Sultanate": c("Flag of the Mataram Sultanate.svg"),
     "Muhammad Ali dynasty": c("Coat of arms of Egypt (1922–1953).svg", A, H, years=(1922, 1953)),
     "Muisca Confederation": c("Bandera de la confederacion muisca.png", note="modern reconstruction"),
+    "Novgorod Republic": c("Banner of the Novgorod Republic (c. 1385).svg", years=(1300, 1478), note="after the Libro del conocimiento (c. 1385); modern redrawing"),
     "Ottoman Empire": c("Flag of the Ottoman Empire (1844–1922).svg", status=D, years=(1844, 1922)),
     "Ottoman Tripolitania": c("Maritime flag of Regency of Tripoli (18th century).svg", years=(1700, 1835)),
     "Qajar Iran": c("Imperial Emblem of the Qajar Dynasty (Lion and Sun).svg", A, H),

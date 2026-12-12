@@ -11,6 +11,8 @@ var summary := {"battles": [], "turn": 0, "timing": {}}
 var done := false
 ## Longest single slice per step name (ms), for profiling.
 var slice_ms := {}
+## Total time per step name (ms), for the profiler and the diagnostics overlay.
+var step_total_ms := {}
 var _steps: Array[Callable] = []
 var _step := 0
 var _i := 0   ## position inside a chunked step
@@ -27,7 +29,7 @@ func _init(state: Dictionary) -> void:
 		return
 	summary["turn"] = s["turn"]
 	_steps = [_begin, _ai, _recruit, _military_move, _military_fight, _supply, _naval, _military_rest, _pcalc, _trade, _economy, _population, _politics, _market,
-		_diplomacy, _events, _victory, _finish_balance, _caches, _quantize_core, _quantize_relations, _quantize_rest]
+		_diplomacy, _events, _victory, _finish_balance, _caches, _quantize]
 
 ## Progress 0..1 over the steps (chunked steps count their fraction).
 func progress() -> float:
@@ -49,11 +51,14 @@ func _run_step() -> void:
 	var t0 := Time.get_ticks_usec()
 	var finished: bool = _steps[_step].call()
 	var name := String(_steps[_step].get_method())
-	slice_ms[name] = maxf(float(slice_ms.get(name, 0.0)), float(Time.get_ticks_usec() - t0) / 1000.0)
+	var dt := float(Time.get_ticks_usec() - t0) / 1000.0
+	slice_ms[name] = maxf(float(slice_ms.get(name, 0.0)), dt)
+	step_total_ms[name] = float(step_total_ms.get(name, 0.0)) + dt
 	if finished:
 		_step += 1
 		_i = 0
 		if _step >= _steps.size():
+			summary["step_ms"] = step_total_ms
 			summary["ok"] = true
 			done = true
 
@@ -246,23 +251,44 @@ func _caches() -> bool:
 	NavalSystem.ensure_fields(s)   # countries created during the turn (civil wars, independence) get the same defaults a loaded save would add
 	return true
 
-## Quantising in three slices (same result as one GS.quantize(s)): the big top-level tables are separate steps.
+## Quantising: the big top-level tables are disjoint subtrees of the state, so worker threads snap them in parallel (same result as GS.quantize(s)).
 const _CORE := ["countries", "provinces"]
+const _Q_CHUNKS := 6
+var _q_jobs: Array = []
 
-func _quantize_core() -> bool:
-	for k in _CORE:
-		if s.has(k):
+func _q_run(i: int) -> void:
+	var job: Array = _q_jobs[i]
+	if job[0] == "ids":
+		var tbl: Dictionary = job[1]
+		for id in job[2]:
+			GS.quantize_entry(tbl, id)
+	else:
+		for k in job[1]:
 			GS.quantize_key(s, k)
-	return true
 
-func _quantize_relations() -> bool:
-	if s.has("relations"):
-		GS.quantize_key(s, "relations")
-	return true
-
-func _quantize_rest() -> bool:
+func _quantize() -> bool:
+	_q_jobs = []
+	var regional := str(s.get("scope", {}).get("mode", "")) == "regional"
+	for k in _CORE:
+		if not s.has(k):
+			continue
+		var tbl: Dictionary = s[k]
+		var ids: Array = tbl.keys()
+		for c in _Q_CHUNKS:
+			var part: Array = []
+			for j in range(c * ids.size() / _Q_CHUNKS, (c + 1) * ids.size() / _Q_CHUNKS):
+				var e: Variant = tbl[ids[j]]
+				if e is Dictionary and not (regional and bool((e as Dictionary).get("outer", false))):
+					part.append(ids[j])
+			_q_jobs.append(["ids", tbl, part])
+	_q_jobs.append(["keys", ["relations"] if s.has("relations") else []])
+	var rest: Array = []
 	for k in s:
 		if k != "relations" and k not in _CORE:
-			GS.quantize_key(s, k)
+			rest.append(k)
+	_q_jobs.append(["keys", rest])
+	var group := WorkerThreadPool.add_group_task(_q_run, _q_jobs.size(), -1, true)
+	WorkerThreadPool.wait_for_group_task_completion(group)
+	_q_jobs = []
 	GS.save_rng(s)
 	return true

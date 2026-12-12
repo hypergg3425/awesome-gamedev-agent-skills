@@ -356,7 +356,7 @@ func test_twelve_turn_run_has_no_english_in_turkish() -> void:
 			for m in rx_key.search_all(clean):
 				leaks.append("raw key '%s' in '%s'" % [m.get_string(), str(t).substr(0, 70)])
 			for m in rx_word.search_all(clean):
-				if stop.has(m.get_string().to_lower()):
+				if stop.has(m.get_string().to_lower()) and not _tr_homograph(m.get_string(), clean):
 					leaks.append("'%s' in '%s'" % [m.get_string(), str(t).substr(0, 70)])
 					break
 	Loc.trace_enabled = false
@@ -382,3 +382,8 @@ func test_event_placeholders_are_known() -> void:
 				bad.append("%s: unbalanced braces" % id)
 				break
 	ok(bad.is_empty(), "unknown / broken placeholders in Turkish event text: %s" % str(bad.slice(0, 5)))
+
+
+## Turkish proper names that happen to spell an English stop-word ("Has Divan" = the sovereign's own council).
+func _tr_homograph(word: String, text: String) -> bool:
+	return word == "Has" and text.contains("Has Divan")

@@ -17,6 +17,7 @@ func _ready() -> void:
 	var worst_slice := 0.0   # steady state (turn 2 onwards); the first turn also builds lazy tables
 	var first_slice := 0.0
 	var step_max := {}
+	var step_sum := {}
 	for i in turns:
 		var t0 := Time.get_ticks_msec()
 		var run := TurnManager.begin_turn(s)
@@ -29,6 +30,9 @@ func _ready() -> void:
 			else:
 				worst_slice = maxf(worst_slice, sl)
 		var r := run.summary
+		if i > 0:
+			for k in run.step_total_ms:
+				step_sum[k] = float(step_sum.get(k, 0.0)) + float(run.step_total_ms[k])
 		for k in (run.slice_ms if i > 0 else {}):
 			step_max[k] = maxf(float(step_max.get(k, 0.0)), float(run.slice_ms[k]))
 		var dt := Time.get_ticks_msec() - t0
@@ -52,4 +56,8 @@ func _ready() -> void:
 		if float(step_max[k]) > 20.0:
 			sm.append("%s %.0f" % [k, step_max[k]])
 	print("PERF-SLICES >20ms: ", ", ".join(sm))
+	var ss: Array = []
+	for k in step_sum:
+		ss.append("%s %.1f" % [k, float(step_sum[k]) / maxi(turns - 1, 1)])
+	print("PERF-STEPS mean ms (turns 2..N): ", ", ".join(ss))
 	get_tree().quit()

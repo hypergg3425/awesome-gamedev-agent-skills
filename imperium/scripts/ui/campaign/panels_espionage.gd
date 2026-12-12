@@ -24,11 +24,11 @@ static func _networks(b: VBoxContainer, sheet: Sheet) -> void:
 	var e := EspionageSystem.st(s, me)
 	var top := Sheet.card(b)
 	top.add_child(UI.label(Loc.t("ESP_INTRO"), "Small", -1, true))
-	Sheet.kv(top, Loc.t("ESP_UPKEEP"), "%.1f %s" % [EspionageSystem.upkeep(s, me), Loc.t("UI_PER_TURN")])
+	Sheet.kv(top, Loc.t("ESP_UPKEEP"), "%s %s" % [Util.dec(EspionageSystem.upkeep(s, me), 1), Loc.t("UI_PER_TURN")])
 	Sheet.kv(top, Loc.t("ESP_CAPACITY"), "%d / %d" % [(e["net"] as Dictionary).size(), EspionageSystem.max_networks(s, me)])
 	var ci := Sheet.card(b)
 	Sheet.header(ci, Loc.t("ESP_CI"))
-	ci.add_child(UI.progress(EspionageSystem.ci_strength(s, me), 8.0, UI.VERDIGRIS, "%s %.1f" % [Loc.t("ESP_CI_LEVEL"), EspionageSystem.ci_strength(s, me)]))
+	ci.add_child(UI.progress(EspionageSystem.ci_strength(s, me), 8.0, UI.VERDIGRIS, "%s %s" % [Loc.t("ESP_CI_LEVEL"), Util.dec(EspionageSystem.ci_strength(s, me), 1)]))
 	var cb := UI.button(Loc.tf("ESP_RAISE_CI", {"cost": int(EspionageSystem.ci_cost(s, me))}), func() -> void:
 		Game.cmd_counter_intel(), "Primary")
 	cb.disabled = int(e["ci"]) >= EspionageSystem.MAX_LEVEL
@@ -85,7 +85,7 @@ static func _ops(b: VBoxContainer, sheet: Sheet) -> void:
 			sheet.refresh(), "Primary" if t == _target else "Tab"))
 	pick.add_child(row)
 	Sheet.kv(pick, Loc.t("ESP_NET_LEVEL"), "%d / %d" % [EspionageSystem.level(s, me, _target), EspionageSystem.MAX_LEVEL])
-	Sheet.kv(pick, Loc.t("ESP_TARGET_CI"), "%.1f" % EspionageSystem.ci_strength(s, _target), Loc.t("ESP_TARGET_CI_TIP"))
+	Sheet.kv(pick, Loc.t("ESP_TARGET_CI"), Util.dec(EspionageSystem.ci_strength(s, _target), 1), Loc.t("ESP_TARGET_CI_TIP"))
 	for op in EspionageSystem.OP_ORDER:
 		var o: String = op
 		var chk := EspionageSystem.can_op(s, me, _target, o)

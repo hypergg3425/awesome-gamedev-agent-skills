@@ -263,7 +263,7 @@ static func legend(mode: String, s: Dictionary, me: String) -> Dictionary:
 		"naval":
 			var best := {}
 			var sea_ctl: Dictionary = NavalSystem.compute_control(s)
-			if VisionSystem.fog_active(s, me, bool(Settings.get_value("fog_of_war"))):
+			if VisionSystem.fog_active(s, me, VisionSystem.setting_on()):
 				sea_ctl = _fogged_sea(s, me, sea_ctl)
 			for z in sea_ctl:
 				var d := dominant_naval({"sea": sea_ctl}, str(z))
