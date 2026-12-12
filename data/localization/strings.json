@@ -3687,6 +3687,10 @@
 "en": "Map & scenario editor",
 "tr": "Harita ve senaryo düzenleyici"
 },
+"MENU_EDITOR_SHORT": {
+"en": "Map editor",
+"tr": "Harita editörü"
+},
 "MENU_LOAD": {
 "en": "Load game",
 "tr": "Oyun yükle"
@@ -4948,8 +4952,8 @@
 "tr": "Diplomatik teklif"
 },
 "PTAB_ARMY": {
-"en": "Armies",
-"tr": "Ordular"
+"en": "Army",
+"tr": "Ordu"
 },
 "PTAB_BUILD": {
 "en": "Build",
