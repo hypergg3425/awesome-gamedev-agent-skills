@@ -24,3 +24,23 @@ No run ended in an early victory (earlier iteration: AI technological/economic w
 * Naval AI only builds/uses fleets in a simple way because naval combat itself is simplified.
 * Difficulty knobs (`DIFF`): skip chance, army-size appetite ("force" 0.7–1.25), planning, war prudence, coalition use, construction appetite; `expert` reads enemy army sizes. No income/manpower/combat bonuses exist (checked by `test_difficulty_changes_decision_quality_not_resources`).
 * AI decision explanations for the player are limited to diplomatic acceptance reasons; there is no general "why did the AI do this" log (not implemented).
+
+## v2.7 long-game probe (workstream AH, `tests/sim_balance.tscn`, 200 turns, difficulty normal, every country AI-driven)
+Samples every 50 turns: largest empire's share of all provinces, countries in bankruptcy, debt above 2000, wars older than 40 turns, rebel armies, economic/tech leaders. Runs on the 1452-province map; seeds 1-3.
+| Scenario (seeds) | Largest empire share, peak | Bankrupt at t=200 (before / after fix) | Debt > 2000 | Wars > 40 turns (peak) | Rebel armies at t=200 |
+|---|---:|---|---:|---:|---:|
+| modern_world (1,2) | 8% (RUS) | 13 / 169 alive (before fix) | 0 | 1 | 8 |
+| medieval_europe (1,2) | 5-6% | 27-35 / ~150 (before fix) | 0 | 3 | 26-30 |
+| hundred_years_war (1,2) | 5% | 26 / 140 (before) ; 4 at t=100 vs 10 (after) | 0 | 2 | 15 (before), 5 at t=100 after |
+| age_of_revolutions (1,2,3) | 10-12% | 6 | 0 | 2 | 8 |
+| early_modern (1,3) | 12-13% | 9 | 0 | 2 | 8 |
+| industrial_era (3) | 16% (GBR) | n/a | 0 | n/a | n/a |
+Findings:
+* **No snowballing**: nobody exceeds 16% of the provinces by turn 200 (never 60% at turn 100). Roughly half the map is held by passive native/minor states.
+* **Mass bankruptcy**: no large state defaults and nobody has debt above 2000, but the number of countries in default grew steadily (up to ~20% of alive polities in medieval scenarios). They are all 1-3 province remnants whose income is about 1 gold while upkeep is 3-17. Cause: the AI recruited against a 10-gold income floor, and its "disband when broke" rule required gold < 0, which never holds after the loan/default step, and ignored wars. Fixed in `ai_system.gd` (`_military`): upkeep share uses real income; broke = debt, default or negative gold; a state in default may disband even at war. After the fix: hundred_years_war t=100 bankrupt 10 -> 4, rebel armies 10 -> 5.
+* **Premature AI victory (real defect)**: Qing started age_of_revolutions with 45% of world income (4.7x the runner-up) and industrial_era with 2.4x, and rapidly out-researched a stagnant world (others stay at level 3.0 for 60+ turns), so the default thresholds (economic 40%/3x, technological 3.8) were met at the first allowed turn and the game ended at turn 76-77 in every seed. Thresholds are now era-appropriate data: age_of_revolutions `econ_share` 0.65, `tech_avg` 5.5; industrial_era `econ_share` 0.5, `tech_avg` 7.5. After the change both scenarios run the full length (industrial_era ends at turn 194 by score). Guarded by `t_victory_start`.
+* **Crash fixed** (naval_system `_process_raids`): an escort hunt disbands a raider fleet that is still listed in the zone index, so the next country read a missing army (seen in modern_world seed 2, turn ~100-150).
+* Stuck wars: at most 1-3 wars older than 40 turns at any sample; none persisted across samples.
+* Rebel armies stay below ~30 at turn 200 and never hold provinces (rebel_provs 0 in every sample).
+* Golden hash: `tests/golden.tscn` stores no reference value (it is a before/after comparison tool); the AI change alters AI behaviour from the moment a state is in debt, so hashes taken before this branch are not comparable. Not regenerated.
+* Open: the rest of the world's research is slow (average level flat for 60 turns); not tuned here.

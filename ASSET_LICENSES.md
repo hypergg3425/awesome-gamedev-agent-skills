@@ -25,3 +25,6 @@ Building, unit-class, material and tech-branch icons were redrawn (`tools/assets
 
 ## v2.3 flag verification (workstream Y2)
 Third-party content was added for the first time: real flag/banner/arms images from Wikimedia Commons (see the table row above and `docs/FLAG_CREDITS.md`). Files were accepted only when the Commons licence metadata said public domain, CC0, CC BY or CC BY-SA; non-free/fair-use files and modern logos were rejected. CC BY-SA images stay under their licence (share-alike applies to the image, not to the game code).
+
+## v2.7 workstream AH (polish, onboarding, balance)
+No new assets: contextual hint toasts reuse existing icons; audio is unchanged (procedural, own). Nothing to add to the credits screen.

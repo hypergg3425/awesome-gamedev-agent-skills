@@ -17,7 +17,8 @@ func _ready() -> void:
 	for i in turns:
 		var r := TurnManager.end_turn(s)
 		if not r.get("ok", false):
-			print("  PROBLEM turn %d not ok" % i)
+			print("  STOP turn %d: %s game_over=%s %s %s" % [i + 1, str(r).left(120), str(s["game_over"]), str(s.get("victory_type", "")), str(s.get("winner", ""))])
+			print("SAMPLE %s seed=%d t=%d %s" % [sc, seed_v, i, JSON.stringify(_sample(s))])
 			break
 		if (i + 1) % 50 == 0 or i + 1 == turns:
 			var m := _sample(s)
@@ -40,12 +41,19 @@ func _sample(s: Dictionary) -> Dictionary:
 			best_n = n
 			best = cid
 		var c: Dictionary = s["countries"][cid]
-		bankrupt += 1 if int(c.get("bankrupt_turns", 0)) > 0 else 0
+		if int(c.get("bankrupt_turns", 0)) > 0:
+			bankrupt += 1
+			if OS.get_environment("SIM_VERBOSE") != "":
+				var b: Dictionary = c.get("budget", {})
+				print("   BANKRUPT %s provs=%d native=%s gold=%.0f debt=%.0f income=%.1f net=%.1f exp=%s turns=%d gov=%s" % [cid, n, str(c.get("native", false)), float(c["gold"]), float(c["debt"]), float(b.get("income", 0.0)), float(b.get("net", 0.0)), str(b.get("expenses", b.get("expense", "?"))), int(c["bankrupt_turns"]), str(c.get("government", ""))])
 		debt += 1 if float(c["debt"]) > 2000.0 else 0
 	var owned_total := 0
 	for pid in s["provinces"]:
 		if str(s["provinces"][pid]["owner"]) != "":
 			owned_total += 1
+	var agg := VictorySystem.aggregate(s)
+	var econ_share := snappedf(float(agg["inc1"]) / maxf(float(agg["world_inc"]), 1.0), 0.01)
+	var econ_ratio := snappedf(float(agg["inc1"]) / maxf(float(agg["inc2"]), 1.0), 0.1)
 	var wars_active := 0
 	var wars_old := 0
 	for wid in s["wars"]:
@@ -62,4 +70,4 @@ func _sample(s: Dictionary) -> Dictionary:
 	for pid in s["provinces"]:
 		if str(s["provinces"][pid]["owner"]) == "REB":
 			rebel_provs += 1
-	return {"alive": alive.size(), "top": best, "top_provs": best_n, "owned_provs": owned_total, "top_share": snappedf(float(best_n) / maxf(1.0, float(owned_total)), 0.01), "bankrupt": bankrupt, "debt2k": debt, "wars": wars_active, "wars_gt40": wars_old, "rebel_armies": rebels, "rebel_provs": rebel_provs}
+	return {"alive": alive.size(), "top": best, "top_provs": best_n, "owned_provs": owned_total, "top_share": snappedf(float(best_n) / maxf(1.0, float(owned_total)), 0.01), "tech_leader": agg["tech1_cid"], "tech_avg": snappedf(float(agg["tech1"]), 0.01), "tech_2nd": snappedf(float(agg["tech2"]), 0.01), "econ_leader": agg["inc1_cid"], "econ_share": econ_share, "econ_ratio": econ_ratio, "bankrupt": bankrupt, "debt2k": debt, "wars": wars_active, "wars_gt40": wars_old, "rebel_armies": rebels, "rebel_provs": rebel_provs}
