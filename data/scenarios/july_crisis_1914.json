@@ -2913,9 +2913,32 @@
   "buddhist": [
    "mmr_*",
    "lka_sri_lanka"
+  ],
+  "protestant": [
+   "usa_*",
+   "can_*",
+   "aus_*",
+   "-can_*quebec*"
+  ],
+  "catholic": [
+   "can_*quebec*",
+   "mex_*"
   ]
  },
- "culture_overrides": {},
+ "culture_overrides": {
+  "germanic": [
+   "usa_*",
+   "can_*",
+   "aus_*",
+   "-can_*quebec*"
+  ],
+  "latin": [
+   "can_*quebec*"
+  ],
+  "latin_american": [
+   "mex_*"
+  ]
+ },
  "province_dev": {},
  "victory": {
   "territory_pct": 0.2

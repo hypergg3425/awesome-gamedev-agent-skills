@@ -9,7 +9,7 @@ var player := "FRA"
 var scope := "world"
 
 func _want(name: String) -> bool:
-	return only.is_empty() or name in only
+	return only.is_empty() or name in only or (name == "scope_ghost" and "scope_frontier" in only)
 
 func _snap(name: String) -> void:
 	if not _want(name):
@@ -29,6 +29,57 @@ func _show(scene: Node) -> void:
 
 func _battle(cs: CampaignScreen, naval := false) -> void:
 	BattleReportView.show_reports(cs.overlay_layer, Game.state, [UiFixtures.battle_report(Game.state, Game.active_player, naval)], func() -> void: pass)
+
+## Regional scope: zoom to the edge of the theatre (inner province next to the frozen backdrop) with a fogged last-known army token.
+func _scope_frontier(cscr: CampaignScreen) -> void:
+	var s: Dictionary = Game.state
+	var me: String = Game.active_player
+	var edge := ""
+	var dist := 0.0
+	for pid in Defs.province_ids:
+		if bool(s["provinces"][pid].get("outer", false)):
+			continue
+		for nb in Defs.neighbors(pid):
+			if bool(s["provinces"][nb].get("outer", false)):
+				var cap: Array = Defs.provinces[str(s["countries"][me]["capital"])]["centroid"]
+				var c: Array = Defs.provinces[pid]["centroid"]
+				if edge == "" or Vector2(c[0], c[1]).distance_to(Vector2(cap[0], cap[1])) < dist:
+					edge = pid
+					dist = Vector2(c[0], c[1]).distance_to(Vector2(cap[0], cap[1]))
+				break
+	print("frontier province ", edge)
+	if edge == "":
+		return
+	var vis := VisionSystem.visible_set(s, me)
+	var foe := ""
+	for cid in GS.alive_countries(s):
+		if cid != me and cid != "REB" and not bool(s["countries"][cid].get("outer", false)):
+			foe = cid
+			break
+	var spot := ""
+	for pid in Defs.province_ids:
+		if not vis.has(pid) and not bool(s["provinces"][pid].get("outer", false)) and not Defs.province_ids.is_empty():
+			var d: Vector2 = Vector2(Defs.provinces[pid]["centroid"][0], Defs.provinces[pid]["centroid"][1]) - Vector2(Defs.provinces[edge]["centroid"][0], Defs.provinces[edge]["centroid"][1])
+			if d.length() < 400.0:
+				spot = pid
+				break
+	if foe != "" and spot != "":
+		var aid := MilitarySystem.create_army(s, foe, spot, {"riflemen": 4.0})
+		GS.armies_dirty(s)
+		var mem: Dictionary = s.get("intel", {}).get(me, {"seen": {}, "ghosts": {}})
+		mem["ghosts"][aid] = {"pid": spot, "owner": foe, "naval": false, "turn": int(s["turn"])}
+		if not s.has("intel"):
+			s["intel"] = {}
+		s["intel"][me] = mem
+	print("ghost spot ", spot, " foe ", foe)
+	cscr.mapview.focus_on(Vector2(Defs.provinces[edge]["centroid"][0], Defs.provinces[edge]["centroid"][1]), 4.0, false)
+	cscr.cmap.refresh()
+	await get_tree().create_timer(0.4).timeout
+	await _snap("scope_frontier")
+	if spot != "":
+		cscr.mapview.focus_on(Vector2(Defs.provinces[spot]["centroid"][0], Defs.provinces[spot]["centroid"][1]), 3.0, false)
+		await get_tree().create_timer(0.4).timeout
+		await _snap("scope_ghost")
 
 func _ready() -> void:
 	var args := OS.get_cmdline_user_args()
@@ -69,6 +120,11 @@ func _ready() -> void:
 	_show(cs)
 	await get_tree().create_timer(0.3).timeout
 	await _snap("country")
+	if _want("country_scope") and is_instance_valid(cs.scope_box):
+		for sc in cs.find_children("*", "ScrollContainer", true, false):
+			(sc as ScrollContainer).ensure_control_visible(cs.scope_info)
+		await get_tree().create_timer(0.2).timeout
+		await _snap("country_scope")
 	if _want("country_opts"):
 		for sc in cs.find_children("*", "ScrollContainer", true, false):
 			(sc as ScrollContainer).scroll_vertical = 100000
@@ -85,6 +141,8 @@ func _ready() -> void:
 		cscr.open_sheet(sh)
 		await _snap("sheet_" + sh)
 	cscr.close_sheets()
+	if _want("scope_frontier"):
+		await _scope_frontier(cscr)
 	cscr.select_province(Game.pc().get("capital", ""))
 	await _snap("province_info")
 	cscr.province_panel.tab = "build"

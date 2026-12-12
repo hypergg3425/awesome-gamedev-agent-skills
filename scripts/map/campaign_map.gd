@@ -46,7 +46,7 @@ func refresh() -> void:
 		owners.append(s["provinces"][pid]["owner"])
 		if outer[i] != 0:   # frozen backdrop: one dimmed flat colour per polity, whatever the map mode
 			var oc := MapModes.country_color(s, str(s["provinces"][pid]["owner"]), MapModes.NO_OWNER)
-			view.set_base_color(i, oc.lerp(Color(0.40, 0.41, 0.42), 0.55).darkened(0.12))
+			view.set_base_color(i, oc.lerp(Color(0.40, 0.41, 0.42), 0.62).darkened(0.22))
 			continue
 		var col := MapModes.color(mode, s, pid, ctx)
 		var shade := 0.94 + 0.08 * float(hash(pid) % 100) / 100.0

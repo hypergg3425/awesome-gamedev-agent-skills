@@ -7103,11 +7103,17 @@
   "protestant": [
    "nga_taraba",
    "idn_papua",
-   "ind_arunachal_pradesh"
+   "ind_arunachal_pradesh",
+   "usa_*",
+   "can_*",
+   "aus_*",
+   "-can_*quebec*"
   ],
   "catholic": [
    "idn_nusa_tenggara_timur",
-   "tls_timor_leste"
+   "tls_timor_leste",
+   "can_*quebec*",
+   "mex_*"
   ],
   "buddhist": [
    "chn_xizang"
@@ -7120,7 +7126,20 @@
    "ind_*"
   ]
  },
- "culture_overrides": {},
+ "culture_overrides": {
+  "germanic": [
+   "usa_*",
+   "can_*",
+   "aus_*",
+   "-can_*quebec*"
+  ],
+  "latin": [
+   "can_*quebec*"
+  ],
+  "latin_american": [
+   "mex_*"
+  ]
+ },
  "province_dev": {},
  "victory": {
   "territory_pct": 0.3,

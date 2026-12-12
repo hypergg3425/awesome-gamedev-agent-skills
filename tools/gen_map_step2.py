@@ -112,6 +112,9 @@ setc('latin_american', 'BRA ARG CHL PER COL VEN ECU BOL PRY URY GUY SUR FLK')
 setc('oceanian', 'AUS NZL PNG FJI SLB VUT NCL')
 
 
+ARCTIC_MIN_LAT = 58.0
+
+
 def terrain_for(p, cover, lat, lon):
     d = cover
     desert = d.get('Desert', 0)
@@ -124,7 +127,7 @@ def terrain_for(p, cover, lat, lon):
         return 'desert'
     if mtn > 0.5:
         return 'mountains'
-    if tundra > 0.3 or lat > 66:
+    if (tundra > 0.3 and abs(lat) >= ARCTIC_MIN_LAT) or lat > 66:   # a 'tundra' cover class below 58 deg is boreal forest / farmland (Michigan, Quebec)
         return 'arctic'
     if wet > 0.2:
         return 'marsh'
