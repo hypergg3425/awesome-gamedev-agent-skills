@@ -71,11 +71,12 @@ func _get_draw_rect(rect: Rect2) -> Rect2:
 func _draw(ci: RID, rect: Rect2) -> void:
 	if rect.size.x < 2.0 or rect.size.y < 2.0:
 		return
-	if shadow > 0.0:
+	if shadow > 0.0 and rect.size.x > 8.0 and rect.size.y > 8.0:
 		for i in 3:
 			var g := shadow_size * float(3 - i) / 3.0
 			var sp := round_points(Rect2(rect.position + Vector2(0, shadow_size * 0.25), rect.size).grow(g), radius + g, 4)
-			RenderingServer.canvas_item_add_polygon(ci, sp, PackedColorArray([Color(0, 0, 0, shadow * 0.33)]))
+			if sp.size() >= 3:
+				RenderingServer.canvas_item_add_polygon(ci, sp, PackedColorArray([Color(0, 0, 0, shadow * 0.33)]))
 	var half := border_w * 0.5
 	var body := rect.grow(-half)
 	if body.size.x < 2.0 or body.size.y < 2.0:
