@@ -139,7 +139,7 @@ for k, en, tr in [("SET_LANGUAGE", "Language", "Dil"), ("SET_AUDIO", "Audio", "S
     ("ED_DELETE_COUNTRY", "Delete country", "Devleti sil"), ("ED_DELETE_Q", "Its provinces become unclaimed. Delete the country?", "Eyaletleri sahipsiz kalır. Devlet silinsin mi?"),
     ("ED_COUNTRY_A", "Country A", "A devleti"), ("ED_COUNTRY_B", "Country B", "B devleti"), ("ED_VASSAL", "A is overlord of B", "A, B'nin hükümdarı"), ("ED_WAR", "A at war with B", "A, B ile savaşta"),
     ("ED_EXISTING", "Existing relations", "Mevcut ilişkiler"), ("ED_SAME_COUNTRY", "Choose two different countries.", "İki farklı devlet seçin."), ("ED_NEED_TWO", "Create at least two countries first.", "Önce en az iki devlet oluşturun."),
-    ("ED_STATUS", "{n} problem(s)", "{n} sorun"), ("ED_VALID_OK", "The scenario is valid.", "Senaryo geçerli."), ("ED_SAVED", "Saved.", "Kaydedildi."),
+    ("ED_STATUS", "Problems: {n}", "Sorun sayısı: {n}"), ("ED_VALID_OK", "The scenario is valid.", "Senaryo geçerli."), ("ED_SAVED", "Saved.", "Kaydedildi."),
     ("ED_ERR_TWO_COUNTRIES", "At least two countries are required.", "En az iki devlet gerekli."), ("ED_ERR_NO_PLAYER", "Choose a default nation that exists.", "Var olan bir varsayılan devlet seçin."),
     ("ED_ERR_EMPTY_NAME", "{a}: the name is empty", "{a}: ad boş"), ("ED_ERR_DUP_NAME", "Two countries share the name {a}", "İki devlet {a} adını paylaşıyor"),
     ]: E(k, en, tr)

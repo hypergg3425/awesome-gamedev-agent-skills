@@ -137,7 +137,7 @@ static func _recruit(b: VBoxContainer, screen: CampaignScreen) -> void:
 			h.add_child(rb)
 			box.add_child(h)
 			box.add_child(Fmt.cost_row(MilitarySystem.recruit_cost(s, me, uid), have))
-			box.add_child(UI.label(Loc.tf("UNIT_LINE", {"up": "%.1f" % float(u["upkeep"]), "mv": int(u["move"]), "mo": int(u["morale"])}), "Tiny"))
+			box.add_child(UI.label(Loc.tf("UNIT_LINE", {"up": Util.dec(float(u["upkeep"]), 1), "mv": int(u["move"]), "mo": int(u["morale"])}), "Tiny"))
 		if not any:
 			box.add_child(UI.label(Loc.t("MIL_LOCKED_CLASS"), "Tiny"))
 

@@ -133,7 +133,7 @@ func _info(s: Dictionary, p: Dictionary) -> void:
 	var terr := UI.stat("terrain_" + str(pd["terrain"]), Fmt.terrain_name(str(pd["terrain"])), Color("d8d0b8"), "", "Small")
 	box.add_child(terr)
 	Sheet.kv(box, Loc.t("P_POP"), UI.fmt(float(p["pop"]) * 1000.0), Loc.t("TIP_POP"))
-	Sheet.kv(box, Loc.t("P_DEV"), "%.1f" % float(p["dev"]), Loc.t("TIP_DEV"))
+	Sheet.kv(box, Loc.t("P_DEV"), Util.dec(float(p["dev"]), 1), Loc.t("TIP_DEV"))
 	Sheet.kv(box, Loc.t("P_CULTURE"), Fmt.culture_name(str(p["culture"])) if Loc.has_key("CULT_" + str(p["culture"]).to_upper()) else str(p["culture"]))
 	Sheet.kv(box, Loc.t("P_RELIGION"), Fmt.religion_name(str(p["religion"])) if Loc.has_key("REL_" + str(p["religion"]).to_upper()) else str(p["religion"]))
 	var ut := PopulationSystem.unrest_target(s, pid)
@@ -145,20 +145,20 @@ func _info(s: Dictionary, p: Dictionary) -> void:
 	box.add_child(ub)
 	var eco := Sheet.card(body)
 	Sheet.header(eco, Loc.t("P_ECONOMY"))
-	Sheet.kv(eco, Loc.t("P_TAX"), "%.1f" % float(calc["tax"]))
-	Sheet.kv(eco, Loc.t("P_PRODUCTION"), "%.1f" % float(calc["production"]))
-	Sheet.kv(eco, Loc.t("P_COMMERCE"), "%.1f" % float(calc["commerce"]))
-	Sheet.kv(eco, Loc.t("P_MANPOWER"), "%.1f" % float(calc["manpower"]))
+	Sheet.kv(eco, Loc.t("P_TAX"), Util.dec(float(calc["tax"]), 1))
+	Sheet.kv(eco, Loc.t("P_PRODUCTION"), Util.dec(float(calc["production"]), 1))
+	Sheet.kv(eco, Loc.t("P_COMMERCE"), Util.dec(float(calc["commerce"]), 1))
+	Sheet.kv(eco, Loc.t("P_MANPOWER"), Util.dec(float(calc["manpower"]), 1))
 	Sheet.kv(eco, Loc.t("P_FOOD"), UI.signed(float(calc["food_prod"]) - float(calc["food_cons"]), 0), "", UI.color_for(float(calc["food_prod"]) - float(calc["food_cons"])))
 	for r in ["iron", "wood", "stone", "coal", "lux"]:
 		var amt := float(calc["mats"][r])
 		if amt >= 0.05:
-			eco.add_child(UI.stat(Fmt.RES_ICON[r], "%.1f / %s" % [amt, Loc.t("UI_TURN_SHORT")], Fmt.RES_COLOR[r], Loc.t("RES_" + r.to_upper()), "Small"))
+			eco.add_child(UI.stat(Fmt.RES_ICON[r], "%s / %s" % [Util.dec(amt, 1), Loc.t("UI_TURN_SHORT")], Fmt.RES_COLOR[r], Loc.t("RES_" + r.to_upper()), "Small"))
 	var mil := Sheet.card(body)
 	Sheet.header(mil, Loc.t("P_DEFENCE"))
-	Sheet.kv(mil, Loc.t("P_FORT"), "%.1f" % Mods.fort_level(s, pid))
+	Sheet.kv(mil, Loc.t("P_FORT"), Util.dec(Mods.fort_level(s, pid), 1))
 	if me_can_see_supply():
-		Sheet.kv(mil, Loc.t("P_SUPPLY"), "%.1f" % MilitarySystem.supply_cap(s, Game.active_player, pid))
+		Sheet.kv(mil, Loc.t("P_SUPPLY"), Util.dec(MilitarySystem.supply_cap(s, Game.active_player, pid), 1))
 	if p.get("siege") != null:
 		mil.add_child(UI.progress(float(p["siege"]["progress"]), 1.0, UI.BAD, Loc.t("P_SIEGE")))
 	var claims: Array = p["claims"]

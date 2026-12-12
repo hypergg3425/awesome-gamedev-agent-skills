@@ -51,7 +51,7 @@ static func _regions(b: VBoxContainer) -> void:
 	var top := Sheet.card(b)
 	Sheet.kv(top, Loc.t("ECO_EMPLOYMENT"), Fmt.pct(float(st["employment"])), Loc.t("ECO_EMPLOYMENT_TIP"), UI.GOOD if float(st["employment"]) > 0.85 else UI.WARN)
 	Sheet.kv(top, Loc.t("ECO_URBANISATION"), Fmt.pct(float(st["urbanisation"])))
-	Sheet.kv(top, Loc.t("ECO_INDUSTRY"), "%.1f / 10" % float(st["industrial"]), Loc.t("ECO_INDUSTRY_TIP"))
+	Sheet.kv(top, Loc.t("ECO_INDUSTRY"), "%s / 10" % Util.dec(float(st["industrial"]), 1), Loc.t("ECO_INDUSTRY_TIP"))
 	var sp := Sheet.card(b)
 	Sheet.header(sp, Loc.t("ECO_SPECIALISATION"))
 	if (st["specs"] as Dictionary).is_empty():
@@ -74,4 +74,4 @@ static func _regions(b: VBoxContainer) -> void:
 		var base := float(EconomySystem.BASE_PRICE[k])
 		var rel := float(m["price"]) / base - 1.0
 		Sheet.kv(mk, Loc.t("RES_" + str(k).to_upper()), "%s  (%s)" % [Util.fmt_num(float(m["price"]), 2), Util.pct_n(rel * 100.0, 0, true)], "", UI.color_for(-rel))
-	Sheet.kv(mk, Loc.t("ECO_PRICE_INDEX"), "%.2f" % EconomyDepth.price_index(s))
+	Sheet.kv(mk, Loc.t("ECO_PRICE_INDEX"), Util.dec(EconomyDepth.price_index(s), 2))

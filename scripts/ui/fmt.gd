@@ -84,7 +84,7 @@ static func unit_comp(a: Dictionary) -> String:
 	var keys: Array = a["units"].keys()
 	keys.sort()
 	for uid in keys:
-		parts.append("%s %s" % [str(snappedf(float(a["units"][uid]), 0.1)), Defs.unit_name(uid)])
+		parts.append("%s %s" % [Util.dec(float(a["units"][uid]), 1), Defs.unit_name(uid)])
 	return ", ".join(parts)
 
 static func roman(n: int) -> String:

@@ -83,7 +83,7 @@ static func _page(head: VBoxContainer, v: VBoxContainer, s: Dictionary, r: Dicti
 	head.add_child(hr)
 	var sub := "%s · %s · %s" % [Fmt.terrain_name(str(r["terrain"])), Loc.t("SEASON_" + str(["spring", "summer", "autumn", "winter"][int(r.get("weather", 0))]).to_upper()), Loc.tf("BR_WIDTH", {"n": int(r["width"])})]
 	if float(r["fort"]) > 0.0:
-		sub += " · " + Loc.tf("BR_FORT", {"n": "%.1f" % float(r["fort"])})
+		sub += " · " + Loc.tf("BR_FORT", {"n": Util.dec(float(r["fort"]), 1)})
 	if bool(r.get("naval", false)):
 		sub = "%s · %s" % [Loc.t("BR_NAVAL"), Loc.t("SEASON_" + str(["spring", "summer", "autumn", "winter"][int(r.get("weather", 0))]).to_upper())]
 		var sea: Dictionary = r.get("sea", {})
@@ -111,7 +111,7 @@ static func _page(head: VBoxContainer, v: VBoxContainer, s: Dictionary, r: Dicti
 			col.add_child(hh)
 		var start := float(r["start_" + side])
 		var loss := float(r["loss_" + side])
-		col.add_child(UI.label(Loc.tf("BR_STRENGTH", {"start": int(round(start)), "loss": int(round(loss * 10.0)) / 10.0, "end": int(round(float(r["end_" + side])))}), "Small", -1, true))
+		col.add_child(UI.label(Loc.tf("BR_STRENGTH", {"start": int(round(start)), "loss": Util.dec(loss, 1), "end": int(round(float(r["end_" + side])))}), "Small", -1, true))
 		col.add_child(UI.label(Loc.tf("BR_MEN", {"n": UI.fmt(loss * 1000.0)}), "Small", -1, true))
 		var ci: Dictionary = r.get("commanders", {}).get(side, {})
 		if not ci.is_empty():

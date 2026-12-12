@@ -67,7 +67,7 @@ func build(kind: String) -> void:
 	var pd: Dictionary = Defs.provinces[pid]
 	v.add_child(UI.stat("terrain_" + str(pd["terrain"]), Fmt.terrain_name(str(pd["terrain"])), Color("d8d0b8"), "", "Small"))
 	Sheet.kv(v, Loc.t("P_POP"), UI.fmt(float(p["pop"]) * 1000.0))
-	Sheet.kv(v, Loc.t("P_DEV"), "%.1f" % float(p["dev"]))
+	Sheet.kv(v, Loc.t("P_DEV"), Util.dec(float(p["dev"]), 1))
 	if p["controller"] != owner:
 		Sheet.kv(v, Loc.t("P_OCCUPIED_BY"), GS.country_name(s, p["controller"]), "", UI.BAD)
 	v.add_child(UI.progress(float(p["unrest"]), 100.0, UI.BAD if float(p["unrest"]) > 50.0 else UI.GOLD, "%s %d" % [Loc.t("P_UNREST"), int(p["unrest"])]))

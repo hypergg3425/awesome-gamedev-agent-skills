@@ -1265,7 +1265,7 @@
 },
 "DIPLO_THEIR_OPINION": {
 "en": "Your standing in their eyes",
-"tr": "Gözlerindeki konumunuz"
+"tr": "Onların gözündeki konumunuz"
 },
 "DIPLO_TRUCE": {
 "en": "Truce",
@@ -2020,8 +2020,8 @@
 "tr": "Başlangıç yılı"
 },
 "ED_STATUS": {
-"en": "{n} problem(s)",
-"tr": "{n} sorun"
+"en": "Problems: {n}",
+"tr": "Sorun sayısı: {n}"
 },
 "ED_TAB_COUNTRIES": {
 "en": "Countries",
@@ -2532,8 +2532,8 @@
 "tr": "İnsan gücü {v}"
 },
 "EVFX_pop_pct": {
-"en": "Population {v}%",
-"tr": "Nüfus {v}%"
+"en": "Population {v}",
+"tr": "Nüfus {v}"
 },
 "EVFX_prestige": {
 "en": "Prestige {v}",
@@ -2548,8 +2548,8 @@
 "tr": "Tahribat {v}"
 },
 "EVFX_province_pop_pct": {
-"en": "Province population {v}%",
-"tr": "Eyalet nüfusu {v}%"
+"en": "Province population {v}",
+"tr": "Eyalet nüfusu {v}"
 },
 "EVFX_province_unrest": {
 "en": "Unrest {v}",
@@ -2680,8 +2680,8 @@
 "tr": "Kullanılamaz: koşullar sağlanmıyor"
 },
 "EVT_PENDING": {
-"en": "{n} event(s) await your decision.",
-"tr": "{n} olay kararınızı bekliyor."
+"en": "Events awaiting your decision: {n}",
+"tr": "Kararınızı bekleyen olay sayısı: {n}"
 },
 "EVT_RANDOM": {
 "en": "RANDOM EVENT",
@@ -5701,15 +5701,15 @@
 },
 "SET_QUALITY_0": {
 "en": "Low (30 fps)",
-"tr": "Düşük (30 fps)"
+"tr": "Düşük (30 kare/sn)"
 },
 "SET_QUALITY_1": {
 "en": "Medium (60 fps)",
-"tr": "Orta (60 fps)"
+"tr": "Orta (60 kare/sn)"
 },
 "SET_QUALITY_2": {
 "en": "High (60 fps)",
-"tr": "Yüksek (60 fps)"
+"tr": "Yüksek (60 kare/sn)"
 },
 "SET_SCOPE": {
 "en": "Map scope (new games)",
@@ -5845,7 +5845,7 @@
 },
 "STAT_BATTLES": {
 "en": "Battles",
-"tr": "Savaşlar"
+"tr": "Muharebeler"
 },
 "STAT_BUILDINGS": {
 "en": "Buildings constructed",

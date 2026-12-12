@@ -6,7 +6,7 @@ static func progress_text(p: Dictionary) -> String:
 	var v := float(p["value"])
 	var t := float(p["target"])
 	match str(p["kind"]):
-		"float": return "%.2f / %.1f" % [v, t]
+		"float": return "%s / %s" % [Util.dec(v, 2), Util.dec(t, 1)]
 		"pct": return "%s / %s" % [Fmt.pct(v), Fmt.pct(t)]
 		"rank": return Loc.tf("OBJ_RANK", {"now": int(p["now"]), "goal": int(p["goal"])})
 		"turn": return Loc.tf("OBJ_TURN_FMT", {"a": int(v), "b": int(t)})

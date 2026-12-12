@@ -132,7 +132,7 @@ E("STAT_CASUALTIES", "Own casualties", "Kendi kayıplarımız"); E("STAT_INFLICT
 E("STAT_ANNEXED", "Countries annexed", "İlhak edilen devletler"); E("STAT_ALLIANCES", "Alliances formed", "Kurulan ittifaklar"); E("STAT_TOTAL_INCOME", "Total income earned", "Toplam kazanılan gelir")
 E("STAT_BUILDINGS", "Buildings constructed", "İnşa edilen binalar"); E("STAT_TECHS", "Technologies researched", "Araştırılan teknolojiler"); E("STAT_DURATION", "Campaign duration", "Kampanya süresi"); E("STAT_YEARS", "{n} years", "{n} yıl")
 E("TIMELINE_EMPTY", "Nothing noteworthy has happened yet.", "Henüz kayda değer bir şey olmadı."); E("LOG_EMPTY", "No notifications yet.", "Henüz bildirim yok.")
-E("EVT_PENDING", "{n} event(s) await your decision.", "{n} olay kararınızı bekliyor."); E("EVT_OPEN", "Decide now", "Şimdi karar ver")
+E("EVT_PENDING", "Events awaiting your decision: {n}", "Kararınızı bekleyen olay sayısı: {n}"); E("EVT_OPEN", "Decide now", "Şimdi karar ver")
 E("EVT_HISTORICAL", "HISTORICAL EVENT", "TARİHÎ OLAY"); E("EVT_RANDOM", "RANDOM EVENT", "RASTGELE OLAY"); E("EVT_SOURCE", "Source: {src}", "Kaynak: {src}")
 for k, en, tr in [("SCORE_TERRITORY", "Territory", "Toprak"), ("SCORE_DEVELOPMENT", "Development", "Gelişmişlik"), ("SCORE_POPULATION", "Population", "Nüfus"), ("SCORE_ECONOMY", "Economy", "Ekonomi"),
     ("SCORE_TECH", "Technology", "Teknoloji"), ("SCORE_PRESTIGE", "Prestige", "Prestij"), ("SCORE_MILITARY", "Military achievements", "Askerî başarılar"), ("SCORE_DIPLOMACY", "Diplomacy", "Diplomasi"), ("SCORE_OBJECTIVES", "Objectives", "Hedefler")]:
