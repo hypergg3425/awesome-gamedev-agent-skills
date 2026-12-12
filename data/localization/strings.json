@@ -3207,6 +3207,26 @@
 "en": "{n} turns",
 "tr": "{n} tur"
 },
+"HINT_BUILD": {
+"en": "Hint: nothing is under construction. Select one of your provinces and open Build to grow your economy.",
+"tr": "İpucu: hiçbir şey inşa edilmiyor. Eyaletlerinizden birini seçip İnşaat sekmesinden ekonominizi büyütün."
+},
+"HINT_LOW_GOLD": {
+"en": "Hint: your treasury is running dry. Lower spending in Treasury, raise taxes, or pause construction.",
+"tr": "İpucu: hazineniz tükeniyor. Hazine'den harcamaları kısın, vergiyi artırın veya inşaatı durdurun."
+},
+"HINT_RESEARCH": {
+"en": "Hint: a research branch is idle. Open Tech and pick a technology so no research points are wasted.",
+"tr": "İpucu: bir araştırma kolu boşta. Bilim'i açıp bir teknoloji seçin ki araştırma puanları boşa gitmesin."
+},
+"HINT_UNREST": {
+"en": "Hint: a province is restless. Open it and check unrest; garrisons, lower taxes or a local building can calm it.",
+"tr": "İpucu: bir eyalette huzursuzluk var. Eyaleti açıp huzursuzluğa bakın; garnizon, düşük vergi veya yerel bir yapı yatıştırabilir."
+},
+"HINT_WAR": {
+"en": "Hint: you are at war. Gather your armies, move them onto enemy provinces, and check Envoys for peace terms.",
+"tr": "İpucu: savaştasınız. Ordularınızı toplayıp düşman eyaletlerine sürün; barış şartları için Elçilik'e bakın."
+},
 "HIST_ALLIANCE": {
 "en": "Alliance with {other}.",
 "tr": "{other} ile ittifak."
@@ -5562,6 +5582,10 @@
 "SET_GRAPHICS_HINT": {
 "en": "Lower quality saves battery on older phones.",
 "tr": "Düşük kalite eski telefonlarda pil tasarrufu sağlar."
+},
+"SET_HINTS": {
+"en": "Show helpful hints",
+"tr": "Yardımcı ipuçlarını göster"
 },
 "SET_LANGUAGE": {
 "en": "Language",

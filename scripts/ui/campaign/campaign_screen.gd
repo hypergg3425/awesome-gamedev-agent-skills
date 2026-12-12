@@ -625,6 +625,7 @@ func _after_turn(res: Dictionary) -> void:
 		if n["cat"] in ["battle", "diplomacy", "war", "economy", "tech", "construction", "politics", "uprising", "disaster", "objective", "military", "world"]:
 			toast(NoteFmt.text(Game.state, n), NoteFmt.category_icon(n["cat"]), 4.0)
 			shown += 1
+	Hints.show_next(self)
 	# battle reports for the player
 	var mine: Array = []
 	for r in res.get("battles", []):

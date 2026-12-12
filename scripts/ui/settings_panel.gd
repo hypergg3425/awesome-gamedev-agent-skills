@@ -102,7 +102,10 @@ func _build() -> void:
 	_toggle(game, "fog_of_war", "SET_FOG")
 	game.add_child(UI.label(Loc.t("SET_FOG_INFO"), "Tiny", -1, true))
 	_toggle(game, "autosave", "SET_AUTOSAVE")
-	game.add_child(UI.button(Loc.t("TUT_REPLAY"), func() -> void: Settings.set_value("tutorial_done", false), "", "info"))
+	_toggle(game, "hints_on", "SET_HINTS")
+	game.add_child(UI.button(Loc.t("TUT_REPLAY"), func() -> void:
+		Settings.set_value("hints_seen", [])
+		Settings.set_value("tutorial_done", false), "", "info"))
 	var perf := _section("SET_PERFORMANCE")
 	_choice(perf, "SET_PERF_TIER", "performance", PerfProfile.TIERS, "SET_PERF_")
 	perf.add_child(UI.label(Loc.t("SET_PERF_HINT"), "Tiny", -1, true))
