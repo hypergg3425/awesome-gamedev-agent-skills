@@ -47,7 +47,12 @@ static func round_points(r: Rect2, rad: float, seg: int = 5) -> PackedVector2Arr
 	for k in 4:
 		for i in seg + 1:
 			var a := -PI * 0.5 + (float(k) + float(i) / float(seg)) * PI * 0.5
-			pts.append((centers[k] as Vector2) + Vector2(cos(a), sin(a)) * rad)
+			var pt: Vector2 = (centers[k] as Vector2) + Vector2(cos(a), sin(a)) * rad
+			# A pill (radius = half the short side) makes neighbouring arc ends coincide; duplicates break triangulation.
+			if pts.is_empty() or pts[pts.size() - 1].distance_squared_to(pt) > 0.0004:
+				pts.append(pt)
+	while pts.size() > 3 and pts[0].distance_squared_to(pts[pts.size() - 1]) <= 0.0004:
+		pts.remove_at(pts.size() - 1)
 	return pts
 
 func _vertex_colors(pts: PackedVector2Array, r: Rect2) -> PackedColorArray:
