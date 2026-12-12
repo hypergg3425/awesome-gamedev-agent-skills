@@ -494,7 +494,7 @@
     },
     "tip": {
      "en": "-80 gold, +25 food",
-     "tr": "-80 altın, +25 yiyecek"
+     "tr": "-80 altın, +25 gıda"
     },
     "effects": [
      {
@@ -523,7 +523,7 @@
     },
     "tip": {
      "en": "-50 gold, +1 province development, +10 food",
-     "tr": "-50 altın, +1 eyalet gelişimi, +10 yiyecek"
+     "tr": "-50 altın, +1 eyalet gelişimi, +10 gıda"
     },
     "effects": [
      {
@@ -1298,7 +1298,7 @@
   },
   "text": {
    "en": "World leaders gather for a climate summit. {country} is expected to announce new targets, and every pledge will be compared with what neighbours promise.",
-   "tr": "Dünya liderleri bir iklim zirvesi için toplanıyor. {country}'nin yeni hedefler açıklaması bekleniyor ve her taahhüt komşuların verdikleriyle kıyaslanacak."
+   "tr": "Dünya liderleri bir iklim zirvesi için toplanıyor. {country:gen} yeni hedefler açıklaması bekleniyor ve her taahhüt komşuların verdikleriyle kıyaslanacak."
   },
   "image": "diplomacy",
   "trigger": {

@@ -9,9 +9,11 @@ strings.json) and reports heuristic problems:
   caps     a word starting with a capital I that is the stripped form of an İ-word (Istanbul, Izmir ...)
   english  tr text contains obvious English function words / titles (ENGLISH_STOPLIST) or equals the
            English text although it is long and prose-like
+  --terms  also: glossary banned synonyms (tools/glossary), fixed suffixes glued to placeholders, English number / era /
+           ordinal forms, '%' placement, English words shared with the en text (learned English vocabulary)
   upper    an all-caps tr string that spells I where Turkish needs İ (or vice versa)
 
-Usage: python3 tools/audit_turkish.py [--all] [--json OUT]    (exit 1 when hard errors are found)
+Usage: python3 tools/audit_turkish.py [--all] [--terms] [--json OUT]    (exit 1 when hard errors are found)
 The hard-error lists (BAD_TOKENS, ENGLISH_STOPLIST) are shared with tests/t_turkish.gd through
 data/names/turkish_audit.json, written by --write-lists.
 """
@@ -60,6 +62,17 @@ ENGLISH_STOPLIST = [
     "Princess", "Duke", "Duchess", "Secretary", "Premier", "Taoiseach",
     "Crown", "Council", "Chief", "Supreme", "Leader", "Interim", "Acting", "caretaker", "regent",
     "unnamed", "uncertain", "approximate",
+]
+# Unambiguous English function / common words (none is a Turkish word). Used by tests/t_terms.gd on every string a run
+# produces; "an", "at", "on", "in", "us", "so", "to", "he", "she", "her", "is", "am", "be", "or", "as", "all", "can" are left out
+# on purpose: they are legal Turkish words or common abbreviations.
+FUNCTION_WORDS = [
+    "but", "this", "that", "these", "those", "which", "what", "when", "where", "who", "how", "there", "their", "they",
+    "them", "its", "his", "our", "could", "would", "should", "might", "must", "shall", "each", "every", "some", "more", "most",
+    "other", "such", "only", "same", "very", "just", "also", "both", "many", "much", "been", "being", "has", "had", "not", "then",
+    "than", "into", "over", "under", "after", "before", "between", "during", "against", "through", "about", "because", "while",
+    "until", "without", "within", "upon", "onto", "vs", "turn", "turns", "province", "provinces", "army", "armies",
+    "battle", "war", "peace", "gold", "food", "unknown", "none", "level", "attacker", "defender", "winner", "loser",
 ]
 # "and" is the Turkish name of the Andes ("And Dağları"); Sultan / General / Emir are Turkish words too.
 # strings whose tr may legitimately equal en (brand names, abbreviations, pure proper nouns)
@@ -151,10 +164,68 @@ def audit(items, vocab, plain):
     return hits
 
 
+# --- terminology / grammar checks (workstream AB) -------------------------------------------------------------------------
+TERM_RX = [
+    ("suffix", re.compile(r"\{(?:country|other|ruler|province|name|rival)\}'[a-zçğıöşü]+"), "fixed-harmony suffix after a name placeholder: use {name:case}"),
+    ("abbrev", re.compile(r"\d(?:\.\d+)?\s?(?:M|k)\b"), "English number abbreviation in Turkish text (Mn / B)"),
+    ("era", re.compile(r"\b(?:BC|AD|BCE)\b"), "English era suffix (M.Ö. / M.S.)"),
+    ("ordinal", re.compile(r"\b\d+(?:st|nd|rd|th)\b"), "English ordinal"),
+    ("percent", re.compile(r"\d\s?%(?!\d)"), "percent sign after the number (Turkish writes %12)"),
+]
+
+
+# English-looking words that are ordinary Turkish loanwords or fixed foreign terms inside Turkish prose.
+TR_LOANWORDS = {"modern", "plan", "risk", "metal", "federal", "liberal", "panel", "bonus", "latin", "pike", "masse", "transit", "ulema",
+                "regio", "eius", "cuius", "religio", "conventa", "fyrd", "gusuku", "proto", "muang", "iwi", "net", "name", "terrain", "pagan", "tremendi", "docs", "corrupt"}
+
+
+def english_vocab(items):
+    """Lower-case ASCII words of the English side that are NOT also Turkish usage (word appears in >=3 tr texts whose en does not)."""
+    en_words = defaultdict(int)
+    tr_only = defaultdict(int)
+    for _, _, en, tr in items:
+        ew = {w.lower() for w in re.findall(r"[A-Za-z]{3,}", re.sub(r"\{[^}]*\}", "", en))}
+        for w in ew:
+            en_words[w] += 1
+        for w in {w.lower() for w in re.findall(r"[A-Za-z]{3,}", re.sub(r"\{[^}]*\}", "", tr))}:
+            if w not in ew:
+                tr_only[w] += 1
+    return {w for w in en_words if tr_only.get(w, 0) < 3 and en_words[w] >= 2}
+
+
+def audit_terms(items):
+    hits = []
+    vocab = english_vocab(items)
+    for f, p, en, tr in items:
+        for kind, rx, why in TERM_RX:
+            if kind == "percent" and not f.endswith("strings.json"):
+                continue
+            m = rx.search(tr)
+            if m:
+                hits.append(("review", kind, f, p, m.group(), tr))
+        # a lower-case ASCII word that is in the English vocabulary and is present in the English text of the same entry
+        ew = {w.lower() for w in re.findall(r"[A-Za-z]{3,}", re.sub(r"\{[^}]*\}", "", en))}
+        for w in re.findall(r"(?<![\w'])[a-z]{4,}(?!\w)", re.sub(r"\{[^}]*\}", "", tr)):
+            if w in vocab and w in ew and w not in TR_LOANWORDS:
+                hits.append(("review", "en-word", f, p, w, tr))
+                break
+    sys.path.insert(0, os.path.join(ROOT, "tools", "glossary"))
+    try:
+        import check as glossary_check
+        for f, p, gid, b, txt in glossary_check.hits():
+            if b.startswith("tr:"):
+                hits.append(("error", "glossary", f, p, gid, txt))
+    except Exception as e:  # pragma: no cover
+        print("glossary check unavailable:", e)
+    return hits
+
+
 def main():
     items = collect()
     vocab, plain = learn_vocab(items)
     hits = audit(items, vocab, plain)
+    if "--terms" in sys.argv:
+        hits += audit_terms(items)
     errs = [h for h in hits if h[0] == "error"]
     print("tr fields scanned: %d (files: %d)" % (len(items), len({i[0] for i in items})))
     by = defaultdict(int)
@@ -169,7 +240,7 @@ def main():
     if "--json" in sys.argv:
         json.dump([list(h) for h in hits], open(sys.argv[sys.argv.index("--json") + 1], "w", encoding="utf-8"), ensure_ascii=False, indent=0)
     if "--write-lists" in sys.argv:
-        json.dump({"bad_tokens": BAD_TOKENS, "english_stoplist": ENGLISH_STOPLIST},
+        json.dump({"bad_tokens": BAD_TOKENS, "english_stoplist": ENGLISH_STOPLIST, "english_function_words": FUNCTION_WORDS},
                   open(os.path.join(ROOT, "data", "names", "turkish_audit.json"), "w", encoding="utf-8"), ensure_ascii=False, indent=1)
     return 1 if errs else 0
 

@@ -16,7 +16,7 @@ static func _credit(b: VBoxContainer) -> void:
 	top.add_child(UI.label(Loc.t("ECO_CREDIT_INTRO"), "Small", -1, true))
 	var rating := str(e["rating"])
 	Sheet.kv(top, Loc.t("ECO_RATING"), "%s  (%d)" % [rating, int(float(e["score"]))], Loc.t("ECO_RATING_TIP"), UI.GOOD if rating in ["A", "B"] else UI.BAD)
-	Sheet.kv(top, Loc.t("ECO_INTEREST"), "%.1f%%" % (EconomySystem.interest_rate(s, cid) * 100.0), Loc.t("ECO_INTEREST_TIP"))
+	Sheet.kv(top, Loc.t("ECO_INTEREST"), Util.pct_n(EconomySystem.interest_rate(s, cid) * 100.0, 1), Loc.t("ECO_INTEREST_TIP"))
 	Sheet.kv(top, Loc.t("BUD_DEBT"), UI.fmt(float(c["debt"])))
 	Sheet.kv(top, Loc.t("ECO_CREDIT_ROOM"), UI.fmt(EconomyDepth.loan_room(s, cid)))
 	Sheet.kv(top, Loc.t("ECO_PHASE"), Loc.t("ECO_PHASE_" + str(e["phase"]).to_upper()), "", UI.GOOD if str(e["phase"]) == "boom" else (UI.BAD if str(e["phase"]) in ["slump", "crisis"] else Color("f4ecd6")))
@@ -73,5 +73,5 @@ static func _regions(b: VBoxContainer) -> void:
 		var m: Dictionary = s["market"][k]
 		var base := float(EconomySystem.BASE_PRICE[k])
 		var rel := float(m["price"]) / base - 1.0
-		Sheet.kv(mk, Loc.t("RES_" + str(k).to_upper()), "%.2f  (%s%%)" % [float(m["price"]), UI.signed(rel * 100.0, 0)], "", UI.color_for(-rel))
+		Sheet.kv(mk, Loc.t("RES_" + str(k).to_upper()), "%s  (%s)" % [Util.fmt_num(float(m["price"]), 2), Util.pct_n(rel * 100.0, 0, true)], "", UI.color_for(-rel))
 	Sheet.kv(mk, Loc.t("ECO_PRICE_INDEX"), "%.2f" % EconomyDepth.price_index(s))

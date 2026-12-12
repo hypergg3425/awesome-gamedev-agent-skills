@@ -1,0 +1,1014 @@
+{
+ "version": 1,
+ "terms": [
+  {
+   "id": "ruler",
+   "en": "Ruler",
+   "tr": "Hükümdar",
+   "banned_en": [
+    "monarchs?"
+   ],
+   "banned_tr": [],
+   "note": "EU4 Monarch -> TR Hükümdar; republics/modern use the title (Başbakan, Cumhurbaşkanı)",
+   "tr_ui_only": false
+  },
+  {
+   "id": "heir",
+   "en": "Heir",
+   "tr": "Varis",
+   "banned_en": [],
+   "banned_tr": [
+    "veliaht(?! prens)\\p{L}*"
+   ],
+   "note": "CK3 Heir -> Varis",
+   "tr_ui_only": false
+  },
+  {
+   "id": "dynasty",
+   "en": "Dynasty",
+   "tr": "Hanedan",
+   "banned_en": [],
+   "banned_tr": [
+    "sülale\\p{L}*"
+   ],
+   "note": "CK3 Dynasty -> Hanedan",
+   "tr_ui_only": false
+  },
+  {
+   "id": "regent",
+   "en": "Regent",
+   "tr": "Naip",
+   "banned_en": [],
+   "banned_tr": [],
+   "note": "regency = Naiplik",
+   "tr_ui_only": false
+  },
+  {
+   "id": "country",
+   "en": "Nation",
+   "tr": "Devlet",
+   "banned_en": [],
+   "banned_tr": [],
+   "note": "UI uses Nation/Devlet; EN prose may say country; \"ülke\" only for geography",
+   "tr_ui_only": false
+  },
+  {
+   "id": "province",
+   "en": "Province",
+   "tr": "Eyalet",
+   "banned_en": [],
+   "banned_tr": [],
+   "note": "EU4 Province -> TR Eyalet; a map unit. Region/Bölge is only a group of provinces",
+   "tr_ui_only": false
+  },
+  {
+   "id": "region",
+   "en": "Region",
+   "tr": "Bölge",
+   "banned_en": [],
+   "banned_tr": [],
+   "note": "group of provinces (scenario region)",
+   "tr_ui_only": false
+  },
+  {
+   "id": "capital",
+   "en": "Capital",
+   "tr": "Başkent",
+   "banned_en": [],
+   "banned_tr": [
+    "merkez şehir"
+   ],
+   "note": "",
+   "tr_ui_only": false
+  },
+  {
+   "id": "government",
+   "en": "Government",
+   "tr": "Hükûmet",
+   "banned_en": [],
+   "banned_tr": [
+    "hükümet\\p{L}*"
+   ],
+   "note": "TDK spelling with circumflex-less 'û' (hükûmet)",
+   "tr_ui_only": false
+  },
+  {
+   "id": "overlord",
+   "en": "Overlord",
+   "tr": "Egemen",
+   "banned_en": [
+    "suzerains?",
+    "lieges?"
+   ],
+   "banned_tr": [
+    "üst devlet\\p{L}*"
+   ],
+   "note": "EU4 Overlord -> TR Egemen; never 'Hükümdar' (that is Ruler)",
+   "tr_ui_only": false
+  },
+  {
+   "id": "vassal",
+   "en": "Vassal",
+   "tr": "Vasal",
+   "banned_en": [
+    "client states?"
+   ],
+   "banned_tr": [
+    "tâbi\\p{L}*",
+    "tabi",
+    "tabisi",
+    "tabiniz",
+    "tabiiyet",
+    "vassal\\p{L}*",
+    "bağımlı devlet\\p{L}*"
+   ],
+   "note": "EU4/CK3 Vassal -> Vasal; vassalage = Vasallık",
+   "tr_ui_only": false
+  },
+  {
+   "id": "personal_union",
+   "en": "Personal union",
+   "tr": "Kişisel birlik",
+   "banned_en": [],
+   "banned_tr": [
+    "şahsi birlik"
+   ],
+   "note": "EU4 Personal Union -> Kişisel Birlik",
+   "tr_ui_only": false
+  },
+  {
+   "id": "legitimacy",
+   "en": "Legitimacy",
+   "tr": "Meşruiyet",
+   "banned_en": [],
+   "banned_tr": [
+    "yasallık"
+   ],
+   "note": "CK3/EU4 Legitimacy -> Meşruiyet",
+   "tr_ui_only": false
+  },
+  {
+   "id": "stability",
+   "en": "Stability",
+   "tr": "İstikrar",
+   "banned_en": [],
+   "banned_tr": [],
+   "note": "EU4 Stability -> İstikrar",
+   "tr_ui_only": false
+  },
+  {
+   "id": "prestige",
+   "en": "Prestige",
+   "tr": "Prestij",
+   "banned_en": [
+    "renown"
+   ],
+   "banned_tr": [],
+   "note": "EU4/CK3 Prestige -> Prestij. 'Reputation' (diplomatic) = İtibar is a different concept",
+   "tr_ui_only": false
+  },
+  {
+   "id": "reputation",
+   "en": "Reputation",
+   "tr": "İtibar",
+   "banned_en": [],
+   "banned_tr": [],
+   "note": "diplomatic standing; distinct from Prestige",
+   "tr_ui_only": false
+  },
+  {
+   "id": "corruption",
+   "en": "Corruption",
+   "tr": "Yolsuzluk",
+   "banned_en": [],
+   "banned_tr": [],
+   "note": "",
+   "tr_ui_only": false
+  },
+  {
+   "id": "coup",
+   "en": "Coup",
+   "tr": "Darbe",
+   "banned_en": [],
+   "banned_tr": [],
+   "note": "",
+   "tr_ui_only": false
+  },
+  {
+   "id": "faction",
+   "en": "Faction",
+   "tr": "Hizip",
+   "banned_en": [],
+   "banned_tr": [],
+   "note": "CK3 Faction -> Hizip",
+   "tr_ui_only": false
+  },
+  {
+   "id": "revolt",
+   "en": "Revolt",
+   "tr": "İsyan",
+   "banned_en": [],
+   "banned_tr": [],
+   "note": "EU4 Rebels -> İsyancılar; Revolt -> İsyan",
+   "tr_ui_only": false
+  },
+  {
+   "id": "rebels",
+   "en": "Rebels",
+   "tr": "İsyancılar",
+   "banned_en": [
+    "insurgents"
+   ],
+   "banned_tr": [
+    "asiler"
+   ],
+   "note": "",
+   "tr_ui_only": false
+  },
+  {
+   "id": "civil_war",
+   "en": "Civil war",
+   "tr": "İç savaş",
+   "banned_en": [],
+   "banned_tr": [],
+   "note": "",
+   "tr_ui_only": false
+  },
+  {
+   "id": "independence",
+   "en": "Independence",
+   "tr": "Bağımsızlık",
+   "banned_en": [],
+   "banned_tr": [],
+   "note": "",
+   "tr_ui_only": false
+  },
+  {
+   "id": "alliance",
+   "en": "Alliance",
+   "tr": "İttifak",
+   "banned_en": [],
+   "banned_tr": [],
+   "note": "EU4 Alliance -> İttifak",
+   "tr_ui_only": false
+  },
+  {
+   "id": "ally",
+   "en": "Ally",
+   "tr": "Müttefik",
+   "banned_en": [],
+   "banned_tr": [],
+   "note": "",
+   "tr_ui_only": false
+  },
+  {
+   "id": "casus_belli",
+   "en": "Casus belli",
+   "tr": "Savaş gerekçesi",
+   "banned_en": [
+    "war pretexts?",
+    "war goals?"
+   ],
+   "banned_tr": [
+    "casus belli",
+    "savaş nedeni",
+    "savaş sebebi"
+   ],
+   "note": "EU4 Casus Belli -> TR Savaş gerekçesi",
+   "tr_ui_only": false
+  },
+  {
+   "id": "declare_war",
+   "en": "Declare war",
+   "tr": "Savaş ilan et",
+   "banned_en": [],
+   "banned_tr": [],
+   "note": "",
+   "tr_ui_only": false
+  },
+  {
+   "id": "war_score",
+   "en": "War score",
+   "tr": "Savaş skoru",
+   "banned_en": [],
+   "banned_tr": [
+    "savaş puanı"
+   ],
+   "note": "EU4 War Score -> Savaş skoru",
+   "tr_ui_only": false
+  },
+  {
+   "id": "war_exhaustion",
+   "en": "War exhaustion",
+   "tr": "Savaş yorgunluğu",
+   "banned_en": [
+    "war weariness"
+   ],
+   "banned_tr": [
+    "savaş bıkkınlığı"
+   ],
+   "note": "EU4 War Exhaustion -> Savaş yorgunluğu",
+   "tr_ui_only": false
+  },
+  {
+   "id": "truce",
+   "en": "Truce",
+   "tr": "Ateşkes",
+   "banned_en": [
+    "ceasefires?",
+    "armistices?"
+   ],
+   "banned_tr": [],
+   "note": "EU4 Truce -> Ateşkes",
+   "tr_ui_only": false
+  },
+  {
+   "id": "peace_treaty",
+   "en": "Peace treaty",
+   "tr": "Barış anlaşması",
+   "banned_en": [
+    "peace agreements?",
+    "peace deals?"
+   ],
+   "banned_tr": [
+    "barış antlaşma\\p{L}*",
+    "barış andlaşma\\p{L}*"
+   ],
+   "note": "TDK now lists both anlaşma and antlaşma; the game uses 'anlaşma'",
+   "tr_ui_only": false
+  },
+  {
+   "id": "treaty",
+   "en": "Treaty",
+   "tr": "Anlaşma",
+   "banned_en": [],
+   "banned_tr": [
+    "andlaşma\\p{L}*"
+   ],
+   "note": "",
+   "tr_ui_only": false
+  },
+  {
+   "id": "white_peace",
+   "en": "White peace",
+   "tr": "Beraberlik barışı",
+   "banned_en": [],
+   "banned_tr": [
+    "beyaz barış"
+   ],
+   "note": "EU4 White Peace -> Beraberlik barışı",
+   "tr_ui_only": false
+  },
+  {
+   "id": "annex",
+   "en": "Annex",
+   "tr": "İlhak et",
+   "banned_en": [
+    "absorb\\p{L}*"
+   ],
+   "banned_tr": [],
+   "note": "EU4 Annex -> İlhak et",
+   "tr_ui_only": false
+  },
+  {
+   "id": "occupy",
+   "en": "Occupy",
+   "tr": "İşgal et",
+   "banned_en": [],
+   "banned_tr": [],
+   "note": "province occupation = İşgal",
+   "tr_ui_only": false
+  },
+  {
+   "id": "tribute",
+   "en": "Tribute",
+   "tr": "Haraç",
+   "banned_en": [],
+   "banned_tr": [],
+   "note": "vassal tribute = Vasal haracı",
+   "tr_ui_only": false
+  },
+  {
+   "id": "embargo",
+   "en": "Embargo",
+   "tr": "Ambargo",
+   "banned_en": [],
+   "banned_tr": [],
+   "note": "",
+   "tr_ui_only": false
+  },
+  {
+   "id": "marriage",
+   "en": "Royal marriage",
+   "tr": "Saray evliliği",
+   "banned_en": [],
+   "banned_tr": [
+    "kraliyet evliliği"
+   ],
+   "note": "",
+   "tr_ui_only": false
+  },
+  {
+   "id": "spy",
+   "en": "Spy",
+   "tr": "Casus",
+   "banned_en": [
+    "agents?"
+   ],
+   "banned_tr": [
+    "ajan\\p{L}*"
+   ],
+   "note": "CK3 Spymaster -> Casus başı; EU4 Spy Network -> Casus ağı. Never 'agent/ajan'",
+   "tr_ui_only": false
+  },
+  {
+   "id": "spy_network",
+   "en": "Spy network",
+   "tr": "Casus ağı",
+   "banned_en": [],
+   "banned_tr": [],
+   "note": "",
+   "tr_ui_only": false
+  },
+  {
+   "id": "intelligence",
+   "en": "Intelligence",
+   "tr": "İstihbarat",
+   "banned_en": [],
+   "banned_tr": [],
+   "note": "",
+   "tr_ui_only": false
+  },
+  {
+   "id": "army",
+   "en": "Army",
+   "tr": "Ordu",
+   "banned_en": [],
+   "banned_tr": [],
+   "note": "",
+   "tr_ui_only": false
+  },
+  {
+   "id": "navy",
+   "en": "Navy",
+   "tr": "Donanma",
+   "banned_en": [],
+   "banned_tr": [],
+   "note": "a single stack of ships is a Fleet / Filo",
+   "tr_ui_only": false
+  },
+  {
+   "id": "fleet",
+   "en": "Fleet",
+   "tr": "Filo",
+   "banned_en": [],
+   "banned_tr": [],
+   "note": "",
+   "tr_ui_only": false
+  },
+  {
+   "id": "regiment",
+   "en": "Regiment",
+   "tr": "Alay",
+   "banned_en": [],
+   "banned_tr": [],
+   "note": "EU4 Regiment -> Alay; a unit type is a Birim (unit)",
+   "tr_ui_only": false
+  },
+  {
+   "id": "unit",
+   "en": "Unit",
+   "tr": "Birlik",
+   "banned_en": [],
+   "banned_tr": [],
+   "note": "generic unit; Alay is the recruited regiment",
+   "tr_ui_only": false
+  },
+  {
+   "id": "general",
+   "en": "General",
+   "tr": "General",
+   "banned_en": [],
+   "banned_tr": [],
+   "note": "EU4 General -> General. Battle report line 'Commander' = Komutan is a role label",
+   "tr_ui_only": false
+  },
+  {
+   "id": "admiral",
+   "en": "Admiral",
+   "tr": "Amiral",
+   "banned_en": [],
+   "banned_tr": [],
+   "note": "",
+   "tr_ui_only": false
+  },
+  {
+   "id": "commander",
+   "en": "Commander",
+   "tr": "Komutan",
+   "banned_en": [],
+   "banned_tr": [
+    "kumandan",
+    "serdar"
+   ],
+   "note": "role label for either a general or admiral",
+   "tr_ui_only": false
+  },
+  {
+   "id": "battle",
+   "en": "Battle",
+   "tr": "Muharebe",
+   "banned_en": [],
+   "banned_tr": [
+    "savaş meydanı"
+   ],
+   "note": "a single fight = Muharebe; a conflict = Savaş",
+   "tr_ui_only": false
+  },
+  {
+   "id": "war",
+   "en": "War",
+   "tr": "Savaş",
+   "banned_en": [],
+   "banned_tr": [],
+   "note": "",
+   "tr_ui_only": false
+  },
+  {
+   "id": "siege",
+   "en": "Siege",
+   "tr": "Kuşatma",
+   "banned_en": [],
+   "banned_tr": [
+    "muhasara\\p{L}*"
+   ],
+   "note": "EU4 Siege -> Kuşatma",
+   "tr_ui_only": false
+  },
+  {
+   "id": "blockade",
+   "en": "Blockade",
+   "tr": "Abluka",
+   "banned_en": [],
+   "banned_tr": [],
+   "note": "",
+   "tr_ui_only": false
+  },
+  {
+   "id": "attrition",
+   "en": "Attrition",
+   "tr": "Yıpranma",
+   "banned_en": [],
+   "banned_tr": [
+    "aşınma\\p{L}*"
+   ],
+   "note": "EU4 Attrition -> Yıpranma",
+   "tr_ui_only": false
+  },
+  {
+   "id": "morale",
+   "en": "Morale",
+   "tr": "Moral",
+   "banned_en": [],
+   "banned_tr": [
+    "maneviyat\\p{L}*"
+   ],
+   "note": "EU4 Morale -> Moral",
+   "tr_ui_only": false
+  },
+  {
+   "id": "supply",
+   "en": "Supply",
+   "tr": "İkmal",
+   "banned_en": [
+    "provisions"
+   ],
+   "banned_tr": [
+    "iaşe\\p{L}*"
+   ],
+   "note": "EU4 Supply Limit -> İkmal sınırı",
+   "tr_ui_only": false
+  },
+  {
+   "id": "supply_limit",
+   "en": "Supply limit",
+   "tr": "İkmal sınırı",
+   "banned_en": [],
+   "banned_tr": [],
+   "note": "",
+   "tr_ui_only": false
+  },
+  {
+   "id": "manpower",
+   "en": "Manpower",
+   "tr": "İnsan gücü",
+   "banned_en": [
+    "recruits"
+   ],
+   "banned_tr": [
+    "işgücü\\p{L}*",
+    "insan kaynağı\\p{L}*",
+    "insangücü\\p{L}*"
+   ],
+   "note": "EU4 Manpower -> İnsan gücü",
+   "tr_ui_only": false
+  },
+  {
+   "id": "fort",
+   "en": "Fort",
+   "tr": "Kale",
+   "banned_en": [
+    "fortifications?"
+   ],
+   "banned_tr": [
+    "tahkimat\\p{L}*",
+    "istihkam\\p{L}*"
+   ],
+   "note": "EU4 Fort level -> Kale seviyesi",
+   "tr_ui_only": true
+  },
+  {
+   "id": "fort_level",
+   "en": "Fort level",
+   "tr": "Kale seviyesi",
+   "banned_en": [],
+   "banned_tr": [],
+   "note": "",
+   "tr_ui_only": false
+  },
+  {
+   "id": "flanking",
+   "en": "Flanking",
+   "tr": "Kanat hareketi",
+   "banned_en": [],
+   "banned_tr": [
+    "yan kuşatma"
+   ],
+   "note": "Total War Flanking -> Kanat hareketi",
+   "tr_ui_only": false
+  },
+  {
+   "id": "discipline",
+   "en": "Discipline",
+   "tr": "Disiplin",
+   "banned_en": [],
+   "banned_tr": [],
+   "note": "",
+   "tr_ui_only": false
+  },
+  {
+   "id": "veteran",
+   "en": "Veteran",
+   "tr": "Kıdemli",
+   "banned_en": [],
+   "banned_tr": [],
+   "note": "",
+   "tr_ui_only": false
+  },
+  {
+   "id": "campaign_military",
+   "en": "Campaign",
+   "tr": "Sefer",
+   "banned_en": [],
+   "banned_tr": [],
+   "note": "a military campaign; the game mode is Senaryo modu",
+   "tr_ui_only": false
+  },
+  {
+   "id": "campaign_game",
+   "en": "Scenario mode",
+   "tr": "Senaryo modu",
+   "banned_en": [],
+   "banned_tr": [
+    "kampanya\\p{L}*"
+   ],
+   "note": "the single-player game mode: EN UI says Scenario / New game; TR never 'Kampanya' (workstream Q decision)",
+   "tr_ui_only": true
+  },
+  {
+   "id": "garrison",
+   "en": "Garrison",
+   "tr": "Garnizon",
+   "banned_en": [],
+   "banned_tr": [
+    "muhafız birliği"
+   ],
+   "note": "",
+   "tr_ui_only": false
+  },
+  {
+   "id": "upkeep",
+   "en": "Upkeep",
+   "tr": "Bakım gideri",
+   "banned_en": [
+    "maintenance"
+   ],
+   "banned_tr": [
+    "masraf\\p{L}*"
+   ],
+   "note": "unit/building maintenance cost; 'Expenses' = Gider",
+   "tr_ui_only": false
+  },
+  {
+   "id": "mercenary",
+   "en": "Mercenary",
+   "tr": "Paralı asker",
+   "banned_en": [],
+   "banned_tr": [
+    "kiralık asker"
+   ],
+   "note": "",
+   "tr_ui_only": false
+  },
+  {
+   "id": "retreat",
+   "en": "Retreat",
+   "tr": "Geri çekilme",
+   "banned_en": [],
+   "banned_tr": [
+    "ricat"
+   ],
+   "note": "",
+   "tr_ui_only": false
+  },
+  {
+   "id": "terrain",
+   "en": "Terrain",
+   "tr": "Arazi",
+   "banned_en": [],
+   "banned_tr": [],
+   "note": "",
+   "tr_ui_only": false
+  },
+  {
+   "id": "treasury",
+   "en": "Treasury",
+   "tr": "Hazine",
+   "banned_en": [],
+   "banned_tr": [
+    "kasa(?:sı|sını|sında|nın|sına|yı)?"
+   ],
+   "note": "",
+   "tr_ui_only": false
+  },
+  {
+   "id": "gold",
+   "en": "Gold",
+   "tr": "Altın",
+   "banned_en": [
+    "ducats"
+   ],
+   "banned_tr": [],
+   "note": "currency of the game",
+   "tr_ui_only": false
+  },
+  {
+   "id": "income",
+   "en": "Income",
+   "tr": "Gelir",
+   "banned_en": [],
+   "banned_tr": [],
+   "note": "",
+   "tr_ui_only": false
+  },
+  {
+   "id": "expenses",
+   "en": "Expenses",
+   "tr": "Gider",
+   "banned_en": [],
+   "banned_tr": [],
+   "note": "",
+   "tr_ui_only": false
+  },
+  {
+   "id": "tax",
+   "en": "Tax",
+   "tr": "Vergi",
+   "banned_en": [],
+   "banned_tr": [],
+   "note": "",
+   "tr_ui_only": false
+  },
+  {
+   "id": "inflation",
+   "en": "Inflation",
+   "tr": "Enflasyon",
+   "banned_en": [],
+   "banned_tr": [],
+   "note": "",
+   "tr_ui_only": false
+  },
+  {
+   "id": "trade",
+   "en": "Trade",
+   "tr": "Ticaret",
+   "banned_en": [],
+   "banned_tr": [],
+   "note": "",
+   "tr_ui_only": false
+  },
+  {
+   "id": "trade_hub",
+   "en": "Trade hub",
+   "tr": "Ticaret merkezi",
+   "banned_en": [
+    "trade node"
+   ],
+   "banned_tr": [
+    "ticaret düğümü"
+   ],
+   "note": "",
+   "tr_ui_only": false
+  },
+  {
+   "id": "building",
+   "en": "Building",
+   "tr": "Bina",
+   "banned_en": [],
+   "banned_tr": [],
+   "note": "buildings are Bina (established in all panels); construction = İnşaat",
+   "tr_ui_only": false
+  },
+  {
+   "id": "construction",
+   "en": "Construction",
+   "tr": "İnşaat",
+   "banned_en": [],
+   "banned_tr": [],
+   "note": "",
+   "tr_ui_only": false
+  },
+  {
+   "id": "infrastructure",
+   "en": "Infrastructure",
+   "tr": "Altyapı",
+   "banned_en": [],
+   "banned_tr": [
+    "alt yapı"
+   ],
+   "note": "",
+   "tr_ui_only": false
+  },
+  {
+   "id": "population",
+   "en": "Population",
+   "tr": "Nüfus",
+   "banned_en": [],
+   "banned_tr": [],
+   "note": "",
+   "tr_ui_only": false
+  },
+  {
+   "id": "food",
+   "en": "Food",
+   "tr": "Gıda",
+   "banned_en": [],
+   "banned_tr": [
+    "yiyecek\\p{L}*"
+   ],
+   "note": "resource",
+   "tr_ui_only": false
+  },
+  {
+   "id": "famine",
+   "en": "Famine",
+   "tr": "Kıtlık",
+   "banned_en": [],
+   "banned_tr": [],
+   "note": "",
+   "tr_ui_only": false
+  },
+  {
+   "id": "technology",
+   "en": "Technology",
+   "tr": "Teknoloji",
+   "banned_en": [],
+   "banned_tr": [],
+   "note": "research = Araştırma",
+   "tr_ui_only": false
+  },
+  {
+   "id": "research",
+   "en": "Research",
+   "tr": "Araştırma",
+   "banned_en": [],
+   "banned_tr": [],
+   "note": "",
+   "tr_ui_only": false
+  },
+  {
+   "id": "doctrine",
+   "en": "Doctrine",
+   "tr": "Doktrin",
+   "banned_en": [],
+   "banned_tr": [],
+   "note": "",
+   "tr_ui_only": false
+  },
+  {
+   "id": "reform",
+   "en": "Reform",
+   "tr": "Reform",
+   "banned_en": [],
+   "banned_tr": [],
+   "note": "",
+   "tr_ui_only": false
+  },
+  {
+   "id": "luxury",
+   "en": "Luxury goods",
+   "tr": "Lüks mallar",
+   "banned_en": [],
+   "banned_tr": [],
+   "note": "",
+   "tr_ui_only": false
+  },
+  {
+   "id": "culture",
+   "en": "Culture",
+   "tr": "Kültür",
+   "banned_en": [],
+   "banned_tr": [],
+   "note": "",
+   "tr_ui_only": false
+  },
+  {
+   "id": "religion",
+   "en": "Religion",
+   "tr": "Din",
+   "banned_en": [],
+   "banned_tr": [],
+   "note": "denomination = Mezhep",
+   "tr_ui_only": false
+  },
+  {
+   "id": "turn",
+   "en": "Turn",
+   "tr": "Tur",
+   "banned_en": [],
+   "banned_tr": [],
+   "note": "1 turn = 1 season; ordinal '1. tur'",
+   "tr_ui_only": false
+  },
+  {
+   "id": "objective",
+   "en": "Objective",
+   "tr": "Hedef",
+   "banned_en": [],
+   "banned_tr": [
+    "görev "
+   ],
+   "note": "",
+   "tr_ui_only": false
+  },
+  {
+   "id": "event",
+   "en": "Event",
+   "tr": "Olay",
+   "banned_en": [],
+   "banned_tr": [],
+   "note": "",
+   "tr_ui_only": false
+  },
+  {
+   "id": "scenario",
+   "en": "Scenario",
+   "tr": "Senaryo",
+   "banned_en": [],
+   "banned_tr": [],
+   "note": "",
+   "tr_ui_only": false
+  },
+  {
+   "id": "tutorial",
+   "en": "Tutorial",
+   "tr": "Öğretici",
+   "banned_en": [],
+   "banned_tr": [
+    "eğitim modu"
+   ],
+   "note": "CIV6 Tutorial -> Öğretici",
+   "tr_ui_only": false
+  },
+  {
+   "id": "advisor",
+   "en": "Advisor",
+   "tr": "Danışman",
+   "banned_en": [],
+   "banned_tr": [
+    "müşavir"
+   ],
+   "note": "",
+   "tr_ui_only": false
+  },
+  {
+   "id": "chronicle",
+   "en": "Chronicle",
+   "tr": "Vakayinâme",
+   "banned_en": [],
+   "banned_tr": [],
+   "note": "history log",
+   "tr_ui_only": false
+  }
+ ]
+}

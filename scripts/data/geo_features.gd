@@ -7,6 +7,7 @@ extends RefCounted
 ## River width: 1 stream, 2 large river, 3 great river. Order of the two province ids is irrelevant.
 
 static var _rivers: Dictionary = {}   # pair key -> {"name": String, "width": int}
+static var _tr_names: Dictionary = {}   # English river / pass name -> Turkish display name
 static var _passes: Dictionary = {}   # pair key -> {"name": String}
 static var _loaded_dir := ""
 static var _sample := false
@@ -27,6 +28,7 @@ static func load_dir(dir: String) -> void:
 	_rivers = {}
 	_passes = {}
 	_river_adj = {}
+	_tr_names = {}
 	_sample = false
 	_loaded_dir = dir
 	var path := dir + "/features.json"
@@ -44,6 +46,7 @@ static func set_data(d: Dictionary) -> void:
 	_rivers = {}
 	_passes = {}
 	_river_adj = {}
+	_tr_names = {}
 	_loaded_dir = map_dir()
 	for r in d.get("rivers", []):
 		var arr: Array = r
@@ -52,6 +55,7 @@ static func set_data(d: Dictionary) -> void:
 		var meta: Dictionary = arr[2] if arr.size() > 2 and arr[2] is Dictionary else {}
 		var a := str(arr[0])
 		var b := str(arr[1])
+		_remember_tr(meta)
 		_rivers[Util.pair_key(a, b)] = {"name": str(meta.get("name", "")), "width": clampi(int(meta.get("width", 1)), 1, 3)}
 		_add_adj(a, b)
 		_add_adj(b, a)
@@ -60,7 +64,17 @@ static func set_data(d: Dictionary) -> void:
 		if arr2.size() < 2:
 			continue
 		var meta2: Dictionary = arr2[2] if arr2.size() > 2 and arr2[2] is Dictionary else {}
+		_remember_tr(meta2)
 		_passes[Util.pair_key(str(arr2[0]), str(arr2[1]))] = {"name": str(meta2.get("name", ""))}
+
+static func _remember_tr(meta: Dictionary) -> void:
+	if str(meta.get("name_tr", "")) != "" and str(meta.get("name", "")) != "":
+		_tr_names[str(meta["name"])] = str(meta["name_tr"])
+
+## Display form of a river / pass name stored in English in battle reports ("Brenner" -> "Brenner Geçidi" in tr).
+static func display_name(en: String) -> String:
+	ensure_loaded()
+	return str(_tr_names.get(en, en)) if Loc.lang == "tr" else en
 
 static func _add_adj(a: String, b: String) -> void:
 	if not _river_adj.has(a):

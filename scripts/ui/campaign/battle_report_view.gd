@@ -91,10 +91,10 @@ static func _page(head: VBoxContainer, v: VBoxContainer, s: Dictionary, r: Dicti
 			sub += " · " + SeaZones.zone_name(str(sea.get("zone", ""))) + " · " + Loc.tf("BR_SEA_STATE", {"n": int(float(sea.get("state", 0.0)) * 100.0)})
 	var rv: Dictionary = r.get("river", {})
 	if float(rv.get("share", 0.0)) > 0.0:
-		sub += " · " + Loc.tf("BR_RIVER", {"name": str(rv.get("name", "")) if str(rv.get("name", "")) != "" else Loc.t("BR_RIVER_UNNAMED"), "w": int(rv.get("width", 1))})
+		sub += " · " + Loc.tf("BR_RIVER", {"name": GeoFeatures.display_name(str(rv.get("name", ""))) if str(rv.get("name", "")) != "" else Loc.t("BR_RIVER_UNNAMED"), "w": int(rv.get("width", 1))})
 	var ps: Dictionary = r.get("pass", {})
 	if float(ps.get("share", 0.0)) > 0.0:
-		sub += " · " + Loc.tf("BR_PASS", {"name": str(ps.get("name", "")) if str(ps.get("name", "")) != "" else Loc.t("BR_PASS_UNNAMED")})
+		sub += " · " + Loc.tf("BR_PASS", {"name": GeoFeatures.display_name(str(ps.get("name", ""))) if str(ps.get("name", "")) != "" else Loc.t("BR_PASS_UNNAMED")})
 	v.add_child(UI.label(sub, "Small", -1, true))
 	var cols := HBoxContainer.new()
 	cols.add_theme_constant_override("separation", 16)
@@ -118,7 +118,7 @@ static func _page(head: VBoxContainer, v: VBoxContainer, s: Dictionary, r: Dicti
 			var tn: Array = []
 			for tr_id in ci.get("traits", []):
 				tn.append(Loc.t("TRAIT_" + str(tr_id).to_upper()))
-			col.add_child(UI.label("%s: %s (%d)%s" % [Loc.t("BR_COMMANDER"), str(ci.get("name", "")), int(ci.get("tac", 0)), ("  " + ", ".join(tn)) if not tn.is_empty() else ""], "Tiny", -1, true))
+			col.add_child(UI.label("%s: %s (%d)%s" % [Loc.t("BR_COMMANDER"), Loc.person(str(ci.get("name", ""))), int(ci.get("tac", 0)), ("  " + ", ".join(tn)) if not tn.is_empty() else ""], "Tiny", -1, true))
 		cols.add_child(col)
 	v.add_child(cols)
 	var anim := BattleAnim.new()
@@ -165,8 +165,8 @@ static func _page(head: VBoxContainer, v: VBoxContainer, s: Dictionary, r: Dicti
 		else:
 			var pa := BattleFactors.contribution_pct(f, "a")
 			var pd := BattleFactors.contribution_pct(f, "d")
-			la = UI.label("%+.0f%%" % pa, "Value", HORIZONTAL_ALIGNMENT_RIGHT)
-			ld = UI.label("%+.0f%%" % pd, "Value", HORIZONTAL_ALIGNMENT_RIGHT)
+			la = UI.label(Util.pct_n(pa, 0, true), "Value", HORIZONTAL_ALIGNMENT_RIGHT)
+			ld = UI.label(Util.pct_n(pd, 0, true), "Value", HORIZONTAL_ALIGNMENT_RIGHT)
 			la.add_theme_color_override("font_color", UI.GOOD if pa > 0.5 else (UI.BAD if pa < -0.5 else Color("f4ecd6")))
 			ld.add_theme_color_override("font_color", UI.GOOD if pd > 0.5 else (UI.BAD if pd < -0.5 else Color("f4ecd6")))
 		grid.add_child(la)

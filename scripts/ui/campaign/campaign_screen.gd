@@ -557,7 +557,7 @@ func _run_end_turn() -> void:
 	var resolving := Loc.t("UI_RESOLVING_TURN")
 	Audio.sfx("turn_end")
 	await get_tree().process_frame
-	var res: Dictionary = await Game.end_turn_sliced(func(p: float) -> void: spin_label.text = "%s %d%%" % [resolving, int(p * 100.0)])
+	var res: Dictionary = await Game.end_turn_sliced(func(p: float) -> void: spin_label.text = "%s %s" % [resolving, Util.pct_n(p * 100.0)])
 	spin.queue_free()
 	_busy = false
 	if res.get("passed", false):

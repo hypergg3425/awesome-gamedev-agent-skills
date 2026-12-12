@@ -247,13 +247,10 @@ static func available_options(s: Dictionary, entry: Dictionary) -> Array:
 	return out
 
 static func render(s: Dictionary, entry: Dictionary, field: Variant) -> String:
-	var txt := Loc.tx(field)
 	var c: Dictionary = s["countries"][entry["cid"]]
-	txt = txt.replace("{country}", GS.country_name(s, entry["cid"]))
-	txt = txt.replace("{ruler}", Loc.person(str(c["ruler"]["name"])))
-	txt = txt.replace("{province}", Defs.province_name_in(s, entry["pid"]) if entry["pid"] != "" else Defs.province_name_in(s, c["capital"]))
-	txt = txt.replace("{other}", GS.country_name(s, entry["other"]) if entry["other"] != "" else "?")
-	return txt
+	return Loc.fill(Loc.tx(field), {"country": GS.country_name(s, entry["cid"]), "ruler": Loc.person(str(c["ruler"]["name"])),
+		"province": Defs.province_name_in(s, entry["pid"]) if entry["pid"] != "" else Defs.province_name_in(s, c["capital"]),
+		"other": GS.country_name(s, entry["other"]) if entry["other"] != "" else "?"})
 
 static func apply_option(s: Dictionary, entry: Dictionary, option_id: String) -> bool:
 	var e: Dictionary = Defs.events.get(entry["id"], {})

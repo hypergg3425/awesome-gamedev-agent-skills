@@ -36,9 +36,9 @@ static func _armies(b: VBoxContainer, screen: CampaignScreen) -> void:
 		h.add_child(l)
 		box.add_child(h)
 		box.add_child(UI.label(Fmt.unit_comp(a), "Tiny", -1, true))
-		box.add_child(UI.progress(float(a["morale"]), 100.0, UI.GOOD if float(a["morale"]) > 55.0 else UI.WARN, "%s %d%%" % [Loc.t("MIL_MORALE"), int(a["morale"])]))
+		box.add_child(UI.progress(float(a["morale"]), 100.0, UI.GOOD if float(a["morale"]) > 55.0 else UI.WARN, "%s %s" % [Loc.t("MIL_MORALE"), Util.pct_n(float(a["morale"]))]))
 		Sheet.kv(box, Loc.t("MIL_GENERAL"), Fmt.general_text(a["general"]))
-		Sheet.kv(box, Loc.t("MIL_DISCIPLINE"), "%d   %s %d   %s %d%%" % [int(float(a.get("discipline", 50.0))), Loc.t("MIL_XP"), int(float(a["xp"])), Loc.t("MIL_SUPPLY"), int(float(a.get("supply", 1.0)) * 100.0)])
+		Sheet.kv(box, Loc.t("MIL_DISCIPLINE"), "%d   %s %d   %s %s" % [int(float(a.get("discipline", 50.0))), Loc.t("MIL_XP"), int(float(a["xp"])), Loc.t("MIL_SUPPLY"), Util.pct_n(float(a.get("supply", 1.0)) * 100.0)])
 		if not (a["path"] as Array).is_empty():
 			Sheet.kv(box, Loc.t("MIL_ORDERS"), Loc.tf("MIL_MOVING_TO", {"to": Defs.province_name(a["path"][a["path"].size() - 1])}))
 		if a["transit"] != null:

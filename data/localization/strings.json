@@ -9,7 +9,7 @@
 },
 "ACHD_GREAT_DIPLOMAT": {
 "en": "Form three alliances or hold two vassals.",
-"tr": "Üç ittifak kurun veya iki tâbiye sahip olun."
+"tr": "Üç ittifak kurun veya iki vasala sahip olun."
 },
 "ACHD_MILITARY_SUPREMACY": {
 "en": "Field 80 regiments or win three wars.",
@@ -81,7 +81,7 @@
 },
 "ACTD_ANNEX_VASSAL": {
 "en": "Integrate the vassal completely (costs administrative points).",
-"tr": "Tâbiyi tamamen bünyenize katın (idari puan harcar)."
+"tr": "Vasalı tamamen bünyenize katın (idari puan harcar)."
 },
 "ACTD_ASSIST": {
 "en": "Ask your ally to join your current wars.",
@@ -137,7 +137,7 @@
 },
 "ACTD_VASSALIZE": {
 "en": "They become your vassal: they follow you to war and pay tribute.",
-"tr": "Tâbiiniz olur: sizi savaşa izler ve haraç öder."
+"tr": "Vasalınız olur: sizi savaşa izler ve haraç öder."
 },
 "ACT_ACCESS": {
 "en": "Request military access",
@@ -149,7 +149,7 @@
 },
 "ACT_ANNEX_VASSAL": {
 "en": "Annex vassal",
-"tr": "Tâbiyi ilhak et"
+"tr": "Vasalı ilhak et"
 },
 "ACT_ASSIST": {
 "en": "Call ally to arms",
@@ -197,7 +197,7 @@
 },
 "ACT_RELEASE_VASSAL": {
 "en": "Release vassal",
-"tr": "Tâbiyi serbest bırak"
+"tr": "Vasalı serbest bırak"
 },
 "ACT_SANCTION": {
 "en": "Impose sanctions",
@@ -213,7 +213,7 @@
 },
 "ACT_VASSALIZE": {
 "en": "Offer vassalage",
-"tr": "Tâbiiyet öner"
+"tr": "Vasallık öner"
 },
 "ADS_STATE_CONSENT": {
 "en": "waiting for consent",
@@ -268,8 +268,8 @@
 "tr": "Vergiler yüksek: köylüler ve tüccarlar arasında hoşnutsuzluk bekleyin."
 },
 "ADV_WAR": {
-"en": "War weariness is spreading: seek peace soon.",
-"tr": "Savaş bıkkınlığı yayılıyor: yakında barış arayın."
+"en": "War exhaustion is spreading: seek peace soon.",
+"tr": "Savaş yorgunluğu yayılıyor: yakında barış arayın."
 },
 "AI_AGGRESSIVE": {
 "en": "Aggressive",
@@ -325,7 +325,7 @@
 },
 "BDESC_AIRPORT": {
 "en": "Air links for goods and officials. Gives national prestige and a small air-support edge to artillery-class units.",
-"tr": "Mal ve görevliler için hava bağlantısı. Ulusal itibar ve topçu sınıfı birimlere küçük bir hava desteği üstünlüğü sağlar."
+"tr": "Mal ve görevliler için hava bağlantısı. Ulusal prestij ve topçu sınıfı birimlere küçük bir hava desteği üstünlüğü sağlar."
 },
 "BDESC_AIR_BASE": {
 "en": "Runways, hangars and fuel stores: air-support bonus for artillery-class units and naval strike.",
@@ -393,7 +393,7 @@
 },
 "BDESC_UNIVERSITY_CAMPUS": {
 "en": "Mass higher education: research, literacy and national prestige.",
-"tr": "Kitlesel yükseköğretim: araştırma, okuryazarlık ve ulusal itibar."
+"tr": "Kitlesel yükseköğretim: araştırma, okuryazarlık ve ulusal prestij."
 },
 "BRANCH_ADMINISTRATION": {
 "en": "Administration",
@@ -440,8 +440,8 @@
 "tr": "Etken"
 },
 "BR_FORT": {
-"en": "fortification {n}",
-"tr": "tahkimat {n}"
+"en": "fort level {n}",
+"tr": "kale seviyesi {n}"
 },
 "BR_INCLUDED_TIP": {
 "en": "Already counted inside the unit strength; shown to explain its weight.",
@@ -497,11 +497,11 @@
 },
 "BUD_ARMY": {
 "en": "Army upkeep",
-"tr": "Ordu masrafı"
+"tr": "Ordu bakım gideri"
 },
 "BUD_BUILDINGS": {
 "en": "Building upkeep",
-"tr": "Bina masrafı"
+"tr": "Bina bakım gideri"
 },
 "BUD_BUY_ADMIN": {
 "en": "Buy 10 administrative points (5 gold each)",
@@ -573,7 +573,7 @@
 },
 "BUD_NAVY": {
 "en": "Navy upkeep",
-"tr": "Donanma masrafı"
+"tr": "Donanma bakım gideri"
 },
 "BUD_NET": {
 "en": "Net per turn",
@@ -589,7 +589,7 @@
 },
 "BUD_SUBSIDY": {
 "en": "Tribute to overlord",
-"tr": "Hükümdara haraç"
+"tr": "Egemene haraç"
 },
 "BUD_TAX": {
 "en": "Taxes",
@@ -621,7 +621,7 @@
 },
 "BUD_TRIBUTE": {
 "en": "Vassal tribute",
-"tr": "Tâbi haracı"
+"tr": "Vasal haracı"
 },
 "BUILD_BUY_TEXT": {
 "en": "Buy the missing materials on the market for {gold} gold (150% of market price)?",
@@ -1123,6 +1123,10 @@
 "en": "Average technology",
 "tr": "Ortalama teknoloji"
 },
+"DATE_BC": {
+"en": "BC",
+"tr": "M.Ö."
+},
 "DEV_ERR_CAP": {
 "en": "Development limit reached (improve administration and engineering).",
 "tr": "Gelişmişlik sınırına ulaşıldı (idare ve mühendisliği geliştirin)."
@@ -1189,7 +1193,7 @@
 },
 "DIPLO_ERR_NOT_VASSAL": {
 "en": "That nation is not your vassal.",
-"tr": "Bu devlet tâbiiniz değil."
+"tr": "Bu devlet vasalınız değil."
 },
 "DIPLO_ERR_NO_ALLIANCE": {
 "en": "No alliance exists.",
@@ -1205,11 +1209,11 @@
 },
 "DIPLO_ERR_TOO_EARLY": {
 "en": "Too early to annex this vassal.",
-"tr": "Bu tâbiyi ilhak etmek için erken."
+"tr": "Bu vasalı ilhak etmek için erken."
 },
 "DIPLO_ERR_VASSAL": {
 "en": "Vassals cannot conduct independent diplomacy.",
-"tr": "Tâbi devletler bağımsız diplomasi yürütemez."
+"tr": "Vasallar bağımsız diplomasi yürütemez."
 },
 "DIPLO_INTRO": {
 "en": "Choose a nation. At war and allied nations are listed first.",
@@ -1237,7 +1241,7 @@
 },
 "DIPLO_OVERLORD": {
 "en": "Overlord",
-"tr": "Hükümdar"
+"tr": "Egemen"
 },
 "DIPLO_PROPOSE": {
 "en": "Propose",
@@ -2065,7 +2069,7 @@
 },
 "ED_VASSAL": {
 "en": "A is overlord of B",
-"tr": "A, B'nin hükümdarı"
+"tr": "A, B'nin egemeni"
 },
 "ED_WAR": {
 "en": "A at war with B",
@@ -2085,7 +2089,7 @@
 },
 "END_REASON_DIPLOMATIC": {
 "en": "Your bloc of allies and vassals rules the world.",
-"tr": "Müttefik ve tâbi bloğunuz dünyayı yönetiyor."
+"tr": "Müttefik ve vasal bloğunuz dünyayı yönetiyor."
 },
 "END_REASON_ECONOMIC": {
 "en": "Your wealth outshines every rival.",
@@ -2196,8 +2200,8 @@
 "tr": "Raporların doğruluğu"
 },
 "ESP_AGENTS_CAUGHT": {
-"en": "Agents caught",
-"tr": "Yakalanan ajan"
+"en": "Spies caught",
+"tr": "Yakalanan casus"
 },
 "ESP_BUILD": {
 "en": "Build",
@@ -2232,8 +2236,8 @@
 "tr": "Teşkilatınız {n} ağdan fazlasını yürütemez."
 },
 "ESP_ERR_COOLDOWN": {
-"en": "The agents must lie low for {n} more turns.",
-"tr": "Ajanlar {n} tur daha saklanmalı."
+"en": "The spies must lie low for {n} more turns.",
+"tr": "Casuslar {n} tur daha saklanmalı."
 },
 "ESP_ERR_LEVEL": {
 "en": "Needs a network of level {lvl}.",
@@ -2261,15 +2265,15 @@
 },
 "ESP_ERR_VASSAL": {
 "en": "A vassal needs no spies.",
-"tr": "Bir vassala ajan gerekmez."
+"tr": "Bir vasala casus gerekmez."
 },
 "ESP_GROW": {
 "en": "Expand",
 "tr": "Genişlet"
 },
 "ESP_INTEL_INTRO": {
-"en": "What your agents report. The better the network, the narrower the range; with no network you only have rumours.",
-"tr": "Ajanlarınızın bildirdikleri. Ağ ne kadar iyiyse aralık o kadar dar olur; ağ yoksa yalnızca söylenti vardır."
+"en": "What your spies report. The better the network, the narrower the range; with no network you only have rumours.",
+"tr": "Casuslarınızın bildirdikleri. Ağ ne kadar iyiyse aralık o kadar dar olur; ağ yoksa yalnızca söylenti vardır."
 },
 "ESP_INTRO": {
 "en": "Spy networks give you a view into other countries and the means to act in secret. They cost gold to build and to keep, and an exposed plot has consequences.",
@@ -2364,16 +2368,16 @@
 "tr": "Karşı istihbaratı güçlendir ({cost} altın)"
 },
 "ESP_RESULT_CAUGHT": {
-"en": "Our agents were caught: the network is weakened and relations suffer.",
-"tr": "Ajanlarımız yakalandı: ağ zayıfladı ve ilişkiler zarar gördü."
+"en": "Our spies were caught: the network is weakened and relations suffer.",
+"tr": "Casuslarımız yakalandı: ağ zayıfladı ve ilişkiler zarar gördü."
 },
 "ESP_RESULT_OK": {
 "en": "The operation succeeded.",
 "tr": "Operasyon başarılı oldu."
 },
 "ESP_RESULT_QUIET": {
-"en": "The operation failed, but our agents escaped unnoticed.",
-"tr": "Operasyon başarısız oldu ama ajanlarımız fark edilmeden kaçtı."
+"en": "The operation failed, but our spies escaped unnoticed.",
+"tr": "Operasyon başarısız oldu ama casuslarımız fark edilmeden kaçtı."
 },
 "ESP_RUN": {
 "en": "Carry out",
@@ -2465,7 +2469,7 @@
 },
 "EVFX_create_vassal": {
 "en": "A province becomes a vassal state",
-"tr": "Bir eyalet tabi devlet olur"
+"tr": "Bir eyalet vasal devlet olur"
 },
 "EVFX_debt": {
 "en": "Debt {v}",
@@ -2489,7 +2493,7 @@
 },
 "EVFX_force_government": {
 "en": "The government becomes: {x}",
-"tr": "Hükümet değişir: {x}"
+"tr": "Hükûmet değişir: {x}"
 },
 "EVFX_gold": {
 "en": "Gold {v}",
@@ -2497,7 +2501,7 @@
 },
 "EVFX_heir_skill": {
 "en": "Heir skill {v}",
-"tr": "Veliaht yeteneği {v}"
+"tr": "Varis yeteneği {v}"
 },
 "EVFX_inflation": {
 "en": "Inflation {v}",
@@ -2601,7 +2605,7 @@
 },
 "EVFX_vassalize": {
 "en": "The other party becomes your vassal",
-"tr": "Karşı taraf tabiniz olur"
+"tr": "Karşı taraf vasalınız olur"
 },
 "EVFX_war_exhaustion": {
 "en": "War exhaustion {v}",
@@ -2752,8 +2756,8 @@
 "tr": "Tecrübe"
 },
 "FACTOR_FORT": {
-"en": "Fortifications",
-"tr": "Tahkimat"
+"en": "Fort level",
+"tr": "Kale seviyesi"
 },
 "FACTOR_GENERAL": {
 "en": "General's skill",
@@ -2897,7 +2901,7 @@
 },
 "FAC_MOVE_INTRO": {
 "en": "Culture and religion minorities, conquered lands and angry vassals strive for independence. At 100 a province breaks away.",
-"tr": "Kültür ve din azınlıkları, fethedilen topraklar ve öfkeli vassallar bağımsızlık peşinde. 100'e ulaşan eyalet ayrılır."
+"tr": "Kültür ve din azınlıkları, fethedilen topraklar ve öfkeli vasaller bağımsızlık peşinde. 100'e ulaşan eyalet ayrılır."
 },
 "FAC_MOVE_NONE": {
 "en": "No independence movements.",
@@ -2937,11 +2941,11 @@
 },
 "FAC_VASSALS": {
 "en": "Your vassals",
-"tr": "Vassallarınız"
+"tr": "Vasallarınız"
 },
 "FAC_VASSAL_NOTE": {
 "en": "Your overlord {other} views you at {op}. A vassal that is despised may rise in revolt.",
-"tr": "Hükümdarınız {other} sizi {op} olarak görüyor. Küçümsenen bir vassal isyan edebilir."
+"tr": "Egemeniniz {other} sizi {op} olarak görüyor. Küçümsenen bir vasal isyan edebilir."
 },
 "FD_FOOD_OK": {
 "en": "Feed the people: end the famine.",
@@ -3009,7 +3013,7 @@
 },
 "FEAT_VASSALS": {
 "en": "Powerful vassal lords.",
-"tr": "Güçlü tâbi beyler."
+"tr": "Güçlü vasal beyler."
 },
 "FLAG_CHG_CASTLE": {
 "en": "Castle",
@@ -3225,7 +3229,7 @@
 },
 "HIST_COALITION_WAR": {
 "en": "A coalition went to war against {other}.",
-"tr": "Bir koalisyon {other} devletine savaş açtı."
+"tr": "Bir koalisyon {other:dat} savaş açtı."
 },
 "HIST_COUNTER_COUP": {
 "en": "The generals replaced their leader: {ruler}.",
@@ -3233,7 +3237,7 @@
 },
 "HIST_COUP": {
 "en": "A coup brought {ruler} to power.",
-"tr": "Bir darbe {ruler} kişisini iktidara getirdi."
+"tr": "Bir darbe {ruler:acc} iktidara getirdi."
 },
 "HIST_DESTROYED": {
 "en": "The realm fell.",
@@ -3341,7 +3345,7 @@
 },
 "HIST_VASSAL": {
 "en": "{other} became a vassal.",
-"tr": "{other} tâbi oldu."
+"tr": "{other} vasal oldu."
 },
 "HIST_VASSAL_RELEASED": {
 "en": "{other} was released.",
@@ -3349,11 +3353,11 @@
 },
 "HIST_VASSAL_REVOLT": {
 "en": "Revolt against the overlord {other}.",
-"tr": "Hükümdar {other} devletine karşı isyan."
+"tr": "Egemen {other:dat} karşı isyan."
 },
 "HIST_WAR_DECLARED": {
 "en": "War declared on {other} ({cb}).",
-"tr": "{other} devletine savaş ilan edildi ({cb})."
+"tr": "{other:dat} savaş ilan edildi ({cb})."
 },
 "HOTSEAT_PASS": {
 "en": "Pass the device to",
@@ -3389,7 +3393,7 @@
 },
 "HUD_PRESTIGE": {
 "en": "Prestige",
-"tr": "İtibar"
+"tr": "Prestij"
 },
 "HUD_STABILITY": {
 "en": "Stability",
@@ -3525,7 +3529,7 @@
 },
 "LEG_DIP_VASSAL": {
 "en": "Overlord / vassal",
-"tr": "Hükümdar / vasal"
+"tr": "Egemen / vasal"
 },
 "LEG_DIP_WAR": {
 "en": "At war",
@@ -3817,7 +3821,7 @@
 },
 "MIL_UPKEEP": {
 "en": "Upkeep per turn",
-"tr": "Tur başına masraf"
+"tr": "Tur başına bakım gideri"
 },
 "MIL_XP": {
 "en": "Exp.",
@@ -3925,7 +3929,7 @@
 },
 "MOD_ARMY_UPKEEP": {
 "en": "Army upkeep",
-"tr": "Ordu masrafı"
+"tr": "Ordu bakım gideri"
 },
 "MOD_ARTISANS_SAT": {
 "en": "Artisan satisfaction",
@@ -4032,8 +4036,8 @@
 "tr": "Kale savunması"
 },
 "MOD_FORT_LEVEL": {
-"en": "Fortification level",
-"tr": "Tahkimat seviyesi"
+"en": "Fort level",
+"tr": "Kale seviyesi"
 },
 "MOD_GENERAL_SKILL": {
 "en": "General skill",
@@ -4149,7 +4153,7 @@
 },
 "MOD_NAVY_UPKEEP": {
 "en": "Navy upkeep",
-"tr": "Donanma masrafı"
+"tr": "Donanma bakım gideri"
 },
 "MOD_NOBILITY_SAT": {
 "en": "Noble satisfaction",
@@ -4449,7 +4453,7 @@
 },
 "NOTE_ALLY_JOINED": {
 "en": "{other}'s ally has joined the war.",
-"tr": "{other} devletinin müttefiki savaşa katıldı."
+"tr": "{other:gen} müttefiki savaşa katıldı."
 },
 "NOTE_ARMY_DESTROYED": {
 "en": "An army was destroyed near {province}: no line of retreat.",
@@ -4477,7 +4481,7 @@
 },
 "NOTE_CIVIL_WAR_ABROAD": {
 "en": "Civil war has broken out in {country}.",
-"tr": "{country} ülkesinde iç savaş çıktı."
+"tr": "{country:loc} iç savaş çıktı."
 },
 "NOTE_COALITION": {
 "en": "A coalition forms against {other}.",
@@ -4540,32 +4544,32 @@
 "tr": "Seçimi {faction} hizbi kazandı."
 },
 "NOTE_ESP_CAUGHT": {
-"en": "Our agents were caught in {other} during {op}!",
-"tr": "Ajanlarımız {other} ülkesinde ({op}) yakalandı!"
+"en": "Our spies were caught in {other} during {op}!",
+"tr": "Casuslarımız {other:loc} ({op}) yakalandı!"
 },
 "NOTE_ESP_CAUGHT_THEM": {
-"en": "We caught agents of {other} ({op}).",
-"tr": "{other} ajanları yakalandı ({op})."
+"en": "We caught spies of {other} ({op}).",
+"tr": "{other:gen} casusları yakalandı ({op})."
 },
 "NOTE_ESP_CB": {
 "en": "We can prove that {other} plotted against us: a justification for war.",
-"tr": "{other} ülkesinin bize karşı komplo kurduğunu kanıtlayabiliriz: savaş gerekçesi."
+"tr": "{other:gen} bize karşı komplo kurduğunu kanıtlayabiliriz: savaş gerekçesi."
 },
 "NOTE_ESP_FAIL_QUIET": {
 "en": "The operation in {other} failed, but nothing points to us.",
-"tr": "{other} ülkesindeki operasyon başarısız oldu ama iz bırakmadı."
+"tr": "{other:loc} operasyon başarısız oldu ama iz bırakmadı."
 },
 "NOTE_ESP_OK": {
 "en": "Operation successful in {other}: {op}.",
-"tr": "{other} ülkesinde operasyon başarılı: {op}."
+"tr": "{other:loc} operasyon başarılı: {op}."
 },
 "NOTE_ESP_UNCOVERED": {
 "en": "Our counter-intelligence uncovered a spy ring of {other}.",
-"tr": "Karşı istihbaratımız {other} casus ağını ortaya çıkardı."
+"tr": "Karşı istihbaratımız {other:gen} casus ağını ortaya çıkardı."
 },
 "NOTE_ESP_UNCOVERED_THEM": {
 "en": "Our network in {other} was uncovered.",
-"tr": "{other} ülkesindeki ağımız ortaya çıkarıldı."
+"tr": "{other:loc} bulunan ağımız ortaya çıkarıldı."
 },
 "NOTE_EVENT": {
 "en": "An event requires your decision: {event}",
@@ -4701,7 +4705,7 @@
 },
 "NOTE_THRONE_CLAIM": {
 "en": "Our house has a claim to the throne of {other}.",
-"tr": "Hanedanımızın {other} tahtı üzerinde hakkı var."
+"tr": "Hanedanımızın {other:gen} tahtı üzerinde hakkı var."
 },
 "NOTE_TRANSITION_DONE": {
 "en": "The transition to {gov} is complete.",
@@ -4713,15 +4717,15 @@
 },
 "NOTE_UNION_GAINED": {
 "en": "We inherited the crown of {other}: a personal union.",
-"tr": "{other} tacı bize miras kaldı: kişisel birlik."
+"tr": "{other:gen} tacı bize miras kaldı: kişisel birlik."
 },
 "NOTE_UNION_INHERITED": {
 "en": "Our crown passes to the house of {other}: a personal union.",
-"tr": "Tacımız {other} hanedanına geçti: kişisel birlik."
+"tr": "Tacımız {other:gen} hanedanına geçti: kişisel birlik."
 },
 "NOTE_VASSAL_REVOLT": {
 "en": "Our vassal {other} has risen against us!",
-"tr": "Vassalımız {other} bize karşı ayaklandı!"
+"tr": "Vasalımız {other} bize karşı ayaklandı!"
 },
 "NOTE_WAR_ON_YOU": {
 "en": "{other} declared war on you ({cb})!",
@@ -4861,7 +4865,7 @@
 },
 "PEACE_HINT_WIN": {
 "en": "You are winning: demand provinces, gold or vassalage up to the value of your war score.",
-"tr": "Kazanıyorsunuz: savaş skorunuz kadar eyalet, altın veya tâbiilik isteyebilirsiniz."
+"tr": "Kazanıyorsunuz: savaş skorunuz kadar eyalet, altın veya vasallık isteyebilirsiniz."
 },
 "PEACE_MADE": {
 "en": "Peace with {country}.",
@@ -4901,7 +4905,7 @@
 },
 "PEACE_VASSALIZE": {
 "en": "Make them your vassal",
-"tr": "Tâbiiniz yap"
+"tr": "Vasalınız yap"
 },
 "POP_CAPACITY": {
 "en": "Use of land capacity",
@@ -4988,8 +4992,8 @@
 "tr": "Gıda bilançosu"
 },
 "P_FORT": {
-"en": "Fortification",
-"tr": "Tahkimat"
+"en": "Fort level",
+"tr": "Kale seviyesi"
 },
 "P_MANPOWER": {
 "en": "Manpower",
@@ -5576,8 +5580,8 @@
 "tr": "Genişletilmiş (1452 eyalet)"
 },
 "SET_MAP_DETAIL_HINT": {
-"en": "Applies to new campaigns only; saved games keep their map. Classic turns resolve faster.",
-"tr": "Yalnızca yeni kampanyalar için geçerlidir; kayıtlı oyunlar kendi haritasını korur. Klasik harita turları daha hızlı işler."
+"en": "Applies to new games only; saved games keep their map. Classic turns resolve faster.",
+"tr": "Yalnızca yeni oyunlar için geçerlidir; kayıtlı oyunlar kendi haritasını korur. Klasik harita turları daha hızlı işler."
 },
 "SET_MAP_LABELS": {
 "en": "Show map labels",
@@ -6293,7 +6297,7 @@
 },
 "TUT_S2_B": {
 "en": "The bar at the top shows your treasury (and its change each turn), manpower, food, research, administration, stability and prestige. Keep the treasury positive — debt leads to bankruptcy.",
-"tr": "Üstteki çubuk hazinenizi (ve tur başına değişimini), insan gücünü, gıdayı, araştırmayı, idareyi, istikrarı ve itibarı gösterir. Hazineyi eksiye düşürmeyin — borç iflasa götürür."
+"tr": "Üstteki çubuk hazinenizi (ve tur başına değişimini), insan gücünü, gıdayı, araştırmayı, idareyi, istikrarı ve prestiji gösterir. Hazineyi eksiye düşürmeyin — borç iflasa götürür."
 },
 "TUT_S2_T": {
 "en": "Treasury and resources",
@@ -6341,7 +6345,7 @@
 },
 "TUT_S8_B": {
 "en": "War needs a reason (casus belli) such as a claim. Armies fight when they meet; sieges take fortified provinces. Check the battle report to see why a battle was won or lost. Make peace before war exhaustion ruins you.",
-"tr": "Savaş için bir gerekçe (casus belli) gerekir; örneğin bir iddia. Ordular karşılaşınca çarpışır, kaleler kuşatmayla alınır. Bir savaşın neden kazanıldığını veya kaybedildiğini savaş raporundan görün. Savaş yorgunluğu sizi bitirmeden barış yapın."
+"tr": "Savaş için bir savaş gerekçesi gerekir; örneğin bir iddia. Ordular karşılaşınca çarpışır, kaleler kuşatmayla alınır. Bir muharebenin neden kazanıldığını veya kaybedildiğini muharebe raporundan görün. Savaş yorgunluğu sizi bitirmeden barış yapın."
 },
 "TUT_S8_T": {
 "en": "War",
@@ -6533,11 +6537,11 @@
 },
 "UNIT_LINE": {
 "en": "Upkeep {up} · Move {mv} · Morale {mo}",
-"tr": "Masraf {up} · Hareket {mv} · Moral {mo}"
+"tr": "Bakım {up} · Hareket {mv} · Moral {mo}"
 },
 "UNIT_STATS": {
 "en": "Fire {f} · Shock {s} · Defence {d} · Morale {m} · Move {mv} · Upkeep {up}",
-"tr": "Ateş {f} · Şok {s} · Savunma {d} · Moral {m} · Hareket {mv} · Masraf {up}"
+"tr": "Ateş {f} · Şok {s} · Savunma {d} · Moral {m} · Hareket {mv} · Bakım {up}"
 },
 "UNREST_BUILDINGS": {
 "en": "Courts, offices, temples",
@@ -6605,7 +6609,7 @@
 },
 "VICD_DIPLOMATIC": {
 "en": "Lead a bloc of allies and vassals that dominates the world.",
-"tr": "Dünyaya hâkim bir müttefik ve tâbi bloğuna önderlik edin."
+"tr": "Dünyaya hâkim bir müttefik ve vasal bloğuna önderlik edin."
 },
 "VICD_ECONOMIC": {
 "en": "Command a large share of world income, far ahead of any rival.",
@@ -6669,11 +6673,11 @@
 },
 "WAR_CONFIRM": {
 "en": "Declare war on {country} ({cb})? This cannot be undone.",
-"tr": "{country} devletine savaş ilan edilsin mi ({cb})? Bu geri alınamaz."
+"tr": "{country:dat} savaş ilan edilsin mi ({cb})? Bu geri alınamaz."
 },
 "WAR_DECLARE_TITLE": {
 "en": "War on {country}",
-"tr": "{country} devletine savaş"
+"tr": "{country:dat} savaş"
 },
 "WAR_ERR_ALLIED": {
 "en": "You must end the alliance first.",
@@ -6697,7 +6701,7 @@
 },
 "WAR_ERR_VASSAL": {
 "en": "You cannot attack your overlord.",
-"tr": "Hükümdarınıza saldıramazsınız."
+"tr": "Egemeninize saldıramazsınız."
 },
 "WAR_EXHAUSTION": {
 "en": "War exhaustion",
@@ -6706,6 +6710,10 @@
 "WAR_LENGTH": {
 "en": "Duration",
 "tr": "Süre"
+},
+"WAR_NAME_FMT": {
+"en": "{a}–{b} War",
+"tr": "{a}–{b} Savaşı"
 },
 "WAR_NEGOTIATE": {
 "en": "Negotiate peace",

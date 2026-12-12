@@ -291,7 +291,7 @@ func _army(s: Dictionary, p: Dictionary) -> void:
 		h.add_child(UI.label("%s" % UI.fmt(UnitUtil.army_size(a)), "Num"))
 		box.add_child(h)
 		box.add_child(UI.label(Fmt.unit_comp(a), "Tiny", -1, true))
-		Sheet.kv(box, Loc.t("MIL_MORALE"), "%d%%" % int(a["morale"]))
+		Sheet.kv(box, Loc.t("MIL_MORALE"), Util.pct_n(float(a["morale"])))
 		Sheet.kv(box, Loc.t("MIL_GENERAL"), Fmt.general_text(a["general"]))
 		if own:
 			var bh := HBoxContainer.new()

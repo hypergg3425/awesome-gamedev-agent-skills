@@ -60,15 +60,15 @@ func test_data_driven_keys_are_covered() -> void:
 
 func test_placeholders_match_between_languages() -> void:
 	var rx := RegEx.new()
-	rx.compile("\\{[a-z_]+\\}")
+	rx.compile("\\{[a-z_]+(?::[a-z]+)?\\}")   # "{name:dat}" is the Turkish case form of "{name}"
 	for k in Loc.strings:
 		var e: Dictionary = Loc.strings[k]
 		var a: Array = []
 		var b: Array = []
 		for m in rx.search_all(str(e.get("en", ""))):
-			a.append(m.get_string())
+			a.append(m.get_string().split(":")[0].trim_suffix("}"))
 		for m in rx.search_all(str(e.get("tr", ""))):
-			b.append(m.get_string())
+			b.append(m.get_string().split(":")[0].trim_suffix("}"))
 		a.sort()
 		b.sort()
 		eq(a, b, "placeholders of %s identical in EN and TR" % k)

@@ -18,7 +18,7 @@ static func _budget(b: VBoxContainer, screen: CampaignScreen) -> void:
 	var h := HBoxContainer.new()
 	h.add_child(UI.stat("gold", UI.fmt(float(c["gold"])), Fmt.RES_COLOR["gold"], Loc.t("BUD_TREASURY"), "Num"))
 	h.add_child(UI.stat("debt", UI.fmt(float(c["debt"])), UI.BAD if float(c["debt"]) > 0.0 else Color("f4ecd6"), Loc.t("BUD_DEBT"), "Num"))
-	h.add_child(UI.stat("inflation", "%d%%" % int(float(c["inflation"]) * 100.0), Color("f4ecd6"), Loc.t("BUD_INFLATION"), "Num"))
+	h.add_child(UI.stat("inflation", Util.pct_n(float(c["inflation"]) * 100.0), Color("f4ecd6"), Loc.t("BUD_INFLATION"), "Num"))
 	top.add_child(h)
 	var inc := Sheet.card(b)
 	Sheet.header(inc, Loc.t("BUD_INCOME"))
@@ -39,7 +39,7 @@ static func _budget(b: VBoxContainer, screen: CampaignScreen) -> void:
 	# policies
 	var pol := Sheet.card(b)
 	Sheet.header(pol, Loc.t("BUD_POLICIES"))
-	var tl := UI.label("%s: %d%%" % [Loc.t("BUD_TAX_RATE"), int(float(c["tax_rate"]) * 100.0)], "Value")
+	var tl := UI.label("%s: %s" % [Loc.t("BUD_TAX_RATE"), Util.pct_n(float(c["tax_rate"]) * 100.0)], "Value")
 	pol.add_child(tl)
 	var ts := HSlider.new()
 	ts.min_value = 5
@@ -48,13 +48,13 @@ static func _budget(b: VBoxContainer, screen: CampaignScreen) -> void:
 	ts.value = float(c["tax_rate"]) * 100.0
 	ts.custom_minimum_size = Vector2(0, 38)
 	ts.tooltip_text = Loc.t("TIP_TAX_RATE")
-	ts.value_changed.connect(func(v: float) -> void: tl.text = "%s: %d%%" % [Loc.t("BUD_TAX_RATE"), int(v)])
+	ts.value_changed.connect(func(v: float) -> void: tl.text = "%s: %s" % [Loc.t("BUD_TAX_RATE"), Util.pct_n(v)])
 	ts.drag_ended.connect(func(changed: bool) -> void:
 		if changed:
 			Game.cmd_set_tax(ts.value / 100.0))
 	pol.add_child(ts)
 	pol.add_child(UI.label(Loc.t("BUD_TAX_HINT"), "Tiny", -1, true))
-	var fl := UI.label("%s: %d%%" % [Loc.t("BUD_FUNDING"), int(float(c["army_funding"]) * 100.0)], "Value")
+	var fl := UI.label("%s: %s" % [Loc.t("BUD_FUNDING"), Util.pct_n(float(c["army_funding"]) * 100.0)], "Value")
 	pol.add_child(fl)
 	var fs := HSlider.new()
 	fs.min_value = 40
@@ -62,7 +62,7 @@ static func _budget(b: VBoxContainer, screen: CampaignScreen) -> void:
 	fs.step = 5
 	fs.value = float(c["army_funding"]) * 100.0
 	fs.custom_minimum_size = Vector2(0, 38)
-	fs.value_changed.connect(func(v: float) -> void: fl.text = "%s: %d%%" % [Loc.t("BUD_FUNDING"), int(v)])
+	fs.value_changed.connect(func(v: float) -> void: fl.text = "%s: %s" % [Loc.t("BUD_FUNDING"), Util.pct_n(v)])
 	fs.drag_ended.connect(func(changed: bool) -> void:
 		if changed:
 			Game.cmd_set_funding(fs.value / 100.0))
