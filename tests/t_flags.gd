@@ -55,7 +55,7 @@ func test_library_specs_and_rendering() -> void:
 		ok(_distinct_colours(FlagPaint.render(spec, 96, 64)) >= 1, "%s renders" % id)
 
 func test_rich_flags_are_not_flat() -> void:
-	for id in ["fr_modern", "eng_quartered_modern", "ven_lion", "byz_palaiologos", "qing_dragon_tri", "usa_1896", "hre_eagle2", "kor_taegukgi"]:
+	for id in ["fr_modern", "eng_quartered_modern", "ven_lion", "byz_komnenian", "qing_dragon_tri", "usa_1896", "hre_eagle2", "kor_taegukgi"]:
 		var img := FlagPaint.render(FlagLib.library()[id], 96, 64)
 		ok(_distinct_colours(img) >= 4, "%s has several colours" % id)
 
