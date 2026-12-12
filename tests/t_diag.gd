@@ -78,7 +78,7 @@ func test_turn_timings_are_logged_and_exported() -> void:
 	ok(int(rec["total_ms"]) > 0 and str(rec["slowest"]) != "", "total and slowest step known")
 	ok(FileAccess.get_file_as_string(Diag.log_path()).contains("TURN "), "turn line in the log")
 	var lines := Diag.overlay_lines()
-	ok(lines.size() >= 4, "overlay shows frame, turn, slowest step, memory")
+	ok(lines.size() >= 3, "overlay shows frame+tier, turn+slowest step, memory")
 	ok("\n".join(lines).contains(str(rec["slowest"]).trim_prefix("_")), "overlay names the slowest step")
 	var path: String = Diag.export_diagnostics()
 	ok(path != "" and FileAccess.file_exists(path), "export wrote a file")
