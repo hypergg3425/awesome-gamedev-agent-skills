@@ -489,7 +489,8 @@
     "https://en.wikipedia.org/wiki/Aztec_Triple_Alliance",
     "https://commons.wikimedia.org/w/index.php?search=flag+Aztec+Triple+Alliance&ns6=1",
     "https://www.wikidata.org/wiki/Q794210"
-   ]
+   ],
+   "recheck": "2026-12-12 (WS-AF): Commons file search 'Aztec Triple Alliance flag' re-run; candidates seen are unsourced modern reconstructions, non-depictions, wrong-period or unusable crops; none bundled"
   },
   "bahmani_sultanate": {
    "title": "Bahmani Sultanate",
@@ -507,7 +508,8 @@
     "https://en.wikipedia.org/wiki/Bahmani_Sultanate",
     "https://commons.wikimedia.org/w/index.php?search=flag+Bahmani+Sultanate&ns6=1",
     "https://www.wikidata.org/wiki/Q374521"
-   ]
+   ],
+   "recheck": "2026-12-12 (WS-AF): Commons file search 'Bahmani Sultanate flag' re-run; candidates seen are unsourced modern reconstructions, non-depictions, wrong-period or unusable crops; none bundled"
   },
   "baltic_tribes": {
    "title": "Baltic Tribes",
@@ -686,7 +688,8 @@
     "https://en.wikipedia.org/wiki/Benin_Empire",
     "https://commons.wikimedia.org/w/index.php?search=flag+Benin+Empire&ns6=1",
     "https://www.wikidata.org/wiki/Q171203"
-   ]
+   ],
+   "recheck": "2026-12-12 (WS-AF): Commons file search 'Benin Empire flag' re-run; candidates seen are unsourced modern reconstructions, non-depictions, wrong-period or unusable crops; none bundled"
   },
   "beylik_of_tunis": {
    "title": "Beylik of Tunis",
@@ -734,7 +737,8 @@
     "https://en.wikipedia.org/wiki/Bijapur_Sultanate",
     "https://commons.wikimedia.org/w/index.php?search=flag+Bijapur+Sultanate&ns6=1",
     "https://www.wikidata.org/wiki/Q83821"
-   ]
+   ],
+   "recheck": "2026-12-12 (WS-AF): Commons file search 'Bijapur Sultanate flag' re-run; candidates seen are unsourced modern reconstructions, non-depictions, wrong-period or unusable crops; none bundled"
   },
   "bornean_and_moluccan_coastal_chiefdoms": {
    "title": "Bornean and Moluccan Coastal Chiefdoms",
@@ -848,14 +852,24 @@
    "wikipedia": "https://en.wikipedia.org/wiki/Chagatai_Khanate",
    "wikidata": "Q487829",
    "wikidata_url": "https://www.wikidata.org/wiki/Q487829",
-   "status": "generated",
-   "verified_absent": true,
-   "collective": false,
-   "reason": "neither Wikidata (P41/P94) nor the English Wikipedia infobox carries a flag, banner or arms image for this polity",
-   "searched": [
-    "https://en.wikipedia.org/wiki/Chagatai_Khanate",
-    "https://commons.wikimedia.org/w/index.php?search=flag+Chagatai+Khanate&ns6=1",
-    "https://www.wikidata.org/wiki/Q487829"
+   "status": "conventional",
+   "kind": "flag",
+   "image": "assets/flags/chagatai_khanate.png",
+   "w": 250,
+   "h": 179,
+   "commons_file": "Flag of the Chagatay Khanate in the Catalan Atlas (published in1375).png",
+   "commons_url": "https://commons.wikimedia.org/wiki/File:Flag_of_the_Chagatay_Khanate_in_the_Catalan_Atlas_(published_in1375).png",
+   "licence": "CC BY-SA 4.0",
+   "credit": "Own work",
+   "retrieved": "2026-12-12",
+   "note": "redrawing of the flag the Catalan Atlas (1375) shows for the Chagatai Khanate; not a securely attested contemporary national flag",
+   "author": "पाटलिपुत्र",
+   "selected_from": [
+    "Commons search (WS-AF 2026-12-12)"
+   ],
+   "years": [
+    1330,
+    1400
    ]
   },
   "chahamanas_of_shakambhari": {
@@ -1003,7 +1017,8 @@
     "https://en.wikipedia.org/wiki/Chola_dynasty",
     "https://commons.wikimedia.org/w/index.php?search=flag+Chola+dynasty&ns6=1",
     "https://www.wikidata.org/wiki/Q151148"
-   ]
+   ],
+   "recheck": "2026-12-12 (WS-AF): Commons file search 'Chola dynasty flag' re-run; candidates seen are unsourced modern reconstructions, non-depictions, wrong-period or unusable crops; none bundled"
   },
   "chuzan": {
    "title": "Chūzan",
@@ -1169,7 +1184,8 @@
     "https://en.wikipedia.org/wiki/Delhi_Sultanate",
     "https://commons.wikimedia.org/w/index.php?search=flag+Delhi+Sultanate&ns6=1",
     "https://www.wikidata.org/wiki/Q229411"
-   ]
+   ],
+   "recheck": "2026-12-12 (WS-AF): Commons file search 'Delhi Sultanate flag' re-run; candidates seen are unsourced modern reconstructions, non-depictions, wrong-period or unusable crops; none bundled"
   },
   "demak_sultanate": {
    "title": "Demak Sultanate",
@@ -1187,7 +1203,8 @@
     "https://en.wikipedia.org/wiki/Demak_Sultanate",
     "https://commons.wikimedia.org/w/index.php?search=flag+Demak+Sultanate&ns6=1",
     "https://www.wikidata.org/wiki/Q49322"
-   ]
+   ],
+   "recheck": "2026-12-12 (WS-AF): Commons file search 'Demak Sultanate flag' re-run; candidates seen are unsourced modern reconstructions, non-depictions, wrong-period or unusable crops; none bundled"
   },
   "dinka_nuer_and_luo_pastoralists": {
    "title": "Dinka, Nuer and Luo pastoralists",
@@ -1287,7 +1304,8 @@
     "https://en.wikipedia.org/wiki/Durrani_Empire",
     "https://commons.wikimedia.org/w/index.php?search=flag+Durrani+Empire&ns6=1",
     "https://www.wikidata.org/wiki/Q467627"
-   ]
+   ],
+   "recheck": "2026-12-12 (WS-AF): Commons file search 'Durrani Empire flag' re-run; candidates seen are unsourced modern reconstructions, non-depictions, wrong-period or unusable crops; none bundled"
   },
   "dzungar_khanate": {
    "title": "Dzungar Khanate",
@@ -1801,7 +1819,8 @@
     "https://en.wikipedia.org/wiki/Ghana_Empire",
     "https://commons.wikimedia.org/w/index.php?search=flag+Ghana+Empire&ns6=1",
     "https://www.wikidata.org/wiki/Q206789"
-   ]
+   ],
+   "recheck": "2026-12-12 (WS-AF): Commons file search 'Ghana Empire flag' re-run; candidates seen are unsourced modern reconstructions, non-depictions, wrong-period or unusable crops; none bundled"
   },
   "ghaznavids": {
    "title": "Ghaznavids",
@@ -1819,7 +1838,8 @@
     "https://en.wikipedia.org/wiki/Ghaznavids",
     "https://commons.wikimedia.org/w/index.php?search=flag+Ghaznavids&ns6=1",
     "https://www.wikidata.org/wiki/Q12844800"
-   ]
+   ],
+   "recheck": "2026-12-12 (WS-AF): Commons file search 'Ghaznavids flag' re-run; candidates seen are unsourced modern reconstructions, non-depictions, wrong-period or unusable crops; none bundled"
   },
   "ghurid_dynasty": {
    "title": "Ghurid dynasty",
@@ -1837,7 +1857,8 @@
     "https://en.wikipedia.org/wiki/Ghurid_dynasty",
     "https://commons.wikimedia.org/w/index.php?search=flag+Ghurid+dynasty&ns6=1",
     "https://www.wikidata.org/wiki/Q199443"
-   ]
+   ],
+   "recheck": "2026-12-12 (WS-AF): Commons file search 'Ghurid dynasty flag' re-run; candidates seen are unsourced modern reconstructions, non-depictions, wrong-period or unusable crops; none bundled"
   },
   "golden_horde": {
    "title": "Golden Horde",
@@ -1918,7 +1939,8 @@
     "https://en.wikipedia.org/wiki/Grand_Duchy_of_Lithuania",
     "https://commons.wikimedia.org/w/index.php?search=flag+Grand+Duchy+of+Lithuania&ns6=1",
     "https://www.wikidata.org/wiki/Q49683"
-   ]
+   ],
+   "recheck": "2026-12-12 (WS-AF): Commons file search 'Grand Duchy of Lithuania flag' re-run; candidates seen are unsourced modern reconstructions, non-depictions, wrong-period or unusable crops; none bundled"
   },
   "great_horde": {
    "title": "Great Horde",
@@ -1948,14 +1970,24 @@
    "wikipedia": "https://en.wikipedia.org/wiki/Hafsid_dynasty",
    "wikidata": "Q752662",
    "wikidata_url": "https://www.wikidata.org/wiki/Q752662",
-   "status": "generated",
-   "verified_absent": true,
-   "collective": false,
-   "reason": "neither Wikidata (P41/P94) nor the English Wikipedia infobox carries a flag, banner or arms image for this polity",
-   "searched": [
-    "https://en.wikipedia.org/wiki/Hafsid_dynasty",
-    "https://commons.wikimedia.org/w/index.php?search=flag+Hafsid+dynasty&ns6=1",
-    "https://www.wikidata.org/wiki/Q752662"
+   "status": "conventional",
+   "kind": "flag",
+   "image": "assets/flags/hafsid_dynasty.png",
+   "w": 250,
+   "h": 173,
+   "commons_file": "Flag of the Hafsid Dynasty, 1550.png",
+   "commons_url": "https://commons.wikimedia.org/wiki/File:Flag_of_the_Hafsid_Dynasty,_1550.png",
+   "licence": "CC BY-SA 4.0",
+   "credit": "Own work",
+   "retrieved": "2026-12-12",
+   "note": "redrawing of the Hafsid flag as depicted by Jacobo Russo (1550); other periods keep the generated emblem",
+   "author": "Old!!man1234561234",
+   "selected_from": [
+    "Commons search (WS-AF 2026-12-12)"
+   ],
+   "years": [
+    1500,
+    1574
    ]
   },
   "hammadid_dynasty": {
@@ -2374,7 +2406,8 @@
     "https://en.wikipedia.org/wiki/Jalayirid_Sultanate",
     "https://commons.wikimedia.org/w/index.php?search=flag+Jalayirid+Sultanate&ns6=1",
     "https://www.wikidata.org/wiki/Q866716"
-   ]
+   ],
+   "recheck": "2026-12-12 (WS-AF): Commons file search 'Jalayirid Sultanate flag' re-run; candidates seen are unsourced modern reconstructions, non-depictions, wrong-period or unusable crops; none bundled"
   },
   "jin_dynasty_11151234": {
    "title": "Jin dynasty (1115–1234)",
@@ -2392,7 +2425,8 @@
     "https://en.wikipedia.org/wiki/Jin_dynasty_%281115%E2%80%931234%29",
     "https://commons.wikimedia.org/w/index.php?search=flag+Jin+dynasty+%281115%E2%80%931234%29&ns6=1",
     "https://www.wikidata.org/wiki/Q5066"
-   ]
+   ],
+   "recheck": "2026-12-12 (WS-AF): Commons file search 'Jin dynasty (1115–1234) flag' re-run; candidates seen are unsourced modern reconstructions, non-depictions, wrong-period or unusable crops; none bundled"
   },
   "johor_sultanate": {
    "title": "Johor Sultanate",
@@ -2410,7 +2444,8 @@
     "https://en.wikipedia.org/wiki/Johor_Sultanate",
     "https://commons.wikimedia.org/w/index.php?search=flag+Johor+Sultanate&ns6=1",
     "https://www.wikidata.org/wiki/Q1150344"
-   ]
+   ],
+   "recheck": "2026-12-12 (WS-AF): Commons file search 'Johor Sultanate flag' re-run; candidates seen are unsourced modern reconstructions, non-depictions, wrong-period or unusable crops; none bundled"
   },
   "jolof_empire": {
    "title": "Jolof Empire",
@@ -2492,14 +2527,24 @@
    "wikipedia": "https://en.wikipedia.org/wiki/Kanem%E2%80%93Bornu_Empire",
    "wikidata": "Q1537016",
    "wikidata_url": "https://www.wikidata.org/wiki/Q1537016",
-   "status": "generated",
-   "verified_absent": true,
-   "collective": false,
-   "reason": "neither Wikidata (P41/P94) nor the English Wikipedia infobox carries a flag, banner or arms image for this polity",
-   "searched": [
-    "https://en.wikipedia.org/wiki/Kanem_Empire",
-    "https://commons.wikimedia.org/w/index.php?search=flag+Kanem+Empire&ns6=1",
-    "https://www.wikidata.org/wiki/Q1537016"
+   "status": "conventional",
+   "kind": "flag",
+   "image": "assets/flags/kanem_empire.png",
+   "w": 250,
+   "h": 190,
+   "commons_file": "Kanem flag from dulcerta 1339-pt.svg",
+   "commons_url": "https://commons.wikimedia.org/wiki/File:Kanem_flag_from_dulcerta_1339-pt.svg",
+   "licence": "CC0",
+   "credit": "This file was derived from: Kanem flag from dulcerta 1339.jpg:",
+   "retrieved": "2026-12-12",
+   "note": "redrawing of the flag the Dulcert portolan chart (1339) shows for Canem/Organa (Commons description); a European map depiction, not a securely attested Kanem flag",
+   "author": "4shizzal (talk · contribs)",
+   "selected_from": [
+    "Commons search (WS-AF 2026-12-12)"
+   ],
+   "years": [
+    1330,
+    1400
    ]
   },
   "kanembornu_empire": {
@@ -2547,14 +2592,24 @@
    "wikipedia": "https://en.wikipedia.org/wiki/Qara_Qoyunlu",
    "wikidata": "Q324470",
    "wikidata_url": "https://www.wikidata.org/wiki/Q324470",
-   "status": "generated",
-   "verified_absent": true,
-   "collective": false,
-   "reason": "neither Wikidata (P41/P94) nor the English Wikipedia infobox carries a flag, banner or arms image for this polity",
-   "searched": [
-    "https://en.wikipedia.org/wiki/Kara_Koyunlu",
-    "https://commons.wikimedia.org/w/index.php?search=flag+Kara+Koyunlu&ns6=1",
-    "https://www.wikidata.org/wiki/Q324470"
+   "status": "conventional",
+   "kind": "flag",
+   "image": "assets/flags/kara_koyunlu.png",
+   "w": 250,
+   "h": 187,
+   "commons_file": "Qara Yusuf's war flag.png",
+   "commons_url": "https://commons.wikimedia.org/wiki/File:Qara_Yusuf's_war_flag.png",
+   "licence": "CC0",
+   "credit": "Own work",
+   "retrieved": "2026-12-12",
+   "note": "modern drawing of the lion flag on the tomb of Qara Yusuf, after the Tarih-i Turkmaniyye (Commons description); not a securely attested state flag",
+   "author": "Karakoyunlubeyy",
+   "selected_from": [
+    "Commons search (WS-AF 2026-12-12)"
+   ],
+   "years": [
+    1389,
+    1468
    ]
   },
   "kara_khanid_khanate": {
@@ -2798,7 +2853,8 @@
     "https://en.wikipedia.org/wiki/Khanate_of_Kokand",
     "https://commons.wikimedia.org/w/index.php?search=flag+Khanate+of+Kokand&ns6=1",
     "https://www.wikidata.org/wiki/Q696241"
-   ]
+   ],
+   "recheck": "2026-12-12 (WS-AF): Commons file search 'Khanate of Kokand flag' re-run; candidates seen are unsourced modern reconstructions, non-depictions, wrong-period or unusable crops; none bundled"
   },
   "khanate_of_sibir": {
    "title": "Khanate of Sibir",
@@ -2813,7 +2869,8 @@
    "searched": [
     "https://en.wikipedia.org/wiki/Khanate_of_Sibir",
     "https://commons.wikimedia.org/w/index.php?search=flag+Khanate+of+Sibir&ns6=1"
-   ]
+   ],
+   "recheck": "2026-12-12 (WS-AF): Commons file search 'Khanate of Sibir flag' re-run; candidates seen are unsourced modern reconstructions, non-depictions, wrong-period or unusable crops; none bundled"
   },
   "khanty_mansi_and_samoyed_tribes": {
    "title": "Khanty, Mansi and Samoyed tribes",
@@ -2848,7 +2905,8 @@
     "https://en.wikipedia.org/wiki/Khmer_Empire",
     "https://commons.wikimedia.org/w/index.php?search=flag+Khmer+Empire&ns6=1",
     "https://www.wikidata.org/wiki/Q201705"
-   ]
+   ],
+   "recheck": "2026-12-12 (WS-AF): Commons file search 'Khmer Empire flag' re-run; candidates seen are unsourced modern reconstructions, non-depictions, wrong-period or unusable crops; none bundled"
   },
   "khoikhoi_and_san_bands_and_nguni_chiefdoms": {
    "title": "Khoikhoi and San bands and Nguni chiefdoms",
@@ -2929,7 +2987,8 @@
     "https://en.wikipedia.org/wiki/Khwarazmian_dynasty",
     "https://commons.wikimedia.org/w/index.php?search=flag+Khwarazmian+dynasty&ns6=1",
     "https://www.wikidata.org/wiki/Q63134381"
-   ]
+   ],
+   "recheck": "2026-12-12 (WS-AF): Commons file search 'Khwarazmian dynasty flag' re-run; candidates seen are unsourced modern reconstructions, non-depictions, wrong-period or unusable crops; none bundled"
   },
   "kilwa_sultanate": {
    "title": "Kilwa Sultanate",
@@ -2965,7 +3024,8 @@
     "https://en.wikipedia.org/wiki/Kingdom_of_Ava",
     "https://commons.wikimedia.org/w/index.php?search=flag+Kingdom+of+Ava&ns6=1",
     "https://www.wikidata.org/wiki/Q2500952"
-   ]
+   ],
+   "recheck": "2026-12-12 (WS-AF): Commons file search 'Kingdom of Ava flag' re-run; candidates seen are unsourced modern reconstructions, non-depictions, wrong-period or unusable crops; none bundled"
   },
   "kingdom_of_cusco": {
    "title": "Kingdom of Cusco",
@@ -2983,7 +3043,8 @@
     "https://en.wikipedia.org/wiki/Kingdom_of_Cusco",
     "https://commons.wikimedia.org/w/index.php?search=flag+Kingdom+of+Cusco&ns6=1",
     "https://www.wikidata.org/wiki/Q2314963"
-   ]
+   ],
+   "recheck": "2026-12-12 (WS-AF): Commons file search 'Kingdom of Cusco flag' re-run; candidates seen are unsourced modern reconstructions, non-depictions, wrong-period or unusable crops; none bundled"
   },
   "kingdom_of_dahomey": {
    "title": "Kingdom of Dahomey",
@@ -3002,7 +3063,8 @@
     "https://en.wikipedia.org/wiki/Kingdom_of_Dahomey",
     "https://commons.wikimedia.org/w/index.php?search=flag+Kingdom+of+Dahomey&ns6=1",
     "https://www.wikidata.org/wiki/Q468814"
-   ]
+   ],
+   "recheck": "2026-12-12 (WS-AF): Commons file search 'Kingdom of Dahomey flag' re-run; candidates seen are unsourced modern reconstructions, non-depictions, wrong-period or unusable crops; none bundled"
   },
   "kingdom_of_england": {
    "title": "Kingdom of England",
@@ -3193,7 +3255,8 @@
    "searched": [
     "https://en.wikipedia.org/wiki/Kingdom_of_Maldives",
     "https://commons.wikimedia.org/w/index.php?search=flag+Kingdom+of+Maldives&ns6=1"
-   ]
+   ],
+   "recheck": "2026-12-12 (WS-AF): Commons file search 'Kingdom of Maldives flag' re-run; candidates seen are unsourced modern reconstructions, non-depictions, wrong-period or unusable crops; none bundled"
   },
   "kingdom_of_mutapa": {
    "title": "Kingdom of Mutapa",
@@ -3264,14 +3327,24 @@
    "wikipedia": "https://en.wikipedia.org/wiki/Kingdom_of_Tlemcen",
    "wikidata": "Q17030701",
    "wikidata_url": "https://www.wikidata.org/wiki/Q17030701",
-   "status": "generated",
-   "verified_absent": true,
-   "collective": false,
-   "reason": "neither Wikidata (P41/P94) nor the English Wikipedia infobox carries a flag, banner or arms image for this polity",
-   "searched": [
-    "https://en.wikipedia.org/wiki/Kingdom_of_Tlemcen",
-    "https://commons.wikimedia.org/w/index.php?search=flag+Kingdom+of+Tlemcen&ns6=1",
-    "https://www.wikidata.org/wiki/Q17030701"
+   "status": "conventional",
+   "kind": "flag",
+   "image": "assets/flags/kingdom_of_tlemcen.png",
+   "w": 250,
+   "h": 188,
+   "commons_file": "Flag of the Kingdom of Tlemcen (Book of All Kingdoms).svg",
+   "commons_url": "https://commons.wikimedia.org/wiki/File:Flag_of_the_Kingdom_of_Tlemcen_(Book_of_All_Kingdoms).svg",
+   "licence": "Public domain",
+   "credit": "Own work based on: Señales de los códices S, N y R del Libro del conosçimiento.jpg",
+   "retrieved": "2026-12-12",
+   "note": "redrawing of the flag the Libro del conocimiento de todos los reinos (c. 1385) attributes to Tlemcen",
+   "author": "Original: traditional Vector: Fvasconcellos",
+   "selected_from": [
+    "Commons search (WS-AF 2026-12-12)"
+   ],
+   "years": [
+    1340,
+    1490
    ]
   },
   "kingdom_of_zimbabwe": {
@@ -3290,7 +3363,8 @@
     "https://en.wikipedia.org/wiki/Kingdom_of_Zimbabwe",
     "https://commons.wikimedia.org/w/index.php?search=flag+Kingdom+of+Zimbabwe&ns6=1",
     "https://www.wikidata.org/wiki/Q596092"
-   ]
+   ],
+   "recheck": "2026-12-12 (WS-AF): Commons file search 'Kingdom of Zimbabwe flag' re-run; candidates seen are unsourced modern reconstructions, non-depictions, wrong-period or unusable crops; none bundled"
   },
   "kingdoms_of_rwanda_and_burundi": {
    "title": "Kingdoms of Rwanda and Burundi",
@@ -3373,7 +3447,8 @@
     "https://en.wikipedia.org/wiki/Lan_Xang",
     "https://commons.wikimedia.org/w/index.php?search=flag+Lan+Xang&ns6=1",
     "https://www.wikidata.org/wiki/Q853477"
-   ]
+   ],
+   "recheck": "2026-12-12 (WS-AF): Commons file search 'Lan Xang flag' re-run; candidates seen are unsourced modern reconstructions, non-depictions, wrong-period or unusable crops; none bundled"
   },
   "late_mississippian_chiefdoms": {
    "title": "Late Mississippian chiefdoms",
@@ -3430,7 +3505,8 @@
     "https://en.wikipedia.org/wiki/Liao_dynasty",
     "https://commons.wikimedia.org/w/index.php?search=flag+Liao+dynasty&ns6=1",
     "https://www.wikidata.org/wiki/Q4958"
-   ]
+   ],
+   "recheck": "2026-12-12 (WS-AF): Commons file search 'Liao dynasty flag' re-run; candidates seen are unsourced modern reconstructions, non-depictions, wrong-period or unusable crops; none bundled"
   },
   "lohara_dynasty": {
    "title": "Lohara dynasty",
@@ -3592,7 +3668,8 @@
     "https://en.wikipedia.org/wiki/Malacca_Sultanate",
     "https://commons.wikimedia.org/w/index.php?search=flag+Malacca+Sultanate&ns6=1",
     "https://www.wikidata.org/wiki/Q46652"
-   ]
+   ],
+   "recheck": "2026-12-12 (WS-AF): Commons file search 'Malacca Sultanate flag' re-run; candidates seen are unsourced modern reconstructions, non-depictions, wrong-period or unusable crops; none bundled"
   },
   "malagasy_chiefdoms_and_swahili_trading_posts": {
    "title": "Malagasy chiefdoms and Swahili trading posts",
@@ -3638,7 +3715,8 @@
     "https://en.wikipedia.org/wiki/Mali_Empire",
     "https://commons.wikimedia.org/w/index.php?search=flag+Mali+Empire&ns6=1",
     "https://www.wikidata.org/wiki/Q184536"
-   ]
+   ],
+   "recheck": "2026-12-12 (WS-AF): Commons file search 'Mali Empire flag' re-run; candidates seen are unsourced modern reconstructions, non-depictions, wrong-period or unusable crops; none bundled"
   },
   "malla_kingdoms_of_the_kathmandu_valley_and_himalayan_valleys": {
    "title": "Malla kingdoms of the Kathmandu valley and Himalayan valleys",
@@ -4133,7 +4211,8 @@
     "https://en.wikipedia.org/wiki/Northern_Yuan_dynasty",
     "https://commons.wikimedia.org/w/index.php?search=flag+Northern+Yuan+dynasty&ns6=1",
     "https://www.wikidata.org/wiki/Q8959"
-   ]
+   ],
+   "recheck": "2026-12-12 (WS-AF): Commons file search 'Northern Yuan dynasty flag' re-run; candidates seen are unsourced modern reconstructions, non-depictions, wrong-period or unusable crops; none bundled"
   },
   "novgorod_republic": {
    "title": "Novgorod Republic",
@@ -4144,14 +4223,24 @@
    "wikipedia": "https://en.wikipedia.org/wiki/Novgorod_Republic",
    "wikidata": "Q151536",
    "wikidata_url": "https://www.wikidata.org/wiki/Q151536",
-   "status": "generated",
-   "verified_absent": true,
-   "collective": false,
-   "reason": "neither Wikidata (P41/P94) nor the English Wikipedia infobox carries a flag, banner or arms image for this polity",
-   "searched": [
-    "https://en.wikipedia.org/wiki/Novgorod_Republic",
-    "https://commons.wikimedia.org/w/index.php?search=flag+Novgorod+Republic&ns6=1",
-    "https://www.wikidata.org/wiki/Q151536"
+   "status": "conventional",
+   "kind": "flag",
+   "image": "assets/flags/novgorod_republic.png",
+   "w": 250,
+   "h": 205,
+   "commons_file": "Banner of the Novgorod Republic (c. 1385).svg",
+   "commons_url": "https://commons.wikimedia.org/wiki/File:Banner_of_the_Novgorod_Republic_(c._1385).svg",
+   "licence": "CC BY-SA 4.0",
+   "credit": "Own work. Source: Libro del conocimiento de todos los reinos, (c.1385), n49Other sources: Hubert Herald, English translation of the book, page 58 and page 60",
+   "retrieved": "2026-12-12",
+   "note": "after the Libro del conocimiento (c. 1385); modern redrawing; earlier periods keep the generated emblem",
+   "author": "Dekodrak",
+   "selected_from": [
+    "Commons search (WS-AF 2026-12-12)"
+   ],
+   "years": [
+    1300,
+    1478
    ]
   },
   "nyamwezi_kingdoms": {
@@ -4269,7 +4358,8 @@
     "https://en.wikipedia.org/wiki/Oyo_Empire",
     "https://commons.wikimedia.org/w/index.php?search=flag+Oyo+Empire&ns6=1",
     "https://www.wikidata.org/wiki/Q849623"
-   ]
+   ],
+   "recheck": "2026-12-12 (WS-AF): Commons file search 'Oyo Empire flag' re-run; candidates seen are unsourced modern reconstructions, non-depictions, wrong-period or unusable crops; none bundled"
   },
   "pacific_coast_nations": {
    "title": "Pacific coast nations",
@@ -4300,7 +4390,8 @@
     "https://en.wikipedia.org/wiki/Pagan_Kingdom",
     "https://commons.wikimedia.org/w/index.php?search=flag+Pagan+Kingdom&ns6=1",
     "https://www.wikidata.org/wiki/Q888574"
-   ]
+   ],
+   "recheck": "2026-12-12 (WS-AF): Commons file search 'Pagan Kingdom flag' re-run; candidates seen are unsourced modern reconstructions, non-depictions, wrong-period or unusable crops; none bundled"
   },
   "pala_empire": {
    "title": "Pala Empire",
@@ -4514,7 +4605,8 @@
     "https://en.wikipedia.org/wiki/Qara_Khitai",
     "https://commons.wikimedia.org/w/index.php?search=flag+Qara+Khitai&ns6=1",
     "https://www.wikidata.org/wiki/Q862304"
-   ]
+   ],
+   "recheck": "2026-12-12 (WS-AF): Commons file search 'Qara Khitai flag' re-run; candidates seen are unsourced modern reconstructions, non-depictions, wrong-period or unusable crops; none bundled"
   },
   "qarmatians": {
    "title": "Qarmatians",
@@ -5003,7 +5095,8 @@
     "https://en.wikipedia.org/wiki/Songhai_Empire",
     "https://commons.wikimedia.org/w/index.php?search=flag+Songhai+Empire&ns6=1",
     "https://www.wikidata.org/wiki/Q202687"
-   ]
+   ],
+   "recheck": "2026-12-12 (WS-AF): Commons file search 'Songhai Empire flag' re-run; candidates seen are unsourced modern reconstructions, non-depictions, wrong-period or unusable crops; none bundled"
   },
   "soomra_dynasty": {
    "title": "Soomra dynasty",
@@ -5101,7 +5194,8 @@
     "https://en.wikipedia.org/wiki/Srivijaya",
     "https://commons.wikimedia.org/w/index.php?search=flag+Srivijaya&ns6=1",
     "https://www.wikidata.org/wiki/Q234197"
-   ]
+   ],
+   "recheck": "2026-12-12 (WS-AF): Commons file search 'Srivijaya flag' re-run; candidates seen are unsourced modern reconstructions, non-depictions, wrong-period or unusable crops; none bundled"
   },
   "sukhothai_kingdom": {
    "title": "Sukhothai Kingdom",
@@ -5119,7 +5213,8 @@
     "https://en.wikipedia.org/wiki/Sukhothai_Kingdom",
     "https://commons.wikimedia.org/w/index.php?search=flag+Sukhothai+Kingdom&ns6=1",
     "https://www.wikidata.org/wiki/Q863279"
-   ]
+   ],
+   "recheck": "2026-12-12 (WS-AF): Commons file search 'Sukhothai Kingdom flag' re-run; candidates seen are unsourced modern reconstructions, non-depictions, wrong-period or unusable crops; none bundled"
   },
   "sulayhid_dynasty": {
    "title": "Sulayhid dynasty",
@@ -5155,7 +5250,8 @@
     "https://en.wikipedia.org/wiki/Sultanate_of_Darfur",
     "https://commons.wikimedia.org/w/index.php?search=flag+Sultanate+of+Darfur&ns6=1",
     "https://www.wikidata.org/wiki/Q1474791"
-   ]
+   ],
+   "recheck": "2026-12-12 (WS-AF): Commons file search 'Sultanate of Darfur flag' re-run; candidates seen are unsourced modern reconstructions, non-depictions, wrong-period or unusable crops; none bundled"
   },
   "sultanate_of_morocco": {
    "title": "Sultanate of Morocco",
@@ -5240,7 +5336,8 @@
     "https://en.wikipedia.org/wiki/Sultanate_of_Sennar",
     "https://commons.wikimedia.org/w/index.php?search=flag+Sultanate+of+Sennar&ns6=1",
     "https://www.wikidata.org/wiki/Q1475713"
-   ]
+   ],
+   "recheck": "2026-12-12 (WS-AF): Commons file search 'Sultanate of Sennar flag' re-run; candidates seen are unsourced modern reconstructions, non-depictions, wrong-period or unusable crops; none bundled"
   },
   "sultanate_of_ternate": {
    "title": "Sultanate of Ternate",
@@ -5626,7 +5723,8 @@
     "https://en.wikipedia.org/wiki/Toucouleur_Empire",
     "https://commons.wikimedia.org/w/index.php?search=flag+Toucouleur+Empire&ns6=1",
     "https://www.wikidata.org/wiki/Q536476"
-   ]
+   ],
+   "recheck": "2026-12-12 (WS-AF): Commons file search 'Toucouleur Empire flag' re-run; candidates seen are unsourced modern reconstructions, non-depictions, wrong-period or unusable crops; none bundled"
   },
   "toungoo_dynasty": {
    "title": "Toungoo dynasty",
@@ -5745,14 +5843,24 @@
    "wikipedia": "https://en.wikipedia.org/wiki/Vijayanagara_Empire",
    "wikidata": "Q167639",
    "wikidata_url": "https://www.wikidata.org/wiki/Q167639",
-   "status": "generated",
-   "verified_absent": true,
-   "collective": false,
-   "reason": "Wikidata/Wikipedia list only unrelated, anachronistic or non-flag files (Vijayanagar crest.JPG); none usable",
-   "searched": [
-    "https://en.wikipedia.org/wiki/Vijayanagara_Empire",
-    "https://commons.wikimedia.org/w/index.php?search=flag+Vijayanagara+Empire&ns6=1",
-    "https://www.wikidata.org/wiki/Q167639"
+   "status": "conventional",
+   "kind": "flag",
+   "image": "assets/flags/vijayanagara_empire.png",
+   "w": 250,
+   "h": 192,
+   "commons_file": "Flag of the King of Vijayanagara in the Catalan Atlas (1375).png",
+   "commons_url": "https://commons.wikimedia.org/wiki/File:Flag_of_the_King_of_Vijayanagara_in_the_Catalan_Atlas_(1375).png",
+   "licence": "Public domain",
+   "credit": "This image has been extracted from another file",
+   "retrieved": "2026-12-12",
+   "note": "flag the Catalan Atlas (1375) draws for the King of Vijayanagara (Commons description); a European depiction, not a securely attested Vijayanagara flag",
+   "author": "Original creation 1375 (Catalan Atlas)",
+   "selected_from": [
+    "Commons search (WS-AF 2026-12-12)"
+   ],
+   "years": [
+    1336,
+    1500
    ]
   },
   "vlach_knezates_and_pecheneg_remnants": {
@@ -5864,7 +5972,8 @@
     "https://en.wikipedia.org/wiki/Western_Xia",
     "https://commons.wikimedia.org/w/index.php?search=flag+Western+Xia&ns6=1",
     "https://www.wikidata.org/wiki/Q7427"
-   ]
+   ],
+   "recheck": "2026-12-12 (WS-AF): Commons file search 'Western Xia flag' re-run; candidates seen are unsourced modern reconstructions, non-depictions, wrong-period or unusable crops; none bundled"
   },
   "xhosa_sotho_tswana_and_swazi_chiefdoms": {
    "title": "Xhosa, Sotho-Tswana and Swazi chiefdoms",
@@ -5997,7 +6106,8 @@
     "https://en.wikipedia.org/wiki/Zagwe_dynasty",
     "https://commons.wikimedia.org/w/index.php?search=flag+Zagwe+dynasty&ns6=1",
     "https://www.wikidata.org/wiki/Q140446"
-   ]
+   ],
+   "recheck": "2026-12-12 (WS-AF): Commons file search 'Zagwe dynasty flag' re-run; candidates seen are unsourced modern reconstructions, non-depictions, wrong-period or unusable crops; none bundled"
   },
   "zand_dynasty": {
    "title": "Zand dynasty",
@@ -6152,7 +6262,8 @@
     "https://en.wikipedia.org/wiki/%C4%90%E1%BA%A1i_Vi%E1%BB%87t",
     "https://commons.wikimedia.org/w/index.php?search=flag+%C4%90%E1%BA%A1i+Vi%E1%BB%87t&ns6=1",
     "https://www.wikidata.org/wiki/Q430309"
-   ]
+   ],
+   "recheck": "2026-12-12 (WS-AF): Commons file search 'Đại Việt flag' re-run; candidates seen are unsourced modern reconstructions, non-depictions, wrong-period or unusable crops; none bundled"
   }
  }
 }
