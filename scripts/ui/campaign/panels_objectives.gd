@@ -27,7 +27,7 @@ static func _victory(b: VBoxContainer, screen: CampaignScreen) -> void:
 		box.add_child(UI.label(Loc.t("VICD_" + t.to_upper()), "Tiny", -1, true))
 		var v := float(d["value"])
 		var tg := float(d["target"])
-		var txt := "%s / %s" % ["%.2f" % v if t in ["technological"] else Fmt.pct(v), "%.1f" % tg if t == "technological" else Fmt.pct(tg)]
+		var txt := "%s / %s" % [Util.dec(v, 2) if t in ["technological"] else Fmt.pct(v), Util.dec(tg, 1) if t == "technological" else Fmt.pct(tg)]
 		box.add_child(UI.progress(minf(v, tg), tg, UI.GOOD if d["done"] else UI.GOLD, txt))
 		if int(d.get("hold", 0)) > 0:
 			box.add_child(UI.label(Loc.tf("VIC_HOLD", {"n": int(d["hold"]), "need": VictorySystem.HOLD_TURNS}), "Tiny"))
@@ -52,7 +52,7 @@ static func _stats(b: VBoxContainer, screen: CampaignScreen) -> void:
 		["STAT_TOTAL_INCOME", "total_income"], ["STAT_BUILDINGS", "buildings_built"], ["STAT_TECHS", "techs"]]
 	for r in rows:
 		Sheet.kv(box, Loc.t(r[0]), UI.fmt(float(st.get(r[1], 0.0))))
-	Sheet.kv(box, Loc.t("STAT_DURATION"), Loc.tf("STAT_YEARS", {"n": "%.1f" % (float(s["turn"]) * float(Const.MONTHS_PER_TURN) / 12.0)}))
+	Sheet.kv(box, Loc.t("STAT_DURATION"), Loc.tf("STAT_YEARS", {"n": Util.dec(float(s["turn"]) * float(Const.MONTHS_PER_TURN) / 12.0, 1)}))
 
 static func _timeline(b: VBoxContainer, screen: CampaignScreen) -> void:
 	var s: Dictionary = Game.state

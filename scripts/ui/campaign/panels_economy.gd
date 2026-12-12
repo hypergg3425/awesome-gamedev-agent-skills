@@ -24,14 +24,14 @@ static func _budget(b: VBoxContainer, screen: CampaignScreen) -> void:
 	Sheet.header(inc, Loc.t("BUD_INCOME"))
 	for k in ["tax", "production", "trade", "export", "tribute", "loot"]:
 		if float(bud.get(k, 0.0)) > 0.04 or k in ["tax", "trade"]:
-			Sheet.kv(inc, Loc.t("BUD_" + k.to_upper()), "%.1f" % float(bud.get(k, 0.0)))
-	Sheet.kv(inc, Loc.t("BUD_TOTAL_INCOME"), "%.1f" % float(bud.get("income", 0.0)), "", UI.GOOD)
+			Sheet.kv(inc, Loc.t("BUD_" + k.to_upper()), Util.dec(float(bud.get(k, 0.0)), 1))
+	Sheet.kv(inc, Loc.t("BUD_TOTAL_INCOME"), Util.dec(float(bud.get("income", 0.0)), 1), "", UI.GOOD)
 	var exp := Sheet.card(b)
 	Sheet.header(exp, Loc.t("BUD_EXPENSES"))
 	for k in ["army", "navy", "buildings", "admin", "interest", "subsidy", "food_import"]:
 		if float(bud.get(k, 0.0)) > 0.04 or k in ["army", "buildings", "admin"]:
-			Sheet.kv(exp, Loc.t("BUD_" + k.to_upper()), "%.1f" % float(bud.get(k, 0.0)))
-	Sheet.kv(exp, Loc.t("BUD_TOTAL_EXPENSES"), "%.1f" % float(bud.get("expenses", 0.0)), "", UI.BAD)
+			Sheet.kv(exp, Loc.t("BUD_" + k.to_upper()), Util.dec(float(bud.get(k, 0.0)), 1))
+	Sheet.kv(exp, Loc.t("BUD_TOTAL_EXPENSES"), Util.dec(float(bud.get("expenses", 0.0)), 1), "", UI.BAD)
 	var net := float(bud.get("net", 0.0))
 	var nc := Sheet.card(b)
 	Sheet.kv(nc, Loc.t("BUD_NET"), UI.signed(net, 1), "", UI.color_for(net))
@@ -76,7 +76,7 @@ static func _budget(b: VBoxContainer, screen: CampaignScreen) -> void:
 	# investments (gold sinks with real effects)
 	var inv := Sheet.card(b)
 	Sheet.header(inv, Loc.t("BUD_INVEST"))
-	var rb := UI.button(Loc.tf("BUD_INVEST_RESEARCH", {"cost": "%.1f" % TechSystem.invest_cost_per_point(s, cid)}), func() -> void:
+	var rb := UI.button(Loc.tf("BUD_INVEST_RESEARCH", {"cost": Util.dec(TechSystem.invest_cost_per_point(s, cid), 1)}), func() -> void:
 		Dialogs.amount(screen.overlay_layer, Loc.t("BUD_INVEST_RESEARCH_T"), Loc.t("BUD_INVEST_RESEARCH_D"), 25.0, maxf(50.0, float(c["gold"])), 25.0, minf(100.0, float(c["gold"])), func(v: float) -> void:
 			var r := TechSystem.invest(Game.state, cid, v)
 			if r.get("ok", false):
@@ -120,7 +120,7 @@ static func _resources(b: VBoxContainer, screen: CampaignScreen) -> void:
 		l.size_flags_horizontal = Control.SIZE_EXPAND_FILL
 		h.add_child(l)
 		var prod := float(bud.get("mats", {}).get(r, 0.0))
-		h.add_child(UI.label("%s   (+%.1f)   %s %.1f" % [UI.fmt(float(c["stock"][r])), prod, Loc.t("RES_PRICE"), float(s["market"][r]["price"])], "Small"))
+		h.add_child(UI.label("%s   (+%s)   %s %s" % [UI.fmt(float(c["stock"][r])), Util.dec(prod, 1), Loc.t("RES_PRICE"), Util.dec(float(s["market"][r]["price"]), 1)], "Small"))
 		mc.add_child(h)
 	mc.add_child(UI.label(Loc.t("RES_EXPORT_HINT"), "Tiny", -1, true))
 	var mk := Sheet.card(b)
@@ -132,7 +132,7 @@ static func _resources(b: VBoxContainer, screen: CampaignScreen) -> void:
 		var nm := UI.label(Loc.t("RES_" + r.to_upper()), "Small")
 		nm.size_flags_horizontal = Control.SIZE_EXPAND_FILL
 		h2.add_child(nm)
-		h2.add_child(UI.label("%.2f" % float(m["price"]), "Value"))
+		h2.add_child(UI.label(Util.dec(float(m["price"]), 2), "Value"))
 		var ar := UI.label("▲" if ratio > 1.05 else ("▼" if ratio < 0.95 else "■"), "Value")
 		ar.add_theme_color_override("font_color", UI.BAD if ratio > 1.05 else (UI.GOOD if ratio < 0.95 else Color("d8d0b8")))
 		h2.add_child(ar)
@@ -143,7 +143,7 @@ static func _trade(b: VBoxContainer, screen: CampaignScreen) -> void:
 	var cid: String = Game.active_player
 	var t := TradeSystem.ensure(s)
 	var top := Sheet.card(b)
-	Sheet.kv(top, Loc.t("TRADE_INCOME"), "%.1f" % float(t["income"].get(cid, 0.0)), "", UI.GOOD)
+	Sheet.kv(top, Loc.t("TRADE_INCOME"), Util.dec(float(t["income"].get(cid, 0.0)), 1), "", UI.GOOD)
 	var own := 0.0
 	var foreign := 0.0
 	var hubs := {}
@@ -156,8 +156,8 @@ static func _trade(b: VBoxContainer, screen: CampaignScreen) -> void:
 		else:
 			foreign += float(d["value"])
 		hubs[d["hub"]] = float(hubs.get(d["hub"], 0.0)) + float(d["value"])
-	Sheet.kv(top, Loc.t("TRADE_DOMESTIC"), "%.1f" % own)
-	Sheet.kv(top, Loc.t("TRADE_FOREIGN"), "%.1f" % foreign)
+	Sheet.kv(top, Loc.t("TRADE_DOMESTIC"), Util.dec(own, 1))
+	Sheet.kv(top, Loc.t("TRADE_FOREIGN"), Util.dec(foreign, 1))
 	top.add_child(UI.label(Loc.t("TRADE_HINT"), "Tiny", -1, true))
 	var hc := Sheet.card(b)
 	Sheet.header(hc, Loc.t("TRADE_HUBS"))
@@ -167,7 +167,7 @@ static func _trade(b: VBoxContainer, screen: CampaignScreen) -> void:
 	arr.sort_custom(func(x, y): return x[0] > y[0])
 	for i in range(mini(8, arr.size())):
 		var hpid: String = arr[i][1]
-		var bt := UI.button("%s  –  %.1f   (%s)" % [Defs.province_name(hpid) if hpid != "" else Loc.t("TRADE_NO_HUB"), float(arr[i][0]), GS.country_name(s, s["provinces"][hpid]["owner"]) if hpid != "" else ""], func() -> void:
+		var bt := UI.button("%s  –  %s   (%s)" % [Defs.province_name(hpid) if hpid != "" else Loc.t("TRADE_NO_HUB"), Util.dec(float(arr[i][0]), 1), GS.country_name(s, s["provinces"][hpid]["owner"]) if hpid != "" else ""], func() -> void:
 			if hpid != "":
 				screen.mapview.focus_province(hpid, 3.5), "Flat", "trade")
 		hc.add_child(bt)

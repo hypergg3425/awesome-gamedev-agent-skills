@@ -13,9 +13,9 @@ static func _branch(b: VBoxContainer, screen: CampaignScreen, branch: String) ->
 	var c: Dictionary = Game.pc()
 	var top := Sheet.card(b)
 	var rp := TechSystem.points(s, cid)
-	Sheet.kv(top, Loc.t("TECH_POINTS"), "%.1f / %s" % [rp, Loc.t("UI_TURN_SHORT")], Loc.t("TIP_RESEARCH"))
+	Sheet.kv(top, Loc.t("TECH_POINTS"), "%s / %s" % [Util.dec(rp, 1), Loc.t("UI_TURN_SHORT")], Loc.t("TIP_RESEARCH"))
 	var alloc := float(c["research"]["alloc"].get(branch, 1.0))
-	var al := UI.label("%s: ×%.1f" % [Loc.t("TECH_FOCUS"), alloc], "Small")
+	var al := UI.label("%s: ×%s" % [Loc.t("TECH_FOCUS"), Util.dec(alloc, 1)], "Small")
 	top.add_child(al)
 	var sl := HSlider.new()
 	sl.min_value = 0.0
@@ -23,7 +23,7 @@ static func _branch(b: VBoxContainer, screen: CampaignScreen, branch: String) ->
 	sl.step = 0.5
 	sl.value = alloc
 	sl.custom_minimum_size = Vector2(0, 34)
-	sl.value_changed.connect(func(v: float) -> void: al.text = "%s: ×%.1f" % [Loc.t("TECH_FOCUS"), v])
+	sl.value_changed.connect(func(v: float) -> void: al.text = "%s: ×%s" % [Loc.t("TECH_FOCUS"), Util.dec(v, 1)])
 	sl.drag_ended.connect(func(ch: bool) -> void:
 		if ch:
 			Game.cmd_set_research_alloc(branch, sl.value))
