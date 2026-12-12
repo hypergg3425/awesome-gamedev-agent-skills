@@ -5524,12 +5524,24 @@
 "tr": "Görüntü ve erişilebilirlik"
 },
 "SET_FOG": {
-"en": "Fog of war (hide distant armies)",
-"tr": "Savaş sisi (uzak orduları gizle)"
+"en": "Fog of war",
+"tr": "Savaş sisi"
 },
-"SET_FOG_INFO": {
-"en": "Fog of war: you see foreign armies and fleets only for yourself, allies, vassals and your overlord, in the land next to your provinces and armies (one step, two for forts of level 3 and skilled generals), across straits, and where spies or fleets watch. Elsewhere you see the last known position, or nothing.",
-"tr": "Savaş sisi: yabancı ordu ve donanmaları yalnızca kendiniz, müttefikleriniz, vasalleriniz ve hükümdarınız için; eyaletlerinizin ve ordularınızın yanındaki topraklarda (bir adım, 3. seviye kaleler ve usta komutanlarla iki adım), boğazların karşı yakasında ve casusların ya da donanmaların gözetlediği yerlerde görürsünüz. Başka yerde son bilinen konumu görürsünüz, yoksa hiçbir şey."
+"SET_FOG_HINT": {
+"en": "Standard: you see enemy units up to 2 provinces beyond your land and armies; allies show only their own land and armies. Strict: 1 province.",
+"tr": "Standart: topraklarınızın ve ordularınızın 2 eyalet ötesindeki birlikleri görürsünüz; müttefikler yalnızca kendi topraklarını ve ordularını gösterir. Sıkı: 1 eyalet."
+},
+"SET_FOG_OFF": {
+"en": "Off (see all armies)",
+"tr": "Kapalı (tüm ordular görünür)"
+},
+"SET_FOG_STANDARD": {
+"en": "Standard",
+"tr": "Standart"
+},
+"SET_FOG_STRICT": {
+"en": "Strict",
+"tr": "Sıkı"
 },
 "SET_FPS": {
 "en": "Frame rate",

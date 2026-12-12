@@ -212,20 +212,21 @@ func test_visible_things_lie_inside_the_allowed_radius() -> void:
 		var me: String = s["player"]
 		run_turns(s, 3)
 		var group := VisionSystem.sharers(s, me)
-		var extra := 0
-		for cid in group:
-			extra = maxi(extra, int(Mods.get_mod(s, cid, "vision_range")))
+		var extra := int(Mods.get_mod(s, me, "vision_range"))
 		var allowed := {}
 		var frontier: Array = []
+		# only the viewer's own land and armies look outward; allies / vassals / overlord add just their own provinces
 		for cid in group:
 			for pid in GS.owned(s, cid) + GS.controlled(s, cid):
 				allowed[pid] = 0
-				frontier.append(pid)
+				if cid == me:
+					frontier.append(pid)
 			for aid in GS.armies_of(s, cid):
 				var loc: String = s["armies"][aid]["loc"]
-				if loc != "" and not allowed.has(loc):
+				if loc != "":
 					allowed[loc] = 0
-					frontier.append(loc)
+					if cid == me:
+						frontier.append(loc)
 		var net: Dictionary = (s["countries"][me].get("esp", {}) as Dictionary).get("net", {})
 		for tid in net:
 			for pid in GS.owned(s, tid):

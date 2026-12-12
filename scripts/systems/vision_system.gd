@@ -4,19 +4,38 @@ extends RefCounted
 ## simulation and the AI never consult it. Maps and ownership stay known, only foreign units (and what derives from
 ## them: battle flashes, military / naval map modes, province army lists) are hidden when out of sight.
 ##
-## Sources of sight (all shared with allies, vassals and the overlord):
-##   * every province owned or controlled sees itself and its neighbours (1 hop); forts of level >= 3 reach 2 hops
-##   * every army stands on a province and sees its neighbours; a general with tactics >= 7 reaches 2 hops
-##   * the country modifier "vision_range" (techs / buildings may grant it) adds hops everywhere
+## Modes (the Settings row "fog_mode", docs/FOG_OF_WAR.md): OFF sees everything; STANDARD and STRICT differ in own reach.
+## Sources of sight:
+##   * the viewer's own provinces (owned or controlled) and armies see outward: STANDARD 2 hops, STRICT 1 hop.
+##     STANDARD only: a fort of level >= 3 / a general with tactics >= 7 adds one hop
+##   * allies, vassals and the overlord contribute only what they own / control and the provinces their armies stand in
+##     (range 0, no outward ring) in both modes
+##   * the country modifier "vision_range" (techs / buildings) adds hops to the viewer's own reach
 ##   * spy networks: level >= 2 shows the target's capital region, level >= 4 the whole target
 ##   * fleets watch their sea zone: foreign fleets in ports of that zone are visible
 ## The result is cached in state["_c"]["vision"], keyed by viewer and a signature of everything it depends on.
 
+const OFF := "off"
+const STANDARD := "standard"
+const STRICT := "strict"
+const MODES: Array = [OFF, STANDARD, STRICT]
+
 const BASE_RANGE := 1
+const STANDARD_RANGE := 2
 const FORT_RANGE_LEVEL := 3
 const GENERAL_RANGE_TAC := 7
 const SPY_REGION_LEVEL := 2
 const SPY_FULL_LEVEL := 4
+
+## Current fog mode (kept in sync with the Settings value "fog_mode" by Settings.apply_runtime; tests set it directly).
+static var mode: String = STANDARD
+
+static func setting_on() -> bool:
+	return mode != OFF
+
+## Migrates the pre-modes boolean setting: on -> standard, off -> off.
+static func mode_from_legacy(on: bool) -> String:
+	return STANDARD if on else OFF
 
 ## Fog applies to a human viewer only: observers, editors and AI-vs-AI runs (no live country) see everything.
 static func fog_active(s: Dictionary, viewer: String, setting_on: bool) -> bool:
@@ -42,7 +61,7 @@ static func sharers(s: Dictionary, viewer: String) -> Array:
 	return out
 
 static func _signature(s: Dictionary, group: Array) -> int:
-	var h := int(s["turn"]) * 7919 + group.size()
+	var h := int(s["turn"]) * 7919 + group.size() + (17 if mode == STRICT else 0)
 	var idx: Dictionary = GS.armies_by_owner(s)
 	for cid in group:
 		h = (h * 31 + hash(cid)) & 0x7fffffff
@@ -75,39 +94,50 @@ static func compute(s: Dictionary, viewer: String) -> Dictionary:
 		return cache[viewer]
 	var best := {}   # pid -> remaining hops
 	var buckets: Array = []
-	var extra := 0
-	for cid in group:
-		extra = maxi(extra, int(Mods.get_mod(s, cid, "vision_range")))
-	var max_r := 3 + extra
+	var extra := int(Mods.get_mod(s, viewer, "vision_range"))
+	var own_base := STANDARD_RANGE if mode == STANDARD else BASE_RANGE
+	var max_r := STANDARD_RANGE + 1 + extra
 	for _i in max_r + 1:
 		buckets.append([])
 	var seed_at := func(pid: String, r: int) -> void:
-		r = mini(r + extra, max_r)
+		r = mini(r, max_r)
 		if int(best.get(pid, -1)) < r:
 			best[pid] = r
 			(buckets[r] as Array).append(pid)
+	var armies_idx: Dictionary = GS.armies_by_owner(s)
 	for cid in group:
+		var mine: bool = cid == viewer
+		var bonus := extra if mine else 0
 		for pid in GS.owned(s, cid):
-			seed_at.call(pid, BASE_RANGE + (1 if Mods.fort_level(s, pid) >= FORT_RANGE_LEVEL else 0))
-		for pid in GS.controlled(s, cid):
-			seed_at.call(pid, BASE_RANGE)
-		for aid in (GS.armies_by_owner(s).get(cid, []) as Array):
+			var fort := 1 if mine and mode == STANDARD and Mods.fort_level(s, pid) >= FORT_RANGE_LEVEL else 0
+			seed_at.call(pid, (own_base + fort + bonus) if mine else 0)
+		if mine:
+			for pid in GS.controlled(s, cid):
+				seed_at.call(pid, own_base + bonus)
+		else:
+			for pid in GS.controlled(s, cid):
+				seed_at.call(pid, 0)
+		for aid in (armies_idx.get(cid, []) as Array):
 			var a: Dictionary = s["armies"][aid]
 			var loc: String = a["loc"]
 			if loc == "" or not s["provinces"].has(loc):
 				continue
+			if not mine:
+				seed_at.call(loc, 0)
+				continue
 			var tac := int((a.get("general", {}) as Dictionary).get("tac", 0)) if a.get("general") is Dictionary else 0
-			seed_at.call(loc, BASE_RANGE + (1 if tac >= GENERAL_RANGE_TAC and not bool(a.get("naval", false)) else 0))
+			var gen := 1 if mode == STANDARD and tac >= GENERAL_RANGE_TAC and not bool(a.get("naval", false)) else 0
+			seed_at.call(loc, own_base + gen + bonus)
 	var net: Dictionary = (s["countries"][viewer].get("esp", {}) as Dictionary).get("net", {})
 	for tid in net:
 		var lvl := EspionageSystem.level(s, viewer, tid)
 		if lvl >= SPY_FULL_LEVEL:
 			for pid in GS.owned(s, tid):
-				seed_at.call(pid, 0)
+				seed_at.call(pid, extra)
 		elif lvl >= SPY_REGION_LEVEL:
 			var cap := str(s["countries"].get(tid, {}).get("capital", ""))
 			if cap != "" and s["provinces"].has(cap):
-				seed_at.call(cap, BASE_RANGE)
+				seed_at.call(cap, BASE_RANGE + extra)
 	for r in range(max_r, 0, -1):
 		for pid in buckets[r]:
 			if int(best[pid]) != r:

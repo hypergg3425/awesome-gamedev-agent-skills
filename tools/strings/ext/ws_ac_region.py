@@ -19,5 +19,4 @@ ENTRIES = [
 ("FOG_SEEN", "seen: about {lo}-{hi}", "görülen: yaklaşık {lo}-{hi}"),
 ("FOG_LAST", "last seen turn {turn}: about {lo}-{hi}", "son görülen (tur {turn}): yaklaşık {lo}-{hi}"),
 ("FOG_UNKNOWN", "Unknown", "Bilinmiyor"),
-("SET_FOG_INFO", "Fog of war: you see foreign armies and fleets only for yourself, allies, vassals and your overlord, in the land next to your provinces and armies (one step, two for forts of level 3 and skilled generals), across straits, and where spies or fleets watch. Elsewhere you see the last known position, or nothing.", "Savaş sisi: yabancı ordu ve donanmaları yalnızca kendiniz, müttefikleriniz, vasalleriniz ve hükümdarınız için; eyaletlerinizin ve ordularınızın yanındaki topraklarda (bir adım, 3. seviye kaleler ve usta komutanlarla iki adım), boğazların karşı yakasında ve casusların ya da donanmaların gözetlediği yerlerde görürsünüz. Başka yerde son bilinen konumu görürsünüz, yoksa hiçbir şey."),
 ]
