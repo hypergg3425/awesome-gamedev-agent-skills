@@ -99,9 +99,9 @@ static func effect(s: Dictionary, entry: Dictionary, t: String, fx: Dictionary) 
 static func _other(s: Dictionary, entry: Dictionary, fx: Dictionary) -> String:
 	var tg := str(fx.get("target", "other"))
 	if s["countries"].has(tg):
-		return tg
+		return "" if RegionScope.is_outer_country(s, tg) else tg   # the frozen outer world is never a target
 	var o := str(entry.get("other", ""))
-	return o if o != "" and s["countries"].has(o) and bool(s["countries"][o].get("alive", false)) else ""
+	return o if o != "" and s["countries"].has(o) and bool(s["countries"][o].get("alive", false)) and not RegionScope.is_outer_country(s, o) else ""
 
 static func _province_of(s: Dictionary, entry: Dictionary, fx: Dictionary) -> String:
 	var pid := str(fx.get("province", ""))

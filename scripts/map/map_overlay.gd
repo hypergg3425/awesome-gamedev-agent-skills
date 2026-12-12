@@ -48,7 +48,7 @@ func _draw() -> void:
 		for pi in view.n_prov:
 			var r: Rect2 = view.prov_bbox[pi]
 			var wpx := r.size.x * z
-			if wpx < 70.0:
+			if wpx < 70.0 or view.is_outer(pi):
 				continue
 			var sp: Vector2 = view.world_to_screen(view.prov_center[pi])
 			if not vr.has_point(sp):

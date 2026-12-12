@@ -157,3 +157,15 @@ after 800-980 ms for modern_world. **The <600 ms target is still NOT met for mod
 at or just under 600 ms when it is quiet.** The remaining time is about 1452 provinces x ~15 per-province passes plus 176 countries x ~20 per-country passes in interpreted GDScript (about 1-3 us per dictionary-heavy step), with
 no single piece above 10% left. Getting under 600 ms on modern_world needs either approximate (stale) simulation, which conflicts with exact save/load continuation, or moving the per-province passes to native code (GDExtension).
 Golden state hashes (60 turns, extended, seed 1) are unchanged: medieval_europe 3553890886, modern_world 25854419, third_crusade 488285084, early_modern 95685448 (same as the pre-Z tree), so wars, annexations, gold, food and famines are identical by construction and no side-by-side balance table is needed.
+
+## Map scope: Regional vs Whole world (workstream AC)
+`tests/perf.tscn -- <scenario> 8 1 [regional]`, extended map (1452 provinces), headless desktop, 4 shared cores, mean ms per turn (8 turns, includes first-turn warm-up). Regional theatres: player = scenario default.
+
+| scenario | Whole world | Regional | polities (all / theatre) | save+load Regional |
+|---|---|---|---|---|
+| modern_world (USA) | 712 ms | 196 ms | 177 / 23 | 113 / 152 ms (was 303 / 468) |
+| medieval_europe | 517 ms | 203 ms | 136 / 48 | 99 / 150 |
+| world_conquest | 452 ms | 167 ms | 53 / 7 | 60 / 118 |
+| third_crusade | 613 ms | 242 ms | 185 / 50 | 112 / 156 |
+
+modern_world Regional is under the 300 ms target (worst single turn 390 ms, first turn). Remaining cost is the in-theatre AI/economy plus fixed per-turn passes over all 1452 provinces (cache rebuild, trade array setup). Phone figures are not measured (no device); expect roughly the same ratio. Render cost was not measured on a GPU: the shared province mesh is unchanged, the saving is camera limits (the view fits the ~30 % theatre, so far fewer labels/cities/borders are in view), no outer labels/cities/tokens and hidden outer-internal borders.

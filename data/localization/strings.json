@@ -3103,9 +3103,21 @@
 "en": "about {lo}-{hi}",
 "tr": "yaklaşık {lo}-{hi}"
 },
+"FOG_LAST": {
+"en": "last seen turn {turn}: about {lo}-{hi}",
+"tr": "son görülen (tur {turn}): yaklaşık {lo}-{hi}"
+},
 "FOG_NO_REPORTS": {
 "en": "Out of sight: no reliable reports of troops here.",
 "tr": "Görüş dışı: buradaki birlikler hakkında güvenilir haber yok."
+},
+"FOG_SEEN": {
+"en": "seen: about {lo}-{hi}",
+"tr": "görülen: yaklaşık {lo}-{hi}"
+},
+"FOG_UNKNOWN": {
+"en": "Unknown",
+"tr": "Bilinmiyor"
 },
 "FOOD_LASTS_LT1": {
 "en": "under 1 mo",
@@ -4299,6 +4311,10 @@
 "en": "No route exists (islands need a fleet and a port).",
 "tr": "Güzergâh yok (adalar için donanma ve liman gerekir)."
 },
+"MOVE_ERR_OUT_OF_THEATRE": {
+"en": "That land lies in the outer world, beyond this theatre.",
+"tr": "Bu topraklar harekât alanının dışında, dış dünyada."
+},
 "MOVE_ERR_TRANSIT": {
 "en": "The army is at sea.",
 "tr": "Ordu denizde."
@@ -5311,6 +5327,42 @@
 "en": "The main file was damaged; the previous backup was loaded instead. The damaged file was kept as .corrupt.",
 "tr": "Ana dosya hasarlıydı; bunun yerine önceki yedek yüklendi. Hasarlı dosya .corrupt olarak saklandı."
 },
+"SCOPE_ACTIVE": {
+"en": "Map scope: regional ({polities} polities in play). Outer world is frozen.",
+"tr": "Harita kapsamı: bölgesel ({polities} devlet oyunda). Dış dünya donmuş durumda."
+},
+"SCOPE_FAST": {
+"en": "Faster: your region and its neighbours are played, the rest is a frozen backdrop.",
+"tr": "Daha hızlı: bölgeniz ve komşuları oynanır, geri kalanı donmuş bir fon olarak kalır."
+},
+"SCOPE_INFO": {
+"en": "{polities} polities and {provinces} of {all} provinces are in play.",
+"tr": "{polities} devlet ve {all} eyaletten {provinces} tanesi oyunda."
+},
+"SCOPE_OUTER": {
+"en": "Outer world",
+"tr": "Dış dünya"
+},
+"SCOPE_OUTER_TAP": {
+"en": "Outer world: this land lies beyond the theatre of this campaign and is frozen.",
+"tr": "Dış dünya: bu topraklar seferin harekât alanının dışında ve donmuş durumda."
+},
+"SCOPE_REGIONAL": {
+"en": "Regional",
+"tr": "Bölgesel"
+},
+"SCOPE_SLOW": {
+"en": "Slower on phones: every polity on the map is simulated.",
+"tr": "Telefonlarda daha yavaş: haritadaki her devlet simüle edilir."
+},
+"SCOPE_TITLE": {
+"en": "Map scope",
+"tr": "Harita kapsamı"
+},
+"SCOPE_WORLD": {
+"en": "Whole world",
+"tr": "Tüm dünya"
+},
 "SCORE_DEVELOPMENT": {
 "en": "Development",
 "tr": "Gelişmişlik"
@@ -5471,6 +5523,10 @@
 "en": "Fog of war (hide distant armies)",
 "tr": "Savaş sisi (uzak orduları gizle)"
 },
+"SET_FOG_INFO": {
+"en": "Fog of war: you see foreign armies and fleets only for yourself, allies, vassals and your overlord, in the land next to your provinces and armies (one step, two for forts of level 3 and skilled generals), across straits, and where spies or fleets watch. Elsewhere you see the last known position, or nothing.",
+"tr": "Savaş sisi: yabancı ordu ve donanmaları yalnızca kendiniz, müttefikleriniz, vasalleriniz ve hükümdarınız için; eyaletlerinizin ve ordularınızın yanındaki topraklarda (bir adım, 3. seviye kaleler ve usta komutanlarla iki adım), boğazların karşı yakasında ve casusların ya da donanmaların gözetlediği yerlerde görürsünüz. Başka yerde son bilinen konumu görürsünüz, yoksa hiçbir şey."
+},
 "SET_FPS": {
 "en": "Frame rate",
 "tr": "Kare hızı"
@@ -5582,6 +5638,26 @@
 "SET_QUALITY_2": {
 "en": "High (60 fps)",
 "tr": "Yüksek (60 fps)"
+},
+"SET_SCOPE": {
+"en": "Map scope (new games)",
+"tr": "Harita kapsamı (yeni oyunlar)"
+},
+"SET_SCOPE_AUTO": {
+"en": "Auto",
+"tr": "Otomatik"
+},
+"SET_SCOPE_HINT": {
+"en": "Large scenarios can play on your region only (faster, recommended on phones). Auto picks Regional for big scenarios on phones.",
+"tr": "Büyük senaryolar yalnızca bölgenizde oynanabilir (daha hızlı, telefonlarda önerilir). Otomatik, telefonlarda büyük senaryolar için Bölgesel'i seçer."
+},
+"SET_SCOPE_REGIONAL": {
+"en": "Regional",
+"tr": "Bölgesel"
+},
+"SET_SCOPE_WORLD": {
+"en": "Whole world",
+"tr": "Tüm dünya"
 },
 "SET_SFX": {
 "en": "Effects volume",
@@ -6610,6 +6686,10 @@
 "WAR_ERR_NO_REACH": {
 "en": "That nation cannot be reached by land, strait or from your ports.",
 "tr": "O devlete kara, boğaz veya limanlarınızdan ulaşılamıyor."
+},
+"WAR_ERR_OUT_OF_THEATRE": {
+"en": "That state lies in the outer world, beyond this theatre.",
+"tr": "Bu devlet harekât alanının dışında, dış dünyada."
 },
 "WAR_ERR_TRUCE": {
 "en": "A truce is in force for {turns} more turns.",

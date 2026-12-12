@@ -40,6 +40,9 @@ var prov_bbox: Array = []          # Rect2 per province
 var prov_center: Array = []        # Vector2 per province (label point)
 var prov_polys: Array = []
 var interaction_enabled := true
+## Regional map scope: the camera is limited to this rectangle (zero = the whole map) and outer-world provinces are flagged here.
+var cam_bounds := Rect2()
+var outer_mask := PackedByteArray()
 
 # colour layers
 var base_colors: PackedColorArray
@@ -357,26 +360,39 @@ func set_border_classes(classes: PackedByteArray) -> void:
 	border_lines.set_classes(classes)
 
 ## --- camera ----------------------------------------------------------------------------------
+## Limits pan / zoom-out to the theatre of a regional map scope (plus a margin of backdrop); an empty rect restores the whole map.
+func set_scope(theatre: Rect2, outer: PackedByteArray) -> void:
+	cam_bounds = theatre.grow(maxf(theatre.size.x, theatre.size.y) * 0.04) if theatre.size.x > 0.0 else Rect2()
+	outer_mask = outer
+
+func is_outer(i: int) -> bool:
+	return i >= 0 and i < outer_mask.size() and outer_mask[i] != 0
+
+func _cam() -> Rect2:
+	return cam_bounds if cam_bounds.size.x > 0.0 else bounds
+
 func fit_world() -> void:
 	var s := size
 	if s.x < 10:
 		s = Layout.DESKTOP_REF
-	min_zoom = maxf(s.x / (bounds.size.x * 1.05), s.y / (bounds.size.y * 1.05)) * 0.9
+	var cb := _cam()
+	min_zoom = maxf(s.x / (cb.size.x * 1.05), s.y / (cb.size.y * 1.05)) * 0.9
 	zoom = min_zoom * 1.0
-	center = bounds.get_center()
+	center = cb.get_center()
 	_apply_camera()
 
 func _apply_camera() -> void:
 	zoom = clampf(zoom, min_zoom, max_zoom)
 	var half := size / (2.0 * zoom)
-	var lo := bounds.position + half * 0.6
-	var hi := bounds.end - half * 0.6
+	var cb := _cam()
+	var lo := cb.position + half * 0.6
+	var hi := cb.end - half * 0.6
 	if lo.x > hi.x:
-		center.x = bounds.get_center().x
+		center.x = cb.get_center().x
 	else:
 		center.x = clampf(center.x, lo.x, hi.x)
 	if lo.y > hi.y:
-		center.y = bounds.get_center().y
+		center.y = cb.get_center().y
 	else:
 		center.y = clampf(center.y, lo.y, hi.y)
 	if world:

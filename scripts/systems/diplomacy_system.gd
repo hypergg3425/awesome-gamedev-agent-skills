@@ -46,14 +46,14 @@ static func _idx(s: Dictionary) -> Dictionary:
 	var touch := {}
 	var nbrs := {}
 	var claims := {}
-	for pid in Defs.province_ids:
+	for pid in RegionScope.active_pids(s):
 		var p: Dictionary = s["provinces"][pid]
 		var o: String = p["owner"]
-		if o == "":
+		if o == "" or p.get("outer", false):
 			continue
 		for nb in Defs.neighbors(pid):
 			var o2: String = s["provinces"][nb]["owner"]
-			if o2 != o and o2 != "":
+			if o2 != o and o2 != "" and not s["provinces"][nb].get("outer", false):
 				touch[o + ">" + o2] = true
 				if not nbrs.has(o):
 					nbrs[o] = {}
@@ -61,7 +61,7 @@ static func _idx(s: Dictionary) -> Dictionary:
 		for sl in Defs.sea_links(pid):
 			if sl[1] == "strait":
 				var o3: String = s["provinces"][sl[0]]["owner"]
-				if o3 != o and o3 != "":
+				if o3 != o and o3 != "" and not s["provinces"][sl[0]].get("outer", false):
 					touch[o + ">" + o3] = true
 					if not nbrs.has(o):
 						nbrs[o] = {}
@@ -134,6 +134,10 @@ static func evaluate(s: Dictionary, action: String, from: String, to: String, pa
 	if from == to or not s["countries"].get(to, {}).get("alive", false) or not s["countries"].get(from, {}).get("alive", false):
 		res["ok"] = false
 		res["reason"] = "ERR_INVALID"
+		return res
+	if RegionScope.is_outer_country(s, from) or RegionScope.is_outer_country(s, to):   # frozen outer world of a regional map scope
+		res["ok"] = false
+		res["reason"] = "WAR_ERR_OUT_OF_THEATRE"
 		return res
 	var r := GS.rel(s, from, to)
 	var reasons: Array = res["reasons"]
@@ -611,6 +615,8 @@ static func can_declare(s: Dictionary, a: String, b: String, cb: String) -> Dict
 		return {"ok": false, "reason": "ERR_INVALID"}
 	if b == "REB":
 		return {"ok": false, "reason": "ERR_INVALID"}
+	if RegionScope.is_outer_country(s, a) or RegionScope.is_outer_country(s, b):
+		return {"ok": false, "reason": "WAR_ERR_OUT_OF_THEATRE"}
 	if GS.at_war(s, a, b):
 		return {"ok": false, "reason": "WAR_ERR_ALREADY"}
 	var r := GS.rel(s, a, b)

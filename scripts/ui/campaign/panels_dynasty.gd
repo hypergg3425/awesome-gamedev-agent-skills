@@ -90,7 +90,7 @@ static func _marriage(b: VBoxContainer, sheet: Sheet) -> void:
 		var list: Array = []
 		for oid in GS.alive_countries(s):
 			if oid != me and DynastySystem.is_hereditary(s["countries"][oid]) and not bool(s["countries"][oid].get("native", false)):
-				list.append([-DiplomacySystem.power_score(s, oid), oid])
+				list.append([-FogIntel.safe_power(s, me, oid, FogUI.on(s)), oid])
 		list.sort()
 		for it in list.slice(0, 14):
 			var oid: String = it[1]

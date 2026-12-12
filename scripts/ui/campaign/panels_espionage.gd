@@ -14,7 +14,7 @@ static func _candidates(s: Dictionary, me: String) -> Array:
 	var out: Array = []
 	for oid in GS.alive_countries(s):
 		if oid != me and EspionageSystem.can_target(s, me, oid)["ok"]:
-			out.append([-DiplomacySystem.power_score(s, oid), oid])
+			out.append([-FogIntel.safe_power(s, me, oid, FogUI.on(s)), oid])
 	out.sort()
 	return out
 

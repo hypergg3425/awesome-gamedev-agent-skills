@@ -13,6 +13,9 @@ var hotseat: Array = []
 var def: Dictionary
 var start_btn: Button
 var hot_label: Label
+var scope_mode := RegionScope.MODE_WORLD   ## chosen map scope (see RegionScope)
+var scope_box: HBoxContainer
+var scope_info: Label
 const RECOMMENDED_COUNT := 4
 
 func _ready() -> void:
@@ -24,6 +27,7 @@ func _ready() -> void:
 		return
 	var def_player := str(def.get("default_player", def["countries"].keys()[0]))
 	state = ScenarioLoader.build(def, def_player, "normal", 1)
+	scope_mode = RegionScope.resolve(str(Settings.get_value("map_scope")), (def["countries"] as Dictionary).size(), PerfProfile.tier())
 	Game.state = state
 	Game.active_player = def_player
 	mapview = MapView.new()
@@ -124,6 +128,23 @@ func _build_ui() -> void:
 		dh.add_child(db)
 	rbody.add_child(dh)
 	rbody.add_child(diff_desc)
+	if RegionScope.offered((def["countries"] as Dictionary).size()):
+		rbody.add_child(UI.label(Loc.t("SCOPE_TITLE"), "Sub"))
+		scope_box = HBoxContainer.new()
+		scope_box.add_theme_constant_override("separation", 4)
+		for sm in [RegionScope.MODE_REGIONAL, RegionScope.MODE_WORLD]:
+			var smode: String = sm
+			var sb := UI.button(Loc.t("SCOPE_" + smode.to_upper()), func() -> void:
+				scope_mode = smode
+				_apply_scope_preview(), "Tab")
+			sb.custom_minimum_size = Vector2(0, Layout.ctl_px())
+			sb.clip_text = true
+			sb.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+			sb.set_meta("m", smode)
+			scope_box.add_child(sb)
+		rbody.add_child(scope_box)
+		scope_info = UI.label("", "Tiny", -1, true)
+		rbody.add_child(scope_info)
 	hot_label = UI.label("", "Tiny", -1, true)
 	rbody.add_child(hot_label)
 	var hot := UI.button(Loc.t("CS_ADD_HOTSEAT"), func() -> void: _add_hotseat(), "", "country")
@@ -220,8 +241,23 @@ func choose(cid: String) -> void:
 				names.append(GS.country_name(state, o))
 	nb.add_child(UI.label(", ".join(names.slice(0, 10)), "Tiny", -1, true))
 	cmap.select(c["capital"])
-	cmap.refresh()
+	_apply_scope_preview()
 	mapview.focus_province(c["capital"], 2.0)
+
+## Dims the outer world on the preview map for the chosen country and mode, and updates the selector texts.
+func _apply_scope_preview() -> void:
+	if scope_mode == RegionScope.MODE_REGIONAL and chosen != "":
+		RegionScope.mark(state, RegionScope.select(state, [chosen]), [chosen])
+	else:
+		RegionScope.clear_flags(state)
+		state["scope"] = {"mode": RegionScope.MODE_WORLD}
+	if scope_box != null:
+		for b in scope_box.get_children():
+			(b as Button).theme_type_variation = "Primary" if b.get_meta("m") == scope_mode else "Tab"
+		var regional := scope_mode == RegionScope.MODE_REGIONAL
+		var c := RegionScope.counts(state)
+		scope_info.text = Loc.t("SCOPE_FAST" if regional else "SCOPE_SLOW") + ("\n" + Loc.tf("SCOPE_INFO", {"polities": c[0], "provinces": c[2], "all": c[3]}) if regional else "")
+	cmap.refresh()
 
 func _add_hotseat() -> void:
 	if hotseat.size() >= 3:
@@ -242,7 +278,7 @@ func _start() -> void:
 			players.append(chosen)
 		if players.size() < 2:
 			players = []
-	var r: Dictionary = Game.new_game(Nav.scenario_id, chosen, difficulty, 0, players)
+	var r: Dictionary = Game.new_game(Nav.scenario_id, chosen, difficulty, 0, players, scope_mode)
 	if not r["ok"]:
 		Dialogs.info(self, Loc.t("ERR_GENERIC"), NoteFmt.error_text(str(r["reason"])))
 		return

@@ -121,7 +121,7 @@ static func country_stats(s: Dictionary, cid: String) -> Dictionary:
 static func demand_extra(s: Dictionary) -> Dictionary:
 	var d := {"lux": 0.0, "wood": 0.0, "coal": 0.0, "iron": 0.0, "stone": 0.0}
 	var winter := GS.season_idx(int(GS.date_of(s)["month"])) == 3
-	for pid in Defs.province_ids:
+	for pid in RegionScope.active_pids(s):
 		var p: Dictionary = s["provinces"][pid]
 		if p["owner"] == "":
 			continue

@@ -81,8 +81,9 @@ func track_armies(s: Dictionary) -> void:
 ## Remember where sieges are running; sparks are emitted from those provinces while animations are on.
 func track_sieges(s: Dictionary) -> void:
 	_sieges.clear()
+	var fog := FogUI.on(s)
 	for pid in Defs.province_ids:
-		if s["provinces"][pid].get("siege") != null:
+		if s["provinces"][pid].get("siege") != null and not (fog and not VisionSystem.is_visible(s, Game.active_player, pid)):
 			_sieges.append(_prov_pos(pid))
 	if not _sieges.is_empty() and Anim.enabled():
 		set_process(true)
