@@ -410,6 +410,8 @@ static func _process_raids(s: Dictionary, _ctl: Dictionary) -> void:
 			var esc := 0.0
 			var raiders_of := {}
 			for aid in by_zone.get(z, []):
+				if not s["armies"].has(aid):
+					continue   # disbanded by an escort hunt earlier in this pass
 				var a: Dictionary = s["armies"][aid]
 				if a["owner"] == cid or GS.allied(s, a["owner"], cid):
 					esc += fleet_attr(s, a, "escort") * float(MISSION_ESCORT.get(a.get("mission", "patrol"), 0.6))

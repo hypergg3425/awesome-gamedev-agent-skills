@@ -26,6 +26,8 @@ const DEFAULTS := {
 	"difficulty": "normal",
 	"tutorial_done": false,
 	"debug_overlay": false,
+	"hints_on": true,
+	"hints_seen": [],
 }
 
 var values: Dictionary = {}

@@ -6,6 +6,7 @@ var out := "/tmp/claude-0/ui"
 var only: Array = []
 var scen := "early_modern"
 var player := "FRA"
+var scope := "world"
 
 func _want(name: String) -> bool:
 	return only.is_empty() or name in only
@@ -46,6 +47,8 @@ func _ready() -> void:
 		elif a.begins_with("scenario="):
 			scen = a.get_slice("=", 1).get_slice(":", 0)
 			player = a.get_slice("=", 1).get_slice(":", 1)
+		elif a.begins_with("scope="):
+			scope = a.get_slice("=", 1)
 		elif a.begins_with("only="):
 			only = a.get_slice("=", 1).split(",", false)
 	Layout.install(get_window())
@@ -66,7 +69,12 @@ func _ready() -> void:
 	_show(cs)
 	await get_tree().create_timer(0.3).timeout
 	await _snap("country")
-	var r: Dictionary = Game.new_game(scen, player, "normal", 5)
+	if _want("country_opts"):
+		for sc in cs.find_children("*", "ScrollContainer", true, false):
+			(sc as ScrollContainer).scroll_vertical = 100000
+		await get_tree().create_timer(0.2).timeout
+		await _snap("country_opts")
+	var r: Dictionary = Game.new_game(scen, player, "normal", 5, [], scope)
 	print("new_game ", r)
 	var camp: Control = load("res://scenes/campaign/campaign.tscn").instantiate()
 	_show(camp)

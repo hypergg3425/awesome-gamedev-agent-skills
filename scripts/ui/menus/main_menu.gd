@@ -112,7 +112,7 @@ func _secondary_items() -> Array:
 		["MENU_CUSTOM", "editor", func() -> void:
 			Nav.mode = "custom"
 			Nav.go(get_tree(), "scenarios")],
-		["MENU_EDITOR", "construction", func() -> void:
+		["MENU_EDITOR_SHORT", "construction", func() -> void:
 			EditorState.new_scenario = true
 			Nav.go(get_tree(), "editor")],
 		["MENU_ACHIEVEMENTS", "achievements", func() -> void: Nav.go(get_tree(), "achievements")],

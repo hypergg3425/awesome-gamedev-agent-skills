@@ -5,8 +5,10 @@ extends PanelContainer
 var screen: CampaignScreen
 var pid := ""
 var tab := "info"
+var root: VBoxContainer
 var head: HBoxContainer
 var tabs_row: HBoxContainer
+var head_gap: Control   ## fills the header while the name sits on its own row (narrow panels)
 var body: VBoxContainer
 var title: Label
 var flag: FlagView
@@ -16,7 +18,7 @@ var suppressed := false
 func _init(p_screen: CampaignScreen) -> void:
 	screen = p_screen
 	theme_type_variation = "Sheet"
-	var root := VBoxContainer.new()
+	root = VBoxContainer.new()
 	root.add_theme_constant_override("separation", 3)
 	add_child(root)
 	head = HBoxContainer.new()
@@ -26,8 +28,11 @@ func _init(p_screen: CampaignScreen) -> void:
 	head.add_child(flag)
 	title = UI.label("", "Sub")
 	title.size_flags_horizontal = Control.SIZE_EXPAND_FILL
-	title.clip_text = true
 	head.add_child(title)
+	head_gap = Control.new()
+	head_gap.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+	head_gap.visible = false
+	head.add_child(head_gap)
 	head.add_child(UI.icon_button("zoom_in", func() -> void: screen.mapview.focus_province(pid, 4.5), Loc.t("UI_FOCUS"), Layout.tab_px()))
 	head.add_child(UI.icon_button("close", func() -> void:
 		dismiss()
@@ -116,9 +121,34 @@ func _shrinkable(n: Node) -> void:
 
 ## The province name is one line when it fits (smaller font if needed), two lines otherwise - never an ellipsis.
 func _fit_title() -> void:
+	if not is_inside_tree():
+		return
+	# a phone-width panel has no room for the name beside flag + two buttons: give it a row of its own
+	var narrow := size.x < 420.0
+	if narrow != (title.get_parent() == root):
+		title.reparent(root if narrow else head, false)
+		if narrow:
+			root.move_child(title, head.get_index() + 1)
+		else:
+			head.move_child(title, 1)
+		head_gap.visible = narrow
+		title.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+		await get_tree().process_frame
 	if not is_inside_tree() or title.size.x < 20.0:
 		return
-	UI.fit_font(title, title.size.x, UI.fs(21), 15)
+	# the small-caps title face is wider than the plain text: measure the upper-case form, wrap rather than trim
+	var f := title.get_theme_font("font")
+	var width := title.size.x
+	var px := UI.fs(21)
+	while px > 15 and f.get_string_size(title.text.to_upper(), HORIZONTAL_ALIGNMENT_LEFT, -1, px).x > width:
+		px -= 1
+	title.add_theme_font_size_override("font_size", px)
+	title.clip_text = false
+	title.text_overrun_behavior = TextServer.OVERRUN_NO_TRIMMING
+	var wraps := f.get_string_size(title.text.to_upper(), HORIZONTAL_ALIGNMENT_LEFT, -1, px).x > width
+	title.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART if wraps else TextServer.AUTOWRAP_OFF
+	# a wrapped label inside a squeezed header otherwise keeps a one-pixel height and the name vanishes
+	title.custom_minimum_size.y = f.get_multiline_string_size(title.text.to_upper(), HORIZONTAL_ALIGNMENT_LEFT, width, px).y if wraps else 0.0
 
 func _info(s: Dictionary, p: Dictionary) -> void:
 	var pd: Dictionary = Defs.provinces[pid]
