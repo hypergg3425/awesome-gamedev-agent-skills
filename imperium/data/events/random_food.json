@@ -9,7 +9,7 @@
   },
   "text": {
    "en": "The granaries of {country} are nearly bare. Bakers close their ovens at noon and angry crowds form at the gates of the great houses.",
-   "tr": "{country}'nin ambarları neredeyse boş. Fırıncılar öğlen ocaklarını söndürüyor, büyük konakların kapısında öfkeli kalabalıklar toplanıyor."
+   "tr": "{country:gen} ambarları neredeyse boş. Fırıncılar öğlen ocaklarını söndürüyor, büyük konakların kapısında öfkeli kalabalıklar toplanıyor."
   },
   "image": "famine",
   "trigger": {
@@ -60,7 +60,7 @@
     "id": "requisition",
     "name": {
      "en": "Requisition grain and halt exports",
-     "tr": "Tahılı iaşe olarak topla, ihracatı durdur"
+     "tr": "Tahılı ikmal olarak topla, ihracatı durdur"
     },
     "tip": {
      "en": "+25 food stock, Merchants -6, Peasants -4.",
@@ -389,7 +389,7 @@
   },
   "text": {
    "en": "Wells run dry and the soil cracks in the fields of {country}. Farmers eye the empty sky and old women mutter of ill omens.",
-   "tr": "{country}'de kuyular kuruyor, tarlalarda toprak çatlıyor. Çiftçiler boş göğe bakıyor, yaşlı kadınlar uğursuzluktan söz ediyor."
+   "tr": "{country:loc} kuyular kuruyor, tarlalarda toprak çatlıyor. Çiftçiler boş göğe bakıyor, yaşlı kadınlar uğursuzluktan söz ediyor."
   },
   "image": "famine",
   "trigger": {
@@ -500,7 +500,7 @@
   },
   "text": {
    "en": "Wealthy dealers in {country} are buying up the harvest to sell dear in the lean months. Bread prices begin to rise.",
-   "tr": "{country}'de zengin tüccarlar, kıtlık aylarında pahalıya satmak için hasadı topluyor. Ekmek fiyatları yükselmeye başlıyor."
+   "tr": "{country:loc} zengin tüccarlar, kıtlık aylarında pahalıya satmak için hasadı topluyor. Ekmek fiyatları yükselmeye başlıyor."
   },
   "image": "trade",
   "trigger": {
@@ -611,7 +611,7 @@
   },
   "text": {
    "en": "A sickness sweeps through the cattle and sheep of {country}. Carcasses lie in pastures and the price of meat and wool soars.",
-   "tr": "{country}'nin sığır ve koyunları arasında bir hastalık yayılıyor. Meralarda leşler yatıyor, et ve yün fiyatları fırlıyor."
+   "tr": "{country:gen} sığır ve koyunları arasında bir hastalık yayılıyor. Meralarda leşler yatıyor, et ve yün fiyatları fırlıyor."
   },
   "image": "famine",
   "trigger": {
@@ -728,7 +728,7 @@
   },
   "text": {
    "en": "Snow lies deep in {country} and rivers freeze solid. Livestock die in their pens and woodcutters cannot reach the forests.",
-   "tr": "{country}'de kar derin, nehirler katı buz tuttu. Hayvanlar ağıllarında ölüyor, oduncular ormanlara ulaşamıyor."
+   "tr": "{country:loc} kar derin, nehirler katı buz tuttu. Hayvanlar ağıllarında ölüyor, oduncular ormanlara ulaşamıyor."
   },
   "image": "storm",
   "trigger": {
@@ -843,7 +843,7 @@
   },
   "text": {
    "en": "Damp has got into the state granaries of {country}. Inspectors find mould in nearly a third of the stored grain.",
-   "tr": "{country}'nin devlet ambarlarına nem girdi. Müfettişler depolanan tahılın neredeyse üçte birinde küf buluyor."
+   "tr": "{country:gen} devlet ambarlarına nem girdi. Müfettişler depolanan tahılın neredeyse üçte birinde küf buluyor."
   },
   "image": "famine",
   "trigger": {
@@ -958,7 +958,7 @@
   },
   "text": {
    "en": "Travellers have brought seeds of an unfamiliar crop to {country}. A few landowners are eager to try it, though villagers distrust anything new.",
-   "tr": "Yolcular {country}'ye alışılmadık bir ürünün tohumlarını getirdi. Birkaç toprak sahibi denemeye hevesli, köylüler ise yeniye güvenmiyor."
+   "tr": "Yolcular {country:dat} alışılmadık bir ürünün tohumlarını getirdi. Birkaç toprak sahibi denemeye hevesli, köylüler ise yeniye güvenmiyor."
   },
   "image": "trade",
   "trigger": {

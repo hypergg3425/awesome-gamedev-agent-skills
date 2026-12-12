@@ -14,7 +14,7 @@ static func mod_line(key: String, v: float) -> String:
 	var name := Loc.t(mk) if Loc.has_key(mk) else key
 	if key in FLAT_KEYS or absf(v) > 3.0:
 		return "%s %s" % [UI.signed(v, 1 if absf(v) < 10.0 else 0), name]
-	return "%s%% %s" % [UI.signed(v * 100.0, 0), name]
+	return "%s %s" % [Util.pct_n(v * 100.0, 0, true), name]
 
 static func effects_list(effects: Dictionary) -> Array:
 	var out: Array = []
@@ -66,10 +66,10 @@ static func opinion_color(v: float) -> Color:
 	return Color("d8d0b8")
 
 static func pct(v: float) -> String:
-	return "%d%%" % int(round(v * 100.0))
+	return Util.pct_n(round(v * 100.0))
 
 static func war_name(s: Dictionary, w: Dictionary) -> String:
-	return "%s – %s" % [GS.country_name(s, w["leader_a"]), GS.country_name(s, w["leader_d"])]
+	return TermNames.war_name(s, str(w["leader_a"]), str(w["leader_d"]))
 
 static func general_text(g: Variant) -> String:
 	if g == null:

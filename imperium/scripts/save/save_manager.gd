@@ -198,6 +198,7 @@ func _load_file(path: String) -> Dictionary:
 	var state: Dictionary = st
 	state["version"] = ver
 	state = migrate(state)
+	RegionScope.migrate(state)
 	Defs.use_map_set(str(state.get("map_set", "classic")))
 	var errs := validate_state(state)
 	if not errs.is_empty():
@@ -273,6 +274,7 @@ static func validate_state(s: Dictionary) -> Array:
 	if not s["countries"].has(s["player"]):
 		errs.append("player missing")
 	errs.append_array(SimExt.validate(s))
+	errs.append_array(RegionScope.validate(s))
 	for cid in s["countries"]:
 		var cc: Dictionary = s["countries"][cid]
 		if cc.get("alive", false) and cid != "REB":

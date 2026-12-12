@@ -5,6 +5,8 @@ func _ready() -> void:
 	var a := OS.get_cmdline_user_args()
 	var def: Dictionary = Defs.all_scenarios()[a[0]]
 	var s := ScenarioLoader.build(def, def["default_player"], "normal", 1)
+	if a.size() > 2 and a[2] == "regional":
+		RegionScope.apply(s, RegionScope.MODE_REGIONAL)
 	s["players"] = []
 	for i in int(a[1]):
 		TurnManager.end_turn(s)

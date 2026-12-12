@@ -29,6 +29,7 @@ void vertex() {
 void fragment() {
 	int id = int(entry + 0.5);
 	float cls = floor(texelFetch(cls_tex, ivec2(id % 128, id / 128), 0).r * 255.0 + 0.5);
+	if (cls > 2.5) { discard; }
 	float core_half = prov_half;
 	float outer_half = prov_half * prov_visible;
 	vec4 core = prov_col;

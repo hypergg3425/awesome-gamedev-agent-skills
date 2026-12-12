@@ -58,7 +58,7 @@ func has_state() -> bool:
 	return not state.is_empty()
 
 ## --- lifecycle ------------------------------------------------------------------------------------
-func new_game(scenario_id: String, player: String, difficulty: String = "normal", seed_value: int = 0, hotseat: Array = []) -> Dictionary:
+func new_game(scenario_id: String, player: String, difficulty: String = "normal", seed_value: int = 0, hotseat: Array = [], scope: String = "world") -> Dictionary:
 	var defs: Dictionary = Defs.all_scenarios()
 	if not defs.has(scenario_id):
 		return {"ok": false, "reason": "SC_ERR_UNKNOWN"}
@@ -75,6 +75,7 @@ func new_game(scenario_id: String, player: String, difficulty: String = "normal"
 			state["countries"][p]["is_player"] = true
 		state["player"] = hotseat[0]
 		ObjectivesSystem.adopt_for_players(state)
+	RegionScope.apply(state, scope if scope == RegionScope.MODE_REGIONAL else RegionScope.MODE_WORLD)
 	for p in state["players"]:
 		state["countries"][p]["stats"]["start_provinces"] = GS.owned(state, p).size()
 	# first budget snapshot so the UI has numbers on turn zero
@@ -83,6 +84,7 @@ func new_game(scenario_id: String, player: String, difficulty: String = "normal"
 		state["countries"][cid]["budget"] = EconomySystem.budget(state, cid)
 	hotseat_index = 0
 	active_player = state["player"]
+	FogIntel.record_all(state)
 	selected_province = ""
 	selected_army = ""
 	in_campaign = true
@@ -170,6 +172,7 @@ func _finish_turn(summary: Dictionary) -> Dictionary:
 	state.erase("hotseat_index")
 	active_player = state["player"] if state["players"].size() <= 1 else state["players"][0]
 	last_summary = summary
+	FogIntel.record_all(state)
 	for aid in Achievements.check(state):
 		achievement_unlocked.emit(aid)
 	if bool(Settings.get_value("autosave")) and not bool(state.get("game_over", false)):

@@ -14,6 +14,7 @@ var preview_army := ""
 var _label_cache: Array = []
 var _label_sig := 0
 var _geom: MapGeometry
+var _scope_bounds := Rect2()
 
 func attach(v: MapView, geom: MapGeometry) -> void:
 	view = v
@@ -39,15 +40,43 @@ func refresh() -> void:
 	var me: String = Game.active_player
 	owners.clear()
 	ctx = MapModes.context(s, me, mode, fog_on())
+	var outer := _sync_scope(s)
 	for i in Defs.province_ids.size():
 		var pid: String = Defs.province_ids[i]
 		owners.append(s["provinces"][pid]["owner"])
+		if outer[i] != 0:   # frozen backdrop: one dimmed flat colour per polity, whatever the map mode
+			var oc := MapModes.country_color(s, str(s["provinces"][pid]["owner"]), MapModes.NO_OWNER)
+			view.set_base_color(i, oc.lerp(Color(0.40, 0.41, 0.42), 0.55).darkened(0.12))
+			continue
 		var col := MapModes.color(mode, s, pid, ctx)
 		var shade := 0.94 + 0.08 * float(hash(pid) % 100) / 100.0
 		view.set_base_color(i, Color(col.r * shade, col.g * shade, col.b * shade))
 	apply_highlights()
 	_rebuild_borders(s)
 	_update_overlay(s)
+
+## Pushes the regional scope (outer flags, camera limits) to the view; returns the per-province outer flags.
+func _sync_scope(s: Dictionary) -> PackedByteArray:
+	var mask := PackedByteArray()
+	mask.resize(Defs.province_ids.size())
+	if RegionScope.is_regional(s):
+		for i in Defs.province_ids.size():
+			if bool(s["provinces"][Defs.province_ids[i]].get("outer", false)):
+				mask[i] = 1
+	var bounds := Rect2()
+	var first := true
+	for i in mask.size():
+		if mask[i] == 0 and RegionScope.is_regional(s):
+			var bb: Rect2 = view.prov_bbox[i]
+			bounds = bb if first else bounds.merge(bb)
+			first = false
+	if bounds != _scope_bounds:
+		_scope_bounds = bounds
+		view.set_scope(bounds, mask)
+		view.fit_world()
+	else:
+		view.outer_mask = mask
+	return mask
 
 func apply_highlights() -> void:
 	if view == null:
@@ -68,7 +97,7 @@ func _rebuild_borders(s: Dictionary) -> void:
 		var ca: String = s["provinces"][Defs.province_ids[a]]["controller"]
 		var cb2: String = s["provinces"][Defs.province_ids[b]]["controller"]
 		return ca != cb2 and GS.at_war(s, ca, cb2)
-	view.set_border_classes(borders.classify(owners, front))
+	view.set_border_classes(borders.classify(owners, front, view.outer_mask))
 
 func _label_signature(s: Dictionary) -> int:
 	var h := 7

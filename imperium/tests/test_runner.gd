@@ -5,7 +5,9 @@ extends Node
 func _ready() -> void:
 	var filter: PackedStringArray = OS.get_cmdline_user_args()
 	var dir := DirAccess.open("res://tests")
-	var files := dir.get_files()
+	var files := PackedStringArray()
+	for fn in dir.get_files():
+		files.append(fn.trim_suffix(".remap"))   # exported packs list scripts as *.gd.remap
 	files.sort()
 	var total_checks := 0
 	var total_fail := 0

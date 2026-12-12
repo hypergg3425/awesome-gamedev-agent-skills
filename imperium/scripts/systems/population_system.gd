@@ -95,7 +95,7 @@ static func process_turn(s: Dictionary) -> void:
 	var rng := GS.rng_of(s)
 	var unrest_bases := {}
 	# first pass: growth, hunger, disease, classes, unrest
-	for pid in Defs.province_ids:
+	for pid in RegionScope.active_pids(s):
 		var p: Dictionary = s["provinces"][pid]
 		var owner: String = p["owner"]
 		if owner == "" :
@@ -175,9 +175,9 @@ static func _migrate(s: Dictionary) -> void:
 		return
 	var moves: Array = []
 	var att := {}
-	for pid in Defs.province_ids:
+	for pid in RegionScope.active_pids(s):
 		att[pid] = _attract(s, pid)
-	for pid in Defs.province_ids:
+	for pid in RegionScope.active_pids(s):
 		var p: Dictionary = s["provinces"][pid]
 		var owner: String = p["owner"]
 		if owner == "" or p["controller"] != owner:

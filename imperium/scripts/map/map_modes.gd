@@ -67,16 +67,34 @@ static func context(s: Dictionary, me: String, mode: String = "", fog: bool = fa
 			ctx["sea"] = _fogged_sea(s, me, ctx["sea"])
 	return ctx
 
-## Sea-control table limited to zones whose ports the viewer can see (what it cannot see is not tinted).
-static func _fogged_sea(s: Dictionary, me: String, sea: Dictionary) -> Dictionary:
-	var out := {}
+## Sea-control table recomputed from what the viewer can see: fleets in sight and ports of provinces in sight only (the full table
+## would add the hidden fleets of a partly visible zone, see NavalSystem.compute_control).
+static func _fogged_sea(s: Dictionary, me: String, _sea: Dictionary) -> Dictionary:
+	var ctl := {}
 	var seen := VisionSystem.visible_set(s, me, true)
-	for zid in sea:
-		for pid in SeaZones.members(str(zid)):
-			if seen.has(pid):
-				out[zid] = sea[zid]
-				break
-	return out
+	for aid in s["armies"]:
+		var a: Dictionary = s["armies"][aid]
+		if not bool(a.get("naval", false)) or a["owner"] == "REB" or not VisionSystem.army_visible(s, me, a):
+			continue
+		var z := SeaZones.zone_of_fleet(a)
+		if z == "":
+			continue
+		if not ctl.has(z):
+			ctl[z] = {}
+		ctl[z][a["owner"]] = float(ctl[z].get(a["owner"], 0.0)) + NavalSystem.fleet_strength(s, a) * 0.1
+	for pid in seen:
+		var p: Dictionary = s["provinces"][pid]
+		var lv := int(p["buildings"].get("port", 0))
+		if lv < 1 or p["controller"] == "" or p["controller"] == "REB":
+			continue
+		var z2 := SeaZones.zone_of(pid)
+		if z2 == "":
+			continue
+		if not ctl.has(z2):
+			ctl[z2] = {}
+		var c: String = p["controller"]
+		ctl[z2][c] = float(ctl[z2].get(c, 0.0)) + 1.5 * float(lv) + 0.4 * float(int(p["buildings"].get("fort", 0)))
+	return ctl
 
 static func infra_score(s: Dictionary, pid: String) -> float:
 	var b: Dictionary = s["provinces"][pid]["buildings"]
@@ -190,7 +208,8 @@ static func _military(s: Dictionary, pid: String, p: Dictionary, me: String, fog
 				foe = true
 	if p["controller"] != owner:
 		c2 = c2.lerp(country_color(s, p["controller"], Color.GRAY), 0.6)
-	c2 = c2.lightened(clampf(Mods.fort_level(s, pid) * 0.04, 0.0, 0.3))
+	if not fog or VisionSystem.is_visible(s, me, pid) or owner == me:   # fortifications of unseen land are not revealed
+		c2 = c2.lightened(clampf(Mods.fort_level(s, pid) * 0.04, 0.0, 0.3))
 	if n > 0.0:
 		c2 = c2.lerp(Color("d9534f") if foe else Color("f0d98a"), clampf(n / 20.0, 0.12, 0.75))
 	return c2
@@ -243,8 +262,11 @@ static func legend(mode: String, s: Dictionary, me: String) -> Dictionary:
 			out["items"] = _present_items(s, "culture", CULTURE_COL)
 		"naval":
 			var best := {}
-			for z in NavalSystem.compute_control(s):
-				var d := dominant_naval({"sea": NavalSystem.compute_control(s)}, str(z))
+			var sea_ctl: Dictionary = NavalSystem.compute_control(s)
+			if VisionSystem.fog_active(s, me, bool(Settings.get_value("fog_of_war"))):
+				sea_ctl = _fogged_sea(s, me, sea_ctl)
+			for z in sea_ctl:
+				var d := dominant_naval({"sea": sea_ctl}, str(z))
 				if str(d["cid"]) != "":
 					best[d["cid"]] = int(best.get(d["cid"], 0)) + 1
 			for cid in _top_keys(best, 6):

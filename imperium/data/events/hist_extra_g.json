@@ -1648,7 +1648,7 @@
   },
   "text": {
    "en": "Facing a new war in Europe and the loss of Saint-Domingue, Napoleon's government offers the whole of Louisiana for sale. {ruler} of {country} must decide.",
-   "tr": "Avrupa'da yeni bir savaşla ve Saint-Domingue'in kaybıyla karşı karşıya kalan Napolyon hükümeti Louisiana'nın tamamını satışa çıkarıyor. {country} hükümdarı {ruler} karar vermelidir."
+   "tr": "Avrupa'da yeni bir savaşla ve Saint-Domingue'in kaybıyla karşı karşıya kalan Napolyon hükûmeti Louisiana'nın tamamını satışa çıkarıyor. {country} hükümdarı {ruler} karar vermelidir."
   },
   "image": "treaty",
   "trigger": {

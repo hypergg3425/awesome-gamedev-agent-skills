@@ -9,6 +9,7 @@ const CELL := 600.0
 const CLS_PROVINCE := 0
 const CLS_COUNTRY := 1
 const CLS_FRONT := 2
+const CLS_HIDDEN := 3   ## inside one outer-world polity (regional map scope): not drawn
 
 var view: MapView
 var _mat: ShaderMaterial

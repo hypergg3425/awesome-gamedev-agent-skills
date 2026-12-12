@@ -403,6 +403,11 @@ func _on_province_tapped(pid: String) -> void:
 	Audio.sfx("ui_click", -6.0)
 	hud.close_detail()
 	ContextPopup.close_all(self)
+	if RegionScope.is_outer_province(Game.state, pid):   # frozen backdrop of a regional map scope
+		if move_bar.visible:
+			_cancel_move_preview()
+		toast(Loc.t("SCOPE_OUTER_TAP"), "info")
+		return
 	var a: Dictionary = Game.state["armies"].get(Game.selected_army, {})
 	var has_sel: bool = not a.is_empty() and a["owner"] == Game.active_player and a["loc"] != ""
 	# 1) tapping the land of the selected unit again: leave unit mode and select the land
@@ -434,6 +439,8 @@ func _on_province_tapped(pid: String) -> void:
 
 func _on_long_pressed(kind: String, pid: String, at: Vector2) -> void:
 	hud.close_detail()
+	if RegionScope.is_outer_province(Game.state, pid):
+		return
 	if move_bar.visible:
 		return
 	ContextPopup.show_for(self, kind, pid, at)
@@ -550,7 +557,7 @@ func _run_end_turn() -> void:
 	var resolving := Loc.t("UI_RESOLVING_TURN")
 	Audio.sfx("turn_end")
 	await get_tree().process_frame
-	var res: Dictionary = await Game.end_turn_sliced(func(p: float) -> void: spin_label.text = "%s %d%%" % [resolving, int(p * 100.0)])
+	var res: Dictionary = await Game.end_turn_sliced(func(p: float) -> void: spin_label.text = "%s %s" % [resolving, Util.pct_n(p * 100.0)])
 	spin.queue_free()
 	_busy = false
 	if res.get("passed", false):

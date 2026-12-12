@@ -351,7 +351,7 @@
   },
   "text": {
    "en": "The merchant guilds of {country} demand a charter protecting their trade from the crown's officials.",
-   "tr": "{country} tüccar loncaları, ticaretlerini hükümet memurlarından koruyan bir ferman talep ediyor."
+   "tr": "{country} tüccar loncaları, ticaretlerini hükûmet memurlarından koruyan bir ferman talep ediyor."
   },
   "image": "trade",
   "trigger": {
@@ -739,7 +739,7 @@
     },
     "tip": {
      "en": "Food -40, popular loyalty +10.",
-     "tr": "Yiyecek -40, halkın sadakati +10."
+     "tr": "Gıda -40, halkın sadakati +10."
     },
     "effects": [
      {

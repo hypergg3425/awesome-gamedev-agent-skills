@@ -20,7 +20,7 @@ static func _factions(b: VBoxContainer) -> void:
 	if mech != "":
 		top.add_child(UI.label(Loc.t("GOV_MECH_" + mech.to_upper()), "Tiny", -1, true))
 	Sheet.kv(top, Loc.t("FAC_TAX_CAP"), Fmt.pct(FactionsSystem.tax_cap(c)), Loc.t("FAC_TAX_CAP_TIP"), UI.WARN if float(c["tax_rate"]) > FactionsSystem.tax_cap(c) else Color("f4ecd6"))
-	Sheet.kv(top, Loc.t("FAC_CORRUPTION"), "%d%%" % int(FactionsSystem.corruption(c)), Loc.t("FAC_CORRUPTION_TIP"), UI.BAD if FactionsSystem.corruption(c) > 45.0 else Color("f4ecd6"))
+	Sheet.kv(top, Loc.t("FAC_CORRUPTION"), Util.pct_n(FactionsSystem.corruption(c)), Loc.t("FAC_CORRUPTION_TIP"), UI.BAD if FactionsSystem.corruption(c) > 45.0 else Color("f4ecd6"))
 	var cb := UI.button(Loc.t("FAC_FIGHT_CORRUPTION"), func() -> void: Game.cmd_fight_corruption())
 	cb.tooltip_text = Loc.t("FAC_FIGHT_CORRUPTION_TIP")
 	top.add_child(cb)

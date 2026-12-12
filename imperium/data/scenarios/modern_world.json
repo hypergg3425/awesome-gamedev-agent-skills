@@ -1600,7 +1600,7 @@
    "approximate": true,
    "note": {
     "en": "Transnistria is outside central government control; not drawn separately. Neutral wording.",
-    "tr": "Transdinyester merkezî hükümetin denetimi dışındadır; ayrı çizilmemiştir. Tarafsız anlatım."
+    "tr": "Transdinyester merkezî hükûmetin denetimi dışındadır; ayrı çizilmemiştir. Tarafsız anlatım."
    },
    "pop_mult": 0.4374,
    "flag_kind": "historical",
@@ -1763,7 +1763,7 @@
    "approximate": true,
    "note": {
     "en": "Abkhazia and South Ossetia are outside central government control; not drawn separately. Neutral wording.",
-    "tr": "Abhazya ve Güney Osetya merkezî hükümetin denetimi dışındadır; ayrı çizilmemiştir. Tarafsız anlatım."
+    "tr": "Abhazya ve Güney Osetya merkezî hükûmetin denetimi dışındadır; ayrı çizilmemiştir. Tarafsız anlatım."
    },
    "pop_mult": 0.512,
    "flag_kind": "historical",
@@ -2236,7 +2236,7 @@
    "approximate": true,
    "note": {
     "en": "Interim government after the September 2025 unrest; approximate.",
-    "tr": "Eylül 2025 karışıklıklarının ardından geçici hükümet; yaklaşık."
+    "tr": "Eylül 2025 karışıklıklarının ardından geçici hükûmet; yaklaşık."
    },
    "pop_mult": 0.0906,
    "flag_kind": "historical",
@@ -2324,7 +2324,7 @@
    "approximate": true,
    "note": {
     "en": "Interim government led by Muhammad Yunus; elections were scheduled for early 2026 (approximate).",
-    "tr": "Muhammed Yunus başkanlığında geçici hükümet; seçimler 2026 başına planlanmıştır (yaklaşık)."
+    "tr": "Muhammed Yunus başkanlığında geçici hükûmet; seçimler 2026 başına planlanmıştır (yaklaşık)."
    },
    "pop_mult": 0.0896,
    "flag_kind": "historical",
@@ -3961,11 +3961,11 @@
   "LBY": {
    "name": {
     "en": "Libya (Tripoli government)",
-    "tr": "Libya (Trablus hükümeti)"
+    "tr": "Libya (Trablus hükûmeti)"
    },
    "short": {
     "en": "Libya (Tripoli government)",
-    "tr": "Libya (Trablus hükümeti)"
+    "tr": "Libya (Trablus hükûmeti)"
    },
    "color": "#90c659",
    "flag": {
@@ -3994,7 +3994,7 @@
    "approximate": true,
    "note": {
     "en": "Internationally recognised Government of National Unity based in Tripoli; real authority is fragmented among militias. Approximate.",
-    "tr": "Trablus merkezli, uluslararası alanda tanınan Ulusal Birlik Hükümeti; gerçek otorite milisler arasında parçalıdır. Yaklaşık."
+    "tr": "Trablus merkezli, uluslararası alanda tanınan Ulusal Birlik Hükûmeti; gerçek otorite milisler arasında parçalıdır. Yaklaşık."
    },
    "pop_mult": 3.0022,
    "flag_kind": "historical",
@@ -4035,7 +4035,7 @@
    "approximate": true,
    "note": {
     "en": "Libya has been divided since 2014 between the Tripoli-based government and the eastern authority (House of Representatives / Haftar). Fezzan is assigned to the east approximately.",
-    "tr": "Libya 2014'ten beri Trablus merkezli hükümet ile doğudaki yönetim (Temsilciler Meclisi / Hafter) arasında bölünmüştür. Fizan yaklaşık olarak doğuya verilmiştir."
+    "tr": "Libya 2014'ten beri Trablus merkezli hükûmet ile doğudaki yönetim (Temsilciler Meclisi / Hafter) arasında bölünmüştür. Fizan yaklaşık olarak doğuya verilmiştir."
    },
    "pop_mult": 0.4141,
    "flag_kind": "historical",
@@ -4602,7 +4602,7 @@
    "approximate": true,
    "note": {
     "en": "Federal government with autonomous Puntland and the self-declared Somaliland, which are not drawn separately. Approximate.",
-    "tr": "Özerk Puntland ve kendini ilan etmiş Somaliland ile federal hükümet; bunlar ayrı çizilmemiştir. Yaklaşık."
+    "tr": "Özerk Puntland ve kendini ilan etmiş Somaliland ile federal hükûmet; bunlar ayrı çizilmemiştir. Yaklaşık."
    },
    "pop_mult": 0.0992,
    "flag_kind": "historical",

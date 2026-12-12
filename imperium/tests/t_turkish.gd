@@ -135,7 +135,8 @@ func test_known_turkish_person_forms() -> void:
 	}
 	for en in want:
 		eq(Loc.person(en), want[en], "person(%s)" % en)
-	eq(Loc.person("Louis the Bold"), "Louis (Cesur)", "generated commander epithet")
+	eq(Loc.person("Louis the Bold"), "Cesur Louis", "generated commander epithet precedes the name")
+	eq(Loc.person("Murad the Stern"), "Sert Murad", "epithet first")
 	eq(Loc.person("Unknown Person"), "Unknown Person", "unknown names pass through")
 	Loc.set_language("en")
 	eq(Loc.person("Kilij Arslan II"), "Kilij Arslan II", "English unchanged")

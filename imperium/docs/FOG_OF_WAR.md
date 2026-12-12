@@ -29,3 +29,12 @@ Battle reports and notifications were already limited to the player's own battle
 Heater-shield banner in the owner colour, crossed swords (land) or ship (fleet), count badge. Rim: gold own, green ally,
 red hostile, dark other; selected token glows. Stacked tokens in a province fan out (own first). Zoom < 0.6: small dots; badge
 from zoom 0.9; size follows `MapZoom.marker_scale`. Long-press / tap hit radius stays 26 px (52 px target) in `gesture_layer.gd`.
+
+## Audit (workstream AC)
+`scripts/systems/fog_intel.gd` is the single provider of foreign-strength information:
+* `strength(viewer, target)` -> exact (self / ally / vassal / overlord), seen (armies currently in sight, "about lo-hi"), last (last sighting with its turn) or unknown ("Bilinmiyor"). The diplomacy panel no longer uses `AISystem.visible_strength` (pop-based rumour, 2-hop radius).
+* `safe_power` orders country lists (diplomacy, dynasty, espionage) without the military term for strangers.
+* Memory in `state["intel"][viewer]` (saved, never read by the simulation): last sighting per country and ghost markers (faded token with "?") at the last known position; a ghost is dropped when the spot is seen empty or after 24 turns.
+* Leaks closed: naval map mode and legend (sea control was computed from hidden fleets of partly visible zones), military map mode (fort shading of unseen land), siege sparks at unseen sieges, country-list ordering by true military power, the diplomacy strength figure. Vision now also crosses straits (far shore next to own land).
+* `tests/t_fog_leaks.gd` (modern_world, medieval_europe, world_conquest): triples/relocates/adds every unseen foreign army in a copy of the state and requires every UI provider (tokens, province lists, strengths, ordering, ghosts, military and naval modes, legends, sea tint, battle flashes) to be byte-identical; radius check against an independent BFS; ghost and battle-visibility rules.
+* Not covered by automated tests: panel widgets themselves (they only call these providers) and the tutorial text (mentions own armies only). Settings shows the rules (`SET_FOG_INFO`); there is no Off/Standard/Strict choice (only the existing on/off toggle).

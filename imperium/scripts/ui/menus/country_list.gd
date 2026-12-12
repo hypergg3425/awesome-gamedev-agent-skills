@@ -23,6 +23,7 @@ var _tap := TapRecognizer.new()
 var _dragging := false
 var _last_y := 0.0
 var _filter := ""
+var _flags_shown: Array[Texture2D] = []   ## textures referenced by the current draw commands (FlagLib may evict its cache meanwhile)
 
 func _init() -> void:
 	clip_contents = true
@@ -207,6 +208,7 @@ func _notification(what: int) -> void:
 		queue_redraw()
 
 func _draw() -> void:
+	_flags_shown.clear()
 	var th := UI.theme()
 	var name_font := UI.font("ui_bold")
 	var sub_font := UI.font("ui")
@@ -236,7 +238,9 @@ func _draw() -> void:
 			var fr := Rect2(10.0, y + (h - FLAG_SIZE.y) * 0.5, FLAG_SIZE.x, FLAG_SIZE.y)
 			var fw := clampi(roundi(FLAG_SIZE.x * maxf(sc.x, 1.0)), 8, 400)
 			var fh := clampi(roundi(FLAG_SIZE.y * maxf(sc.y, 1.0)), 8, 400)
-			draw_texture_rect(FlagLib.texture(e["flag"], e["color"], fw, fh), fr, false)
+			var ftex := FlagLib.texture(e["flag"], e["color"], fw, fh)
+			_flags_shown.append(ftex)
+			draw_texture_rect(ftex, fr, false)
 			draw_rect(fr, Color(0, 0, 0, 0.55), false, 1.0)
 			var right := size.x - 12.0 - (22.0 if bool(e.get("recommended", false)) and gold_ic != null else 0.0)
 			var avail := right - tx

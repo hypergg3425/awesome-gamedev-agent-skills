@@ -53,6 +53,10 @@ static func _screen_pos(view: MapView, t: Dictionary, sc: float, z: float) -> Ve
 static func _token(ci: CanvasItem, font: Font, t: Dictionary, sp: Vector2, sc: float, z: float) -> void:
 	var col: Color = t["color"]
 	var rim := rim_color(t)
+	var ghost: bool = t.get("ghost", false)   # last-known position (fog of war): faded, count shown as "?"
+	if ghost:
+		col = Color(col, 0.4)
+		rim = Color(rim, 0.45)
 	var sel: bool = t.get("sel", false)
 	if z < DOT_ZOOM:
 		var r := 4.5 * sc
@@ -80,7 +84,7 @@ static func _token(ci: CanvasItem, font: Font, t: Dictionary, sp: Vector2, sc: f
 	else:
 		_swords_icon(ci, c, sc, ink)
 	if z >= BADGE_ZOOM:
-		_badge(ci, font, sp + Vector2(w * 0.5, h * 0.5 - 1.0 * sc), sc, int(round(float(t["n"]))), rim)
+		_badge(ci, font, sp + Vector2(w * 0.5, h * 0.5 - 1.0 * sc), sc, -1 if ghost else int(round(float(t["n"]))), rim)
 
 ## Heater shield: flat top, straight sides, pointed bottom, centred on `c`.
 static func shield_points(c: Vector2, w: float, h: float) -> PackedVector2Array:
@@ -104,6 +108,8 @@ static func _ship_icon(ci: CanvasItem, c: Vector2, sc: float, ink: Color) -> voi
 	ci.draw_colored_polygon(PackedVector2Array([c + Vector2(0.8, -u * 1.0), c + Vector2(u * 1.1, u * 0.0), c + Vector2(0.8, u * 0.0)]), ink)
 
 static func badge_text(n: int) -> String:
+	if n < 0:
+		return "?"
 	return "%.1fk" % (float(n) / 1000.0) if n >= 10000 else str(n)
 
 static func _badge(ci: CanvasItem, font: Font, p: Vector2, sc: float, n: int, rim: Color) -> void:

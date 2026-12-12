@@ -9,7 +9,7 @@
   },
   "text": {
    "en": "{country} has no clear heir, and ambitious cousins and great lords are already gathering followers. {ruler} must settle the matter before rivals do it with swords.",
-   "tr": "{country}'in açık bir varisi yok; hırslı kuzenler ve büyük beyler şimdiden taraftar topluyor. {ruler}, rakipler kılıçla halletmeden meseleyi çözmek zorunda."
+   "tr": "{country:gen} açık bir varisi yok; hırslı kuzenler ve büyük beyler şimdiden taraftar topluyor. {ruler}, rakipler kılıçla halletmeden meseleyi çözmek zorunda."
   },
   "image": "court",
   "trigger": {
@@ -186,7 +186,7 @@
     "id": "heir",
     "name": {
      "en": "Show the heir to the people",
-     "tr": "Veliahtı halka göster"
+     "tr": "Varisi halka göster"
     },
     "tip": {
      "en": "Legitimacy +5, Gold -40 for the pageantry.",
@@ -222,7 +222,7 @@
     },
     "tip": {
      "en": "Legitimacy -4 if rumours leak; no cost now.",
-     "tr": "Söylentiler yayılırsa Meşruiyet -4; şimdilik masraf yok."
+     "tr": "Söylentiler yayılırsa Meşruiyet -4; şimdilik gider yok."
     },
     "effects": [
      {
@@ -248,7 +248,7 @@
   },
   "text": {
    "en": "A man of dubious blood claims that {ruler} sits on a stolen throne. Malcontents in {country} flock to him and his story grows with every retelling.",
-   "tr": "Kanı şüpheli bir adam, {ruler}'in çalıntı bir tahtta oturduğunu iddia ediyor. {country}'deki hoşnutsuzlar etrafında toplanıyor, hikâyesi her anlatışta büyüyor."
+   "tr": "Kanı şüpheli bir adam, {ruler:gen} çalıntı bir tahtta oturduğunu iddia ediyor. {country:loc}ki hoşnutsuzlar etrafında toplanıyor, hikâyesi her anlatışta büyüyor."
   },
   "image": "court",
   "trigger": {
@@ -270,7 +270,7 @@
     },
     "tip": {
      "en": "Spawns rebels, Manpower -2, Legitimacy +3.",
-     "tr": "İsyancılar çıkar, İşgücü -2, Meşruiyet +3."
+     "tr": "İsyancılar çıkar, İnsan gücü -2, Meşruiyet +3."
     },
     "effects": [
      {
@@ -354,7 +354,7 @@
   },
   "text": {
    "en": "The assembly and the executive of {country} each claim the final word. Lawyers cite precedents, pamphleteers cite principle, and the street cites neither.",
-   "tr": "{country}'de meclis ve yürütme, son sözün kendisinde olduğunu savunuyor. Hukukçular emsallere, risale yazarları ilkelere başvuruyor; sokak ise hiçbirine."
+   "tr": "{country:loc} meclis ve yürütme, son sözün kendisinde olduğunu savunuyor. Hukukçular emsallere, risale yazarları ilkelere başvuruyor; sokak ise hiçbirine."
   },
   "image": "court",
   "trigger": {
@@ -473,7 +473,7 @@
   },
   "text": {
    "en": "A chamberlain of {ruler} is found with a vial of poison and a list of names. Whose hand guided him is the question every courtier is afraid to ask.",
-   "tr": "{ruler}'in bir saray görevlisi, yanında bir şişe zehir ve bir isim listesiyle yakalandı. Elini kimin yönlendirdiği, her saraylının sormaya korktuğu soru."
+   "tr": "{ruler:gen} bir saray görevlisi, yanında bir şişe zehir ve bir isim listesiyle yakalandı. Elini kimin yönlendirdiği, her saraylının sormaya korktuğu soru."
   },
   "image": "court",
   "trigger": {
@@ -576,7 +576,7 @@
   },
   "text": {
    "en": "The annual election in {country} has produced two rival slates, each claiming fraud. Mobs gather outside the council hall.",
-   "tr": "{country}'deki yıllık seçim, her biri hile iddia eden iki rakip liste çıkardı. Meclis binasının önünde kalabalıklar toplanıyor."
+   "tr": "{country:loc}ki yıllık seçim, her biri hile iddia eden iki rakip liste çıkardı. Meclis binasının önünde kalabalıklar toplanıyor."
   },
   "image": "court",
   "trigger": {
@@ -683,7 +683,7 @@
   },
   "text": {
    "en": "Two senior clerics in {country} denounce each other as false interpreters of doctrine, and each has a party among the faithful.",
-   "tr": "{country}'de iki üst düzey din adamı birbirini yanlış yorum yapmakla suçluyor; her birinin müminler arasında bir tarafı var."
+   "tr": "{country:loc} iki üst düzey din adamı birbirini yanlış yorum yapmakla suçluyor; her birinin müminler arasında bir tarafı var."
   },
   "image": "church",
   "trigger": {
@@ -796,7 +796,7 @@
   },
   "text": {
    "en": "Soldiers in {country} have gone unpaid for months. Officers report that whole companies are refusing orders and electing their own spokesmen.",
-   "tr": "{country}'de askerler aylardır maaş alamıyor. Subaylar, bütün bölüklerin emirleri reddettiğini ve kendi sözcülerini seçtiğini bildiriyor."
+   "tr": "{country:loc} askerler aylardır maaş alamıyor. Subaylar, bütün bölüklerin emirleri reddettiğini ve kendi sözcülerini seçtiğini bildiriyor."
   },
   "image": "battle",
   "trigger": {
@@ -854,7 +854,7 @@
     },
     "tip": {
      "en": "Manpower -3, Legitimacy -3, order restored.",
-     "tr": "İşgücü -3, Meşruiyet -3, düzen sağlanır."
+     "tr": "İnsan gücü -3, Meşruiyet -3, düzen sağlanır."
     },
     "effects": [
      {
@@ -880,7 +880,7 @@
     },
     "tip": {
      "en": "Disbands 20% of the army, saves upkeep.",
-     "tr": "Ordunun %20'si dağıtılır, bakım masrafı azalır."
+     "tr": "Ordunun %20'si dağıtılır, bakım gideri azalır."
     },
     "effects": [
      {
@@ -906,7 +906,7 @@
   },
   "text": {
    "en": "A popular general in {country} is said to host officers at night, and speak of a state run by those who defend it rather than those who tax it.",
-   "tr": "{country}'de sevilen bir komutanın geceleri subayları ağırladığı ve devleti vergi toplayanların değil koruyanların yönetmesinden söz ettiği konuşuluyor."
+   "tr": "{country:loc} sevilen bir komutanın geceleri subayları ağırladığı ve devleti vergi toplayanların değil koruyanların yönetmesinden söz ettiği konuşuluyor."
   },
   "image": "battle",
   "trigger": {
@@ -1018,7 +1018,7 @@
   },
   "text": {
    "en": "Auditors reveal that tax revenues of {country} have been vanishing into the purses of provincial officials for years.",
-   "tr": "Müfettişler, {country}'nin vergi gelirlerinin yıllardır vilayet görevlilerinin keselerine aktığını ortaya çıkardı."
+   "tr": "Müfettişler, {country:gen} vergi gelirlerinin yıllardır vilayet görevlilerinin keselerine aktığını ortaya çıkardı."
   },
   "image": "court",
   "trigger": {
@@ -1127,7 +1127,7 @@
   },
   "text": {
    "en": "Great landholders of {country} meet behind closed doors and draw up a list of privileges they expect from the crown.",
-   "tr": "{country}'nin büyük toprak sahipleri kapalı kapılar ardında toplanıp tacın kendilerine tanımasını bekledikleri imtiyazların listesini hazırlıyor."
+   "tr": "{country:gen} büyük toprak sahipleri kapalı kapılar ardında toplanıp tacın kendilerine tanımasını bekledikleri imtiyazların listesini hazırlıyor."
   },
   "image": "court",
   "trigger": {
@@ -1340,7 +1340,7 @@
   },
   "text": {
    "en": "Clan chiefs of {country} gather for the great council and cannot agree on the leadership of the next campaign season.",
-   "tr": "{country}'nin boy beyleri büyük kurultay için toplandı ve gelecek sefer mevsiminin komutası konusunda anlaşamıyor."
+   "tr": "{country:gen} boy beyleri büyük kurultay için toplandı ve gelecek sefer mevsiminin komutası konusunda anlaşamıyor."
   },
   "image": "court",
   "trigger": {
@@ -1394,7 +1394,7 @@
     },
     "tip": {
      "en": "Prestige +15, Manpower -2, Stability -2.",
-     "tr": "Prestij +15, İşgücü -2, İstikrar -2."
+     "tr": "Prestij +15, İnsan gücü -2, İstikrar -2."
     },
     "effects": [
      {

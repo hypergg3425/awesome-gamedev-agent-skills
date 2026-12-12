@@ -14,7 +14,7 @@ static func _candidates(s: Dictionary, me: String) -> Array:
 	var out: Array = []
 	for oid in GS.alive_countries(s):
 		if oid != me and EspionageSystem.can_target(s, me, oid)["ok"]:
-			out.append([-DiplomacySystem.power_score(s, oid), oid])
+			out.append([-FogIntel.safe_power(s, me, oid, FogUI.on(s)), oid])
 	out.sort()
 	return out
 
@@ -95,7 +95,7 @@ static func _ops(b: VBoxContainer, sheet: Sheet) -> void:
 		nm.size_flags_horizontal = Control.SIZE_EXPAND_FILL
 		h.add_child(nm)
 		var chance := EspionageSystem.op_chance(s, me, _target, o)
-		h.add_child(UI.label("%d%%  ·  %d" % [int(round(chance * 100.0)), int(EspionageSystem.op_cost(s, me, _target, o))], "Small"))
+		h.add_child(UI.label("%s  ·  %d" % [Util.pct_n(round(chance * 100.0)), int(EspionageSystem.op_cost(s, me, _target, o))], "Small"))
 		card.add_child(h)
 		card.add_child(UI.label(Loc.t("ESP_OPD_" + o.to_upper()), "Tiny", -1, true))
 		var go := UI.button(Loc.t("ESP_RUN"), func() -> void:

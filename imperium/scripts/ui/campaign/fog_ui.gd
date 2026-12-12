@@ -20,6 +20,18 @@ static func battle_visible(s: Dictionary, r: Dictionary) -> bool:
 		return true
 	return VisionSystem.is_visible(s, me, str(r["pid"]), bool(r.get("naval", false)))
 
+## Regiment line for a FogIntel.strength record: exact number, "seen: about lo-hi", "last seen turn N: about lo-hi" or "unknown".
+static func strength_text(info: Dictionary) -> String:
+	var unit := Loc.t("UI_REGIMENTS")
+	match str(info["kind"]):
+		FogIntel.EXACT:
+			return "%s %s" % [UI.fmt(float(info["lo"])), unit]
+		FogIntel.SEEN:
+			return "%s %s" % [Loc.tf("FOG_SEEN", {"lo": info["lo"], "hi": info["hi"]}), unit]
+		FogIntel.LAST:
+			return "%s %s" % [Loc.tf("FOG_LAST", {"lo": info["lo"], "hi": info["hi"], "turn": info["turn"]}), unit]
+	return Loc.t("FOG_UNKNOWN")
+
 ## "lo-hi" text for a regiment count the player may only estimate.
 static func approx_text(v: float) -> String:
 	var r := VisionSystem.approx_range(v)

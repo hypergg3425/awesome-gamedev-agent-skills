@@ -45,7 +45,7 @@ func test_every_real_image_has_provenance_and_allowed_licence() -> void:
 		var e: Dictionary = pol[pid]
 		if not e.has("image"):
 			continue
-		ok(ResourceLoader.exists("res://" + str(e["image"])), "%s: image file exists" % pid)
+		ok(FileAccess.file_exists("res://" + str(e["image"])), "%s: image file exists" % pid)
 		ok(str(e["licence"]) in allow, "%s: licence '%s' is allowed" % [pid, e["licence"]])
 		ok(str(e["commons_url"]).begins_with("https://commons.wikimedia.org/wiki/File:"), "%s: Commons file page" % pid)
 		ok(str(e["author"]) != "" and str(e["retrieved"]) != "", "%s: author and retrieval date" % pid)
@@ -93,11 +93,11 @@ func test_distinct_polities_do_not_share_a_picture() -> void:
 		var e: Dictionary = pol[pid]
 		if not e.has("image"):
 			continue
-		var tex := load("res://" + str(e["image"])) as Texture2D
-		ok(tex != null, "%s loads" % pid)
-		if tex == null:
+		var im := FlagPaint.load_flag_source("res://" + str(e["image"]))
+		ok(im != null, "%s loads" % pid)
+		if im == null:
 			continue
-		var h := hash(tex.get_image().get_data())
+		var h := hash(im.get_data())
 		if seen.has(h):
 			eq(str(pol[seen[h]]["commons_file"]), str(e["commons_file"]), "%s and %s share a picture" % [seen[h], pid])
 		seen[h] = pid
@@ -106,7 +106,7 @@ func test_images_render_crisp_and_undistorted() -> void:
 	var imgs := _image_flags()
 	for id in imgs:
 		var spec: Dictionary = imgs[id]
-		var tex := load(str(spec["image"])) as Texture2D
+		var tex := FlagPaint.load_flag_source(str(spec["image"]))
 		ok(tex.get_width() <= 256 and tex.get_height() <= 256, "%s texture <= 256 px" % id)
 		near(float(spec["ar"]), float(tex.get_width()) / float(tex.get_height()), 0.01, "%s stored aspect" % id)
 		for size in [Vector2i(54, 36), Vector2i(160, 107)]:

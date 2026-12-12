@@ -20,23 +20,51 @@ static func color_from(v: Variant, fallback: Color = Color.GRAY) -> Color:
 		return Color.html(v)
 	return fallback
 
+## Locale-aware number text: thousands separator "," (en) / "." (tr), decimal "." / ",", and the abbreviations
+## M / k (en) and Mn / B (tr: milyon / bin). Display only; never feed the result back into the simulation.
 static func fmt_num(v: float, decimals: int = 0) -> String:
+	var tr := Loc.lang == "tr"
 	var neg := v < 0.0
 	var a := absf(v)
 	var s := ""
 	if a >= 1_000_000.0:
-		s = "%.2fM" % (a / 1_000_000.0)
+		s = _decimal("%.2f" % (a / 1_000_000.0), tr) + (" Mn" if tr else "M")
 	elif a >= 10_000.0:
-		s = "%.1fk" % (a / 1000.0)
+		s = _decimal("%.1f" % (a / 1000.0), tr) + (" B" if tr else "k")
 	elif decimals > 0:
-		s = ("%." + str(decimals) + "f") % a
+		s = _decimal(("%." + str(decimals) + "f") % a, tr)
 	else:
-		s = str(int(round(a)))
+		s = _group(int(round(a)), tr)
 	return ("-" + s) if neg else s
 
+static func _decimal(txt: String, tr: bool) -> String:
+	return txt.replace(".", ",") if tr else txt
+
+static func _group(n: int, tr: bool) -> String:
+	var t := str(n)
+	if t.length() <= 3:
+		return t
+	var out := ""
+	for i in t.length():
+		if i > 0 and (t.length() - i) % 3 == 0:
+			out += "." if tr else ","
+		out += t[i]
+	return out
+
 static func fmt_signed(v: float, decimals: int = 1) -> String:
-	var s := ("%." + str(decimals) + "f") % v
+	var s := _decimal(("%." + str(decimals) + "f") % v, Loc.lang == "tr")
 	return ("+" + s) if v > 0.0 else s
+
+## Percent text with the sign where the language puts it: "12%" (en), "%12" (tr). [v] is already in percent units.
+static func pct_n(v: float, decimals: int = 0, signed: bool = false) -> String:
+	var n := fmt_signed(v, decimals) if signed else _decimal(("%." + str(decimals) + "f") % v, Loc.lang == "tr")
+	if decimals == 0 and not signed:
+		n = str(int(v))
+	if Loc.lang == "tr":
+		if signed and (n.begins_with("+") or n.begins_with("-")):
+			return n.substr(0, 1) + "%" + n.substr(1)
+		return "%" + n
+	return n + "%"
 
 static func dict_add(d: Dictionary, key: String, v: float) -> void:
 	d[key] = float(d.get(key, 0.0)) + v

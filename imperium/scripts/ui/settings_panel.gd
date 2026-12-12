@@ -27,7 +27,7 @@ func _slider(parent: Control, key: String, label_key: String, mn: float, mx: flo
 	var v := float(Settings.get_value(key))
 	var l := UI.label("", "Small")
 	var update := func(x: float) -> void:
-		l.text = "%s: %s" % [Loc.t(label_key), ("%d%%" % int(round(x * 100.0))) if fmt_pct else str(x)]
+		l.text = "%s: %s" % [Loc.t(label_key), Util.pct_n(round(x * 100.0)) if fmt_pct else str(x)]
 	update.call(v)
 	parent.add_child(l)
 	var s := HSlider.new()
@@ -84,7 +84,7 @@ func _build() -> void:
 	_toggle(disp, "animations", "SET_ANIMATIONS")
 	_toggle(disp, "colorblind", "SET_COLORBLIND")
 	var ts: float = float(Settings.get_value("text_scale"))
-	var tl := UI.label("%s: %d%%" % [Loc.t("SET_TEXT_SCALE"), int(float(ts) * 100.0)], "Small")
+	var tl := UI.label("%s: %s" % [Loc.t("SET_TEXT_SCALE"), Util.pct_n(float(ts) * 100.0)], "Small")
 	disp.add_child(tl)
 	var tsl := HSlider.new()
 	tsl.min_value = 0.85
@@ -92,7 +92,7 @@ func _build() -> void:
 	tsl.step = 0.05
 	tsl.value = float(ts)
 	tsl.custom_minimum_size = Vector2(0, 38)
-	tsl.value_changed.connect(func(x: float) -> void: tl.text = "%s: %d%%" % [Loc.t("SET_TEXT_SCALE"), int(x * 100.0)])
+	tsl.value_changed.connect(func(x: float) -> void: tl.text = "%s: %s" % [Loc.t("SET_TEXT_SCALE"), Util.pct_n(x * 100.0)])
 	tsl.drag_ended.connect(func(ch: bool) -> void:
 		if ch:
 			Settings.set_value("text_scale", tsl.value))
@@ -100,6 +100,7 @@ func _build() -> void:
 	var game := _section("SET_GAMEPLAY")
 	_toggle(game, "confirm_actions", "SET_CONFIRM")
 	_toggle(game, "fog_of_war", "SET_FOG")
+	game.add_child(UI.label(Loc.t("SET_FOG_INFO"), "Tiny", -1, true))
 	_toggle(game, "autosave", "SET_AUTOSAVE")
 	game.add_child(UI.button(Loc.t("TUT_REPLAY"), func() -> void: Settings.set_value("tutorial_done", false), "", "info"))
 	var perf := _section("SET_PERFORMANCE")
@@ -107,6 +108,8 @@ func _build() -> void:
 	perf.add_child(UI.label(Loc.t("SET_PERF_HINT"), "Tiny", -1, true))
 	_choice(perf, "SET_MAP_DETAIL", "map_detail", PerfProfile.MAP_DETAIL, "SET_MAP_DETAIL_")
 	perf.add_child(UI.label(Loc.t("SET_MAP_DETAIL_HINT"), "Tiny", -1, true))
+	_choice(perf, "SET_SCOPE", "map_scope", RegionScope.MODES, "SET_SCOPE_")
+	perf.add_child(UI.label(Loc.t("SET_SCOPE_HINT"), "Tiny", -1, true))
 	_choice(perf, "SET_FPS", "fps_cap", PerfProfile.FPS_CHOICES, "SET_FPS_")
 	var ads := _section("SET_PRIVACY")
 	ads.add_child(UI.label(Loc.t("SET_ADS_INFO"), "Small", -1, true))

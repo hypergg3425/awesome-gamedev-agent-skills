@@ -28,3 +28,5 @@ Legend: ✅ implemented + automated tests · 🟢 implemented, verified by headl
 | Android: debug APK (119.6 MB) + release AAB (64.1 MB, **throw-away key**) built with the real toolchain | 🟡❓ | statically inspected; never installed or run |
 | Online multiplayer | ⛔ | future work; not claimed |
 | Performance on a phone | ❓ | desktop only; see PERFORMANCE_REPORT.md |
+
+- Map scope (Regional / Whole world) and fog-of-war audit (FogIntel, ghost markers): see docs/MAP_SCOPE.md and docs/FOG_OF_WAR.md (workstream AC).

@@ -169,6 +169,9 @@ func _campaign(cs: CampaignScreen, sz: String) -> void:
 		"confirm": func() -> void: Dialogs.confirm(cs.overlay_layer, "Title", "A long explanatory sentence that wraps over a couple of lines when the dialog is narrow. ".repeat(3), func() -> void: pass, "", true),
 		"event": func() -> void: _show_event(cs),
 		"battle": func() -> void: _show_battle(cs),
+		"naval_battle": func() -> void: BattleReportView.show_reports(cs.overlay_layer, Game.state, [UiFixtures.battle_report(Game.state, Game.active_player, true)], func() -> void: pass),
+		"proposal": func() -> void: DiplomacyPrompts.show_request(cs.overlay_layer, UiFixtures.proposal(Game.state, Game.active_player)),
+		"event_long": func() -> void: _show_event(cs, true),
 	}
 	for k in dlgs:
 		if not _want("dialogs"):
@@ -190,19 +193,21 @@ func _campaign(cs: CampaignScreen, sz: String) -> void:
 		_check_chrome("%s context_popup" % sz, cs)
 		ContextPopup.close_all(cs)
 
-func _show_event(cs: CampaignScreen) -> void:
+func _show_event(cs: CampaignScreen, longest := false) -> void:
 	var eid: String = Defs.events.keys()[0]
+	if longest:
+		var best := 0
+		for k in Defs.events:
+			var n := str(Defs.events[k].get("text", {})).length()
+			if n > best:
+				best = n
+				eid = str(k)
 	var me: String = Game.active_player
 	var entry := {"id": eid, "uid": "ui_test", "cid": me, "pid": "", "other": ""}
 	EventDialog.show_event(cs.overlay_layer, Game.state, entry, func() -> void: pass)
 
 func _show_battle(cs: CampaignScreen) -> void:
-	var me: String = Game.active_player
-	var foe := "ENG" if Game.state["countries"].has("ENG") else me
-	var rep := {"attackers": {"owners": [me]}, "defenders": {"owners": [foe]}, "winner": "attacker", "terrain": "plains", "weather": 1, "width": 20, "fort": 1.5,
-		"start_a": 12.0, "start_d": 9.0, "loss_a": 2.0, "loss_d": 5.0, "end_a": 10.0, "end_d": 4.0, "pid": Game.pc().get("capital", ""),
-		"reasons": ["BR_WHY_NUMBERS", "BR_WHY_TERRAIN"], "factors": {"BR_F_FIRE": [10.0, 7.0], "BR_F_SHOCK": [8.0, 9.0]}}
-	BattleReportView.show_reports(cs.overlay_layer, Game.state, [rep], func() -> void: pass)
+	BattleReportView.show_reports(cs.overlay_layer, Game.state, [UiFixtures.battle_report(Game.state, Game.active_player)], func() -> void: pass)
 
 func _tutorial(cs: CampaignScreen, sz: String) -> void:
 	Settings.set_value("tutorial_done", false, false)
@@ -282,6 +287,10 @@ func _check(ctx: String, root: Node) -> void:
 		var rect := c.get_global_rect()
 		if _has_text(c):
 			_check_text_rect(ctx, c, rect, full, free)
+		if c is Label:
+			_check_label_shape(ctx, c as Label)
+		elif c is FlagView:
+			_check_flag(ctx, c as FlagView)
 		if c is Button and not (c.get_parent() is OptionButton):
 			var bs := rect.size
 			# buttons that are fully scrolled out of a scroll container are not interactive right now
@@ -291,6 +300,30 @@ func _check(ctx: String, root: Node) -> void:
 	_assert(touch_min >= 44.0, "%s: touch_min %f < 44" % [ctx, touch_min])
 	if scale <= 0.0:
 		failures.append("bad scale")
+
+## Wrapping labels squeezed by an HBox read one letter per line; flags stretched by a container are distorted.
+func _check_label_shape(ctx: String, l: Label) -> void:
+	if l.autowrap_mode == TextServer.AUTOWRAP_OFF:
+		return
+	var txt := l.text.strip_edges()
+	if txt == "":
+		return
+	var f := l.get_theme_font("font")
+	var px := l.get_theme_font_size("font_size")
+	var line_h := f.get_height(px)
+	if txt.length() >= 6:
+		_assert(l.size.x >= 6.0 * float(px) * 0.4, "%s: wrapping label '%s' only %.0f px wide (font %d): squeezed to a sliver" % [ctx, txt.left(20), l.size.x, px])
+	if txt.length() < 12:
+		_assert(l.size.y <= 6.0 * line_h, "%s: short label '%s' %.0f px tall for a %.0f px line: one letter per line?" % [ctx, txt, l.size.y, line_h])
+
+func _check_flag(ctx: String, fv: FlagView) -> void:
+	var design := fv.custom_minimum_size.x / maxf(fv.custom_minimum_size.y, 1.0)
+	_assert(absf(fv.size.x / fv.size.y - design) / design <= 0.05, "%s: flag control %s stretched (designed aspect %.2f)" % [ctx, fv.size, design])
+	var r := fv.fit_rect()
+	_assert(absf(r.size.x / r.size.y - fv.flag_aspect()) / fv.flag_aspect() <= 0.05, "%s: drawn flag %s off the flag aspect %.2f" % [ctx, r.size, fv.flag_aspect()])
+	var why := TFlagsRender.blank_reason(FlagLib.render_image(fv.spec, fv.fallback_color, 54, 36))
+	_assert(why == "", "%s: flag %s renders blank (%s)" % [ctx, str(fv.spec).left(40), why])
+	_assert(fv.shown_texture() != null and fv.shown_texture().get_rid().is_valid(), "%s: flag view never drew / lost its texture" % ctx)
 
 func _name(c: Control) -> String:
 	if c is Button:

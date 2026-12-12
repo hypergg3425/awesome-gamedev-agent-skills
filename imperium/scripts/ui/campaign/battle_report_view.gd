@@ -17,12 +17,6 @@ class BattleAnim:
 		var ld := float(rep["loss_d"]) * t
 		_block(Vector2(0, 10), half, na, int(round(la)), col_a, true)
 		_block(Vector2(size.x - half, 10), half, nd, int(round(ld)), col_d, false)
-		# clash marks in the middle
-		var mid := size.x / 2.0
-		for i in 5:
-			var y := 20.0 + i * (size.y - 40.0) / 4.0
-			var jitter := sin(t * 40.0 + i * 1.7) * 8.0 * (1.0 - absf(t * 2.0 - 1.0) * 0.5)
-			draw_line(Vector2(mid - 12 + jitter, y), Vector2(mid + 12 - jitter, y + 4), Color(1, 0.85, 0.4, 0.8), 2.0)
 
 	func _block(origin: Vector2, w: float, n: int, lost: int, col: Color, left: bool) -> void:
 		var cols := 12
@@ -43,12 +37,17 @@ class BattleAnim:
 static func show_reports(host: Control, s: Dictionary, reports: Array, on_done: Callable) -> void:
 	var idx := [0]
 	var dim := Dialogs.overlay(host, Callable(), 0.72)
-	var v: VBoxContainer = Dialogs.frame(dim, 900.0)["box"]
+	var fr := Dialogs.frame(dim, 900.0)
+	var v: VBoxContainer = fr["box"]
+	var head: VBoxContainer = fr["head"]
+	var foot: VBoxContainer = fr["foot"]
 	var render: Callable
 	render = func() -> void:
 		UI.clear(v)
+		UI.clear(head)
+		UI.clear(foot)
 		var r: Dictionary = reports[idx[0]]
-		_page(v, s, r)
+		_page(head, v, s, r)
 		var h := HBoxContainer.new()
 		if reports.size() > 1:
 			h.add_child(UI.label("%d / %d" % [idx[0] + 1, reports.size()], "Small"))
@@ -56,26 +55,32 @@ static func show_reports(host: Control, s: Dictionary, reports: Array, on_done: 
 		sp.size_flags_horizontal = Control.SIZE_EXPAND_FILL
 		h.add_child(sp)
 		var last: bool = idx[0] >= reports.size() - 1
-		h.add_child(UI.button(Loc.t("UI_NEXT") if not last else Loc.t("UI_CLOSE"), func() -> void:
+		var nb := UI.button(Loc.t("UI_NEXT") if not last else Loc.t("UI_CLOSE"), func() -> void:
 			if last:
 				dim.queue_free()
 				on_done.call()
 			else:
 				idx[0] += 1
-				render.call(), "Primary"))
-		v.add_child(h)
+				render.call(), "Primary")
+		nb.custom_minimum_size.x = 200.0
+		h.add_child(nb)
+		foot.add_child(h)
 	render.call()
 
-static func _page(v: VBoxContainer, s: Dictionary, r: Dictionary) -> void:
+## Fixed header (title + verdict) goes into `head`, the scrolling body into `v`.
+static func _page(head: VBoxContainer, v: VBoxContainer, s: Dictionary, r: Dictionary) -> void:
 	var me: String = Game.active_player
 	var owners_a: Array = r["attackers"]["owners"]
 	var owners_d: Array = r["defenders"]["owners"]
 	var att_wins: bool = r["winner"] == "attacker"
 	var i_won: bool = (me in owners_a and att_wins) or (me in owners_d and not att_wins)
-	var title := UI.label(Loc.tf("BR_TITLE", {"province": Defs.province_name(r["pid"])}), "Heading")
-	v.add_child(title)
-	var verdict := UI.label(Loc.t("UI_VICTORY") if i_won else Loc.t("UI_DEFEAT"), "Good" if i_won else "Bad")
-	v.add_child(verdict)
+	var hr := HBoxContainer.new()
+	hr.add_theme_constant_override("separation", 12)
+	hr.add_child(UI.label(Loc.tf("BR_TITLE", {"province": Defs.province_name(r["pid"])}), "Heading", -1, true))
+	var verdict := UI.label(Loc.t("UI_VICTORY") if i_won else Loc.t("UI_DEFEAT"), "Good" if i_won else "Bad", HORIZONTAL_ALIGNMENT_CENTER)
+	verdict.custom_minimum_size.x = 120.0
+	hr.add_child(verdict)
+	head.add_child(hr)
 	var sub := "%s · %s · %s" % [Fmt.terrain_name(str(r["terrain"])), Loc.t("SEASON_" + str(["spring", "summer", "autumn", "winter"][int(r.get("weather", 0))]).to_upper()), Loc.tf("BR_WIDTH", {"n": int(r["width"])})]
 	if float(r["fort"]) > 0.0:
 		sub += " · " + Loc.tf("BR_FORT", {"n": "%.1f" % float(r["fort"])})
@@ -86,10 +91,10 @@ static func _page(v: VBoxContainer, s: Dictionary, r: Dictionary) -> void:
 			sub += " · " + SeaZones.zone_name(str(sea.get("zone", ""))) + " · " + Loc.tf("BR_SEA_STATE", {"n": int(float(sea.get("state", 0.0)) * 100.0)})
 	var rv: Dictionary = r.get("river", {})
 	if float(rv.get("share", 0.0)) > 0.0:
-		sub += " · " + Loc.tf("BR_RIVER", {"name": str(rv.get("name", "")) if str(rv.get("name", "")) != "" else Loc.t("BR_RIVER_UNNAMED"), "w": int(rv.get("width", 1))})
+		sub += " · " + Loc.tf("BR_RIVER", {"name": GeoFeatures.display_name(str(rv.get("name", ""))) if str(rv.get("name", "")) != "" else Loc.t("BR_RIVER_UNNAMED"), "w": int(rv.get("width", 1))})
 	var ps: Dictionary = r.get("pass", {})
 	if float(ps.get("share", 0.0)) > 0.0:
-		sub += " · " + Loc.tf("BR_PASS", {"name": str(ps.get("name", "")) if str(ps.get("name", "")) != "" else Loc.t("BR_PASS_UNNAMED")})
+		sub += " · " + Loc.tf("BR_PASS", {"name": GeoFeatures.display_name(str(ps.get("name", ""))) if str(ps.get("name", "")) != "" else Loc.t("BR_PASS_UNNAMED")})
 	v.add_child(UI.label(sub, "Small", -1, true))
 	var cols := HBoxContainer.new()
 	cols.add_theme_constant_override("separation", 16)
@@ -113,14 +118,15 @@ static func _page(v: VBoxContainer, s: Dictionary, r: Dictionary) -> void:
 			var tn: Array = []
 			for tr_id in ci.get("traits", []):
 				tn.append(Loc.t("TRAIT_" + str(tr_id).to_upper()))
-			col.add_child(UI.label("%s: %s (%d)%s" % [Loc.t("BR_COMMANDER"), str(ci.get("name", "")), int(ci.get("tac", 0)), ("  " + ", ".join(tn)) if not tn.is_empty() else ""], "Tiny", -1, true))
+			col.add_child(UI.label("%s: %s (%d)%s" % [Loc.t("BR_COMMANDER"), Loc.person(str(ci.get("name", ""))), int(ci.get("tac", 0)), ("  " + ", ".join(tn)) if not tn.is_empty() else ""], "Tiny", -1, true))
 		cols.add_child(col)
 	v.add_child(cols)
 	var anim := BattleAnim.new()
 	anim.rep = r
 	anim.col_a = Util.color_from(s["countries"][owners_a[0]]["color"])
 	anim.col_d = Util.color_from(s["countries"][owners_d[0]]["color"])
-	anim.custom_minimum_size = Vector2(0, 100 if Layout.is_touch_device() else 150)
+	var rows := ceili(minf(maxf(float(r["start_a"]), float(r["start_d"])), 96.0) / 12.0)   # unit squares are 17 px, 12 per row
+	anim.custom_minimum_size = Vector2(0, 20.0 + 17.0 * float(maxi(rows, 1)))
 	v.add_child(anim)
 	if bool(Settings.get_value("animations")):
 		var tw := anim.create_tween()
@@ -139,13 +145,17 @@ static func _page(v: VBoxContainer, s: Dictionary, r: Dictionary) -> void:
 	var grid := GridContainer.new()
 	grid.columns = 3
 	grid.add_theme_constant_override("h_separation", 24)
-	grid.add_child(UI.label(Loc.t("BR_FACTORS"), "Tiny"))
+	grid.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+	var fh := UI.label(Loc.t("BR_FACTORS"), "Tiny")
+	fh.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+	grid.add_child(fh)
 	grid.add_child(UI.label(Loc.t("BR_ATTACKER"), "Tiny", HORIZONTAL_ALIGNMENT_RIGHT))
 	grid.add_child(UI.label(Loc.t("BR_DEFENDER"), "Tiny", HORIZONTAL_ALIGNMENT_RIGHT))
 	for f in r.get("modifiers", []):
 		var name_l := UI.label(Loc.t(str(f["key"])), "Small")
 		if str(f["kind"]) == "inc":
 			name_l.tooltip_text = Loc.t("BR_INCLUDED_TIP")
+		name_l.size_flags_horizontal = Control.SIZE_EXPAND_FILL
 		grid.add_child(name_l)
 		var la: Label
 		var ld: Label
@@ -155,10 +165,10 @@ static func _page(v: VBoxContainer, s: Dictionary, r: Dictionary) -> void:
 		else:
 			var pa := BattleFactors.contribution_pct(f, "a")
 			var pd := BattleFactors.contribution_pct(f, "d")
-			la = UI.label("%+.0f%%" % pa, "Value", HORIZONTAL_ALIGNMENT_RIGHT)
-			ld = UI.label("%+.0f%%" % pd, "Value", HORIZONTAL_ALIGNMENT_RIGHT)
+			la = UI.label(Util.pct_n(pa, 0, true), "Value", HORIZONTAL_ALIGNMENT_RIGHT)
+			ld = UI.label(Util.pct_n(pd, 0, true), "Value", HORIZONTAL_ALIGNMENT_RIGHT)
 			la.add_theme_color_override("font_color", UI.GOOD if pa > 0.5 else (UI.BAD if pa < -0.5 else Color("f4ecd6")))
 			ld.add_theme_color_override("font_color", UI.GOOD if pd > 0.5 else (UI.BAD if pd < -0.5 else Color("f4ecd6")))
 		grid.add_child(la)
 		grid.add_child(ld)
-	v.add_child(UI.scroll(grid, 190))
+	v.add_child(grid)

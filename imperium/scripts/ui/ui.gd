@@ -323,6 +323,8 @@ static func label(text: String, variation: String = "", align: int = -1, wrap: b
 		l.horizontal_alignment = align as HorizontalAlignment
 	if wrap:
 		l.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
+		l.size_flags_horizontal = Control.SIZE_EXPAND_FILL   # in an HBox a wrapping label has ~0 minimum width: without expand it shrinks to one letter per line
+		l.custom_minimum_size.x = 96.0
 	return l
 
 static func button(text: String, cb: Callable = Callable(), variation: String = "", icon_id: String = "") -> Button:

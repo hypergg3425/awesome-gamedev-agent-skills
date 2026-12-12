@@ -8,6 +8,9 @@ const LANGS: Array[String] = ["en", "tr"]
 var strings: Dictionary = {}
 var lang := "en"
 var missing_reported: Dictionary = {}
+## Test hook: when enabled every string produced by t()/tf()/tx() is appended to [trace].
+var trace_enabled := false
+var trace: Array[String] = []
 
 func _ready() -> void:
 	reload()
@@ -44,16 +47,44 @@ func t(key: String) -> String:
 		var s: String = (e as Dictionary).get(lang, "")
 		if s == "":
 			s = (e as Dictionary).get("en", key)
+		if trace_enabled:
+			trace.append(s)
 		return s
 	missing_reported[key] = true
 	return key
 
 ## Translate with {name} placeholders.
+## "{name:dat}" inserts a proper noun with its Turkish case suffix (gen, dat, acc, loc, abl); English ignores the case.
 func tf(key: String, params: Dictionary) -> String:
 	var s := t(key)
-	for k in params.keys():
-		s = s.replace("{" + str(k) + "}", str(params[k]))
+	if trace_enabled and not trace.is_empty():
+		trace.pop_back()
+	s = fill(s, params)
+	if trace_enabled:
+		trace.append(s)
 	return s
+
+## Substitute {name} and {name:case} placeholders of [text] from [params].
+func fill(text: String, params: Dictionary) -> String:
+	var s := text
+	for k in params.keys():
+		var v := str(params[k])
+		if s.contains("{" + str(k) + ":"):
+			for cs in TrGrammar.CASES:
+				s = s.replace("{%s:%s}" % [k, cs], tr_suffix(v, cs))
+		s = s.replace("{" + str(k) + "}", v)
+	return s
+
+## Proper noun with the Turkish case suffix and apostrophe in tr ("Fransa'nın"); unchanged in other languages.
+## case_id: gen | dat | acc | loc | abl (long forms genitive/dative/... are accepted).
+func tr_suffix(name: String, case_id: String) -> String:
+	if lang != "tr":
+		return name
+	var short := case_id
+	for k in TrGrammar.CASES:
+		if TrGrammar.CASES[k] == case_id:
+			short = k
+	return TrGrammar.apply(name, short)
 
 ## Resolve an inline localized value: {"en":..,"tr":..} or plain string or key.
 func tx(v: Variant) -> String:
@@ -86,15 +117,49 @@ func person(en: String) -> String:
 	var hit: Variant = _person.get(en)
 	if hit != null:
 		return str(hit)
+	var terms: Dictionary = TermNames.terms()
+	var named: Variant = (terms.get("persons", {}) as Dictionary).get(en)
+	if named != null:
+		return str(named)
 	for pre in PERSON_PREFIX:
 		if en.begins_with(pre):
 			return tf(str(PERSON_PREFIX[pre]), {"name": person(en.substr(pre.length()))})
+	# "Murad the Stern" -> "Sert Murad": Turkish epithets precede the name.
 	var i := en.rfind(" the ")
 	if i > 0:
 		var ep: Variant = _person.get(en.substr(i + 1))
 		if ep != null:
-			return "%s (%s)" % [person(en.substr(0, i)), str(ep)]
+			return "%s %s" % [str(ep), person(en.substr(0, i))]
+	# "Duke of Brunswick" -> "Braunschweig Dükü"
+	var tsuf: Dictionary = terms.get("title_suffix", {})
+	for pre in tsuf:
+		if en.begins_with(pre):
+			return person(en.substr(pre.length())) + str(tsuf[pre])
+	# "Admiral Federico Gravina" -> "Amiral Federico Gravina"
+	var titles: Dictionary = terms.get("titles", {})
+	for pre in titles:
+		if en.begins_with(pre) and str(titles[pre]) != "":
+			return str(titles[pre]) + person(en.substr(pre.length()))
+	# "Louis of Hungary" -> "Louis (Macaristan)"
+	i = en.find(" of ")
+	if i > 0:
+		return "%s (%s)" % [person(en.substr(0, i)), person(en.substr(i + 4))]
+	var given: Dictionary = terms.get("given", {})
+	if given.has(en):
+		return str(given[en])
+	# regnal number: "Henry II" -> "II. Henry"
+	i = en.rfind(" ")
+	if i > 0 and _is_roman(en.substr(i + 1)):
+		return "%s. %s" % [en.substr(i + 1), person(en.substr(0, i))]
 	return en
+
+func _is_roman(w: String) -> bool:
+	if w == "":
+		return false
+	for ch in w:
+		if not (ch in "IVXLCDM"):
+			return false
+	return true
 
 ## Upper-case with Turkish i/I rules (i -> İ, ı -> I); plain to_upper() elsewhere.
 func upper(s: String) -> String:
