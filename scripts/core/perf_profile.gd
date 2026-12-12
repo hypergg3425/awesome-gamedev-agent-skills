@@ -20,19 +20,48 @@ const RELIEF_FLAT := 0
 static func is_mobile() -> bool:
 	return OS.get_name() in ["Android", "iOS"]
 
+## Phones with less RAM than this (bytes) are Low in auto mode regardless of core count.
+const LOW_RAM_BYTES := 3_500_000_000
+
+## Steps (0..2) the running game has dropped below the auto tier because frames were measured too slow (see DiagMonitor); only applies in auto mode.
+static var runtime_drop := 0
+
 ## The concrete tier (never "auto").
 static func tier() -> String:
 	var t := str(Settings.get_value("performance"))
 	if t == HIGH or t == BALANCED or t == LOW:
 		return t
-	return auto_tier()
+	return lowered(auto_tier(), runtime_drop)
+
+## `base` lowered by `steps` tiers (High -> Balanced -> Low).
+static func lowered(base: String, steps: int) -> String:
+	var order: Array[String] = [HIGH, BALANCED, LOW]
+	return order[clampi(order.find(base) + steps, 0, 2)]
+
+## Installed RAM in bytes, or -1 when the platform does not say.
+static func ram_bytes() -> int:
+	return int(OS.get_memory_info().get("physical", -1))
 
 static func auto_tier() -> String:
-	if OS.get_name() == "Web":
+	return auto_tier_for(OS.get_name(), OS.get_processor_count(), ram_bytes())
+
+## Pure form of the automatic choice (tested): web is Balanced, desktop High, a phone is Balanced with six or more cores and enough RAM, else Low.
+static func auto_tier_for(os_name: String, cores: int, ram: int) -> String:
+	if os_name == "Web":
 		return BALANCED
-	if not is_mobile():
+	if os_name not in ["Android", "iOS"]:
 		return HIGH
-	return BALANCED if OS.get_processor_count() >= 6 else LOW
+	if cores < 6 or (ram > 0 and ram < LOW_RAM_BYTES):
+		return LOW
+	return BALANCED
+
+## Rivers are a detail layer: skipped on the Low tier.
+static func rivers_drawn() -> bool:
+	return tier() != LOW
+
+## UI tweens and pop-in effects: off on the Low tier (the Settings toggle still wins when it is off).
+static func ui_animations() -> bool:
+	return bool(Settings.get_value("animations")) and tier() != LOW
 
 static func relief_level() -> int:
 	match tier():

@@ -68,7 +68,7 @@ func refresh_zoom() -> void:
 	var z := maxf(view.zoom, 0.05)
 	for n in _river_nodes:
 		var mi := n as MeshInstance2D
-		mi.visible = MapZoom.show_rivers(z, int(mi.get_meta("width")))
+		mi.visible = PerfProfile.rivers_drawn() and MapZoom.show_rivers(z, int(mi.get_meta("width")))
 		(mi.material as ShaderMaterial).set_shader_parameter("px_to_world", 1.0 / z)
 
 func _draw() -> void:

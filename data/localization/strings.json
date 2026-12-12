@@ -1131,6 +1131,18 @@
 "en": "Development limit reached (improve administration and engineering).",
 "tr": "Gelişmişlik sınırına ulaşıldı (idare ve mühendisliği geliştirin)."
 },
+"DIAG_EXPORT_FAIL": {
+"en": "The diagnostics file could not be written.",
+"tr": "Tanılama dosyası yazılamadı."
+},
+"DIAG_EXPORT_OK": {
+"en": "Saved to:\n{path}\nThe start of the text was also copied to the clipboard, so you can paste it into a message.",
+"tr": "Şuraya kaydedildi:\n{path}\nMetnin başı panoya da kopyalandı; bir mesaja yapıştırabilirsiniz."
+},
+"DIAG_EXPORT_T": {
+"en": "Diagnostics exported",
+"tr": "Tanılama dışa aktarıldı"
+},
 "DIFFD_EASY": {
 "en": "The AI hesitates and plans poorly. No resource bonuses of any kind.",
 "tr": "Yapay zekâ tereddüt eder ve zayıf plan yapar. Hiçbir kaynak bonusu yoktur."
@@ -4811,6 +4823,30 @@
 "en": "Your goals",
 "tr": "Hedefleriniz"
 },
+"OVL_FRAME": {
+"en": "Frame {ms} ms ({fps} fps), worst {worst} ms",
+"tr": "Kare {ms} ms ({fps} k/sn), en kötü {worst} ms"
+},
+"OVL_MEM": {
+"en": "Memory {mem} MB, textures {tex} MB, objects {obj}",
+"tr": "Bellek {mem} MB, doku {tex} MB, nesne {obj}"
+},
+"OVL_NO_TURN": {
+"en": "No turn played yet",
+"tr": "Henüz tur oynanmadı"
+},
+"OVL_SLOWEST": {
+"en": "Slowest step {step} {ms} ms",
+"tr": "En yavaş adım {step} {ms} ms"
+},
+"OVL_TIER": {
+"en": "quality {tier}",
+"tr": "kalite {tier}"
+},
+"OVL_TURN": {
+"en": "Last turn {ms} ms",
+"tr": "Son tur {ms} ms"
+},
 "PANEL_COUNTRY": {
 "en": "Country",
 "tr": "Devlet"
@@ -5303,6 +5339,10 @@
 "en": "The file could not be written.",
 "tr": "Dosya yazılamadı."
 },
+"SAVE_FELL_BACK": {
+"en": "The last save was damaged, so an older autosave was loaded instead.",
+"tr": "Son kayıt hasarlıydı; bunun yerine daha eski bir otomatik kayıt yüklendi."
+},
 "SAVE_LAST": {
 "en": "Latest save",
 "tr": "Son kayıt"
@@ -5518,6 +5558,22 @@
 "SET_CONSENT": {
 "en": "Ad consent",
 "tr": "Reklam onayı"
+},
+"SET_DEVELOPER": {
+"en": "Developer",
+"tr": "Geliştirici"
+},
+"SET_DEV_EXPORT": {
+"en": "Export diagnostics",
+"tr": "Tanılama dosyasını dışa aktar"
+},
+"SET_DEV_HINT": {
+"en": "Shows frame time, last turn time and memory on screen, and keeps a log file that you can export and send to the developer. Off by default.",
+"tr": "Ekranda kare süresini, son tur süresini ve belleği gösterir; geliştiriciye gönderebileceğiniz bir günlük dosyası tutar. Varsayılan olarak kapalıdır."
+},
+"SET_DEV_OVERLAY": {
+"en": "Performance overlay",
+"tr": "Performans göstergesi"
 },
 "SET_DISPLAY": {
 "en": "Display & accessibility",

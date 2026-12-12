@@ -177,6 +177,24 @@ func load_slot(slot: String) -> Dictionary:
 	load_failed.emit(slot, first_reason)
 	return {"ok": false, "reason": first_reason}
 
+## Like load_slot, but when the slot (and its backup) cannot be read it tries the autosave slots, newest first.
+## `fell_back_to` names the slot that was loaded instead. A missing slot is not a failure to recover from (no fallback).
+func load_best(slot: String) -> Dictionary:
+	var res := load_slot(slot)
+	if res["ok"] or str(res.get("reason", "")) == "SAVE_ERR_MISSING" or str(res.get("reason", "")) == "SAVE_ERR_NEWER":
+		return res
+	var cands: Array = []
+	for m in list_saves():
+		var sl := str(m["slot"])
+		if sl != slot and (sl == "last" or sl.begins_with("auto_")) and not bool(m.get("corrupt", false)):
+			cands.append(sl)
+	for sl in cands:
+		var alt := load_slot(sl)
+		if alt["ok"]:
+			alt["fell_back_to"] = sl
+			return alt
+	return res
+
 func _load_file(path: String) -> Dictionary:
 	if not FileAccess.file_exists(path):
 		return {"ok": false, "reason": "SAVE_ERR_MISSING"}
@@ -196,6 +214,9 @@ func _load_file(path: String) -> Dictionary:
 	if ver > Const.SAVE_VERSION:
 		return {"ok": false, "reason": "SAVE_ERR_NEWER"}
 	var state: Dictionary = st
+	var shape := shape_errors(state)
+	if not shape.is_empty():
+		return {"ok": false, "reason": "SAVE_ERR_INVALID", "errors": shape}
 	state["version"] = ver
 	state = migrate(state)
 	RegionScope.migrate(state)
@@ -239,12 +260,28 @@ static func migrate(state: Dictionary) -> Dictionary:
 		state["version"] = v
 	return state
 
-## --- structural validation -------------------------------------------------------------------------------
-static func validate_state(s: Dictionary) -> Array:
+## Top-level type check that must pass before anything else touches a loaded state (a damaged but checksum-valid file must not crash the loader).
+const _DICT_KEYS := ["countries", "provinces", "armies", "wars", "relations", "market", "events"]
+
+static func shape_errors(s: Dictionary) -> Array:
 	var errs: Array = []
 	for key in ["countries", "provinces", "armies", "wars", "relations", "turn", "player", "market", "events"]:
 		if not s.has(key):
 			errs.append("missing key " + key)
+	for key in _DICT_KEYS:
+		if s.has(key) and not (s[key] is Dictionary):
+			errs.append("%s is not a table" % key)
+	if s.has("turn") and not (s["turn"] is int or s["turn"] is float):
+		errs.append("turn is not a number")
+	if s.has("player") and not (s["player"] is String):
+		errs.append("player is not a string")
+	if s.has("players") and not (s["players"] is Array):
+		errs.append("players is not a list")
+	return errs
+
+## --- structural validation -------------------------------------------------------------------------------
+static func validate_state(s: Dictionary) -> Array:
+	var errs := shape_errors(s)
 	if not errs.is_empty():
 		return errs
 	for pid in Defs.province_ids:
