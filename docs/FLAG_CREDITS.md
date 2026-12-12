@@ -12,10 +12,12 @@ CC BY-SA files are redistributed here unmodified apart from rasterisation/downsi
 | Alodia | [Possible Flag of the Kingdom of Alodia (c. 1350).svg](https://commons.wikimedia.org/wiki/File:Possible_Flag_of_the_Kingdom_of_Alodia_%28c._1350%29.svg) | Dekodrak | CC BY-SA 4.0 |
 | Aydin (beylik) | [Beylik of Aydin Flag.png](https://commons.wikimedia.org/wiki/File:Beylik_of_Aydin_Flag.png) | Own work | CC BY-SA 4.0 |
 | Banjar Sultanate | [Banjar Sultanate Flag.svg](https://commons.wikimedia.org/wiki/File:Banjar_Sultanate_Flag.svg) | Aday | CC BY-SA 4.0 |
+| Chagatai Khanate | [Flag of the Chagatay Khanate in the Catalan Atlas (published in1375).png](https://commons.wikimedia.org/wiki/File:Flag_of_the_Chagatay_Khanate_in_the_Catalan_Atlas_%28published_in1375%29.png) | पाटलिपुत्र | CC BY-SA 4.0 |
 | Champa | [Flag of Champa.jpg](https://commons.wikimedia.org/wiki/File:Flag_of_Champa.jpg) | Hilanfurball | CC BY-SA 4.0 |
 | Confederate Ireland | [Green harp flag of Ireland.svg](https://commons.wikimedia.org/wiki/File:Green_harp_flag_of_Ireland.svg) | Raymond1922A | CC BY-SA 3.0 |
 | Crimean Khanate | [Flag of the Crimean Khanate (15th century).svg](https://commons.wikimedia.org/wiki/File:Flag_of_the_Crimean_Khanate_%2815th_century%29.svg) | Ultimete | CC BY-SA 4.0 |
 | Dzungar Khanate | [Banner of the Dzungar Khanate.png](https://commons.wikimedia.org/wiki/File:Banner_of_the_Dzungar_Khanate.png) | HorseBro the hemionus | CC BY-SA 4.0 |
+| Hafsid dynasty | [Flag of the Hafsid Dynasty, 1550.png](https://commons.wikimedia.org/wiki/File:Flag_of_the_Hafsid_Dynasty,_1550.png) | Old!!man1234561234 | CC BY-SA 4.0 |
 | Hanthawaddy Kingdom (1287–1539) | [Golden Hintar flag of Burma.svg](https://commons.wikimedia.org/wiki/File:Golden_Hintar_flag_of_Burma.svg) | Historic flag of Burma-Myanmar.svg: The original uploader was Renetus at English Wikipedia. derivative work: User:Zscout370 (Return fire) | CC BY-SA 3.0 |
 | Holy Roman Empire | [Banner of the Holy Roman Emperor with haloes (1430-1806).svg](https://commons.wikimedia.org/wiki/File:Banner_of_the_Holy_Roman_Emperor_with_haloes_%281430-1806%29.svg) | David Liuzzo, eagle by N3MO | CC BY-SA 3.0 |
 | Icelandic Commonwealth | [Flag of The Icelandic Commonwealth.svg](https://commons.wikimedia.org/wiki/File:Flag_of_The_Icelandic_Commonwealth.svg) | Skjoldbro | CC BY-SA 4.0 |
@@ -30,6 +32,7 @@ CC BY-SA files are redistributed here unmodified apart from rasterisation/downsi
 | Kingdom of Kartli-Kakheti | [Flag of Kingdom of Kartli-Kakheti.svg](https://commons.wikimedia.org/wiki/File:Flag_of_Kingdom_of_Kartli-Kakheti.svg) | Althiphika | CC BY-SA 4.0 |
 | Kingdom of Mutapa | [Coat of arms granted in 1569 by the King of Portugal to Monomatapa.svg](https://commons.wikimedia.org/wiki/File:Coat_of_arms_granted_in_1569_by_the_King_of_Portugal_to_Monomatapa.svg) | Jpb1301 | CC BY-SA 3.0 |
 | Konbaung dynasty | [National flag of the Konbaung Empire.svg](https://commons.wikimedia.org/wiki/File:National_flag_of_the_Konbaung_Empire.svg) | Samhanin | CC BY-SA 3.0 |
+| Novgorod Republic | [Banner of the Novgorod Republic (c. 1385).svg](https://commons.wikimedia.org/wiki/File:Banner_of_the_Novgorod_Republic_%28c._1385%29.svg) | Dekodrak | CC BY-SA 4.0 |
 | Qajar Iran | [Imperial Emblem of the Qajar Dynasty (Lion and Sun).svg](https://commons.wikimedia.org/wiki/File:Imperial_Emblem_of_the_Qajar_Dynasty_%28Lion_and_Sun%29.svg) | Sodacan | CC BY-SA 3.0 |
 | Rasulid dynasty | [Flag of the Rasulid State The Red Rose.png](https://commons.wikimedia.org/wiki/File:Flag_of_the_Rasulid_State_The_Red_Rose.png) | Shohdi Alsofi | CC BY 4.0 |
 | Ryukyu Kingdom | [Merchant flag of the Ryukyu Kingdom.svg](https://commons.wikimedia.org/wiki/File:Merchant_flag_of_the_Ryukyu_Kingdom.svg) | Samhanin | CC BY 3.0 |
@@ -68,7 +71,9 @@ CC BY-SA files are redistributed here unmodified apart from rasterisation/downsi
 | Golden Horde | [Golden Horde flag 1339.svg](https://commons.wikimedia.org/wiki/File:Golden_Horde_flag_1339.svg) | Vorziblix | CC0 |
 | Goryeo | [Royal flag of Goryeo (Bong-gi).svg](https://commons.wikimedia.org/wiki/File:Royal_flag_of_Goryeo_%28Bong-gi%29.svg) | Samhanin | Public domain |
 | Joseon | [Flag of the king of Joseon.svg](https://commons.wikimedia.org/wiki/File:Flag_of_the_king_of_Joseon.svg) | Own work, Referenced manuscript in Kyujanggak, Seoul National University[1] | Public domain |
+| Kanem Empire | [Kanem flag from dulcerta 1339-pt.svg](https://commons.wikimedia.org/wiki/File:Kanem_flag_from_dulcerta_1339-pt.svg) | 4shizzal (talk · contribs) | CC0 |
 | Kanem–Bornu Empire | [Kanem flag from dulcerta 1339-pt.svg](https://commons.wikimedia.org/wiki/File:Kanem_flag_from_dulcerta_1339-pt.svg) | 4shizzal (talk · contribs) | CC0 |
+| Kara Koyunlu | [Qara Yusuf's war flag.png](https://commons.wikimedia.org/wiki/File:Qara_Yusuf's_war_flag.png) | Karakoyunlubeyy | CC0 |
 | Kashmir Sultanate | [Blood Flag.svg](https://commons.wikimedia.org/wiki/File:Blood_Flag.svg) | PapaRappa97 | Public domain |
 | Kazakh Khanate | [Flag of the Kazakh Khanate.svg](https://commons.wikimedia.org/wiki/File:Flag_of_the_Kazakh_Khanate.svg) | Traced by User:Slashme from Image:Kazakh Khanate.gif | Public domain |
 | Khanate of Bukhara | [War flag of Khanate of Bukhara.svg](https://commons.wikimedia.org/wiki/File:War_flag_of_Khanate_of_Bukhara.svg) | Samhanin | CC0 |
@@ -76,6 +81,7 @@ CC BY-SA files are redistributed here unmodified apart from rasterisation/downsi
 | Kingdom of Imerina | [Merina Kingdom flag.svg](https://commons.wikimedia.org/wiki/File:Merina_Kingdom_flag.svg) | Amit6 | Public domain |
 | Kingdom of Kongo | [Flag of the Kingdom of Kongo according to Giovanni Cavazzi da Montecuccolo.svg](https://commons.wikimedia.org/wiki/File:Flag_of_the_Kingdom_of_Kongo_according_to_Giovanni_Cavazzi_da_Montecuccolo.svg) | Oren neu dag | Public domain |
 | Kingdom of Mysore | [Flag of Kingdom of Mysore.svg](https://commons.wikimedia.org/wiki/File:Flag_of_Kingdom_of_Mysore.svg) | Samhanin | CC0 |
+| Kingdom of Tlemcen | [Flag of the Kingdom of Tlemcen (Book of All Kingdoms).svg](https://commons.wikimedia.org/wiki/File:Flag_of_the_Kingdom_of_Tlemcen_%28Book_of_All_Kingdoms%29.svg) | Original: traditional Vector: Fvasconcellos | Public domain |
 | Majapahit | [Naval flag of Majapahit Kingdom.svg](https://commons.wikimedia.org/wiki/File:Naval_flag_of_Majapahit_Kingdom.svg) | source: BP47Dhorifah, svg: Puck04 | Public domain |
 | Makuria | [The flag of the 'Kingdom of Dongola' (Makuria) in the "Book of all kingdoms" (C. 1350).svg](https://commons.wikimedia.org/wiki/File:The_flag_of_the_%27Kingdom_of_Dongola%27_%28Makuria%29_in_the_%22Book_of_all_kingdoms%22_%28C._1350%29.svg) | Unknown authorUnknown author | Public domain |
 | Mataram Sultanate | [Flag of the Mataram Sultanate.svg](https://commons.wikimedia.org/wiki/File:Flag_of_the_Mataram_Sultanate.svg) | Inayubhagya | CC0 |
@@ -89,4 +95,5 @@ CC BY-SA files are redistributed here unmodified apart from rasterisation/downsi
 | Sultanate of Muscat and Oman | [Flag of Muscat.svg](https://commons.wikimedia.org/wiki/File:Flag_of_Muscat.svg) | Unknown author (see the Commons file page) | Public domain |
 | Sultanate of Ternate | [Flag of the Ternate Sultanate.png](https://commons.wikimedia.org/wiki/File:Flag_of_the_Ternate_Sultanate.png) | Kailanmapper | CC0 |
 | Sultanate of Tidore | [Flag of the Sultanate of Tidore.png](https://commons.wikimedia.org/wiki/File:Flag_of_the_Sultanate_of_Tidore.png) | Fazoffic | Public domain |
+| Vijayanagara Empire | [Flag of the King of Vijayanagara in the Catalan Atlas (1375).png](https://commons.wikimedia.org/wiki/File:Flag_of_the_King_of_Vijayanagara_in_the_Catalan_Atlas_%281375%29.png) | Original creation 1375 (Catalan Atlas) | Public domain |
 | Zengid dynasty | [Zengid flag at the Battle of Inab (1149), in Passages d'outremer by Jean Colomb, 15th century (schematical).png](https://commons.wikimedia.org/wiki/File:Zengid_flag_at_the_Battle_of_Inab_%281149%29%2C_in_Passages_d%27outremer_by_Jean_Colomb%2C_15th_century_%28schematical%29.png) | 14th century author | Public domain |
