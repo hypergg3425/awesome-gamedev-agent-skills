@@ -237,7 +237,7 @@ static func process_turn(s: Dictionary, cid: String, rng: GameRng) -> void:
 			move.erase(pid)
 			continue
 		move[pid] = cur
-		if cur >= MOVE_RISING and float(p["unrest"]) > 55.0 and rng.chance(0.15) and not _rebels_in(s, pid) and pid != c["capital"]:
+		if cur >= MOVE_RISING and float(p["unrest"]) > 55.0 and rng.hazard(0.15) and not _rebels_in(s, pid) and pid != c["capital"]:
 			MilitarySystem.spawn_rebels(s, pid, 2.0)
 			GS.note(s, cid, "uprising", "NOTE_INDEPENDENCE_RISING", {"province": pid}, pid)
 		if cur >= MOVE_FREE and freed == "" and pid != c["capital"] and GS.owned(s, cid).size() > 2:

@@ -44,3 +44,14 @@ Findings:
 * Rebel armies stay below ~30 at turn 200 and never hold provinces (rebel_provs 0 in every sample).
 * Golden hash: `tests/golden.tscn` stores no reference value (it is a before/after comparison tool); the AI change alters AI behaviour from the moment a state is in debt, so hashes taken before this branch are not comparable. Not regenerated.
 * Open: the rest of the world's research is slow (average level flat for 60 turns); not tuned here.
+
+## Workstream AN: simulation LOD balance probe (`tests/sim_balance.tscn`, 200 turns, difficulty normal, all AI, seeds 1-3, extended map; off = full detail, on = SimLod)
+| Scenario | alive off / on | largest empire share (peak) off / on | bankrupt at t=200 off / on | debt > 2000 | wars > 40 turns off / on | rebel armies off / on |
+|---|---|---|---|---:|---|---|
+| modern_world | 165.0 / 164.7 | 8% / 8% | 9.0 / 8.7 | 0 / 0 | 0.3 / 0.0 | 2.0 / 1.7 |
+| medieval_europe | 161.7 / 166.0 | 5% / 6% | 25.7 / 28.3 | 0 / 0 | 1.3 / 1.3 | 26.0 / 33.0 |
+| hundred_years_war | 137.0 / 138.3 | 5% / 5% | 19.3 / 17.7 | 0 / 0 | 1.7 / 1.0 | 18.3 / 16.3 |
+| age_of_revolutions | 81.3 / 81.7 | 13% / 13% | 4.0 / 4.0 | 0 / 0 | 0.7 / 1.7 | 3.0 / 6.0 |
+| early_modern | 123.0 / 120.0 | 12% / 11% | 11.7 / 8.7 | 0 / 0 | 0.0 / 0.3 | 13.7 / 12.7 |
+| industrial_era | game ends before t=200 in both modes; peak share 16/17/16% (GBR) off vs 16/16/14% on | | | | | |
+No snowballing, no new bankruptcy trend, no stuck wars; the largest difference is rebel armies in medieval_europe (26 -> 33) and age_of_revolutions (3 -> 6), small absolute numbers from far micro-states whose uprising checks run on due turns. Statistical equivalence over 100 turns (6 seeds, 3 scenarios): PERFORMANCE_REPORT.md, workstream AN.

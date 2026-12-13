@@ -93,11 +93,12 @@ static func run(s: Dictionary, cid: String) -> void:
 	if rng.chance(float(P["skip"])) and int(s["turn"]) % 2 == 0:
 		return
 	# micro states (<= 2 provinces) at peace act every third turn, staggered by tag: keeps 170-country scenarios fast
-	if (int(s["turn"]) + hash(cid)) % 3 != 0 and GS.owned(s, cid).size() <= 2 and GS.wars_of(s, cid).is_empty():
+	var far := SimLod.ai_far(s, cid)   # a tier-2 country plans everything at once on its due turns (SimLod replaces the staggering below)
+	if not far and (int(s["turn"]) + hash(cid)) % 3 != 0 and GS.owned(s, cid).size() <= 2 and GS.wars_of(s, cid).is_empty():
 		return
 	_economy(s, cid, ai, P, W, rng)
 	# a country at peace plans its research, forces and diplomacy every second turn (staggered by tag); wars are handled every turn
-	if (int(s["turn"]) + hash(cid)) % 2 == 1 and GS.wars_of(s, cid).is_empty():
+	if not far and (int(s["turn"]) + hash(cid)) % 2 == 1 and GS.wars_of(s, cid).is_empty():
 		return
 	_research(s, cid, ai, W, rng)
 	_military(s, cid, ai, P, W, rng)
@@ -107,11 +108,12 @@ static func run(s: Dictionary, cid: String) -> void:
 static func _native_turn(s: Dictionary, cid: String, ai: Dictionary, rng: GameRng) -> void:
 	# tribes keep a modest defensive force and rebuild it slowly
 	var c: Dictionary = s["countries"][cid]
-	if (int(s["turn"]) + hash(cid)) % 3 == 0:
+	var far := SimLod.ai_far(s, cid)
+	if far or (int(s["turn"]) + hash(cid)) % 3 == 0:
 		_economy(s, cid, ai, params(s), PERS_W["isolationist"], rng)
 		_research(s, cid, ai, PERS_W["isolationist"], rng)
 	var want := maxf(2.0, DiplomacySystem.total_pop(s, cid) * 0.0009)
-	if my_regiments(s, cid) < want and float(c["manpower"]) > 2.0 and float(c["gold"]) > 20.0 and int(s["turn"]) % 3 == 0:
+	if my_regiments(s, cid) < want and float(c["manpower"]) > 2.0 and float(c["gold"]) > 20.0 and (far or int(s["turn"]) % 3 == 0):
 		var u := UnitUtil.best_of(s, cid, "infantry")
 		var owned := GS.owned(s, cid)
 		if u != "" and not owned.is_empty():

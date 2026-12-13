@@ -26,6 +26,15 @@ func randf_range(a: float, b: float) -> float:
 func chance(p: float) -> bool:
 	return _rng.randf() < p
 
+## Per-turn hazards (death, revolt, uprising...). While the simulation is level-of-detail compensating (`haz_k` > 1, see SimLod) one roll stands for
+## `haz_k` turns: 1 - (1-p)^k. With haz_k == 1 this is exactly `chance(p)`.
+var haz_k := 1
+
+func hazard(p: float) -> bool:
+	if haz_k == 1:
+		return _rng.randf() < p
+	return _rng.randf() < 1.0 - pow(1.0 - clampf(p, 0.0, 1.0), float(haz_k))
+
 func pick(arr: Array) -> Variant:
 	if arr.is_empty():
 		return null

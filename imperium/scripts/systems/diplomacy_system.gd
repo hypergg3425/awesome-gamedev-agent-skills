@@ -1028,15 +1028,15 @@ static func _rel_pair(s: Dictionary, k: String) -> PackedStringArray:
 ## each with DRIFT_PERIOD turns' worth of movement: the same speed on average at a quarter of the cost.
 const DRIFT_PERIOD := 4
 
-static func _drift_opinion(s: Dictionary, r: Dictionary, x: String, y: String) -> void:
+static func _drift_opinion(s: Dictionary, r: Dictionary, x: String, y: String, period: int = DRIFT_PERIOD) -> void:
 	var op: Dictionary = r["op"]
 	var cur := float(op.get(x, 0.0))
-	var k := float(DRIFT_PERIOD)
+	var k := float(period)
 	cur += clampf((_target_opinion_r(s, x, y, r) - cur) * (1.0 - pow(0.88, k * 0.5)), -4.0 * k, 4.0 * k)
 	var imp: Dictionary = r["improving"]
 	if int(imp.get(x, 0)) > 0:
 		cur += 2.5 * k
-		imp[x] = maxi(0, int(imp[x]) - DRIFT_PERIOD / 2)
+		imp[x] = maxi(0, int(imp[x]) - period / 2)
 	if GS.at_war(s, x, y):
 		cur -= 0.75 * k
 	op[x] = clampf(cur, Const.OPINION_MIN, Const.OPINION_MAX)
@@ -1048,6 +1048,8 @@ static func process_turn(s: Dictionary) -> void:
 	var slot := int(s["turn"]) % DRIFT_PERIOD
 	var cs: Dictionary = s["countries"]
 	var ki := -1
+	var lod: Variant = s.get("lod")
+	var ltier: Dictionary = (lod as Dictionary)["tier"] if lod != null else {}
 	for k in _sorted_rel_keys(s):
 		ki += 1
 		if ki % DRIFT_PERIOD != slot:
@@ -1058,11 +1060,17 @@ static func process_turn(s: Dictionary) -> void:
 		var b: String = ab[1]
 		if not cs.get(a, {}).get("alive", false) or not cs.get(b, {}).get("alive", false):
 			continue
-		_drift_opinion(s, r, a, b)
-		_drift_opinion(s, r, b, a)
+		var period := DRIFT_PERIOD
+		if lod != null and int(ltier.get(a, 0)) >= 2 and int(ltier.get(b, 0)) >= 2:
+			# two far dormant countries: each of their records drifts a quarter as often, moving four times as far (SimLod)
+			if (ki / DRIFT_PERIOD + int(s["turn"]) / DRIFT_PERIOD) % SimLod.FAR_DRIFT_MULT != 0:
+				continue
+			period = DRIFT_PERIOD * SimLod.FAR_DRIFT_MULT
+		_drift_opinion(s, r, a, b, period)
+		_drift_opinion(s, r, b, a, period)
 		GS.rel_touch_key(s, k)
 		var warring := GS.at_war(s, a, b)
-		r["trust"] = clampf(float(r["trust"]) + float(DRIFT_PERIOD) * 0.5 * (0.5 if r["alliance"] else (-0.2 if warring else 0.0)), 0.0, 100.0)
+		r["trust"] = clampf(float(r["trust"]) + float(period) * 0.5 * (0.5 if r["alliance"] else (-0.2 if warring else 0.0)), 0.0, 100.0)
 		# allies at war with each other break up
 		if r["alliance"] and warring:
 			r["alliance"] = false

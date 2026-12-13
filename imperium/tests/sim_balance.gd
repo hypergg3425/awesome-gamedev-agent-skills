@@ -11,6 +11,8 @@ func _ready() -> void:
 	var def: Dictionary = Defs.all_scenarios()[sc]
 	var s := ScenarioLoader.build(def, def["default_player"], diff, seed_v)
 	s["players"] = []
+	if a.size() > 4 and a[4] != "off":
+		s["sim_lod"] = a[4]   # on | auto (absent = off = full detail)
 	var t0 := Time.get_ticks_msec()
 	var peak_share := 0.0
 	var peak_cid := ""
@@ -26,7 +28,7 @@ func _ready() -> void:
 			if float(m["top_share"]) > peak_share:
 				peak_share = float(m["top_share"])
 				peak_cid = str(m["top"])
-	print("DONE %s seed=%d turns=%d peak_share=%.2f (%s) %d ms valid=%s" % [sc, seed_v, turns, peak_share, peak_cid, Time.get_ticks_msec() - t0, str(Saves.validate_state(s).is_empty())])
+	print("DONE lod=%s %s seed=%d turns=%d peak_share=%.2f (%s) %d ms valid=%s" % [str(s.get("sim_lod", "off")), sc, seed_v, turns, peak_share, peak_cid, Time.get_ticks_msec() - t0, str(Saves.validate_state(s).is_empty())])
 	get_tree().quit(0)
 
 func _sample(s: Dictionary) -> Dictionary:

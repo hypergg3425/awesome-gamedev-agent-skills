@@ -235,12 +235,23 @@ static func credit_limit(s: Dictionary, cid: String) -> float:
 	return (120.0 + maxf(0.0, float(b.get("income", 20.0))) * 6.0) * (1.0 + float(m.get("credit", 0.0))) * EconomyDepth.limit_factor(s["countries"][cid])
 
 ## Apply a country's economic turn. Returns the budget used.
-static func process_turn(s: Dictionary, cid: String) -> Dictionary:
+## `light` (SimLod): integrates the budget cached at the last full update instead of recomputing it (see SimLodTick.can_light).
+static func process_turn(s: Dictionary, cid: String, light: bool = false) -> Dictionary:
 	var c: Dictionary = s["countries"][cid]
 	if not c["alive"]:
 		return {}
-	var b := budget(s, cid)
-	var m := Mods.country(s, cid)
+	var b: Dictionary
+	var m: Dictionary
+	if light:
+		b = c["budget"]
+		b.erase("leak")
+		m = {"admin_cap": b["lod_adm"], "manpower_recovery": b["lod_mpr"]}
+	else:
+		b = budget(s, cid)
+		m = Mods.country(s, cid)
+		if s.has("lod"):
+			b["lod_adm"] = float(m.get("admin_cap", 0.0))
+			b["lod_mpr"] = float(m.get("manpower_recovery", 0.0))
 	# --- gold
 	var export_done := false
 	c["gold"] = float(c["gold"]) + float(b["income"]) - float(b["expenses"])

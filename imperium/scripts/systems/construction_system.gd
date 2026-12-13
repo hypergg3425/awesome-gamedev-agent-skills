@@ -201,7 +201,7 @@ static func demolish(s: Dictionary, cid: String, pid: String, bid: String) -> bo
 		p["buildings"][bid] = lv
 	return true
 
-static func process_turn(s: Dictionary, cid: String) -> void:
+static func process_turn(s: Dictionary, cid: String, k: int = 1) -> void:
 	for pid in GS.owned(s, cid):
 		var p: Dictionary = s["provinces"][pid]
 		if (p["queue"] as Array).is_empty():
@@ -210,7 +210,7 @@ static func process_turn(s: Dictionary, cid: String) -> void:
 			continue   # work halts while occupied / besieged
 		var done: Array = []
 		for q in p["queue"]:
-			q["left"] = int(q["left"]) - 1
+			q["left"] = int(q["left"]) - k
 			if int(q["left"]) <= 0:
 				done.append(q)
 		for q in done:

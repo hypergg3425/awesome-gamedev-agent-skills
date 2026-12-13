@@ -148,6 +148,7 @@ func end_turn() -> Dictionary:
 		state_changed.emit()
 		return {"ok": true, "passed": true}
 	turn_busy = true
+	state["sim_lod"] = str(Settings.get_value("sim_lod"))
 	var summary := TurnManager.end_turn(state)
 	turn_busy = false
 	return _finish_turn(summary)
@@ -159,6 +160,7 @@ func end_turn_sliced(on_progress: Callable, slice_ms: float = 40.0) -> Dictionar
 	if not chk["ok"] or (state["players"].size() > 1 and hotseat_index < state["players"].size() - 1):
 		return end_turn()
 	turn_busy = true
+	state["sim_lod"] = str(Settings.get_value("sim_lod"))
 	var run := TurnManager.begin_turn(state)
 	while not run.advance(slice_ms):
 		on_progress.call(run.progress())

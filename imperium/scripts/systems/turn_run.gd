@@ -76,6 +76,7 @@ func _begin() -> bool:
 	s["_c"]["demand"] = {}
 	GS.rebuild_caches(s)
 	Mods.invalidate(s)
+	SimLod.update(s)
 	_alive = GS.alive_countries(s)
 	return true
 
@@ -85,7 +86,7 @@ func _ai() -> bool:
 	while _i < _alive.size() and not _spent(t0):
 		var cid: String = _alive[_i]
 		_i += 1
-		if cid not in s["players"]:
+		if cid not in s["players"] and SimLod.ai_runs(s, cid):
 			AISystem.run(s, cid)
 	if _i < _alive.size():
 		return false
@@ -174,15 +175,23 @@ func _economy() -> bool:
 	while _i < _alive.size() and not _spent(t0):
 		var cid: String = _alive[_i]
 		_i += 1
-		var b := EconomySystem.process_turn(s, cid)
+		var light := not SimLod.due(s, cid) and SimLodTick.can_light_economy(s["countries"][cid]) and GS.wars_of(s, cid).is_empty()
+		var b := EconomySystem.process_turn(s, cid, light)
 		if b.is_empty():
 			continue
 		for k in b["mats"]:
 			_production[k] = float(_production.get(k, 0.0)) + float(b["mats"][k])
 		_production["food"] = float(_production.get("food", 0.0)) + float(b["food_prod"])
-		ConstructionSystem.process_turn(s, cid)
+		if light:
+			SimLodTick.research(s["countries"][cid])
+			continue
+		var k := SimLod.elapsed(s, cid)
+		ConstructionSystem.process_turn(s, cid, k)
 		TechSystem.process_turn(s, cid)
+		var rng := GS.rng_of(s)
+		rng.haz_k = k
 		SimExt.economy_phase(s, cid)
+		rng.haz_k = 1
 	if _i < _alive.size():
 		return false
 	_lap("economy")
@@ -197,9 +206,16 @@ func _population() -> bool:
 
 func _politics() -> bool:
 	var t0 := Time.get_ticks_usec()
+	var rng := GS.rng_of(s)
 	while _i < _alive.size() and not _spent(t0):
-		PoliticsSystem.process_turn(s, _alive[_i])
+		var cid: String = _alive[_i]
 		_i += 1
+		if not SimLod.due(s, cid) and SimLodTick.can_light_politics(s["countries"][cid]) and GS.wars_of(s, cid).is_empty():
+			SimLodTick.politics(s, cid)
+			continue
+		rng.haz_k = SimLod.elapsed(s, cid)
+		PoliticsSystem.process_turn(s, cid)
+		rng.haz_k = 1
 	return _i >= _alive.size()
 
 func _market() -> bool:
@@ -244,6 +260,7 @@ func _finish_balance() -> bool:
 			cc["debt"] = float(cc["debt"]) - float(cc["gold"])
 			cc["gold"] = 0.0
 	s["turn"] = int(s["turn"]) + 1
+	SimLod.finish(s)
 	return true
 
 func _caches() -> bool:

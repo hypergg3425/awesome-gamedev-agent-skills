@@ -273,17 +273,18 @@ static func process_turn(s: Dictionary, cid: String, rng: GameRng) -> void:
 	var mods := Mods.country(s, cid)
 	var raw := _raw_influence(s, cid, c)
 	var any_low := false
+	var lk := rng.haz_k   # turns this call stands for (SimLod); 1 = every turn
 	for fid in FACTIONS:
 		var f: Dictionary = fs["f"][fid]
-		f["inf"] = lerpf(float(f["inf"]), float(raw[fid]), 0.2)
-		f["loy"] = lerpf(float(f["loy"]), _loyalty_target(s, cid, c, fid, mods), 0.15)
+		f["inf"] = lerpf(float(f["inf"]), float(raw[fid]), SimLod.rate(0.2, lk))
+		f["loy"] = lerpf(float(f["loy"]), _loyalty_target(s, cid, c, fid, mods), SimLod.rate(0.15, lk))
 		if float(f["loy"]) < 22.0 and float(f["inf"]) >= 0.15:
-			f["low"] = int(f["low"]) + 1
+			f["low"] = int(f["low"]) + lk
 			any_low = true
 		else:
-			f["low"] = maxi(0, int(f["low"]) - 1)
+			f["low"] = maxi(0, int(f["low"]) - lk)
 	# corruption drifts towards its target
-	fs["corr"] = clampf(lerpf(float(fs["corr"]), corruption_target(s, cid, c), 0.05), 0.0, 100.0)
+	fs["corr"] = clampf(lerpf(float(fs["corr"]), corruption_target(s, cid, c), SimLod.rate(0.05, lk)), 0.0, 100.0)
 	_enforce_tax_cap(s, cid, c)
 	GovMechanics.process(s, cid, c, rng)
 	_process_demands(s, cid, c)
@@ -291,7 +292,7 @@ static func process_turn(s: Dictionary, cid: String, rng: GameRng) -> void:
 	_process_transition(s, cid, c)
 	# stability feedback: loyal factions steady the realm, angry powerful ones shake it
 	c["stability"] = clampf(float(c["stability"]) + (mean_loyalty(c) - 50.0) * 0.012 - maxf(0.0, corruption(c) - 40.0) * 0.004, 0.0, 100.0)
-	c["prestige"] = float(c["prestige"]) + float(mods.get("prestige", 0.0)) * 6.0
+	c["prestige"] = float(c["prestige"]) + float(mods.get("prestige", 0.0)) * 6.0 * float(lk)
 	if any_low:
 		_check_unrest_outcomes(s, cid, c, rng)
 	_check_coup(s, cid, c, rng)
@@ -314,7 +315,7 @@ static func _check_unrest_outcomes(s: Dictionary, cid: String, c: Dictionary, rn
 			_faction_uprising(s, cid, c, fid, rng)
 			fs["uprising_cool"] = int(s["turn"]) + 12
 		var civil := float(politics_of(c).get("civil", 1.0)) * (2.0 if fs["trans"] != null else 1.0)
-		if low >= 10 and prov >= 6 and int(fs["civil_cool"]) <= int(s["turn"]) and float(c["stability"]) < 32.0 and rng.chance(0.06 * civil):
+		if low >= 10 and prov >= 6 and int(fs["civil_cool"]) <= int(s["turn"]) and float(c["stability"]) < 32.0 and rng.hazard(0.06 * civil):
 			CivilWar.start(s, cid, "faction", fid, "", rng)
 			return
 
@@ -359,7 +360,7 @@ static func coup_chance(s: Dictionary, cid: String, c: Dictionary) -> float:
 
 static func _check_coup(s: Dictionary, cid: String, c: Dictionary, rng: GameRng) -> void:
 	var p := coup_chance(s, cid, c)
-	if p > 0.0 and rng.chance(p):
+	if p > 0.0 and rng.hazard(p):
 		coup(s, cid, rng)
 
 static func coup(s: Dictionary, cid: String, rng: GameRng) -> void:

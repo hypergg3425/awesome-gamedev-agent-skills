@@ -9,8 +9,10 @@ func _ready() -> void:
 	var def: Dictionary = Defs.all_scenarios()[sc]
 	var s := ScenarioLoader.build(def, def["default_player"], "normal", int(a[2]) if a.size() > 2 else 1)
 	s["players"] = []
+	if a.size() > 3 and a[3] != "off":
+		s["sim_lod"] = a[3]   # on | auto | off (absent = off = the old behaviour)
 	for i in turns:
 		TurnManager.end_turn(s)
 	var txt := JSON.stringify(Saves.export_state(s), "", false, true)
-	print("GOLDEN %s %s turns=%d hash=%d" % [sc, Defs.map_set, turns, txt.hash()])
+	print("GOLDEN %s %s turns=%d hash=%d lod=%s" % [sc, Defs.map_set, turns, txt.hash(), str(s.get("sim_lod", "off"))])
 	get_tree().quit()
