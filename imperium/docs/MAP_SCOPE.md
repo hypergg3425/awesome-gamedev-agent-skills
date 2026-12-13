@@ -13,6 +13,7 @@ Typical result on the 1452-province map: 435-450 provinces, 23-50 polities (USA 
 `state["scope"] = {mode, in, anchors, prov_in}`; outer countries carry `outer: true`, outer provinces `outer: true`. A missing record is Whole world (old saves load unchanged; `RegionScope.migrate` only drops stray flags). `validate_state` calls `RegionScope.validate`.
 
 ## Outer world = frozen frontier
+The theatre edge (playable land next to the backdrop) is drawn with its own amber border class (`BorderLines.CLS_FRONTIER`); the backdrop is dimmed more strongly.
 * `GS.alive_countries` excludes outer countries, so AI, economy, politics, events, tech, diplomacy upkeep and victory never touch them.
 * Province loops (population, migration, province calc, demand, sieges, diplomacy index) use `RegionScope.active_pids`; trade is clipped (outer provinces are unowned for routing and payouts); quantisation skips outer entries.
 * Armies/fleets of outer polities are deleted at start, inner armies on outer land go home, wars lose outer participants (a war that loses a side is removed), occupation across the border is undone. Alliances with outer polities stay on paper but cannot be called.

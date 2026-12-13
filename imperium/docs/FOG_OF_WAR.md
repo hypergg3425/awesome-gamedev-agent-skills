@@ -16,7 +16,8 @@ units, not their neighbours."
 | ally, vassal, overlord: owned / controlled provinces and the provinces their armies stand in | exactly those provinces (0 hops) | same |
 | modifier `vision_range` | +N hops on the viewer's own reach and on spy seeds | same |
 | espionage | level >= 2 the target's capital + 1 hop, level >= 4 the whole target | same |
-| fleets | foreign fleets in ports of the sea zones where own / allied fleets sit (separate naval set) | same |
+| own fleets | foreign fleets in ports of the sea zones where the viewer's own fleets sit (separate naval set) | same |
+| ally / vassal / overlord fleets | only the port they stand in (like allied armies); never the rest of their sea zone | same |
 
 A hop is a land neighbour or the far shore of a strait. Allies therefore reveal their whole territory and every unit inside it, but
 never the ring around it: an enemy army standing next to an ally's border is not visible through the ally. Truce partners and

@@ -248,7 +248,7 @@ func test_visible_things_lie_inside_the_allowed_radius() -> void:
 						nxt.append(nb)
 			frontier = nxt
 		var zones := {}
-		for cid in group:
+		for cid in [me]:
 			for aid in GS.armies_of(s, cid):
 				if bool(s["armies"][aid].get("naval", false)):
 					zones[SeaZones.zone_of_fleet(s["armies"][aid])] = true

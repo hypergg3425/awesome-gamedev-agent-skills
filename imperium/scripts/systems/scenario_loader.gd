@@ -231,17 +231,20 @@ static func build(def_in: Dictionary, player: String, difficulty: String = "norm
 			dev += 1.0
 			pop *= 1.25
 		dev = clampf(dev, 0.2, 10.0)
-		var religion := _override_for(rel_over, pid)
-		if religion == "":
-			religion = default_religion(pd, year, str(cstate.get("religion", "")))
-			if religion == "animist" or religion == "":
-				religion = str(cstate.get("religion", "animist")) if str(cstate.get("native", "")) == "" else religion
-			# the owning country's faith applies to provinces of its own culture
-			if cstate.get("culture", "") == pd["culture"] and cstate.get("religion", "") != "":
-				religion = str(cstate["religion"])
 		var culture: String = _override_for(cul_over, pid)
 		if culture == "":
 			culture = pd["culture"]
+		var religion := _override_for(rel_over, pid)
+		if religion == "":
+			# faith follows the scenario's culture of the province (an overridden culture must not keep the map culture's faith)
+			var pd_c: Dictionary = pd.duplicate()
+			pd_c["culture"] = culture
+			religion = default_religion(pd_c, year, str(cstate.get("religion", "")))
+			if religion == "animist" or religion == "":
+				religion = str(cstate.get("religion", "animist")) if str(cstate.get("native", "")) == "" else religion
+			# the owning country's faith applies to provinces of its own culture
+			if cstate.get("culture", "") == culture and cstate.get("religion", "") != "":
+				religion = str(cstate["religion"])
 		var rs: Dictionary = {"owner": owner, "controller": owner, "pop": snappedf(pop, 0.1), "dev": snappedf(dev, 0.1),
 			"buildings": {}, "queue": [], "stab": 60.0, "unrest": 0.0, "culture": culture, "religion": religion,
 			"classes": _default_classes(pd, dev), "literacy": 0.02 + 0.01 * dev, "urban": clampf(0.04 + 0.025 * dev, 0.03, 0.5),

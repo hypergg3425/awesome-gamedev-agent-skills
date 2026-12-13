@@ -31,3 +31,11 @@ Autoloads do not resolve inside `-s` scripts: tests run from a *scene* (`tests/t
 
 ## Style
 Typed GDScript, tabs, `:=` only when the type is certain (not for `Dictionary.get()`/Variant). New `class_name` ⇒ re-import. Keep turn time < ~0.6 s on desktop for the largest scenario.
+
+## Claude Code Game Studios (installed framework)
+The studio framework (`donchitos/claude-code-game-studios` v1.3.0, MIT) is installed: `.claude/` (agents, skills, hooks, rules), `project.yaml` (engine = Godot 4.7 GDScript, `code_root: scripts`, `test_root: tests`, rigor minimal), `studio-tests/`. The IMPERIUM rules above stay authoritative; where the framework's generic coding standards differ, the architecture rules above win.
+- Start Claude Code in the repository root (hooks and deny rules load only there). Entry points: `/start`, `/next-step`, `/help`, `/project-settings`.
+- Collaboration protocol: ask before writing design/production artifacts; no commits without being asked.
+- Engine reference: @docs/engine-reference/godot/VERSION.md
+- Session checkpoint: `production/session-state/active.md` (gitignored).
+- Framework hooks only check; they never touch game code. Update notice (network) can be switched off with `/project-settings --local updates.check=false`.

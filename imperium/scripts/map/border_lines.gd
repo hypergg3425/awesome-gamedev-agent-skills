@@ -10,6 +10,7 @@ const CLS_PROVINCE := 0
 const CLS_COUNTRY := 1
 const CLS_FRONT := 2
 const CLS_HIDDEN := 3   ## inside one outer-world polity (regional map scope): not drawn
+const CLS_FRONTIER := 4   ## theatre edge of a regional map scope: playable land next to the frozen, impassable backdrop
 
 var view: MapView
 var _mat: ShaderMaterial
@@ -18,6 +19,7 @@ var _tex: ImageTexture
 var n_entries := 0
 var _has_front := false
 var _has_country := false
+var _has_frontier := false
 var vertex_count := 0
 
 func setup(v: MapView, geom: MapGeometry) -> void:
@@ -66,6 +68,7 @@ func set_classes(classes: PackedByteArray) -> void:
 	_tex.update(_img)
 	_has_front = classes.count(CLS_FRONT) > 0
 	_has_country = classes.count(CLS_COUNTRY) > 0
+	_has_frontier = classes.count(CLS_FRONTIER) > 0
 	update_zoom(view.zoom)
 
 func apply_colors() -> void:
@@ -92,6 +95,8 @@ func update_zoom(z: float) -> void:
 	var widest := 0.45
 	if _has_country:
 		widest = 2.3
+	if _has_frontier:
+		widest = 3.0
 	if _has_front:
 		widest = 3.5
 	_mat.set_shader_parameter("max_half", widest)

@@ -11,6 +11,17 @@ for f in glob.glob(ROOT + '/scripts/**/*.gd', recursive=True):
     src = re.sub(r'(?:get_environment|has_feature|get_setting|get_meta|is_action_pressed)\(\s*"[A-Z0-9_]+"', '', src)
     for m in pat.finditer(src):
         keys.add(m.group(1))
+# shader #define variants prepended by MapView (OCEAN_ANIM, RELIEF_LITE, ...) are not Loc keys
+defines = set()
+for f in glob.glob(ROOT + '/assets/shaders/*.gdshader'):
+    defines |= set(re.findall(r'#(?:define|ifdef|ifndef)\s+([A-Z][A-Z0-9_]+)', open(f, encoding='utf-8').read()))
+keys -= defines
+# hint ids (hints.gd IDS) are looked up as "HINT_" + id; the bare ids are not keys
+hint_src = open(ROOT + '/scripts/ui/campaign/hints.gd', encoding='utf-8').read()
+m = re.search(r'IDS[^=]*=\s*\[([^\]]*)\]', hint_src)
+hint_ids = set(re.findall(r'"([A-Z0-9_]+)"', m.group(1))) if m else set()
+keys -= hint_ids
+keys |= {'HINT_' + h for h in hint_ids}
 # concatenated families: "PREFIX_" + something
 fam = set(re.findall(r'"([A-Z]+_)"\s*\+', open(ROOT + '/scripts/ui/campaign/panels_economy.gd').read()))
 D = ROOT + '/data/'

@@ -162,6 +162,47 @@ func test_ally_army_visible_and_foreign_beyond_not() -> void:
 	eq(VisionSystem.armies_seen_at(s, me, c["F"], true).size(), 0, "province list agrees")
 	eq(FogIntel.strength(s, me, "REB", true)["kind"], FogIntel.UNKNOWN, "strength estimate agrees")
 
+## Allied fleets reveal only the port they stand in; own fleets still watch their whole sea zone.
+func test_allied_fleet_does_not_reveal_zone() -> void:
+	VisionSystem.mode = VisionSystem.STANDARD
+	var c := _build()
+	if c.is_empty():
+		fail("hand-built case missing")
+		return
+	var s: Dictionary = c["s"]
+	var me: String = c["me"]
+	var ally: String = c["ally"]
+	var ship := ""
+	for u in Defs.units:
+		if bool(Defs.units[u]["naval"]):
+			ship = u
+			break
+	ok(ship != "", "a naval unit exists")
+	var pa := ""
+	var pb := ""
+	var vis0 := VisionSystem.visible_set(s, me, true)
+	for zid in SeaZones.zone_ids():
+		var free: Array = SeaZones.members(zid).filter(func(q: String) -> bool: return not vis0.has(q))
+		if free.size() >= 2:
+			pa = free[0]
+			pb = free[1]
+			break
+	ok(pa != "", "an unseen sea zone with two ports exists")
+	if pa == "":
+		return
+	var af := MilitarySystem.create_army(s, ally, pa, {ship: 1.0})
+	var ff := MilitarySystem.create_army(s, "REB", pb, {ship: 1.0})
+	GS.armies_dirty(s)
+	GS.rebuild_caches(s)
+	ok(VisionSystem.army_visible(s, me, s["armies"][af]), "allied fleet itself visible")
+	ok(not VisionSystem.army_visible(s, me, s["armies"][ff]), "foreign fleet in another port of the ally's zone stays hidden")
+	ok(not VisionSystem.visible_set(s, me, true).has(pb), "allied fleet does not reveal the rest of its sea zone")
+	var mf := MilitarySystem.create_army(s, me, pa, {ship: 1.0})
+	GS.armies_dirty(s)
+	GS.rebuild_caches(s)
+	ok(VisionSystem.army_visible(s, me, s["armies"][ff]), "own fleet in the zone reveals the foreign fleet")
+	s["armies"].erase(mf)
+
 func test_mode_off_and_legacy_migration() -> void:
 	eq(VisionSystem.mode_from_legacy(true), VisionSystem.STANDARD, "old on -> standard")
 	eq(VisionSystem.mode_from_legacy(false), VisionSystem.OFF, "old off -> off")

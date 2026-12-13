@@ -19,6 +19,10 @@ uniform vec4 front_col : source_color = vec4(0.85, 0.1, 0.06, 0.95);
 uniform vec4 front_glow : source_color = vec4(0.9, 0.12, 0.08, 0.3);
 uniform float front_half = 1.5;
 uniform float front_glow_half = 3.5;
+uniform vec4 frontier_col : source_color = vec4(0.98, 0.80, 0.30, 0.95);
+uniform vec4 frontier_halo : source_color = vec4(0.05, 0.04, 0.08, 0.55);
+uniform float frontier_half = 1.1;
+uniform float frontier_halo_half = 2.8;
 varying float side;
 varying flat float entry;
 void vertex() {
@@ -29,12 +33,13 @@ void vertex() {
 void fragment() {
 	int id = int(entry + 0.5);
 	float cls = floor(texelFetch(cls_tex, ivec2(id % 128, id / 128), 0).r * 255.0 + 0.5);
-	if (cls > 2.5) { discard; }
+	if (cls > 2.5 && cls < 3.5) { discard; }
 	float core_half = prov_half;
 	float outer_half = prov_half * prov_visible;
 	vec4 core = prov_col;
 	vec4 halo = vec4(prov_col.rgb, 0.0);
-	if (cls > 1.5) { core_half = front_half; outer_half = front_glow_half; core = front_col; halo = front_glow; }
+	if (cls > 3.5) { core_half = frontier_half; outer_half = frontier_halo_half; core = frontier_col; halo = frontier_halo; }
+	else if (cls > 1.5) { core_half = front_half; outer_half = front_glow_half; core = front_col; halo = front_glow; }
 	else if (cls > 0.5) { core_half = country_half; outer_half = country_halo_half; core = country_col; halo = country_halo; }
 	float d = abs(side) * (max_half + 0.5);
 	float ac = core.a * mix(step(d, core_half), clamp(core_half + 0.5 - d, 0.0, 1.0), feather);

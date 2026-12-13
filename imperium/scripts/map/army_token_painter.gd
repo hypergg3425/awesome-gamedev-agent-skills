@@ -55,8 +55,8 @@ static func _token(ci: CanvasItem, font: Font, t: Dictionary, sp: Vector2, sc: f
 	var rim := rim_color(t)
 	var ghost: bool = t.get("ghost", false)   # last-known position (fog of war): faded, count shown as "?"
 	if ghost:
-		col = Color(col, 0.4)
-		rim = Color(rim, 0.45)
+		col = Color(col, 0.62)
+		rim = Color(rim, 0.85)
 	var sel: bool = t.get("sel", false)
 	if z < DOT_ZOOM:
 		var r := 4.5 * sc

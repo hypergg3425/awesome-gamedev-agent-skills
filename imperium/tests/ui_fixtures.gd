@@ -24,7 +24,7 @@ static func battle_report(s: Dictionary, me: String, naval := false) -> Dictiona
 	var rep := {"attackers": {"owners": [me, foe_of(s, foe)]}, "defenders": {"owners": [foe]}, "winner": "attacker", "terrain": "plains", "weather": 1,
 		"width": 20, "fort": 1.5, "start_a": 14.0, "start_d": 9.0, "loss_a": 2.0, "loss_d": 5.0, "end_a": 12.0, "end_d": 4.0,
 		"pid": Game.pc().get("capital", ""), "reasons": ["FACTOR_NUMBERS", "FACTOR_GENERAL", "FACTOR_TECH"], "modifiers": mods, "naval": naval,
-		"commanders": {"a": {"name": "Murad the Stern", "tac": 6, "traits": ["steadfast", "aggressive"]}, "d": {"name": "Hasan Pasha of the Long Marches", "tac": 4, "traits": []}},
+		"commanders": {"a": {"name": "Murad the Stern", "tac": 6, "traits": ["steadfast", "aggressive"]}, "d": {"name": "Hasan Pasha the Bold", "tac": 4, "traits": []}},
 		"events": []}
 	return rep
 
