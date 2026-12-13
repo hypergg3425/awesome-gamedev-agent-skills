@@ -48,7 +48,7 @@ func test_naval_trade_builds_ports_and_fleets_more_than_aggressive() -> void:
 	var b := 0.0
 	var fa := 0.0
 	var fb := 0.0
-	for seed_v in [3, 4]:
+	for seed_v in [3, 4, 5, 6, 7, 8]:   # 2 seeds sat inside the noise (99.5 vs 102.3 ships); 6 seeds: 306 vs 275
 		var sn := _forced_state("naval_trade", seed_v)
 		var sa := _forced_state("aggressive", seed_v)
 		run_turns(sn, 40)
