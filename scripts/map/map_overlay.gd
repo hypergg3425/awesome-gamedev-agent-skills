@@ -43,22 +43,6 @@ func _draw() -> void:
 			draw_set_transform(sp, rot, Vector2.ONE)
 			MapText.draw(self, font, Vector2(-tw * 0.5, fs * 0.35), txt, fs, Color(0.97, 0.93, 0.82, 0.88), 4, Color(0.05, 0.04, 0.03, 0.55))
 			draw_set_transform(Vector2.ZERO, 0.0, Vector2.ONE)
-	# province labels
-	if show_province_labels and z > MapZoom.PROVINCE_LABEL_MIN and not view.moving:
-		for pi in view.n_prov:
-			var r: Rect2 = view.prov_bbox[pi]
-			var wpx := r.size.x * z
-			if wpx < 70.0 or view.is_outer(pi):
-				continue
-			var sp: Vector2 = view.world_to_screen(view.prov_center[pi])
-			if not vr.has_point(sp):
-				continue
-			if z < 5.0 and Defs.provinces[Defs.province_ids[pi]].get("archipelago", false):
-				continue
-			var fs := int(clampf(wpx * 0.075, 10, 17))
-			var txt: String = Defs.province_name(Defs.province_ids[pi]).split(" (")[0]   # long scenario names: short form on the map, full name in panels
-			var tw := MapText.width(font, txt, fs)
-			MapText.draw(self, font, sp + Vector2(-tw * 0.5, 18), txt, fs, Color(1, 0.97, 0.88, 0.92), 3, Color(0, 0, 0, 0.55))
 	# routes
 	for r in data.get("routes", []):
 		var pts: PackedVector2Array = PackedVector2Array()
@@ -70,7 +54,37 @@ func _draw() -> void:
 	# trade routes, supply lines, settlements / infrastructure, battles
 	MapMarkerPainter.draw_trade(self, view, data.get("trade", []))
 	MapMarkerPainter.draw_supply(self, view, data.get("supply", []))
-	last_city_glyphs = MapMarkerPainter.draw_cities(self, view, font, data.get("cities", []))
+	# label collision avoidance: tokens are obstacles, then city names (by rank), then province names (below) offer themselves in priority order
+	var placer := LabelPlacer.new()
+	for t in data.get("markers", []):
+		placer.block(ArmyTokenPainter.token_rect(view, t))
+	last_city_glyphs = MapMarkerPainter.draw_cities(self, view, font, data.get("cities", []), placer)
+	# province labels: bigger provinces win a contested spot; a label that collides everywhere is hidden
+	if show_province_labels and z > MapZoom.PROVINCE_LABEL_MIN and not view.moving:
+		var shown: Array = []
+		for pi in view.n_prov:
+			var wpx: float = (view.prov_bbox[pi] as Rect2).size.x * z
+			if wpx < 70.0 or view.is_outer(pi):
+				continue
+			if not vr.has_point(view.world_to_screen(view.prov_center[pi])):
+				continue
+			if z < 5.0 and Defs.provinces[Defs.province_ids[pi]].get("archipelago", false):
+				continue
+			shown.append([wpx, pi])
+		shown.sort_custom(func(a: Array, b: Array) -> bool: return float(a[0]) > float(b[0]))
+		for e in shown:
+			var wpx: float = e[0]
+			var sp: Vector2 = view.world_to_screen(view.prov_center[int(e[1])])
+			var fs := int(clampf(wpx * 0.075, 10, 17))
+			var txt: String = Defs.province_name(Defs.province_ids[int(e[1])]).split(" (")[0]   # long scenario names: short form on the map, full name in panels
+			var tw := MapText.width(font, txt, fs)
+			var offs := [18.0, 34.0]   # below the token / glyph, else further down
+			var cands: Array = []
+			for dy in offs:
+				cands.append(LabelPlacer.text_rect(font, sp + Vector2(-tw * 0.5, dy), txt, fs, 3))
+			var pick := placer.place_first(cands)
+			if pick >= 0:
+				MapText.draw(self, font, sp + Vector2(-tw * 0.5, offs[pick]), txt, fs, Color(1, 0.97, 0.88, 0.92), 3, Color(0, 0, 0, 0.55))
 	MapMarkerPainter.draw_battles(self, view, data.get("battles", []))
 	# sieges / fronts
 	for s in data.get("sieges", []):

@@ -13,7 +13,6 @@ signal gesture_started()
 
 const LONG_PRESS_SEC := 0.5
 const FEEDBACK_DELAY := 0.14
-const MARKER_RADIUS := 26.0
 
 var mapview: MapView
 var enabled := true
@@ -102,7 +101,9 @@ func _touch(st: InputEventScreenTouch) -> void:
 		var was_single := touches.size() == 1 and not pinching
 		touches.erase(st.index)
 		if was_single and _tap.finish(st.position, LONG_PRESS_SEC) and not moved and not long_fired:
-			var pid := mapview.province_id_at_screen(_to_map(st.position))
+			var pid := _token_pid_at(_to_map(st.position))   # a finger reliably hits a small (ghost) token ...
+			if pid == "":
+				pid = mapview.province_id_at_screen(_to_map(st.position))   # ... otherwise the province under it
 			if pid == "":
 				empty_tapped.emit()
 			else:
@@ -170,21 +171,16 @@ func _process(_delta: float) -> void:
 		_ring_alpha = 1.0
 		queue_redraw()
 
-## Army marker (screen-space shield from the map overlay) under a map position -> its province id.
-func _marker_province_at(mp: Vector2) -> String:
+## Province of the army / fleet token (drawn or last-known) whose invisible touch area, `ArmyTokenPainter.tap_radius` plus the tap slop,
+## contains the map position; "" when none. The drawn shield stays small, the hit area does not.
+func _token_pid_at(mp: Vector2) -> String:
 	if mapview.overlay == null:
 		return ""
-	var best := MARKER_RADIUS
-	var found := ""
-	for m in mapview.overlay.data.get("markers", []):
-		var sp := mapview.world_to_screen(m["pos"])
-		var d := sp.distance_to(mp)
-		if d < best:
-			var i := mapview.province_at_world(m["pos"])
-			if i >= 0:
-				best = d
-				found = String(Defs.province_ids[i])
-	return found
+	return ArmyTokenPainter.hit_pid(mapview, mapview.overlay.data.get("markers", []), mp, ArmyTokenPainter.tap_radius(mapview.zoom) + TapRecognizer.slop_px())
+
+## Army marker (screen-space shield from the map overlay) under a map position -> its province id.
+func _marker_province_at(mp: Vector2) -> String:
+	return _token_pid_at(mp)
 
 ## Press-and-hold progress ring (feedback that a long press is being recognised).
 func _draw() -> void:

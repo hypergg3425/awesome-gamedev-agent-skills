@@ -10,7 +10,7 @@ const PORT_COL := Color(0.45, 0.75, 0.95)
 const FORT_COL := Color(0.85, 0.82, 0.76)
 
 ## Settlements, ports, forts and roads of the provinces inside the viewport. Returns the number of glyphs drawn.
-static func draw_cities(ci: CanvasItem, view: MapView, font: Font, cities: Array) -> int:
+static func draw_cities(ci: CanvasItem, view: MapView, font: Font, cities: Array, placer: LabelPlacer) -> int:
 	var z := view.zoom
 	var min_rank := MapZoom.min_city_rank(z)
 	var sc := MapZoom.marker_scale(z)
@@ -28,6 +28,7 @@ static func draw_cities(ci: CanvasItem, view: MapView, font: Font, cities: Array
 		if taken.has(key) and rank < 3:
 			continue
 		taken[key] = true
+		placer.block(Rect2(sp - Vector2(8.0, 8.0) * sc, Vector2(16.0, 16.0) * sc))
 		_city_glyph(ci, sp, rank, sc)
 		drawn += 1
 		if MapZoom.show_ports(z):
@@ -38,7 +39,7 @@ static func draw_cities(ci: CanvasItem, view: MapView, font: Font, cities: Array
 		if MapZoom.show_roads(z) and int(c["road"]) > 0:
 			var rw := clampf(float(c["road"]), 1.0, 4.0)
 			ci.draw_line(sp + Vector2(-5, 9) * sc, sp + Vector2(5, 9) * sc, Color(0.62, 0.45, 0.28, 0.95), 1.0 + rw * 0.5)
-		_city_label(ci, font, sp, c, rank, sc, z, view)
+		_city_label(ci, font, sp, c, rank, sc, z, view, placer)
 	return drawn
 
 static func _city_glyph(ci: CanvasItem, sp: Vector2, rank: int, sc: float) -> void:
@@ -60,7 +61,7 @@ static func _city_glyph(ci: CanvasItem, sp: Vector2, rank: int, sc: float) -> vo
 			ci.draw_circle(sp, 2.4 * sc, Color(1, 1, 1, 0.85))
 			ci.draw_arc(sp, 2.4 * sc, 0, TAU, 8, INK, 1.0)
 
-static func _city_label(ci: CanvasItem, font: Font, sp: Vector2, c: Dictionary, rank: int, sc: float, z: float, view: MapView) -> void:
+static func _city_label(ci: CanvasItem, font: Font, sp: Vector2, c: Dictionary, rank: int, sc: float, z: float, view: MapView, placer: LabelPlacer) -> void:
 	var show_name := (rank >= 2 and z >= 1.6) or z >= MapZoom.HIGH_ZOOM
 	if c["generic"] and z >= MapZoom.PROVINCE_LABEL_MIN:
 		show_name = false   # the province label already carries this name
@@ -68,13 +69,24 @@ static func _city_label(ci: CanvasItem, font: Font, sp: Vector2, c: Dictionary, 
 		return
 	var fs := 11 if rank >= 2 else 10
 	var txt: String = c["name"]
-	MapText.draw(ci, font, sp + Vector2(8.0 * sc, 4.0), txt, fs, Color(1, 0.96, 0.82, 0.95), 3, Color(0, 0, 0, 0.6))
+	var tw := MapText.width(font, txt, fs)
+	# right of the glyph, else left, else clear of the army token below it (right / left); hidden when all collide
+	var spots := [sp + Vector2(8.0 * sc, 4.0), sp + Vector2(-8.0 * sc - tw, 4.0), sp + Vector2(16.0 * sc, -3.0 * sc), sp + Vector2(-16.0 * sc - tw, -3.0 * sc)]
+	var cands: Array = []
+	for o in spots:
+		cands.append(LabelPlacer.text_rect(font, o, txt, fs, 3))
+	var pick := placer.place_first(cands)
+	if pick < 0:
+		return
+	MapText.draw(ci, font, spots[pick], txt, fs, Color(1, 0.96, 0.82, 0.95), 3, Color(0, 0, 0, 0.6))
 	var more: Array = c["more"]
 	if z >= MapZoom.HIGH_ZOOM and not more.is_empty():
 		var i: int = Defs.province_index[c["pid"]]
 		if (view.prov_bbox[i] as Rect2).size.x * z >= 170.0:
 			var t2 := " · ".join(PackedStringArray(more))
-			MapText.draw(ci, font, sp + Vector2(8.0 * sc, 16.0), t2, 9, Color(0.86, 0.84, 0.76, 0.85), 3, Color(0, 0, 0, 0.55))
+			var o2: Vector2 = (spots[pick] as Vector2) + Vector2(0.0, 12.0)   # under the name, only where it is free
+			if placer.try_place(LabelPlacer.text_rect(font, o2, t2, 9, 3)):
+				MapText.draw(ci, font, o2, t2, 9, Color(0.86, 0.84, 0.76, 0.85), 3, Color(0, 0, 0, 0.55))
 
 static func _port_glyph(ci: CanvasItem, sp: Vector2, sc: float) -> void:
 	var r := 4.2 * sc

@@ -14,6 +14,7 @@ var def: Dictionary
 var start_btn: Button
 var hot_label: Label
 var scope_mode := RegionScope.MODE_WORLD   ## chosen map scope (see RegionScope)
+const PINNED_OPTIONS_BELOW_H := 640.0   ## viewport height (virtual px) under which scope / difficulty are pinned above the start button
 var scope_box: HBoxContainer
 var scope_info: Label
 const RECOMMENDED_COUNT := 4
@@ -110,8 +111,17 @@ func _build_ui() -> void:
 	rv.add_child(UI.scroll(rbody))
 	info = VBoxContainer.new()
 	rbody.add_child(info)
+	# Phones in landscape (~393 px high): the scope and difficulty choice sits in a fixed block above "Begin campaign" instead of far down the
+	# scrolling body, so it is visible without scrolling; their descriptions stay in the body.
+	var pinned: VBoxContainer = null
+	if get_viewport_rect().size.y < PINNED_OPTIONS_BELOW_H:
+		pinned = VBoxContainer.new()
+		pinned.add_theme_constant_override("separation", 4)
+		rv.add_child(pinned)
+	var opt_row: Control = pinned if pinned != null else rbody
 	# difficulty
-	rbody.add_child(UI.label(Loc.t("CS_DIFFICULTY"), "Sub"))
+	if pinned == null:
+		rbody.add_child(UI.label(Loc.t("CS_DIFFICULTY"), "Sub"))
 	var dh := HBoxContainer.new()
 	dh.add_theme_constant_override("separation", 4)
 	var diff_desc := UI.label(Loc.t("DIFFD_NORMAL"), "Tiny", -1, true)
@@ -122,14 +132,19 @@ func _build_ui() -> void:
 			diff_desc.text = Loc.t("DIFFD_" + dn.to_upper())
 			_refresh_diff(dh), "Primary" if dn == difficulty else "Tab")
 		db.custom_minimum_size = Vector2(0, Layout.ctl_px())
-		db.clip_text = true
+		db.clip_text = pinned == null
+		if pinned != null:
+			db.add_theme_font_size_override("font_size", 15)   # "Normal" / "Expert" in four buttons of a ~300 px panel: sized by their text, never cut
 		db.size_flags_horizontal = Control.SIZE_EXPAND_FILL
 		db.set_meta("d", dn)
 		dh.add_child(db)
-	rbody.add_child(dh)
+	if pinned != null:
+		dh.tooltip_text = Loc.t("CS_DIFFICULTY")
+	opt_row.add_child(dh)
 	rbody.add_child(diff_desc)
 	if RegionScope.offered((def["countries"] as Dictionary).size()):
-		rbody.add_child(UI.label(Loc.t("SCOPE_TITLE"), "Sub"))
+		if pinned == null:
+			rbody.add_child(UI.label(Loc.t("SCOPE_TITLE"), "Sub"))
 		scope_box = HBoxContainer.new()
 		scope_box.add_theme_constant_override("separation", 4)
 		for sm in [RegionScope.MODE_REGIONAL, RegionScope.MODE_WORLD]:
@@ -142,7 +157,12 @@ func _build_ui() -> void:
 			sb.size_flags_horizontal = Control.SIZE_EXPAND_FILL
 			sb.set_meta("m", smode)
 			scope_box.add_child(sb)
-		rbody.add_child(scope_box)
+		if pinned != null:
+			scope_box.tooltip_text = Loc.t("SCOPE_TITLE")
+			pinned.add_child(scope_box)
+			pinned.move_child(scope_box, 0)   # scope first: the bigger decision
+		else:
+			rbody.add_child(scope_box)
 		scope_info = UI.label("", "Tiny", -1, true)
 		rbody.add_child(scope_info)
 	hot_label = UI.label("", "Tiny", -1, true)

@@ -44,6 +44,37 @@ static func draw_tokens(ci: CanvasItem, view: MapView, font: Font, tokens: Array
 		drawn += 1
 	return drawn
 
+## Screen rect covered by a token (shield, shadow and count badge; the dot at far zoom): labels keep clear of it.
+static func token_rect(view: MapView, t: Dictionary) -> Rect2:
+	var z := view.zoom
+	var sc := MapZoom.marker_scale(z)
+	var sp := _screen_pos(view, t, sc, z)
+	if z < DOT_ZOOM:
+		var r := 4.5 * sc + 2.0
+		return Rect2(sp - Vector2(r, r), Vector2(r, r) * 2.0)
+	var r := Rect2(sp - Vector2(W * sc * 0.5 + 2.0, H * sc * 0.5 + 2.0), Vector2(W * sc + 4.0, H * sc + 4.0))
+	if z >= BADGE_ZOOM:
+		r = r.merge(Rect2(sp + Vector2(W * sc * 0.5 - 6.0 * sc, H * sc * 0.5 - 8.0 * sc), Vector2(14.0, 14.0) * sc))
+	return r
+
+## Smallest radius (screen px) within which a tap counts as hitting a token: 22 dp, the half of a 44 dp touch target. The drawn token stays
+## small (a ghost is ~22 px at 854 wide); this invisible area is what a finger has to hit.
+static func tap_radius(z: float) -> float:
+	var r := maxf(Layout.dp_px(22.0), 26.0)
+	return r if z >= DOT_ZOOM else r * 0.55   # far-zoom dots are dense: a smaller area so they do not swallow province taps
+
+## Province id of the token nearest to screen point `mp` within `radius` (the tap slop of the gesture layer is added by the caller), or "".
+static func hit_pid(view: MapView, tokens: Array, mp: Vector2, radius: float) -> String:
+	var best := radius
+	var found := ""
+	var sc := MapZoom.marker_scale(view.zoom)
+	for t in tokens:
+		var d := _screen_pos(view, t, sc, view.zoom).distance_to(mp)
+		if d < best:
+			best = d
+			found = str(t["pid"])
+	return found
+
 ## Anchor of a token: the province point, fanned out sideways when several tokens share the province.
 static func _screen_pos(view: MapView, t: Dictionary, sc: float, z: float) -> Vector2:
 	var step := (4.0 if z < DOT_ZOOM else (W - 3.0) * sc)

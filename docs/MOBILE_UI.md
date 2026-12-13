@@ -96,3 +96,9 @@ Found on a 2000x900 Turkish phone after every headless / xvfb test passed:
   in the middle (no nested scroll for the factor table) and the Next/Close button in the footer; the stray yellow "clash" dashes are gone and the unit-square
   area is sized from the unit count. Covered for land, naval, proposal and the longest event in `ui_layout_check` (`UiFixtures` in `tests/ui_fixtures.gd`).
 * Tooling: `ui_shots` takes `size=WxH scenario=id:TAG`; `tools/pack_test.sh` runs suites from an exported PCK (`test_runner` now accepts `*.gd.remap`).
+
+## Map labels, token touch areas, pinned options (WS-AM)
+* `LabelPlacer` (screen-space hash grid): army tokens and city glyphs are obstacles; city names (right / left / clear of the token) and province names (below / lower, biggest provinces first) are placed in priority order and hidden when everything collides.
+* Ghost / army tokens keep their small look; `ArmyTokenPainter.hit_pid` gives them a 22 dp (min 26 px) invisible touch radius plus the `TapRecognizer` slop (smaller for far-zoom dots), used by `GestureLayer` taps and long presses.
+* Country select pins scope + difficulty above "Begin campaign" when the virtual height is < 640 px (854x393 and 2000x900 phones); descriptions stay in the scroll body.
+* Borders bug: `BorderLines.setup` appended ids to a packed-array copy, so every border read the class of entry 0 (no frontier / front / country styling anywhere). Not a GL limitation. `tests/border_probe.tscn` proves amber frontier pixels; `t_borders` asserts the ids.
