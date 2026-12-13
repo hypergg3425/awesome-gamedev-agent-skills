@@ -27,6 +27,7 @@ func setup(v: MapView, geom: MapGeometry) -> void:
 	n_entries = geom.borders.size()
 	# chunks of at most CELL x CELL world units (culling; one mesh stays far below the 65k-vertex index limit of small canvas meshes)
 	var cells := {}
+	var cell_ids := {}   # Vector2i -> PackedInt32Array (packed arrays are value types: they must be written back, never appended through a cast)
 	for k in n_entries:
 		for l in geom.borders[k]["lines"]:
 			var pts: PackedVector2Array = l
@@ -34,11 +35,14 @@ func setup(v: MapView, geom: MapGeometry) -> void:
 				continue
 			var key := Vector2i(int(floor(pts[0].x / CELL)), int(floor(pts[0].y / CELL)))
 			if not cells.has(key):
-				cells[key] = {"lines": [], "ids": PackedInt32Array()}
-			(cells[key]["lines"] as Array).append(pts)
-			(cells[key]["ids"] as PackedInt32Array).append(k)
+				cells[key] = []
+				cell_ids[key] = PackedInt32Array()
+			(cells[key] as Array).append(pts)
+			var ids: PackedInt32Array = cell_ids[key]
+			ids.append(k)
+			cell_ids[key] = ids
 	for key in cells:
-		var mesh := LineMesh.build(cells[key]["lines"], cells[key]["ids"])
+		var mesh := LineMesh.build(cells[key], cell_ids[key])
 		vertex_count += mesh.surface_get_array_len(0)
 		var chunk := Node2D.new()
 		chunk.set_script(preload("res://scripts/map/mesh_chunk.gd"))

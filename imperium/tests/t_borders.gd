@@ -13,6 +13,21 @@ func test_classed_line_mesh_encoding() -> void:
 	ok(cols[0].r > 0.99 and cols[1].r < 0.01, "side is 1 / 0 (no negative colours)")
 	ok(absf(cols[6].g * 255.0) < 0.5 and absf(cols[6].b * 255.0 - 7.0) < 0.5, "id 7 on the second polyline")
 
+func test_border_chunks_carry_their_entry_ids() -> void:
+	## Regression: the ids were appended to a packed-array copy, every vertex colour then said "entry 0" and all borders took its class.
+	Defs.use_map_set("classic")
+	var geom := Defs.load_geometry()
+	var mv := MapView.new()
+	mv.size = Vector2(1280, 720)
+	mv.setup(geom, Defs.map_meta)
+	var seen := {}
+	for ch in mv.border_lines.get_children():
+		var cols: PackedColorArray = ch.mesh.surface_get_arrays(0)[Mesh.ARRAY_COLOR]
+		for i in range(0, cols.size(), 2):
+			seen[int(round(cols[i].g * 255.0)) * 256 + int(round(cols[i].b * 255.0))] = true
+	ok(seen.size() > geom.borders.size() / 2, "border vertices carry many different entry ids (%d of %d)" % [seen.size(), geom.borders.size()])
+	mv.free()
+
 func test_borders_follow_ownership_without_rebuilding_meshes() -> void:
 	Defs.use_map_set("classic")
 	var geom := Defs.load_geometry()

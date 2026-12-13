@@ -70,17 +70,24 @@ static func edge_ok(s: Dictionary, pa: String, pb: String, link: String) -> bool
 		return ca == cb or ca == "" or cb == ""
 	if ca == cb and link == "land" and a["owner"] == b["owner"]:
 		return true   # inside one country: no war, embargo or blockade can apply
-	if GS.at_war(s, ca, cb) or GS.at_war(s, a["owner"], b["owner"]):
+	if not _pair_ok(s, ca, cb, a["owner"], b["owner"]):
+		return false
+	return link == "land" or _link_ok(s, a, b, pa, pb, link)
+
+## Sea-link part of `edge_ok`: ports on lanes, blockades.
+static func _link_ok(s: Dictionary, a: Dictionary, b: Dictionary, pa: String, pb: String, link: String) -> bool:
+	if link == "lane":
+		if int(a["buildings"].get("port", 0)) < 1 or int(b["buildings"].get("port", 0)) < 1:
+			return false
+	return not (_blockaded_province(s, pa) or _blockaded_province(s, pb))
+
+## War / embargo / sanction part of `edge_ok`: depends only on the two controllers and owners (`compute` remembers the answer per country combination).
+static func _pair_ok(s: Dictionary, ca: String, cb: String, oa: String, ob: String) -> bool:
+	if GS.at_war(s, ca, cb) or GS.at_war(s, oa, ob):
 		return false
 	if ca != cb:
 		var r := GS.rel(s, ca, cb)
 		if r["embargo"].get(ca, false) or r["embargo"].get(cb, false) or r["sanction"].get(ca, false) or r["sanction"].get(cb, false):
-			return false
-	if link != "land":
-		if link == "lane":
-			if int(a["buildings"].get("port", 0)) < 1 or int(b["buildings"].get("port", 0)) < 1:
-				return false
-		if _blockaded_province(s, pa) or _blockaded_province(s, pb):
 			return false
 	return true
 
@@ -107,6 +114,38 @@ static func _edges_of(pid: String) -> Array:
 	_edge_cache[pid] = edges
 	return edges
 
+## The same edges as `_edges_of`, flattened per province index for the inner Dijkstra loop: [targets, costs, link names, target province ids].
+static var _adj: Array = []
+static var _adj_set := ""
+
+static func _adj_of(u: int, pid: String) -> Array:
+	if _adj_set != Defs.map_set or _adj.size() != Defs.province_ids.size():
+		_adj = []
+		_adj.resize(Defs.province_ids.size())
+		_adj_set = Defs.map_set
+	var hit: Variant = _adj[u]
+	if hit != null:
+		return hit
+	var to := PackedInt32Array()
+	var cost := PackedFloat64Array()
+	var links: Array = []
+	var pids: Array = []
+	for e in _edges_of(pid):
+		to.append(int(e[0]))
+		cost.append(float(e[2]))
+		links.append(e[1])
+		pids.append(e[3])
+	var adj := [to, cost, links, pids]
+	_adj[u] = adj
+	return adj
+
+static func _num(num: Dictionary, cid: String) -> int:
+	var n: Variant = num.get(cid)
+	if n == null:
+		n = num.size()
+		num[cid] = n
+	return n
+
 static func compute(s: Dictionary) -> Dictionary:
 	var ids: Array = Defs.province_ids
 	var n := ids.size()
@@ -121,11 +160,20 @@ static func compute(s: Dictionary) -> Dictionary:
 	hub_of.resize(n)
 	hub_of.fill(-1)
 	var heap := MinHeap.new()
+	var step_of := PackedFloat64Array()   # per-hop cost factor of an owned province (its infrastructure)
+	step_of.resize(n)
+	step_of.fill(1.0)
 	var power := {}
 	var own: Array = []
 	var ctl: Array = []
 	own.resize(n)
 	ctl.resize(n)
+	var own_i := PackedInt32Array()   # country numbers (0 = nobody) for the inner loop; strings stay for the rare checks
+	var ctl_i := PackedInt32Array()
+	own_i.resize(n)
+	ctl_i.resize(n)
+	var num := {"": 0}
+	var pair_memo := {}
 	for i in n:
 		var pid: String = ids[i]
 		var p: Dictionary = s["provinces"][pid]
@@ -135,9 +183,12 @@ static func compute(s: Dictionary) -> Dictionary:
 			continue
 		own[i] = p["owner"]
 		ctl[i] = p["controller"]
+		own_i[i] = _num(num, own[i])
+		ctl_i[i] = _num(num, ctl[i])
 		if p["owner"] == "":
 			continue
 		var pm := Mods.province(s, pid)
+		step_of[i] = 1.0 - clampf(float(pm.get("infra", 0.0)) * 0.05, 0.0, 0.3)
 		var pw := float(pm.get("trade_power", 0.0))
 		var cc: Dictionary = s["countries"].get(p["owner"], {})
 		if cc.get("capital", "") == pid:
@@ -155,19 +206,29 @@ static func compute(s: Dictionary) -> Dictionary:
 		if du > dist[u]:
 			continue
 		var upid: String = ids[u]
-		var infra := float(Mods.province(s, upid).get("infra", 0.0))
-		var step := 1.0 - clampf(infra * 0.05, 0.0, 0.3)
-		var cu: String = ctl[u]
-		var ou: String = own[u]
-		for e in _edges_of(upid):
-			var v: int = e[0]
-			if own[v] == "":
+		var step := step_of[u]
+		var cu := ctl_i[u]
+		var ou := own_i[u]
+		var adj := _adj_of(u, upid)
+		var to: PackedInt32Array = adj[0]
+		var cost: PackedFloat64Array = adj[1]
+		var links: Array = adj[2]
+		for k in to.size():
+			var v := to[k]
+			if own_i[v] == 0:
 				continue
-			var cv: String = ctl[v]
-			if not (cu == "" or cv == "" or (cu == cv and ou == own[v] and e[1] == "land")):
-				if not edge_ok(s, upid, e[3], e[1]):
+			var cv := ctl_i[v]
+			if not (cu == 0 or cv == 0 or (cu == cv and ou == own_i[v] and links[k] == "land")):
+				var key := ((cu * 4096 + cv) * 4096 + ou) * 4096 + own_i[v]
+				var ok: Variant = pair_memo.get(key)
+				if ok == null:
+					ok = _pair_ok(s, ctl[u], ctl[v], own[u], own[v])
+					pair_memo[key] = ok
+				if not ok:
 					continue
-			var nd := du + float(e[2]) * step
+				if links[k] != "land" and not _link_ok(s, s["provinces"][upid], s["provinces"][adj[3][k]], upid, adj[3][k], links[k]):
+					continue
+			var nd := du + cost[k] * step
 			if nd < dist[v]:
 				dist[v] = nd
 				pred[v] = u
