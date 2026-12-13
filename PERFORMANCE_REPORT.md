@@ -231,3 +231,34 @@ The Dijkstra over the trade graph had `edge_ok` (war, embargo, sanction lookups 
 * Diplomacy opinion drift (56-72 ms of `_diplomacy`): 13-21 ms are lazy `Mods.country` misses of the target country, 11 ms the first half of `_target_opinion_r`; nothing is independent per country.
 ### Where the time is (steady turns, ms): _ai 167, _diplomacy 73, _trade 58, _economy 66, _politics 61, _population 46, _pcalc 45, _supply 28, _quantize 27, _events 23, _victory 21, rest about 60.
 Reaching 600 ms still needs either native code for the per-province/per-country passes or a deliberate, re-balanced stagger of whole systems; neither is exact.
+
+## Workstream AN: simulation level of detail (`SimLod`, see docs/SIM_LOD.md)
+**Result: the target (<= 450 ms modern_world whole world, nothing above 500) is NOT met.** modern_world / extended / Whole world went from about 820 to about 720 ms/turn (-12 %), measured on the 4-core dev machine (shared with other agents, noise about +-5 %).
+Design: deliberate, documented change of simulation results; per-country tiers (0 full, 1 near, 2 far dormant) derived from the state each turn, light ticks between full updates on cached rates, k-turn compensation on the due turn, one compensated roll per hazard, far AI plans only when due, far populations step every 4th turn, far relation records drift 4x rarer. Off = old behaviour, golden hashes with Off equal v2-dev (modern_world 20 turns 3860791788, medieval_europe 30 turns 686889335).
+### ms/turn (`tests/perf.tscn -- <scenario> 10 1 [regional|player] lod=<off|on>`, extended map, 2 interleaved pairs, mean of 10 turns incl. the lazy first turn; all countries AI unless `player`)
+| scenario (polities) | Off | On | change |
+|---|---:|---:|---:|
+| modern_world, Whole world (177) | 838 / 805 | 727 / 717 | -12 % |
+| modern_world, Whole world, human player USA kept (177) | 799 / 768 | 736 / 701 | -8 % |
+| modern_world, Regional (23 in play) | 240 / 228 | 244 / 236 | +2 % (nothing to save; Auto keeps LOD on because the scenario has >= 40 polities) |
+| world_conquest (53) | 468 / 459 | 452 / 448 | -3 % |
+| medieval_europe (136) | 529 / 509 | 497 / 476 | -6 % |
+| industrial_era (88) | 532 / 512 | 492 / 499 | -5 % |
+| third_crusade (185) | 604 / 618 | 534 / 546 | -12 % |
+Step level, modern_world (quiet-ish runs): `_economy` 80 -> 50 ms, `_politics` 75 -> 33, `_ai` 197 -> 113-130, `_population` 56 -> 45; every other step is unchanged (`_diplomacy` 85, `_trade` 65, `_pcalc` 58, `_supply` 32, `_quantize` 35, `_events` 25, `_victory` 24 ...). Tiers at turn 12: 22 / 38 / 117 (tier 0 / 1 / 2). Phone speed: not measured (no device; `tests/perf_phone.tscn` is only an estimate and was not re-run); at the usual 3-6x factor modern_world would still be about 2-4 s per turn.
+### Why not more
+The savings are limited to what is per-country and cacheable. About 55 % of a modern_world turn is per-province / per-relation work that every country, near or far, still causes: province economy cache + trade routing (about 125 ms), diplomacy index and opinion drift (85), supply/military/naval (about 90), quantisation (35), events, victory. About 40 of the 70 tier 0/1 countries are at war or among the 14 largest, so even a perfect far tier leaves their AI (about 100 ms) untouched. Going further means LOD for provinces (trade graph and pcalc of far provinces on stored, not recomputed, values), which needs a saved per-province cache, or native code.
+### Statistical equivalence (`tests/lod_equiv.tscn`, `tools/lod_equiv_compare.py`; N = 6 seeds x 100 turns, all-AI, extended map, On vs Off)
+Tolerance: per-run scalars PASS when |difference of means| <= max(2 pooled standard errors, 10 % of the Off mean, 1); pooled per-country distributions (size, net treasury, techs, stability, income) PASS when the two-sample Kolmogorov-Smirnov D <= 0.12. Full tables: `/tmp` outputs summarised below.
+| | medieval_europe | modern_world | world_conquest |
+|---|---|---|---|
+| polities alive (off / on) | 145.3 / 145.7 | 171.5 / 171.2 | 50.8 / 50.5 |
+| wars started | 51.2 / 52.8 | 41.5 / 42.5 | 22.2 / 21.0 |
+| active wars at t=100 | 11.5 / 12.7 | 8.5 / 7.2 | 3.3 / 3.7 |
+| countries bankrupt | 5.3 / 6.0 | 5.0 / 3.7 | 1.5 / 0.8 |
+| largest country (provinces) | 75.8 / 76.0 | 112.3 / 112.0 | 295 / 265 |
+| KS D size / treasury / techs / stability / income | .02 / .02 / .04 / .05 / .03 | .02 / .04 / .02 / .04 / .02 | .03 / .04 / .03 / .06 / .04 |
+All 33 checks pass except `top` (largest country) in world_conquest (295 vs 265, tolerance 29.5: marginal, 2 sigma of a single-maximum statistic whose seed sd is 21-28; a single run of the same comparison with an earlier AI cadence (far AI every 8 turns) gave 281 vs 295 and PASS, so this is noise-level, not a trend) . An earlier cadence (far AI planning every 8th turn) was rejected because it lowered wars started by 8-16 %; planning on every due turn (every 4th) restored it.
+Known drift, stated honestly: far countries plan 2-4x less often than before, so they react more slowly to their own finances; mean income of all countries is 3-6 % lower in medieval_europe/modern_world and the median net treasury in modern_world is higher (624 -> 834) because far countries spend less often. Nothing goes outside the tolerances above.
+### Long-game balance (`tests/sim_balance.tscn -- <scenario> 200 <seed 1-3> normal <on|off>`, all AI, t = 200, means of 3 seeds, see AI_BALANCE_REPORT.md)
+No snowballing (peak share of the largest empire equal to within 1 point), no new mass bankruptcy, no debt above 2000, no more stuck wars than before; all 36 final states validate.

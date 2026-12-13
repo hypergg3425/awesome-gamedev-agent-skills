@@ -221,6 +221,8 @@ static func _other_for(s: Dictionary, cid: String, e: Dictionary, rng: GameRng) 
 	return str(rng.pick(nbs))
 
 static func _fire(s: Dictionary, cid: String, e: Dictionary, rng: GameRng, pid: String) -> void:
+	if bool(e.get("historical", false)):
+		SimLod.touch(s, cid)   # a historical event hits this country: it leaves the far tier for a while (random events are too frequent to count)
 	s["events"]["fired"][str(e["id"]) + "|" + cid] = s["turn"]
 	var entry := {"uid": "%s@%d@%s" % [e["id"], int(s["turn"]), cid], "id": e["id"], "cid": cid, "pid": pid, "other": _other_for(s, cid, e, rng), "turn": s["turn"]}
 	GS.stat_add(s, cid, "events", 1.0)

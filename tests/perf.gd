@@ -8,9 +8,14 @@ func _ready() -> void:
 	var turns := int(a[1]) if a.size() > 1 else 10
 	var def: Dictionary = Defs.all_scenarios()[sc]
 	var s := ScenarioLoader.build(def, def["default_player"], "normal", int(a[2]) if a.size() > 2 else 1)
-	if a.size() > 3 and a[3] == "regional":
+	if a.has("regional"):
 		RegionScope.apply(s, RegionScope.MODE_REGIONAL)
-	s["players"] = []
+	var keep_player := a.has("player")   # keep the scenario's human player (AI skips it) so the near/far tiers are realistic
+	if not keep_player:
+		s["players"] = []
+	for x in a:
+		if x.begins_with("lod="):
+			s["sim_lod"] = x.substr(4)
 	var sums := {}
 	var worst := 0
 	var total := 0
@@ -55,6 +60,7 @@ func _ready() -> void:
 	for k in step_max:
 		if float(step_max[k]) > 20.0:
 			sm.append("%s %.0f" % [k, step_max[k]])
+	print("PERF-LOD tiers [t0,t1,t2] = ", SimLod.counts(s))
 	print("PERF-SLICES >20ms: ", ", ".join(sm))
 	var ss: Array = []
 	for k in step_sum:

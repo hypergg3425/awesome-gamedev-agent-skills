@@ -160,13 +160,13 @@ static func process_turn(s: Dictionary, cid: String, rng: GameRng) -> void:
 	var d := st(c)
 	var ru: Dictionary = c["ruler"]
 	var protect := Mods.get_mod(s, cid, "royal_health")
-	ru["age"] = float(ru["age"]) + 0.25
+	ru["age"] = float(ru["age"]) + 0.25 * float(rng.haz_k)
 	_health_step(ru, rng, protect, true)
 	var age := float(ru["age"])
 	var hz := death_chance(age, float(ru["health"]), protect)
 	if bool(c.get("native", false)):
 		hz *= 1.2
-	var dies := rng.chance(hz)
+	var dies := rng.hazard(hz)
 	if not is_hereditary(c) or bool(c.get("native", false)):
 		c["heir"] = null
 		d["royals"] = []
@@ -177,12 +177,12 @@ static func process_turn(s: Dictionary, cid: String, rng: GameRng) -> void:
 	# royal family ages, sickens, is born
 	var gone: Array = []
 	for r in d["royals"]:
-		r["age"] = float(r["age"]) + 0.25
+		r["age"] = float(r["age"]) + 0.25 * float(rng.haz_k)
 		_health_step(r, rng, protect, false)
 		var ch := death_chance(float(r["age"]), float(r["health"]), protect)
 		if float(r["age"]) < 5.0:
 			ch += 0.006
-		if rng.chance(ch) or float(r["health"]) <= 0.0:
+		if rng.hazard(ch) or float(r["health"]) <= 0.0:
 			gone.append(r)
 	for r in gone:
 		(d["royals"] as Array).erase(r)
@@ -190,11 +190,11 @@ static func process_turn(s: Dictionary, cid: String, rng: GameRng) -> void:
 		GS.note(s, cid, "politics", "NOTE_ROYAL_DIED", {"name": r["name"]})
 	var cons: Variant = d["consort"]
 	if cons is Dictionary:
-		cons["age"] = float(cons["age"]) + 0.25
-		if rng.chance(death_chance(float(cons["age"]), 80.0, protect) + 0.0006):
+		cons["age"] = float(cons["age"]) + 0.25 * float(rng.haz_k)
+		if rng.hazard(death_chance(float(cons["age"]), 80.0, protect) + 0.0006):
 			d["consort"] = null
 			cons = null
-	elif age < 55.0 and rng.chance(0.05):
+	elif age < 55.0 and rng.hazard(0.05):
 		d["consort"] = {"name": str(rng.pick(FEM_NAMES)), "age": rng.randf_range(18.0, 28.0), "cid": ""}
 		cons = d["consort"]
 	if cons is Dictionary and float(cons["age"]) <= 42.0 and age >= 18.0 and age <= 62.0 and (d["royals"] as Array).size() < MAX_ROYALS:
@@ -202,7 +202,7 @@ static func process_turn(s: Dictionary, cid: String, rng: GameRng) -> void:
 		for r in d["royals"]:
 			if str(r["rel"]) == "child":
 				kids += 1
-		if rng.chance(0.032 * maxf(0.15, 1.0 - float(kids) * 0.14)):
+		if rng.hazard(0.032 * maxf(0.15, 1.0 - float(kids) * 0.14)):
 			var mean := (float(ru["adm"]) + float(ru["dip"]) + float(ru["mil"])) / 3.0
 			var kid := _new_royal(s, cid, d, rng, 0.0, "child", mean)
 			d["royals"].append(kid)
@@ -219,10 +219,10 @@ static func _health_step(r: Dictionary, rng: GameRng, protect: float, is_ruler: 
 	var h := float(r["health"])
 	var age := float(r["age"])
 	if age > 45.0:
-		h -= (age - 45.0) * 0.012
-	if rng.chance(0.012 * clampf(1.0 - protect, 0.4, 1.0)):
+		h -= (age - 45.0) * 0.012 * float(rng.haz_k)
+	if rng.hazard(0.012 * clampf(1.0 - protect, 0.4, 1.0)):
 		h -= rng.randf_range(10.0, 30.0)
-	h += 1.2 + protect * 6.0
+	h += (1.2 + protect * 6.0) * float(rng.haz_k)
 	r["health"] = clampf(h, 0.0, 100.0)
 	if is_ruler:
 		r["ill"] = float(r["health"]) < 28.0

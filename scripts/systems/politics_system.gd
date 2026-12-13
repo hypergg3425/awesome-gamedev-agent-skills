@@ -103,9 +103,10 @@ static func process_turn(s: Dictionary, cid: String) -> void:
 	var targets := class_targets(s, cid)
 	var power := class_power(s, cid)
 	var weighted := 0.0
+	var sat_rate := SimLod.rate(0.2, rng.haz_k)
 	for cls in Const.CLASSES:
 		var cd: Dictionary = c["classes"][cls]
-		cd["sat"] = lerpf(float(cd["sat"]), float(targets[cls]), 0.2)
+		cd["sat"] = lerpf(float(cd["sat"]), float(targets[cls]), sat_rate)
 		cd["power"] = power[cls]
 		weighted += float(cd["sat"]) * float(power[cls])
 	c["faction_sat"] = weighted
@@ -122,6 +123,8 @@ static func process_turn(s: Dictionary, cid: String) -> void:
 		tgt -= 2.0
 	if float(c.get("food_ratio", 1.0)) < 1.0:
 		tgt -= (1.0 - float(c["food_ratio"])) * 25.0
+	if s.has("lod"):
+		c["lod_stab_tgt"] = tgt   # the cheap turns between full updates keep steering stability towards the last full target (SimLodTick)
 	var step := clampf((tgt - float(c["stability"])) * 0.12, -3.0, 3.0)
 	c["stability"] = clampf(float(c["stability"]) + step, 0.0, 100.0)
 	if float(c["gold"]) > 0.0:
@@ -141,6 +144,8 @@ static func process_turn(s: Dictionary, cid: String) -> void:
 	base_leg += float(m.get("legit", 0.0)) * 5.0
 	if "coup_risk" in gov.get("features", []):
 		base_leg = 40.0 + float(c["stats"].get("battles_won", 0.0)) * 0.3 - float(c["stats"].get("battles_lost", 0.0)) * 0.6 + 20.0
+	if s.has("lod"):
+		c["lod_leg_tgt"] = clampf(base_leg, 5.0, 100.0)
 	c["legitimacy"] = clampf(lerpf(leg, clampf(base_leg, 5.0, 100.0), 0.08), 0.0, 100.0)
 	# prestige relaxes towards zero
 	c["prestige"] = float(c["prestige"]) * 0.992
@@ -167,7 +172,7 @@ static func process_turn(s: Dictionary, cid: String) -> void:
 	for pid in GS.owned(s, cid):
 		var p: Dictionary = s["provinces"][pid]
 		var u := float(p["unrest"])
-		if u > 70.0 and p["controller"] == cid and rng.chance(minf(0.25, (u - 70.0) / 100.0 * 0.8)):
+		if u > 70.0 and p["controller"] == cid and rng.hazard(minf(0.25, (u - 70.0) / 100.0 * 0.8)):
 			_revolt(s, cid, pid, rng)
 
 static func _religious_unity(s: Dictionary, cid: String) -> float:

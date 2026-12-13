@@ -1,5 +1,7 @@
 # Implementation status (v2.1, 2026-12-05)
 
+**Workstream AN (branch v2-an-lod):** simulation level of detail (`SimLod`, `SimLodTick`, Settings > Developer > Simulation detail Auto/On/Off): far, small, peaceful countries are fully updated every 4th turn with cached-rate light ticks in between; Off is bit-identical to before. modern_world turn about -12 % (not the 450 ms target). docs/SIM_LOD.md, PERFORMANCE_REPORT.md, AI_BALANCE_REPORT.md.
+
 **v2.1 changes since v2.0:** extended map refined to 1452 provinces with audited names (docs/NAMES_AUDIT.md); real historical/modern flags for all scenario countries (638 flag specs, docs/FLAGS.md); two more scenarios (modern_world 2026, july_crisis_1914) → 12 scenarios; unit illustrations, portraits, loading screens, store assets; multi-hop amphibious transport, six more modifier keys, custom GeoJSON map import (docs/MAP_IMPORT.md); editor gesture layer; ~30 % faster turns; tap selection (first tap your unit, second tap the land). Still **not** verified on a device. See VERSION_2_AUDIT.md §10 for the open list.
 
 # Implementation status (v2.0 integration, 2026-11-28)

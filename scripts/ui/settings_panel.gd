@@ -120,6 +120,8 @@ func _build() -> void:
 	var dev := _section("SET_DEVELOPER")
 	_toggle(dev, "debug_overlay", "SET_DEV_OVERLAY")
 	dev.add_child(UI.label(Loc.t("SET_DEV_HINT"), "Tiny", -1, true))
+	_choice(dev, "SET_SIMLOD", "sim_lod", SimLod.MODES, "SET_SIMLOD_")
+	dev.add_child(UI.label(Loc.t("SET_SIMLOD_HINT"), "Tiny", -1, true))
 	dev.add_child(UI.button(Loc.t("SET_DEV_EXPORT"), _export_diagnostics, "", "info"))
 	var ads := _section("SET_PRIVACY")
 	ads.add_child(UI.label(Loc.t("SET_ADS_INFO"), "Small", -1, true))

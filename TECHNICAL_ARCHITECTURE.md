@@ -30,3 +30,7 @@ Ads (autoload): interstitial/5 turns     Audio (autoload): buses, music/SFX
 
 ## Extension points
 New scenario → JSON in `data/scenarios` (docs/SCENARIO_SCHEMA.md) + `python3 tools/validate_content.py`. New event → `data/events/*.json` (docs/EVENT_SCHEMA.md). New modifier key → add the effect in the relevant system and a `MOD_<KEY>` string. New map mode → `Const.MAP_MODES` + `map_overlay`/`campaign_map` colour function.
+
+
+## Simulation level of detail (workstream AN)
+`state["sim_lod"]` ("off" when absent, "on", "auto" = on from 40 polities) and `state["lod"]` (tiers, last/next full update, hold, k of the due countries) are derived by `SimLod.update` at the start of each turn (`TurnRun._begin`) with no RNG. Far countries get a light tick (`SimLodTick`) between full updates; hazards use `GameRng.hazard` with `haz_k`. See docs/SIM_LOD.md.

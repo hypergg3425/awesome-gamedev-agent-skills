@@ -411,7 +411,7 @@ static func process_turn(s: Dictionary, cid: String) -> void:
 			continue
 		var l := int(oe["net"][cid]["lvl"])
 		var p := clampf(0.02 + 0.04 * my_ci - 0.012 * float(l), 0.0, 0.45)
-		if my_ci > 0.0 and rng.chance(p):
+		if my_ci > 0.0 and rng.hazard(p):
 			oe["net"].erase(cid)
 			GS.add_opinion(s, cid, oid, -15.0)
 			GS.note(s, cid, "diplomacy", "NOTE_ESP_UNCOVERED", {"other": oid})

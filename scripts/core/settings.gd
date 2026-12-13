@@ -26,6 +26,7 @@ const DEFAULTS := {
 	"difficulty": "normal",
 	"tutorial_done": false,
 	"debug_overlay": false,
+	"sim_lod": "auto",
 	"hints_on": true,
 	"hints_seen": [],
 }
