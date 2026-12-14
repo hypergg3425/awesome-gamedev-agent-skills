@@ -14,11 +14,22 @@ extends RefCounted
 
 const MODES := ["auto", "on", "off"]
 const AUTO_MIN_POLITIES := 40
-const TOP_N := 14
+const TOP_N := 8
 const BIG := 14          ## provinces; larger countries are never tier 2
 const HOLD := 5
 const CAD := [1, 2, 4]
-const K_MAX := 5
+const K_MAX := 8
+## `state["sim_lod_lvl"]` 2 (set by the game on phones: PerfProfile tier below High) is the aggressive profile: fewer tier-0/1 countries, far countries
+## update in full every 6th turn and plan every second due turn.
+const CAD_L2 := [1, 3, 6]
+const TOP_N_L2 := 5
+const BIG_L2 := 20
+
+static func level(s: Dictionary) -> int:
+	return 2 if int(s.get("sim_lod_lvl", 1)) >= 2 else 1
+
+static func cad(s: Dictionary, t: int) -> int:
+	return int((CAD_L2 if level(s) == 2 else CAD)[t])
 const AI_FAR_EVERY := 1
 const FAR_DRIFT_MULT := 4   ## relation records between two far countries drift this many times less often
 
@@ -63,11 +74,33 @@ static func ai_runs(s: Dictionary, cid: String) -> bool:
 	if not GS.wars_of(s, cid).is_empty():
 		return true
 	# due, and only every AI_FAR_EVERY-th due turn (planning is the costliest per-country step)
-	return (l as Dictionary)["k"].has(cid) and (int(s["turn"]) / int(CAD[2]) + hash(cid)) % AI_FAR_EVERY == 0
+	return (l as Dictionary)["k"].has(cid) and (int(s["turn"]) / cad(s, 2) + hash(cid)) % (AI_FAR_EVERY * level(s)) == 0
+
+## re-estimation of the neighbours' strength (peace time): far countries 4x, near (tier 1) 2x less often
+const FAR_THREAT_MULT := 4
+
+static func threat_mult(s: Dictionary, cid: String) -> int:
+	var t := tier(s, cid)
+	return FAR_THREAT_MULT if t >= 2 else (2 if t == 1 else 1)
+
+## a far country's recruitment / fleet / posture planning runs on every second due turn (diplomacy and economy on every due turn)
+static func far_military_turn(s: Dictionary, cid: String) -> bool:
+	return (int(s["turn"]) / cad(s, 2) + hash(cid)) % 2 == 0
 
 ## a far country the AI plans for only on its due turns: its own micro-state staggering is replaced by the cadence
 static func ai_far(s: Dictionary, cid: String) -> bool:
 	return tier(s, cid) >= 2
+
+## Trade flows are recomputed every other turn: the odd turn reuses the result saved in the state (`trade_lod`).
+static func trade_reusable(s: Dictionary) -> bool:
+	if not s.has("lod") or not s.has("trade_lod"):
+		return false
+	var t := int((s["trade_lod"] as Dictionary).get("turn", -99))
+	return t == int(s["turn"]) or (t == int(s["turn"]) - 1 and int(s["turn"]) % 2 == 1)
+
+## odd turns of an LOD game do not run the trade step (even turns always do)
+static func trade_skips(s: Dictionary) -> bool:
+	return int(s["turn"]) % 2 == 1 and trade_reusable(s)
 
 ## Something happened to `cid` (event target, attacked, rebels): it stays out of tier 2 for HOLD turns.
 static func touch(s: Dictionary, cid: String) -> void:
@@ -105,27 +138,38 @@ static func update(s: Dictionary) -> void:
 	for pl in s["players"]:
 		t0[pl] = true
 	var at_war: Dictionary = GS.war_index(s)["wars"]
+	# a war that involves a player: everybody in it is tier 0; other wars and unrest only make a country tier 1 (it keeps its AI every turn)
+	for pl in s["players"]:
+		for wid in GS.wars_of(s, pl):
+			var w: Dictionary = s["wars"][wid]
+			for x in w["attackers"] + w["defenders"]:
+				t0[x] = true
 	for cid in alive:
 		if at_war.has(cid) or restless.has(cid):
-			t0[cid] = true
+			t1[cid] = true
 	# the TOP_N largest: repeated selection beats sorting 170 entries with a lambda
+	var top_n := TOP_N_L2 if level(s) == 2 else TOP_N
+	var big := BIG_L2 if level(s) == 2 else BIG
 	var best: Array = []   # [size, cid] descending
 	for cid in alive:
 		var sz := int(size.get(cid, 0))
-		if best.size() == TOP_N and sz <= int(best[TOP_N - 1][0]):
+		if best.size() == top_n and sz <= int(best[top_n - 1][0]):
 			continue
 		var at := best.size()
 		while at > 0 and int(best[at - 1][0]) < sz:
 			at -= 1
 		best.insert(at, [sz, cid])   # alive is sorted by id, so ties keep the lower id first
-		if best.size() > TOP_N:
+		if best.size() > top_n:
 			best.pop_back()
 	for e in best:
 		t0[e[1]] = true
 	# player links: neighbours, allies, vassals, overlords
+	var plink := {}   # the players and their direct neighbours: their neighbours are "near" (tier 1)
 	for pl in s["players"]:
+		plink[pl] = true
 		for nb in DiplomacySystem.bordering(s, pl):
 			t0[nb] = true
+			plink[nb] = true
 		var ov := GS.overlord_of(s, pl)
 		if ov != "":
 			t0[ov] = true
@@ -139,14 +183,13 @@ static func update(s: Dictionary) -> void:
 					t0[ab[1]] = true
 				elif s["players"].has(ab[1]):
 					t0[ab[0]] = true
-	# near: neighbours of every war participant / player / restless country, and the big countries
-	for cid in t0.keys():
-		if s["players"].has(cid) or at_war.has(cid) or restless.has(cid):
-			for nb in DiplomacySystem.bordering(s, cid):
-				if not t0.has(nb):
-					t1[nb] = true
+	# near: neighbours of the players' neighbours, and the big countries
+	for cid in plink:
+		for nb in DiplomacySystem.bordering(s, cid):
+			if not t0.has(nb):
+				t1[nb] = true
 	for cid in alive:
-		if int(size.get(cid, 0)) > BIG and not t0.has(cid):
+		if int(size.get(cid, 0)) > big and not t0.has(cid):
 			t1[cid] = true
 	var tiers: Dictionary = ld["tier"]
 	var hold: Dictionary = ld["hold"]
@@ -166,9 +209,9 @@ static func update(s: Dictionary) -> void:
 			continue
 		if not last.has(cid):
 			last[cid] = turn - 1
-			nxt[cid] = turn + hash(cid) % int(CAD[t])
-		var cad: int = CAD[t]
-		if turn >= int(last[cid]) + cad or turn >= int(nxt[cid]):
+			nxt[cid] = turn + hash(cid) % cad(s, t)
+		var cd := cad(s, t)
+		if turn >= int(last[cid]) + cd or turn >= int(nxt[cid]):
 			due[cid] = clampi(turn - int(last[cid]), 1, K_MAX)
 	for cid in hold.keys():
 		if int(hold[cid]) < turn - 40 or not s["countries"].get(cid, {}).get("alive", false):
@@ -188,7 +231,7 @@ static func finish(s: Dictionary) -> void:
 		var t: int = ld["tier"][cid]
 		if t == 0 or (ld["k"] as Dictionary).has(cid):
 			last[cid] = turn
-			nxt[cid] = turn + int(CAD[t])
+			nxt[cid] = turn + cad(s, t)
 	for cid in last.keys():
 		if not s["countries"].get(cid, {}).get("alive", false):
 			last.erase(cid)

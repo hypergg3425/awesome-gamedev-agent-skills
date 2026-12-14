@@ -1061,11 +1061,12 @@ static func process_turn(s: Dictionary) -> void:
 		if not cs.get(a, {}).get("alive", false) or not cs.get(b, {}).get("alive", false):
 			continue
 		var period := DRIFT_PERIOD
-		if lod != null and int(ltier.get(a, 0)) >= 2 and int(ltier.get(b, 0)) >= 2:
-			# two far dormant countries: each of their records drifts a quarter as often, moving four times as far (SimLod)
-			if (ki / DRIFT_PERIOD + int(s["turn"]) / DRIFT_PERIOD) % SimLod.FAR_DRIFT_MULT != 0:
+		if lod != null and (int(ltier.get(a, 0)) >= 2 or int(ltier.get(b, 0)) >= 2):
+			# a far dormant country in the pair: the record drifts 2x (both far: 4x) as rarely, moving as much further (SimLod)
+			var mult := SimLod.FAR_DRIFT_MULT if int(ltier.get(a, 0)) >= 2 and int(ltier.get(b, 0)) >= 2 else 2
+			if (ki / DRIFT_PERIOD + int(s["turn"]) / DRIFT_PERIOD) % mult != 0:
 				continue
-			period = DRIFT_PERIOD * SimLod.FAR_DRIFT_MULT
+			period = DRIFT_PERIOD * mult
 		_drift_opinion(s, r, a, b, period)
 		_drift_opinion(s, r, b, a, period)
 		GS.rel_touch_key(s, k)

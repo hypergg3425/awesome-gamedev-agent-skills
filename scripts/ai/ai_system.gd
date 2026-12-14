@@ -101,7 +101,8 @@ static func run(s: Dictionary, cid: String) -> void:
 	if not far and (int(s["turn"]) + hash(cid)) % 2 == 1 and GS.wars_of(s, cid).is_empty():
 		return
 	_research(s, cid, ai, W, rng)
-	_military(s, cid, ai, P, W, rng)
+	if not far or SimLod.far_military_turn(s, cid) or not GS.wars_of(s, cid).is_empty():
+		_military(s, cid, ai, P, W, rng)
 	_diplomacy(s, cid, ai, P, W, rng)
 	SimExt.ai_turn(s, cid, pers, rng)
 
@@ -389,7 +390,7 @@ static func desired_regiments(s: Dictionary, cid: String, W: Dictionary, P: Dict
 	# threat awareness: neighbours' visible strength (re-estimated every THREAT_REFRESH turns at peace, every turn in a war)
 	var ai: Dictionary = s["ai"][cid]
 	var threat := float(ai.get("threat", 0.0))
-	if at_war or not ai.has("threat_turn") or int(s["turn"]) - int(ai["threat_turn"]) >= THREAT_REFRESH:
+	if at_war or not ai.has("threat_turn") or int(s["turn"]) - int(ai["threat_turn"]) >= THREAT_REFRESH * SimLod.threat_mult(s, cid):
 		threat = _neighbour_threat(s, cid)
 		ai["threat"] = threat
 		ai["threat_turn"] = int(s["turn"])

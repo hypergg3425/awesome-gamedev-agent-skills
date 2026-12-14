@@ -8,7 +8,8 @@ const MIGRATION_RATE := 0.006
 ## Each province is simulated every STEP turns and moves STEP turns' worth (provinces alternate by index parity), halving the cost of the
 ## population pass; migration runs on even turns with double amounts.
 const STEP := 2
-const STEP_FAR := 4
+const STEP_FAR := 8
+const MIGRATE_FAR := 4   ## far countries migrate every 4th turn with 4x the amount
 
 static func pop_cap(s: Dictionary, pid: String) -> float:
 	var p: Dictionary = s["provinces"][pid]
@@ -105,7 +106,7 @@ static func process_turn(s: Dictionary) -> void:
 			continue
 		var st := STEP
 		if lod != null and int(ltier.get(owner, 0)) >= 2:
-			st = STEP_FAR   # far dormant country (SimLod): a quarter of the passes, each moving 4 turns' worth
+			st = STEP_FAR   # far dormant country (SimLod): an eighth of the passes, each moving 8 turns' worth
 		if (int(Defs.province_index[pid]) + int(s["turn"])) % st != 0:
 			continue
 		var c: Dictionary = s["countries"].get(owner, {})
@@ -198,7 +199,7 @@ static func _migrate(s: Dictionary) -> void:
 		var owner: String = p["owner"]
 		if owner == "" or p["controller"] != owner:
 			continue
-		if lod != null and int((lod as Dictionary)["tier"].get(owner, 0)) >= 2 and int(s["turn"]) % STEP_FAR != 0:
+		if lod != null and int((lod as Dictionary)["tier"].get(owner, 0)) >= 2 and int(s["turn"]) % MIGRATE_FAR != 0:
 			continue   # far dormant country: migrates every 4th turn (amounts below scale with it)
 		var best := ""
 		var ba: float = float(att[pid]) + 0.18
@@ -214,7 +215,7 @@ static func _migrate(s: Dictionary) -> void:
 	for mv in moves:
 		var src: Dictionary = s["provinces"][mv[0]]
 		var dst: Dictionary = s["provinces"][mv[1]]
-		var far_mult := 2.0 if lod == null or int((lod as Dictionary)["tier"].get(src["owner"], 0)) < 2 else 4.0
+		var far_mult := 2.0 if lod == null or int((lod as Dictionary)["tier"].get(src["owner"], 0)) < 2 else float(MIGRATE_FAR)
 		var amt := minf(float(mv[2]) * far_mult, float(src["pop"]) * 0.06)
 		if float(src["pop"]) - amt < 10.0:
 			continue

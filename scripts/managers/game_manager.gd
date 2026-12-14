@@ -148,7 +148,7 @@ func end_turn() -> Dictionary:
 		state_changed.emit()
 		return {"ok": true, "passed": true}
 	turn_busy = true
-	state["sim_lod"] = str(Settings.get_value("sim_lod"))
+	_apply_lod_settings()
 	var summary := TurnManager.end_turn(state)
 	turn_busy = false
 	return _finish_turn(summary)
@@ -160,13 +160,21 @@ func end_turn_sliced(on_progress: Callable, slice_ms: float = 40.0) -> Dictionar
 	if not chk["ok"] or (state["players"].size() > 1 and hotseat_index < state["players"].size() - 1):
 		return end_turn()
 	turn_busy = true
-	state["sim_lod"] = str(Settings.get_value("sim_lod"))
+	_apply_lod_settings()
 	var run := TurnManager.begin_turn(state)
 	while not run.advance(slice_ms):
 		on_progress.call(run.progress())
 		await get_tree().process_frame
 	turn_busy = false
 	return _finish_turn(run.summary)
+
+## SimLod mode from Settings; phones (performance tier below High) get the aggressive level 2.
+func _apply_lod_settings() -> void:
+	state["sim_lod"] = str(Settings.get_value("sim_lod"))
+	if PerfProfile.tier() != PerfProfile.HIGH:
+		state["sim_lod_lvl"] = 2
+	else:
+		state.erase("sim_lod_lvl")
 
 func _finish_turn(summary: Dictionary) -> Dictionary:
 	selected_army = ""   # a new turn starts with a clean first-tap behaviour (see CampaignScreen.reset_tap_state)

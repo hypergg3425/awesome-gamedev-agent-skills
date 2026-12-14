@@ -12,7 +12,9 @@ func _ready() -> void:
 	var s := ScenarioLoader.build(def, def["default_player"], diff, seed_v)
 	s["players"] = []
 	if a.size() > 4 and a[4] != "off":
-		s["sim_lod"] = a[4]   # on | auto (absent = off = full detail)
+		s["sim_lod"] = "on" if a[4] == "on2" else a[4]   # on | on2 (aggressive phone level) | auto (absent = off = full detail)
+		if a[4] == "on2":
+			s["sim_lod_lvl"] = 2
 	var t0 := Time.get_ticks_msec()
 	var peak_share := 0.0
 	var peak_cid := ""
