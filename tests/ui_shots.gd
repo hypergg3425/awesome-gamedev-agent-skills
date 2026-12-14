@@ -9,6 +9,8 @@ var player := "FRA"
 var scope := "world"
 
 func _want(name: String) -> bool:
+	if name.begins_with("tutorial_") or name == "advisor_build":
+		return name in only or "tutorial" in only
 	return only.is_empty() or name in only or (name == "scope_ghost" and "scope_frontier" in only)
 
 func _snap(name: String) -> void:
@@ -137,6 +139,23 @@ func _ready() -> void:
 	await get_tree().create_timer(0.6).timeout
 	await _snap("campaign")
 	var cscr := camp as CampaignScreen
+	if "advisor_build" in only:   # the advisor's tip taken: the province's Build tab with the suggested building highlighted (explicit only=)
+		Game.pc()["gold"] = 3000.0
+		cscr.update_hud()
+		if not cscr.advisor.sug.is_empty():
+			cscr._on_advisor_go(cscr.advisor.sug)
+		await get_tree().create_timer(0.4).timeout
+		await _snap("advisor_build")
+	if "tutorial" in only:   # every tutorial step as the first-time player sees it (explicit only=)
+		Settings.set_value("tutorial_done", false, false)
+		Tutorial.start(cscr, true)
+		for i in Tutorial.STEPS.size():
+			await get_tree().create_timer(0.5).timeout
+			await _snap("tutorial_%02d" % (i + 1))
+			for n in cscr.get_children():
+				if n is Tutorial:
+					(n as Tutorial).advance()
+		Settings.set_value("tutorial_done", true, false)
 	for sh in ["country", "economy", "military", "diplomacy", "technology", "politics", "objectives", "events"]:
 		cscr.open_sheet(sh)
 		await _snap("sheet_" + sh)

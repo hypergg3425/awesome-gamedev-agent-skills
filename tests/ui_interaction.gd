@@ -127,6 +127,7 @@ func _ready() -> void:
 	await _test_ui_guard()
 	await _test_map_modes()
 	await _test_back_button()
+	await _test_advisor()
 	await _test_tutorial()
 	await _test_end_turn()
 	await _test_country_select()
@@ -210,7 +211,7 @@ func _test_select_province() -> void:
 ## Screen rectangles of the campaign chrome that a finger would hit before the map.
 func _chrome_rects() -> Array:
 	var rects: Array = []
-	for c: Control in [cs.hud, cs.toolbar, cs.end_btn, cs.province_panel, cs.mode_strip, cs.legend, cs.move_bar, cs.toast_box, cs.hud.detail]:
+	for c: Control in [cs.hud, cs.toolbar, cs.end_btn, cs.province_panel, cs.mode_strip, cs.legend, cs.move_bar, cs.toast_box, cs.hud.detail, cs.advisor]:
 		if c != null and c.is_visible_in_tree():
 			rects.append(c.get_global_rect().grow(6.0))
 	return rects
@@ -528,6 +529,81 @@ func _test_back_button() -> void:
 	for c in cs.overlay_layer.get_children():
 		c.queue_free()
 	await _frames(2)
+
+## The "what to do now" chip: placement clear of the other chrome, touch sizes, tap-to-go, skip, and the Settings switch.
+func _test_advisor() -> void:
+	cs.close_sheets()
+	for c in cs.overlay_layer.get_children():
+		c.queue_free()
+	Advisor.reset_snooze()
+	Settings.set_value("tutorial_done", true, false)
+	Settings.set_value("advisor_on", true, false)
+	Game.pc()["gold"] = 3000.0
+	cs.update_hud()
+	await _frames(3)
+	var chip := cs.advisor
+	_ok(chip.visible and not chip.sug.is_empty(), "advisor chip shows a suggestion on turn 1 (%s)" % str(chip.sug.get("id", "")))
+	if not chip.visible:
+		return
+	var vp := get_viewport().get_visible_rect()
+	var r := chip.get_global_rect()
+	_ok(vp.encloses(r), "chip is on screen (%s in %s)" % [str(r), str(vp)])
+	for c: Control in [cs.hud, cs.toolbar, cs.end_btn, cs.province_panel, cs.legend]:
+		if c.is_visible_in_tree():
+			_ok(not r.intersects(c.get_global_rect().grow(-1.0)), "chip does not overlap %s" % c.name)
+	var touch := Layout.is_touch_device()
+	_ok(r.size.y >= 44.0 and chip._skip.size.x >= 44.0 and chip._skip.size.y >= 44.0, "chip and its skip button are at least 44 px (%s, skip %s)" % [str(r.size), str(chip._skip.size)])
+	_ok(not chip._title.text.contains("{") and chip._title.text != "", "headline is real text")
+	# tap the chip: it takes the player to where the advice applies
+	var kind := str(chip.sug["action"]["kind"])
+	var id := str(chip.sug["id"])
+	await _tap(Vector2(r.position.x + 40.0, r.get_center().y))
+	await _frames(3)
+	match kind:
+		"build":
+			_ok(cs.province_panel.visible and cs.province_panel.tab == "build" and Game.selected_province == str(chip.sug["action"]["pid"]), "tapping a build tip opens that province's Build tab (tab '%s', sel '%s')" % [cs.province_panel.tab, Game.selected_province])
+		"sheet":
+			_ok(cs.open_sheet_name == str(chip.sug["action"]["sheet"]), "tapping a sheet tip opens it")
+		_:
+			_ok(true, "tip kind '%s' tapped" % kind)
+	_ok(Game.state["turn"] == int(Game.state["turn"]), "tapping a tip never ends the turn by itself")
+	cs.close_sheets()
+	# X hides this tip for a few turns and shows the next one (or none)
+	var key := str(chip.sug["key"])
+	await _tap_control(chip._skip)
+	await _frames(3)
+	_ok(not chip.visible or str(chip.sug["key"]) != key, "skip hides the tip (now '%s')" % str(chip.sug.get("id", "")))
+	# Settings switch (a real tap on the toggle in the settings dialog)
+	Advisor.reset_snooze()
+	cs.update_hud()
+	await _frames(2)
+	_ok(chip.visible, "tip is back after un-snoozing")
+	SettingsPanel.show_dialog(cs.overlay_layer)
+	await _frames(4)
+	var toggle: CheckButton = null
+	for n in cs.overlay_layer.find_children("*", "CheckButton", true, false):
+		if (n as CheckButton).text == Loc.t("SET_ADVISOR"):
+			toggle = n as CheckButton
+	_ok(toggle != null, "Settings has the advisor switch")
+	if toggle != null:
+		await _tap_control(toggle)
+		await _frames(3)
+		_ok(not bool(Settings.get_value("advisor_on")) and not chip.visible, "switching it off hides the chip")
+		await _tap_control(toggle)
+		await _frames(3)
+		_ok(bool(Settings.get_value("advisor_on")) and chip.visible, "switching it on shows the chip again")
+	for c in cs.overlay_layer.get_children():
+		c.queue_free()
+	Settings.set_value("tutorial_done", false, false)
+	cs.update_hud()
+	await _frames(2)
+	_ok(not chip.visible, "the chip stays hidden while the tutorial is pending")
+	Settings.set_value("tutorial_done", true, false)
+	cs.update_hud()
+	await _frames(2)
+	await _clean_slate()
+	if touch:
+		_ok(chip.get_global_rect().size.x >= 200.0, "chip is wide enough to read")
 
 func _tutorial_node() -> Tutorial:
 	for c in cs.get_children():

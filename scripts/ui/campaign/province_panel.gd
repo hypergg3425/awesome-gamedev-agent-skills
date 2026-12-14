@@ -14,6 +14,8 @@ var title: Label
 var flag: FlagView
 var wanted := false         ## a province is selected (the panel may still be hidden while a sheet covers it)
 var suppressed := false
+var highlight_bid := ""     ## the advisor's suggested building: its row is tinted and scrolled into view
+var _hl_row: Control
 
 func _init(p_screen: CampaignScreen) -> void:
 	screen = p_screen
@@ -96,6 +98,7 @@ func refresh() -> void:
 	for b in tabs_row.get_children():
 		(b as Button).theme_type_variation = "Primary" if b.get_meta("tab") == tab else "Tab"
 	UI.clear(body)
+	_hl_row = null
 	match tab:
 		"info":
 			_info(s, p)
@@ -105,6 +108,16 @@ func refresh() -> void:
 			_army(s, p)
 	_shrinkable(body)
 	_shrinkable(head)
+	if _hl_row != null:
+		_scroll_to.call_deferred(_hl_row)
+
+## Scrolls the build list so the advisor's building is the first row in view (on a phone the panel shows about one row).
+func _scroll_to(row: Control) -> void:
+	if not is_instance_valid(row) or not row.is_inside_tree() or not (body.get_parent() is ScrollContainer):
+		return
+	await get_tree().process_frame   # the list has to be laid out first
+	if is_instance_valid(row) and row.is_inside_tree():
+		(body.get_parent() as ScrollContainer).scroll_vertical = maxi(0, int(row.get_global_rect().position.y - body.get_global_rect().position.y) - 4)
 
 # Make every button/progress label shrinkable so long (e.g. Turkish) text can never
 # widen the panel beyond the viewport.
@@ -257,6 +270,9 @@ func _building_row(box: VBoxContainer, s: Dictionary, p: Dictionary, bid: String
 	var nm := UI.label("%s  %s/%d" % [Defs.building_name(bid), str(lv), int(b["max_level"])], "Value")
 	nm.size_flags_horizontal = Control.SIZE_EXPAND_FILL
 	nm.clip_text = true
+	if bid == highlight_bid:
+		nm.add_theme_color_override("font_color", UI.GOLD_LIGHT)
+		_hl_row = row
 	nm.tooltip_text = Fmt.effects_text(b["effects"])
 	if Loc.has_key("BDESC_" + bid.to_upper()):
 		nm.tooltip_text = Loc.t("BDESC_" + bid.to_upper()) + "\n" + nm.tooltip_text

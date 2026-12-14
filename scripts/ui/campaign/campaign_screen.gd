@@ -29,6 +29,7 @@ var legend: MapLegend
 var _mode_compact := false
 var province_panel: ProvincePanel
 var move_bar: PanelContainer
+var advisor: AdvisorChip
 var move_label: Label
 var sheets := {}
 var open_sheet_name := ""
@@ -49,7 +50,7 @@ func _ready() -> void:
 		toast("%s: %s" % [Loc.t("MENU_ACHIEVEMENTS"), Loc.t("ACH_" + aid.to_upper())], "prestige", 4.5))
 	Loc.language_changed.connect(func(_l: String) -> void: _rebuild_static())
 	Settings.changed.connect(func(k: String) -> void:
-		if k in ["map_labels", "army_markers", "colorblind", "fog_mode"]:
+		if k in ["map_labels", "army_markers", "colorblind", "fog_mode", "advisor_on", "tutorial_done"]:
 			_queue_refresh()
 		elif k == "text_scale":
 			theme = UI.rebuild_theme()
@@ -93,6 +94,9 @@ func _build() -> void:
 	ui_root.add_child(province_panel)
 	_build_end_turn()
 	_build_move_bar()
+	advisor = AdvisorChip.new()
+	advisor.go_requested.connect(_on_advisor_go)
+	ui_root.add_child(advisor)
 	toast_box = ToastStack.new()
 	toast_box.set_anchors_preset(Control.PRESET_TOP_LEFT)
 	toast_box.custom_minimum_size = Vector2(600, 0)
@@ -166,6 +170,7 @@ func _build_mode_strip() -> void:
 	_fill_mode_strip()
 	legend = MapLegend.new()
 	legend.collapsed = Layout.compact(get_viewport_rect().size)
+	legend.resized.connect(func() -> void: _place_advisor())
 	ui_root.add_child(legend)
 
 func _fill_mode_strip() -> void:
@@ -261,10 +266,22 @@ func _apply_layout() -> void:
 	toast_box.custom_minimum_size = Vector2(drop.size.x, 0)
 	toast_box.size = Vector2(drop.size.x, toast_box.size.y)
 	_place(move_bar, layout["move"])
+	_place_advisor()
 	for s in sheets.values():
 		_place_sheet(s)
 	province_panel.place(layout["province"])
 	_sync_chrome_visibility()
+
+## The chip uses the strip right of the map legend: its real width (collapsed on phones, wider when expanded), up to the layout's rect.
+func _place_advisor() -> void:
+	if layout.is_empty():
+		return
+	var r: Rect2 = layout["advisor"]
+	var legend_end := legend.position.x + maxf(legend.get_combined_minimum_size().x, legend.size.x) + CampaignLayout.GAP
+	var x := minf(legend_end, r.end.x - 200.0)
+	advisor.position = Vector2(x, r.position.y)
+	advisor.custom_minimum_size = Vector2(r.end.x - x, 0.0)
+	advisor.size = Vector2(r.end.x - x, 0.0)
 
 static func _place(c: Control, r: Rect2) -> void:
 	c.set_anchors_preset(Control.PRESET_TOP_LEFT)
@@ -293,6 +310,8 @@ func _sync_chrome_visibility() -> void:
 	if sheet_open and compact:
 		mode_strip.visible = false
 	# phones: the mode strip spans the screen like a sheet, the province panel steps aside while it is open
+	advisor.suppressed = sheet_open
+	advisor.apply_visibility()
 	province_panel.suppressed = (sheet_open and bool(layout["sheet_hides_province"])) or (compact and mode_strip.visible)
 	province_panel.apply_visibility()
 
@@ -376,6 +395,7 @@ func _refresh_all() -> void:
 func update_hud() -> void:
 	var c: Dictionary = Game.pc()
 	hud.update_from(Game.state, c, Game.pending_events().size())
+	advisor.update_from(Game.state, Game.active_player)
 	end_btn.disabled = bool(Game.state.get("game_over", false)) or _busy
 	if not layout.is_empty():
 		_fit_hud()
@@ -386,11 +406,32 @@ func _fit_hud() -> void:
 	hud.fit((layout["hud"] as Rect2).size.x, (layout["avail"] as Rect2).size.x >= 1180.0)
 	hud.size.x = (layout["hud"] as Rect2).size.x
 
+## First view of a campaign (and after a hot-seat hand-over): the player's home region fills the map, the capital is selected.
 func _focus_player() -> void:
 	var cap: String = Game.pc().get("capital", "")
 	if cap != "":
-		mapview.focus_province(cap, 2.4)
+		var hud_r: Rect2 = layout["hud"]
+		var prov_r: Rect2 = layout["province"]
+		var top := hud_r.end.y - mapview.global_position.y
+		StartView.frame(mapview, Game.state, Game.active_player, Rect2(0.0, top, prov_r.position.x - 8.0, mapview.size.y - top))
 		select_province(cap)
+
+## The advisor chip was tapped: take the player to where the advice applies (never changes the game by itself).
+func _on_advisor_go(sug: Dictionary) -> void:
+	var act: Dictionary = sug["action"]
+	match str(act["kind"]):
+		"build", "recruit", "province":
+			var pid := str(act["pid"])
+			close_sheets()
+			province_panel.tab = "build" if act["kind"] == "build" else ("army" if act["kind"] == "recruit" else "info")
+			province_panel.highlight_bid = str(act.get("bid", ""))
+			select_province(pid)
+			if act["kind"] != "province" or not mapview.world_to_screen(mapview.prov_center[Defs.province_index[pid]]).is_equal_approx(mapview.size * 0.5):
+				mapview.focus_province(pid, maxf(mapview.zoom, 2.4))
+		"sheet":
+			open_sheet(str(act["sheet"]))
+		"end_turn":
+			Anim.punch(end_btn, 1.15, 0.3)
 
 ## --- selection / interaction ------------------------------------------------------------------------------------------------
 func select_province(pid: String) -> void:

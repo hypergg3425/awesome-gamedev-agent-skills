@@ -49,7 +49,7 @@ static func enabled(s: Dictionary) -> bool:
 ## Shows the next hint (if any) as a toast and records it.
 static func show_next(screen: CampaignScreen) -> void:
 	var s: Dictionary = Game.state
-	if not enabled(s):
+	if not enabled(s) or Advisor.enabled(s):   # the advisor chip already covers these topics continuously
 		return
 	var seen: Array = (Settings.get_value("hints_seen") as Array).duplicate()
 	var id := next_hint(s, Game.active_player, seen)

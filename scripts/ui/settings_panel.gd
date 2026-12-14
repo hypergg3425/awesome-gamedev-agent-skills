@@ -106,8 +106,11 @@ func _build() -> void:
 	game.add_child(UI.label(Loc.t("SET_FOG_HINT"), "Tiny", -1, true))
 	_toggle(game, "autosave", "SET_AUTOSAVE")
 	_toggle(game, "hints_on", "SET_HINTS")
+	_toggle(game, "advisor_on", "SET_ADVISOR")
+	game.add_child(UI.label(Loc.t("SET_ADVISOR_HINT"), "Tiny", -1, true))
 	game.add_child(UI.button(Loc.t("TUT_REPLAY"), func() -> void:
 		Settings.set_value("hints_seen", [])
+		Advisor.reset_snooze()
 		Settings.set_value("tutorial_done", false), "", "info"))
 	var perf := _section("SET_PERFORMANCE")
 	_choice(perf, "SET_PERF_TIER", "performance", PerfProfile.TIERS, "SET_PERF_")

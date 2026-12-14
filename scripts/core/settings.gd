@@ -28,6 +28,7 @@ const DEFAULTS := {
 	"debug_overlay": false,
 	"sim_lod": "auto",
 	"hints_on": true,
+	"advisor_on": true,
 	"hints_seen": [],
 }
 
