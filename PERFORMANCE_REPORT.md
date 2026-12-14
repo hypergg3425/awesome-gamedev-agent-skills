@@ -262,3 +262,33 @@ All 33 checks pass except `top` (largest country) in world_conquest (295 vs 265,
 Known drift, stated honestly: far countries plan 2-4x less often than before, so they react more slowly to their own finances; mean income of all countries is 3-6 % lower in medieval_europe/modern_world and the median net treasury in modern_world is higher (624 -> 834) because far countries spend less often. Nothing goes outside the tolerances above.
 ### Long-game balance (`tests/sim_balance.tscn -- <scenario> 200 <seed 1-3> normal <on|off>`, all AI, t = 200, means of 3 seeds, see AI_BALANCE_REPORT.md)
 No snowballing (peak share of the largest empire equal to within 1 point), no new mass bankruptcy, no debt above 2000, no more stuck wars than before; all 36 final states validate.
+
+## Workstream AP: LOD for the global steps (SimLod round 2; docs/SIM_LOD.md "Round 2")
+**Result: the 450 ms target for modern_world / Whole world is NOT met.** On this 4-core box (other agents kept the load average at 1.5-2.5 during every measurement, so absolute numbers are +-10 % noisy; same-session ratios are the reliable part) modern_world went from about 700-770 ms (Off) to about 550-640 ms (On, level 1, desktop default) and about 465-555 ms (level 2, the phone profile). The best single run was 465 ms (level 2).
+### ms/turn, `tests/perf.tscn -- <scenario> 10 1 [regional|player] lod=<off|on> [lvl=2]`, extended map, mean of 10 turns incl. the lazy first turn, two interleaved rounds (modern_world whole world: three rounds, second session)
+| scenario (polities) | Off | On (level 1) | On level 2 |
+|---|---:|---:|---:|
+| modern_world, Whole world (177) | 697 / 754 / 767 | 550 / 639 / 607 | 492 / 465 / 554 |
+| modern_world, Whole world, same code, first session (heavier background load) | 951 / 925 | 557 / 550 | 550 / 545 |
+| modern_world, Whole world, player USA kept | 881 / 827 | 622 / 691 | 504 / 554 |
+| modern_world, Regional (23 in play) | 264 / 287 | 254 / 218 | 205 / 263 |
+| world_conquest (53) | 525 / 577 | 473 / 501 | 487 / 489 |
+| medieval_europe (136) | 535 / 608 | 439 / 446 | 417 / 353 |
+| industrial_era (88) | 497 / 517 | 485 / 426 | 543 / 389 |
+| third_crusade (185) | 605 / 598 | 432 / 449 | 397 / 385 |
+Round 1 (AN, before this work) for comparison: modern_world 727/717 On vs 838/805 Off. "Nothing above 500 ms" holds on every scenario except modern_world (and world_conquest at level 1 is just under 500); phone speed is not measured (no device; at the usual 3-6x the modern_world turn would still be 2-3 s).
+### Step profile modern_world (quiet-ish run, ms; Off -> On): `_ai` 155 -> 110, `_economy` 62 -> 42, `_politics` 62 -> 27, `_diplomacy` 71 -> 47, `_trade` 54 -> 25, `_victory` 21 -> 11, `_population` 44 -> 40, `_pcalc` 50 -> 44-49, `_supply` 28 -> 27, `_quantize` 31 -> 34-45, `_events` 20 -> 22, `_begin` 7.5 -> 11 (the tier computation costs about 4 ms).
+### What was done (all behind SimLod; Off is bit-identical: golden modern_world 20 turns 3860791788, medieval_europe 30 turns 686889335, re-run on this branch)
+Trade every second turn with the result stored in the (saved) state; victory conditions every second turn; relation drift 2x/4x rarer around far countries; far military/fleet/posture planning on every second due turn and 4x/2x rarer threat estimates; far populations every 8th turn; player-centred tiers (only wars that involve a player make a country tier 0; TOP_N 14 -> 8); phone level 2 selected by `Game` whenever the performance tier is not High.
+### Not done, and why
+* **Quantisation (30-45 ms)**: skipping entries that were not touched is only safe if it can be proven they are already quantised; a skipped far country would keep unsnapped floats in memory while a loaded save snaps them, which breaks save -> load -> continue. A dirty-set protocol over every write path was not attempted.
+* **Province economy of tier 0/1, supply, military, naval, events**: no per-country cadence applies (they act on the same provinces/armies every turn); AI building search was left alone (workstream AO changes building economics).
+* **Threads**: no step was moved to worker threads (shared RNG, notes and id-ordered reads still make that unprovable).
+### Equivalence, level 1 (6 seeds x 100 turns, Off vs On, same tolerances as workstream AN; `tools/lod_equiv_compare.py DIR on`)
+All 33 checks PASS in medieval_europe, modern_world and world_conquest. Wars started: 51.2 -> 52.2, 41.5 -> 45.7, 22.2 -> 23.2; active wars 11.5 -> 11.2, 8.5 -> 8.8, 3.3 -> 3.7; bankrupt 5.3 -> 5.3, 5.0 -> 5.2, 1.5 -> 2.2; largest country 75.8 -> 76.7, 112.3 -> 111.3, 295 -> 307; KS D for size/treasury/techs/stability/income all <= 0.12 (largest: medieval_europe stability 0.117, just inside). Median net treasury is higher with LOD (modern_world 624 -> 1054; far countries spend less often), mean income of modern_world is 3 % lower.
+### Equivalence, level 2 (phone profile): NOT equivalent
+medieval_europe and modern_world, 6 seeds: wars started 51.2 -> 34.3 and 41.5 -> 28.8 (-30 %), active wars 11.5 -> 5.7 and 8.5 -> 6.2, medieval_europe KS D treasury 0.178 / techs 0.126 / stability 0.148, modern_world treasury D 0.142; sizes, alive polities, largest country and income stay within tolerance. Level 2 is therefore a deliberately calmer, cheaper world (fewer AI wars, richer treasuries) for phones; it is reported as a drift, not hidden.
+### Long-game balance (200 turns, 3 seeds, all AI, level 1 unless noted; means at t = 200; `AI_BALANCE_REPORT.md`)
+modern_world alive 165.0 -> 164.3, bankrupt 9.0 -> 9.3, rebels 2.0 -> 1.0; medieval_europe 161.7 -> 156.7, bankrupt 25.7 -> 22.0, rebels 26.0 -> 13.0; hundred_years_war 137.0 -> 132.0, bankrupt 19.3 -> 12.0; age_of_revolutions bankrupt 4.0 -> 6.5; early_modern 123.0 -> 118.7, bankrupt 11.7 -> 8.3; industrial_era peak share 16-17 % -> 16 %. Largest-empire share identical (5-13 %), debt > 2000 always 0, wars older than 40 turns 0-2, every final state validates. Level 2: modern_world bankrupt 6.0, rebels 3.3; medieval_europe bankrupt 14.3, rebels 19.3 (no snowballing either).
+### Unverified
+Phone timings (no device), level 2 on a real phone, the visual/UX effect of one-turn-stale trade flows on the trade map overlay, and any interaction with AO's building changes (not merged here).

@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 """Compares SimLod on/off runs written by tests/lod_equiv.tscn (one LODEQ json line per file).
-usage: lod_equiv_compare.py DIR   (files <scenario>_<seed>_<on|off>.txt)
+usage: lod_equiv_compare.py DIR [on|on2]   (files <scenario>_<seed>_<on|off>.txt)
 Per scenario: per-run scalars (alive polities, wars started, bankrupt, largest country, stuck wars) are compared as mean +- sd over the seeds
 (PASS = |difference of means| <= max(2 * pooled SE, 10% of the mean, 1.0)); pooled per-country distributions (size, net treasury, techs,
 stability, income) are compared with the two-sample Kolmogorov-Smirnov statistic D and the quantile shift (PASS = D <= KS_TOL)."""
@@ -27,8 +27,10 @@ def q(a, p):
     a = sorted(a); return a[min(len(a) - 1, int(p * len(a)))]
 def main():
     runs = load(sys.argv[1]); allpass = True
+    mode = sys.argv[2] if len(sys.argv) > 2 else "on"
     for sc, m in runs.items():
-        off, on = m.get("off", []), m.get("on", [])
+        off, on = m.get("off", []), m.get(mode, [])
+        if not on: continue
         print(f"\n## {sc}: {len(off)} seeds off, {len(on)} seeds on, turns={off[0]['turns'] if off else '?'}")
         print(f"ms/turn (whole run incl. warm-up, shared machine): off {statistics.mean(r['ms_per_turn'] for r in off):.0f}  on {statistics.mean(r['ms_per_turn'] for r in on):.0f}")
         for k in ["alive", "wars_started", "wars_active", "wars_old", "bankrupt", "top"]:
