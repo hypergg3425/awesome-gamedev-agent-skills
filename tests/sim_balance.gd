@@ -53,6 +53,15 @@ func _sample(s: Dictionary) -> Dictionary:
 	for pid in s["provinces"]:
 		if str(s["provinces"][pid]["owner"]) != "":
 			owned_total += 1
+	var golds: Array = []
+	var money_lv := 0
+	for cid in alive:
+		golds.append(float((s["countries"][cid] as Dictionary)["gold"]))
+	golds.sort()
+	for pid in s["provinces"]:
+		for bid in s["provinces"][pid]["buildings"]:
+			if BuildingEconomy.is_money(bid):
+				money_lv += int(s["provinces"][pid]["buildings"][bid])
 	var agg := VictorySystem.aggregate(s)
 	var econ_share := snappedf(float(agg["inc1"]) / maxf(float(agg["world_inc"]), 1.0), 0.01)
 	var econ_ratio := snappedf(float(agg["inc1"]) / maxf(float(agg["inc2"]), 1.0), 0.1)
@@ -72,4 +81,4 @@ func _sample(s: Dictionary) -> Dictionary:
 	for pid in s["provinces"]:
 		if str(s["provinces"][pid]["owner"]) == "REB":
 			rebel_provs += 1
-	return {"alive": alive.size(), "top": best, "top_provs": best_n, "owned_provs": owned_total, "top_share": snappedf(float(best_n) / maxf(1.0, float(owned_total)), 0.01), "tech_leader": agg["tech1_cid"], "tech_avg": snappedf(float(agg["tech1"]), 0.01), "tech_2nd": snappedf(float(agg["tech2"]), 0.01), "econ_leader": agg["inc1_cid"], "econ_share": econ_share, "econ_ratio": econ_ratio, "bankrupt": bankrupt, "debt2k": debt, "wars": wars_active, "wars_gt40": wars_old, "rebel_armies": rebels, "rebel_provs": rebel_provs}
+	return {"alive": alive.size(), "top": best, "top_provs": best_n, "owned_provs": owned_total, "top_share": snappedf(float(best_n) / maxf(1.0, float(owned_total)), 0.01), "tech_leader": agg["tech1_cid"], "tech_avg": snappedf(float(agg["tech1"]), 0.01), "tech_2nd": snappedf(float(agg["tech2"]), 0.01), "econ_leader": agg["inc1_cid"], "econ_share": econ_share, "econ_ratio": econ_ratio, "bankrupt": bankrupt, "gold_med": snappedf(golds[golds.size() / 2], 1.0), "gold_p90": snappedf(golds[golds.size() * 9 / 10], 1.0), "gold_max": snappedf(golds[golds.size() - 1], 1.0), "money_lv": money_lv, "debt2k": debt, "wars": wars_active, "wars_gt40": wars_old, "rebel_armies": rebels, "rebel_provs": rebel_provs}
