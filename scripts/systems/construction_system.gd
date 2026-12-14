@@ -131,7 +131,7 @@ static func can_build(s: Dictionary, cid: String, pid: String, bid: String, want
 		return {"ok": false, "reason": "BUILD_ERR_SLOTS"}
 	if c["gov"] == "tribal_confederation" and (bid in ["university", "trading_center", "admin_center", "railway", "canal", "bridge", "cultural_institution", "arsenal", "military_academy"] or bool(b.get("modern", false))):
 		return {"ok": false, "reason": "BUILD_ERR_GOV"}
-	var cost := cost_of(s, cid, bid, lvl) if want_params else _cost_cached(s, cid, bid, lvl)
+	var cost := BuildingEconomy.scaled_cost(cost_of(s, cid, bid, lvl) if want_params else _cost_cached(s, cid, bid, lvl), bid, float(p["pop"]))
 	var shortage := {}
 	if float(c["gold"]) < float(cost.get("gold", 0.0)):
 		return {"ok": false, "reason": "ERR_NO_GOLD", "params": {"need": int(cost["gold"])}, "cost": cost, "level": lvl, "time": time_of(s, cid, bid, lvl)}

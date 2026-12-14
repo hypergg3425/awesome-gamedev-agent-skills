@@ -3,7 +3,7 @@ extends RefCounted
 ## Formatting helpers shared by panels.
 
 const FLAT_KEYS := ["stability", "admin_cap_flat", "stability_local", "fort_level", "infra", "trade_power", "naval_slots", "research_pts", "happiness",
-	"happiness_local", "general_skill", "legit", "legit_conquest", "move_bonus", "coal_use", "mat_coal"]
+	"happiness_local", "general_skill", "legit", "legit_conquest", "move_bonus", "coal_use", "mat_coal", "flat_gold"]
 const RES_ICON := {"gold": "gold", "food": "food", "manpower": "manpower", "iron": "iron", "wood": "wood", "stone": "stone", "coal": "coal", "lux": "luxury",
 	"admin": "admin", "prestige": "prestige"}
 const RES_COLOR := {"gold": Color("f0cf6a"), "food": Color("b7d98a"), "manpower": Color("f4ecd6"), "iron": Color("b8c4d6"), "wood": Color("c9a070"),
@@ -34,6 +34,16 @@ static func cost_text(cost: Dictionary) -> String:
 		else:
 			parts.append("%s %s" % [UI.fmt(float(cost[k])), Loc.t("RES_" + str(k).to_upper())])
 	return ", ".join(parts)
+
+## Expected return of building the next level of an economic ("money") building in a province: "+1.8 gold/turn, pays back in ~25 turns".
+## Empty for buildings without a flat gold yield (their value is not gold) or when the gold cost is not known.
+static func building_roi_line(s: Dictionary, cid: String, pid: String, bid: String, cost_gold: float) -> String:
+	if not BuildingEconomy.is_money(bid):
+		return ""
+	var e := BuildingEconomy.estimate(s, cid, pid, bid, cost_gold)
+	if float(e["payback"]) < 0.0:
+		return Loc.tf("UI_ROI_NONE", {"net": UI.signed(float(e["net"]), 1)})
+	return Loc.tf("UI_ROI", {"net": UI.signed(float(e["net"]), 1), "turns": maxi(1, int(round(float(e["payback"]))))})
 
 ## Resource costs; wraps onto several lines on narrow panels instead of widening them.
 static func cost_row(cost: Dictionary, have: Dictionary = {}) -> HFlowContainer:
