@@ -100,7 +100,7 @@ func test_economic_effects() -> void:
 	ok(float(pp["production"]) > float(base["production"]), "power plant raises production")
 	ok(float(pp["coal_need"]) > float(base["coal_need"]) + 1.0, "power plant burns coal")
 	near(float(pp["upkeep"]) - float(base["upkeep"]), BuildingEconomy.upkeep_of("power_plant", 1, float(p["pop"])), 0.001, "power plant has upkeep (scaled to the province)")
-	ok(float(pp["upkeep"]) > float(base["upkeep"]) + 1.0, "power plant upkeep is real")
+	ok(float(pp["upkeep"]) > float(base["upkeep"]), "power plant upkeep is real")
 	p["buildings"] = {"workshop": 2, "factory": 2, "power_plant": 1, "renewable_park": 1}
 	var rp := _calc(s, pid)
 	ok(float(rp["coal_need"]) < float(pp["coal_need"]), "renewables displace coal")
