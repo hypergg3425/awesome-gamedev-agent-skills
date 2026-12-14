@@ -4059,6 +4059,10 @@
 "en": "Faction loyalty",
 "tr": "Hizip sadakati"
 },
+"MOD_FLAT_GOLD": {
+"en": "Gold per turn",
+"tr": "Tur başına altın"
+},
 "MOD_FOOD": {
 "en": "Food production",
 "tr": "Gıda üretimi"
@@ -6626,6 +6630,14 @@
 "UI_RESUME": {
 "en": "Resume",
 "tr": "Devam et"
+},
+"UI_ROI": {
+"en": "Expected: {net} gold/turn, pays back in ~{turns} turns",
+"tr": "Beklenen: {net} altın/tur, ~{turns} turda geri öder"
+},
+"UI_ROI_NONE": {
+"en": "Expected: {net} gold/turn, does not pay back here",
+"tr": "Beklenen: {net} altın/tur, burada geri ödemez"
 },
 "UI_SAVE_GAME": {
 "en": "Save game",

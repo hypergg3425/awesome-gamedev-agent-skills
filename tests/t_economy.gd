@@ -37,7 +37,10 @@ func test_higher_taxes_more_income_more_unrest() -> void:
 	EconomySystem.invalidate_calc(s)
 	var high := float(EconomySystem.budget(s, cid)["tax"])
 	var u_high := float(PopulationSystem.unrest_target(s, pid)["parts"]["UNREST_TAX"])
-	ok(high > low * 2.0, "tripling taxes more than doubles revenue (%f -> %f)" % [low, high])
+	var flat := 0.0   # money buildings yield gold whatever the tax rate is
+	for p2 in GS.owned(s, cid):
+		flat += float(EconomySystem.province_calc(s, p2)["flat_gold"])
+	ok(high - flat > (low - flat) * 2.0, "tripling taxes more than doubles tax revenue (%f -> %f, of which %f flat)" % [low, high, flat])
 	ok(u_high > u_low + 20.0, "excess taxation raises unrest (%f -> %f)" % [u_low, u_high])
 
 func test_military_spending_hurts_budget() -> void:

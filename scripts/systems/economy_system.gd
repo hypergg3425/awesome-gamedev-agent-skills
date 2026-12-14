@@ -80,11 +80,13 @@ static func _province_calc(s: Dictionary, pid: String) -> Dictionary:
 	r["manpower"] = pop * MANPOWER_RATE * (1.0 + float(pm.get("manpower_mult", 0.0)) + float(m.get("manpower", 0.0))) * (1.0 - devast) * clampf(1.2 - unrest / 100.0, 0.3, 1.0)
 	var up := 0.0
 	for bid in p["buildings"]:
-		up += float(Defs.buildings[bid]["upkeep"]) * float(p["buildings"][bid])
+		up += BuildingEconomy.upkeep_of(bid, int(p["buildings"][bid]), pop)
 	r["upkeep"] = up
 	r["admin_cap"] = float(pm.get("admin_cap", 0.0))
 	r["trade_power"] = float(pm.get("trade_power", 0.0))
 	EconomyDepth.adjust(s, p, pd, pm, m, r)
+	r["flat_gold"] = BuildingEconomy.flat_income(pm, pop) * stab_f * (1.0 - devast)   # money buildings: part of "tax", exempt from overextension
+	r["tax"] = float(r["tax"]) + float(r["flat_gold"])
 	return r
 
 static func manpower_max(s: Dictionary, cid: String) -> float:
@@ -146,7 +148,7 @@ static func budget(s: Dictionary, cid: String) -> Dictionary:
 		b["coal_need"] += float(pc.get("coal_need", 0.0))
 		if p["controller"] != cid:
 			continue   # occupied by an enemy: no income, no production
-		b["tax"] += float(pc["tax"]) * (1.0 - minf(0.45, over * 0.5))
+		b["tax"] += (float(pc["tax"]) - float(pc["flat_gold"])) * (1.0 - minf(0.45, over * 0.5)) + float(pc["flat_gold"])
 		b["production"] += float(pc["production"])
 		b["food_prod"] += float(pc["food_prod"])
 		b["food_cons"] += float(pc["food_cons"])

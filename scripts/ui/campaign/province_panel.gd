@@ -278,6 +278,11 @@ func _building_row(box: VBoxContainer, s: Dictionary, p: Dictionary, bid: String
 	if chk.has("cost"):
 		row.add_child(Fmt.cost_row(chk["cost"], _have()))
 		row.add_child(UI.label(Loc.tf("UI_BUILD_TIME", {"n": int(chk["time"])}), "Tiny"))
+		var roi := Fmt.building_roi_line(s, Game.active_player, pid, bid, float(chk["cost"].get("gold", 0.0)))
+		if roi != "":
+			var rl := UI.label(roi, "Tiny", -1, true)
+			rl.add_theme_color_override("font_color", UI.GOOD)
+			row.add_child(rl)
 	elif not chk["ok"] and chk["reason"] != "BUILD_ERR_MAX":
 		var rl := UI.label(NoteFmt.error_text(chk["reason"], chk.get("params", {})), "Tiny")
 		rl.add_theme_color_override("font_color", UI.BAD)

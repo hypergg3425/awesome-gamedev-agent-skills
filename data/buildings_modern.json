@@ -15,6 +15,7 @@
   "upkeep": 3.0,
   "max_level": 2,
   "effects": {
+   "flat_gold": 8.8,
    "prod_mult": 0.25,
    "tax_mult": 0.05,
    "coal_use": 1.2,
@@ -53,6 +54,7 @@
   "upkeep": 2.6,
   "max_level": 2,
   "effects": {
+   "flat_gold": 8.6,
    "mat_coal": 2.0,
    "prod_mult": 0.1,
    "stability_local": -1,
@@ -170,6 +172,7 @@
   "upkeep": 3.2,
   "max_level": 2,
   "effects": {
+   "flat_gold": 11.2,
    "trade_power": 4.0,
    "tax_mult": 0.1,
    "naval_transport": 0.04,
@@ -289,6 +292,7 @@
   "upkeep": 5.5,
   "max_level": 1,
   "effects": {
+   "flat_gold": 20.5,
    "trade_power": 3.0,
    "tax_mult": 0.15,
    "credit": 0.2,
@@ -366,6 +370,7 @@
   "upkeep": 4.0,
   "max_level": 2,
   "effects": {
+   "flat_gold": 14.5,
    "research_pts": 1.5,
    "prod_mult": 0.2,
    "tax_mult": 0.08
@@ -517,6 +522,7 @@
   "upkeep": 6.0,
   "max_level": 1,
   "effects": {
+   "flat_gold": 20.4,
    "prod_mult": 0.45,
    "research_pts": 0.5,
    "tax_mult": 0.06,
@@ -634,6 +640,7 @@
   "upkeep": 4.2,
   "max_level": 2,
   "effects": {
+   "flat_gold": 14.8,
    "prod_mult": 0.5,
    "artisan_share": 0.03,
    "tax_mult": 0.08,
@@ -673,6 +680,7 @@
   "upkeep": 1.6,
   "max_level": 3,
   "effects": {
+   "flat_gold": 7.6,
    "prod_mult": 0.12,
    "coal_use": -1.0,
    "stability_local": 1,
