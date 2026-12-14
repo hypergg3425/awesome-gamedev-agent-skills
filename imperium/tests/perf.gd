@@ -16,6 +16,8 @@ func _ready() -> void:
 	for x in a:
 		if x.begins_with("lod="):
 			s["sim_lod"] = x.substr(4)
+		if x.begins_with("lvl="):
+			s["sim_lod_lvl"] = int(x.substr(4))
 	var sums := {}
 	var worst := 0
 	var total := 0

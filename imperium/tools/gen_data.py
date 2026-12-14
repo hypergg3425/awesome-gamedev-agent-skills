@@ -406,24 +406,28 @@ JOBS = {'farm': 4, 'market': 2, 'workshop': 3, 'mine': 4, 'sawmill': 3, 'port': 
         'bridge': 0.5, 'canal': 2, 'railway': 3, 'university': 2, 'hospital': 1.5, 'cultural_institution': 1, 'religious_building': 1,
         'granary': 1, 'bank': 1.5, 'stock_exchange': 2, 'factory': 8, 'post_office': 1.5, 'intelligence_office': 0.8, 'shipyard': 3,
         'gendarmerie': 1.5}
+def flat_gold(cost_gold, upkeep, payback):
+    """Flat gold per level and turn (at province size factor 1, see scripts/systems/building_economy.gd) that makes a money building
+    pay back its gold cost in about `payback` turns after its own upkeep; the multiplicative effects come on top."""
+    return round(upkeep + cost_gold / payback, 1)
 def bld(bid, cat, en, tr, cost, time, up, maxlv, eff, req=None, slot=1):
     B[bid] = dict(id=bid, category=cat, name=N(en, tr), cost=cost, time=time, upkeep=up, max_level=maxlv,
                   effects=eff, requires=req or {}, slots=slot, jobs=JOBS.get(bid, 1))
 # effects are per level (province-local unless prefixed nat_)
 bld('farm', 'economic', 'Farms', 'Çiftlikler', dict(gold=30, wood=4), 2, 0.2, 3, {'food_mult': 0.15, 'pop_cap': 0.05})
-bld('market', 'economic', 'Market', 'Pazar', dict(gold=45, wood=5, stone=3), 3, 0.5, 3, {'tax_mult': 0.10, 'trade_power': 1.0, 'merchant_share': 0.01})
-bld('workshop', 'economic', 'Workshop', 'Atölye', dict(gold=55, wood=6, stone=4), 3, 0.7, 3, {'prod_mult': 0.15, 'artisan_share': 0.01, 'tax_mult': 0.05})
+bld('market', 'economic', 'Market', 'Pazar', dict(gold=45, wood=5, stone=3), 3, 0.5, 3, {'flat_gold': flat_gold(45, 0.5, 25), 'tax_mult': 0.10, 'trade_power': 1.0, 'merchant_share': 0.01})
+bld('workshop', 'economic', 'Workshop', 'Atölye', dict(gold=55, wood=6, stone=4), 3, 0.7, 3, {'flat_gold': flat_gold(55, 0.7, 28), 'prod_mult': 0.15, 'artisan_share': 0.01, 'tax_mult': 0.05})
 bld('mine', 'economic', 'Mine', 'Maden', dict(gold=60, wood=8, stone=4), 4, 0.8, 3, {'mine_mult': 0.35}, {'terrain': ['hills', 'mountains', 'plains', 'desert', 'steppe', 'forest']})
 bld('sawmill', 'economic', 'Lumber Camp', 'Kereste Ocağı', dict(gold=30, wood=2), 2, 0.3, 3, {'wood_mult': 0.30}, {'terrain': ['forest', 'jungle', 'hills', 'mountains', 'marsh']})
-bld('port', 'economic', 'Port', 'Liman', dict(gold=70, wood=10, stone=5), 4, 0.8, 3, {'trade_power': 1.5, 'naval_transport': 0.03, 'tax_mult': 0.05, 'naval_slots': 1.5}, {'coastal': True})
-bld('trading_center', 'economic', 'Trading Center', 'Ticaret Merkezi', dict(gold=120, wood=8, stone=8), 5, 1.4, 2, {'trade_power': 3.0, 'merchant_share': 0.02}, {'building': ['market', 1], 'min_dev': 3})
+bld('port', 'economic', 'Port', 'Liman', dict(gold=70, wood=10, stone=5), 4, 0.8, 3, {'flat_gold': flat_gold(70, 0.8, 28), 'trade_power': 1.5, 'naval_transport': 0.03, 'tax_mult': 0.05, 'naval_slots': 1.5}, {'coastal': True})
+bld('trading_center', 'economic', 'Trading Center', 'Ticaret Merkezi', dict(gold=120, wood=8, stone=8), 5, 1.4, 2, {'flat_gold': flat_gold(120, 1.4, 40), 'trade_power': 3.0, 'merchant_share': 0.02}, {'building': ['market', 1], 'min_dev': 3})
 bld('barracks', 'military', 'Barracks', 'Kışla', dict(gold=50, wood=6, stone=4), 3, 0.6, 3, {'manpower_mult': 0.20, 'recruit_speed': 0.1})
 bld('fort', 'military', 'Fort', 'Kale', dict(gold=80, stone=14), 4, 1.0, 4, {'fort_level': 1})
 bld('arsenal', 'military', 'Arsenal', 'Cephanelik', dict(gold=90, wood=8, iron=6), 4, 1.2, 2, {'recruit_cost': -0.04, 'recruit_speed': 0.1, 'naval_transport': 0.03}, {'min_dev': 2})
 bld('military_academy', 'military', 'Military Academy', 'Harp Okulu', dict(gold=110, stone=8, wood=6), 5, 1.5, 2, {'general_skill': 0.5, 'morale': 0.02}, {'min_dev': 3})
-bld('government_office', 'administrative', 'Government Office', 'Hükümet Konağı', dict(gold=50, wood=5, stone=4), 3, 0.5, 3, {'admin_cap': 1.0, 'stability_local': 1})
+bld('government_office', 'administrative', 'Government Office', 'Hükûmet Konağı', dict(gold=50, wood=5, stone=4), 3, 0.5, 3, {'admin_cap': 1.0, 'stability_local': 1})
 bld('court', 'administrative', 'Court', 'Mahkeme', dict(gold=55, stone=6), 3, 0.5, 2, {'stability_local': 2, 'legit': 0.1})
-bld('tax_office', 'administrative', 'Tax Office', 'Vergi Dairesi', dict(gold=60, wood=4, stone=4), 3, 0.6, 3, {'tax_mult': 0.15})
+bld('tax_office', 'administrative', 'Tax Office', 'Vergi Dairesi', dict(gold=60, wood=4, stone=4), 3, 0.6, 3, {'flat_gold': flat_gold(60, 0.6, 32), 'tax_mult': 0.15})
 bld('admin_center', 'administrative', 'Administrative Center', 'İdari Merkez', dict(gold=140, wood=8, stone=12), 6, 1.5, 2, {'admin_cap': 3.0, 'overextension': -0.05}, {'min_dev': 4})
 bld('road', 'infrastructure', 'Roads', 'Yollar', dict(gold=25, stone=4), 2, 0.2, 3, {'infra': 1, 'trade_power': 0.2})
 bld('bridge', 'infrastructure', 'Bridges', 'Köprüler', dict(gold=45, stone=10, wood=4), 3, 0.3, 1, {'infra': 1, 'move_bonus': 0.25}, {'tech': ['infrastructure', 2], 'building': ['road', 1]})
@@ -435,8 +439,8 @@ bld('cultural_institution', 'social', 'Cultural Institution', 'Kültür Kurumu',
 bld('religious_building', 'social', 'Religious Building', 'Dini Yapı', dict(gold=45, stone=8), 3, 0.4, 3, {'stability_local': 1, 'clergy_share': 0.005, 'religion_unity': 0.05})
 # --- v2.1 era buildings (each effect is consumed by a system; see Mods.NATIONAL and EconomyDepth)
 bld('granary', 'economic', 'Granary', 'Tahıl Ambarı', dict(gold=40, wood=6, stone=2), 3, 0.3, 3, {'granary': 20, 'pop_cap': 0.03}, {'tech': ['agriculture', 1], 'min_dev': 1.5})
-bld('bank', 'economic', 'Bank', 'Banka', dict(gold=120, stone=8), 5, 1.2, 2, {'tax_mult': 0.08, 'credit': 0.12, 'interest': -0.04, 'merchant_share': 0.01}, {'tech': ['banking', 1], 'building': ['market', 1], 'min_dev': 3, 'year': 1250})
-bld('stock_exchange', 'economic', 'Stock Exchange', 'Borsa', dict(gold=220, stone=10, lux=1), 6, 2.2, 1, {'trade_power': 1.5, 'credit': 0.15, 'interest': -0.05, 'merchant_share': 0.02}, {'tech': ['banking', 3], 'building': ['bank', 1], 'min_dev': 5, 'year': 1600})
+bld('bank', 'economic', 'Bank', 'Banka', dict(gold=120, stone=8), 5, 1.2, 2, {'flat_gold': flat_gold(120, 1.2, 40), 'tax_mult': 0.08, 'credit': 0.12, 'interest': -0.04, 'merchant_share': 0.01}, {'tech': ['banking', 1], 'building': ['market', 1], 'min_dev': 3, 'year': 1250})
+bld('stock_exchange', 'economic', 'Stock Exchange', 'Borsa', dict(gold=220, stone=10, lux=1), 6, 2.2, 1, {'flat_gold': flat_gold(220, 2.2, 40), 'trade_power': 1.5, 'credit': 0.15, 'interest': -0.05, 'merchant_share': 0.02}, {'tech': ['banking', 3], 'building': ['bank', 1], 'min_dev': 5, 'year': 1600})
 bld('factory', 'economic', 'Factory', 'Fabrika', dict(gold=150, iron=6, stone=6, wood=6), 5, 2.0, 3, {'prod_mult': 0.35, 'artisan_share': 0.02, 'stability_local': -1}, {'tech': ['industry', 3], 'building': ['workshop', 2], 'min_dev': 4, 'year': 1760})
 bld('post_office', 'administrative', 'Post Office', 'Posta İdaresi', dict(gold=70, wood=4, stone=4), 3, 0.6, 2, {'admin_cap': 0.6, 'trade_power': 0.3, 'spy_net': 0.03}, {'tech': ['printing', 2], 'min_dev': 2.5, 'year': 1450})
 bld('intelligence_office', 'administrative', 'Intelligence Office', 'İstihbarat Dairesi', dict(gold=100, stone=6), 4, 1.5, 2, {'spy_net': 0.08, 'counter_intel': 0.08}, {'tech': ['bureaucracy', 2], 'min_dev': 3})

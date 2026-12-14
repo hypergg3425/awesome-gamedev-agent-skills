@@ -108,6 +108,14 @@ _B = [
         {'tech': ['resource_extraction', 5], 'year': 1990, 'min_dev': 3}, 2),
 ]
 
+# Money buildings: flat gold per level and turn (at province size factor 1, see scripts/systems/building_economy.gd) chosen so that the gold
+# cost is paid back in about the given number of turns after the building's own upkeep; prod_mult / tax_mult / research come on top.
+_PAYBACK = {'power_plant': 36, 'oil_refinery': 40, 'container_port': 40, 'financial_district': 40, 'tech_park': 40, 'nuclear_plant': 45,
+            'industrial_park': 36, 'renewable_park': 50}
+for _bid, _b, _ in _B:
+    if _bid in _PAYBACK:
+        _b['effects'] = dict(flat_gold=round(_b['upkeep'] + _b['cost']['gold'] / _PAYBACK[_bid], 1), **_b['effects'])
+
 _bm = {bid: b for bid, b, _ in _B}
 _json.dump(_bm, open(ROOT + '/data/buildings_modern.json', 'w', encoding='utf-8'), ensure_ascii=False, indent=1)
 

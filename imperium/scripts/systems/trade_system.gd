@@ -304,13 +304,31 @@ static func compute(s: Dictionary) -> Dictionary:
 		paid = commerce_total
 	res["paid"] = paid
 	s["_c"]["trade"] = res
+	if SimLod.active(s):
+		s["trade_lod"] = res   # kept in the saved state: SimLod reuses it on the next turn (see SimLod.trade_skips)
 	return res
 
 static func ensure(s: Dictionary) -> Dictionary:
 	var t: Variant = s["_c"].get("trade")
-	if t == null or int((t as Dictionary).get("turn", -1)) != int(s["turn"]):
-		return compute(s)
-	return t
+	if t != null and int((t as Dictionary).get("turn", -1)) == int(s["turn"]):
+		return t
+	if SimLod.trade_reusable(s):
+		return _from_state(s)
+	return compute(s)
+
+## The previous turn's result, kept in the state by SimLod; JSON turns the integer keys of `power` into strings, so they are restored here.
+static func _from_state(s: Dictionary) -> Dictionary:
+	var t: Variant = s["_c"].get("trade")
+	if t != null and (t as Dictionary).get("lod", false):
+		return t
+	var res: Dictionary = (s["trade_lod"] as Dictionary).duplicate()
+	var pw := {}
+	for k in res["power"]:
+		pw[int(k)] = res["power"][k]
+	res["power"] = pw
+	res["lod"] = true
+	s["_c"]["trade"] = res
+	return res
 
 static func country_trade(s: Dictionary, cid: String) -> Dictionary:
 	var t := ensure(s)
@@ -335,7 +353,7 @@ static func has_market_access(s: Dictionary, cid: String) -> bool:
 	return true
 
 static func invalidate(s: Dictionary) -> void:
-	s["_c"].erase("trade")
+	s["_c"].erase("trade")   # an LOD state keeps `trade_lod`: odd turns deliberately reuse it (SimLod.trade_skips)
 
 ## Record material consumption (construction, recruitment) for market pricing.
 static func record_use(s: Dictionary, res: String, amount: float) -> void:

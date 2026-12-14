@@ -106,7 +106,10 @@ static func process_turn(s: Dictionary) -> void:
 	var winner := ""
 	var vtype := ""
 	var min_turn := maxi(MIN_VICTORY_TURN, int(s.get("turn_limit", 0)) / 4)
-	var agg := aggregate(s)
+	# SimLod: the standard conditions are evaluated every second turn, a hold counts two turns
+	var lod := SimLod.active(s)
+	var vstep := 2 if lod else 1
+	var agg := aggregate(s) if not (lod and int(s["turn"]) % 2 == 1) else {"alive": []}
 	for cid in agg["alive"]:
 		if not major(s, cid) or (GS.owned(s, cid).size() < 8 and cid not in s["players"]):
 			continue
@@ -115,7 +118,7 @@ static func process_turn(s: Dictionary) -> void:
 		var hold: Dictionary = c.get("victory_hold", {})
 		for t in pr:
 			if pr[t]["done"] and int(s["turn"]) >= min_turn:
-				hold[t] = int(hold.get(t, 0)) + 1
+				hold[t] = int(hold.get(t, 0)) + vstep
 			else:
 				hold[t] = 0
 		c["victory_hold"] = hold

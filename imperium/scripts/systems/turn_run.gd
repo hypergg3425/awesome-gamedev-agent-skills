@@ -143,8 +143,11 @@ func _pcalc() -> bool:
 	var cache: Dictionary = s["_c"].get("pcalc", {})
 	s["_c"]["pcalc"] = cache
 	_calc_todo = []
+	var reuse_trade := SimLod.trade_skips(s)   # then only the economy of countries that update in full needs province values (computed on demand)
 	for pid in RegionScope.active_pids(s):
 		var o: String = s["provinces"][pid]["owner"]
+		if reuse_trade and SimLod.tier(s, o) >= 2 and not SimLod.due(s, o):
+			continue
 		if o != "" and o != "REB" and not cache.has(pid):
 			Mods.country(s, o)
 			Mods.province(s, pid)
@@ -166,7 +169,8 @@ func _pcalc() -> bool:
 
 ## 3. economy of every country (trade cache is refreshed after occupation changes)
 func _trade() -> bool:
-	TradeSystem.compute(s)
+	if not SimLod.trade_skips(s):
+		TradeSystem.compute(s)
 	_alive = GS.alive_countries(s)
 	return true
 

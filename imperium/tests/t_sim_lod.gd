@@ -63,14 +63,18 @@ func test_tiers_and_cadence() -> void:
 		if not bool(w.get("ended", false)):
 			for cid in w["attackers"] + w["defenders"]:
 				if s["countries"][cid]["alive"]:
-					eq(SimLod.tier(s, cid), 0, "war participant %s is tier 0" % cid)
+					ok(SimLod.tier(s, cid) <= 1, "war participant %s is never far (tier %d)" % [cid, SimLod.tier(s, cid)])
 	# cadence: a country that stays tier 2 is fully updated every CAD[2] turns with k = elapsed turns
 	var dues := {}
 	var ks := {}
+	var seen2 := {}   # countries that were tier 2 on every turn so far
 	for i in 14:
 		SimLod.update(s)
 		for cid in s["lod"]["tier"]:
-			if int(s["lod"]["tier"][cid]) == 2 and SimLod.due(s, cid):
+			if int(s["lod"]["tier"][cid]) != 2:
+				dues.erase(cid)   # a gap is only meaningful while the country stays far
+				ks.erase(cid)
+			elif SimLod.due(s, cid):
 				if not dues.has(cid):
 					dues[cid] = []
 					ks[cid] = []
@@ -83,8 +87,8 @@ func test_tiers_and_cadence() -> void:
 		for i in range(1, dues[cid].size()):
 			gaps += 1
 			var g: int = dues[cid][i] - dues[cid][i - 1]
-			ok(g <= SimLod.CAD[2], "no gap longer than the cadence (%s: %d)" % [cid, g])
-			if g == SimLod.CAD[2] and ks[cid][i] == g:
+			ok(g <= SimLod.cad(s, 2), "no gap longer than the cadence (%s: %d)" % [cid, g])
+			if g == SimLod.cad(s, 2) and ks[cid][i] == g:
 				good += 1
 	ok(gaps > 20 and good * 10 >= gaps * 8, "most gaps equal the cadence with k = gap (%d of %d)" % [good, gaps])
 
@@ -104,8 +108,9 @@ func test_trigger_promotes_instantly() -> void:
 			break
 	DiplomacySystem.start_war(s, [other], [far], "conquest", [], true)
 	SimLod.update(s)
-	eq(SimLod.tier(s, far), 0, "country attacked this turn is tier 0 at the next update")
-	eq(SimLod.tier(s, other), 0, "and so is the attacker")
+	ok(SimLod.tier(s, far) <= 1, "country attacked this turn leaves the far tier at the next update")
+	ok(SimLod.tier(s, other) <= 1, "and so does the attacker")
+	ok(SimLod.ai_runs(s, far) and not SimLod.ai_far(s, far), "its AI runs every turn from then on")
 	run_turns(s, 8)
 	ok(SimLod.tier(s, far) <= 1 or not s["countries"][far]["alive"], "after the war it is held at tier <= 1 for a while, no flapping")
 

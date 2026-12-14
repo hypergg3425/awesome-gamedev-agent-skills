@@ -13,7 +13,9 @@ func _ready() -> void:
 	var s := ScenarioLoader.build(def, def["default_player"], "normal", seed_v)
 	s["players"] = []
 	if mode != "off":
-		s["sim_lod"] = mode
+		s["sim_lod"] = "on"
+		if mode == "on2":
+			s["sim_lod_lvl"] = 2   # the aggressive phone level
 	var t0 := Time.get_ticks_msec()
 	var series: Array = []
 	for i in turns:

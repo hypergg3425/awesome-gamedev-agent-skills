@@ -37,6 +37,7 @@
   "upkeep": 0.5,
   "max_level": 3,
   "effects": {
+   "flat_gold": 2.3,
    "tax_mult": 0.1,
    "trade_power": 1.0,
    "merchant_share": 0.01
@@ -61,6 +62,7 @@
   "upkeep": 0.7,
   "max_level": 3,
   "effects": {
+   "flat_gold": 2.7,
    "prod_mult": 0.15,
    "artisan_share": 0.01,
    "tax_mult": 0.05
@@ -145,6 +147,7 @@
   "upkeep": 0.8,
   "max_level": 3,
   "effects": {
+   "flat_gold": 3.3,
    "trade_power": 1.5,
    "naval_transport": 0.03,
    "tax_mult": 0.05,
@@ -172,6 +175,7 @@
   "upkeep": 1.4,
   "max_level": 2,
   "effects": {
+   "flat_gold": 4.4,
    "trade_power": 3.0,
    "merchant_share": 0.02
   },
@@ -341,6 +345,7 @@
   "upkeep": 0.6,
   "max_level": 3,
   "effects": {
+   "flat_gold": 2.5,
    "tax_mult": 0.15
   },
   "requires": {},
@@ -647,6 +652,7 @@
   "upkeep": 1.2,
   "max_level": 2,
   "effects": {
+   "flat_gold": 4.2,
    "tax_mult": 0.08,
    "credit": 0.12,
    "interest": -0.04,
@@ -683,6 +689,7 @@
   "upkeep": 2.2,
   "max_level": 1,
   "effects": {
+   "flat_gold": 7.7,
    "trade_power": 1.5,
    "credit": 0.15,
    "interest": -0.05,
