@@ -156,21 +156,8 @@ static func _economy(s: Dictionary, cid: String, ai: Dictionary, P: Dictionary, 
 	c["army_funding"] = 1.0 if at_war or float(c["gold"]) > income * 2.0 else 0.8
 	if float(c["gold"]) < 0.0 or (net < -income * 0.2 and not at_war):
 		c["army_funding"] = 0.7
-	# construction every 2 turns, staggered
-	if (int(s["turn"]) + hash(cid)) % 3 == 0:
-		_build(s, cid, ai, P, W, rng, at_war)
-	# development
-	var dev_rounds := 1 + int(maxf(0.0, float(c["gold"]) - 250.0) / maxf(income * 6.0, 120.0))
-	for dev_i in mini(dev_rounds, 3):
-		if float(c["gold"]) > 250.0 and float(c["admin"]) > 40.0 and not at_war and rng.chance(0.6 * float(P["construct"])):
-			_develop_best(s, cid)
-
-	# invest surplus treasure in research / administration
-	var surplus := float(c["gold"]) - income * 6.0
-	if surplus > income * 2.0:
-		TechSystem.invest(s, cid, minf(surplus * 0.6, income * 8.0))
-		if float(c["admin"]) < 120.0:
-			EconomySystem.buy_admin(s, cid, 20.0)
+	AIBudget.retrench(s, cid, at_war)
+	_spend_surplus(s, cid, ai, P, W, rng, at_war, income)
 	# reforms: adopt one occasionally when affordable
 	if float(c["admin"]) > 90.0 and float(c["gold"]) > 150.0 and rng.chance(0.08):
 		var opts: Array = []
@@ -186,6 +173,31 @@ static func _economy(s: Dictionary, cid: String, ai: Dictionary, P: Dictionary, 
 			if o["ok"] and o["to"] in ["empire", "constitutional_monarchy"] and float(c["stability"]) > 60.0:
 				PoliticsSystem.change_government(s, cid, o["to"])
 				break
+
+## Budget planner step: keep the reserve, then spend the surplus by marginal return (construction, development, research).
+static func _spend_surplus(s: Dictionary, cid: String, ai: Dictionary, P: Dictionary, W: Dictionary, rng: GameRng, at_war: bool, income: float) -> void:
+	var c: Dictionary = s["countries"][cid]
+	# budget planner (AIBudget): keep the reserve, retrench before debt, spend the surplus by marginal return
+	var surplus := AIBudget.surplus(s, cid, P, at_war)
+	ai["surplus"] = surplus
+	if AIBudget.in_crisis(c) or surplus <= 0.0:
+		return
+	# 1. construction (money buildings by payback first): every 3rd turn on a tight budget, every 2nd with a surplus, every turn when rich
+	var build_gap := 1 if surplus > income * 4.0 else (2 if surplus > income else 3)
+	if (int(s["turn"]) + hash(cid)) % build_gap == 0:
+		_build(s, cid, ai, P, W, rng, at_war)
+		surplus = AIBudget.surplus(s, cid, P, at_war)
+	# 2. development of the best province
+	var dev_rounds := 1 + int(maxf(0.0, surplus) / maxf(income * 3.0, 120.0))
+	for dev_i in mini(dev_rounds, 3):
+		if surplus > 60.0 and float(c["admin"]) > 40.0 and not at_war and rng.chance(0.6 * float(P["construct"])):
+			_develop_best(s, cid)
+	surplus = AIBudget.surplus(s, cid, P, at_war)
+	# 3. research / administration with what is still idle (the price per point rises with each purchase of a turn, so spread it)
+	if surplus > income * 2.5:
+		TechSystem.invest(s, cid, minf(surplus * 0.5, income * 6.0))
+		if float(c["admin"]) < 120.0:
+			EconomySystem.buy_admin(s, cid, 20.0)
 
 static func _develop_best(s: Dictionary, cid: String) -> void:
 	var c: Dictionary = s["countries"][cid]
@@ -221,14 +233,14 @@ static func _build(s: Dictionary, cid: String, ai: Dictionary, P: Dictionary, W:
 	var c: Dictionary = s["countries"][cid]
 	var gold := float(c["gold"])
 	var income := maxf(10.0, float(c.get("budget", {}).get("income", 20.0)))
-	var reserve := income * (1.5 if at_war else 0.6)
+	var reserve := AIBudget.reserve(s, cid, P, at_war)
 	if gold < reserve + 40.0:
 		return
 	var owned: Array = GS.owned(s, cid).duplicate()
 	owned.sort_custom(func(a, b): return float(s["provinces"][a]["pop"]) > float(s["provinces"][b]["pop"]))
 	var b: Dictionary = c.get("budget", {})
 	var food_bal := float(b.get("food_balance", 0.0))
-	var n_builds := clampi(1 + int(gold / maxf(income * 4.0, 60.0)), 1, 4)
+	var n_builds := AIBudget.build_rounds(gold - reserve, income)
 	var frontier := ScenarioLoader._frontier_provinces(s, cid)
 	for build_i in n_builds:
 		if not _build_one(s, cid, ai, P, W, rng, at_war, owned, food_bal, frontier, reserve):
@@ -240,6 +252,7 @@ static func _build_one(s: Dictionary, cid: String, ai: Dictionary, P: Dictionary
 	var best := {}
 	var best_score := 0.0
 	var considered := 0
+	var cands: Array = []
 	var buildable := ConstructionSystem.country_buildable(s, cid)
 	for pid in owned:
 		var p: Dictionary = s["provinces"][pid]
@@ -265,9 +278,20 @@ static func _build_one(s: Dictionary, cid: String, ai: Dictionary, P: Dictionary
 			var lv := int(chk["level"])
 			var sc := _building_score(s, cid, pid, bid, lv, food_bal, at_war, W, frontier)
 			sc = sc / maxf(cost, 20.0) * 100.0 / float(lv)
-			if sc > best_score:
-				best_score = sc
-				best = {"pid": pid, "bid": bid, "short": not chk["shortage"].is_empty()}
+			cands.append([sc, pid, bid, cost])
+	# the payback of money buildings is only computed for the few best candidates (estimate() is costly)
+	cands.sort_custom(func(a, b): return float(a[0]) > float(b[0]))
+	for ci in mini(cands.size(), PAYBACK_CANDIDATES):
+		var cd: Array = cands[ci]
+		var sc2 := float(cd[0])
+		if BuildingEconomy.is_money(str(cd[2])):
+			var pb := float(BuildingEconomy.estimate(s, cid, str(cd[1]), str(cd[2]), float(cd[3]))["payback"])
+			if pb < 0.0:
+				continue   # does not pay back here
+			sc2 += 300.0 / maxf(pb, 8.0) * float(W["econ"])
+		if sc2 > best_score:
+			best_score = sc2
+			best = {"pid": cd[1], "bid": cd[2]}
 	if not best.is_empty() and best_score > 1.0:
 		var r := ConstructionSystem.start_build(s, cid, best["pid"], best["bid"], gold > 400.0)
 		ai["last_build"] = s["turn"]
@@ -366,6 +390,7 @@ static func _research(s: Dictionary, cid: String, ai: Dictionary, W: Dictionary,
 
 ## --- military ----------------------------------------------------------------------------------------------------
 const THREAT_REFRESH := 3
+const PAYBACK_CANDIDATES := 4
 
 static func _neighbour_threat(s: Dictionary, cid: String) -> float:
 	var threat := 0.0
@@ -382,9 +407,8 @@ static func _neighbour_threat(s: Dictionary, cid: String) -> float:
 static func desired_regiments(s: Dictionary, cid: String, W: Dictionary, P: Dictionary, at_war: bool) -> float:
 	var pop := DiplomacySystem.total_pop(s, cid)
 	var base := pop * 0.0018 * float(W["army"]) * float(P["force"])
-	var rich := float(s["countries"][cid]["gold"]) > maxf(100.0, float(s["countries"][cid].get("budget", {}).get("income", 20.0))) * 6.0
-	if rich:
-		base *= 1.35
+	var rich_income := maxf(float(s["countries"][cid].get("budget", {}).get("income", 20.0)), 10.0)
+	base *= 1.0 + clampf(float(s["ai"][cid].get("surplus", 0.0)) / (rich_income * 8.0), 0.0, 0.35)
 	if at_war:
 		base *= 1.5
 	# threat awareness: neighbours' visible strength (re-estimated every THREAT_REFRESH turns at peace, every turn in a war)
@@ -407,7 +431,9 @@ static func _military(s: Dictionary, cid: String, ai: Dictionary, P: Dictionary,
 	var want := desired_regiments(s, cid, W, P, at_war)
 	# budget: do not spend more than a share of income on upkeep
 	var upkeep_share := (float(b.get("army", 0.0)) + float(b.get("navy", 0.0))) / maxf(1.0, float(b.get("income", 20.0)))   # real income: tiny remnant states must not borrow the 10-gold floor
-	var max_share := 0.62 if at_war else (0.38 + (0.12 if float(c["gold"]) > income * 8.0 else 0.0))
+	var max_share := 0.62 if at_war else 0.38 + AIBudget.army_share_bonus(float(ai.get("surplus", 0.0)), income)
+	if AIBudget.in_crisis(c):
+		max_share = 0.0
 	if have < want and upkeep_share < max_share and float(c["manpower"]) >= 1.0 and float(c["gold"]) > 25.0:
 		var n_try := 3 if at_war else 2
 		for i in n_try:
@@ -886,6 +912,8 @@ static func respond_request(s: Dictionary, req_id: String, accept: bool) -> Dict
 
 static func _consider_war(s: Dictionary, cid: String, ai: Dictionary, P: Dictionary, W: Dictionary, neigh: Array, rng: GameRng) -> void:
 	var c: Dictionary = s["countries"][cid]
+	if not AIBudget.war_chest_ok(c):
+		return
 	var my_power := DiplomacySystem.power_score(s, cid)
 	var my_force := my_regiments(s, cid)
 	var best := ""
