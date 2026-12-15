@@ -269,7 +269,8 @@ func _building_row(box: VBoxContainer, s: Dictionary, p: Dictionary, bid: String
 	h.add_child(UI.icon_rect("b_" + bid, 30, UI.GOLD_LIGHT if lv > 0 else Color(0.6, 0.6, 0.6)))
 	var nm := UI.label("%s  %s/%d" % [Defs.building_name(bid), str(lv), int(b["max_level"])], "Value")
 	nm.size_flags_horizontal = Control.SIZE_EXPAND_FILL
-	nm.clip_text = true
+	nm.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART   # a long name wraps; it used to be cut to "Administrative Ce" / "Verg"
+	nm.custom_minimum_size.x = 60.0
 	if bid == highlight_bid:
 		nm.add_theme_color_override("font_color", UI.GOLD_LIGHT)
 		_hl_row = row
@@ -285,8 +286,9 @@ func _building_row(box: VBoxContainer, s: Dictionary, p: Dictionary, bid: String
 			screen.toast(NoteFmt.error_text(chk["reason"], chk.get("params", {})), "warning"))
 		btn.disabled = lv >= int(b["max_level"]) or (chk["reason"] in ["BUILD_ERR_MAX"])
 		btn.modulate = Color(1, 1, 1, 0.6)
-	btn.custom_minimum_size = Vector2(140, 44)
+	btn.custom_minimum_size = Vector2(140 if size.x >= 420.0 else 104, 44)   # a phone-width panel leaves the name more room
 	btn.clip_text = true
+	btn.size_flags_vertical = Control.SIZE_SHRINK_CENTER   # a name wrapped to three lines must not stretch the button
 	h.add_child(btn)
 	row.add_child(h)
 	var sub := UI.label(Fmt.effects_text(b["effects"]), "Tiny", -1, true)

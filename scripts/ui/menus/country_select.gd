@@ -15,6 +15,7 @@ var start_btn: Button
 var hot_label: Label
 var scope_mode := RegionScope.MODE_WORLD   ## chosen map scope (see RegionScope)
 const PINNED_OPTIONS_BELOW_H := 640.0   ## viewport height (virtual px) under which scope / difficulty are pinned above the start button
+var title_label: Label   ## the chosen country's name (at most two lines; longer names continue in a small line below)
 var scope_box: HBoxContainer
 var scope_info: Label
 const RECOMMENDED_COUNT := 4
@@ -222,7 +223,18 @@ func choose(cid: String) -> void:
 	var vb := VBoxContainer.new()
 	vb.size_flags_horizontal = Control.SIZE_EXPAND_FILL
 	vb.add_theme_constant_override("separation", 2)
-	vb.add_child(UI.label(GS.country_name(state, cid), "Sub", -1, true))
+	# the name is a two-line title; a parenthetical or any further text ("Swahili city-states (Kilwa, ...) and ... chiefdoms") goes below it
+	var full := GS.country_name(state, cid)
+	var main := full.get_slice(" (", 0)
+	title_label = UI.label(main, "Sub", -1, true)
+	title_label.max_lines_visible = 2
+	title_label.text_overrun_behavior = TextServer.OVERRUN_TRIM_ELLIPSIS
+	title_label.tooltip_text = full
+	vb.add_child(title_label)
+	if main != full:
+		vb.add_child(UI.label(full.substr(main.length()).strip_edges(), "Tiny", -1, true))
+	else:
+		_title_overflow.call_deferred(vb, title_label, full)
 	vb.add_child(UI.label(Defs.gov_name(c["gov"]), "Small", -1, true))
 	h.add_child(vb)
 	info.add_child(h)
@@ -263,6 +275,13 @@ func choose(cid: String) -> void:
 	cmap.select(c["capital"])
 	_apply_scope_preview()
 	mapview.focus_province(c["capital"], 2.0)
+
+## A name longer than two lines keeps its tail in a small line under the title instead of an ellipsis that hides it.
+func _title_overflow(vb: VBoxContainer, tl: Label, full: String) -> void:
+	if is_instance_valid(tl) and tl.get_parent() == vb and tl.get_line_count() > 2:
+		var extra := UI.label(full, "Tiny", -1, true)
+		vb.add_child(extra)
+		vb.move_child(extra, tl.get_index() + 1)
 
 ## Dims the outer world on the preview map for the chosen country and mode, and updates the selector texts.
 func _apply_scope_preview() -> void:

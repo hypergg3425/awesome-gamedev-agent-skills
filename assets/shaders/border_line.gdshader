@@ -23,6 +23,7 @@ uniform vec4 frontier_col : source_color = vec4(0.98, 0.80, 0.30, 0.95);
 uniform vec4 frontier_halo : source_color = vec4(0.05, 0.04, 0.08, 0.55);
 uniform float frontier_half = 1.1;
 uniform float frontier_halo_half = 2.8;
+uniform float frontier_mode = 0.0;   // 0: draw every class; 1: skip frontier lines (drawn by the pass above the rivers); 2: draw only frontier lines
 varying float side;
 varying flat float entry;
 void vertex() {
@@ -34,6 +35,8 @@ void fragment() {
 	int id = int(entry + 0.5);
 	float cls = floor(texelFetch(cls_tex, ivec2(id % 128, id / 128), 0).r * 255.0 + 0.5);
 	if (cls > 2.5 && cls < 3.5) { discard; }
+	if (frontier_mode > 1.5 && cls < 3.5) { discard; }
+	if (frontier_mode > 0.5 && frontier_mode < 1.5 && cls > 3.5) { discard; }
 	float core_half = prov_half;
 	float outer_half = prov_half * prov_visible;
 	vec4 core = prov_col;

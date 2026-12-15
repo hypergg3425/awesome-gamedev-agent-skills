@@ -9,8 +9,8 @@ var player := "FRA"
 var scope := "world"
 
 func _want(name: String) -> bool:
-	if name.begins_with("tutorial_") or name == "advisor_build":
-		return name in only or "tutorial" in only
+	if name.begins_with("tutorial_") or name == "advisor_build" or name == "advisor_build_roi":
+		return name in only or ("tutorial" in only and name.begins_with("tutorial_"))
 	return only.is_empty() or name in only or (name == "scope_ghost" and "scope_frontier" in only)
 
 func _snap(name: String) -> void:
@@ -146,6 +146,9 @@ func _ready() -> void:
 			cscr._on_advisor_go(cscr.advisor.sug)
 		await get_tree().create_timer(0.4).timeout
 		await _snap("advisor_build")
+		if _want("advisor_build_roi") and cscr.province_panel.body.get_parent() is ScrollContainer:   # the same list scrolled to the cost / ROI lines of the first row
+			(cscr.province_panel.body.get_parent() as ScrollContainer).scroll_vertical += 70
+			await _snap("advisor_build_roi")
 	if "tutorial" in only:   # every tutorial step as the first-time player sees it (explicit only=)
 		Settings.set_value("tutorial_done", false, false)
 		Tutorial.start(cscr, true)

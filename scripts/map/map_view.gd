@@ -109,6 +109,7 @@ func setup(geom: MapGeometry, meta: Dictionary) -> void:
 	feature_layer.set_script(preload("res://scripts/map/feature_layer.gd"))
 	feature_layer.view = self
 	world.add_child(feature_layer)
+	border_lines.attach_frontier_pass(world)   # above the rivers
 	overlay = Control.new()
 	overlay.set_script(preload("res://scripts/map/map_overlay.gd"))
 	overlay.view = self

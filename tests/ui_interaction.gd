@@ -125,6 +125,7 @@ func _ready() -> void:
 	await _test_long_press()
 	await _test_tap_correctness()
 	await _test_ui_guard()
+	await _test_ghost_token_tap()
 	await _test_map_modes()
 	await _test_back_button()
 	await _test_advisor()
@@ -461,6 +462,93 @@ func _test_tap_correctness() -> void:
 	_ok(Game.selected_province == "", "taps on a dialog backdrop do not reach the map")
 	dim.queue_free()
 	await _clean_slate()
+
+## A ghost (last-known, fogged) army token is small (~22 px) but its invisible touch area is 22 dp + the tap slop: a real finger tap
+## on it, and a tap offset toward a neighbouring province, must select the ghost's province. Real input events, not hit_pid called by hand.
+func _test_ghost_token_tap() -> void:
+	await _clean_slate()
+	var s: Dictionary = Game.state
+	var me: String = Game.active_player
+	var vis := VisionSystem.visible_set(s, me)
+	var foe := ""
+	for cid in GS.alive_countries(s):
+		if cid != me and cid != "REB" and not str(cid).begins_with("NAT_"):
+			foe = str(cid)
+			break
+	var cap: Array = Defs.provinces[str(s["countries"][me]["capital"])]["centroid"]
+	var spot := ""
+	var best := INF
+	for pid in Defs.province_ids:
+		if vis.has(pid) or s["provinces"][pid]["owner"] == me:
+			continue
+		var c: Array = Defs.provinces[pid]["centroid"]
+		var d := Vector2(c[0], c[1]).distance_to(Vector2(cap[0], cap[1]))
+		if d < best and d > 120.0:
+			best = d
+			spot = pid
+	_ok(foe != "" and spot != "", "ghost test setup: foe '%s', hidden province '%s'" % [foe, spot])
+	if foe == "" or spot == "":
+		return
+	var aid := MilitarySystem.create_army(s, foe, spot, {"spearmen": 3.0})
+	GS.armies_dirty(s)
+	var mem: Dictionary = s.get("intel", {}).get(me, {"seen": {}, "ghosts": {}})
+	mem["ghosts"][aid] = {"pid": spot, "owner": foe, "naval": false, "turn": int(s["turn"])}
+	if not s.has("intel"):
+		s["intel"] = {}
+	s["intel"][me] = mem
+	cs.cmap.refresh()
+	var ghost := {}
+	var pos := await _province_pos(spot)
+	await _frames(4)
+	for t in cs.mapview.overlay.data.get("markers", []):
+		if t.get("ghost", false) and str(t["pid"]) == spot:
+			ghost = t
+	_ok(not ghost.is_empty(), "the map draws a ghost token at '%s'" % spot)
+	if ghost.is_empty():
+		return
+	var origin := cs.mapview.global_position
+	var tok := ArmyTokenPainter._screen_pos(cs.mapview, ghost, MapZoom.marker_scale(cs.mapview.zoom), cs.mapview.zoom) + origin
+	var reach := ArmyTokenPainter.tap_radius(cs.mapview.zoom)
+	var free := _chrome_rects()
+	var clear := true
+	for r: Rect2 in free:
+		clear = clear and not r.grow(reach).has_point(tok)
+	_ok(clear, "ghost token %s is clear of the chrome" % str(tok))
+	# 1) a tap on the token
+	await _tap(tok)
+	_ok(Game.selected_province == spot, "tap on the ghost token selects its province (selected '%s')" % Game.selected_province)
+	await _clean_slate()
+	# 2) a tap beside the token, on a different province but inside the hit area, still hits the token
+	var off := Vector2.ZERO
+	for k in 16:
+		var dir := Vector2.RIGHT.rotated(TAU * float(k) / 16.0)
+		var p := tok + dir * reach * 0.9
+		if cs.mapview.province_id_at_screen(p - origin) not in ["", spot] and tok.distance_to(p) < reach:
+			off = p
+			break
+	if off != Vector2.ZERO:
+		await _tap(off)
+		_ok(Game.selected_province == spot, "tap %.0f px from the token, over a neighbouring province, still selects the ghost's province (selected '%s')" % [tok.distance_to(off), Game.selected_province])
+	else:
+		_ok(true, "token sits inside its own province at this zoom: no neighbouring province within reach")
+	# 3) far from the token the same kind of tap goes to the province under the finger
+	await _clean_slate()
+	var far := tok + Vector2(reach * 3.0, 0.0)
+	var far_pid := cs.mapview.province_id_at_screen(far - origin)
+	if far_pid != "" and far_pid != spot and not _point_in_chrome(far):
+		await _tap(far)
+		_ok(Game.selected_province == far_pid, "tap well away from the token selects the province under the finger (selected '%s', expected '%s')" % [Game.selected_province, far_pid])
+	s["armies"].erase(aid)
+	(s["intel"][me]["ghosts"] as Dictionary).erase(aid)
+	GS.armies_dirty(s)
+	cs.cmap.refresh()
+	await _clean_slate()
+
+func _point_in_chrome(p: Vector2) -> bool:
+	for r: Rect2 in _chrome_rects():
+		if r.has_point(p):
+			return true
+	return false
 
 func _test_ui_guard() -> void:
 	# a drag that starts on a toolbar button must not pan the map

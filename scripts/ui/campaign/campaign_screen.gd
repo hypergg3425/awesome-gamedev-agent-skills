@@ -310,7 +310,7 @@ func _sync_chrome_visibility() -> void:
 	if sheet_open and compact:
 		mode_strip.visible = false
 	# phones: the mode strip spans the screen like a sheet, the province panel steps aside while it is open
-	advisor.suppressed = sheet_open
+	advisor.suppressed = sheet_open or mode_strip.visible   # the map-mode strip can reach up under the top bar on short screens
 	advisor.apply_visibility()
 	province_panel.suppressed = (sheet_open and bool(layout["sheet_hides_province"])) or (compact and mode_strip.visible)
 	province_panel.apply_visibility()
