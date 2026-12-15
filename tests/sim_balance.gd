@@ -83,4 +83,36 @@ func _sample(s: Dictionary) -> Dictionary:
 	for pid in s["provinces"]:
 		if str(s["provinces"][pid]["owner"]) == "REB":
 			rebel_provs += 1
-	return {"alive": alive.size(), "top": best, "top_provs": best_n, "owned_provs": owned_total, "top_share": snappedf(float(best_n) / maxf(1.0, float(owned_total)), 0.01), "tech_leader": agg["tech1_cid"], "tech_avg": snappedf(float(agg["tech1"]), 0.01), "tech_2nd": snappedf(float(agg["tech2"]), 0.01), "econ_leader": agg["inc1_cid"], "econ_share": econ_share, "econ_ratio": econ_ratio, "bankrupt": bankrupt, "gold_med": snappedf(golds[golds.size() / 2], 1.0), "gold_p90": snappedf(golds[golds.size() * 9 / 10], 1.0), "gold_max": snappedf(golds[golds.size() - 1], 1.0), "money_lv": money_lv, "debt2k": debt, "wars": wars_active, "wars_gt40": wars_old, "rebel_armies": rebels, "rebel_provs": rebel_provs}
+	var idle: Array = []
+	var inc_sum := 0.0
+	var exp_sum := 0.0
+	var regs := 0.0
+	var built := 0.0
+	var qn := 0
+	var qslots := 0
+	var rich_n := 0
+	var rich_q := 0
+	for cid in alive:
+		var cc: Dictionary = s["countries"][cid]
+		var bb: Dictionary = cc.get("budget", {})
+		var inc := float(bb.get("income", 0.0))
+		if inc >= 5.0:
+			idle.append(float(cc["gold"]) / inc)
+		inc_sum += inc
+		exp_sum += float(bb.get("expenses", 0.0))
+		regs += UnitUtil.country_regiments(s, cid)
+		built += float(cc["stats"].get("buildings_built", 0.0))
+		var cq := 0
+		var cs := 0
+		for pid in GS.owned(s, cid):
+			cq += (s["provinces"][pid]["queue"] as Array).size()
+			cs += ConstructionSystem.max_queue(s, cid)
+		qn += cq
+		qslots += cs
+		if inc >= 5.0 and float(cc["gold"]) > inc * 4.0:
+			rich_n += 1
+			rich_q += 1 if cq > 0 else 0
+	idle.sort()
+	var idle_med: float = idle[idle.size() / 2] if not idle.is_empty() else 0.0
+	var idle_p90: float = idle[idle.size() * 9 / 10] if not idle.is_empty() else 0.0
+	return {"idle_med": snappedf(idle_med, 0.1), "idle_p90": snappedf(idle_p90, 0.1), "exp_inc": snappedf(exp_sum / maxf(inc_sum, 1.0), 0.01), "regs": snappedf(regs, 1.0), "regs_per_inc": snappedf(regs / maxf(inc_sum, 1.0) * 100.0, 0.01), "wars_started": int(s["next_war_id"]) - 1, "built_per_c": snappedf(built / maxf(alive.size(), 1.0), 0.1), "queue_fill": snappedf(float(qn) / maxf(qslots, 1), 0.001), "rich_building": snappedf(float(rich_q) / maxf(rich_n, 1), 0.01), "rich_n": rich_n, "alive": alive.size(), "top": best, "top_provs": best_n, "owned_provs": owned_total, "top_share": snappedf(float(best_n) / maxf(1.0, float(owned_total)), 0.01), "tech_leader": agg["tech1_cid"], "tech_avg": snappedf(float(agg["tech1"]), 0.01), "tech_2nd": snappedf(float(agg["tech2"]), 0.01), "econ_leader": agg["inc1_cid"], "econ_share": econ_share, "econ_ratio": econ_ratio, "bankrupt": bankrupt, "gold_med": snappedf(golds[golds.size() / 2], 1.0), "gold_p90": snappedf(golds[golds.size() * 9 / 10], 1.0), "gold_max": snappedf(golds[golds.size() - 1], 1.0), "money_lv": money_lv, "debt2k": debt, "wars": wars_active, "wars_gt40": wars_old, "rebel_armies": rebels, "rebel_provs": rebel_provs}
