@@ -14,6 +14,8 @@ var title: Label
 var flag: FlagView
 var wanted := false         ## a province is selected (the panel may still be hidden while a sheet covers it)
 var suppressed := false
+var highlight_bid := ""     ## the advisor's suggested building: its row is tinted and scrolled into view
+var _hl_row: Control
 
 func _init(p_screen: CampaignScreen) -> void:
 	screen = p_screen
@@ -96,6 +98,7 @@ func refresh() -> void:
 	for b in tabs_row.get_children():
 		(b as Button).theme_type_variation = "Primary" if b.get_meta("tab") == tab else "Tab"
 	UI.clear(body)
+	_hl_row = null
 	match tab:
 		"info":
 			_info(s, p)
@@ -105,6 +108,16 @@ func refresh() -> void:
 			_army(s, p)
 	_shrinkable(body)
 	_shrinkable(head)
+	if _hl_row != null:
+		_scroll_to.call_deferred(_hl_row)
+
+## Scrolls the build list so the advisor's building is the first row in view (on a phone the panel shows about one row).
+func _scroll_to(row: Control) -> void:
+	if not is_instance_valid(row) or not row.is_inside_tree() or not (body.get_parent() is ScrollContainer):
+		return
+	await get_tree().process_frame   # the list has to be laid out first
+	if is_instance_valid(row) and row.is_inside_tree():
+		(body.get_parent() as ScrollContainer).scroll_vertical = maxi(0, int(row.get_global_rect().position.y - body.get_global_rect().position.y) - 4)
 
 # Make every button/progress label shrinkable so long (e.g. Turkish) text can never
 # widen the panel beyond the viewport.
@@ -256,7 +269,11 @@ func _building_row(box: VBoxContainer, s: Dictionary, p: Dictionary, bid: String
 	h.add_child(UI.icon_rect("b_" + bid, 30, UI.GOLD_LIGHT if lv > 0 else Color(0.6, 0.6, 0.6)))
 	var nm := UI.label("%s  %s/%d" % [Defs.building_name(bid), str(lv), int(b["max_level"])], "Value")
 	nm.size_flags_horizontal = Control.SIZE_EXPAND_FILL
-	nm.clip_text = true
+	nm.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART   # a long name wraps; it used to be cut to "Administrative Ce" / "Verg"
+	nm.custom_minimum_size.x = 60.0
+	if bid == highlight_bid:
+		nm.add_theme_color_override("font_color", UI.GOLD_LIGHT)
+		_hl_row = row
 	nm.tooltip_text = Fmt.effects_text(b["effects"])
 	if Loc.has_key("BDESC_" + bid.to_upper()):
 		nm.tooltip_text = Loc.t("BDESC_" + bid.to_upper()) + "\n" + nm.tooltip_text
@@ -269,8 +286,9 @@ func _building_row(box: VBoxContainer, s: Dictionary, p: Dictionary, bid: String
 			screen.toast(NoteFmt.error_text(chk["reason"], chk.get("params", {})), "warning"))
 		btn.disabled = lv >= int(b["max_level"]) or (chk["reason"] in ["BUILD_ERR_MAX"])
 		btn.modulate = Color(1, 1, 1, 0.6)
-	btn.custom_minimum_size = Vector2(140, 44)
+	btn.custom_minimum_size = Vector2(140 if size.x >= 420.0 else 104, 44)   # a phone-width panel leaves the name more room
 	btn.clip_text = true
+	btn.size_flags_vertical = Control.SIZE_SHRINK_CENTER   # a name wrapped to three lines must not stretch the button
 	h.add_child(btn)
 	row.add_child(h)
 	var sub := UI.label(Fmt.effects_text(b["effects"]), "Tiny", -1, true)

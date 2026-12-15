@@ -251,9 +251,25 @@
 "en": "not available on this device",
 "tr": "bu cihazda kullanılamıyor"
 },
+"ADV_BUILD": {
+"en": "Build {b} in {p}",
+"tr": "{p} eyaletinde {b} inşa et"
+},
+"ADV_END_TURN": {
+"en": "Nothing urgent: press End turn",
+"tr": "Acil bir şey yok: Turu bitir'e bas"
+},
 "ADV_FOOD": {
 "en": "Famine looms: build farms, import food or reduce the army.",
 "tr": "Kıtlık yaklaşıyor: çiftlik kurun, gıda ithal edin veya orduyu küçültün."
+},
+"ADV_LABEL": {
+"en": "What to do now",
+"tr": "Şimdi ne yapmalı"
+},
+"ADV_LOW_GOLD": {
+"en": "Treasury drains {net} gold/turn: open Treasury",
+"tr": "Hazine her tur {net} altın eriyor: Hazine'yi aç"
 },
 "ADV_NONE": {
 "en": "The realm is calm.",
@@ -263,9 +279,33 @@
 "en": "Your administration is overstretched: build government offices or administrative centres.",
 "tr": "İdareniz fazla gerilmiş: hükûmet konağı veya idari merkez kurun."
 },
+"ADV_RESEARCH": {
+"en": "Pick a technology: {branch}",
+"tr": "Bir teknoloji seç: {branch}"
+},
+"ADV_SAVE": {
+"en": "Save {gold} gold for {b} in {p}",
+"tr": "{p} eyaletindeki {b} için {gold} altın biriktir"
+},
+"ADV_SKIP": {
+"en": "Hide this tip for a few turns",
+"tr": "Bu ipucunu birkaç tur gizle"
+},
 "ADV_TAXES": {
 "en": "Taxes are high: expect discontent among peasants and merchants.",
 "tr": "Vergiler yüksek: köylüler ve tüccarlar arasında hoşnutsuzluk bekleyin."
+},
+"ADV_THREAT_RECRUIT": {
+"en": "Enemy army near {p}: recruit troops in {at}",
+"tr": "{p} yakınında düşman ordusu var: {at} eyaletinde asker topla"
+},
+"ADV_THREAT_WATCH": {
+"en": "Enemy army near {p}: look at it",
+"tr": "{p} yakınında düşman ordusu var: bir bak"
+},
+"ADV_UNREST": {
+"en": "{p} is restless (unrest {n}): look at it",
+"tr": "{p} huzursuz (huzursuzluk {n}): bir bak"
 },
 "ADV_WAR": {
 "en": "War exhaustion is spreading: seek peace soon.",
@@ -5559,6 +5599,14 @@
 "en": "Test ads are active (development build).",
 "tr": "Test reklamları etkin (geliştirme sürümü)."
 },
+"SET_ADVISOR": {
+"en": "Show the \"what to do now\" tip",
+"tr": "\"Şimdi ne yapmalı\" ipucunu göster"
+},
+"SET_ADVISOR_HINT": {
+"en": "A small tip under the top bar suggests the next useful step. Tap it to go there.",
+"tr": "Üst çubuğun altındaki küçük ipucu sıradaki faydalı adımı önerir. Oraya gitmek için dokun."
+},
 "SET_ANIMATIONS": {
 "en": "Animations",
 "tr": "Animasyonlar"
@@ -6432,8 +6480,8 @@
 "tr": "Bir eyalet seçin"
 },
 "TUT_S4_B": {
-"en": "Select one of your own provinces, open the Build tab and start a construction. Farms feed people, markets raise taxes, forts and barracks protect you. Buildings take several turns and cost gold and materials.",
-"tr": "Kendi eyaletlerinizden birini seçin, İnşaat sekmesini açın ve bir yapı başlatın. Çiftlikler halkı doyurur, pazarlar vergiyi artırır, kaleler ve kışlalar sizi korur. Yapılar birkaç tur sürer ve altın ile malzeme ister."
+"en": "Select one of your own provinces, open the Build tab and start a construction. Money buildings show what they return: pick one that pays back soon. Buildings take several turns and cost gold and materials.",
+"tr": "Kendi eyaletlerinizden birini seçin, İnşaat sekmesini açın ve bir yapı başlatın. Para getiren yapılar getirisini gösterir: kısa sürede kendini ödeyeni seçin. Yapılar birkaç tur sürer, altın ve malzeme ister."
 },
 "TUT_S4_T": {
 "en": "Build infrastructure",

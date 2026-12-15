@@ -97,6 +97,10 @@ static func compute(vs: Vector2, ins: Dictionary, banner: float, tool_count: int
 	# map legend: top-left under the HUD, right of the vertical toolbar
 	var legend_x := (toolbar.end.x + MARGIN) if vertical else a.position.x + MARGIN
 	var legend := Rect2(Vector2(legend_x, hud.end.y + MARGIN), Vector2(LEGEND_W, 40.0))
+	# advisor chip: the free strip under the HUD between the map legend and the province panel
+	var adv_x := legend_x + LEGEND_W + GAP
+	var adv_w := clampf(province.position.x - MARGIN - adv_x, 200.0, 520.0)
+	var advisor := Rect2(Vector2(adv_x, hud.end.y + MARGIN), Vector2(adv_w, 52.0))
 	var toast_w := minf(600.0, a.size.x - 2.0 * MARGIN)
 	var toast := Rect2(Vector2(a.position.x + (a.size.x - toast_w) * 0.5, hud.end.y + 10.0), Vector2(toast_w, 10.0))
 	# move bar: between the toolbar and the End-turn button, above them when there is no room
@@ -112,4 +116,4 @@ static func compute(vs: Vector2, ins: Dictionary, banner: float, tool_count: int
 	if province.intersects(end):   # tiny landscape phones: the province panel yields to the End-turn button
 		province.size.y = maxf(60.0, end.position.y - MARGIN - province.position.y)
 	return {"avail": a, "hud": hud, "toolbar": toolbar, "toolbar_vertical": vertical, "end": end, "province": province, "sheet": sheet,
-		"sheet_hides_province": hides, "modes": modes, "mode_cols": mode_cols, "mode_btn_w": mode_btn, "legend": legend, "toast": toast, "move": move, "tb": btn, "tool_w": bw, "tool_rows": rows, "compact": compact, "province_open": province_open}
+		"sheet_hides_province": hides, "modes": modes, "mode_cols": mode_cols, "mode_btn_w": mode_btn, "legend": legend, "advisor": advisor, "toast": toast, "move": move, "tb": btn, "tool_w": bw, "tool_rows": rows, "compact": compact, "province_open": province_open}

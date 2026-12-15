@@ -104,6 +104,7 @@ func _run_size(sz: String) -> void:
 		await get_tree().create_timer(0.3).timeout
 		await _frames(2)
 		_check("%s country_select" % sz, _screen)
+		await _check_long_country_title(sz)
 		_show(load("res://scenes/editor/editor.tscn").instantiate())
 		await get_tree().create_timer(0.3).timeout
 		await _frames(2)
@@ -192,6 +193,40 @@ func _campaign(cs: CampaignScreen, sz: String) -> void:
 		_check("%s context_popup" % sz, cs)
 		_check_chrome("%s context_popup" % sz, cs)
 		ContextPopup.close_all(cs)
+
+## The longest real country name (Swahili city-states, 76 characters in Turkish) must fit the title of the country-select
+## panel in two lines at every size, with its tail readable below instead of wrapping to three or more lines.
+func _check_long_country_title(sz: String) -> void:
+	var cs_screen: Control = _screen
+	var st: Dictionary = cs_screen.state
+	var best_id := ""
+	var best_name := {}
+	var best_len := 0
+	for f in DirAccess.get_files_at("res://data/scenarios"):
+		if f.ends_with(".json"):
+			var d: Dictionary = JSON.parse_string(FileAccess.get_file_as_string("res://data/scenarios/" + f))
+			for cid in d["countries"]:
+				var nm: Variant = d["countries"][cid].get("name")
+				if nm is Dictionary and str(nm.get(Loc.lang, "")).length() > best_len:
+					best_len = str(nm[Loc.lang]).length()
+					best_name = nm
+	for cid in st["countries"]:
+		if st["countries"][cid].get("playable", false):
+			best_id = str(cid)
+			break
+	if best_id == "" or best_name.is_empty():
+		return
+	var old: Variant = st["countries"][best_id]["name"]
+	st["countries"][best_id]["name"] = best_name
+	cs_screen.choose(best_id)
+	await _frames(4)
+	var tl: Label = cs_screen.title_label
+	_assert(tl.get_line_count() <= 2 or tl.max_lines_visible == 2, "%s country_select: long title '%s' %d lines" % [sz, tl.text.left(30), tl.get_line_count()])
+	_assert(tl.size.y <= 2.0 * tl.get_theme_font("font").get_height(tl.get_theme_font_size("font_size")) + 12.0, "%s country_select: long title is %.0f px tall (more than two lines)" % [sz, tl.size.y])
+	_check("%s country_select long title" % sz, _screen)
+	st["countries"][best_id]["name"] = old
+	cs_screen.choose(best_id)
+	await _frames(2)
 
 func _show_event(cs: CampaignScreen, longest := false) -> void:
 	var eid: String = Defs.events.keys()[0]
@@ -373,7 +408,7 @@ func _vis(c: Control) -> bool:
 ## Campaign chrome must be disjoint and inside the free area.
 func _check_chrome(ctx: String, cs: CampaignScreen) -> void:
 	var free := _viewport_free()
-	var items := {"hud": cs.hud, "toolbar": cs.toolbar, "end": cs.end_btn, "province": cs.province_panel, "modes": cs.mode_strip, "move": cs.move_bar}
+	var items := {"hud": cs.hud, "toolbar": cs.toolbar, "end": cs.end_btn, "province": cs.province_panel, "modes": cs.mode_strip, "move": cs.move_bar, "advisor": cs.advisor, "legend": cs.legend}
 	if cs.open_sheet_name != "":
 		items["sheet"] = cs.sheets[cs.open_sheet_name]
 	for c in cs.ui_root.get_children():
