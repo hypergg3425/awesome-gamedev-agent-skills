@@ -57,11 +57,33 @@ func _check(sc: String, turns: int, seed_: int) -> void:
 				c["gold"] = g
 				var reserve := AIBudget.reserve(s, cid, P, at_war)
 				var a := _ref_scan(s, cid, owned, P, g, reserve, food_bal, at_war, W, frontier)
+				AIBuildScan.scan(s, cid, owned, ConstructionSystem.country_buildable(s, cid), int(7.0 * float(P["construct"])), g, reserve, food_bal, at_war, W, frontier)   # warms the per-province cache
 				var b := AIBuildScan.scan(s, cid, owned, ConstructionSystem.country_buildable(s, cid), int(7.0 * float(P["construct"])), g, reserve, food_bal, at_war, W, frontier)
 				n_cands += a.size()
 				if JSON.stringify(a) != JSON.stringify(b):
 					diffs += 1
 			c["gold"] = real_gold
+			# the per-province cache must notice changes made between two scans: development, queue, buildings
+			if not owned.is_empty():
+				var p: Dictionary = s["provinces"][owned[0]]
+				var reserve2 := AIBudget.reserve(s, cid, P, at_war)
+				for variant in 3:
+					if variant == 0:
+						p["dev"] = float(p["dev"]) + 1.0
+					elif variant == 1:
+						(p["queue"] as Array).append({"bid": "market", "level": 1, "left": 3})
+					else:
+						p["buildings"]["road"] = int(p["buildings"].get("road", 0)) + 1
+					var a2 := _ref_scan(s, cid, owned, P, real_gold, reserve2, food_bal, at_war, W, frontier)
+					var b2 := AIBuildScan.scan(s, cid, owned, ConstructionSystem.country_buildable(s, cid), int(7.0 * float(P["construct"])), real_gold, reserve2, food_bal, at_war, W, frontier)
+					if JSON.stringify(a2) != JSON.stringify(b2):
+						diffs += 1
+					n_cands += a2.size()
+				p["dev"] = float(p["dev"]) - 1.0
+				(p["queue"] as Array).pop_back()
+				p["buildings"]["road"] = int(p["buildings"]["road"]) - 1
+				if int(p["buildings"]["road"]) <= 0:
+					p["buildings"].erase("road")
 	eq(diffs, 0, "%s: scan identical for every country and treasury" % sc)
 	ok(n_cands > 200, "%s: the comparison covered %d candidates" % [sc, n_cands])
 

@@ -30,7 +30,50 @@ static func _binfo() -> Dictionary:
 	_info_n = Defs.buildings.size()
 	return _info
 
-## Candidates [score, pid, bid, gold cost] in (province, building) scan order. `score_fn` is AISystem._building_score's argument tail.
+## Buildings of `buildable` that pass every province-level rule for `p` (level, slots, queue, terrain, coast, prerequisite, development),
+## as [bid, level of the next step] pairs. Cached per province in `_c["bscan"]` (survives GS.rebuild_caches) and validated by comparing the
+## inputs it was computed from, so a changed province, queue, development or building list is always re-evaluated.
+static func _eligible(s: Dictionary, cid: String, pid: String, p: Dictionary, buildable: Array, info: Dictionary) -> Array:
+	var blds: Dictionary = p["buildings"]
+	var queue: Array = p["queue"]
+	var dev := float(p["dev"])
+	var slots_full := Mods.used_slots(p) >= Mods.building_slots(p)
+	var qsig := PackedStringArray()
+	for q in queue:
+		qsig.append(str(q["bid"]) + ":" + str(int(q["level"])))
+	var cache: Dictionary = s["_c"].get("bscan", {})
+	var hit: Variant = cache.get(pid)
+	if hit != null and hit["cid"] == cid and hit["slots_full"] == slots_full and float(hit["dev"]) == dev and hit["qsig"] == qsig \
+			and (hit["b"] as Dictionary) == blds and ((hit["buildable"] as Array) == buildable):
+		return hit["ids"]
+	var pd: Dictionary = Defs.provinces[pid]
+	var queued := {}
+	for q in queue:
+		if not queued.has(q["bid"]):
+			queued[q["bid"]] = int(q["level"])
+	var out: Array = []
+	for bid in buildable:
+		var bi: Dictionary = info[bid]
+		var have := int(blds.get(bid, 0))
+		if (have == 0 and slots_full) or have >= int(bi["max"]):
+			continue
+		if int(queued.get(bid, 0)) > 0:
+			continue
+		if bi["has_req"]:
+			if bi["terrain"] != null and pd["terrain"] not in bi["terrain"]:
+				continue
+			if bi["coastal"] and not pd["coastal"]:
+				continue
+			if bi["bname"] != "" and int(blds.get(bi["bname"], 0)) < int(bi["blv"]):
+				continue
+			if bi["has_min_dev"] and dev < float(bi["min_dev"]):
+				continue
+		out.append([bid, have + 1])
+	cache[pid] = {"cid": cid, "slots_full": slots_full, "dev": dev, "qsig": qsig, "b": blds.duplicate(), "buildable": buildable.duplicate(), "ids": out}
+	s["_c"]["bscan"] = cache
+	return out
+
+## Candidates [score, pid, bid, gold cost] in (province, building) scan order.
 static func scan(s: Dictionary, cid: String, owned: Array, buildable: Array, limit: int, gold: float, reserve: float,
 		food_bal: float, at_war: bool, W: Dictionary, frontier: Array) -> Array:
 	var info := _binfo()
@@ -41,44 +84,22 @@ static func scan(s: Dictionary, cid: String, owned: Array, buildable: Array, lim
 	var base_gold := {}   # "bid#level" -> base gold of that level (NAN = the cost has no gold entry)
 	for pid in owned:
 		var p: Dictionary = provinces[pid]
-		var queue: Array = p["queue"]
-		if p["controller"] != cid or queue.size() >= max_q:
+		if p["controller"] != cid or (p["queue"] as Array).size() >= max_q:
 			continue
 		considered += 1
 		if considered > limit:
 			break
 		if p.get("siege") != null:
 			continue
-		var slots_full := Mods.used_slots(p) >= Mods.building_slots(p)
-		var blds: Dictionary = p["buildings"]
-		var queued := {}
-		for q in queue:
-			if not queued.has(q["bid"]):
-				queued[q["bid"]] = int(q["level"])
-		var pd: Dictionary = Defs.provinces[pid]
-		var dev := float(p["dev"])
 		var pop := float(p["pop"])
-		for bid in buildable:
+		for e in _eligible(s, cid, pid, p, buildable, info):
+			var bid: String = e[0]
+			var lv: int = e[1]
 			var bi: Dictionary = info[bid]
-			var have := int(blds.get(bid, 0))
-			if (have == 0 and slots_full) or have >= int(bi["max"]):
-				continue
-			if int(queued.get(bid, 0)) > 0:
-				continue
-			if bi["has_req"]:
-				if bi["terrain"] != null and pd["terrain"] not in bi["terrain"]:
-					continue
-				if bi["coastal"] and not pd["coastal"]:
-					continue
-				if bi["bname"] != "" and int(blds.get(bi["bname"], 0)) < int(bi["blv"]):
-					continue
-				if bi["has_min_dev"] and dev < float(bi["min_dev"]):
-					continue
-			var lv := have + 1
-			var key: String = str(bid) + "#" + str(lv)
+			var key: String = bid + "#" + str(lv)
 			if not base_gold.has(key):
-				var cost: Dictionary = ConstructionSystem._cost_cached(s, cid, bid, lv)
-				base_gold[key] = float(cost["gold"]) if cost.has("gold") else NAN
+				var cdict: Dictionary = ConstructionSystem._cost_cached(s, cid, bid, lv)
+				base_gold[key] = float(cdict["gold"]) if cdict.has("gold") else NAN
 			var g: float = base_gold[key]
 			var cost_gold: float
 			if is_nan(g):
