@@ -34,6 +34,9 @@ var test_fail := ""
 ## move the verified temp file into place. A failure at any stage leaves the previous save untouched.
 func save_slot(slot: String, state: Dictionary) -> Dictionary:
 	flush()
+	# Commands issued after the last turn end leave unquantised floats in the live state, while the loaded copy is quantised on load: snap the
+	# live state first so "save, load, continue" is bit-identical to simply continuing (a 1e-7 difference snowballs through threshold decisions).
+	GS.quantize(state)
 	var doc := build_doc(export_state(state), meta_of(state))
 	var res := write_doc(slot, doc, test_fail)
 	if res["ok"]:

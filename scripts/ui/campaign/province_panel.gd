@@ -16,6 +16,8 @@ var wanted := false         ## a province is selected (the panel may still be hi
 var suppressed := false
 var highlight_bid := ""     ## the advisor's suggested building: its row is tinted and scrolled into view
 var _hl_row: Control
+var _was_tight := false
+var _open_info := {}        ## tight panels hide each building's effect line until its name is tapped (bid -> true)
 
 func _init(p_screen: CampaignScreen) -> void:
 	screen = p_screen
@@ -67,6 +69,13 @@ func place(r: Rect2) -> void:
 	position = r.position
 	size = r.size
 	clip_contents = true
+	if _tight() != _was_tight:
+		refresh()
+
+## A landscape phone: the panel is both narrow and short, so every row of chrome counts. Tight panels merge name and buttons into one
+## header row (no flag: the Info tab names the owner) and show building rows in a condensed form, so several fit without scrolling.
+func _tight() -> bool:
+	return size.x < 420.0 and size.y < 330.0
 
 func show_province(p_pid: String) -> void:
 	pid = p_pid
@@ -92,6 +101,8 @@ func refresh() -> void:
 	var s: Dictionary = Game.state
 	var p: Dictionary = s["provinces"][pid]
 	var owner: String = p["owner"]
+	_was_tight = _tight()
+	flag.visible = not _was_tight
 	title.text = Defs.province_name(pid)
 	_fit_title.call_deferred()
 	flag.setup(s["countries"][owner].get("flag", {}), Util.color_from(s["countries"][owner].get("color", "#888")))
@@ -137,7 +148,7 @@ func _fit_title() -> void:
 	if not is_inside_tree():
 		return
 	# a phone-width panel has no room for the name beside flag + two buttons: give it a row of its own
-	var narrow := size.x < 420.0
+	var narrow := size.x < 420.0 and not _tight()
 	if narrow != (title.get_parent() == root):
 		title.reparent(root if narrow else head, false)
 		if narrow:
@@ -153,7 +164,8 @@ func _fit_title() -> void:
 	var f := title.get_theme_font("font")
 	var width := title.size.x
 	var px := UI.fs(21)
-	while px > 15 and f.get_string_size(title.text.to_upper(), HORIZONTAL_ALIGNMENT_LEFT, -1, px).x > width:
+	var min_px := 13 if _tight() else 15
+	while px > min_px and f.get_string_size(title.text.to_upper(), HORIZONTAL_ALIGNMENT_LEFT, -1, px).x > width:
 		px -= 1
 	title.add_theme_font_size_override("font_size", px)
 	title.clip_text = false
@@ -234,8 +246,10 @@ func _build(s: Dictionary, p: Dictionary) -> void:
 		return
 	var slots := Mods.building_slots(p)
 	var used := Mods.used_slots(p)
-	var info := Sheet.card(body)
-	Sheet.kv(info, Loc.t("P_SLOTS"), "%d / %d" % [used, slots])
+	var tight := _tight()
+	var info := body if tight else Sheet.card(body)   # tight: the list shares one card and the slots become its first line
+	if not tight:
+		Sheet.kv(info, Loc.t("P_SLOTS"), "%d / %d" % [used, slots])
 	for i in (p["queue"] as Array).size():
 		var q: Dictionary = p["queue"][i]
 		var h := HBoxContainer.new()
@@ -253,9 +267,23 @@ func _build(s: Dictionary, p: Dictionary) -> void:
 		if not cats.has(cat):
 			cats[cat] = []
 		cats[cat].append(bid)
+	var shared := Sheet.card(body) if tight else null
 	for cat in ["economic", "military", "administrative", "infrastructure", "social"]:
-		var box := Sheet.card(body)
-		Sheet.header(box, Loc.t("BCAT_" + cat.to_upper()))
+		var box := shared if tight else Sheet.card(body)
+		if tight:
+			var hl := UI.label(Loc.t("BCAT_" + cat.to_upper()), "Value")
+			hl.add_theme_color_override("font_color", UI.GOLD_LIGHT)
+			hl.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+			if cat == "economic":   # the slot count shares the first category line
+				var hh := HBoxContainer.new()
+				hh.add_child(hl)
+				hh.add_child(UI.label("%d / %d" % [used, slots], "Small"))
+				hh.tooltip_text = Loc.t("P_SLOTS")
+				box.add_child(hh)
+			else:
+				box.add_child(hl)
+		else:
+			Sheet.header(box, Loc.t("BCAT_" + cat.to_upper()))
 		for bid in cats.get(cat, []):
 			_building_row(box, s, p, bid)
 
@@ -287,20 +315,43 @@ func _building_row(box: VBoxContainer, s: Dictionary, p: Dictionary, bid: String
 		btn.disabled = lv >= int(b["max_level"]) or (chk["reason"] in ["BUILD_ERR_MAX"])
 		btn.modulate = Color(1, 1, 1, 0.6)
 	btn.custom_minimum_size = Vector2(140 if size.x >= 420.0 else 104, 44)   # a phone-width panel leaves the name more room
+	var tight := _tight()
+	if tight:
+		btn.custom_minimum_size = Vector2(100, 40)
+		btn.add_theme_font_size_override("font_size", UI.fs(17))
 	btn.clip_text = true
 	btn.size_flags_vertical = Control.SIZE_SHRINK_CENTER   # a name wrapped to three lines must not stretch the button
 	h.add_child(btn)
 	row.add_child(h)
 	var sub := UI.label(Fmt.effects_text(b["effects"]), "Tiny", -1, true)
 	row.add_child(sub)
+	if tight:
+		# the effect line costs a row of height: it is shown for the advisor's pick and for any building whose name was tapped
+		sub.visible = bid == highlight_bid or _open_info.has(bid)
+		nm.mouse_filter = Control.MOUSE_FILTER_STOP
+		nm.gui_input.connect(func(ev: InputEvent) -> void:
+			if ev is InputEventMouseButton and ev.pressed and ev.button_index == MOUSE_BUTTON_LEFT:
+				sub.visible = not sub.visible
+				if sub.visible:
+					_open_info[bid] = true
+				else:
+					_open_info.erase(bid))
 	if chk.has("cost"):
-		row.add_child(Fmt.cost_row(chk["cost"], _have()))
-		row.add_child(UI.label(Loc.tf("UI_BUILD_TIME", {"n": int(chk["time"])}), "Tiny"))
-		var roi := Fmt.building_roi_line(s, Game.active_player, pid, bid, float(chk["cost"].get("gold", 0.0)))
+		var costs := Fmt.cost_row(chk["cost"], _have())
+		if tight:
+			costs.add_child(UI.label(Loc.tf("UI_BUILD_TIME", {"n": int(chk["time"])}), "Tiny"))
+		row.add_child(costs)
+		if not tight:
+			row.add_child(UI.label(Loc.tf("UI_BUILD_TIME", {"n": int(chk["time"])}), "Tiny"))
+		var roi := Fmt.building_roi_line(s, Game.active_player, pid, bid, float(chk["cost"].get("gold", 0.0)), tight)
 		if roi != "":
 			var rl := UI.label(roi, "Tiny", -1, true)
 			rl.add_theme_color_override("font_color", UI.GOOD)
-			row.add_child(rl)
+			if tight:
+				rl.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+				costs.add_child(rl)   # one wrapping line of cost, time and return instead of three rows
+			else:
+				row.add_child(rl)
 	elif not chk["ok"] and chk["reason"] != "BUILD_ERR_MAX":
 		var rl := UI.label(NoteFmt.error_text(chk["reason"], chk.get("params", {})), "Tiny")
 		rl.add_theme_color_override("font_color", UI.BAD)

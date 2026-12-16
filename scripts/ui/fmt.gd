@@ -37,13 +37,13 @@ static func cost_text(cost: Dictionary) -> String:
 
 ## Expected return of building the next level of an economic ("money") building in a province: "+1.8 gold/turn, pays back in ~25 turns".
 ## Empty for buildings without a flat gold yield (their value is not gold) or when the gold cost is not known.
-static func building_roi_line(s: Dictionary, cid: String, pid: String, bid: String, cost_gold: float) -> String:
+static func building_roi_line(s: Dictionary, cid: String, pid: String, bid: String, cost_gold: float, short: bool = false) -> String:
 	if not BuildingEconomy.is_money(bid):
 		return ""
 	var e := BuildingEconomy.estimate(s, cid, pid, bid, cost_gold)
 	if float(e["payback"]) < 0.0:
-		return Loc.tf("UI_ROI_NONE", {"net": UI.signed(float(e["net"]), 1)})
-	return Loc.tf("UI_ROI", {"net": UI.signed(float(e["net"]), 1), "turns": maxi(1, int(round(float(e["payback"]))))})
+		return Loc.tf("UI_ROI_NONE_SHORT" if short else "UI_ROI_NONE", {"net": UI.signed(float(e["net"]), 1)})
+	return Loc.tf("UI_ROI_SHORT" if short else "UI_ROI", {"net": UI.signed(float(e["net"]), 1), "turns": maxi(1, int(round(float(e["payback"]))))})
 
 ## Resource costs; wraps onto several lines on narrow panels instead of widening them.
 static func cost_row(cost: Dictionary, have: Dictionary = {}) -> HFlowContainer:

@@ -6687,6 +6687,14 @@
 "en": "Expected: {net} gold/turn, does not pay back here",
 "tr": "Beklenen: {net} altın/tur, burada geri ödemez"
 },
+"UI_ROI_NONE_SHORT": {
+"en": "{net} gold/turn · no payback here",
+"tr": "{net} altın/tur · burada geri ödemez"
+},
+"UI_ROI_SHORT": {
+"en": "{net} gold/turn · back in ~{turns} turns",
+"tr": "{net} altın/tur · ~{turns} turda geri döner"
+},
 "UI_SAVE_GAME": {
 "en": "Save game",
 "tr": "Oyunu kaydet"

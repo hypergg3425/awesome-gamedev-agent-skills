@@ -281,6 +281,18 @@ static func _freeze_world(s: Dictionary) -> void:
 		return not is_outer_country(s, str((r as Dictionary).get("from", ""))))
 	TradeSystem.invalidate(s)
 
+## A country created while a regional scope is active (civil war, independence, event vassal) joins its parent's side of the frontier: it
+## is listed in the theatre (or flagged outer when the parent is). Without this the scope record and the country flags disagree.
+static func adopt(s: Dictionary, parent: String, child: String) -> void:
+	if not is_regional(s):
+		return
+	if is_outer_country(s, parent):
+		s["countries"][child]["outer"] = true
+		return
+	var inside: Array = s["scope"]["in"]
+	if child not in inside:
+		inside.append(child)
+
 ## --- persistence ---------------------------------------------------------------------------------------
 
 ## Old saves have no scope record and are Whole-world games (mode_of treats a missing record as "world"; nothing is added so a

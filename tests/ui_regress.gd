@@ -86,6 +86,8 @@ func _run(sz: String) -> void:
 	await _clear(self)
 
 func _shot(sz: String, name: String) -> void:
+	# Low-processor mode (Settings.apply_runtime) only redraws on input / animation: on a static screen frame_post_draw never fires and the run hangs.
+	OS.low_processor_usage_mode = false
 	await RenderingServer.frame_post_draw
 	var img := get_viewport().get_texture().get_image()
 	img.convert(Image.FORMAT_RGB8)
