@@ -251,41 +251,15 @@ static func _build_one(s: Dictionary, cid: String, ai: Dictionary, P: Dictionary
 	var gold := float(c["gold"])
 	var best := {}
 	var best_score := 0.0
-	var considered := 0
-	var cands: Array = []
-	var buildable := ConstructionSystem.country_buildable(s, cid)
-	for pid in owned:
-		var p: Dictionary = s["provinces"][pid]
-		if p["controller"] != cid or (p["queue"] as Array).size() >= ConstructionSystem.max_queue(s, cid):
-			continue
-		considered += 1
-		if considered > int(7.0 * float(P["construct"])):
-			break
-		var slots_full := Mods.used_slots(p) >= Mods.building_slots(p)
-		for bid in buildable:
-			# can_build would reject these two anyway (no free slot for a new building / already at the top level): skip the full check
-			var have := ConstructionSystem.level_of(p, bid)
-			if (have == 0 and slots_full) or have >= int(Defs.buildings[bid]["max_level"]):
-				continue
-			if ConstructionSystem.province_refuses(p, pid, bid):
-				continue
-			var chk := ConstructionSystem.can_build(s, cid, pid, bid, false)
-			if not chk["ok"]:
-				continue
-			var cost := float(chk["cost"].get("gold", 30.0))
-			if gold - cost < reserve:
-				continue
-			var lv := int(chk["level"])
-			var sc := _building_score(s, cid, pid, bid, lv, food_bal, at_war, W, frontier)
-			sc = sc / maxf(cost, 20.0) * 100.0 / float(lv)
-			cands.append([sc, pid, bid, cost])
+	var cands := AIBuildScan.scan(s, cid, owned, ConstructionSystem.country_buildable(s, cid), int(7.0 * float(P["construct"])), gold, reserve, food_bal, at_war, W, frontier)
 	# the payback of money buildings is only computed for the few best candidates (estimate() is costly)
 	cands.sort_custom(func(a, b): return float(a[0]) > float(b[0]))
+	var memo := {}
 	for ci in mini(cands.size(), PAYBACK_CANDIDATES):
 		var cd: Array = cands[ci]
 		var sc2 := float(cd[0])
 		if BuildingEconomy.is_money(str(cd[2])):
-			var pb := float(BuildingEconomy.estimate(s, cid, str(cd[1]), str(cd[2]), float(cd[3]))["payback"])
+			var pb := float(BuildingEconomy.estimate(s, cid, str(cd[1]), str(cd[2]), float(cd[3]), memo)["payback"])
 			if pb < 0.0:
 				continue   # does not pay back here
 			sc2 += 300.0 / maxf(pb, 8.0) * float(W["econ"])
