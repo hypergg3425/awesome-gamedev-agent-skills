@@ -18,6 +18,7 @@ func _ready() -> void:
 			s["sim_lod"] = x.substr(4)
 		if x.begins_with("lvl="):
 			s["sim_lod_lvl"] = int(x.substr(4))
+	var cpu0 := _cpu_ms()
 	var sums := {}
 	var worst := 0
 	var total := 0
@@ -47,6 +48,7 @@ func _ready() -> void:
 		worst = maxi(worst, dt)
 		for k in r["timing"]:
 			sums[k] = int(sums.get(k, 0)) + int(r["timing"][k])
+	var cpu_ms := _cpu_ms() - cpu0
 	var t1 := Time.get_ticks_msec()
 	Saves.save_slot("perf_tmp", s)
 	var save_ms := Time.get_ticks_msec() - t1
@@ -62,6 +64,7 @@ func _ready() -> void:
 	for k in step_max:
 		if float(step_max[k]) > 20.0:
 			sm.append("%s %.0f" % [k, step_max[k]])
+	print("PERF-CPU %.0f ms of process CPU (user+system, all threads) per turn; wall mean %.0f ms" % [float(cpu_ms) / turns, float(total) / turns])
 	print("PERF-LOD tiers [t0,t1,t2] = ", SimLod.counts(s))
 	print("PERF-SLICES >20ms: ", ", ".join(sm))
 	var ss: Array = []
@@ -69,3 +72,12 @@ func _ready() -> void:
 		ss.append("%s %.1f" % [k, float(step_sum[k]) / maxi(turns - 1, 1)])
 	print("PERF-STEPS mean ms (turns 2..N): ", ", ".join(ss))
 	get_tree().quit()
+
+## User + system CPU time of this process in ms (all threads, /proc/self/stat, 10 ms resolution); a steadier measure than wall time on a shared machine.
+func _cpu_ms() -> int:
+	var f := FileAccess.open("/proc/self/stat", FileAccess.READ)
+	if f == null:
+		return 0
+	var txt := f.get_line()
+	var parts := txt.substr(txt.rfind(")") + 2).split(" ")
+	return (int(parts[11]) + int(parts[12])) * 10

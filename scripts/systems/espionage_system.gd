@@ -372,8 +372,9 @@ static func refine_strength(s: Dictionary, observer: String, target: String, pub
 	var acc := accuracy(s, observer, target)
 	if acc <= 0.01:
 		return public_view
-	var seen: Dictionary = estimate(s, observer, target, UnitUtil.country_regiments(s, target), "mil", 0.0)
-	return lerpf(public_view, float(seen["est"]), clampf(acc * 1.3, 0.0, 1.0))
+	# estimate(.., "mil", 0.0) with the accuracy already known (acc > 0.01 here, so the estimate is always "known")
+	var est := UnitUtil.country_regiments(s, target) * (1.0 + _noise(observer, target, int(s["turn"]), "mil") * ((1.0 - acc) * 0.6))
+	return lerpf(public_view, est, clampf(acc * 1.3, 0.0, 1.0))
 
 ## --- per-turn processing ------------------------------------------------------------------------------------------------
 ## Countries (in alive order) that run a network inside `cid`; indexed once per turn so the detection pass is not quadratic in the number of countries.

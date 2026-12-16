@@ -87,12 +87,18 @@ static func _static_part(s: Dictionary, cid: String, c: Dictionary, gov: Diction
 
 static func _add_national_buildings(s: Dictionary, cid: String, m: Dictionary) -> void:
 	var sums := {}
+	var cache: Dictionary = s["_c"].get("pmods", {})
+	var provinces: Dictionary = s["provinces"]
 	for pid in GS.owned(s, cid):
-		var p: Dictionary = s["provinces"][pid]
+		var p: Dictionary = provinces[pid]
 		if p["controller"] != cid:
 			continue
-		var nat: Dictionary = _entry(s, pid, p)
+		var nat: Variant = cache.get(pid)   # same validity test as _entry, inlined for this per-country loop
+		if nat == null or float(nat["dev"]) != float(p.get("dev", 1.0)) or (nat["b"] as Dictionary) != p.get("buildings", {}):
+			nat = _entry(s, pid, p)
 		var keys: PackedStringArray = nat["nk"]
+		if keys.is_empty():
+			continue
 		var vals: PackedFloat64Array = nat["nv"]
 		for i in keys.size():
 			var k := keys[i]
