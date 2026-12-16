@@ -36,3 +36,12 @@ engine:
 
 project:
   goal: sell
+
+# IMPERIUM maps the framework's generic commands onto its own headless runner
+# (tests/test_runner.tscn, not gdUnit4). The full suite takes over an hour, so
+# `test` runs the quick gate; pass suite names after `--` for anything else.
+commands:
+  build: "godot --headless --path . --export-debug Android build/android/imperium-debug.apk"
+  test: "godot --headless --path . res://tests/test_runner.tscn -- smoke scripts loc save"
+  run: "godot --path . --windowed --resolution 1280x720"
+  smoke: "godot --headless --path . res://tests/test_runner.tscn -- smoke"

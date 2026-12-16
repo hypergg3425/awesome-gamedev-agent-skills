@@ -24,3 +24,4 @@ production/session-state/
 .scratch/
 .claude/agent-memory/
 .claude/worktrees/
+studio-tests/results/
