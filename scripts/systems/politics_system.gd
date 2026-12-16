@@ -205,7 +205,7 @@ static func ruler_dies(s: Dictionary, cid: String, rng: GameRng) -> void:
 			c["stability"] = maxf(0.0, float(c["stability"]) - 6.0)
 	GS.stat_add(s, cid, "rulers", 1.0)
 	GovMechanics.on_leader_change(s, cid, c, rng)
-	Mods.invalidate(s)
+	Mods.invalidate(s, [cid])
 
 static func _succession_crisis(s: Dictionary, cid: String, rng: GameRng) -> void:
 	var c: Dictionary = s["countries"][cid]
@@ -236,7 +236,7 @@ static func _new_leader(s: Dictionary, cid: String, rng: GameRng, a_lo: int, a_h
 	c["ruler"] = new_ruler(s, cid, a_lo, a_hi, b)
 	c["legitimacy"] = clampf(float(c["legitimacy"]) + 8.0, 0.0, 100.0)
 	GS.note(s, cid, "politics", "NOTE_NEW_RULER", {"ruler": c["ruler"]["name"]})
-	Mods.invalidate(s)
+	Mods.invalidate(s, [cid])
 
 static func _election(s: Dictionary, cid: String, rng: GameRng) -> void:
 	var c: Dictionary = s["countries"][cid]
@@ -263,7 +263,7 @@ static func _coup(s: Dictionary, cid: String, rng: GameRng) -> void:
 		c["gov"] = "military_government"
 		FactionsSystem.on_government_change(s, cid, old_gov, "military_government")
 		GS.note(s, cid, "politics", "NOTE_GOV_CHANGED", {"gov": "military_government"})
-	Mods.invalidate(s)
+	Mods.invalidate(s, [cid])
 
 static func _revolt(s: Dictionary, cid: String, pid: String, rng: GameRng) -> void:
 	var p: Dictionary = s["provinces"][pid]
@@ -324,7 +324,7 @@ static func adopt_reform(s: Dictionary, cid: String, rid: String) -> Dictionary:
 					off[cls] = float(off.get(cls, 0.0)) + float(src[k]) * 0.25
 	c["class_offsets"] = off
 	FactionsSystem.on_reform(c, rid)
-	Mods.invalidate(s)
+	Mods.invalidate(s, [cid])
 	GS.note(s, cid, "politics", "NOTE_REFORM", {"reform": rid})
 	GS.history(s, cid, "politics", "HIST_REFORM", {"reform": rid})
 	GS.stat_add(s, cid, "reforms", 1.0)
@@ -381,7 +381,7 @@ static func apply_government_change(s: Dictionary, cid: String, to: String, cost
 	FactionsSystem.on_government_change(s, cid, old_gov, to)
 	DynastySystem.st(c)["law"] = DynastySystem.law_of(to)
 	DynastySystem.init_country(s, cid)
-	Mods.invalidate(s)
+	Mods.invalidate(s, [cid])
 	GS.note(s, cid, "politics", "NOTE_GOV_CHANGED", {"gov": to})
 	GS.history(s, cid, "politics", "HIST_GOV_CHANGED", {"gov": to})
 	return {"ok": true}

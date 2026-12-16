@@ -155,7 +155,7 @@ static func adopt(s: Dictionary, cid: String, to: String) -> Dictionary:
 		var a: Dictionary = s["armies"][aid]
 		if bool(a.get("naval", false)) == (slot == "naval"):
 			a["discipline"] = maxf(10.0, float(a.get("discipline", 50.0)) - 8.0)
-	Mods.invalidate(s)
+	Mods.invalidate(s, [cid])
 	GS.history(s, cid, "doctrine", "HIST_DOCTRINE", {"doctrine": to})
 	return {"ok": true, "doctrine": to}
 

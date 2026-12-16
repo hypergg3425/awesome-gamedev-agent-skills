@@ -68,6 +68,18 @@ static func rebuild_caches(s: Dictionary) -> void:
 		if old.has(keep):
 			s["_c"][keep] = old[keep]
 	s["_c"]["prov_sig"] = sig
+	# Simulation LOD: a country whose provinces (owned and controlled) did not change keeps its modifier entry of this turn across the rebuild
+	# (the entry reads that province list, the country's own state and nothing else); with LOD off every rebuild still starts from an empty cache.
+	if old.has("mods") and int(old.get("mods_turn", -2)) == int(s["turn"]) and SimLod.active(s):
+		var om: Dictionary = old["mods"]
+		var oo: Dictionary = old.get("owned", {})
+		var oc: Dictionary = old.get("controlled", {})
+		var kept := {}
+		for kc in om:
+			if oo.get(kc) == owned.get(kc) and oc.get(kc) == ctrl.get(kc):
+				kept[kc] = om[kc]
+		s["_c"]["mods"] = kept
+		s["_c"]["mods_turn"] = s["turn"]
 	# the diplomacy index depends only on that digest and the (static) map links
 	if old.get("prov_sig", -1) == sig:
 		for same in ["dipl_idx", "near"]:   # `near` (provinces within two steps of a country's land) also depends only on ownership
