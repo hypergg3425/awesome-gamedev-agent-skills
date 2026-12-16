@@ -170,7 +170,9 @@ static func clear_flags(s: Dictionary) -> void:
 		(s["countries"][cid] as Dictionary).erase("outer")
 	for pid in s["provinces"]:
 		(s["provinces"][pid] as Dictionary).erase("outer")
-	(s["_c"] as Dictionary).erase("scope_pids")
+	# derived caches that read the outer flags (GS.rebuild_caches keeps the diplomacy index while the ownership digest is unchanged)
+	for k in ["scope_pids", "dipl_idx", "near", "prov_sig"]:
+		(s["_c"] as Dictionary).erase(k)
 
 ## Sets the outer flags for `in_set` (no other state change). Used for previews and by `apply`.
 static func mark(s: Dictionary, in_set: Dictionary, anchors: Array) -> void:
@@ -223,6 +225,14 @@ static func apply(s: Dictionary, mode: String) -> void:
 	GS.quantize(s)   # the frozen world is stored in its quantised form from the start
 	GS.rebuild_caches(s)
 
+## Where an army of `o` that must leave the outer world goes: the capital, else any province of the country ("" when it owns none).
+static func _home_province(s: Dictionary, o: String) -> String:
+	var home := str(s["countries"][o].get("capital", ""))
+	if home == "" or is_outer_province(s, home):
+		var own: Array = GS.owned(s, o)
+		home = "" if own.is_empty() else str(own[0])
+	return home
+
 static func _freeze_world(s: Dictionary) -> void:
 	# armies and fleets of outer countries disappear; inner armies standing on outer land go home
 	for aid in s["armies"].keys():
@@ -233,11 +243,22 @@ static func _freeze_world(s: Dictionary) -> void:
 			s["armies"].erase(aid)
 		elif is_outer_country(s, o):
 			s["armies"].erase(aid)
+		elif a.get("transit") != null and is_outer_province(s, str(a["transit"]["to"])):
+			# a fleet / transport at sea bound for the outer world turns back (or lands at home when it set out from outside too)
+			a["path"] = []
+			if not is_outer_province(s, str(a["transit"]["from"])):
+				a["transit"]["to"] = a["transit"]["from"]
+			else:
+				var port := _home_province(s, o)
+				if port == "":
+					s["armies"].erase(aid)
+				else:
+					a["transit"] = null
+					a["loc"] = port
+					a["prev_loc"] = port
+					GS.move_army_cache(s, aid, "", port)
 		elif loc != "" and is_outer_province(s, loc):
-			var home := str(s["countries"][o].get("capital", ""))
-			if home == "" or is_outer_province(s, home):
-				var own: Array = GS.owned(s, o)
-				home = "" if own.is_empty() else str(own[0])
+			var home := _home_province(s, o)
 			if home == "":
 				s["armies"].erase(aid)
 			else:

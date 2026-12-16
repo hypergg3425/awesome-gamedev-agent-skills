@@ -162,9 +162,14 @@ func _fit_title() -> void:
 		return
 	# the small-caps title face is wider than the plain text: measure the upper-case form, wrap rather than trim
 	var f := title.get_theme_font("font")
-	var width := title.size.x
+	# width the name may take, from the panel itself (the label's own size already contains its minimum, so it can never tell us to shrink)
+	var width := custom_minimum_size.x - get_theme_stylebox("panel").get_minimum_size().x   # the placed width, not `size` (which a too wide child inflates)
+	if title.get_parent() == head:
+		for ch in head.get_children():
+			if ch != title and ch is Control and (ch as Control).visible:
+				width -= (ch as Control).get_combined_minimum_size().x + float(head.get_theme_constant("separation"))
 	var px := UI.fs(21)
-	var min_px := 13 if _tight() else 15
+	var min_px := 14 if _tight() else 15
 	while px > min_px and f.get_string_size(title.text.to_upper(), HORIZONTAL_ALIGNMENT_LEFT, -1, px).x > width:
 		px -= 1
 	title.add_theme_font_size_override("font_size", px)

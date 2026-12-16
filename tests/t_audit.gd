@@ -259,3 +259,56 @@ func test_regional_scope_adopts_new_countries() -> void:
 	ok(V.check(s).is_empty(), "state valid: " + str(V.check(s).slice(0, 2)))
 	run_turns(s, 2)
 	ok(V.check(s).is_empty(), "and still valid after two turns")
+
+## Switching to a regional scope while a fleet is at sea bound for what becomes the outer world: it turns back instead of landing there.
+func test_scope_change_turns_back_fleets_in_transit() -> void:
+	var s := new_state("world_conquest", "", "normal", 5)
+	RegionScope.apply(s, RegionScope.MODE_REGIONAL)
+	var outer_port := ""
+	var inner_port := ""
+	var owner := ""
+	for pid in Defs.province_ids:
+		if not bool(Defs.provinces[pid]["coastal"]):
+			continue
+		var o := str(s["provinces"][pid]["owner"])
+		if bool(s["provinces"][pid].get("outer", false)):
+			if outer_port == "":
+				outer_port = pid
+		elif inner_port == "" and o != "" and o != "REB" and not str(o).begins_with("NAT_") and bool(s["countries"][o]["alive"]):
+			inner_port = pid
+			owner = o
+	ok(outer_port != "" and inner_port != "", "a coastal province on each side of the frontier")
+	RegionScope.apply(s, RegionScope.MODE_WORLD)
+	var ship := ""
+	for uid in Defs.units:
+		if bool(Defs.units[uid]["naval"]):
+			ship = uid
+			break
+	var aid := MilitarySystem.create_army(s, owner, inner_port, {ship: 2.0})
+	MilitarySystem._begin_transit(s, aid, outer_port, 3)
+	RegionScope.apply(s, RegionScope.MODE_REGIONAL)
+	ok(s["armies"].has(aid), "the fleet survives the scope change")
+	if s["armies"].has(aid):
+		eq(str(s["armies"][aid]["transit"]["to"]), inner_port, "and turns back to where it set out from")
+	run_turns(s, 4)
+	ok(RegionScope.validate(s).is_empty(), "no army ends up in the outer world: " + str(RegionScope.validate(s)))
+
+## Switching the map scope mid-game must drop every cache that reads the outer flags (the diplomacy index survived and the running game then
+## differed from the same game loaded from a save).
+func test_scope_change_leaves_no_stale_caches() -> void:
+	var s := new_state("medieval_europe", "", "normal", 6)
+	run_turns(s, 3)
+	RegionScope.apply(s, RegionScope.MODE_REGIONAL)
+	ok(not (s["_c"] as Dictionary).has("dipl_idx") or DiplomacySystem.bordering(s, str(s["player"])).keys().all(func(c): return not bool(s["countries"][c].get("outer", false))), "no outer neighbour in the diplomacy index")
+	Saves.save_slot("t_au_scope", s)
+	var l: Dictionary = Saves.load_slot("t_au_scope")
+	run_turns(s, 2)
+	run_turns(l["state"], 2)
+	eq(_norm(l["state"]), _norm(s), "the running game equals the loaded one after a scope change")
+	RegionScope.apply(s, RegionScope.MODE_WORLD)
+	Saves.save_slot("t_au_scope", s)
+	var l2: Dictionary = Saves.load_slot("t_au_scope")
+	run_turns(s, 2)
+	run_turns(l2["state"], 2)
+	eq(_norm(l2["state"]), _norm(s), "and back to the whole world")
+	Saves.delete_slot("t_au_scope")

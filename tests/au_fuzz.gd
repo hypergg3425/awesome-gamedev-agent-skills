@@ -10,6 +10,7 @@ var calls := 0
 var fails := 0
 var problems: Array = []
 var cmd_hist: Array = []
+var toggles: Array = []
 
 func _pick(a: Array) -> Variant:
 	return a[rng.randi() % a.size()] if not a.is_empty() else null
@@ -72,7 +73,9 @@ func _ready() -> void:
 		if rng.randf() < 0.08:
 			VisionSystem.mode = str(_pick(["off", "standard", "strict"]))
 		if rng.randf() < 0.05 and RegionScope.offered(Game.state["countries"].size()):
-			RegionScope.apply(Game.state, str(_pick(["world", "regional"])))
+			var sm := str(_pick(["world", "regional"]))
+			RegionScope.apply(Game.state, sm)
+			toggles.append([int(Game.state["turn"]), sm])
 			_check("after scope change")
 		if rng.randf() < 0.12:
 			_roundtrip()
@@ -86,6 +89,11 @@ func _check(tag: String) -> void:
 	var errs := V.check(Game.state)
 	if not errs.is_empty():
 		problems.append("%s: %s | last cmds %s" % [tag, "; ".join(errs.slice(0, 4)), str(cmd_hist.slice(-6))])
+		for aid in Game.state["armies"]:
+			var a: Dictionary = Game.state["armies"][aid]
+			if RegionScope.is_outer_province(Game.state, str(a["loc"])) and str(a["loc"]) != "":
+				problems.append("   army %s owner %s loc %s prev %s naval %s transit %s path %s mode %s toggles %s" % [aid, a["owner"], a["loc"], a.get("prev_loc"), a.get("naval"), str(a.get("transit")), str(a.get("path")), RegionScope.mode_of(Game.state), str(toggles)])
+				break
 
 func _roundtrip() -> void:
 	var s: Dictionary = Game.state
@@ -93,7 +101,7 @@ func _roundtrip() -> void:
 	if not sv.get("ok", false):
 		problems.append("save failed " + str(sv))
 		return
-	var live_copy: Dictionary = s.duplicate(true)
+	var live_copy: Dictionary = _clone_live(s)
 	var ld: Dictionary = Saves.load_slot("au_fuzz")
 	if not ld.get("ok", false):
 		problems.append("load failed " + str(ld))
@@ -109,29 +117,58 @@ func _roundtrip() -> void:
 	for i in 3:
 		TurnManager.end_turn(live_copy)
 		TurnManager.end_turn(loaded)
-	var n1: Variant = JSON.parse_string(JSON.stringify(Saves.export_state(live_copy), "", false, true))
-	var n2: Variant = JSON.parse_string(JSON.stringify(Saves.export_state(loaded), "", false, true))
-	if JSON.stringify(n1, "", false, true).hash() != JSON.stringify(n2, "", false, true).hash():
-		var where: Array = []
-		_diff(n1, n2, "", where)
-		problems.append("save/load continuation diverged at turn %d: %s" % [int(s["turn"]), "; ".join(where.slice(0, 5))])
+		var n1: Variant = JSON.parse_string(JSON.stringify(Saves.export_state(live_copy), "", false, true))
+		var n2: Variant = JSON.parse_string(JSON.stringify(Saves.export_state(loaded), "", false, true))
+		if JSON.stringify(n1, "", false, true).hash() != JSON.stringify(n2, "", false, true).hash():
+			var where: Array = []
+			_diff(n1, n2, "", where, 40)
+			where = where.filter(func(w): return not str(w).begins_with("/rng"))
+			problems.append("save/load continuation diverged at turn %d (after %d more): %s" % [int(s["turn"]), i + 1, "; ".join(where.slice(0, 6))])
+			if i == 0:
+				_bisect_caches(s, loaded_after_one_turn_hash(loaded))
+			break
 	Saves.delete_slot("au_fuzz")
 
-func _diff(a: Variant, b: Variant, path: String, out: Array) -> void:
-	if out.size() > 5:
+func loaded_after_one_turn_hash(l: Dictionary) -> int:
+	return JSON.stringify(JSON.parse_string(JSON.stringify(Saves.export_state(l), "", false, true)), "", false, true).hash()
+
+## A copy of the live state that shares no object with it (the RNG object would otherwise be advanced by both).
+func _clone_live(s: Dictionary) -> Dictionary:
+	var c: Dictionary = s.duplicate(true)
+	if s["_c"].has("rng"):
+		var r := GameRng.new(int(s["seed"]))
+		r.set_state((s["_c"]["rng"] as GameRng).get_state())
+		c["_c"]["rng"] = r
+	return c
+
+## Which cached value of the live state makes the next turn differ from the loaded game? Removes one `_c` key at a time.
+func _bisect_caches(pre: Dictionary, target: int) -> void:
+	var culprits: Array = []
+	for k in pre["_c"].keys():
+		if k == "rng":
+			continue
+		var c := _clone_live(pre)
+		(c["_c"] as Dictionary).erase(k)
+		TurnManager.end_turn(c)
+		if loaded_after_one_turn_hash(c) == target:
+			culprits.append(k)
+	problems.append("   removing cache key(s) %s makes the turn equal to the loaded game (all keys: %s)" % [str(culprits), str(pre["_c"].keys())])
+
+func _diff(a: Variant, b: Variant, path: String, out: Array, cap: int = 5) -> void:
+	if out.size() > cap:
 		return
 	if a is Dictionary and b is Dictionary:
 		for k in (a as Dictionary).keys() + (b as Dictionary).keys():
 			if not (a as Dictionary).has(k) or not (b as Dictionary).has(k):
 				out.append("%s/%s only in %s" % [path, str(k), "live" if (a as Dictionary).has(k) else "loaded"])
 			else:
-				_diff(a[k], b[k], path + "/" + str(k), out)
+				_diff(a[k], b[k], path + "/" + str(k), out, cap)
 	elif a is Array and b is Array:
 		if (a as Array).size() != (b as Array).size():
 			out.append("%s size %d vs %d" % [path, (a as Array).size(), (b as Array).size()])
 		else:
 			for i in (a as Array).size():
-				_diff(a[i], b[i], path + "[%d]" % i, out)
+				_diff(a[i], b[i], path + "[%d]" % i, out, cap)
 	elif str(a) != str(b):
 		out.append("%s: %s vs %s" % [path, str(a).left(30), str(b).left(30)])
 
