@@ -78,7 +78,7 @@ func set_suggestion(p_sug: Dictionary) -> void:
 	var texts := text_of(Game.state, Game.active_player, sug)
 	_title.text = texts[0]
 	_sub.text = texts[1]
-	_sub.visible = texts[1] != ""
+	_sub.visible = texts[1] != "" and UiDetail.level() >= UiDetail.NORMAL   # Simple: the headline only (the return is in the tooltip and the Build list)
 	reset_size.call_deferred()   # as tall as the new text (a Control never shrinks by itself)
 	_icon.texture = UI.icon(str(ICONS.get(sug["id"], "info")))
 	tooltip_text = "%s\n%s" % [texts[0], texts[1]] if texts[1] != "" else texts[0]

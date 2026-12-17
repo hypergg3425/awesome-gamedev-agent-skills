@@ -46,19 +46,23 @@ static func _overview(b: VBoxContainer, screen: CampaignScreen) -> void:
 	var bud: Dictionary = c.get("budget", {})
 	Sheet.kv(st, Loc.t("C_PROVINCES"), str(GS.owned(s, cid).size()))
 	Sheet.kv(st, Loc.t("C_POPULATION"), UI.fmt(DiplomacySystem.total_pop(s, cid) * 1000.0))
-	Sheet.kv(st, Loc.t("C_RELIGION"), Fmt.religion_name(c["religion"]))
 	Sheet.kv(st, Loc.t("C_INCOME"), UI.signed(float(bud.get("net", 0.0)), 1), "", UI.color_for(float(bud.get("net", 0.0))))
 	Sheet.kv(st, Loc.t("C_MILITARY"), "%s %s" % [UI.fmt(UnitUtil.country_regiments(s, cid)), Loc.t("UI_REGIMENTS")])
-	Sheet.kv(st, Loc.t("C_TECH"), "%s / 4" % Util.dec(TechSystem.avg_level(c), 1))
 	Sheet.kv(st, Loc.t("C_STABILITY"), "%d" % int(c["stability"]))
-	Sheet.kv(st, Loc.t("C_LEGITIMACY"), "%d" % int(c["legitimacy"]))
 	Sheet.kv(st, Loc.t("C_PRESTIGE"), UI.fmt(float(c["prestige"])))
-	Sheet.kv(st, Loc.t("C_INFAMY"), "%d" % int(float(c.get("infamy", 0.0))), Loc.t("TIP_INFAMY"), UI.BAD if float(c.get("infamy", 0.0)) > 30.0 else Color("f4ecd6"))
-	var ac := EconomySystem.admin_capacity(s, cid)
-	Sheet.kv(st, Loc.t("C_ADMIN_CAP"), "%.0f / %.0f" % [float(ac["used"]), float(ac["cap"])], Loc.t("TIP_ADMIN_CAP"), UI.BAD if float(ac["ratio"]) > 1.0 else Color("f4ecd6"))
+	UiDetail.fold(st, "country:state", UiDetail.NORMAL, func(p: Control) -> void:
+		Sheet.kv(p, Loc.t("C_RELIGION"), Fmt.religion_name(c["religion"]))
+		Sheet.kv(p, Loc.t("C_TECH"), "%s / 4" % Util.dec(TechSystem.avg_level(c), 1))
+		Sheet.kv(p, Loc.t("C_LEGITIMACY"), "%d" % int(c["legitimacy"]))
+		Sheet.kv(p, Loc.t("C_INFAMY"), "%d" % int(float(c.get("infamy", 0.0))), Loc.t("TIP_INFAMY"), UI.BAD if float(c.get("infamy", 0.0)) > 30.0 else Color("f4ecd6"))
+		var ac := EconomySystem.admin_capacity(s, cid)
+		Sheet.kv(p, Loc.t("C_ADMIN_CAP"), "%.0f / %.0f" % [float(ac["used"]), float(ac["cap"])], Loc.t("TIP_ADMIN_CAP"), UI.BAD if float(ac["ratio"]) > 1.0 else Color("f4ecd6")))
 	var mods := Mods.country(s, cid)
 	var mc := Sheet.card(b)
 	Sheet.header(mc, Loc.t("C_MODIFIERS"))
+	UiDetail.fold(mc, "country:mods", UiDetail.NORMAL, func(p: Control) -> void: _modifier_lines(p, c, mods))
+
+static func _modifier_lines(mc: Control, c: Dictionary, mods: Dictionary) -> void:
 	var shown := 0
 	var keys := mods.keys()
 	keys.sort()
@@ -78,8 +82,8 @@ static func _overview(b: VBoxContainer, screen: CampaignScreen) -> void:
 static func _society(b: VBoxContainer, screen: CampaignScreen) -> void:
 	var s: Dictionary = Game.state
 	var c: Dictionary = Game.pc()
-	var intro := UI.label(Loc.t("SOC_INTRO"), "Small", -1, true)
-	b.add_child(intro)
+	UiDetail.note(b, "SOC_INTRO")
+	UiDetail.group_toggle(b, "soc")
 	var gov: Dictionary = Defs.governments[c["gov"]]
 	var targets := PoliticsSystem.class_targets(s, Game.active_player)
 	for cls in Const.CLASSES:
@@ -95,11 +99,12 @@ static func _society(b: VBoxContainer, screen: CampaignScreen) -> void:
 		var sat := float(cd["sat"])
 		box.add_child(UI.progress(sat, 100.0, UI.GOOD if sat >= 55.0 else (UI.WARN if sat >= 40.0 else UI.BAD), "%s %d" % [Loc.t("SOC_SATISFACTION"), int(sat)]))
 		var favor := float(gov.get("class_favor", {}).get(cls, 0))
-		box.add_child(UI.label(Loc.t("CLASS_WANTS_" + cls.to_upper()), "Tiny", -1, true))
+		var wants := UiDetail.group_box(box, "soc")
+		wants.add_child(UI.label(Loc.t("CLASS_WANTS_" + cls.to_upper()), "Tiny", -1, true))
 		if favor != 0.0:
 			var fl := UI.label(Loc.t("SOC_FAVOURED") if favor > 0.0 else Loc.t("SOC_DISFAVOURED"), "Tiny")
 			fl.add_theme_color_override("font_color", UI.GOOD if favor > 0.0 else UI.BAD)
-			box.add_child(fl)
+			wants.add_child(fl)
 	# unrest hot spots
 	var hot := Sheet.card(b)
 	Sheet.header(hot, Loc.t("SOC_UNREST_SPOTS"))
@@ -121,9 +126,10 @@ static func _government(b: VBoxContainer, screen: CampaignScreen) -> void:
 	var gov: Dictionary = Defs.governments[c["gov"]]
 	var gc := Sheet.card(b)
 	Sheet.header(gc, Defs.gov_name(c["gov"]))
-	for f in gov.get("features", []):
-		gc.add_child(UI.label("• " + Loc.t("FEAT_" + str(f).to_upper()), "Small", -1, true))
 	gc.add_child(UI.label(Fmt.effects_text(gov["mods"]), "Tiny", -1, true))
+	UiDetail.fold(gc, "gov:features", UiDetail.NORMAL, func(p: Control) -> void:
+		for f in gov.get("features", []):
+			p.add_child(UI.label("• " + Loc.t("FEAT_" + str(f).to_upper()), "Small", -1, true)))
 	if int(gov.get("term_turns", 0)) > 0:
 		var left := int(gov["term_turns"]) - (int(s["turn"]) - int(c.get("election_turn", 0)))
 		Sheet.kv(gc, Loc.t("GOV_NEXT_CHANGE"), Loc.tf("GOV_TURNS", {"n": maxi(0, left)}))

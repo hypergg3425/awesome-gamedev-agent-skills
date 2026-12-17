@@ -50,7 +50,7 @@ func _ready() -> void:
 		toast("%s: %s" % [Loc.t("MENU_ACHIEVEMENTS"), Loc.t("ACH_" + aid.to_upper())], "prestige", 4.5))
 	Loc.language_changed.connect(func(_l: String) -> void: _rebuild_static())
 	Settings.changed.connect(func(k: String) -> void:
-		if k in ["map_labels", "army_markers", "colorblind", "fog_mode", "advisor_on", "tutorial_done"]:
+		if k in ["map_labels", "army_markers", "colorblind", "fog_mode", "advisor_on", "tutorial_done", "ui_detail"]:
 			_queue_refresh()
 		elif k == "text_scale":
 			theme = UI.rebuild_theme()

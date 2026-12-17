@@ -62,13 +62,13 @@ static func _house(b: VBoxContainer) -> void:
 		lc.add_child(box)
 		lc.add_child(UI.hsep())
 	if str(d["law"]) == "agnatic":
-		lc.add_child(UI.label(Loc.t("DYN_AGNATIC_NOTE"), "Tiny", -1, true))
+		UiDetail.note(lc, "DYN_AGNATIC_NOTE", "Tiny")
 
 static func _marriage(b: VBoxContainer, sheet: Sheet) -> void:
 	var s: Dictionary = Game.state
 	var me: String = Game.active_player
 	var c: Dictionary = Game.pc()
-	b.add_child(UI.label(Loc.t("DYN_MARRIAGE_INTRO"), "Small", -1, true))
+	UiDetail.note(b, "DYN_MARRIAGE_INTRO", "Small")
 	var avail := DynastySystem.marriageable(c)
 	if avail.is_empty():
 		b.add_child(UI.label(Loc.t("DYN_NO_MARRIAGEABLE"), "Small", -1, true))
@@ -130,7 +130,7 @@ static func _claims(b: VBoxContainer) -> void:
 	var s: Dictionary = Game.state
 	var c: Dictionary = Game.pc()
 	var d := DynastySystem.st(c)
-	b.add_child(UI.label(Loc.t("DYN_CLAIMS_INTRO"), "Small", -1, true))
+	UiDetail.note(b, "DYN_CLAIMS_INTRO", "Small")
 	var cc := Sheet.card(b)
 	Sheet.header(cc, Loc.t("DYN_CLAIMS_OURS"))
 	if (d["claims"] as Array).is_empty():

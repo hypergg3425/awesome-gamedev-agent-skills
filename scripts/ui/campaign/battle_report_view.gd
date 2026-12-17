@@ -95,9 +95,9 @@ static func _page(head: VBoxContainer, v: VBoxContainer, s: Dictionary, r: Dicti
 	var ps: Dictionary = r.get("pass", {})
 	if float(ps.get("share", 0.0)) > 0.0:
 		sub += " · " + Loc.tf("BR_PASS", {"name": GeoFeatures.display_name(str(ps.get("name", ""))) if str(ps.get("name", "")) != "" else Loc.t("BR_PASS_UNNAMED")})
-	v.add_child(UI.label(sub, "Small", -1, true))
 	var cols := HBoxContainer.new()
 	cols.add_theme_constant_override("separation", 16)
+	var extra_lines: Array = []
 	for side in ["a", "d"]:
 		var owners: Array = owners_a if side == "a" else owners_d
 		var col := VBoxContainer.new()
@@ -112,15 +112,23 @@ static func _page(head: VBoxContainer, v: VBoxContainer, s: Dictionary, r: Dicti
 		var start := float(r["start_" + side])
 		var loss := float(r["loss_" + side])
 		col.add_child(UI.label(Loc.tf("BR_STRENGTH", {"start": int(round(start)), "loss": Util.dec(loss, 1), "end": int(round(float(r["end_" + side])))}), "Small", -1, true))
-		col.add_child(UI.label(Loc.tf("BR_MEN", {"n": UI.fmt(loss * 1000.0)}), "Small", -1, true))
+		var men := Loc.tf("BR_MEN", {"n": UI.fmt(loss * 1000.0)})
+		if UiDetail.level() >= UiDetail.NORMAL:
+			col.add_child(UI.label(men, "Small", -1, true))
+		else:
+			extra_lines.append("%s: %s" % [GS.country_name(s, str(owners[0])), men])   # Simple: the headline numbers stay, the estimate is in the details
 		var ci: Dictionary = r.get("commanders", {}).get(side, {})
 		if not ci.is_empty():
 			var tn: Array = []
 			for tr_id in ci.get("traits", []):
 				tn.append(Loc.t("TRAIT_" + str(tr_id).to_upper()))
-			col.add_child(UI.label("%s: %s (%d)%s" % [Loc.t("BR_COMMANDER"), Loc.person(str(ci.get("name", ""))), int(ci.get("tac", 0)), ("  " + ", ".join(tn)) if not tn.is_empty() else ""], "Tiny", -1, true))
+			extra_lines.append("%s: %s (%d)%s" % [Loc.t("BR_COMMANDER"), Loc.person(str(ci.get("name", ""))), int(ci.get("tac", 0)), ("  " + ", ".join(tn)) if not tn.is_empty() else ""])
 		cols.add_child(col)
 	v.add_child(cols)
+	UiDetail.fold(v, "battle:details", UiDetail.NORMAL, func(p: Control) -> void: _details(p, s, r, sub, extra_lines, owners_a, owners_d, att_wins))
+
+## Setting, commanders, the reasons and the numeric factors: folded behind "More" at Simple detail (the verdict, strengths and losses stay on top).
+static func _details(v: Control, s: Dictionary, r: Dictionary, sub: String, extra_lines: Array, owners_a: Array, owners_d: Array, att_wins: bool) -> void:
 	var anim := BattleAnim.new()
 	anim.rep = r
 	anim.col_a = Util.color_from(s["countries"][owners_a[0]]["color"])
@@ -135,6 +143,9 @@ static func _page(head: VBoxContainer, v: VBoxContainer, s: Dictionary, r: Dicti
 			anim.queue_redraw(), 0.0, 1.0, 1.8)
 	else:
 		anim.t = 1.0
+	v.add_child(UI.label(sub, "Small", -1, true))
+	for cl in extra_lines:
+		v.add_child(UI.label(str(cl), "Tiny", -1, true))
 	v.add_child(UI.hsep())
 	v.add_child(UI.label(Loc.tf("BR_WHY", {"winner": GS.country_name(s, (owners_a if att_wins else owners_d)[0])}), "Sub"))
 	for rs in r["reasons"]:

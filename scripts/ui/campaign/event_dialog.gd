@@ -44,15 +44,15 @@ static func show_event(host: Control, s: Dictionary, entry: Dictionary, on_done:
 		tr.expand_mode = TextureRect.EXPAND_IGNORE_SIZE
 		tr.stretch_mode = TextureRect.STRETCH_KEEP_ASPECT_COVERED
 		v.add_child(tr)
-	var tl := UI.label(EventSystem.render(s, entry, e["text"]), "", -1, true)
-	v.add_child(tl)
-	if hist:
-		var src_txt := Loc.tf("EVT_SOURCE", {"src": str(e.get("source", ""))})
-		if str(e.get("reference", "")) != "":
-			src_txt += " (" + str(e["reference"]) + ")"
-		v.add_child(UI.label(src_txt, "Tiny", -1, true))
-	else:
-		v.add_child(UI.label(Loc.t("EVT_RANDOM_NOTE"), "Tiny", -1, true))
+	UiDetail.prose(v, "event:text", EventSystem.render(s, entry, e["text"]))
+	UiDetail.fold(v, "event:source", UiDetail.NORMAL, func(p: Control) -> void:
+		if hist:
+			var src_txt := Loc.tf("EVT_SOURCE", {"src": str(e.get("source", ""))})
+			if str(e.get("reference", "")) != "":
+				src_txt += " (" + str(e["reference"]) + ")"
+			p.add_child(UI.label(src_txt, "Tiny", -1, true))
+		else:
+			p.add_child(UI.label(Loc.t("EVT_RANDOM_NOTE"), "Tiny", -1, true)), "UI_SOURCE", "UI_LESS")
 	v.add_child(UI.hsep())
 	var opts := EventSystem.available_options(s, entry)
 	var all_opts: Array = e["options"]

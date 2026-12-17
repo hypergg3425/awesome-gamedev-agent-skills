@@ -72,7 +72,7 @@ static func _movements(b: VBoxContainer, screen: CampaignScreen) -> void:
 	var s: Dictionary = Game.state
 	var cid: String = Game.active_player
 	var c: Dictionary = Game.pc()
-	b.add_child(UI.label(Loc.t("FAC_MOVE_INTRO"), "Small", -1, true))
+	UiDetail.note(b, "FAC_MOVE_INTRO", "Small")
 	var move: Dictionary = FactionsSystem.st(c)["move"]
 	var list: Array = []
 	for pid in move:
