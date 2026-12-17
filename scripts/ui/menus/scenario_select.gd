@@ -81,13 +81,14 @@ func _show(id: String) -> void:
 	var date := UI.label("%s %d  ·  %s" % [_month(int(d["start"].get("month", 1))), int(d["start"]["year"]), Loc.tf("SC_TURNS", {"n": int(d.get("turn_limit", 200))})], "Small", -1, true)
 	detail.add_child(date)
 	detail.add_child(UI.hsep())
-	detail.add_child(UI.label(Loc.tx(d.get("desc", {})), "", -1, true))
+	UiDetail.prose(detail, "sc:desc", Loc.tx(d.get("desc", {})), "", 200)
 	var note := PanelContainer.new()
 	note.theme_type_variation = "Card"
 	var nv := VBoxContainer.new()
 	note.add_child(nv)
 	nv.add_child(UI.label(Loc.t("SC_APPROX_TITLE") if d.get("approximate", true) else Loc.t("SC_HISTORICAL"), "Warn"))
-	nv.add_child(UI.label(Loc.tx(d.get("note", {})) if d.has("note") else Loc.t("SC_APPROX_DEFAULT"), "Small", -1, true))
+	var note_text: String = Loc.tx(d.get("note", {})) if d.has("note") else Loc.t("SC_APPROX_DEFAULT")
+	UiDetail.fold(nv, "sc:note", UiDetail.NORMAL, func(p: Control) -> void: p.add_child(UI.label(note_text, "Small", -1, true)), "UI_NOTE", "UI_LESS")
 	detail.add_child(note)
 	var errs := ScenarioLoader.validate(d)
 	if not errs.is_empty():
@@ -98,8 +99,9 @@ func _show(id: String) -> void:
 			objs.append(o)
 	if not objs.is_empty():
 		detail.add_child(UI.label(Loc.t("TAB_OBJECTIVES"), "Sub"))
-		for o in objs.slice(0, 4):
-			detail.add_child(UI.label("• " + Loc.tx(o.get("name", "")), "Small", -1, true))
+		UiDetail.fold(detail, "sc:objs", UiDetail.NORMAL, func(p: Control) -> void:
+			for o in objs.slice(0, 4):
+				p.add_child(UI.label("• " + Loc.tx(o.get("name", "")), "Small", -1, true)), "UI_MORE", "UI_LESS")
 	var bh := HBoxContainer.new()
 	if bool(d.get("custom", false)):
 		bh.add_child(UI.button(Loc.t("SC_EDIT"), func() -> void:

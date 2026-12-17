@@ -30,6 +30,8 @@ const DEFAULTS := {
 	"hints_on": true,
 	"advisor_on": true,
 	"hints_seen": [],
+	"ui_detail": "auto",
+	"ui_open": [],
 }
 
 var values: Dictionary = {}

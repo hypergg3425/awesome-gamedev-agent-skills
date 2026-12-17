@@ -5635,6 +5635,26 @@
 "en": "Ad consent",
 "tr": "Reklam onayı"
 },
+"SET_DETAIL": {
+"en": "Interface detail",
+"tr": "Arayüz ayrıntısı"
+},
+"SET_DETAIL_FULL": {
+"en": "Full",
+"tr": "Tam"
+},
+"SET_DETAIL_HINT": {
+"en": "Simple folds explanations and secondary rows behind Info / More buttons. Nothing is removed.",
+"tr": "Sade, açıklamaları ve ikincil satırları Bilgi / Daha fazla düğmelerinin arkasına katlar. Hiçbir şey silinmez."
+},
+"SET_DETAIL_NORMAL": {
+"en": "Normal",
+"tr": "Orta"
+},
+"SET_DETAIL_SIMPLE": {
+"en": "Simple",
+"tr": "Sade"
+},
 "SET_DEVELOPER": {
 "en": "Developer",
 "tr": "Geliştirici"
@@ -5734,6 +5754,10 @@
 "SET_MAP_LABELS": {
 "en": "Show map labels",
 "tr": "Harita etiketlerini göster"
+},
+"SET_MORE": {
+"en": "More settings",
+"tr": "Diğer ayarlar"
 },
 "SET_MUSIC": {
 "en": "Music volume",
@@ -6619,6 +6643,14 @@
 "en": "Defeat",
 "tr": "Yenilgi"
 },
+"UI_DETAILS_HIDE": {
+"en": "Hide details",
+"tr": "Ayrıntıları kapat"
+},
+"UI_DETAILS_SHOW": {
+"en": "Show details",
+"tr": "Ayrıntıları aç"
+},
 "UI_END_TURN": {
 "en": "End turn",
 "tr": "Turu bitir"
@@ -6626,6 +6658,10 @@
 "UI_FOCUS": {
 "en": "Show on map",
 "tr": "Haritada göster"
+},
+"UI_LESS": {
+"en": "Less",
+"tr": "Daha az"
 },
 "UI_LOADING": {
 "en": "Loading…",
@@ -6643,6 +6679,10 @@
 "en": "Menu",
 "tr": "Menü"
 },
+"UI_MORE": {
+"en": "More",
+"tr": "Daha fazla"
+},
 "UI_NEXT": {
 "en": "Next",
 "tr": "İleri"
@@ -6650,6 +6690,10 @@
 "UI_NONE": {
 "en": "None",
 "tr": "Yok"
+},
+"UI_NOTE": {
+"en": "Info",
+"tr": "Bilgi"
 },
 "UI_OK": {
 "en": "OK",
@@ -6698,6 +6742,18 @@
 "UI_SAVE_GAME": {
 "en": "Save game",
 "tr": "Oyunu kaydet"
+},
+"UI_SHOW_ALL": {
+"en": "Show all ({n})",
+"tr": "Tümünü göster ({n})"
+},
+"UI_SHOW_FEWER": {
+"en": "Show fewer",
+"tr": "Daha az göster"
+},
+"UI_SOURCE": {
+"en": "Source",
+"tr": "Kaynak"
 },
 "UI_TURN": {
 "en": "Turn",

@@ -13,7 +13,7 @@ static func _credit(b: VBoxContainer) -> void:
 	var c: Dictionary = Game.pc()
 	var e := EconomyDepth.st(c)
 	var top := Sheet.card(b)
-	top.add_child(UI.label(Loc.t("ECO_CREDIT_INTRO"), "Small", -1, true))
+	UiDetail.note(top, "ECO_CREDIT_INTRO", "Small")
 	var rating := str(e["rating"])
 	Sheet.kv(top, Loc.t("ECO_RATING"), "%s  (%d)" % [rating, int(float(e["score"]))], Loc.t("ECO_RATING_TIP"), UI.GOOD if rating in ["A", "B"] else UI.BAD)
 	Sheet.kv(top, Loc.t("ECO_INTEREST"), Util.pct_n(EconomySystem.interest_rate(s, cid) * 100.0, 1), Loc.t("ECO_INTEREST_TIP"))

@@ -12,19 +12,20 @@ static func _objectives(b: VBoxContainer, screen: CampaignScreen) -> void:
 	var s: Dictionary = Game.state
 	var cid: String = Game.active_player
 	b.add_child(UI.label(Loc.t("OBJ_YOUR_GOALS"), "Sub"))
-	b.add_child(UI.label(Loc.t("OBJ_INTRO"), "Small", -1, true))
+	UiDetail.note(b, "OBJ_INTRO", "Small")
 	GoalCards.add_list(b, s, cid)
 
 static func _victory(b: VBoxContainer, screen: CampaignScreen) -> void:
 	var s: Dictionary = Game.state
 	var cid: String = Game.active_player
-	b.add_child(UI.label(Loc.t("VIC_INTRO"), "Small", -1, true))
+	UiDetail.note(b, "VIC_INTRO", "Small")
+	UiDetail.group_toggle(b, "vic")
 	var pr := VictorySystem.progress(s, cid)
 	for t in ["territory", "economic", "diplomatic", "technological"]:
 		var d: Dictionary = pr[t]
 		var box := Sheet.card(b)
 		box.add_child(UI.label(Loc.t("VIC_" + t.to_upper()), "Sub"))
-		box.add_child(UI.label(Loc.t("VICD_" + t.to_upper()), "Tiny", -1, true))
+		UiDetail.group_box(box, "vic").add_child(UI.label(Loc.t("VICD_" + t.to_upper()), "Tiny", -1, true))
 		var v := float(d["value"])
 		var tg := float(d["target"])
 		var txt := "%s / %s" % [Util.dec(v, 2) if t in ["technological"] else Fmt.pct(v), Util.dec(tg, 1) if t == "technological" else Fmt.pct(tg)]
@@ -33,7 +34,7 @@ static func _victory(b: VBoxContainer, screen: CampaignScreen) -> void:
 			box.add_child(UI.label(Loc.tf("VIC_HOLD", {"n": int(d["hold"]), "need": VictorySystem.HOLD_TURNS}), "Tiny"))
 	var sv := Sheet.card(b)
 	sv.add_child(UI.label(Loc.t("VIC_SURVIVAL"), "Sub"))
-	sv.add_child(UI.label(Loc.tf("VIC_SURVIVAL_D", {"turn": int(s["turn_limit"])}), "Tiny", -1, true))
+	UiDetail.group_box(sv, "vic").add_child(UI.label(Loc.tf("VIC_SURVIVAL_D", {"turn": int(s["turn_limit"])}), "Tiny", -1, true))
 
 static func _stats(b: VBoxContainer, screen: CampaignScreen) -> void:
 	var s: Dictionary = Game.state
