@@ -292,3 +292,31 @@ medieval_europe and modern_world, 6 seeds: wars started 51.2 -> 34.3 and 41.5 ->
 modern_world alive 165.0 -> 164.3, bankrupt 9.0 -> 9.3, rebels 2.0 -> 1.0; medieval_europe 161.7 -> 156.7, bankrupt 25.7 -> 22.0, rebels 26.0 -> 13.0; hundred_years_war 137.0 -> 132.0, bankrupt 19.3 -> 12.0; age_of_revolutions bankrupt 4.0 -> 6.5; early_modern 123.0 -> 118.7, bankrupt 11.7 -> 8.3; industrial_era peak share 16-17 % -> 16 %. Largest-empire share identical (5-13 %), debt > 2000 always 0, wars older than 40 turns 0-2, every final state validates. Level 2: modern_world bankrupt 6.0, rebels 3.3; medieval_europe bankrupt 14.3, rebels 19.3 (no snowballing either).
 ### Unverified
 Phone timings (no device), level 2 on a real phone, the visual/UX effect of one-turn-stale trade flows on the trade map overlay, and any interaction with AO's building changes (not merged here).
+
+## Workstream AT: performance round 4 (exact micro-wins, quiet box)
+**Result: the 450 ms target for modern_world / Whole world is NOT met, and the phone estimate <= 600 ms is NOT met.** Quiet-box numbers (load about 1, interleaved A/B, `tests/perf.tscn -- <scenario> 10 1 lod=<..>`, extended map, mean of 10 turns incl. the lazy first turn; "base" = v2-dev, "now" = this branch):
+| scenario | base | now | change |
+|---|---|---|---|
+| modern_world, LOD On (level 1) | 701 / 753 / 709 | 663 / 671 / 730 | about -5 % |
+| modern_world, LOD Off | 900 / 952 | 918 / 814 | about -5 % (noisy) |
+| modern_world, LOD On level 2 | 609 / 593 | 577 / 556 | -5 % |
+| world_conquest, On | 520 / 513 | 473 / 462 | -9 % |
+| medieval_europe, On | 447 / 437 | 419 / 412 | -6 % |
+| industrial_era, On | 535 / 561 | 480 / 486 | -10 % |
+| third_crusade, On | 510 / 508 | 469 / 497 | -5 % |
+Process CPU per turn (`PERF-CPU`, all threads, new in `perf.tscn`) fell by the same proportion (modern_world On 820-874 -> 788-855 ms). Measurements taken on the shared box under load 3-4 showed -15 % but were inflated by noise; the quiet figures above are the honest ones.
+### What was kept (all EXACT: goldens identical on v2-dev and here, Off modern_world 20 turns 3085520309, medieval_europe 30 turns 508240620, On modern_world 20 turns 449130906)
+* `AIBuildScan` (`scripts/ai/ai_build_scan.gd`): the AI building search hoists per-building static data, the province's queue/slot state and a per-country cost table, and caches the eligible-building list per province (validated by comparing buildings, queue, development, slots; survives `rebuild_caches`). Search 88 -> about 41 ms/turn in a timer profile. `tests/t_build_scan_exact.gd` compares it with the straightforward `province_refuses`+`can_build` scan (kept in the test) on 3 scenarios, 3 treasuries, plus mutated provinces: 6 checks.
+* `BuildingEconomy.estimate`: keeps the province modifier entry instead of rebuilding it, memoises the before-figures per province for one search, hoists overextension and tax factor (payback 34 -> 29 ms).
+* `Mods._add_national_buildings` inlined validity check; `EspionageSystem.refine_strength` computes accuracy once; `process_supply` asks for the attrition modifier only when needed.
+* `perf.tscn` prints process CPU; `perf_phone.tscn` takes `regional`, `lod=`, `lvl=`, `player`.
+### Profile now (modern_world On, ms): _ai about 170 (build search 80, military 62, diplomacy 24, research 14), _pcalc 45-64, _diplomacy 50-60, _economy 50-57, _population 46-51, _quantize 43-49, _supply 28-32, _trade 30, _politics 28-31, _events 25-27, rest about 70. About 700 `Mods.country` rebuilds per turn (about 100 us each, 10 %) come from 13 full `Mods.invalidate` calls (doctrine adoption, ruler death, reforms) plus 5 cache wipes.
+### Evaluated and rejected, with numbers
+* **Province economy dirty tracking (b)**: a probe (all provinces, consecutive turns, state quantised) found only 7-40 % of provinces with an identical `_province_calc` result (decreasing with the game: 100-450 of 1452), because pop, unrest, devastation and the owner's modifiers move every turn. Savings would be <= 15 ms for a risky protocol: not done.
+* **Scoped `Mods.invalidate` under SimLod + keeping modifier entries across rebuilds**: misses 700 -> 300 per turn, about -5 %, but changes trajectories: modern_world 6 seeds x 100 turns wars started 44.2 -> 39.5 (tolerance 6.0, FAIL; the unmodified On had 44.2 vs Off 45.5, ALL PASS). Reverted. (Off cannot use it: stale vs refreshed entries change goldens.)
+* **Non-blocking `_pcalc`/`_quantize` for frame slicing (e)**: needs workers and UI to share the state without locking (quantize writes, UI lazily fills `Mods` caches); not safe without UI review, not done. Worst steady slice stays 77-105 ms desktop (about 0.4-0.5 s on a phone, an estimate).
+* Trade (c): already every 2nd turn with LOD; no exact incremental scheme found. Threads: shared RNG stream, unchanged.
+### Phone estimate (`perf_phone.tscn -- <sc> 8 3,4.5,6 regional lod=auto lvl=2`, Regional scope as Auto picks on phones, LOD level 2)
+modern_world: 235 ms mean desktop -> 0.70 / 1.06 / 1.41 s at x3 / x4.5 / x6; medieval_europe 199 -> 0.60 / 0.90 / 1.20 s; world_conquest 183 -> 0.55 / 0.82 / 1.10 s. The <= 600 ms goal holds only at the optimistic x3 factor for medieval_europe / world_conquest. Not measured on a device.
+### What 450 ms would need
+modern_world Whole world is about 1452 provinces x about 15 passes and 176 countries x about 20 passes of interpreted GDScript, each 3-10 % of the turn. Only a native (GDExtension) port of the per-province passes (pcalc, population, quantize, trade) or region-sharded simulation (Regional scope already does this: 196-260 ms) would get there; further exact micro-work is worth about 5 % per round.
