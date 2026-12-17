@@ -1491,6 +1491,14 @@
 "en": "Courts",
 "tr": "Saraylar"
 },
+"DYN_COURTS_ALL": {
+"en": "Show all courts ({n})",
+"tr": "Tüm sarayları göster ({n})"
+},
+"DYN_COURTS_LESS": {
+"en": "Show fewer courts",
+"tr": "Daha az saray göster"
+},
 "DYN_DESIGNATE": {
 "en": "Designate heir (25 administration)",
 "tr": "Varis ilan et (25 idare)"
@@ -2323,6 +2331,26 @@
 "en": "Expand",
 "tr": "Genişlet"
 },
+"ESP_GRP_ALLY": {
+"en": "Allies",
+"tr": "Müttefikler"
+},
+"ESP_GRP_NEIGH": {
+"en": "Neighbours",
+"tr": "Komşular"
+},
+"ESP_GRP_OTHER": {
+"en": "Other known countries",
+"tr": "Diğer tanınan ülkeler"
+},
+"ESP_GRP_RIVAL": {
+"en": "Rivals and enemies",
+"tr": "Rakipler ve düşmanlar"
+},
+"ESP_HIDE_ALL": {
+"en": "Hide other countries ({n})",
+"tr": "Diğer ülkeleri gizle ({n})"
+},
 "ESP_INTEL_INTRO": {
 "en": "What your spies report. The better the network, the narrower the range; with no network you only have rumours.",
 "tr": "Casuslarınızın bildirdikleri. Ağ ne kadar iyiyse aralık o kadar dar olur; ağ yoksa yalnızca söylenti vardır."
@@ -2346,6 +2374,10 @@
 "ESP_NEW_NETWORK": {
 "en": "Possible targets",
 "tr": "Olası hedefler"
+},
+"ESP_NO_MATCH": {
+"en": "No country matches your search.",
+"tr": "Aramana uyan ülke yok."
 },
 "ESP_NO_NETWORKS": {
 "en": "You have no networks yet. Build one in the Networks tab.",
@@ -2415,9 +2447,17 @@
 "en": "Network uncovered",
 "tr": "Ağ ortaya çıktı"
 },
+"ESP_PICK_HINT": {
+"en": "Tap any country to choose it, then build a network there.",
+"tr": "Bir ülkeye dokunarak seç, sonra orada ağ kur."
+},
 "ESP_RAISE_CI": {
 "en": "Strengthen counter-intelligence ({cost} gold)",
 "tr": "Karşı istihbaratı güçlendir ({cost} altın)"
+},
+"ESP_REC": {
+"en": "Suggested: {name}",
+"tr": "Önerilen: {name}"
 },
 "ESP_RESULT_CAUGHT": {
 "en": "Our spies were caught: the network is weakened and relations suffer.",
@@ -2434,6 +2474,18 @@
 "ESP_RUN": {
 "en": "Carry out",
 "tr": "Uygula"
+},
+"ESP_SEARCH": {
+"en": "Search countries",
+"tr": "Ülke ara"
+},
+"ESP_SELECTED": {
+"en": "Chosen: {name}",
+"tr": "Seçilen: {name}"
+},
+"ESP_SHOW_ALL": {
+"en": "Show all other countries ({n})",
+"tr": "Diğer tüm ülkeleri göster ({n})"
 },
 "ESP_TAB_INTEL": {
 "en": "Intelligence",

@@ -159,7 +159,7 @@ func _ready() -> void:
 				if n is Tutorial:
 					(n as Tutorial).advance()
 		Settings.set_value("tutorial_done", true, false)
-	for sh in ["country", "economy", "military", "diplomacy", "technology", "politics", "objectives", "events"]:
+	for sh in ["country", "economy", "military", "diplomacy", "technology", "politics", "objectives", "events", "espionage"]:
 		cscr.open_sheet(sh)
 		await _snap("sheet_" + sh)
 	cscr.close_sheets()
