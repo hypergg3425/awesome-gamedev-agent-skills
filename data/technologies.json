@@ -184,6 +184,10 @@
     "inf_def": 0.06
    },
    "era": 1,
+   "desc": {
+    "en": "Massed spear and pike formations hold the line against cavalry.",
+    "tr": "Sık mızrak ve pike dizileri süvariye karşı hattı tutar."
+   },
    "era_year": 1000
   },
   "infantry_tactics_2": {
@@ -209,6 +213,10 @@
     "inf_def": 0.06
    },
    "era": 2,
+   "desc": {
+    "en": "Handheld firearms join the pike block and begin to replace archers.",
+    "tr": "El ateşli silahları pike bloğuna katılır ve okçuların yerini almaya başlar."
+   },
    "era_year": 1450
   },
   "infantry_tactics_3": {
@@ -234,6 +242,10 @@
     "inf_def": 0.06
    },
    "era": 3,
+   "desc": {
+    "en": "Drilled battalions fire in volleys from long lines.",
+    "tr": "Talimli taburlar uzun hatlardan yaylım ateşi açar."
+   },
    "era_year": 1690
   },
   "infantry_tactics_4": {
@@ -259,6 +271,10 @@
     "inf_def": 0.069
    },
    "era": 4,
+   "desc": {
+    "en": "Rifled muskets and breech-loaders raise range and accuracy.",
+    "tr": "Yivli tüfekler ve arkadan dolma silahlar menzili ve isabeti artırır."
+   },
    "era_year": 1850
   },
   "cavalry_doctrine_1": {
@@ -282,6 +298,10 @@
     "move": 0.04
    },
    "era": 1,
+   "desc": {
+    "en": "Stirrups let riders fight from the saddle with lance and sword.",
+    "tr": "Üzengi, atlıların mızrak ve kılıçla eyerden savaşmasını sağlar."
+   },
    "era_year": 1000
   },
   "cavalry_doctrine_2": {
@@ -308,6 +328,10 @@
     "move": 0.04
    },
    "era": 2,
+   "desc": {
+    "en": "Armoured horsemen break infantry lines with a massed charge.",
+    "tr": "Zırhlı atlılar toplu hücumla piyade hatlarını yarar."
+   },
    "era_year": 1250
   },
   "cavalry_doctrine_3": {
@@ -334,6 +358,10 @@
     "move": 0.04
    },
    "era": 3,
+   "desc": {
+    "en": "Light horse scout, screen and pursue over long distances.",
+    "tr": "Hafif atlılar uzun mesafede keşif yapar, perdeler ve takip eder."
+   },
    "era_year": 1700
   },
   "cavalry_doctrine_4": {
@@ -360,6 +388,10 @@
     "move": 0.046
    },
    "era": 4,
+   "desc": {
+    "en": "Cavalry fights dismounted with modern rifles and moves fast.",
+    "tr": "Süvari modern tüfeklerle atından inerek savaşır ve hızlı hareket eder."
+   },
    "era_year": 1860
   },
   "artillery_1": {
@@ -383,6 +415,10 @@
     "siege": 0.1
    },
    "era": 1,
+   "desc": {
+    "en": "Large bombards batter walls, but are slow and costly.",
+    "tr": "Büyük balyemezler surları döver ama yavaş ve pahalıdır."
+   },
    "era_year": 1000
   },
   "artillery_2": {
@@ -409,6 +445,10 @@
     "siege": 0.1
    },
    "era": 2,
+   "desc": {
+    "en": "Cast bronze and iron guns are lighter and more reliable.",
+    "tr": "Dökme bronz ve demir toplar daha hafif ve güvenilirdir."
+   },
    "era_year": 1450
   },
   "artillery_3": {
@@ -435,6 +475,10 @@
     "siege": 0.1
    },
    "era": 3,
+   "desc": {
+    "en": "Mobile guns on carriages support armies in open battle.",
+    "tr": "Top arabalarındaki hareketli toplar orduları meydan savaşında destekler."
+   },
    "era_year": 1680
   },
   "artillery_4": {
@@ -461,6 +505,10 @@
     "siege": 0.115
    },
    "era": 4,
+   "desc": {
+    "en": "Rifled barrels and shells shoot further and more accurately.",
+    "tr": "Yivli namlular ve obüsler daha uzağa ve daha isabetli atar."
+   },
    "era_year": 1850
   },
   "logistics_1": {
@@ -484,6 +532,10 @@
     "attrition": -0.1
    },
    "era": 1,
+   "desc": {
+    "en": "Baggage trains carry food and powder with the army.",
+    "tr": "İkmal arabaları orduyla birlikte yiyecek ve barut taşır."
+   },
    "era_year": 1000
   },
   "logistics_2": {
@@ -510,6 +562,10 @@
     "attrition": -0.1
    },
    "era": 2,
+   "desc": {
+    "en": "Fixed depots store grain and ammunition near the front.",
+    "tr": "Sabit depolar tahılı ve cephaneyi cepheye yakın saklar."
+   },
    "era_year": 1550
   },
   "logistics_3": {
@@ -536,6 +592,10 @@
     "attrition": -0.1
    },
    "era": 3,
+   "desc": {
+    "en": "Contracted suppliers feed and clothe the army in the field.",
+    "tr": "Sözleşmeli tedarikçiler orduyu sahada doyurur ve giydirir."
+   },
    "era_year": 1750
   },
   "logistics_4": {
@@ -562,6 +622,10 @@
     "attrition": -0.115
    },
    "era": 4,
+   "desc": {
+    "en": "Railways move armies and stores far faster than wagons.",
+    "tr": "Demiryolları orduları ve malzemeyi arabalardan çok daha hızlı taşır."
+   },
    "era_year": 1850
   },
   "fortification_1": {
@@ -585,6 +649,10 @@
     "siege_def": 0.1
    },
    "era": 1,
+   "desc": {
+    "en": "Thick stone walls and keeps make strongholds hard to storm.",
+    "tr": "Kalın taş surlar ve kuleler müstahkem yerleri almayı zorlaştırır."
+   },
    "era_year": 1000
   },
   "fortification_2": {
@@ -610,6 +678,10 @@
     "siege_def": 0.1
    },
    "era": 2,
+   "desc": {
+    "en": "Low angled bastions shrug off cannon fire.",
+    "tr": "Alçak ve açılı bastiyonlar top ateşine dayanır."
+   },
    "era_year": 1500
   },
   "fortification_3": {
@@ -635,6 +707,10 @@
     "siege_def": 0.1
    },
    "era": 3,
+   "desc": {
+    "en": "Geometric fortress designs cover every approach with fire.",
+    "tr": "Geometrik kale tasarımları her yaklaşma yolunu ateş altında tutar."
+   },
    "era_year": 1600
   },
   "fortification_4": {
@@ -660,6 +736,10 @@
     "siege_def": 0.115
    },
    "era": 4,
+   "desc": {
+    "en": "Ring forts and field works defend whole regions.",
+    "tr": "Halka kaleler ve sahra tahkimatı bütün bölgeleri savunur."
+   },
    "era_year": 1860
   },
   "naval_warfare_1": {
@@ -683,6 +763,10 @@
     "naval_transport": 0.1
    },
    "era": 1,
+   "desc": {
+    "en": "Large sailing ships carry cargo and soldiers on the open sea.",
+    "tr": "Büyük yelkenli gemiler açık denizde yük ve asker taşır."
+   },
    "era_year": 1000
   },
   "naval_warfare_2": {
@@ -709,6 +793,10 @@
     "naval_transport": 0.1
    },
    "era": 2,
+   "desc": {
+    "en": "Sailing warships fire guns along their sides.",
+    "tr": "Yelkenli savaş gemileri bordalarından top ateşi açar."
+   },
    "era_year": 1450
   },
   "naval_warfare_3": {
@@ -735,6 +823,10 @@
     "naval_transport": 0.1
    },
    "era": 3,
+   "desc": {
+    "en": "Fleets fight in organised battle lines.",
+    "tr": "Filolar düzenli savaş hatları halinde çarpışır."
+   },
    "era_year": 1690
   },
   "naval_warfare_4": {
@@ -761,6 +853,10 @@
     "naval_transport": 0.115
    },
    "era": 4,
+   "desc": {
+    "en": "Steam engines and iron hulls replace sails and wood.",
+    "tr": "Buhar makineleri ve demir gövdeler yelkenin ve ahşabın yerini alır."
+   },
    "era_year": 1840
   },
   "agriculture_1": {
@@ -784,6 +880,10 @@
     "pop_growth": 0.03
    },
    "era": 1,
+   "desc": {
+    "en": "The heavy plough turns damp northern soil.",
+    "tr": "Ağır saban nemli kuzey topraklarını işler."
+   },
    "era_year": 1000
   },
   "agriculture_2": {
@@ -809,6 +909,10 @@
     "pop_growth": 0.03
    },
    "era": 2,
+   "desc": {
+    "en": "One field in three lies fallow each year, so yields stay high.",
+    "tr": "Her yıl tarlaların üçte biri nadasa bırakılır, verim yüksek kalır."
+   },
    "era_year": 1100
   },
   "agriculture_3": {
@@ -834,6 +938,10 @@
     "pop_growth": 0.03
    },
    "era": 3,
+   "desc": {
+    "en": "Rotating crops and fodder plants feed more people and animals.",
+    "tr": "Dönüşümlü ekim ve yem bitkileri daha çok insanı ve hayvanı doyurur."
+   },
    "era_year": 1700
   },
   "agriculture_4": {
@@ -859,6 +967,10 @@
     "pop_growth": 0.034
    },
    "era": 4,
+   "desc": {
+    "en": "Machines and fertiliser let fewer farmers feed more people.",
+    "tr": "Makineler ve gübre daha az çiftçinin daha çok insanı doyurmasını sağlar."
+   },
    "era_year": 1850
   },
   "trade_1": {
@@ -882,6 +994,10 @@
     "tariff": 0.02
    },
    "era": 1,
+   "desc": {
+    "en": "Common merchant rules settle disputes between traders.",
+    "tr": "Ortak tüccar kuralları tüccarlar arasındaki anlaşmazlıkları çözer."
+   },
    "era_year": 1000
   },
   "trade_2": {
@@ -908,6 +1024,10 @@
     "tariff": 0.02
    },
    "era": 2,
+   "desc": {
+    "en": "Regular fairs gather merchants from many lands.",
+    "tr": "Düzenli panayırlar birçok ülkenin tüccarını bir araya getirir."
+   },
    "era_year": 1150
   },
   "trade_3": {
@@ -934,6 +1054,10 @@
     "tariff": 0.02
    },
    "era": 3,
+   "desc": {
+    "en": "Shareholders pool money for far-away trading ventures.",
+    "tr": "Ortaklar uzak ticaret girişimleri için sermayelerini birleştirir."
+   },
    "era_year": 1600
   },
   "trade_4": {
@@ -960,6 +1084,10 @@
     "tariff": 0.023
    },
    "era": 4,
+   "desc": {
+    "en": "Steamships and telegraphs link markets across the world.",
+    "tr": "Buharlı gemiler ve telgraf dünyanın pazarlarını birbirine bağlar."
+   },
    "era_year": 1860
   },
   "banking_1": {
@@ -983,6 +1111,10 @@
     "credit": 0.15
    },
    "era": 1,
+   "desc": {
+    "en": "Private lenders offer small loans against pledges.",
+    "tr": "Özel sarraflar rehin karşılığı küçük krediler verir."
+   },
    "era_year": 1000
   },
   "banking_2": {
@@ -1009,6 +1141,10 @@
     "credit": 0.15
    },
    "era": 2,
+   "desc": {
+    "en": "Banking houses take deposits and lend on a larger scale.",
+    "tr": "Banka evleri mevduat toplar ve daha büyük ölçekte kredi verir."
+   },
    "era_year": 1300
   },
   "banking_3": {
@@ -1035,6 +1171,10 @@
     "credit": 0.15
    },
    "era": 3,
+   "desc": {
+    "en": "A central credit institution backs the state and its notes.",
+    "tr": "Merkezi bir kredi kurumu devleti ve banknotlarını destekler."
+   },
    "era_year": 1690
   },
   "banking_4": {
@@ -1061,6 +1201,10 @@
     "credit": 0.172
    },
    "era": 4,
+   "desc": {
+    "en": "Joint-stock banks and stock exchanges move capital freely.",
+    "tr": "Anonim bankalar ve borsalar sermayeyi serbestçe dolaştırır."
+   },
    "era_year": 1850
   },
   "industry_1": {
@@ -1084,6 +1228,10 @@
     "build_cost": -0.04
    },
    "era": 1,
+   "desc": {
+    "en": "Craft guilds organise skilled work in town workshops.",
+    "tr": "Esnaf loncaları kentlerdeki atölyelerde ustalık gerektiren işi düzenler."
+   },
    "era_year": 1000
   },
   "industry_2": {
@@ -1110,6 +1258,10 @@
     "build_cost": -0.04
    },
    "era": 2,
+   "desc": {
+    "en": "Large workshops divide labour and make goods in bulk.",
+    "tr": "Büyük atölyeler iş bölümü yapar ve malı toplu üretir."
+   },
    "era_year": 1500
   },
   "industry_3": {
@@ -1136,6 +1288,10 @@
     "build_cost": -0.04
    },
    "era": 3,
+   "desc": {
+    "en": "Steam engines drive pumps, mills and machines.",
+    "tr": "Buhar makineleri pompaları, değirmenleri ve makineleri çalıştırır."
+   },
    "era_year": 1770
   },
   "industry_4": {
@@ -1162,6 +1318,10 @@
     "build_cost": -0.046
    },
    "era": 4,
+   "desc": {
+    "en": "Factories with machines and wage labour mass-produce goods.",
+    "tr": "Makineli ve ücretli işçili fabrikalar malı seri üretir."
+   },
    "era_year": 1860
   },
   "infrastructure_1": {
@@ -1185,6 +1345,10 @@
     "build_speed": 0.05
    },
    "era": 1,
+   "desc": {
+    "en": "Stone paving keeps roads usable through rain and mud.",
+    "tr": "Taş döşeme yolları yağmurda ve çamurda kullanılır tutar."
+   },
    "era_year": 1000
   },
   "infrastructure_2": {
@@ -1210,6 +1374,10 @@
     "build_speed": 0.05
    },
    "era": 2,
+   "desc": {
+    "en": "Bridges and canals open new routes for goods and armies.",
+    "tr": "Köprüler ve kanallar mal ve ordular için yeni güzergâhlar açar."
+   },
    "era_year": 1500
   },
   "infrastructure_3": {
@@ -1235,6 +1403,10 @@
     "build_speed": 0.05
    },
    "era": 3,
+   "desc": {
+    "en": "Toll roads with upkeep funds carry heavy traffic.",
+    "tr": "Bakım fonlu paralı yollar ağır trafiği taşır."
+   },
    "era_year": 1750
   },
   "infrastructure_4": {
@@ -1260,6 +1432,10 @@
     "build_speed": 0.057
    },
    "era": 4,
+   "desc": {
+    "en": "Railways and telegraph lines tie the country together.",
+    "tr": "Demiryolları ve telgraf hatları ülkeyi birbirine bağlar."
+   },
    "era_year": 1830
   },
   "resource_extraction_1": {
@@ -1282,6 +1458,10 @@
     "mine": 0.15
    },
    "era": 1,
+   "desc": {
+    "en": "Shafts and galleries reach ore and stone below the surface.",
+    "tr": "Kuyular ve galeriler yüzeyin altındaki cevhere ve taşa ulaşır."
+   },
    "era_year": 1000
   },
   "resource_extraction_2": {
@@ -1306,6 +1486,10 @@
     "mine": 0.15
    },
    "era": 2,
+   "desc": {
+    "en": "Tall furnaces smelt iron in much larger amounts.",
+    "tr": "Yüksek fırınlar demiri çok daha büyük miktarlarda eritir."
+   },
    "era_year": 1400
   },
   "resource_extraction_3": {
@@ -1330,6 +1514,10 @@
     "mine": 0.15
    },
    "era": 3,
+   "desc": {
+    "en": "Coal becomes the fuel for forges and engines.",
+    "tr": "Kömür ocakların ve makinelerin yakıtı olur."
+   },
    "era_year": 1760
   },
   "resource_extraction_4": {
@@ -1354,6 +1542,10 @@
     "mine": 0.172
    },
    "era": 4,
+   "desc": {
+    "en": "Steam pumps drain deep mines that were once flooded.",
+    "tr": "Buharlı pompalar eskiden su basan derin madenleri kurutur."
+   },
    "era_year": 1860
   },
   "bureaucracy_1": {
@@ -1377,6 +1569,10 @@
     "corruption": -0.08
    },
    "era": 1,
+   "desc": {
+    "en": "Literate clerks keep the ruler's records and accounts.",
+    "tr": "Okur yazar katipler hükümdarın kayıtlarını ve hesaplarını tutar."
+   },
    "era_year": 1000
   },
   "bureaucracy_2": {
@@ -1402,6 +1598,10 @@
     "corruption": -0.08
    },
    "era": 2,
+   "desc": {
+    "en": "Permanent offices draft, copy and file official documents.",
+    "tr": "Kalıcı daireler resmî belgeleri hazırlar, çoğaltır ve arşivler."
+   },
    "era_year": 1300
   },
   "bureaucracy_3": {
@@ -1427,6 +1627,10 @@
     "corruption": -0.08
    },
    "era": 3,
+   "desc": {
+    "en": "Officials are chosen and promoted for their ability.",
+    "tr": "Memurlar yeteneklerine göre seçilir ve terfi eder."
+   },
    "era_year": 1700
   },
   "bureaucracy_4": {
@@ -1452,6 +1656,10 @@
     "corruption": -0.092
    },
    "era": 4,
+   "desc": {
+    "en": "Specialised ministries run finance, war, justice and more.",
+    "tr": "Uzmanlaşmış bakanlıklar maliyeyi, savaşı, adaleti ve fazlasını yönetir."
+   },
    "era_year": 1850
   },
   "taxation_1": {
@@ -1474,6 +1682,10 @@
     "tax": 0.1
    },
    "era": 1,
+   "desc": {
+    "en": "Written rolls list who owes what.",
+    "tr": "Yazılı defterler kimin neyi borçlu olduğunu kaydeder."
+   },
    "era_year": 1000
   },
   "taxation_2": {
@@ -1499,6 +1711,10 @@
     "tax": 0.1
    },
    "era": 2,
+   "desc": {
+    "en": "Collectors buy the right to gather taxes and pay the state in advance.",
+    "tr": "Tahsildarlar vergi toplama hakkını satın alır ve devlete peşin öder."
+   },
    "era_year": 1300
   },
   "taxation_3": {
@@ -1524,6 +1740,10 @@
     "tax": 0.1
    },
    "era": 3,
+   "desc": {
+    "en": "Codified tax rules replace local custom.",
+    "tr": "Yazılı vergi kuralları yerel örfün yerini alır."
+   },
    "era_year": 1700
   },
   "taxation_4": {
@@ -1549,6 +1769,10 @@
     "tax": 0.115
    },
    "era": 4,
+   "desc": {
+    "en": "A tax on earnings reaches wealth that land taxes missed.",
+    "tr": "Gelir üzerinden alınan vergi, arazi vergilerinin kaçırdığı serveti yakalar."
+   },
    "era_year": 1860
   },
   "public_admin_1": {
@@ -1572,6 +1796,10 @@
     "unrest": -0.08
    },
    "era": 1,
+   "desc": {
+    "en": "Elected or appointed councils run town affairs.",
+    "tr": "Seçilmiş veya atanmış meclisler kent işlerini yürütür."
+   },
    "era_year": 1000
   },
   "public_admin_2": {
@@ -1598,6 +1826,10 @@
     "unrest": -0.08
    },
    "era": 2,
+   "desc": {
+    "en": "Governors carry the ruler's orders into the provinces.",
+    "tr": "Valiler hükümdarın emirlerini eyaletlere taşır."
+   },
    "era_year": 1400
   },
   "public_admin_3": {
@@ -1624,6 +1856,10 @@
     "unrest": -0.08
    },
    "era": 3,
+   "desc": {
+    "en": "Uniform districts under prefects bring order to the whole country.",
+    "tr": "Valilerin yönettiği tek tip bölgeler bütün ülkeye düzen getirir."
+   },
    "era_year": 1790
   },
   "public_admin_4": {
@@ -1650,6 +1886,10 @@
     "unrest": -0.092
    },
    "era": 4,
+   "desc": {
+    "en": "A public works office plans roads, harbours and sanitation.",
+    "tr": "Bayındırlık idaresi yolları, limanları ve sağlık işlerini planlar."
+   },
    "era_year": 1860
   },
   "centralization_1": {
@@ -1673,6 +1913,10 @@
     "reform_cost": -0.08
    },
    "era": 1,
+   "desc": {
+    "en": "The ruler holds rights over law, coinage and war.",
+    "tr": "Hükümdar hukuk, para basımı ve savaş üzerinde hak sahibidir."
+   },
    "era_year": 1000
   },
   "centralization_2": {
@@ -1699,6 +1943,10 @@
     "reform_cost": -0.08
    },
    "era": 2,
+   "desc": {
+    "en": "Standing councils advise the ruler and carry out his decisions.",
+    "tr": "Daimi divanlar hükümdara danışır ve kararlarını uygular."
+   },
    "era_year": 1450
   },
   "centralization_3": {
@@ -1725,6 +1973,10 @@
     "reform_cost": -0.08
    },
    "era": 3,
+   "desc": {
+    "en": "All power is gathered at the court, and nobles serve the crown.",
+    "tr": "Bütün yetki sarayda toplanır, soylular tacın hizmetindedir."
+   },
    "era_year": 1650
   },
   "centralization_4": {
@@ -1751,6 +2003,10 @@
     "reform_cost": -0.092
    },
    "era": 4,
+   "desc": {
+    "en": "One law, one language and one army for the whole nation.",
+    "tr": "Bütün ulus için tek hukuk, tek dil ve tek ordu."
+   },
    "era_year": 1850
   },
   "legal_reform_1": {
@@ -1774,6 +2030,10 @@
     "diplo": 0.08
    },
    "era": 1,
+   "desc": {
+    "en": "Local customs are written down so that everyone knows them.",
+    "tr": "Yerel gelenekler herkesin bilmesi için yazıya geçirilir."
+   },
    "era_year": 1000
   },
   "legal_reform_2": {
@@ -1800,6 +2060,10 @@
     "diplo": 0.08
    },
    "era": 2,
+   "desc": {
+    "en": "Roman law gives courts a common, learned basis.",
+    "tr": "Roma hukuku mahkemelere ortak ve bilimsel bir temel verir."
+   },
    "era_year": 1450
   },
   "legal_reform_3": {
@@ -1826,6 +2090,10 @@
     "diplo": 0.08
    },
    "era": 3,
+   "desc": {
+    "en": "Complete written codes apply equally to all citizens.",
+    "tr": "Eksiksiz yazılı kanunlar bütün yurttaşlara eşit uygulanır."
+   },
    "era_year": 1790
   },
   "legal_reform_4": {
@@ -1852,6 +2120,10 @@
     "diplo": 0.092
    },
    "era": 4,
+   "desc": {
+    "en": "A constitution limits the government and protects rights.",
+    "tr": "Anayasa hükûmeti sınırlar ve hakları korur."
+   },
    "era_year": 1850
   },
   "education_1": {
@@ -1875,6 +2147,10 @@
     "literacy": 0.03
    },
    "era": 1,
+   "desc": {
+    "en": "Monks teach reading, writing and Latin.",
+    "tr": "Keşişler okuma, yazma ve Latince öğretir."
+   },
    "era_year": 1000
   },
   "education_2": {
@@ -1900,6 +2176,10 @@
     "literacy": 0.03
    },
    "era": 2,
+   "desc": {
+    "en": "Universities teach law, medicine, theology and the arts.",
+    "tr": "Üniversiteler hukuk, tıp, ilahiyat ve sanat öğretir."
+   },
    "era_year": 1200
   },
   "education_3": {
@@ -1925,6 +2205,10 @@
     "literacy": 0.03
    },
    "era": 3,
+   "desc": {
+    "en": "Schools open to ordinary children, not only to the elite.",
+    "tr": "Okullar yalnızca seçkinlere değil, sıradan çocuklara da açılır."
+   },
    "era_year": 1700
   },
   "education_4": {
@@ -1950,6 +2234,10 @@
     "literacy": 0.034
    },
    "era": 4,
+   "desc": {
+    "en": "Schooling becomes compulsory and the state pays for it.",
+    "tr": "Okullaşma zorunlu olur ve masrafını devlet öder."
+   },
    "era_year": 1870
   },
   "medicine_1": {
@@ -1973,6 +2261,10 @@
     "pop_growth": 0.02
    },
    "era": 1,
+   "desc": {
+    "en": "Hospices and hospitals care for the sick and poor.",
+    "tr": "Şifahaneler ve hastaneler hastalara ve yoksullara bakar."
+   },
    "era_year": 1000
   },
   "medicine_2": {
@@ -1999,6 +2291,10 @@
     "pop_growth": 0.02
    },
    "era": 2,
+   "desc": {
+    "en": "Dissection teaches how the body works.",
+    "tr": "Teşrih, vücudun nasıl çalıştığını öğretir."
+   },
    "era_year": 1500
   },
   "medicine_3": {
@@ -2025,6 +2321,10 @@
     "pop_growth": 0.02
    },
    "era": 3,
+   "desc": {
+    "en": "Quarantine and vaccination hold epidemics back.",
+    "tr": "Karantina ve aşı salgınları geri tutar."
+   },
    "era_year": 1790
   },
   "medicine_4": {
@@ -2051,6 +2351,10 @@
     "pop_growth": 0.023
    },
    "era": 4,
+   "desc": {
+    "en": "Microbes are found to cause disease, so hygiene and surgery improve.",
+    "tr": "Hastalıklara mikropların yol açtığı anlaşılır; hijyen ve cerrahi gelişir."
+   },
    "era_year": 1860
   },
   "printing_1": {
@@ -2074,6 +2378,10 @@
     "prestige": 0.05
    },
    "era": 1,
+   "desc": {
+    "en": "Carved blocks print whole pages, slowly.",
+    "tr": "Oyma kalıplar tüm sayfaları basar, ama yavaştır."
+   },
    "era_year": 1000
   },
   "printing_2": {
@@ -2100,6 +2408,10 @@
     "prestige": 0.05
    },
    "era": 2,
+   "desc": {
+    "en": "Reusable metal letters make books cheap and quick to print.",
+    "tr": "Yeniden kullanılabilir metal harfler kitapları ucuz ve hızlı basılır kılar."
+   },
    "era_year": 1450
   },
   "printing_3": {
@@ -2126,6 +2438,10 @@
     "prestige": 0.05
    },
    "era": 3,
+   "desc": {
+    "en": "Regular newspapers carry news and opinion to many readers.",
+    "tr": "Düzenli gazeteler haberi ve görüşü çok sayıda okura taşır."
+   },
    "era_year": 1700
   },
   "printing_4": {
@@ -2152,6 +2468,10 @@
     "prestige": 0.057
    },
    "era": 4,
+   "desc": {
+    "en": "Steam presses print huge numbers of copies each day.",
+    "tr": "Buharlı baskı makineleri her gün çok sayıda nüsha basar."
+   },
    "era_year": 1860
   },
   "engineering_1": {
@@ -2175,6 +2495,10 @@
     "build_speed": 0.06
    },
    "era": 1,
+   "desc": {
+    "en": "Master masons build arches, vaults and large buildings.",
+    "tr": "Usta duvarcılar kemerler, tonozlar ve büyük yapılar inşa eder."
+   },
    "era_year": 1000
   },
   "engineering_2": {
@@ -2201,6 +2525,10 @@
     "build_speed": 0.06
    },
    "era": 2,
+   "desc": {
+    "en": "Measured maps and levelling guide roads, canals and forts.",
+    "tr": "Ölçülü haritalar ve nivelman yolları, kanalları ve kaleleri yönlendirir."
+   },
    "era_year": 1450
   },
   "engineering_3": {
@@ -2227,6 +2555,10 @@
     "build_speed": 0.06
    },
    "era": 3,
+   "desc": {
+    "en": "Mechanical science explains levers, gears and engines.",
+    "tr": "Mekanik bilimi kolları, dişlileri ve makineleri açıklar."
+   },
    "era_year": 1700
   },
   "engineering_4": {
@@ -2253,6 +2585,10 @@
     "build_speed": 0.069
    },
    "era": 4,
+   "desc": {
+    "en": "Engineers build iron bridges, tunnels and railways.",
+    "tr": "Mühendisler demir köprüler, tüneller ve demiryolları yapar."
+   },
    "era_year": 1850
   },
   "science_1": {
@@ -2275,6 +2611,10 @@
     "research": 0.15
    },
    "era": 1,
+   "desc": {
+    "en": "Scholars study nature by reasoning from first principles.",
+    "tr": "Âlimler doğayı temel ilkelerden akıl yürüterek inceler."
+   },
    "era_year": 1000
   },
   "science_2": {
@@ -2300,6 +2640,10 @@
     "research": 0.15
    },
    "era": 2,
+   "desc": {
+    "en": "Experiments and measurement test ideas against the facts.",
+    "tr": "Deney ve ölçüm fikirleri olgularla sınar."
+   },
    "era_year": 1550
   },
   "science_3": {
@@ -2325,6 +2669,10 @@
     "research": 0.15
    },
    "era": 3,
+   "desc": {
+    "en": "State academies bring scientists together and fund their work.",
+    "tr": "Devlet akademileri bilim insanlarını bir araya getirir ve çalışmalarını destekler."
+   },
    "era_year": 1700
   },
   "science_4": {
@@ -2350,6 +2698,10 @@
     "research": 0.172
    },
    "era": 4,
+   "desc": {
+    "en": "Laboratories and institutes turn research into a daily routine.",
+    "tr": "Laboratuvarlar ve enstitüler araştırmayı günlük işe dönüştürür."
+   },
    "era_year": 1870
   },
   "culture_1": {
@@ -2373,6 +2725,10 @@
     "happiness": 2
    },
    "era": 1,
+   "desc": {
+    "en": "Rulers support artists, poets and chroniclers at court.",
+    "tr": "Hükümdarlar sarayda sanatçıları, şairleri ve vakanüvisleri destekler."
+   },
    "era_year": 1000
   },
   "culture_2": {
@@ -2399,6 +2755,10 @@
     "happiness": 2
    },
    "era": 2,
+   "desc": {
+    "en": "Painting, sculpture and architecture draw on classical models.",
+    "tr": "Resim, heykel ve mimari klasik örneklerden esinlenir."
+   },
    "era_year": 1400
   },
   "culture_3": {
@@ -2425,6 +2785,10 @@
     "happiness": 2
    },
    "era": 3,
+   "desc": {
+    "en": "Writers shape a common national literature.",
+    "tr": "Yazarlar ortak bir ulusal edebiyat oluşturur."
+   },
    "era_year": 1790
   },
   "culture_4": {
@@ -2451,6 +2815,10 @@
     "happiness": 2.3
    },
    "era": 4,
+   "desc": {
+    "en": "Cheap print, theatre and cinema reach the whole population.",
+    "tr": "Ucuz basım, tiyatro ve sinema bütün halka ulaşır."
+   },
    "era_year": 1880
   },
   "infantry_tactics_a": {

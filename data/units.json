@@ -1328,7 +1328,8 @@
   "tags": [
    "bow",
    "light"
-  ]
+  ],
+  "year_max": 1750
  },
  "war_elephants": {
   "id": "war_elephants",
@@ -1355,7 +1356,8 @@
   ],
   "countries": [],
   "naval": false,
-  "transport": 0
+  "transport": 0,
+  "year_max": 1860
  },
  "hoplites_phalanx": {
   "id": "hoplites_phalanx",
@@ -1564,8 +1566,7 @@
   "transport": 0,
   "year_min": 1780,
   "year_max": 1870,
-  "approximate": true,
-  "upgrades_to": "fighter_squadron"
+  "approximate": true
  },
  "dragoons": {
   "id": "dragoons",
@@ -1596,6 +1597,7 @@
   "naval": false,
   "transport": 0,
   "year_min": 1600,
+  "year_max": 1914,
   "tags": [
    "firearm"
   ]
@@ -1701,8 +1703,7 @@
    "cavalry_doctrine",
    2
   ],
-  "year_min": 1790,
-  "upgrades_to": "fighter_squadron"
+  "year_min": 1790
  },
  "pontonniers": {
   "id": "pontonniers",

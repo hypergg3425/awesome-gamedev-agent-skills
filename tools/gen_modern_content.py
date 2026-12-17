@@ -2,7 +2,9 @@
 """Generates data/technologies_modern.json and data/units_modern.json (workstream I, modern era).
 Era-5 technologies (one per line, level 5, introduced 1950-2005), eight modern units and (via tools/gen_modern_buildings.py) the modern buildings + their strings. All numbers are GAMEPLAY ESTIMATES
 (level-4 effects scaled by ~1.25); unit statistics are an abstraction, not real-world data. Run: python3 tools/gen_modern_content.py"""
-import json, os
+import json, os, sys
+sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+from tech_descs import DESC
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 T4 = json.load(open(ROOT + '/data/technologies.json'))['techs']
 
@@ -37,7 +39,8 @@ for ln, (en, tr, yr, eff, cross) in L5.items():
     t4 = T4[ln + '_4']
     pre = [ln + '_4'] + ([cross + '_4'] if cross else [])
     techs[ln + '_5'] = {'id': ln + '_5', 'line': ln, 'branch': t4['branch'], 'level': 5, 'name': {'en': en, 'tr': tr}, 'line_name': t4['line_name'],
-                        'cost_rp': 2700, 'cost_gold': 675, 'prereq': pre, 'effects': eff, 'era': 5, 'era_year': yr, 'approximate': True}
+                        'cost_rp': 2700, 'cost_gold': 675, 'prereq': pre, 'effects': eff, 'era': 5, 'era_year': yr, 'approximate': True,
+                        'desc': {'en': DESC[ln][4][0], 'tr': DESC[ln][4][1]}}
 json.dump({'techs': techs}, open(ROOT + '/data/technologies_modern.json', 'w'), ensure_ascii=False, indent=1)
 
 def U(**k):

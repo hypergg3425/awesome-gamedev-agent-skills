@@ -164,4 +164,4 @@ static func custom(host: Control, title: String, width: float = 760.0) -> Dictio
 	dim.set_meta("back", close)
 	var f := frame(dim, width)
 	_title_row(f["head"], title, close)
-	return {"box": f["box"], "close": close, "dim": dim}
+	return {"box": f["box"], "foot": f["foot"], "close": close, "dim": dim}

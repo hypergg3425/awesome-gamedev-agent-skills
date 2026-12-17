@@ -110,6 +110,8 @@ static func _recruit(b: VBoxContainer, screen: CampaignScreen) -> void:
 	for k in c["stock"]:
 		have[k] = c["stock"][k]
 	var order := ["infantry", "heavy_infantry", "archers", "cavalry", "heavy_cavalry", "artillery", "engineer", "naval"]
+	var listed: Array = UnitUtil.recruit_list(s, me)
+	var older := _older_regiments(s, me, listed)
 	for cls in order:
 		var box := Sheet.card(b)
 		var hdr := HBoxContainer.new()
@@ -117,7 +119,7 @@ static func _recruit(b: VBoxContainer, screen: CampaignScreen) -> void:
 		hdr.add_child(UI.label(Loc.t("UCLASS_" + cls.to_upper()), "Sub"))
 		box.add_child(hdr)
 		var any := false
-		for uid in UnitUtil.available_units(s, me):
+		for uid in listed:
 			var u: Dictionary = Defs.units[uid]
 			if u["cls"] != cls:
 				continue
@@ -128,7 +130,7 @@ static func _recruit(b: VBoxContainer, screen: CampaignScreen) -> void:
 			nm.size_flags_horizontal = Control.SIZE_EXPAND_FILL
 			nm.tooltip_text = Loc.tf("UNIT_STATS", {"f": u["fire"], "s": u["shock"], "d": u["defense"], "m": u["morale"], "mv": u["move"], "up": u["upkeep"]})
 			h.add_child(nm)
-			h.add_child(UI.label("🔥%d ⚔%d 🛡%d" % [int(u["fire"]), int(u["shock"]), int(u["defense"])] if false else "%d/%d/%d" % [int(u["fire"]), int(u["shock"]), int(u["defense"])], "Small"))
+			h.add_child(UI.label("%d/%d/%d" % [int(u["fire"]), int(u["shock"]), int(u["defense"])], "Small"))
 			var rb := UI.button(Loc.t("UI_RECRUIT"), func() -> void:
 				if Game.cmd_recruit(pid, uid).get("ok", false):
 					Audio.sfx("recruit"), "Primary" if chk["ok"] else "")
@@ -137,9 +139,24 @@ static func _recruit(b: VBoxContainer, screen: CampaignScreen) -> void:
 			h.add_child(rb)
 			box.add_child(h)
 			box.add_child(Fmt.cost_row(MilitarySystem.recruit_cost(s, me, uid), have))
-			box.add_child(UI.label(Loc.tf("UNIT_LINE", {"up": Util.dec(float(u["upkeep"]), 1), "mv": int(u["move"]), "mo": int(u["morale"])}), "Tiny"))
+			var line := Loc.tf("UNIT_LINE", {"up": Util.dec(float(u["upkeep"]), 1), "mv": int(u["move"]), "mo": int(u["morale"])})
+			if u.has("year_max"):
+				line += "  ·  " + Loc.tf("UNIT_UNTIL", {"year": int(u["year_max"])})
+			box.add_child(UI.label(line, "Tiny"))
 		if not any:
 			box.add_child(UI.label(Loc.t("MIL_LOCKED_CLASS"), "Tiny"))
+		if int(older.get(cls, 0)) > 0:
+			box.add_child(UI.label(Loc.tf("MIL_OLDER_UPGRADE", {"n": int(older[cls])}), "Tiny", -1, true))
+
+## Regiments of own armies whose type is no longer recruitable because a better unit of the chain is available, per class.
+static func _older_regiments(s: Dictionary, me: String, listed: Array) -> Dictionary:
+	var out: Dictionary = {}
+	for aid in GS.armies_of(s, me):
+		for uid in s["armies"][aid]["units"]:
+			if not (uid in listed):
+				var cls: String = Defs.units[uid]["cls"]
+				out[cls] = int(out.get(cls, 0)) + int(ceil(float(s["armies"][aid]["units"][uid])))
+	return out
 
 static func _wars(b: VBoxContainer, screen: CampaignScreen) -> void:
 	var s: Dictionary = Game.state

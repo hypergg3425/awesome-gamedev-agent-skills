@@ -3839,6 +3839,10 @@
 "en": "No general",
 "tr": "Komutan yok"
 },
+"MIL_OLDER_UPGRADE": {
+"en": "{n} older regiments in your armies: upgrade them from the army panel.",
+"tr": "Ordularında {n} eski alay var: ordu panelinden yükselt."
+},
 "MIL_ORDERS": {
 "en": "Orders",
 "tr": "Emirler"
@@ -6123,13 +6127,53 @@
 "en": "Abandon this research? Progress is kept but the fee is not refunded.",
 "tr": "Bu araştırma bırakılsın mı? İlerleme saklanır ama ücret iade edilmez."
 },
+"TECH_COST_NOPTS": {
+"en": "{rp} research points (no points per turn yet)",
+"tr": "{rp} araştırma puanı (henüz tur başına puan yok)"
+},
 "TECH_COST_RP": {
 "en": "{rp} research points (roughly {turns} turns)",
 "tr": "{rp} araştırma puanı (yaklaşık {turns} tur)"
 },
+"TECH_COST_SHORT": {
+"en": "{rp} points · about {n} turns",
+"tr": "{rp} puan · yaklaşık {n} tur"
+},
 "TECH_DONE": {
 "en": "Researched",
 "tr": "Araştırıldı"
+},
+"TECH_ERA_1": {
+"en": "Medieval",
+"tr": "Ortaçağ"
+},
+"TECH_ERA_2": {
+"en": "Gunpowder",
+"tr": "Barut Çağı"
+},
+"TECH_ERA_3": {
+"en": "Enlightenment",
+"tr": "Aydınlanma"
+},
+"TECH_ERA_4": {
+"en": "Industrial",
+"tr": "Sanayi Çağı"
+},
+"TECH_ERA_5": {
+"en": "Modern",
+"tr": "Modern Çağ"
+},
+"TECH_ERA_ROW": {
+"en": "Era {n}: {name}",
+"tr": "{n}. Çağ: {name}"
+},
+"TECH_ERA_YEAR": {
+"en": "c. {a}",
+"tr": "yak. {a}"
+},
+"TECH_ERA_YEARS": {
+"en": "c. {a}–{b}",
+"tr": "yak. {a}–{b}"
 },
 "TECH_ERR_BUSY": {
 "en": "This branch is already researching something.",
@@ -6151,9 +6195,41 @@
 "en": "Unknown technology.",
 "tr": "Bilinmeyen teknoloji."
 },
+"TECH_ETA": {
+"en": "about {n} turns",
+"tr": "yaklaşık {n} tur"
+},
 "TECH_FOCUS": {
 "en": "Focus",
 "tr": "Odak"
+},
+"TECH_IDLE": {
+"en": "Idle – choose a technology",
+"tr": "Boşta – teknoloji seç"
+},
+"TECH_LINE_DONE": {
+"en": "Line complete",
+"tr": "Hat tamamlandı"
+},
+"TECH_LINE_END": {
+"en": "Last level of this line.",
+"tr": "Bu hattın son seviyesi."
+},
+"TECH_META": {
+"en": "{line} · Level {lv} · {era} (c. {year})",
+"tr": "{line} · Seviye {lv} · {era} (yak. {year})"
+},
+"TECH_NEXT": {
+"en": "Next on this line: {tech}",
+"tr": "Hattın devamı: {tech}"
+},
+"TECH_NEXT_ROW": {
+"en": "Next: {tech} – {fx}",
+"tr": "Sıradaki: {tech} – {fx}"
+},
+"TECH_NO_UNLOCKS": {
+"en": "Effects only: nothing new is unlocked.",
+"tr": "Yalnızca etki sağlar; yeni bir şey açmaz."
 },
 "TECH_POINTS": {
 "en": "Research points",
@@ -6163,17 +6239,69 @@
 "en": "Requires",
 "tr": "Gerektirir"
 },
+"TECH_QUEUE": {
+"en": "Research queue",
+"tr": "Araştırma kuyruğu"
+},
+"TECH_RECOMMEND": {
+"en": "Recommended next",
+"tr": "Önerilen sıradaki"
+},
 "TECH_RESEARCHING": {
 "en": "Researching: {tech}",
 "tr": "Araştırılıyor: {tech}"
+},
+"TECH_SPEC": {
+"en": "Specialisation",
+"tr": "Uzmanlaşma"
 },
 "TECH_START": {
 "en": "Start research",
 "tr": "Araştırmayı başlat"
 },
+"TECH_STATE_ACTIVE": {
+"en": "Researching",
+"tr": "Araştırılıyor"
+},
+"TECH_STATE_READY": {
+"en": "Ready to research",
+"tr": "Araştırmaya hazır"
+},
+"TECH_TAB_OVERVIEW": {
+"en": "Overview",
+"tr": "Genel bakış"
+},
 "TECH_UNLOCKS": {
 "en": "Unlocks",
 "tr": "Açar"
+},
+"TECH_UNLOCK_BUILDINGS": {
+"en": "Buildings",
+"tr": "Binalar"
+},
+"TECH_UNLOCK_DOCTRINES": {
+"en": "Doctrines",
+"tr": "Doktrinler"
+},
+"TECH_UNLOCK_GOVERNMENTS": {
+"en": "Governments",
+"tr": "Hükûmet biçimleri"
+},
+"TECH_UNLOCK_REFORMS": {
+"en": "Reforms",
+"tr": "Reformlar"
+},
+"TECH_UNLOCK_UNITS": {
+"en": "Units",
+"tr": "Birlikler"
+},
+"TECH_WHY_UNLOCK": {
+"en": "Unlocks {name}",
+"tr": "{name} açar"
+},
+"TECH_WHY_VALUE": {
+"en": "Best value for its cost",
+"tr": "Maliyetine göre en verimlisi"
 },
 "TERRAIN_ARCTIC": {
 "en": "Arctic",
@@ -6619,6 +6747,10 @@
 "en": "Defeat",
 "tr": "Yenilgi"
 },
+"UI_DETAILS": {
+"en": "Details",
+"tr": "Ayrıntılar"
+},
 "UI_END_TURN": {
 "en": "End turn",
 "tr": "Turu bitir"
@@ -6726,6 +6858,10 @@
 "UNIT_STATS": {
 "en": "Fire {f} · Shock {s} · Defence {d} · Morale {m} · Move {mv} · Upkeep {up}",
 "tr": "Ateş {f} · Şok {s} · Savunma {d} · Moral {m} · Hareket {mv} · Bakım {up}"
+},
+"UNIT_UNTIL": {
+"en": "until {year}",
+"tr": "{year} yılına kadar"
 },
 "UNREST_BUILDINGS": {
 "en": "Courts, offices, temples",
