@@ -11,12 +11,12 @@ Rules the game follows: `docs/GLOSSARY.md`. Column **?** marks strings the trans
 | 3 | `MENU_SETTINGS` | Settings | Ayarlar | Main menu (main_menu, pause_menu) |  |
 | 4 | `MENU_LOAD` | Load game | Oyun yükle | Main menu (main_menu) |  |
 | 5 | `MENU_SCENARIOS` | Scenarios | Senaryolar | Main menu (main_menu, scenario_select) |  |
-| 6 | `MENU_STATISTICS` | Statistics | İstatistikler | Main menu (info_screens, main_menu) |  |
-| 7 | `MENU_ACHIEVEMENTS` | Achievements | Başarımlar | Main menu (campaign_screen, info_screens) |  |
-| 8 | `MENU_NEW` | New campaign | Senaryo Modu | Main menu (main_menu) | ? |
-| 9 | `MENU_NEW_TITLE` | New Campaign | Yeni Senaryo | Main menu (scenario_select) |  |
-| 10 | `MENU_CUSTOM` | Custom scenarios | Özel senaryolar | Main menu (main_menu, scenario_select) |  |
-| 11 | `MENU_EDITOR` | Map & scenario editor | Harita ve senaryo düzenleyici | Main menu (main_menu, scenario_editor) |  |
+| 6 | `MENU_EDITOR_SHORT` | Map editor | Harita editörü | Main menu (main_menu) |  |
+| 7 | `MENU_STATISTICS` | Statistics | İstatistikler | Main menu (info_screens, main_menu) |  |
+| 8 | `MENU_ACHIEVEMENTS` | Achievements | Başarımlar | Main menu (campaign_screen, info_screens) |  |
+| 9 | `MENU_NEW` | New campaign | Senaryo Modu | Main menu (main_menu) | ? |
+| 10 | `MENU_NEW_TITLE` | New Campaign | Yeni Senaryo | Main menu (scenario_select) |  |
+| 11 | `MENU_CUSTOM` | Custom scenarios | Özel senaryolar | Main menu (main_menu, scenario_select) |  |
 | 12 | `UI_OK` | OK | Tamam | Buttons / generic UI (dialogs) |  |
 | 13 | `UI_BACK` | Back | Geri | Buttons / generic UI (country_select, nav) |  |
 | 14 | `UI_MENU` | Menu | Menü | Buttons / generic UI (campaign_hud, pause_menu) |  |
@@ -96,7 +96,7 @@ Rules the game follows: `docs/GLOSSARY.md`. Column **?** marks strings the trans
 | 88 | `ACT_BREAK_ALLIANCE` | Break alliance | İttifakı boz | Diplomacy actions |  |
 | 89 | `ACT_COALITION` | Form coalition | Koalisyon kur | Diplomacy actions (panels_diplomacy) | ? |
 | 90 | `ACT_RELEASE_VASSAL` | Release vassal | Vasalı serbest bırak | Diplomacy actions |  |
-| 91 | `ACT_PEACE` | Negotiate peace | Barış görüş | Diplomacy actions (panels_diplomacy) | ? |
+| 91 | `ACT_PEACE` | Negotiate peace | Barış görüşmesi | Diplomacy actions (panels_diplomacy) | ? |
 | 92 | `ACT_TRADE` | Trade agreement | Ticaret anlaşması | Diplomacy actions (scenario_editor) |  |
 | 93 | `ACT_VASSALIZE` | Offer vassalage | Vasallık öner | Diplomacy actions |  |
 | 94 | `ACT_ALLIANCE` | Propose alliance | İttifak öner | Diplomacy actions (scenario_editor) |  |
@@ -139,15 +139,15 @@ Rules the game follows: `docs/GLOSSARY.md`. Column **?** marks strings the trans
 | 131 | `SET_SCOPE_AUTO` | Auto | Otomatik | Settings |  |
 | 132 | `SET_ABOUT` | About | Hakkında | Settings (settings_panel) |  |
 | 133 | `SET_AUDIO` | Audio | Ses | Settings (settings_panel) |  |
-| 134 | `SET_FPS_60` | 60 fps | 60 kare/sn | Settings |  |
-| 135 | `SET_GAMEPLAY` | Gameplay | Oynanış | Settings (settings_panel) |  |
-| 136 | `SET_LANGUAGE` | Language | Dil | Settings (settings_panel) |  |
-| 137 | `SET_SCOPE_REGIONAL` | Regional | Bölgesel | Settings |  |
-| 138 | `SET_ADS_STATUS` | Ad status | Reklam durumu | Settings (settings_panel) |  |
-| 139 | `SET_TEXT_SCALE` | Text size | Yazı boyutu | Settings (settings_panel) |  |
-| 140 | `SET_ANIMATIONS` | Animations | Animasyonlar | Settings (settings_panel) |  |
-| 141 | `SET_CONSENT` | Ad consent | Reklam onayı | Settings (settings_panel) |  |
-| 142 | `SET_FPS` | Frame rate | Kare hızı | Settings (settings_panel) |  |
+| 134 | `SET_FOG_STRICT` | Strict | Sıkı | Settings |  |
+| 135 | `SET_FPS_60` | 60 fps | 60 kare/sn | Settings |  |
+| 136 | `SET_FOG_STANDARD` | Standard | Standart | Settings |  |
+| 137 | `SET_GAMEPLAY` | Gameplay | Oynanış | Settings (settings_panel) |  |
+| 138 | `SET_LANGUAGE` | Language | Dil | Settings (settings_panel) |  |
+| 139 | `SET_SCOPE_REGIONAL` | Regional | Bölgesel | Settings |  |
+| 140 | `SET_ADS_STATUS` | Ad status | Reklam durumu | Settings (settings_panel) |  |
+| 141 | `SET_DEVELOPER` | Developer | Geliştirici | Settings (settings_panel) |  |
+| 142 | `SET_TEXT_SCALE` | Text size | Yazı boyutu | Settings (settings_panel) |  |
 | 143 | `TUT_S8_T` | War | Savaş | Tutorial |  |
 | 144 | `TUT_NEXT` | Next | İleri | Tutorial (tutorial) |  |
 | 145 | `TUT_DONE_BTN` | Finish | Bitir | Tutorial (tutorial) |  |
@@ -160,7 +160,7 @@ Rules the game follows: `docs/GLOSSARY.md`. Column **?** marks strings the trans
 ## Unsure strings
 
 * #1 `MENU_CREDITS` (Emeği geçenler): 'Emeği geçenler' (the people who contributed)
-* #8 `MENU_NEW` (Senaryo Modu): 'Senaryo Modu' replaces 'Kampanya' by owner decision (EN stays 'New campaign')
+* #9 `MENU_NEW` (Senaryo Modu): 'Senaryo Modu' replaces 'Kampanya' by owner decision (EN stays 'New campaign')
 * #36 `TB_TECH` (Bilim): 'Bilim' (Science) vs the panel title 'Teknoloji'
 * #39 `TB_DIPLOMACY` (Elçilik): 'Elçilik' (envoys) chosen for a short toolbar caption; panel title is 'Diplomasi'
 * #40 `TB_POLITICS` (Halk): 'Halk' (People) is a loose rendering of the politics/population panel
@@ -169,7 +169,7 @@ Rules the game follows: `docs/GLOSSARY.md`. Column **?** marks strings the trans
 * #68 `TAB_HISTORY` (Grafikler): 'Grafikler' (charts) for the history tab
 * #69 `TAB_RECRUIT` (Asker al): 'Asker al'
 * #89 `ACT_COALITION` (Koalisyon kur): 'Koalisyon kur'
-* #91 `ACT_PEACE` (Barış görüş): 'Barış görüş' reads clipped; maybe 'Barış görüşmesi yap'
+* #91 `ACT_PEACE` (Barış görüşmesi): 'Barış görüşmesi' (was the clipped verb stem 'Barış görüş'; same word as WAR_NEGOTIATE)
 * #96 `ACT_ASSIST` (Müttefiki yardıma çağır): 'Müttefiki yardıma çağır'
 * #99 `ACT_NAP` (Saldırmazlık paktı): 'Saldırmazlık paktı' is the usual term; check register
 * #100 `ACT_TRANSFER` (Toprak pazarlığı): 'Toprak pazarlığı' (land bargaining)

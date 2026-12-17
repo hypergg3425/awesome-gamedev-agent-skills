@@ -238,7 +238,7 @@ func _apply_layout() -> void:
 	ui_root.offset_right = 0.0
 	ui_root.offset_bottom = 0.0
 	mapview.offset_bottom = -(float(ins["bottom"]) + banner)
-	layout = CampaignLayout.compute(vs, ins, banner, TOOLBAR.size() + 1, _tb(), province_panel != null and province_panel.visible, MODES.size())
+	layout = CampaignLayout.compute(vs, ins, banner, TOOLBAR.size() + 1, _tb(), province_panel != null and province_panel.visible, MODES.size(), hud.get_combined_minimum_size().y)
 	var tb: float = layout["tb"]
 	_place(hud, layout["hud"])
 	hud.custom_minimum_size = Vector2(0, tb + 10.0)
