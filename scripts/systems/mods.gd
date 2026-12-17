@@ -120,13 +120,8 @@ static func granary_total(s: Dictionary, cid: String) -> float:
 static func get_mod(s: Dictionary, cid: String, key: String) -> float:
 	return float(country(s, cid).get(key, 0.0))
 
-## Drops every cached modifier. `cids` = the only countries whose numbers changed: with simulation LOD active just those are dropped (a country's
-## modifiers read nothing of another country, so the other entries are still right); with LOD off the old full wipe stays, which keeps results bit-identical.
-static func invalidate(s: Dictionary, cids: Array = []) -> void:
-	if not cids.is_empty() and SimLod.active(s):
-		invalidate_countries(s, cids)
-	else:
-		GS.invalidate_mods(s)
+static func invalidate(s: Dictionary) -> void:
+	GS.invalidate_mods(s)
 
 ## Drops the cached modifiers, province calculations and administration capacity of the given countries only. For changes that
 ## cannot reach another country's numbers (a tech, an event option's effects, a doctrine); anything wider uses `invalidate`.

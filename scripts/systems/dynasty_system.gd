@@ -296,7 +296,7 @@ static func on_ruler_death(s: Dictionary, cid: String, rng: GameRng) -> void:
 		c["stability"] = maxf(0.0, float(c["stability"]) - 3.0)
 		c["legitimacy"] = maxf(0.0, float(c["legitimacy"]) - 8.0)
 	GS.note(s, cid, "politics", "NOTE_NEW_RULER", {"ruler": ruler["name"]})
-	Mods.invalidate(s, [cid])
+	Mods.invalidate(s)
 	refresh_heir(c)
 	_update_regency(s, cid, c, d)
 	_succession_dispute(s, cid, c, d, heir, rng)
@@ -435,7 +435,7 @@ static func resolve_crisis(s: Dictionary, cid: String, ruler_wins: bool, rng: Ga
 		c["legitimacy"] = maxf(20.0, float(c["legitimacy"]) - 4.0)
 		c["stability"] = maxf(0.0, float(c["stability"]) - 4.0)
 		GS.note(s, cid, "politics", "NOTE_DISPUTE_LOST", {"rival": rival["name"]})
-		Mods.invalidate(s, [cid])
+		Mods.invalidate(s)
 	refresh_heir(c)
 	_update_regency(s, cid, c, d)
 
@@ -682,7 +682,7 @@ static func _inherit_by_marriage(s: Dictionary, cid: String, heir_cid: String, r
 	d["royals"].append(_new_royal(s, cid, d, rng, 3.0, "child", mean2))
 	refresh_heir(c)
 	_update_regency(s, cid, c, d)
-	Mods.invalidate(s, [cid])
+	Mods.invalidate(s)
 
 ## when the senior partner of a personal union dies the junior realm may go its own way
 static func _union_on_death(s: Dictionary, cid: String, rng: GameRng) -> void:
