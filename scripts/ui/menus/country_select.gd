@@ -154,7 +154,9 @@ func _build_ui() -> void:
 				scope_mode = smode
 				_apply_scope_preview(), "Tab")
 			sb.custom_minimum_size = Vector2(0, Layout.ctl_px())
-			sb.clip_text = true
+			sb.clip_text = pinned == null
+			if pinned != null:
+				sb.add_theme_font_size_override("font_size", 15)   # "Whole world" was cut to "Whole worl" in the pinned phone panel
 			sb.size_flags_horizontal = Control.SIZE_EXPAND_FILL
 			sb.set_meta("m", smode)
 			scope_box.add_child(sb)

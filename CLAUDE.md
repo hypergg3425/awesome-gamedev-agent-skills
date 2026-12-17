@@ -13,6 +13,8 @@ xvfb-run -a -s "-screen 0 2560x1440x24" godot --path . --rendering-driver opengl
 xvfb-run -a -s "-screen 0 2560x1440x24" godot --path . --rendering-driver opengl3 --resolution 854x393 res://tests/ui_interaction.tscn
 xvfb-run -a -s "-screen 0 2560x1440x24" godot --path . --rendering-driver opengl3 res://tests/ui_regress.tscn [-- update=1]   # refs: tests/ui_refs/
 godot --headless --path . res://tests/perf.tscn -- world_conquest 12     # per-phase turn timing (IMPERIUM_MAP_SET=extended for the big map); perf_ai / perf_detail / perf_phone (phone-speed ESTIMATE)
+godot --headless --path . res://tests/au_soak.tscn -- early_modern 300 3 on2 extended 25 strict   # soak: deep state validation (tests/au_validate.gd), save size + memory every 100 turns (AU_KEYS=1 prints per-key sizes)
+godot --headless --path . res://tests/au_fuzz.tscn -- medieval_europe 100 22 classic strict regional on   # player-command fuzzer: random cmd_*, save/load continue-compare, SimLod / fog / scope toggles
 godot --headless --path . res://tests/golden.tscn -- world_conquest 30   # state hash after N AI turns: must not change when only optimising
 python3 tools/validate_map.py                                       # map set validation
 python3 tools/validate_content.py                                   # scenario/event schema validation
