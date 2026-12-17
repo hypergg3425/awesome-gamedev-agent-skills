@@ -97,6 +97,7 @@ static func spawn_country(s: Dictionary, parent: String, pids: Array, gov: Strin
 		MilitarySystem.create_army(s, tag, cap, {UnitUtil.best_of(s, tag, "infantry"): size}, MilitarySystem.make_general(s, tag, int(nc["ruler"]["mil"])))
 	GS.rebuild_caches(s)
 	SimExt.ensure_country(s, tag)
+	RegionScope.adopt(s, parent, tag)
 	s["ai"][tag] = AISystem.new_ai_state(s, tag, "")
 	Mods.invalidate(s)
 	TradeSystem.invalidate(s)

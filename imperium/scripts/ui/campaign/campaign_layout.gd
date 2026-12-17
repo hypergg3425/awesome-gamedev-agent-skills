@@ -20,13 +20,14 @@ static func mode_button_width(btn: float, compact: bool) -> float:
 	return btn if compact else MODE_BTN_W
 
 ## Returns {hud, toolbar, toolbar_vertical, end, province, sheet, sheet_hides_province, modes, legend, toast, move, avail, tb, tool_w}.
-static func compute(vs: Vector2, ins: Dictionary, banner: float, tool_count: int, tb: float = 52.0, province_open: bool = false, mode_count: int = 15) -> Dictionary:
+static func compute(vs: Vector2, ins: Dictionary, banner: float, tool_count: int, tb: float = 52.0, province_open: bool = false, mode_count: int = 15, hud_min_h: float = 0.0) -> Dictionary:
 	var a := Rect2(float(ins["left"]), float(ins["top"]), vs.x - float(ins["left"]) - float(ins["right"]),
 			vs.y - float(ins["top"]) - float(ins["bottom"]) - banner)
 	var compact := Layout.compact(vs)
 	if vs.y < SHORT_H:
 		tb = minf(tb, SHORT_TB)   # landscape phones: chrome must leave room for the map
-	var hud_h := maxf(tb + 12.0, 60.0)   # the real HUD bar is tb + ~12 px tall (measured by ui_layout_check)
+	# the real HUD bar is tb + ~12 px tall (measured by ui_layout_check); a large text scale makes its chips taller, so the measured minimum wins
+	var hud_h := maxf(maxf(tb + 12.0, 60.0), hud_min_h)
 	var hud := Rect2(a.position, Vector2(a.size.x, hud_h))
 	var btn := tb + (0.0 if compact else 4.0)
 	var bw := maxf(btn * 1.2, TOOL_W_MIN if vs.x >= 1000.0 else TOOL_W_NARROW)

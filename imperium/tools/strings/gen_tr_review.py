@@ -26,7 +26,7 @@ UNSURE = {
 	"RES_ADMIN": "'İdari puan' (administrative points)",
 	"UI_REGIMENTS": "unit noun after a number: 'alay' (regiment)",
 	"ACT_NAP": "'Saldırmazlık paktı' is the usual term; check register",
-	"ACT_PEACE": "'Barış görüş' reads clipped; maybe 'Barış görüşmesi yap'",
+	"ACT_PEACE": "'Barış görüşmesi' (was the clipped verb stem 'Barış görüş'; same word as WAR_NEGOTIATE)",
 	"ACT_TRANSFER": "'Toprak pazarlığı' (land bargaining)",
 	"ACT_GUARANTEE": "'Bağımsızlığı garanti et'",
 	"ACT_COALITION": "'Koalisyon kur'",

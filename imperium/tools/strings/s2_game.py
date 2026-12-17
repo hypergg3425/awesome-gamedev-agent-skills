@@ -64,7 +64,7 @@ E("ACT_DEFENSIVE", "Defensive agreement", "Savunma anlaşması"); E("ACT_ACCESS"
 E("ACT_VASSALIZE", "Offer vassalage", "Tâbiiyet öner"); E("ACT_RELEASE_VASSAL", "Release vassal", "Tâbiyi serbest bırak"); E("ACT_GUARANTEE", "Guarantee independence", "Bağımsızlığı garanti et")
 E("ACT_GIFT", "Send gift", "Hediye gönder"); E("ACT_IMPROVE", "Improve relations", "İlişkileri geliştir"); E("ACT_SANCTION", "Impose sanctions", "Yaptırım uygula")
 E("ACT_TRANSFER", "Negotiate territory", "Toprak pazarlığı"); E("ACT_ASSIST", "Call ally to arms", "Müttefiki yardıma çağır"); E("ACT_COALITION", "Form coalition", "Koalisyon kur")
-E("ACT_EMBARGO", "Embargo", "Ambargo"); E("ACT_DECLARE_WAR", "Declare war", "Savaş ilan et"); E("ACT_PEACE", "Negotiate peace", "Barış görüş"); E("ACT_ANNEX_VASSAL", "Annex vassal", "Tâbiyi ilhak et")
+E("ACT_EMBARGO", "Embargo", "Ambargo"); E("ACT_DECLARE_WAR", "Declare war", "Savaş ilan et"); E("ACT_PEACE", "Negotiate peace", "Barış görüşmesi"); E("ACT_ANNEX_VASSAL", "Annex vassal", "Tâbiyi ilhak et")
 E("ACTD_ALLIANCE", "A mutual defence pact. Allies join your wars when asked and defend you when attacked.", "Karşılıklı savunma paktı. Müttefikler istendiğinde savaşlarınıza katılır, saldırıya uğradığınızda sizi savunur.")
 E("ACTD_BREAK_ALLIANCE", "Ends the alliance. Costs prestige and angers your former partner.", "İttifakı sona erdirir. Prestij kaybettirir ve eski ortağınızı kızdırır.")
 E("ACTD_NAP", "Neither side may declare war for a long time. Breaking it costs prestige.", "Uzun süre iki taraf da savaş ilan edemez. Bozmak prestij kaybettirir.")

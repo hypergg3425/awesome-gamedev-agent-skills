@@ -918,7 +918,6 @@ static func process_supply(s: Dictionary) -> void:
 		if owner == "REB" or (loc == "" and not bool(a.get("naval", false))):
 			continue
 		var c: Dictionary = s["countries"][owner]
-		var m := Mods.country(s, owner)
 		var funding := float(c["army_funding"])
 		if funding < 0.8:
 			a["discipline"] = maxf(10.0, float(a.get("discipline", 50.0)) - (0.8 - funding) * 8.0)
@@ -940,7 +939,7 @@ static func process_supply(s: Dictionary) -> void:
 				reinforce(s, a, c, 0.12)
 				_drill(s, a, loc, funding)
 			if float(w["attrition"]) > 0.0 and s["provinces"][loc]["owner"] != owner:
-				_attrit(a, float(w["attrition"]) * 0.5 * (1.0 - float(m.get("attrition", 0.0))))
+				_attrit(a, float(w["attrition"]) * 0.5 * (1.0 - Mods.get_mod(s, owner, "attrition")))
 			continue
 		# foreign soil: foraging limited
 		var cap := supply_cap(s, owner, loc)
@@ -951,7 +950,7 @@ static func process_supply(s: Dictionary) -> void:
 			supply_ratio = minf(supply_ratio, 0.7)   # a fresh landing has only what the ships carried
 		a["supply"] = supply_ratio
 		var loss_pct := over / maxf(size, 0.001) * 0.10 + float(w["attrition"])
-		loss_pct *= 1.0 + float(m.get("attrition", 0.0))
+		loss_pct *= 1.0 + Mods.get_mod(s, owner, "attrition")
 		if a["general"] != null:
 			loss_pct *= 1.0 - Commanders.eff_log(a["general"]) * 0.03
 		if loss_pct > 0.0:

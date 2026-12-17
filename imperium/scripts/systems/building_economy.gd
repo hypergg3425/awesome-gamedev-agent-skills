@@ -42,17 +42,28 @@ static func flat_income(pm: Dictionary, pop: float) -> float:
 ## Expected effect of building the next level of `bid` in `pid`: {gold: net gold per turn, gross, upkeep, cost, payback}.
 ## payback is cost / net in turns (-1 when the building does not pay back). Province-level numbers (tax, production, flat gold, upkeep),
 ## scaled by the owner's tax factor and overextension like the budget does; trade routing is not included. The state is restored.
-static func estimate(s: Dictionary, cid: String, pid: String, bid: String, cost_gold: float) -> Dictionary:
+## `memo` (optional, owned by the caller) keeps the "before" figures of a province between several estimates of the same unchanged state.
+static func estimate(s: Dictionary, cid: String, pid: String, bid: String, cost_gold: float, memo: Dictionary = {}) -> Dictionary:
 	var p: Dictionary = s["provinces"][pid]
 	var had: bool = p["buildings"].has(bid)
 	var old := int(p["buildings"].get(bid, 0))
-	var before := _income(s, cid, pid)
+	var c: Dictionary = s["countries"][cid]
+	var over := float(EconomySystem.admin_capacity(s, cid)["overextension"])
+	var taxf := FactionsSystem.tax_factor(c)
+	var before: Dictionary
+	if memo.has(pid):
+		before = memo[pid]
+	else:
+		before = _income(s, pid, over, taxf)
+		memo[pid] = before
+	var entry: Dictionary = Mods._entry(s, pid, p)   # the province's modifier entry for the real buildings: put back afterwards instead of being rebuilt
 	p["buildings"][bid] = old + 1
-	var after := _income(s, cid, pid)
+	var after := _income(s, pid, over, taxf)
 	if had:
 		p["buildings"][bid] = old
 	else:
 		p["buildings"].erase(bid)
+	(s["_c"]["pmods"] as Dictionary)[pid] = entry
 	_drop_calc(s, pid)
 	var net := float(after["net"]) - float(before["net"])
 	return {"net": net, "gross": float(after["gross"]) - float(before["gross"]), "upkeep": float(after["upkeep"]) - float(before["upkeep"]), "cost": cost_gold,
@@ -61,10 +72,8 @@ static func estimate(s: Dictionary, cid: String, pid: String, bid: String, cost_
 static func _drop_calc(s: Dictionary, pid: String) -> void:
 	(s["_c"].get("pcalc", {}) as Dictionary).erase(pid)
 
-static func _income(s: Dictionary, cid: String, pid: String) -> Dictionary:
+static func _income(s: Dictionary, pid: String, over: float, taxf: float) -> Dictionary:
 	_drop_calc(s, pid)
 	var pc := EconomySystem.province_calc(s, pid)
-	var c: Dictionary = s["countries"][cid]
-	var over := float(EconomySystem.admin_capacity(s, cid)["overextension"])
-	var gross := ((float(pc["tax"]) - float(pc["flat_gold"])) * (1.0 - minf(0.45, over * 0.5)) + float(pc["flat_gold"])) * FactionsSystem.tax_factor(c) + float(pc["production"])
+	var gross := ((float(pc["tax"]) - float(pc["flat_gold"])) * (1.0 - minf(0.45, over * 0.5)) + float(pc["flat_gold"])) * taxf + float(pc["production"])
 	return {"gross": gross, "upkeep": float(pc["upkeep"]), "net": gross - float(pc["upkeep"])}
