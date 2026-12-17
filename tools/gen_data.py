@@ -4,7 +4,7 @@
 Run:  python3 tools/gen_data.py
 All names are {en, tr}. Modifier keys are documented in docs/TECHNICAL_ARCHITECTURE.md (MODS).
 """
-import json, os
+import json, os, sys
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 D = ROOT + '/data/'
 os.makedirs(D, exist_ok=True)
@@ -101,6 +101,8 @@ for _u, _t in TAGS.items():
 U['janissaries'].update(year_min=1350, year_max=1826)
 U['samurai'].update(year_max=1870)
 U['longbowmen'].update(year_max=1560)
+U['horse_archers'].update(year_max=1750)   # steppe bow cavalry: last field use in the early 18th century (approximate)
+U['war_elephants'].update(year_max=1860)   # Indian war elephants: last used in the 1850s (approximate)
 unit('housecarls', 'heavy_infantry', 'Housecarls', 'Huscarllar', 0, 10, 9, 9, 2, 17, 1.3, 0.9, mats=dict(iron=0.4), countries=['ENG'],
      year_max=1100, approximate=True, tags=['axe'])
 unit('sipahis', 'heavy_cavalry', 'Sipahis', 'Sipahiler', 2, 12, 7, 8, 3, 17, 1.2, 1.4, countries=['OTT'], year_max=1830,
@@ -112,7 +114,7 @@ unit('ashigaru', 'infantry', 'Ashigaru Arquebusiers', 'Ashigaru Arkebüzcüleri'
 unit('rocket_corps', 'artillery', 'Rocket Corps', 'Roket Birliği', 13, 1, 2, 5, 2, 24, 1.5, 0.9, siege=2, tech=['artillery', 3],
      countries=['MYS', 'EIC', 'GBR', 'FRA'], year_min=1780, year_max=1870, approximate=True, mats=dict(iron=0.8))
 unit('dragoons', 'cavalry', 'Dragoons', 'Dragonlar', 6, 7, 5, 7, 4, 14, 1.0, 1.3, tech=['cavalry_doctrine', 2], mats=dict(iron=0.2),
-     year_min=1600, tags=['firearm'])
+     year_min=1600, year_max=1914, tags=['firearm'])
 unit('jaegers', 'archers', 'Jaegers', 'Av Birlikleri', 12, 3, 4, 7, 3, 13, 0.8, 0.8, tech=['infantry_tactics', 3], mats=dict(iron=0.3),
      year_min=1740, tags=['firearm', 'light', 'mountain'])
 unit('mountain_troops', 'infantry', 'Mountain Troops', 'Dağ Birlikleri', 11, 6, 8, 8, 3, 15, 1.0, 0.9, tech=['infantry_tactics', 4],
@@ -250,7 +252,7 @@ LINES = {
    [N('Early Bombards', 'İlk Balyemezler'), N('Cast Cannon', 'Dökme Toplar'), N('Field Artillery', 'Sahra Topçuluğu'), N('Rifled Guns', 'Yivli Toplar')],
    {'art_atk': 0.10, 'siege': 0.10}, ('fortification', 1)),
  'logistics': ('military', 'Logistics', 'Lojistik',
-   [N('Supply Wagons', 'İkmal Arabaları'), N('Magazines', 'Cephanelikler'), N('Commissariat', 'İaşe Teşkilatı'), N('Railway Supply', 'Demiryolu İkmali')],
+   [N('Supply Wagons', 'İkmal Arabaları'), N('Magazines', 'Cephanelikler'), N('Commissariat', 'İkmal Teşkilatı'), N('Railway Supply', 'Demiryolu İkmali')],
    {'supply': 0.15, 'attrition': -0.10}, ('infrastructure', 1)),
  'fortification': ('military', 'Fortification', 'Tahkimat',
    [N('Stone Keeps', 'Taş Kaleler'), N('Bastion Forts', 'Bastiyon Kaleleri'), N('Star Fortresses', 'Yıldız Kaleler'), N('Fortress Belts', 'Kale Kuşakları')],
@@ -311,6 +313,8 @@ LINES = {
    {'prestige': 0.08, 'happiness': 2}, ('education', 1)),
 }
 BASE_COST = [0, 260, 620, 1150, 1850]
+sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+from tech_descs import DESC
 T = {}
 for lid, (branch, en, tr, names, mods, cross) in LINES.items():
     for lv in range(1, 5):
@@ -323,7 +327,7 @@ for lid, (branch, en, tr, names, mods, cross) in LINES.items():
         eff = {k: round(v * (1 if lv < 4 else 1.15), 3) for k, v in mods.items()}
         T[tid] = dict(id=tid, line=lid, branch=branch, level=lv, name=names[lv - 1],
                       line_name=N(en, tr), cost_rp=BASE_COST[lv], cost_gold=int(BASE_COST[lv] * 0.25),
-                      prereq=prereq, effects=eff, era=lv)
+                      prereq=prereq, effects=eff, era=lv, desc=N(*DESC[lid][lv - 1]))
 # Approximate years of first widespread use of each level of each line (era gating; see HISTORICAL_SOURCES.md, "Technology eras").
 ERA_YEARS = {
  'infantry_tactics': [1000, 1450, 1690, 1850], 'cavalry_doctrine': [1000, 1250, 1700, 1860], 'artillery': [1000, 1450, 1680, 1850],
@@ -350,7 +354,7 @@ SPECS = [
  ('artillery', 'b', 4, N('Counter-Battery Fire', 'Karşı Batarya Ateşi'), N('Spotting and ranging make guns decisive in siege and field.', 'Gözetleme ve nişan alma topları kuşatmada ve sahada belirleyici kılar.'), 1860, {'siege': 0.10, 'art_atk': 0.05}, None),
  ('logistics', 'a', 2, N('Military Roads', 'Askeri Yollar'), N('Dedicated roads speed the march of armies.', 'Özel yollar orduların yürüyüşünü hızlandırır.'), 1500, {'move': 0.06, 'attrition': -0.04}, ('infrastructure', 1)),
  ('logistics', 'b', 3, N('Field Hospitals', 'Sahra Hastaneleri'), N('Surgeons follow the army and save the wounded.', 'Cerrahlar orduyu izler ve yaralıları kurtarır.'), 1750, {'attrition': -0.08, 'disease': -0.05}, None),
- ('fortification', 'a', 1, N('Moats and Palisades', 'Hendekler ve Sur Kazıkları'), N('Cheap earthworks protect towns and garrisons.', 'Ucuz toprak tahkimatlar kasabaları ve garnizonları korur.'), 1000, {'fort_def': 0.05, 'build_cost': -0.02}, None),
+ ('fortification', 'a', 1, N('Moats and Palisades', 'Hendekler ve Sur Kazıkları'), N('Cheap earthworks protect towns and garrisons.', 'Ucuz toprak kaleler kasabaları ve garnizonları korur.'), 1000, {'fort_def': 0.05, 'build_cost': -0.02}, None),
  ('fortification', 'b', 3, N('Garrison Engineers', 'Garnizon Mühendisleri'), N('Resident engineers keep fortresses in repair and shorten sieges.', 'Yerleşik mühendisler kaleleri onarır ve kuşatmaları kısaltır.'), 1650, {'siege': 0.05, 'fort_def': 0.06}, ('engineering', 2)),
  ('naval_warfare', 'a', 2, N('Naval Ordnance', 'Deniz Topçuluğu'), N('Broadside guns standardised across the fleet.', 'Borda topları tüm donanmada standartlaştırılır.'), 1520, {'naval_atk': 0.08}, None),
  ('naval_warfare', 'b', 3, N('Merchant Convoys', 'Ticaret Konvoyları'), N('Armed convoys protect trade at sea.', 'Silahlı konvoylar deniz ticaretini korur.'), 1650, {'trade': 0.05, 'naval_transport': 0.10}, ('trade', 2)),
@@ -371,8 +375,8 @@ SPECS = [
  ('taxation', 'a', 1, N('Customs Houses', 'Gümrük Daireleri'), N('Collectors at borders and ports tax the flow of goods.', 'Sınır ve limanlardaki tahsildarlar mal akışını vergilendirir.'), 1000, {'tariff': 0.01, 'tax': 0.03}, None),
  ('taxation', 'b', 3, N('Cadastral Survey', 'Kadastro Taraması'), N('Land is measured and every holding assessed fairly.', 'Topraklar ölçülür ve her mülk adilce değerlendirilir.'), 1700, {'tax': 0.05, 'unrest': -0.02}, ('engineering', 2)),
  ('public_admin', 'a', 1, N('Watchmen and Wardens', 'Bekçiler ve Muhafızlar'), N('Local watchmen keep order and report plots.', 'Yerel bekçiler düzeni korur ve entrikaları bildirir.'), 1000, {'unrest': -0.03, 'counter_intel': 0.10}, None),
- ('public_admin', 'b', 3, N('Secret Chancery', 'Gizli Kançılarya'), N('A secret office reads foreign letters and recruits agents.', 'Gizli bir daire yabancı mektupları okur ve ajan devşirir.'), 1550, {'spy_net': 0.10, 'counter_intel': 0.10}, None),
- ('centralization', 'a', 1, N('Royal Household Offices', 'Hanedan Saray Daireleri'), N("A disciplined household strengthens the crown's authority and trains its heirs.", 'Disiplinli bir saray teşkilatı tacın otoritesini güçlendirir ve veliahtları yetiştirir.'), 1000, {'legit': 0.1, 'heir_quality': 0.1}, None),
+ ('public_admin', 'b', 3, N('Secret Chancery', 'Gizli Kançılarya'), N('A secret office reads foreign letters and recruits agents.', 'Gizli bir daire yabancı mektupları okur ve casus devşirir.'), 1550, {'spy_net': 0.10, 'counter_intel': 0.10}, None),
+ ('centralization', 'a', 1, N('Royal Household Offices', 'Hanedan Saray Daireleri'), N("A disciplined household strengthens the crown's authority and trains its heirs.", 'Disiplinli bir saray teşkilatı tacın otoritesini güçlendirir ve varisleri yetiştirir.'), 1000, {'legit': 0.1, 'heir_quality': 0.1}, None),
  ('centralization', 'b', 3, N('Court Etiquette', 'Saray Protokolü'), N('Elaborate ritual binds the great families to the court.', 'Ayrıntılı törenler büyük aileleri saraya bağlar.'), 1650, {'faction_loyalty': 0.05, 'prestige': 0.05}, None),
  ('legal_reform', 'a', 1, N('Charters of Liberties', 'Hürriyet Fermanları'), N('Written guarantees calm the privileged orders.', 'Yazılı güvenceler imtiyazlı zümreleri yatıştırır.'), 1100, {'faction_loyalty': 0.05, 'unrest': -0.02}, None),
  ('legal_reform', 'b', 3, N('Diplomatic Law', 'Diplomasi Hukuku'), N('Settled rules for envoys and treaties build trust.', 'Elçiler ve antlaşmalar için yerleşik kurallar güven yaratır.'), 1650, {'diplo': 0.10, 'legit': 0.1}, None),

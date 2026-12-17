@@ -394,6 +394,8 @@ static func apply_effect(s: Dictionary, entry: Dictionary, fx: Dictionary) -> vo
 					MilitarySystem.disband_army(s, aid)
 		"add_regiments":
 			var uid2 := str(fx.get("unit", ""))
+			if Defs.units.has(uid2) and not UnitUtil.is_available(s, cid, uid2):
+				uid2 = UnitUtil.best_of(s, cid, str(Defs.units[uid2]["cls"]))   # keep the grant era-correct for the receiving country
 			if Defs.units.has(uid2):
 				var loc: String = entry["pid"] if entry["pid"] != "" else c["capital"]
 				if s["provinces"][loc]["owner"] != cid:

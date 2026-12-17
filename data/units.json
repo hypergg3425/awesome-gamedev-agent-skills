@@ -1328,7 +1328,8 @@
   "tags": [
    "bow",
    "light"
-  ]
+  ],
+  "year_max": 1750
  },
  "war_elephants": {
   "id": "war_elephants",
@@ -1355,7 +1356,8 @@
   ],
   "countries": [],
   "naval": false,
-  "transport": 0
+  "transport": 0,
+  "year_max": 1860
  },
  "hoplites_phalanx": {
   "id": "hoplites_phalanx",
@@ -1596,6 +1598,7 @@
   "naval": false,
   "transport": 0,
   "year_min": 1600,
+  "year_max": 1914,
   "tags": [
    "firearm"
   ]

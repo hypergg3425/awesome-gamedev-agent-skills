@@ -414,7 +414,7 @@ func _army(s: Dictionary, p: Dictionary) -> void:
 		var rec := Sheet.card(body)
 		Sheet.header(rec, Loc.t("MIL_RECRUIT_HERE"))
 		var shown := 0
-		for uid in UnitUtil.available_units(s, me):
+		for uid in UnitUtil.recruit_list(s, me):
 			var u: Dictionary = Defs.units[uid]
 			var chk := MilitarySystem.can_recruit(s, me, pid, uid)
 			if not chk["ok"] and chk["reason"] in ["RECRUIT_ERR_PORT", "RECRUIT_ERR_TECH"]:
