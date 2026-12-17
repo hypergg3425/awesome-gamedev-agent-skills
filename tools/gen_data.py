@@ -166,7 +166,7 @@ UP = {'spearmen': 'pikemen', 'pikemen': 'musketeers', 'musketeers': 'line_infant
       'fluyt': 'steam_transport',
       # modern chains: targets live in data/units_modern.json (tools/gen_modern_content.py); each is gated by its own tech/year
       'riflemen': 'mechanized_infantry', 'cuirassiers': 'main_battle_tank', 'mounted_rifles': 'attack_helicopter',
-      'rifled_artillery': 'missile_battery',
+      'rifled_artillery': 'missile_battery', 'horse_artillery': 'fighter_squadron', 'rocket_corps': 'fighter_squadron',
       'ironclad': 'destroyer', 'steam_cruiser': 'aircraft_carrier'}
 for _u, _t in UP.items():
     U[_u]['upgrades_to'] = _t

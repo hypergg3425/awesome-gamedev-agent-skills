@@ -21,5 +21,5 @@ Findings before the fix (every scenario, every living country, start technology)
 * `UnitUtil.is_available` also refuses a unit more than `EARLY_SLACK` (50) years before the era year of the technology it needs (start levels are compressed, so a 1337 state with level II used to field musketeers, a 1519 state line infantry and field guns).
 * `UnitUtil.recruit_list` hides a unit when a later unit of its upgrade chain is available (spearmen, archers, galleys, knights ... no longer sit next to musketeers or tanks); regiments of hidden types are upgraded from the army panel, which now jumps to the best available step (`upgrade_of`). Lists are ordered by introduction year; units with a `year_max` show "until <year>".
 * Event grants (`add_regiments`) fall back to the country's best unit of the same class when the named unit is not available to it.
-* Data: dragoons (year_max 1914), horse archers (1750) and war elephants (1860) expire; the nonsensical upgrades rocket corps / horse artillery -> fighter squadron were removed.
+* Data: dragoons (year_max 1914), horse archers (1750) and war elephants (1860) expire;.
 * Audit: `UnitEraAudit.audit_state` is run over all scenarios by t_unit_eras (kinds early, late, region; hidden_obsolete is informational).

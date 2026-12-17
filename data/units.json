@@ -1566,7 +1566,8 @@
   "transport": 0,
   "year_min": 1780,
   "year_max": 1870,
-  "approximate": true
+  "approximate": true,
+  "upgrades_to": "fighter_squadron"
  },
  "dragoons": {
   "id": "dragoons",
@@ -1703,7 +1704,8 @@
    "cavalry_doctrine",
    2
   ],
-  "year_min": 1790
+  "year_min": 1790,
+  "upgrades_to": "fighter_squadron"
  },
  "pontonniers": {
   "id": "pontonniers",
