@@ -10,6 +10,7 @@ static func ensure(s: Dictionary) -> void:
 		s["rebel_hold"] = {}
 	for cid in s["countries"]:
 		ensure_country(s, cid)
+	OrgSystem.ensure(s)
 
 static func ensure_country(s: Dictionary, cid: String) -> void:
 	var c: Dictionary = s["countries"][cid]
@@ -51,14 +52,16 @@ static func economy_phase(s: Dictionary, cid: String) -> void:
 ## runs once per turn after politics
 static func world_phase(s: Dictionary) -> void:
 	CivilWar.process_rebel_holds(s, GS.rng_of(s))
+	OrgSystem.process_turn(s)
 
 static func ai_turn(s: Dictionary, cid: String, personality: String, rng: GameRng) -> void:
 	EconomyDepth.ai_turn(s, cid)
 	FactionsSystem.ai_turn(s, cid, rng)
 	EspionageSystem.ai_turn(s, cid, personality, rng)
+	OrgAi.ai_turn(s, cid, personality, rng)
 
 static func validate(s: Dictionary) -> Array:
-	var errs: Array = []
+	var errs: Array = OrgSystem.validate(s)
 	for cid in s["countries"]:
 		var c: Dictionary = s["countries"][cid]
 		if cid == "REB" or not c.get("alive", false):

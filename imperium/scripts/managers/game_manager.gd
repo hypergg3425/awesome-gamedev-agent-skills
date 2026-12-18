@@ -346,7 +346,16 @@ func cmd_accept_peace_from(wid: String, from: String, terms: Dictionary) -> Dict
 	var r := DiplomacySystem.make_peace(state, wid, from, active_player, terms)
 	return _result(r)
 
+func cmd_org_join(org: String) -> Dictionary:
+	return _result(OrgSystem.join(state, org, active_player))
+
+func cmd_org_leave(org: String) -> Dictionary:
+	return _result(OrgSystem.leave(state, org, active_player))
+
 func cmd_respond_request(req_id: String, accept: bool) -> Dictionary:
+	for r in state["pending_requests"]:
+		if r["id"] == req_id and r["action"] == "org_defend":
+			return _result(OrgDefence.respond(state, req_id, accept))
 	for r in state["pending_requests"]:
 		if r["id"] == req_id and r["action"] == "peace":
 			state["pending_requests"].erase(r)

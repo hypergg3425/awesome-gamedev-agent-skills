@@ -7,6 +7,8 @@ static func request_text(s: Dictionary, r: Dictionary) -> String:
 		var t: Dictionary = r["params"]["terms"]
 		var what := Loc.t("PEACE_OFFER_WHITE") if t.get("white", false) else Loc.t("PEACE_OFFER_TERMS")
 		return Loc.tf("PROPOSAL_PEACE", {"country": GS.country_name(s, r["from"]), "what": what})
+	if r["action"] == "org_defend":
+		return Loc.tf("PROPOSAL_ORG_CALL", {"org": OrgData.name_of(str(r["params"]["org"])), "country": GS.country_name(s, r["from"])})
 	return Loc.tf("PROPOSAL_GENERIC", {"country": GS.country_name(s, r["from"]), "action": Loc.t("ACT_" + str(r["action"]).to_upper())})
 
 static func show_request(host: Control, r: Dictionary) -> void:

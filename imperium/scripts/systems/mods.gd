@@ -30,6 +30,7 @@ static func country(s: Dictionary, cid: String) -> Dictionary:
 	m = _static_part(s, cid, c, gov).duplicate()
 	_add(m, c.get("mods", {}))
 	_add(m, DoctrineSystem.mods_of(s, c))
+	_add(m, OrgSystem.mods_of(s, cid))
 	for tm in c.get("temp_mods", []):
 		if int(tm.get("until", 0)) >= int(s["turn"]):
 			_add(m, tm.get("mods", {}))

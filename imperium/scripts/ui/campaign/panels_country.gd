@@ -50,6 +50,7 @@ static func _overview(b: VBoxContainer, screen: CampaignScreen) -> void:
 	Sheet.kv(st, Loc.t("C_MILITARY"), "%s %s" % [UI.fmt(UnitUtil.country_regiments(s, cid)), Loc.t("UI_REGIMENTS")])
 	Sheet.kv(st, Loc.t("C_STABILITY"), "%d" % int(c["stability"]))
 	Sheet.kv(st, Loc.t("C_PRESTIGE"), UI.fmt(float(c["prestige"])))
+	PanelsOrgs.badge(st, cid)
 	UiDetail.fold(st, "country:state", UiDetail.NORMAL, func(p: Control) -> void:
 		Sheet.kv(p, Loc.t("C_RELIGION"), Fmt.religion_name(c["religion"]))
 		Sheet.kv(p, Loc.t("C_TECH"), "%s / 4" % Util.dec(TechSystem.avg_level(c), 1))

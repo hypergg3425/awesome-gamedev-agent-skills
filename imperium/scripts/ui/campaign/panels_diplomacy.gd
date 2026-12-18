@@ -13,6 +13,7 @@ static func build(sheet: Sheet, screen: CampaignScreen) -> void:
 	_sheet = sheet
 	sheet.add_tab("relations", "TAB_RELATIONS", func(b: VBoxContainer) -> void: _relations(b, screen))
 	sheet.add_tab("proposals", "TAB_PROPOSALS", func(b: VBoxContainer) -> void: _proposals(b, screen))
+	PanelsOrgs.build(sheet, screen)
 
 static func focus_country(cid: String) -> void:
 	focus_cid = cid
@@ -147,6 +148,7 @@ static func _country_detail(b: VBoxContainer, screen: CampaignScreen, oid: Strin
 		Sheet.kv(p, Loc.t("DIPLO_TRUST"), "%d" % int(float(r["trust"])))
 		Sheet.kv(p, Loc.t("C_RELIGION"), Fmt.religion_name(oc["religion"]))
 		Sheet.kv(p, Loc.t("C_INFAMY"), "%d" % int(float(oc.get("infamy", 0.0)))))
+	PanelsOrgs.badge(top, oid)
 	var ol := GS.overlord_of(s, oid)
 	if ol != "":
 		Sheet.kv(top, Loc.t("DIPLO_OVERLORD"), GS.country_name(s, ol))

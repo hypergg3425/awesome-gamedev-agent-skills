@@ -3423,6 +3423,22 @@
 "en": "Objective achieved: {obj}.",
 "tr": "Hedef gerçekleşti: {obj}."
 },
+"HIST_ORG_EXPELLED": {
+"en": "Expelled from {org}.",
+"tr": "{org} örgütünden çıkarıldı."
+},
+"HIST_ORG_FOUNDED": {
+"en": "{org} was founded.",
+"tr": "{org} kuruldu."
+},
+"HIST_ORG_JOINED": {
+"en": "Joined {org}.",
+"tr": "{org} örgütüne katıldı."
+},
+"HIST_ORG_LEFT": {
+"en": "Left {org}.",
+"tr": "{org} örgütünden ayrıldı."
+},
 "HIST_PEACE_LOST": {
 "en": "Lost a war to {other}.",
 "tr": "{other} karşısında savaş kaybedildi."
@@ -4775,6 +4791,50 @@
 "en": "Objective achieved: {obj}",
 "tr": "Hedef gerçekleşti: {obj}"
 },
+"NOTE_ORG_ALLY_CALLED": {
+"en": "{org}: {other} entered the war to defend a member.",
+"tr": "{org}: {other} bir üyeyi savunmak için savaşa girdi."
+},
+"NOTE_ORG_CALL": {
+"en": "{org}: {other} was attacked and calls you to arms.",
+"tr": "{org}: {other} saldırıya uğradı ve sizi savaşa çağırıyor."
+},
+"NOTE_ORG_CONDEMN": {
+"en": "{org}: {other} was condemned.",
+"tr": "{org}: {other} kınandı."
+},
+"NOTE_ORG_DISSOLVED": {
+"en": "{org} has dissolved.",
+"tr": "{org} dağıldı."
+},
+"NOTE_ORG_EXPELLED": {
+"en": "{org}: {other} was expelled.",
+"tr": "{org}: {other} üyelikten çıkarıldı."
+},
+"NOTE_ORG_FOUNDED": {
+"en": "{org} is founded.",
+"tr": "{org} kuruldu."
+},
+"NOTE_ORG_JOINED": {
+"en": "{org}: {other} joined.",
+"tr": "{org}: {other} üye oldu."
+},
+"NOTE_ORG_JOINED_WAR": {
+"en": "{org}: we joined the war to defend {other}.",
+"tr": "{org}: {other} savunması için savaşa katıldık."
+},
+"NOTE_ORG_PEACE_CALL": {
+"en": "{org} calls for peace; war exhaustion grows.",
+"tr": "{org} barış çağrısı yaptı; savaş yorgunluğu artıyor."
+},
+"NOTE_ORG_SANCTION": {
+"en": "{org}: sanctions on {other}.",
+"tr": "{org}: {other} yaptırım altına alındı."
+},
+"NOTE_ORG_VETO": {
+"en": "{org}: a resolution was vetoed by {other}.",
+"tr": "{org}: karar {other} tarafından veto edildi."
+},
 "NOTE_OUTBREAK": {
 "en": "A disease outbreak strikes {province}.",
 "tr": "{province} eyaletinde salgın çıktı."
@@ -4947,6 +5007,194 @@
 "en": "Your goals",
 "tr": "Hedefleriniz"
 },
+"ORG_APPROX": {
+"en": "Membership is approximate.",
+"tr": "Üyelik yaklaşıktır."
+},
+"ORG_BLOCS": {
+"en": "Blocs",
+"tr": "Bloklar"
+},
+"ORG_BONUS": {
+"en": "Bonus",
+"tr": "Avantaj"
+},
+"ORG_B_DIPLO": {
+"en": "diplomacy",
+"tr": "diplomasi"
+},
+"ORG_B_MORALE": {
+"en": "morale",
+"tr": "moral"
+},
+"ORG_B_RESEARCH": {
+"en": "research",
+"tr": "araştırma"
+},
+"ORG_B_TAX": {
+"en": "tax",
+"tr": "vergi"
+},
+"ORG_B_TRADE": {
+"en": "trade",
+"tr": "ticaret"
+},
+"ORG_DEFENCE": {
+"en": "Defence",
+"tr": "Savunma"
+},
+"ORG_DEF_BINDING": {
+"en": "Binding",
+"tr": "Bağlayıcı"
+},
+"ORG_DEF_CONSULT": {
+"en": "Consultative",
+"tr": "Danışmalı"
+},
+"ORG_DEF_NONE": {
+"en": "None",
+"tr": "Yok"
+},
+"ORG_ERR_CANNOT_JOIN": {
+"en": "You cannot join this war.",
+"tr": "Bu savaşa katılamazsınız."
+},
+"ORG_ERR_CLOSED": {
+"en": "Membership is by invitation only.",
+"tr": "Üyelik yalnızca davetle."
+},
+"ORG_ERR_COOLDOWN": {
+"en": "You left recently. Wait {turns} more turns.",
+"tr": "Yakın zamanda ayrıldınız. {turns} tur daha bekleyin."
+},
+"ORG_ERR_GOV": {
+"en": "Your government type is not accepted.",
+"tr": "Yönetim biçiminiz kabul edilmiyor."
+},
+"ORG_ERR_INACTIVE": {
+"en": "This organization is not active.",
+"tr": "Bu örgüt etkin değil."
+},
+"ORG_ERR_INVALID": {
+"en": "This country cannot join.",
+"tr": "Bu ülke katılamaz."
+},
+"ORG_ERR_MEMBER": {
+"en": "Already a member.",
+"tr": "Zaten üyesiniz."
+},
+"ORG_ERR_NOT_MEMBER": {
+"en": "Not a member.",
+"tr": "Üye değilsiniz."
+},
+"ORG_ERR_OPINION": {
+"en": "Members think too little of you ({have}, need {need}).",
+"tr": "Üyeler sizi yeterince sevmiyor ({have}, gereken {need})."
+},
+"ORG_ERR_REGION": {
+"en": "You must border a member.",
+"tr": "Bir üyeyle sınır komşusu olmalısınız."
+},
+"ORG_ERR_WAR": {
+"en": "You are at war with a member: {country}.",
+"tr": "Bir üyeyle savaştasınız: {country}."
+},
+"ORG_FORMS": {
+"en": "Forms {year}",
+"tr": "Kuruluş {year}"
+},
+"ORG_FOUNDED": {
+"en": "Founded",
+"tr": "Kuruluş"
+},
+"ORG_INTRO": {
+"en": "Alliances, unions and world bodies. Tap one for its rules.",
+"tr": "İttifaklar, birlikler ve dünya kuruluşları. Kuralları için dokunun."
+},
+"ORG_JOIN": {
+"en": "Join",
+"tr": "Katıl"
+},
+"ORG_JOINED_TOAST": {
+"en": "Joined: {org}",
+"tr": "Katıldınız: {org}"
+},
+"ORG_LEAVE": {
+"en": "Leave",
+"tr": "Ayrıl"
+},
+"ORG_LEAVE_CONFIRM": {
+"en": "Leave {org}? It costs {prestige} prestige and you cannot rejoin for {turns} turns.",
+"tr": "{org} örgütünden ayrılınsın mı? {prestige} prestij kaybedersiniz ve {turns} tur yeniden katılamazsınız."
+},
+"ORG_LEFT_TOAST": {
+"en": "Left: {org}",
+"tr": "Ayrıldınız: {org}"
+},
+"ORG_MEMBER": {
+"en": "Member",
+"tr": "Üye"
+},
+"ORG_MEMBERS": {
+"en": "Members",
+"tr": "Üyeler"
+},
+"ORG_NONE": {
+"en": "No organizations exist in this scenario.",
+"tr": "Bu senaryoda örgüt yok."
+},
+"ORG_NOTE_ECONOMIC_UNION": {
+"en": "Members trade more easily and grow closer. A member that attacks another member is expelled.",
+"tr": "Üyeler daha kolay ticaret yapar ve birbirine yakınlaşır. Başka bir üyeye saldıran üye çıkarılır."
+},
+"ORG_NOTE_MILITARY_ALLIANCE": {
+"en": "An attack on a member calls the others to arms. A member that attacks another member is expelled.",
+"tr": "Bir üyeye saldırı, diğer üyeleri savaşa çağırır. Başka bir üyeye saldıran üye çıkarılır."
+},
+"ORG_NOTE_REGIONAL_LEAGUE": {
+"en": "A regional league: members grow closer and gain a small bonus.",
+"tr": "Bölgesel lig: üyeler yakınlaşır ve küçük bir bonus alır."
+},
+"ORG_NOTE_TRADE_BLOC": {
+"en": "A trade bloc: members gain a small trade bonus and grow closer.",
+"tr": "Ticaret bloğu: üyeler küçük bir ticaret bonusu alır ve yakınlaşır."
+},
+"ORG_NOTE_WORLD_BODY": {
+"en": "Votes on condemnation, sanctions and peace calls against an aggressor. Veto holders can block them.",
+"tr": "Saldırgana karşı kınama, yaptırım ve barış çağrısı oylar. Veto sahipleri engelleyebilir."
+},
+"ORG_SHOW_MEMBERS": {
+"en": "Members",
+"tr": "Üyeler"
+},
+"ORG_TYPE": {
+"en": "Type",
+"tr": "Tür"
+},
+"ORG_TYPE_ECONOMIC_UNION": {
+"en": "Economic union",
+"tr": "Ekonomik birlik"
+},
+"ORG_TYPE_MILITARY_ALLIANCE": {
+"en": "Military alliance",
+"tr": "Askeri ittifak"
+},
+"ORG_TYPE_REGIONAL_LEAGUE": {
+"en": "Regional league",
+"tr": "Bölgesel lig"
+},
+"ORG_TYPE_TRADE_BLOC": {
+"en": "Trade bloc",
+"tr": "Ticaret bloğu"
+},
+"ORG_TYPE_WORLD_BODY": {
+"en": "World body",
+"tr": "Dünya kuruluşu"
+},
+"ORG_VETO": {
+"en": "Veto",
+"tr": "Veto hakkı"
+},
 "OVL_FRAME": {
 "en": "Frame {ms} ms ({fps} fps), worst {worst} ms",
 "tr": "Kare {ms} ms ({fps} k/sn), en kötü {worst} ms"
@@ -5098,6 +5346,10 @@
 "PROPOSAL_GENERIC": {
 "en": "{country} proposes: {action}.",
 "tr": "{country} öneriyor: {action}."
+},
+"PROPOSAL_ORG_CALL": {
+"en": "{org}: {country} was attacked. Join the war to defend it?",
+"tr": "{org}: {country} saldırıya uğradı. Savunması için savaşa katılalım mı?"
 },
 "PROPOSAL_PEACE": {
 "en": "{country} offers {what}.",
@@ -6106,6 +6358,10 @@
 "TAB_OBJECTIVES": {
 "en": "Objectives",
 "tr": "Hedefler"
+},
+"TAB_ORGS": {
+"en": "Organizations",
+"tr": "Örgütler"
 },
 "TAB_OVERVIEW": {
 "en": "Overview",
