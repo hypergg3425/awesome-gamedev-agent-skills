@@ -994,6 +994,7 @@ static func _target_opinion_r(s: Dictionary, a: String, b: String, r: Dictionary
 	t -= float(claim_count(s, b, a)) * 6.0     # b has claims on a
 	t -= float(cb.get("infamy", 0.0)) * 0.5
 	t += Mods.get_mod(s, b, "diplo") * 15.0
+	t += OrgSystem.bloc_affinity(s, a, b)
 	if DynastySystem.married(s, a, b):
 		t += 20.0
 	t -= float(r["wars_fought"]) * 8.0

@@ -11,6 +11,8 @@ static func resolve_params(s: Dictionary, params: Dictionary) -> Dictionary:
 				out[k] = Defs.province_name_in(s, str(v))
 			"country", "other", "by", "cid", "winner":
 				out[k] = GS.country_name(s, str(v)) if s["countries"].has(str(v)) else str(v)
+			"org":
+				out[k] = OrgData.name_of(str(v))
 			"tech":
 				out[k] = Defs.tech_name(str(v))
 			"b":

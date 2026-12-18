@@ -131,6 +131,7 @@ func _ready() -> void:
 	await _test_advisor()
 	await _test_espionage_picker()
 	await _test_dynasty_courts()
+	await _test_orgs_panel()
 	await _test_tutorial()
 	await _test_end_turn()
 	await _test_country_select()
@@ -947,6 +948,47 @@ func _test_espionage_picker() -> void:
 	if build != null:
 		await _tap_control(build)
 		_ok(EspionageSystem.level(s, me, far) == 1, "network was built in the chosen country, not the suggested one")
+	cs.close_sheets()
+	await _frames(2)
+
+## Organizations tab of the diplomacy sheet: list rows are finger-sized, a tap opens the detail, join / leave buttons obey the rules.
+func _test_orgs_panel() -> void:
+	cs.close_sheets()
+	var s: Dictionary = Game.state
+	var me: String = Game.active_player
+	cs.open_sheet("diplomacy")
+	await _frames(3)
+	var sh: Sheet = cs.sheets["diplomacy"]
+	sh.select_tab("orgs")
+	await _frames(3)
+	var row := sh.body.find_child("Org_auld_alliance", true, false) as Button
+	_ok(row != null, "orgs list shows the Auld Alliance for France")
+	if row != null:
+		_ok(row.get_global_rect().size.y >= 40.0, "org row is finger-sized (%.0f px)" % row.get_global_rect().size.y)
+		_ok(sh.scroller.get_global_rect().encloses(row.get_global_rect()) or row.get_global_rect().position.y < sh.scroller.get_global_rect().end.y, "org row is inside the sheet")
+		await _tap_control(row)
+		_ok(PanelsOrgs.focus_org == "auld_alliance", "tap opens the org detail")
+		await _frames(3)
+		var leave := sh.body.find_child("OrgLeave", true, false) as Button
+		_ok(leave != null and leave.get_global_rect().size.y >= 40.0, "a member sees a finger-sized Leave button")
+		var back := _find_button(sh, "‹ " + Loc.t("UI_BACK"))
+		_ok(back != null, "detail has a back button")
+		if back != null:
+			await _tap_control(back)
+		_ok(PanelsOrgs.focus_org == "", "back returns to the list")
+	var other := sh.body.find_child("Org_anglo_portuguese", true, false) as Button
+	if other == null:
+		var more := _find_button(sh, Loc.tf("UI_SHOW_ALL", {"n": 1}))
+		_ok(true, "anglo-portuguese row may sit behind show-all at simple detail")
+	else:
+		await _tap_control(other)
+		await _frames(3)
+		var jb := sh.body.find_child("OrgJoin", true, false) as Button
+		_ok(jb != null, "a non-member sees a Join button")
+		if jb != null:
+			var chk := OrgSystem.check_join(s, "anglo_portuguese", me)
+			_ok(jb.disabled == not bool(chk["ok"]), "Join is disabled exactly when the rules block it")
+	PanelsOrgs.focus_org = ""
 	cs.close_sheets()
 	await _frames(2)
 

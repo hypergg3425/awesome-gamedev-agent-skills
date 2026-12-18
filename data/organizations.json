@@ -1,0 +1,2056 @@
+{
+ "version": 1,
+ "orgs": [
+  {
+   "id": "auld_alliance",
+   "type": "military_alliance",
+   "name": {
+    "en": "Auld Alliance",
+    "tr": "Eski İttifak (Auld Alliance)"
+   },
+   "short": {
+    "en": "Auld",
+    "tr": "Eski"
+   },
+   "founded": 1295,
+   "dissolved": 1560,
+   "rules": {
+    "defence": "consult",
+    "reach": "border",
+    "min_opinion": 0,
+    "open": true
+   },
+   "scenarios": {
+    "medieval_europe": {
+     "members": [
+      "SCO",
+      "FRA"
+     ]
+    },
+    "hundred_years_war": {
+     "members": [
+      "SCO",
+      "FRA"
+     ]
+    },
+    "fall_of_constantinople": {
+     "members": [
+      "SCO",
+      "FRA"
+     ]
+    },
+    "early_modern": {
+     "members": [
+      "SCO",
+      "FRA"
+     ]
+    }
+   }
+  },
+  {
+   "id": "anglo_portuguese",
+   "type": "military_alliance",
+   "name": {
+    "en": "Anglo-Portuguese Alliance",
+    "tr": "İngiliz-Portekiz İttifakı"
+   },
+   "short": {
+    "en": "Anglo-Port.",
+    "tr": "İng.-Port."
+   },
+   "founded": 1373,
+   "rules": {
+    "defence": "binding",
+    "reach": "border",
+    "min_opinion": 0,
+    "open": true
+   },
+   "scenarios": {
+    "hundred_years_war": {
+     "members": [
+      "ENG",
+      "POR"
+     ]
+    },
+    "fall_of_constantinople": {
+     "members": [
+      "ENG",
+      "POR"
+     ]
+    },
+    "early_modern": {
+     "members": [
+      "ENG",
+      "POR"
+     ]
+    },
+    "westphalia": {
+     "members": [
+      "ENG",
+      "POR"
+     ]
+    },
+    "age_of_revolutions": {
+     "members": [
+      "GBR",
+      "POR"
+     ]
+    },
+    "austerlitz": {
+     "members": [
+      "GBR",
+      "POR"
+     ]
+    },
+    "industrial_era": {
+     "members": [
+      "GBR",
+      "POR"
+     ]
+    },
+    "july_crisis_1914": {
+     "members": [
+      "GBR",
+      "POR"
+     ]
+    },
+    "modern_world": {
+     "members": [
+      "GBR",
+      "PRT"
+     ]
+    }
+   }
+  },
+  {
+   "id": "italic_league",
+   "type": "military_alliance",
+   "name": {
+    "en": "Italic League (Lodi)",
+    "tr": "İtalik Lig (Lodi)"
+   },
+   "short": {
+    "en": "Italic",
+    "tr": "İtalik"
+   },
+   "founded": 1455,
+   "dissolved": 1494,
+   "rules": {
+    "defence": "consult",
+    "reach": "border",
+    "min_opinion": 0,
+    "open": true
+   },
+   "scenarios": {
+    "fall_of_constantinople": {
+     "members": [
+      "MIL",
+      "VEN",
+      "FLO",
+      "NAP",
+      "PAP"
+     ],
+     "approximate": true
+    }
+   }
+  },
+  {
+   "id": "league_of_cognac",
+   "type": "military_alliance",
+   "name": {
+    "en": "League of Cognac",
+    "tr": "Cognac Ligi"
+   },
+   "short": {
+    "en": "Cognac",
+    "tr": "Cognac"
+   },
+   "founded": 1526,
+   "dissolved": 1530,
+   "rules": {
+    "defence": "consult",
+    "reach": "border",
+    "min_opinion": 0,
+    "open": true
+   },
+   "approximate": true,
+   "scenarios": {
+    "early_modern": {
+     "members": [
+      "FRA",
+      "PAP",
+      "VEN",
+      "FLO"
+     ],
+     "approximate": true
+    }
+   }
+  },
+  {
+   "id": "schmalkaldic_league",
+   "type": "military_alliance",
+   "name": {
+    "en": "Schmalkaldic League",
+    "tr": "Schmalkalden Birliği"
+   },
+   "short": {
+    "en": "Schmalk.",
+    "tr": "Schmalk."
+   },
+   "founded": 1531,
+   "dissolved": 1547,
+   "rules": {
+    "defence": "binding",
+    "reach": "border",
+    "min_opinion": 0,
+    "open": true
+   },
+   "approximate": true,
+   "scenarios": {
+    "early_modern": {
+     "members": [
+      "SAX",
+      "BSW"
+     ],
+     "approximate": true
+    }
+   }
+  },
+  {
+   "id": "holy_league_1571",
+   "type": "military_alliance",
+   "name": {
+    "en": "Holy League (1571)",
+    "tr": "Kutsal Birlik (1571)"
+   },
+   "short": {
+    "en": "Holy L.",
+    "tr": "Kutsal B."
+   },
+   "founded": 1571,
+   "dissolved": 1573,
+   "rules": {
+    "defence": "consult",
+    "reach": "border",
+    "min_opinion": 0,
+    "open": true
+   },
+   "approximate": true,
+   "scenarios": {
+    "early_modern": {
+     "members": [
+      "PAP",
+      "SPA",
+      "VEN",
+      "GEN",
+      "SAV"
+     ],
+     "approximate": true
+    }
+   }
+  },
+  {
+   "id": "rhine_league_1658",
+   "type": "military_alliance",
+   "name": {
+    "en": "League of the Rhine (1658)",
+    "tr": "Ren Birliği (1658)"
+   },
+   "short": {
+    "en": "Rhine L.",
+    "tr": "Ren B."
+   },
+   "founded": 1658,
+   "dissolved": 1668,
+   "rules": {
+    "defence": "consult",
+    "reach": "border",
+    "min_opinion": 0,
+    "open": true
+   },
+   "approximate": true,
+   "scenarios": {
+    "westphalia": {
+     "members": [
+      "SWE",
+      "HES",
+      "BSW"
+     ],
+     "approximate": true
+    }
+   }
+  },
+  {
+   "id": "triple_alliance_1668",
+   "type": "military_alliance",
+   "name": {
+    "en": "Triple Alliance (1668)",
+    "tr": "Üçlü İttifak (1668)"
+   },
+   "short": {
+    "en": "Triple 1668",
+    "tr": "Üçlü 1668"
+   },
+   "founded": 1668,
+   "dissolved": 1672,
+   "rules": {
+    "defence": "binding",
+    "reach": "border",
+    "min_opinion": 0,
+    "open": true
+   },
+   "scenarios": {
+    "westphalia": {
+     "members": [
+      "ENG",
+      "NLD",
+      "SWE"
+     ]
+    }
+   }
+  },
+  {
+   "id": "triple_alliance_1788",
+   "type": "military_alliance",
+   "name": {
+    "en": "Triple Alliance (1788)",
+    "tr": "Üçlü İttifak (1788)"
+   },
+   "short": {
+    "en": "Triple 1788",
+    "tr": "Üçlü 1788"
+   },
+   "founded": 1788,
+   "dissolved": 1795,
+   "rules": {
+    "defence": "binding",
+    "reach": "border",
+    "min_opinion": 0,
+    "open": true
+   },
+   "scenarios": {
+    "age_of_revolutions": {
+     "members": [
+      "GBR",
+      "PRU",
+      "NLD"
+     ]
+    }
+   }
+  },
+  {
+   "id": "family_compact",
+   "type": "military_alliance",
+   "name": {
+    "en": "Bourbon Family Compact",
+    "tr": "Bourbon Aile Misakı"
+   },
+   "short": {
+    "en": "Compact",
+    "tr": "Misak"
+   },
+   "founded": 1761,
+   "dissolved": 1792,
+   "rules": {
+    "defence": "binding",
+    "reach": "border",
+    "min_opinion": 0,
+    "open": true
+   },
+   "scenarios": {
+    "age_of_revolutions": {
+     "members": [
+      "FRA",
+      "SPA"
+     ]
+    }
+   }
+  },
+  {
+   "id": "austro_russian_1781",
+   "type": "military_alliance",
+   "name": {
+    "en": "Austro-Russian Alliance",
+    "tr": "Avusturya-Rus İttifakı"
+   },
+   "short": {
+    "en": "Aus.-Rus.",
+    "tr": "Avs.-Rus"
+   },
+   "founded": 1781,
+   "dissolved": 1792,
+   "rules": {
+    "defence": "binding",
+    "reach": "border",
+    "min_opinion": 0,
+    "open": true
+   },
+   "approximate": true,
+   "scenarios": {
+    "age_of_revolutions": {
+     "members": [
+      "AUT",
+      "RUS"
+     ]
+    }
+   }
+  },
+  {
+   "id": "first_coalition",
+   "type": "military_alliance",
+   "name": {
+    "en": "First Coalition",
+    "tr": "Birinci Koalisyon"
+   },
+   "short": {
+    "en": "1st Coal.",
+    "tr": "1. Koal."
+   },
+   "founded": 1793,
+   "dissolved": 1797,
+   "rules": {
+    "defence": "consult",
+    "reach": "border",
+    "min_opinion": 0,
+    "open": true
+   },
+   "approximate": true,
+   "scenarios": {
+    "age_of_revolutions": {
+     "members": [
+      "GBR",
+      "AUT",
+      "PRU",
+      "SPA",
+      "NLD",
+      "NAP",
+      "POR"
+     ],
+     "approximate": true
+    }
+   }
+  },
+  {
+   "id": "third_coalition",
+   "type": "military_alliance",
+   "name": {
+    "en": "Third Coalition",
+    "tr": "Üçüncü Koalisyon"
+   },
+   "short": {
+    "en": "3rd Coal.",
+    "tr": "3. Koal."
+   },
+   "founded": 1805,
+   "dissolved": 1806,
+   "rules": {
+    "defence": "consult",
+    "reach": "border",
+    "min_opinion": 0,
+    "open": true
+   },
+   "scenarios": {
+    "austerlitz": {
+     "members": [
+      "GBR",
+      "RUS",
+      "AUT",
+      "SWE",
+      "NAP"
+     ]
+    }
+   }
+  },
+  {
+   "id": "rhine_confederation",
+   "type": "military_alliance",
+   "name": {
+    "en": "Confederation of the Rhine",
+    "tr": "Ren Konfederasyonu"
+   },
+   "short": {
+    "en": "Rhine Conf.",
+    "tr": "Ren Konf."
+   },
+   "founded": 1806,
+   "dissolved": 1813,
+   "rules": {
+    "defence": "binding",
+    "reach": "border",
+    "min_opinion": 0,
+    "open": true
+   },
+   "approximate": true,
+   "scenarios": {
+    "austerlitz": {
+     "members": [
+      "BAV",
+      "WUR",
+      "SAX"
+     ],
+     "approximate": true
+    }
+   }
+  },
+  {
+   "id": "holy_alliance",
+   "type": "military_alliance",
+   "name": {
+    "en": "Holy Alliance",
+    "tr": "Kutsal İttifak"
+   },
+   "short": {
+    "en": "Holy All.",
+    "tr": "Kutsal İtt."
+   },
+   "founded": 1815,
+   "dissolved": 1848,
+   "rules": {
+    "defence": "consult",
+    "reach": "border",
+    "min_opinion": 0,
+    "open": true
+   },
+   "approximate": true,
+   "scenarios": {
+    "age_of_revolutions": {
+     "members": [
+      "RUS",
+      "AUT",
+      "PRU"
+     ]
+    },
+    "austerlitz": {
+     "members": [
+      "RUS",
+      "AUT",
+      "PRU"
+     ]
+    }
+   }
+  },
+  {
+   "id": "concert_of_europe",
+   "type": "world_body",
+   "name": {
+    "en": "Concert of Europe",
+    "tr": "Avrupa Uyumu"
+   },
+   "short": {
+    "en": "Concert",
+    "tr": "Uyum"
+   },
+   "founded": 1815,
+   "dissolved": 1914,
+   "rules": {
+    "defence": "none",
+    "reach": "global",
+    "min_opinion": 0,
+    "open": true,
+    "bonus": {
+     "diplo": 0.02
+    }
+   },
+   "approximate": true,
+   "scenarios": {
+    "age_of_revolutions": {
+     "members": [
+      "GBR",
+      "RUS",
+      "AUT",
+      "PRU",
+      "FRA"
+     ],
+     "approximate": true
+    },
+    "austerlitz": {
+     "members": [
+      "GBR",
+      "RUS",
+      "AUT",
+      "PRU",
+      "FRA"
+     ],
+     "approximate": true
+    },
+    "industrial_era": {
+     "members": [
+      "GBR",
+      "FRA",
+      "RUS",
+      "AUH",
+      "ITA",
+      "GER"
+     ],
+     "approximate": true
+    }
+   }
+  },
+  {
+   "id": "latin_monetary_union",
+   "type": "economic_union",
+   "name": {
+    "en": "Latin Monetary Union",
+    "tr": "Latin Para Birliği"
+   },
+   "short": {
+    "en": "LMU",
+    "tr": "LPB"
+   },
+   "founded": 1865,
+   "dissolved": 1927,
+   "rules": {
+    "defence": "none",
+    "reach": "border",
+    "min_opinion": 0,
+    "open": true,
+    "bonus": {
+     "trade": 0.02
+    }
+   },
+   "approximate": true,
+   "scenarios": {
+    "industrial_era": {
+     "members": [
+      "FRA",
+      "ITA",
+      "BEL",
+      "SWI",
+      "GRE",
+      "SPA"
+     ],
+     "approximate": true
+    },
+    "july_crisis_1914": {
+     "members": [
+      "FRA",
+      "ITA",
+      "BEL",
+      "CHE",
+      "GRE"
+     ],
+     "approximate": true
+    }
+   }
+  },
+  {
+   "id": "scandinavian_monetary_union",
+   "type": "economic_union",
+   "name": {
+    "en": "Scandinavian Monetary Union",
+    "tr": "İskandinav Para Birliği"
+   },
+   "short": {
+    "en": "SMU",
+    "tr": "İPB"
+   },
+   "founded": 1873,
+   "dissolved": 1924,
+   "rules": {
+    "defence": "none",
+    "reach": "border",
+    "min_opinion": 0,
+    "open": true,
+    "bonus": {
+     "trade": 0.02
+    }
+   },
+   "scenarios": {
+    "industrial_era": {
+     "members": [
+      "DEN",
+      "SWN"
+     ]
+    },
+    "july_crisis_1914": {
+     "members": [
+      "DNK",
+      "SWE",
+      "NOR"
+     ]
+    }
+   }
+  },
+  {
+   "id": "three_emperors_league",
+   "type": "military_alliance",
+   "name": {
+    "en": "Three Emperors' League",
+    "tr": "Üç İmparator Birliği"
+   },
+   "short": {
+    "en": "3 Emp.",
+    "tr": "3 İmp."
+   },
+   "founded": 1873,
+   "dissolved": 1887,
+   "rules": {
+    "defence": "consult",
+    "reach": "border",
+    "min_opinion": 0,
+    "open": true
+   },
+   "scenarios": {
+    "industrial_era": {
+     "members": [
+      "GER",
+      "AUH",
+      "RUS"
+     ]
+    }
+   }
+  },
+  {
+   "id": "triple_alliance_1882",
+   "type": "military_alliance",
+   "name": {
+    "en": "Triple Alliance (1882)",
+    "tr": "Üçlü İttifak (1882)"
+   },
+   "short": {
+    "en": "Triple 1882",
+    "tr": "Üçlü 1882"
+   },
+   "founded": 1882,
+   "dissolved": 1915,
+   "rules": {
+    "defence": "binding",
+    "reach": "border",
+    "min_opinion": 0,
+    "open": true
+   },
+   "scenarios": {
+    "industrial_era": {
+     "members": [
+      "GER",
+      "AUH",
+      "ITA"
+     ]
+    },
+    "july_crisis_1914": {
+     "members": [
+      "GER",
+      "AUH",
+      "ITA"
+     ],
+     "approximate": true
+    }
+   }
+  },
+  {
+   "id": "franco_russian_alliance",
+   "type": "military_alliance",
+   "name": {
+    "en": "Franco-Russian Alliance",
+    "tr": "Fransız-Rus İttifakı"
+   },
+   "short": {
+    "en": "Fr.-Rus.",
+    "tr": "Fr.-Rus"
+   },
+   "founded": 1894,
+   "dissolved": 1917,
+   "rules": {
+    "defence": "binding",
+    "reach": "border",
+    "min_opinion": 0,
+    "open": true
+   },
+   "scenarios": {
+    "industrial_era": {
+     "members": [
+      "FRA",
+      "RUS"
+     ]
+    },
+    "july_crisis_1914": {
+     "members": [
+      "FRA",
+      "RUS"
+     ]
+    }
+   }
+  },
+  {
+   "id": "anglo_japanese_alliance",
+   "type": "military_alliance",
+   "name": {
+    "en": "Anglo-Japanese Alliance",
+    "tr": "İngiliz-Japon İttifakı"
+   },
+   "short": {
+    "en": "Anglo-Jap.",
+    "tr": "İng.-Jap."
+   },
+   "founded": 1902,
+   "dissolved": 1923,
+   "rules": {
+    "defence": "binding",
+    "reach": "border",
+    "min_opinion": 0,
+    "open": true
+   },
+   "scenarios": {
+    "industrial_era": {
+     "members": [
+      "GBR",
+      "JPN"
+     ]
+    },
+    "july_crisis_1914": {
+     "members": [
+      "GBR",
+      "JPN"
+     ]
+    }
+   }
+  },
+  {
+   "id": "triple_entente",
+   "type": "military_alliance",
+   "name": {
+    "en": "Triple Entente",
+    "tr": "Üçlü Antant"
+   },
+   "short": {
+    "en": "Entente",
+    "tr": "Antant"
+   },
+   "founded": 1907,
+   "dissolved": 1918,
+   "rules": {
+    "defence": "consult",
+    "reach": "border",
+    "min_opinion": 0,
+    "open": true
+   },
+   "scenarios": {
+    "industrial_era": {
+     "members": [
+      "GBR",
+      "FRA",
+      "RUS"
+     ]
+    },
+    "july_crisis_1914": {
+     "members": [
+      "GBR",
+      "FRA",
+      "RUS"
+     ]
+    }
+   }
+  },
+  {
+   "id": "pan_american_union",
+   "type": "regional_league",
+   "name": {
+    "en": "Pan-American Union",
+    "tr": "Pan-Amerikan Birliği"
+   },
+   "short": {
+    "en": "PAU",
+    "tr": "PAB"
+   },
+   "founded": 1890,
+   "rules": {
+    "defence": "none",
+    "reach": "border",
+    "min_opinion": 0,
+    "open": true,
+    "bonus": {
+     "trade": 0.01
+    }
+   },
+   "approximate": true,
+   "scenarios": {
+    "industrial_era": {
+     "members": [
+      "USA",
+      "MEX",
+      "GTM",
+      "HND",
+      "SLV",
+      "NIC",
+      "CRI",
+      "HTI",
+      "DOM",
+      "BRA",
+      "ARG",
+      "CHL",
+      "URU",
+      "PAR",
+      "BOL",
+      "PER",
+      "ECU",
+      "COL",
+      "VNZ"
+     ],
+     "approximate": true
+    },
+    "july_crisis_1914": {
+     "members": [
+      "USA",
+      "MEX",
+      "GTM",
+      "HND",
+      "SLV",
+      "NIC",
+      "CRI",
+      "PAN",
+      "CUB",
+      "HTI",
+      "DOM",
+      "COL",
+      "VEN",
+      "ECU",
+      "PER",
+      "BRA",
+      "BOL",
+      "PRY",
+      "URY",
+      "ARG",
+      "CHL"
+     ],
+     "approximate": true
+    }
+   }
+  },
+  {
+   "id": "nato",
+   "type": "military_alliance",
+   "name": {
+    "en": "NATO",
+    "tr": "NATO (Kuzey Atlantik İttifakı)"
+   },
+   "short": {
+    "en": "NATO",
+    "tr": "NATO"
+   },
+   "founded": 1949,
+   "rules": {
+    "defence": "binding",
+    "reach": "border",
+    "min_opinion": 10,
+    "open": true,
+    "bonus": {
+     "morale": 0.02
+    },
+    "gov_not": [
+     "military_government",
+     "absolute_monarchy",
+     "tribal_confederation",
+     "theocracy",
+     "empire"
+    ]
+   },
+   "scenarios": {
+    "modern_world": {
+     "members": [
+      "ALB",
+      "BEL",
+      "BGR",
+      "CAN",
+      "HRV",
+      "CZE",
+      "DNK",
+      "EST",
+      "FIN",
+      "FRA",
+      "DEU",
+      "GRC",
+      "HUN",
+      "ISL",
+      "ITA",
+      "LVA",
+      "LTU",
+      "LUX",
+      "MNE",
+      "NLD",
+      "MKD",
+      "NOR",
+      "POL",
+      "PRT",
+      "ROU",
+      "SVK",
+      "SVN",
+      "ESP",
+      "SWE",
+      "TUR",
+      "GBR",
+      "USA"
+     ]
+    }
+   }
+  },
+  {
+   "id": "eu",
+   "type": "economic_union",
+   "name": {
+    "en": "European Union",
+    "tr": "Avrupa Birliği"
+   },
+   "short": {
+    "en": "EU",
+    "tr": "AB"
+   },
+   "founded": 1993,
+   "rules": {
+    "defence": "consult",
+    "reach": "border",
+    "min_opinion": 10,
+    "open": true,
+    "bonus": {
+     "trade": 0.04
+    },
+    "gov_not": [
+     "military_government",
+     "absolute_monarchy",
+     "tribal_confederation",
+     "theocracy",
+     "empire"
+    ]
+   },
+   "scenarios": {
+    "modern_world": {
+     "members": [
+      "AUT",
+      "BEL",
+      "BGR",
+      "HRV",
+      "CYP",
+      "CZE",
+      "DNK",
+      "EST",
+      "FIN",
+      "FRA",
+      "DEU",
+      "GRC",
+      "HUN",
+      "IRL",
+      "ITA",
+      "LVA",
+      "LTU",
+      "LUX",
+      "MLT",
+      "NLD",
+      "POL",
+      "PRT",
+      "ROU",
+      "SVK",
+      "SVN",
+      "ESP",
+      "SWE"
+     ]
+    }
+   }
+  },
+  {
+   "id": "un",
+   "type": "world_body",
+   "name": {
+    "en": "United Nations",
+    "tr": "Birleşmiş Milletler"
+   },
+   "short": {
+    "en": "UN",
+    "tr": "BM"
+   },
+   "founded": 1945,
+   "rules": {
+    "defence": "none",
+    "reach": "global",
+    "min_opinion": -100,
+    "open": true,
+    "bonus": {
+     "diplo": 0.02
+    },
+    "veto": [
+     "USA",
+     "RUS",
+     "CHN",
+     "GBR",
+     "FRA"
+    ]
+   },
+   "scenarios": {
+    "modern_world": {
+     "members": [
+      "GBR",
+      "IRL",
+      "FRA",
+      "DEU",
+      "NLD",
+      "BEL",
+      "LUX",
+      "CHE",
+      "AUT",
+      "ITA",
+      "ESP",
+      "PRT",
+      "MLT",
+      "GRC",
+      "CYP",
+      "ALB",
+      "MKD",
+      "SRB",
+      "MNE",
+      "BIH",
+      "HRV",
+      "SVN",
+      "HUN",
+      "SVK",
+      "CZE",
+      "POL",
+      "LTU",
+      "LVA",
+      "EST",
+      "FIN",
+      "SWE",
+      "NOR",
+      "DNK",
+      "ISL",
+      "BLR",
+      "UKR",
+      "MDA",
+      "ROU",
+      "BGR",
+      "RUS",
+      "GEO",
+      "ARM",
+      "AZE",
+      "TUR",
+      "KAZ",
+      "UZB",
+      "TKM",
+      "KGZ",
+      "TJK",
+      "AFG",
+      "PAK",
+      "IND",
+      "NPL",
+      "BTN",
+      "BGD",
+      "LKA",
+      "MDV",
+      "CHN",
+      "MNG",
+      "PRK",
+      "KOR",
+      "JPN",
+      "VNM",
+      "LAO",
+      "KHM",
+      "THA",
+      "MMR",
+      "MYS",
+      "BRN",
+      "IDN",
+      "TLS",
+      "PHL",
+      "PNG",
+      "AUS",
+      "NZL",
+      "FJI",
+      "SLB",
+      "VUT",
+      "MEL",
+      "MIC",
+      "IRN",
+      "IRQ",
+      "SYR",
+      "LBN",
+      "ISR",
+      "JOR",
+      "SAU",
+      "YEM",
+      "OMN",
+      "ARE",
+      "QAT",
+      "KWT",
+      "EGY",
+      "LBY",
+      "TUN",
+      "DZA",
+      "MAR",
+      "MRT",
+      "MLI",
+      "NER",
+      "BFA",
+      "TCD",
+      "SDN",
+      "SDS",
+      "ETH",
+      "ERI",
+      "DJI",
+      "SOM",
+      "KEN",
+      "UGA",
+      "TZA",
+      "RWA",
+      "BDI",
+      "COD",
+      "COG",
+      "GAB",
+      "GNQ",
+      "CMR",
+      "CAF",
+      "NGA",
+      "BEN",
+      "TGO",
+      "GHA",
+      "CIV",
+      "LBR",
+      "SLE",
+      "GIN",
+      "GNB",
+      "GMB",
+      "SEN",
+      "AGO",
+      "ZMB",
+      "MWI",
+      "MOZ",
+      "ZWE",
+      "BWA",
+      "NAM",
+      "ZAF",
+      "LSO",
+      "SWZ",
+      "MDG",
+      "USA",
+      "CAN",
+      "MEX",
+      "GTM",
+      "BLZ",
+      "HND",
+      "SLV",
+      "NIC",
+      "CRI",
+      "PAN",
+      "CUB",
+      "JAM",
+      "BHS",
+      "HTI",
+      "DOM",
+      "TTO",
+      "CRB",
+      "COL",
+      "VEN",
+      "GUY",
+      "SUR",
+      "ECU",
+      "PER",
+      "BRA",
+      "BOL",
+      "PRY",
+      "URY",
+      "ARG",
+      "CHL"
+     ],
+     "approximate": true
+    }
+   }
+  },
+  {
+   "id": "csto",
+   "type": "military_alliance",
+   "name": {
+    "en": "CSTO",
+    "tr": "Toplu Güvenlik Anlaşması Örgütü"
+   },
+   "short": {
+    "en": "CSTO",
+    "tr": "TGAÖ"
+   },
+   "founded": 1992,
+   "rules": {
+    "defence": "binding",
+    "reach": "border",
+    "min_opinion": 10,
+    "open": true
+   },
+   "scenarios": {
+    "modern_world": {
+     "members": [
+      "RUS",
+      "BLR",
+      "KAZ",
+      "KGZ",
+      "TJK",
+      "ARM"
+     ],
+     "approximate": true
+    }
+   }
+  },
+  {
+   "id": "sco",
+   "type": "regional_league",
+   "name": {
+    "en": "Shanghai Cooperation Org.",
+    "tr": "Şanghay İşbirliği Örgütü"
+   },
+   "short": {
+    "en": "SCO",
+    "tr": "ŞİÖ"
+   },
+   "founded": 2001,
+   "rules": {
+    "defence": "none",
+    "reach": "border",
+    "min_opinion": 0,
+    "open": true,
+    "bonus": {
+     "trade": 0.02
+    }
+   },
+   "scenarios": {
+    "modern_world": {
+     "members": [
+      "CHN",
+      "RUS",
+      "IND",
+      "PAK",
+      "KAZ",
+      "KGZ",
+      "TJK",
+      "UZB",
+      "IRN",
+      "BLR"
+     ]
+    }
+   }
+  },
+  {
+   "id": "brics",
+   "type": "trade_bloc",
+   "name": {
+    "en": "BRICS",
+    "tr": "BRICS"
+   },
+   "short": {
+    "en": "BRICS",
+    "tr": "BRICS"
+   },
+   "founded": 2009,
+   "rules": {
+    "defence": "none",
+    "reach": "global",
+    "min_opinion": 0,
+    "open": true,
+    "bonus": {
+     "trade": 0.02
+    }
+   },
+   "scenarios": {
+    "modern_world": {
+     "members": [
+      "BRA",
+      "RUS",
+      "IND",
+      "CHN",
+      "ZAF",
+      "EGY",
+      "ETH",
+      "IRN",
+      "ARE",
+      "IDN"
+     ]
+    }
+   }
+  },
+  {
+   "id": "asean",
+   "type": "regional_league",
+   "name": {
+    "en": "ASEAN",
+    "tr": "Güneydoğu Asya Ülkeleri Birliği (ASEAN)"
+   },
+   "short": {
+    "en": "ASEAN",
+    "tr": "ASEAN"
+   },
+   "founded": 1967,
+   "rules": {
+    "defence": "none",
+    "reach": "border",
+    "min_opinion": 0,
+    "open": true,
+    "bonus": {
+     "trade": 0.02
+    }
+   },
+   "scenarios": {
+    "modern_world": {
+     "members": [
+      "BRN",
+      "KHM",
+      "IDN",
+      "LAO",
+      "MYS",
+      "MMR",
+      "PHL",
+      "THA",
+      "VNM",
+      "TLS"
+     ]
+    }
+   }
+  },
+  {
+   "id": "au",
+   "type": "regional_league",
+   "name": {
+    "en": "African Union",
+    "tr": "Afrika Birliği"
+   },
+   "short": {
+    "en": "AU",
+    "tr": "AfB"
+   },
+   "founded": 2002,
+   "rules": {
+    "defence": "none",
+    "reach": "border",
+    "min_opinion": 0,
+    "open": true,
+    "bonus": {
+     "trade": 0.01
+    }
+   },
+   "scenarios": {
+    "modern_world": {
+     "members": [
+      "EGY",
+      "LBY",
+      "TUN",
+      "DZA",
+      "MAR",
+      "MRT",
+      "MLI",
+      "NER",
+      "BFA",
+      "TCD",
+      "SDN",
+      "SDS",
+      "ETH",
+      "ERI",
+      "DJI",
+      "SOM",
+      "KEN",
+      "UGA",
+      "TZA",
+      "RWA",
+      "BDI",
+      "COD",
+      "COG",
+      "GAB",
+      "GNQ",
+      "CMR",
+      "CAF",
+      "NGA",
+      "BEN",
+      "TGO",
+      "GHA",
+      "CIV",
+      "LBR",
+      "SLE",
+      "GIN",
+      "GNB",
+      "GMB",
+      "SEN",
+      "AGO",
+      "ZMB",
+      "MWI",
+      "MOZ",
+      "ZWE",
+      "BWA",
+      "NAM",
+      "ZAF",
+      "LSO",
+      "SWZ",
+      "MDG"
+     ],
+     "approximate": true
+    }
+   }
+  },
+  {
+   "id": "arab_league",
+   "type": "regional_league",
+   "name": {
+    "en": "Arab League",
+    "tr": "Arap Birliği (Arap Ligi)"
+   },
+   "short": {
+    "en": "Arab L.",
+    "tr": "Arap L."
+   },
+   "founded": 1945,
+   "rules": {
+    "defence": "consult",
+    "reach": "global",
+    "min_opinion": 0,
+    "open": true
+   },
+   "scenarios": {
+    "modern_world": {
+     "members": [
+      "EGY",
+      "LBY",
+      "TUN",
+      "DZA",
+      "MAR",
+      "MRT",
+      "SDN",
+      "SOM",
+      "DJI",
+      "SYR",
+      "LBN",
+      "JOR",
+      "IRQ",
+      "SAU",
+      "YEM",
+      "OMN",
+      "ARE",
+      "QAT",
+      "KWT"
+     ]
+    }
+   }
+  },
+  {
+   "id": "opec",
+   "type": "trade_bloc",
+   "name": {
+    "en": "OPEC",
+    "tr": "OPEC (Petrol İhraç Eden Ülkeler Örgütü)"
+   },
+   "short": {
+    "en": "OPEC",
+    "tr": "OPEC"
+   },
+   "founded": 1960,
+   "rules": {
+    "defence": "none",
+    "reach": "global",
+    "min_opinion": 0,
+    "open": true,
+    "bonus": {
+     "trade": 0.02
+    }
+   },
+   "scenarios": {
+    "modern_world": {
+     "members": [
+      "DZA",
+      "COG",
+      "GNQ",
+      "GAB",
+      "IRN",
+      "IRQ",
+      "KWT",
+      "LBY",
+      "NGA",
+      "SAU",
+      "VEN"
+     ]
+    }
+   }
+  },
+  {
+   "id": "ecowas",
+   "type": "regional_league",
+   "name": {
+    "en": "ECOWAS",
+    "tr": "Batı Afrika Devletleri Ekonomik Topluluğu"
+   },
+   "short": {
+    "en": "ECOWAS",
+    "tr": "ECOWAS"
+   },
+   "founded": 1975,
+   "rules": {
+    "defence": "none",
+    "reach": "border",
+    "min_opinion": 0,
+    "open": true,
+    "bonus": {
+     "trade": 0.02
+    }
+   },
+   "scenarios": {
+    "modern_world": {
+     "members": [
+      "BEN",
+      "CIV",
+      "GMB",
+      "GHA",
+      "GIN",
+      "GNB",
+      "LBR",
+      "NGA",
+      "SEN",
+      "SLE",
+      "TGO"
+     ]
+    }
+   }
+  },
+  {
+   "id": "aes",
+   "type": "military_alliance",
+   "name": {
+    "en": "Alliance of Sahel States",
+    "tr": "Sahel Devletleri İttifakı"
+   },
+   "short": {
+    "en": "AES",
+    "tr": "AES"
+   },
+   "founded": 2023,
+   "rules": {
+    "defence": "binding",
+    "reach": "border",
+    "min_opinion": 0,
+    "open": true
+   },
+   "scenarios": {
+    "modern_world": {
+     "members": [
+      "MLI",
+      "BFA",
+      "NER"
+     ]
+    }
+   }
+  },
+  {
+   "id": "gcc",
+   "type": "regional_league",
+   "name": {
+    "en": "Gulf Cooperation Council",
+    "tr": "Körfez İşbirliği Konseyi"
+   },
+   "short": {
+    "en": "GCC",
+    "tr": "KİK"
+   },
+   "founded": 1981,
+   "rules": {
+    "defence": "consult",
+    "reach": "border",
+    "min_opinion": 0,
+    "open": true,
+    "bonus": {
+     "trade": 0.02
+    }
+   },
+   "scenarios": {
+    "modern_world": {
+     "members": [
+      "SAU",
+      "ARE",
+      "QAT",
+      "KWT",
+      "OMN"
+     ]
+    }
+   }
+  },
+  {
+   "id": "eaeu",
+   "type": "economic_union",
+   "name": {
+    "en": "Eurasian Economic Union",
+    "tr": "Avrasya Ekonomik Birliği"
+   },
+   "short": {
+    "en": "EAEU",
+    "tr": "AEB"
+   },
+   "founded": 2015,
+   "rules": {
+    "defence": "none",
+    "reach": "border",
+    "min_opinion": 0,
+    "open": true,
+    "bonus": {
+     "trade": 0.03
+    }
+   },
+   "scenarios": {
+    "modern_world": {
+     "members": [
+      "RUS",
+      "BLR",
+      "KAZ",
+      "KGZ",
+      "ARM"
+     ]
+    }
+   }
+  },
+  {
+   "id": "union_state",
+   "type": "military_alliance",
+   "name": {
+    "en": "Russia-Belarus Union State",
+    "tr": "Rusya-Belarus Birlik Devleti"
+   },
+   "short": {
+    "en": "Union St.",
+    "tr": "Birlik D."
+   },
+   "founded": 1999,
+   "rules": {
+    "defence": "binding",
+    "reach": "border",
+    "min_opinion": 0,
+    "open": true
+   },
+   "scenarios": {
+    "modern_world": {
+     "members": [
+      "RUS",
+      "BLR"
+     ]
+    }
+   }
+  },
+  {
+   "id": "mercosur",
+   "type": "economic_union",
+   "name": {
+    "en": "Mercosur",
+    "tr": "Mercosur (Güney Ortak Pazarı)"
+   },
+   "short": {
+    "en": "Mercosur",
+    "tr": "Mercosur"
+   },
+   "founded": 1991,
+   "rules": {
+    "defence": "none",
+    "reach": "border",
+    "min_opinion": 0,
+    "open": true,
+    "bonus": {
+     "trade": 0.03
+    }
+   },
+   "scenarios": {
+    "modern_world": {
+     "members": [
+      "ARG",
+      "BRA",
+      "PRY",
+      "URY",
+      "BOL"
+     ]
+    }
+   }
+  },
+  {
+   "id": "usmca",
+   "type": "trade_bloc",
+   "name": {
+    "en": "USMCA",
+    "tr": "USMCA (ABD-Meksika-Kanada Anlaşması)"
+   },
+   "short": {
+    "en": "USMCA",
+    "tr": "USMCA"
+   },
+   "founded": 2020,
+   "rules": {
+    "defence": "none",
+    "reach": "border",
+    "min_opinion": 0,
+    "open": true,
+    "bonus": {
+     "trade": 0.03
+    }
+   },
+   "scenarios": {
+    "modern_world": {
+     "members": [
+      "USA",
+      "CAN",
+      "MEX"
+     ]
+    }
+   }
+  },
+  {
+   "id": "aukus",
+   "type": "military_alliance",
+   "name": {
+    "en": "AUKUS",
+    "tr": "AUKUS"
+   },
+   "short": {
+    "en": "AUKUS",
+    "tr": "AUKUS"
+   },
+   "founded": 2021,
+   "rules": {
+    "defence": "consult",
+    "reach": "border",
+    "min_opinion": 10,
+    "open": true
+   },
+   "scenarios": {
+    "modern_world": {
+     "members": [
+      "USA",
+      "GBR",
+      "AUS"
+     ]
+    }
+   }
+  },
+  {
+   "id": "commonwealth",
+   "type": "regional_league",
+   "name": {
+    "en": "Commonwealth of Nations",
+    "tr": "Milletler Topluluğu (Commonwealth)"
+   },
+   "short": {
+    "en": "Commonwealth",
+    "tr": "Commonwealth"
+   },
+   "founded": 1931,
+   "rules": {
+    "defence": "none",
+    "reach": "global",
+    "min_opinion": 0,
+    "open": true,
+    "bonus": {
+     "trade": 0.01
+    }
+   },
+   "approximate": true,
+   "scenarios": {
+    "modern_world": {
+     "members": [
+      "GBR",
+      "AUS",
+      "CAN",
+      "NZL",
+      "IND",
+      "PAK",
+      "BGD",
+      "LKA",
+      "MYS",
+      "BRN",
+      "FJI",
+      "PNG",
+      "SLB",
+      "VUT",
+      "KEN",
+      "UGA",
+      "TZA",
+      "RWA",
+      "ZMB",
+      "MWI",
+      "MOZ",
+      "BWA",
+      "NAM",
+      "ZAF",
+      "LSO",
+      "SWZ",
+      "SLE",
+      "GMB",
+      "GHA",
+      "NGA",
+      "CMR",
+      "GAB",
+      "TGO",
+      "CYP",
+      "MLT",
+      "JAM",
+      "BHS",
+      "BLZ",
+      "TTO",
+      "GUY",
+      "MDV"
+     ],
+     "approximate": true
+    }
+   }
+  },
+  {
+   "id": "us_japan_treaty",
+   "type": "military_alliance",
+   "name": {
+    "en": "US-Japan Security Treaty",
+    "tr": "ABD-Japonya Güvenlik Antlaşması"
+   },
+   "short": {
+    "en": "US-JPN",
+    "tr": "ABD-JPN"
+   },
+   "founded": 1951,
+   "rules": {
+    "defence": "binding",
+    "reach": "border",
+    "min_opinion": 0,
+    "open": true
+   },
+   "scenarios": {
+    "modern_world": {
+     "members": [
+      "USA",
+      "JPN"
+     ]
+    }
+   }
+  },
+  {
+   "id": "us_korea_treaty",
+   "type": "military_alliance",
+   "name": {
+    "en": "US-ROK Mutual Defense Treaty",
+    "tr": "ABD-Güney Kore Savunma Antlaşması"
+   },
+   "short": {
+    "en": "US-ROK",
+    "tr": "ABD-GKR"
+   },
+   "founded": 1953,
+   "rules": {
+    "defence": "binding",
+    "reach": "border",
+    "min_opinion": 0,
+    "open": true
+   },
+   "scenarios": {
+    "modern_world": {
+     "members": [
+      "USA",
+      "KOR"
+     ]
+    }
+   }
+  },
+  {
+   "id": "china_dprk_treaty",
+   "type": "military_alliance",
+   "name": {
+    "en": "China-DPRK Friendship Treaty",
+    "tr": "Çin-Kuzey Kore Dostluk Antlaşması"
+   },
+   "short": {
+    "en": "CN-DPRK",
+    "tr": "ÇİN-KKR"
+   },
+   "founded": 1961,
+   "rules": {
+    "defence": "binding",
+    "reach": "border",
+    "min_opinion": 0,
+    "open": true
+   },
+   "scenarios": {
+    "modern_world": {
+     "members": [
+      "CHN",
+      "PRK"
+     ]
+    }
+   }
+  },
+  {
+   "id": "russia_dprk_treaty",
+   "type": "military_alliance",
+   "name": {
+    "en": "Russia-DPRK Treaty (2024)",
+    "tr": "Rusya-Kuzey Kore Antlaşması (2024)"
+   },
+   "short": {
+    "en": "RU-DPRK",
+    "tr": "RUS-KKR"
+   },
+   "founded": 2024,
+   "rules": {
+    "defence": "binding",
+    "reach": "border",
+    "min_opinion": 0,
+    "open": true
+   },
+   "scenarios": {
+    "modern_world": {
+     "members": [
+      "RUS",
+      "PRK"
+     ]
+    }
+   }
+  },
+  {
+   "id": "warsaw_pact",
+   "type": "military_alliance",
+   "name": {
+    "en": "Warsaw Pact",
+    "tr": "Varşova Paktı"
+   },
+   "short": {
+    "en": "Warsaw",
+    "tr": "Varşova"
+   },
+   "founded": 1955,
+   "dissolved": 1991,
+   "rules": {
+    "defence": "binding",
+    "reach": "border",
+    "min_opinion": 0,
+    "open": true
+   },
+   "scenarios": {}
+  },
+  {
+   "id": "axis",
+   "type": "military_alliance",
+   "name": {
+    "en": "Axis Powers",
+    "tr": "Mihver Devletleri"
+   },
+   "short": {
+    "en": "Axis",
+    "tr": "Mihver"
+   },
+   "founded": 1940,
+   "dissolved": 1945,
+   "rules": {
+    "defence": "consult",
+    "reach": "border",
+    "min_opinion": 0,
+    "open": true
+   },
+   "scenarios": {}
+  },
+  {
+   "id": "allies_ww2",
+   "type": "military_alliance",
+   "name": {
+    "en": "Allies (WW2)",
+    "tr": "Müttefikler (II. Dünya Savaşı)"
+   },
+   "short": {
+    "en": "Allies",
+    "tr": "Müttefikler"
+   },
+   "founded": 1941,
+   "dissolved": 1945,
+   "rules": {
+    "defence": "consult",
+    "reach": "border",
+    "min_opinion": 0,
+    "open": true
+   },
+   "scenarios": {}
+  }
+ ]
+}
