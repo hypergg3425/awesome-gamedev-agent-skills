@@ -55,7 +55,7 @@ static func _call_to_arms(s: Dictionary, wid: String, w: Dictionary) -> void:
 			continue
 		for m in OrgSystem.members(s, org):
 			var mm := str(m)
-			if mm == victim or called.has(mm) or mm in w["attackers"] or mm in w["defenders"] or not bool(s["countries"][mm].get("alive", false)):
+			if mm == victim or called.has(mm) or mm in w["attackers"] or mm in w["defenders"] or not bool(s["countries"][mm].get("alive", false)) or RegionScope.is_outer_country(s, mm):
 				continue
 			called[mm] = true
 			if mm in s["players"]:

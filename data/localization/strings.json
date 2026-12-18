@@ -4824,7 +4824,7 @@
 "tr": "{org}: {other} savunması için savaşa katıldık."
 },
 "NOTE_ORG_PEACE_CALL": {
-"en": "{org} calls for peace; war weariness grows.",
+"en": "{org} calls for peace; war exhaustion grows.",
 "tr": "{org} barış çağrısı yaptı; savaş yorgunluğu artıyor."
 },
 "NOTE_ORG_SANCTION": {
@@ -5017,7 +5017,7 @@
 },
 "ORG_BONUS": {
 "en": "Bonus",
-"tr": "Bonus"
+"tr": "Avantaj"
 },
 "ORG_B_DIPLO": {
 "en": "diplomacy",
@@ -5193,7 +5193,7 @@
 },
 "ORG_VETO": {
 "en": "Veto",
-"tr": "Veto"
+"tr": "Veto hakkı"
 },
 "OVL_FRAME": {
 "en": "Frame {ms} ms ({fps} fps), worst {worst} ms",
