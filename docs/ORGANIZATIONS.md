@@ -10,14 +10,14 @@ Diplomacy sheet plus a one-line "Blocs" badge on the country sheets).
 Built once by `OrgSystem.ensure` (from `SimExt.ensure` at scenario load, and from `SaveManager.load` for saves that predate it) using the scenario id
 and the *current* date: orgs founded later are `pending` and are founded automatically in their year (waiting for peace between the founders);
 orgs past their dissolution year are skipped; members that do not exist or are dead are dropped; fewer than 2 members = no org.
-A scenario without an entry gets an empty table and nothing runs (golden hashes of such scenarios are unchanged). Save version stays 4.
+A scenario without any org gets no `orgs` key at all and nothing runs (golden hashes of such scenarios are unchanged). Save version stays 4.
 
 ## Data schema
 Per org: `id`, `type` (military_alliance, economic_union, world_body, trade_bloc, regional_league), `name`/`short` `{en,tr}`, `founded`, optional
 `dissolved`, optional `approximate`, `rules` {`defence` none|consult|binding, `reach` border|global, `min_opinion`, `open`, optional `gov_not`,
 `veto` [tags], `bonus` {trade|morale|diplo|research|tax: <=0.05}}, and `scenarios` {scenario_id: {`members`:[tags], `approximate`?}}
-(a bare list is also accepted). A scenario file may add `"orgs": {org_id: [tags]}` to override or add membership (custom scenarios, eras with no
-built-in scenario; Warsaw Pact, Axis and Allies are defined for this and are inert in every built-in scenario).
+(a bare list is also accepted). A built-in scenario file (data/scenarios) may add `"orgs": {org_id: [tags]}` to override or add membership (eras with no built-in
+scenario yet; Warsaw Pact, Axis and Allies are defined for this and are inert in every built-in scenario; user-made scenarios have no blocs).
 
 ## Rules
 * Join: org active, not a member, no cooldown (16 turns after leaving, 32 after expulsion), government not in `gov_not`, not at war with a member,

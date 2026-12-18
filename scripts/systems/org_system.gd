@@ -4,7 +4,7 @@ extends RefCounted
 ## state is the JSON dictionary `state["orgs"]`:
 ##   {"v":1, "o": {org_id: {"st": "active"|"pending"|"dissolved", "m": [sorted tags], "since": turn, "approx": bool}},
 ##    "seen": {war_id: turn}, "res": {war_id: n}, "sanc": {target: {"until": turn, "by": [tags], "org": id}}, "left": {"tag|org": turn}}
-## Scenarios without an entry in data/organizations.json (or a scenario key "orgs") get an empty table and nothing below ever runs.
+## Scenarios without an entry in data/organizations.json (or a scenario key "orgs") get no table at all and nothing below ever runs.
 ## Collective defence, resolutions and the AI live in OrgDefence / OrgAi. Randomness only via GS.rng_of(s) (in OrgAi).
 
 const COOLDOWN := 16          ## turns before a country that left may rejoin (expelled: twice)
@@ -15,10 +15,9 @@ const PENALTY := {"military_alliance": 12.0, "economic_union": 8.0, "world_body"
 static func ensure(s: Dictionary) -> void:
 	if s.has("orgs"):
 		return
-	var o := {"v": 1, "o": {}, "seen": {}, "res": {}, "sanc": {}, "left": {}}
-	s["orgs"] = o
+	var o := _empty()
 	var sid := str(s.get("scenario", ""))
-	var extra: Dictionary = (Defs.all_scenarios().get(sid, {}) as Dictionary).get("orgs", {})
+	var extra: Dictionary = (Defs.scenarios.get(sid, {}) as Dictionary).get("orgs", {})   # built-in scenario files only: no disk scan per turn
 	var year := int(GS.date_of(s)["year"])
 	for id in OrgData.ids():
 		var d: Dictionary = OrgData.def(id)
@@ -37,10 +36,16 @@ static func ensure(s: Dictionary) -> void:
 		mem.sort()
 		(o["o"] as Dictionary)[id] = {"st": "pending" if pending else "active", "m": mem, "since": 0,
 			"approx": bool(d.get("approximate", false)) or bool(OrgData.scenario_entry(id, sid).get("approximate", false))}
+	if not (o["o"] as Dictionary).is_empty():
+		s["orgs"] = o
 
+static func _empty() -> Dictionary:
+	return {"v": 1, "o": {}, "seen": {}, "res": {}, "sanc": {}, "left": {}}
+
+## The state table; a game without any bloc has no "orgs" key at all (its saves and hashes are exactly those of a game from before blocs).
 static func table(s: Dictionary) -> Dictionary:
 	ensure(s)
-	return s["orgs"]
+	return s["orgs"] if s.has("orgs") else _empty()
 
 static func entry(s: Dictionary, id: String) -> Dictionary:
 	return (table(s)["o"] as Dictionary).get(id, {})

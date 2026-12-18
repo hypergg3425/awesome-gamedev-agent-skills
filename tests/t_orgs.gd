@@ -25,7 +25,7 @@ func test_scenario_tag_filtering() -> void:
 			ok(s["countries"].has(t), "%s member %s exists" % [id, t])
 	ok(OrgSystem.is_member(s, "un", "FRA") and not OrgSystem.is_member(s, "un", "TWN"), "UN membership excludes Taiwan")
 	var w := new_state("world_conquest")
-	ok((w["orgs"]["o"] as Dictionary).is_empty(), "a scenario without blocs has an empty org table")
+	ok(not w.has("orgs") and OrgSystem.known_ids(w).is_empty(), "a scenario without blocs has no org table")
 	var h := new_state("hundred_years_war")
 	eq(OrgSystem.entry(h, "auld_alliance")["st"], "active", "Auld Alliance active in 1337")
 	eq(OrgSystem.entry(h, "anglo_portuguese")["st"], "pending", "Anglo-Portuguese alliance not yet founded in 1337")
