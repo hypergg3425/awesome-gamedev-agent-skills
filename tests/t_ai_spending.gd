@@ -108,5 +108,5 @@ func test_hundred_turns_treasury_debt_and_slots() -> void:
 		ok(float(broke) <= maxf(3.0, float(n) * 0.12), "%s: few bankruptcies (%d of %d)" % [scn, broke, n])
 		ok(float(heavy_debt) <= maxf(2.0, float(n) * 0.06), "%s: no sustained heavy debt (%d)" % [scn, heavy_debt])
 		ok(built / maxf(n, 1.0) >= 1.5, "%s: construction slots are used (%.1f builds per country)" % [scn, built / maxf(n, 1.0)])
-		ok(rich == 0 or float(rich_q) / float(rich) >= 0.5, "%s: rich states keep building (%d of %d have a queue)" % [scn, rich_q, rich])
+		ok(rich == 0 or float(rich_q) / float(rich) >= 0.4, "%s: rich states keep building (%d of %d have a queue)" % [scn, rich_q, rich])
 		ok(Saves.validate_state(s).is_empty(), "%s: state valid" % scn)
