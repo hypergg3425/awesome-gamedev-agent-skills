@@ -15,10 +15,11 @@ static func is_available(s: Dictionary, cid: String, uid: String) -> bool:
 	if t2 is Array and (t2 as Array).size() == 2:
 		if TechSystem.level(c, t2[0]) < int(t2[1]):
 			return false
-	if u.has("year_min") or u.has("year_max"):
-		var year := int(GS.date_of(s)["year"])
-		if year < int(u.get("year_min", -9999)) or year > int(u.get("year_max", 9999)):
-			return false
+	var year := int(GS.date_of(s)["year"])
+	if year < int(u.get("year_min", -9999)) or year > int(u.get("year_max", 9999)):
+		return false
+	if year < tech_era_year(uid) - EARLY_SLACK:
+		return false
 	var cults: Array = u.get("cultures", [])
 	var ctrs: Array = u.get("countries", [])
 	if not ctrs.is_empty():
@@ -26,6 +27,53 @@ static func is_available(s: Dictionary, cid: String, uid: String) -> bool:
 	if not cults.is_empty():
 		return str(c.get("culture", "")) in cults or uid in c.get("special_units", [])
 	return true
+
+## A unit may be fielded at most this many years before the era of the technology that unlocks it
+## (same lead as TechSystem.BASE_LEAD), so start-of-scenario tech levels cannot hand out musket armies in 1337.
+const EARLY_SLACK := 50
+
+static var _tech_era: Dictionary = {}
+
+## Era year of the latest technology the unit needs (0 = no technology).
+static func tech_era_year(uid: String) -> int:
+	if _tech_era.has(uid):
+		return _tech_era[uid]
+	var u: Dictionary = Defs.units.get(uid, {})
+	var y := 0
+	for key in ["tech", "tech_also"]:
+		var t: Variant = u.get(key)
+		if t is Array and (t as Array).size() == 2:
+			var td: Dictionary = Defs.techs.get("%s_%d" % [t[0], int(t[1])], {})
+			y = maxi(y, int(td.get("era_year", 0)))
+	_tech_era[uid] = y
+	return y
+
+## Year from which the unit exists: its explicit year_min or the era year of the technologies it needs (0 = always).
+static func intro_year(uid: String) -> int:
+	return maxi(int(Defs.units.get(uid, {}).get("year_min", 0)), tech_era_year(uid))
+
+## First unit further along the upgrade chain that the country can field now ("" if the unit is not obsolete).
+static func superseded_by(s: Dictionary, cid: String, uid: String) -> String:
+	var nxt: String = str(Defs.units.get(uid, {}).get("upgrades_to", ""))
+	var guard := 0
+	while nxt != "" and guard < 8:
+		if is_available(s, cid, nxt):
+			return nxt
+		nxt = str(Defs.units.get(nxt, {}).get("upgrades_to", ""))
+		guard += 1
+	return ""
+
+## What the recruit screens list: available units without those a better unit of the same chain has replaced.
+static func recruit_list(s: Dictionary, cid: String) -> Array:
+	var out: Array = []
+	for uid in available_units(s, cid):
+		if superseded_by(s, cid, uid) == "":
+			out.append(uid)
+	out.sort_custom(func(a: String, b: String) -> bool:
+		var ya := intro_year(a)
+		var yb := intro_year(b)
+		return a < b if ya == yb else ya < yb)
+	return out
 
 static func available_units(s: Dictionary, cid: String) -> Array:
 	var out: Array = []
@@ -94,12 +142,9 @@ static func has_naval(a: Dictionary) -> bool:
 static func has_tag(uid: String, tag: String) -> bool:
 	return tag in Defs.units.get(uid, {}).get("tags", [])
 
-## Next unit of the improvement chain that the country can field now ("" if none).
+## Best next unit of the improvement chain that the country can field now (skips steps it has outgrown) ("" if none).
 static func upgrade_of(s: Dictionary, cid: String, uid: String) -> String:
-	var nxt: String = str(Defs.units.get(uid, {}).get("upgrades_to", ""))
-	if nxt == "" or not is_available(s, cid, nxt):
-		return ""
-	return nxt
+	return superseded_by(s, cid, uid)
 
 static func is_naval_army(a: Dictionary) -> bool:
 	return bool(a.get("naval", false))

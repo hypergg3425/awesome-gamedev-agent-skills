@@ -129,6 +129,8 @@ func _ready() -> void:
 	await _test_map_modes()
 	await _test_back_button()
 	await _test_advisor()
+	await _test_espionage_picker()
+	await _test_dynasty_courts()
 	await _test_tutorial()
 	await _test_end_turn()
 	await _test_country_select()
@@ -892,4 +894,82 @@ func _test_country_select() -> void:
 	_ok(list.visible_count() == 0, "search without match is empty")
 	scr.queue_free()
 	cs.visible = true
+	await _frames(2)
+
+## Espionage target picker with a finger: any known country (not just the suggested one, not just the first ten) can be chosen,
+## the choice is highlighted and survives a turn refresh, and the network is then built in exactly that country.
+func _test_espionage_picker() -> void:
+	cs.close_sheets()
+	var s: Dictionary = Game.state
+	var me: String = Game.active_player
+	s["countries"][me]["gold"] = 9000.0
+	cs.open_sheet("espionage")
+	await _frames(3)
+	var sh: Sheet = cs.sheets["espionage"]
+	var entries: Array = PanelsEspionage._entries(s, me)
+	_ok(entries.size() > 12, "spy picker lists every reachable country (%d)" % entries.size())
+	var rec := PanelsEspionage._recommended(s, me)
+	var near := ""
+	var far := ""
+	for e in entries:
+		if str(e["id"]) == rec or not bool(e["ok"]):
+			continue
+		if near == "" and str(e["group"]) == "neigh":
+			near = str(e["id"])
+		far = str(e["id"])
+	_ok(near != "" and far != "" and near != far, "spy picker has a neighbour and a far country besides the suggestion")
+	var nb := _find_button(sh, GS.country_name(s, near))
+	_ok(nb != null, "neighbour row is on the sheet")
+	if nb != null:
+		await _tap_control(nb)
+		_ok(PanelsEspionage._pick == near, "tap on a non-suggested neighbour selects it (%s)" % PanelsEspionage._pick)
+	Game.state_changed.emit()   # what a turn does: the open sheet is rebuilt
+	await _frames(4)
+	_ok(PanelsEspionage._pick == near, "selection survives a refresh")
+	nb = _find_button(sh, GS.country_name(s, near))
+	_ok(nb != null and nb.theme_type_variation == "Primary", "chosen country is highlighted after the refresh")
+	if nb != null:
+		_ok(nb.get_global_rect().size.y >= 40.0, "spy row is finger-sized (%.0f px)" % nb.get_global_rect().size.y)
+	var more := _find_button(sh, Loc.tf("ESP_SHOW_ALL", {"n": entries.filter(func(e: Dictionary) -> bool: return str(e["group"]) == "other").size()}))
+	if more != null:
+		await _tap_control(more)
+	var fb := _find_button(sh, GS.country_name(s, far))
+	_ok(fb != null, "far country row appears after 'show all'")
+	if fb != null:
+		await _tap_control(fb)
+		_ok(PanelsEspionage._pick == far, "tap on a far country selects it (%s)" % PanelsEspionage._pick)
+		await _frames(3)
+		var det := sh.body.find_child("SpyDetail", true, false) as Control
+		var vis := sh.scroller.get_global_rect()
+		_ok(det != null and vis.encloses(det.get_global_rect()), "the chosen-country line is scrolled into view after a pick")
+	var build := _find_button(sh, "%s (%d)" % [Loc.t("ESP_BUILD"), int(EspionageSystem.build_cost(s, me, far))])
+	_ok(build != null and not build.disabled, "build button is offered for the chosen country")
+	if build != null:
+		await _tap_control(build)
+		_ok(EspionageSystem.level(s, me, far) == 1, "network was built in the chosen country, not the suggested one")
+	cs.close_sheets()
+	await _frames(2)
+
+## Dynasty marriage: courts beyond the first fourteen must be reachable (they used to be cut off with no way to see them).
+func _test_dynasty_courts() -> void:
+	cs.close_sheets()
+	cs.open_sheet("dynasty")
+	await _frames(3)
+	var sh: Sheet = cs.sheets["dynasty"]
+	sh.select_tab("marriage")
+	await _frames(3)
+	var propose := Loc.t("DYN_PROPOSE")
+	var n0 := sh.body.find_children("*", "Button", true, false).filter(func(x: Node) -> bool: return (x as Button).text == propose).size()
+	var all_btn: Button = null
+	for n in sh.body.find_children("*", "Button", true, false):
+		if (n as Button).text.begins_with(Loc.tf("DYN_COURTS_ALL", {"n": 999}).split("999")[0]):
+			all_btn = n
+	if all_btn == null:
+		_ok(n0 <= 14, "marriage list without overflow shows at most 14 courts (%d)" % n0)
+	else:
+		await _tap_control(all_btn)
+		var n1 := sh.body.find_children("*", "Button", true, false).filter(func(x: Node) -> bool: return (x as Button).text == propose).size()
+		_ok(n0 == 14 and n1 > n0, "'show all courts' reveals the rest (%d -> %d)" % [n0, n1])
+	PanelsDynasty._all_courts = false
+	cs.close_sheets()
 	await _frames(2)

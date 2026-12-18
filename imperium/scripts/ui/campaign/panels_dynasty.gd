@@ -3,6 +3,7 @@ extends RefCounted
 ## Dynasty sheet: the ruling house, line of succession, regency and disputes, royal marriage proposals and claims.
 
 static var _royal := -1
+static var _all_courts := false
 
 static func build(sheet: Sheet, _screen: CampaignScreen) -> void:
 	sheet.add_tab("house", "DYN_TAB_HOUSE", func(b: VBoxContainer) -> void: _house(b))
@@ -61,13 +62,13 @@ static func _house(b: VBoxContainer) -> void:
 		lc.add_child(box)
 		lc.add_child(UI.hsep())
 	if str(d["law"]) == "agnatic":
-		lc.add_child(UI.label(Loc.t("DYN_AGNATIC_NOTE"), "Tiny", -1, true))
+		UiDetail.note(lc, "DYN_AGNATIC_NOTE", "Tiny")
 
 static func _marriage(b: VBoxContainer, sheet: Sheet) -> void:
 	var s: Dictionary = Game.state
 	var me: String = Game.active_player
 	var c: Dictionary = Game.pc()
-	b.add_child(UI.label(Loc.t("DYN_MARRIAGE_INTRO"), "Small", -1, true))
+	UiDetail.note(b, "DYN_MARRIAGE_INTRO", "Small")
 	var avail := DynastySystem.marriageable(c)
 	if avail.is_empty():
 		b.add_child(UI.label(Loc.t("DYN_NO_MARRIAGEABLE"), "Small", -1, true))
@@ -92,7 +93,7 @@ static func _marriage(b: VBoxContainer, sheet: Sheet) -> void:
 			if oid != me and DynastySystem.is_hereditary(s["countries"][oid]) and not bool(s["countries"][oid].get("native", false)):
 				list.append([-FogIntel.safe_power(s, me, oid, FogUI.on(s)), oid])
 		list.sort()
-		for it in list.slice(0, 14):
+		for it in list.slice(0, list.size() if _all_courts else 14):
 			var oid: String = it[1]
 			var chk := DynastySystem.can_propose_marriage(s, me, oid, _royal)
 			var h := HBoxContainer.new()
@@ -113,6 +114,10 @@ static func _marriage(b: VBoxContainer, sheet: Sheet) -> void:
 				bt.tooltip_text = NoteFmt.error_text(str(chk["reason"]))
 			h.add_child(bt)
 			cands.add_child(h)
+		if list.size() > 14:
+			cands.add_child(UI.button(Loc.tf("DYN_COURTS_LESS" if _all_courts else "DYN_COURTS_ALL", {"n": list.size()}), func() -> void:
+				_all_courts = not _all_courts
+				sheet.refresh(), "Tab"))
 	var mc := Sheet.card(b)
 	Sheet.header(mc, Loc.t("DYN_TIES"))
 	var d := DynastySystem.st(c)
@@ -125,7 +130,7 @@ static func _claims(b: VBoxContainer) -> void:
 	var s: Dictionary = Game.state
 	var c: Dictionary = Game.pc()
 	var d := DynastySystem.st(c)
-	b.add_child(UI.label(Loc.t("DYN_CLAIMS_INTRO"), "Small", -1, true))
+	UiDetail.note(b, "DYN_CLAIMS_INTRO", "Small")
 	var cc := Sheet.card(b)
 	Sheet.header(cc, Loc.t("DYN_CLAIMS_OURS"))
 	if (d["claims"] as Array).is_empty():

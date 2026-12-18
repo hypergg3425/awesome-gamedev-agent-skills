@@ -24,7 +24,11 @@
    },
    "era": 5,
    "era_year": 1980,
-   "approximate": true
+   "approximate": true,
+   "desc": {
+    "en": "Infantry, armour, artillery and aircraft fight as one team.",
+    "tr": "Piyade, zırh, topçu ve hava gücü tek ekip olarak çarpışır."
+   }
   },
   "cavalry_doctrine_5": {
    "id": "cavalry_doctrine_5",
@@ -51,7 +55,11 @@
    },
    "era": 5,
    "era_year": 1980,
-   "approximate": true
+   "approximate": true,
+   "desc": {
+    "en": "Armoured and air-mobile forces strike deep behind the front.",
+    "tr": "Zırhlı ve hava indirme birlikleri cephenin derinine vurur."
+   }
   },
   "artillery_5": {
    "id": "artillery_5",
@@ -78,7 +86,11 @@
    },
    "era": 5,
    "era_year": 2000,
-   "approximate": true
+   "approximate": true,
+   "desc": {
+    "en": "Guided missiles and spotting hit targets from far away.",
+    "tr": "Güdümlü füzeler ve gözetleme hedefleri uzaktan vurur."
+   }
   },
   "logistics_5": {
    "id": "logistics_5",
@@ -105,7 +117,11 @@
    },
    "era": 5,
    "era_year": 1970,
-   "approximate": true
+   "approximate": true,
+   "desc": {
+    "en": "Standardised containers and trucks keep supply flowing everywhere.",
+    "tr": "Standart konteynerler ve kamyonlar ikmali her yere akıtır."
+   }
   },
   "fortification_5": {
    "id": "fortification_5",
@@ -131,7 +147,11 @@
    },
    "era": 5,
    "era_year": 1990,
-   "approximate": true
+   "approximate": true,
+   "desc": {
+    "en": "Radars and missile defences protect cities and bases.",
+    "tr": "Radarlar ve füze savunmaları şehirleri ve üsleri korur."
+   }
   },
   "naval_warfare_5": {
    "id": "naval_warfare_5",
@@ -158,7 +178,11 @@
    },
    "era": 5,
    "era_year": 1970,
-   "approximate": true
+   "approximate": true,
+   "desc": {
+    "en": "Missile-armed ships and submarines fight at long range.",
+    "tr": "Füzeli gemiler ve denizaltılar uzun menzilde savaşır."
+   }
   },
   "agriculture_5": {
    "id": "agriculture_5",
@@ -184,7 +208,11 @@
    },
    "era": 5,
    "era_year": 1960,
-   "approximate": true
+   "approximate": true,
+   "desc": {
+    "en": "High-yield crops and modern fertilisers multiply harvests.",
+    "tr": "Yüksek verimli ürünler ve modern gübreler hasadı katlar."
+   }
   },
   "trade_5": {
    "id": "trade_5",
@@ -211,7 +239,11 @@
    },
    "era": 5,
    "era_year": 1970,
-   "approximate": true
+   "approximate": true,
+   "desc": {
+    "en": "Container shipping makes world trade cheap and fast.",
+    "tr": "Konteyner taşımacılığı dünya ticaretini ucuz ve hızlı yapar."
+   }
   },
   "banking_5": {
    "id": "banking_5",
@@ -238,7 +270,11 @@
    },
    "era": 5,
    "era_year": 2000,
-   "approximate": true
+   "approximate": true,
+   "desc": {
+    "en": "Electronic payments and global markets cut the cost of credit.",
+    "tr": "Elektronik ödemeler ve küresel piyasalar kredi maliyetini düşürür."
+   }
   },
   "industry_5": {
    "id": "industry_5",
@@ -265,7 +301,11 @@
    },
    "era": 5,
    "era_year": 1980,
-   "approximate": true
+   "approximate": true,
+   "desc": {
+    "en": "Robots and computers run production with little labour.",
+    "tr": "Robotlar ve bilgisayarlar üretimi az emekle yürütür."
+   }
   },
   "infrastructure_5": {
    "id": "infrastructure_5",
@@ -291,7 +331,11 @@
    },
    "era": 5,
    "era_year": 1970,
-   "approximate": true
+   "approximate": true,
+   "desc": {
+    "en": "Motorways and high-speed rail shrink distances.",
+    "tr": "Otoyollar ve hızlı tren mesafeleri kısaltır."
+   }
   },
   "resource_extraction_5": {
    "id": "resource_extraction_5",
@@ -316,7 +360,11 @@
    },
    "era": 5,
    "era_year": 2000,
-   "approximate": true
+   "approximate": true,
+   "desc": {
+    "en": "Offshore drilling and shale fields tap new oil and gas.",
+    "tr": "Deniz sondajı ve kaya gazı sahaları yeni petrol ve gaz çıkarır."
+   }
   },
   "bureaucracy_5": {
    "id": "bureaucracy_5",
@@ -342,7 +390,11 @@
    },
    "era": 5,
    "era_year": 2005,
-   "approximate": true
+   "approximate": true,
+   "desc": {
+    "en": "Online services and databases make administration faster.",
+    "tr": "Çevrimiçi hizmetler ve veri tabanları idareyi hızlandırır."
+   }
   },
   "taxation_5": {
    "id": "taxation_5",
@@ -368,7 +420,11 @@
    },
    "era": 5,
    "era_year": 2000,
-   "approximate": true
+   "approximate": true,
+   "desc": {
+    "en": "Electronic filing and data matching find unpaid taxes.",
+    "tr": "Elektronik beyan ve veri eşleştirme ödenmemiş vergileri bulur."
+   }
   },
   "public_admin_5": {
    "id": "public_admin_5",
@@ -395,7 +451,11 @@
    },
    "era": 5,
    "era_year": 1960,
-   "approximate": true
+   "approximate": true,
+   "desc": {
+    "en": "Pensions, health care and social services become state tasks.",
+    "tr": "Emeklilik, sağlık ve sosyal hizmetler devletin görevi olur."
+   }
   },
   "centralization_5": {
    "id": "centralization_5",
@@ -422,7 +482,11 @@
    },
    "era": 5,
    "era_year": 1990,
-   "approximate": true
+   "approximate": true,
+   "desc": {
+    "en": "Ministries and agencies act together under one plan.",
+    "tr": "Bakanlıklar ve kurumlar tek plan altında birlikte çalışır."
+   }
   },
   "legal_reform_5": {
    "id": "legal_reform_5",
@@ -449,7 +513,11 @@
    },
    "era": 5,
    "era_year": 1950,
-   "approximate": true
+   "approximate": true,
+   "desc": {
+    "en": "Treaties and courts set rules between nations.",
+    "tr": "Antlaşmalar ve mahkemeler devletler arasındaki kuralları belirler."
+   }
   },
   "education_5": {
    "id": "education_5",
@@ -475,7 +543,11 @@
    },
    "era": 5,
    "era_year": 1980,
-   "approximate": true
+   "approximate": true,
+   "desc": {
+    "en": "Most young people reach university or advanced training.",
+    "tr": "Gençlerin çoğu üniversiteye veya ileri eğitime ulaşır."
+   }
   },
   "medicine_5": {
    "id": "medicine_5",
@@ -502,7 +574,11 @@
    },
    "era": 5,
    "era_year": 1950,
-   "approximate": true
+   "approximate": true,
+   "desc": {
+    "en": "Antibiotics and mass vaccination cure and prevent many diseases.",
+    "tr": "Antibiyotikler ve toplu aşılama birçok hastalığı tedavi eder ve önler."
+   }
   },
   "printing_5": {
    "id": "printing_5",
@@ -529,7 +605,11 @@
    },
    "era": 5,
    "era_year": 1995,
-   "approximate": true
+   "approximate": true,
+   "desc": {
+    "en": "The internet spreads information at once, to everyone.",
+    "tr": "İnternet bilgiyi aynı anda herkese yayar."
+   }
   },
   "engineering_5": {
    "id": "engineering_5",
@@ -556,7 +636,11 @@
    },
    "era": 5,
    "era_year": 1990,
-   "approximate": true
+   "approximate": true,
+   "desc": {
+    "en": "Computers design and test structures before they are built.",
+    "tr": "Bilgisayarlar yapıları inşa edilmeden önce tasarlar ve sınar."
+   }
   },
   "science_5": {
    "id": "science_5",
@@ -582,7 +666,11 @@
    },
    "era": 5,
    "era_year": 1995,
-   "approximate": true
+   "approximate": true,
+   "desc": {
+    "en": "Computing and global research networks speed up discovery.",
+    "tr": "Bilişim ve küresel araştırma ağları keşfi hızlandırır."
+   }
   },
   "culture_5": {
    "id": "culture_5",
@@ -609,7 +697,11 @@
    },
    "era": 5,
    "era_year": 1990,
-   "approximate": true
+   "approximate": true,
+   "desc": {
+    "en": "Films, music and media carry a country's influence abroad.",
+    "tr": "Filmler, müzik ve medya bir ülkenin etkisini yurt dışına taşır."
+   }
   }
  }
 }

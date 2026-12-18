@@ -3,6 +3,8 @@ extends RefCounted
 ## Espionage sheet: spy networks, covert operations (with live success chances), intelligence reports and the results log.
 
 static var _target := ""
+static var _pick := ""
+static var _pick_ui := {"q": "", "all": false}
 
 static func build(sheet: Sheet, _screen: CampaignScreen) -> void:
 	sheet.add_tab("networks", "ESP_TAB_NETWORKS", func(b: VBoxContainer) -> void: _networks(b, sheet))
@@ -10,13 +12,39 @@ static func build(sheet: Sheet, _screen: CampaignScreen) -> void:
 	sheet.add_tab("intel", "ESP_TAB_INTEL", func(b: VBoxContainer) -> void: _intel(b))
 	sheet.add_tab("log", "ESP_TAB_LOG", func(b: VBoxContainer) -> void: _log(b))
 
-static func _candidates(s: Dictionary, me: String) -> Array:
+## Every country the spy service may deal with, as picker entries. Own vassals are listed but greyed with their reason.
+static func _entries(s: Dictionary, me: String) -> Array:
 	var out: Array = []
 	for oid in GS.alive_countries(s):
-		if oid != me and EspionageSystem.can_target(s, me, oid)["ok"]:
-			out.append([-FogIntel.safe_power(s, me, oid, FogUI.on(s)), oid])
-	out.sort()
+		if oid == me or oid == "REB":
+			continue
+		var chk := EspionageSystem.can_target(s, me, oid)
+		if not chk["ok"] and str(chk["reason"]) != "ESP_ERR_VASSAL":
+			continue
+		var g := "other"
+		if GS.allied(s, me, oid):
+			g = "ally"
+		elif GS.at_war(s, me, oid) or DiplomacySystem.target_opinion(s, me, oid) <= -25.0:
+			g = "rival"
+		elif DiplomacySystem.borders(s, me, oid):
+			g = "neigh"
+		var lvl := EspionageSystem.level(s, me, oid)
+		var stars := ("   " + "★".repeat(lvl) + "☆".repeat(EspionageSystem.MAX_LEVEL - lvl)) if lvl > 0 else ""
+		out.append({"id": oid, "label": GS.country_name(s, oid) + stars, "group": g, "ok": EspionageSystem.can_build(s, me, oid)["ok"]})
 	return out
+
+## The strongest country that can be given a first network right now: the shortcut at the top of the picker.
+static func _recommended(s: Dictionary, me: String) -> String:
+	var best := ""
+	var bp := -1.0
+	for oid in GS.alive_countries(s):
+		if oid == me or oid == "REB" or EspionageSystem.level(s, me, oid) > 0 or not EspionageSystem.can_build(s, me, oid)["ok"]:
+			continue
+		var p := FogIntel.safe_power(s, me, oid, FogUI.on(s))
+		if p > bp:
+			bp = p
+			best = oid
+	return best
 
 static func _networks(b: VBoxContainer, sheet: Sheet) -> void:
 	var s: Dictionary = Game.state
@@ -26,6 +54,31 @@ static func _networks(b: VBoxContainer, sheet: Sheet) -> void:
 	top.add_child(UI.label(Loc.t("ESP_INTRO"), "Small", -1, true))
 	Sheet.kv(top, Loc.t("ESP_UPKEEP"), "%s %s" % [Util.dec(EspionageSystem.upkeep(s, me), 1), Loc.t("UI_PER_TURN")])
 	Sheet.kv(top, Loc.t("ESP_CAPACITY"), "%d / %d" % [(e["net"] as Dictionary).size(), EspionageSystem.max_networks(s, me)])
+	var nets := Sheet.card(b)
+	Sheet.header(nets, Loc.t("ESP_NETWORKS"))
+	for tid in Util.sorted_keys(e["net"]):
+		_network_row(nets, s, me, tid)
+	var add := Sheet.card(b)
+	Sheet.header(add, Loc.t("ESP_NEW_NETWORK"))
+	add.add_child(UI.label(Loc.t("ESP_PICK_HINT"), "Tiny", -1, true))
+	var rec := _recommended(s, me)
+	if rec != "":
+		add.add_child(UI.button(Loc.tf("ESP_REC", {"name": GS.country_name(s, rec)}), func() -> void:
+			_pick = rec
+			sheet.refresh()
+			_reveal_detail.call_deferred(sheet), "Tab"))
+	var entries := _entries(s, me)
+	var ids: Array = []
+	for it in entries:
+		ids.append(it["id"])
+	if _pick not in ids:
+		_pick = ""
+	if _pick != "":
+		_pick_detail(add, s, me, _pick)
+	TargetPicker.build(add, entries, _pick, func(id: String) -> void:
+		_pick = id
+		sheet.refresh()
+		_reveal_detail.call_deferred(sheet), _pick_ui)
 	var ci := Sheet.card(b)
 	Sheet.header(ci, Loc.t("ESP_CI"))
 	ci.add_child(UI.progress(EspionageSystem.ci_strength(s, me), 8.0, UI.VERDIGRIS, "%s %s" % [Loc.t("ESP_CI_LEVEL"), Util.dec(EspionageSystem.ci_strength(s, me), 1)]))
@@ -33,20 +86,28 @@ static func _networks(b: VBoxContainer, sheet: Sheet) -> void:
 		Game.cmd_counter_intel(), "Primary")
 	cb.disabled = int(e["ci"]) >= EspionageSystem.MAX_LEVEL
 	ci.add_child(cb)
-	var nets := Sheet.card(b)
-	Sheet.header(nets, Loc.t("ESP_NETWORKS"))
-	var shown := {}
-	for tid in Util.sorted_keys(e["net"]):
-		shown[tid] = true
-		_network_row(nets, s, me, tid)
-	var add := Sheet.card(b)
-	Sheet.header(add, Loc.t("ESP_NEW_NETWORK"))
-	var n := 0
-	for it in _candidates(s, me):
-		if shown.has(it[1]) or n >= 10:
-			continue
-		n += 1
-		_network_row(add, s, me, str(it[1]))
+
+## After a pick the sheet is rebuilt; bring the "Chosen: ..." line and its build button back into view.
+static func _reveal_detail(sheet: Sheet) -> void:
+	await sheet.get_tree().process_frame
+	var d := sheet.body.find_child("SpyDetail", true, false) as Control
+	if d != null:
+		sheet.scroller.ensure_control_visible(d)
+
+## What the chosen country is and, if a network cannot be built there, one line saying why.
+static func _pick_detail(parent: Control, s: Dictionary, me: String, tid: String) -> void:
+	var head := UI.label(Loc.tf("ESP_SELECTED", {"name": GS.country_name(s, tid)}), "Value")
+	head.name = "SpyDetail"
+	parent.add_child(head)
+	var chk := EspionageSystem.can_build(s, me, tid)
+	if not chk["ok"]:
+		parent.add_child(UI.label(NoteFmt.error_text(str(chk["reason"]), chk.get("params", {})), "Tiny", -1, true))
+	var lvl := EspionageSystem.level(s, me, tid)
+	var bt := UI.button("%s (%d)" % [Loc.t("ESP_BUILD") if lvl == 0 else Loc.t("ESP_GROW"), int(EspionageSystem.build_cost(s, me, tid))], func() -> void:
+		_target = tid
+		Game.cmd_spy_build(tid), "Primary" if chk["ok"] else "")
+	bt.disabled = not chk["ok"]
+	parent.add_child(bt)
 
 static func _network_row(parent: Control, s: Dictionary, me: String, tid: String) -> void:
 	var lvl := EspionageSystem.level(s, me, tid)

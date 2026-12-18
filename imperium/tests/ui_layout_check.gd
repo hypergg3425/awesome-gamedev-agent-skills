@@ -19,6 +19,8 @@ var only: Array = []
 var touch := false
 var notch := false
 var verbose := false
+var dump := ''   ## dump=<substring of a screen context>: print every visible text of the matching screens
+var density := false   ## density=1 prints 'DENSITY <ctx> total=<chars of all visible text> inview=<chars on screen>' per screen (text-density audit)
 var failures: Array = []
 var checks := 0
 var screens_checked := 0
@@ -37,6 +39,10 @@ func _ready() -> void:
 	touch = str(args.get("touch", "0")) == "1"
 	notch = str(args.get("notch", "0")) == "1"
 	verbose = str(args.get("verbose", "0")) == "1"
+	density = str(args.get("density", "0")) == "1"
+	dump = str(args.get("dump", ""))
+	if args.has("detail"):
+		Settings.set_value("ui_detail", args["detail"], false)
 	if args.has("lang"):
 		Settings.set_value("language", args["lang"], false)
 		Loc.set_language(args["lang"])
@@ -285,6 +291,15 @@ func _viewport_free() -> Rect2:
 	return Rect2(float(ins["left"]), float(ins["top"]), vs.x - float(ins["left"]) - float(ins["right"]),
 			vs.y - float(ins["top"]) - float(ins["bottom"]) - banner)
 
+static func _text_len(c: Control) -> int:
+	if c is Label:
+		return (c as Label).text.strip_edges().length()
+	if c is Button:
+		return (c as Button).text.strip_edges().length()
+	if c is RichTextLabel:
+		return (c as RichTextLabel).get_parsed_text().strip_edges().length()
+	return 0
+
 static func _has_text(c: Control) -> bool:
 	if c is Label:
 		return (c as Label).text.strip_edges() != ""
@@ -308,6 +323,8 @@ func _check(ctx: String, root: Node) -> void:
 	var stack: Array = [root]
 	var touch_min := Layout.touch_min(get_window()) if touch else 44.0
 	var scale := vs.x / maxf(1.0, float(get_window().size.x))
+	var chars_total := 0
+	var chars_view := 0
 	while not stack.is_empty():
 		var n: Node = stack.pop_back()
 		if _skip_subtree(n):
@@ -322,6 +339,14 @@ func _check(ctx: String, root: Node) -> void:
 		var rect := c.get_global_rect()
 		if _has_text(c):
 			_check_text_rect(ctx, c, rect, full, free)
+			if dump != "" and dump in ctx:
+				print("TEXT\t%s\t%s\t%s" % [ctx, c.get_class(), _name_full(c)])
+			if density:
+				var n_chars := _text_len(c)
+				chars_total += n_chars
+				var cv := _clip_visible(c, rect)
+				if cv.size.x > 1.0 and cv.size.y > 1.0 and full.intersects(cv):
+					chars_view += n_chars
 		if c is Label:
 			_check_label_shape(ctx, c as Label)
 		elif c is FlagView:
@@ -332,6 +357,8 @@ func _check(ctx: String, root: Node) -> void:
 			var vis := _clip_visible(c, rect)
 			if vis.size.x > 4.0 and vis.size.y > 4.0:
 				_assert(minf(bs.x, bs.y) >= 40.0 - 0.5 or (c as Button).flat, "%s: button '%s' (%s) smaller than 40px" % [ctx, _name(c), bs])
+	if density:
+		print("DENSITY\t%s\ttotal=%d\tinview=%d" % [ctx, chars_total, chars_view])
 	_assert(touch_min >= 44.0, "%s: touch_min %f < 44" % [ctx, touch_min])
 	if scale <= 0.0:
 		failures.append("bad scale")
@@ -359,6 +386,11 @@ func _check_flag(ctx: String, fv: FlagView) -> void:
 	var why := TFlagsRender.blank_reason(FlagLib.render_image(fv.spec, fv.fallback_color, 54, 36))
 	_assert(why == "", "%s: flag %s renders blank (%s)" % [ctx, str(fv.spec).left(40), why])
 	_assert(fv.shown_texture() != null and fv.shown_texture().get_rid().is_valid(), "%s: flag view never drew / lost its texture" % ctx)
+
+func _name_full(c: Control) -> String:
+	if c is RichTextLabel:
+		return (c as RichTextLabel).get_parsed_text().replace("\n", " / ")
+	return (c as Label).text.replace("\n", " / ") if c is Label else ((c as Button).text if c is Button else str(c.name))
 
 func _name(c: Control) -> String:
 	if c is Button:

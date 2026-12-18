@@ -1491,6 +1491,14 @@
 "en": "Courts",
 "tr": "Saraylar"
 },
+"DYN_COURTS_ALL": {
+"en": "Show all courts ({n})",
+"tr": "Tüm sarayları göster ({n})"
+},
+"DYN_COURTS_LESS": {
+"en": "Show fewer courts",
+"tr": "Daha az saray göster"
+},
 "DYN_DESIGNATE": {
 "en": "Designate heir (25 administration)",
 "tr": "Varis ilan et (25 idare)"
@@ -2323,6 +2331,26 @@
 "en": "Expand",
 "tr": "Genişlet"
 },
+"ESP_GRP_ALLY": {
+"en": "Allies",
+"tr": "Müttefikler"
+},
+"ESP_GRP_NEIGH": {
+"en": "Neighbours",
+"tr": "Komşular"
+},
+"ESP_GRP_OTHER": {
+"en": "Other known countries",
+"tr": "Diğer tanınan ülkeler"
+},
+"ESP_GRP_RIVAL": {
+"en": "Rivals and enemies",
+"tr": "Rakipler ve düşmanlar"
+},
+"ESP_HIDE_ALL": {
+"en": "Hide other countries ({n})",
+"tr": "Diğer ülkeleri gizle ({n})"
+},
 "ESP_INTEL_INTRO": {
 "en": "What your spies report. The better the network, the narrower the range; with no network you only have rumours.",
 "tr": "Casuslarınızın bildirdikleri. Ağ ne kadar iyiyse aralık o kadar dar olur; ağ yoksa yalnızca söylenti vardır."
@@ -2346,6 +2374,10 @@
 "ESP_NEW_NETWORK": {
 "en": "Possible targets",
 "tr": "Olası hedefler"
+},
+"ESP_NO_MATCH": {
+"en": "No country matches your search.",
+"tr": "Aramana uyan ülke yok."
 },
 "ESP_NO_NETWORKS": {
 "en": "You have no networks yet. Build one in the Networks tab.",
@@ -2415,9 +2447,17 @@
 "en": "Network uncovered",
 "tr": "Ağ ortaya çıktı"
 },
+"ESP_PICK_HINT": {
+"en": "Tap any country to choose it, then build a network there.",
+"tr": "Bir ülkeye dokunarak seç, sonra orada ağ kur."
+},
 "ESP_RAISE_CI": {
 "en": "Strengthen counter-intelligence ({cost} gold)",
 "tr": "Karşı istihbaratı güçlendir ({cost} altın)"
+},
+"ESP_REC": {
+"en": "Suggested: {name}",
+"tr": "Önerilen: {name}"
 },
 "ESP_RESULT_CAUGHT": {
 "en": "Our spies were caught: the network is weakened and relations suffer.",
@@ -2434,6 +2474,18 @@
 "ESP_RUN": {
 "en": "Carry out",
 "tr": "Uygula"
+},
+"ESP_SEARCH": {
+"en": "Search countries",
+"tr": "Ülke ara"
+},
+"ESP_SELECTED": {
+"en": "Chosen: {name}",
+"tr": "Seçilen: {name}"
+},
+"ESP_SHOW_ALL": {
+"en": "Show all other countries ({n})",
+"tr": "Diğer tüm ülkeleri göster ({n})"
 },
 "ESP_TAB_INTEL": {
 "en": "Intelligence",
@@ -3838,6 +3890,10 @@
 "MIL_NO_GENERAL": {
 "en": "No general",
 "tr": "Komutan yok"
+},
+"MIL_OLDER_UPGRADE": {
+"en": "{n} older regiments in your armies: upgrade them from the army panel.",
+"tr": "Ordularında {n} eski alay var: ordu panelinden yükselt."
 },
 "MIL_ORDERS": {
 "en": "Orders",
@@ -5635,6 +5691,26 @@
 "en": "Ad consent",
 "tr": "Reklam onayı"
 },
+"SET_DETAIL": {
+"en": "Interface detail",
+"tr": "Arayüz ayrıntısı"
+},
+"SET_DETAIL_FULL": {
+"en": "Full",
+"tr": "Tam"
+},
+"SET_DETAIL_HINT": {
+"en": "Simple folds explanations and secondary rows behind Info / More buttons. Nothing is removed.",
+"tr": "Sade, açıklamaları ve ikincil satırları Bilgi / Daha fazla düğmelerinin arkasına katlar. Hiçbir şey silinmez."
+},
+"SET_DETAIL_NORMAL": {
+"en": "Normal",
+"tr": "Orta"
+},
+"SET_DETAIL_SIMPLE": {
+"en": "Simple",
+"tr": "Sade"
+},
 "SET_DEVELOPER": {
 "en": "Developer",
 "tr": "Geliştirici"
@@ -5734,6 +5810,10 @@
 "SET_MAP_LABELS": {
 "en": "Show map labels",
 "tr": "Harita etiketlerini göster"
+},
+"SET_MORE": {
+"en": "More settings",
+"tr": "Diğer ayarlar"
 },
 "SET_MUSIC": {
 "en": "Music volume",
@@ -6123,13 +6203,53 @@
 "en": "Abandon this research? Progress is kept but the fee is not refunded.",
 "tr": "Bu araştırma bırakılsın mı? İlerleme saklanır ama ücret iade edilmez."
 },
+"TECH_COST_NOPTS": {
+"en": "{rp} research points (no points per turn yet)",
+"tr": "{rp} araştırma puanı (henüz tur başına puan yok)"
+},
 "TECH_COST_RP": {
 "en": "{rp} research points (roughly {turns} turns)",
 "tr": "{rp} araştırma puanı (yaklaşık {turns} tur)"
 },
+"TECH_COST_SHORT": {
+"en": "{rp} points · about {n} turns",
+"tr": "{rp} puan · yaklaşık {n} tur"
+},
 "TECH_DONE": {
 "en": "Researched",
 "tr": "Araştırıldı"
+},
+"TECH_ERA_1": {
+"en": "Medieval",
+"tr": "Ortaçağ"
+},
+"TECH_ERA_2": {
+"en": "Gunpowder",
+"tr": "Barut Çağı"
+},
+"TECH_ERA_3": {
+"en": "Enlightenment",
+"tr": "Aydınlanma"
+},
+"TECH_ERA_4": {
+"en": "Industrial",
+"tr": "Sanayi Çağı"
+},
+"TECH_ERA_5": {
+"en": "Modern",
+"tr": "Modern Çağ"
+},
+"TECH_ERA_ROW": {
+"en": "Era {n}: {name}",
+"tr": "{n}. Çağ: {name}"
+},
+"TECH_ERA_YEAR": {
+"en": "c. {a}",
+"tr": "yak. {a}"
+},
+"TECH_ERA_YEARS": {
+"en": "c. {a}–{b}",
+"tr": "yak. {a}–{b}"
 },
 "TECH_ERR_BUSY": {
 "en": "This branch is already researching something.",
@@ -6151,9 +6271,41 @@
 "en": "Unknown technology.",
 "tr": "Bilinmeyen teknoloji."
 },
+"TECH_ETA": {
+"en": "about {n} turns",
+"tr": "yaklaşık {n} tur"
+},
 "TECH_FOCUS": {
 "en": "Focus",
 "tr": "Odak"
+},
+"TECH_IDLE": {
+"en": "Idle – choose a technology",
+"tr": "Boşta – teknoloji seç"
+},
+"TECH_LINE_DONE": {
+"en": "Line complete",
+"tr": "Hat tamamlandı"
+},
+"TECH_LINE_END": {
+"en": "Last level of this line.",
+"tr": "Bu hattın son seviyesi."
+},
+"TECH_META": {
+"en": "{line} · Level {lv} · {era} (c. {year})",
+"tr": "{line} · Seviye {lv} · {era} (yak. {year})"
+},
+"TECH_NEXT": {
+"en": "Next on this line: {tech}",
+"tr": "Hattın devamı: {tech}"
+},
+"TECH_NEXT_ROW": {
+"en": "Next: {tech} – {fx}",
+"tr": "Sıradaki: {tech} – {fx}"
+},
+"TECH_NO_UNLOCKS": {
+"en": "Effects only: nothing new is unlocked.",
+"tr": "Yalnızca etki sağlar; yeni bir şey açmaz."
 },
 "TECH_POINTS": {
 "en": "Research points",
@@ -6163,17 +6315,69 @@
 "en": "Requires",
 "tr": "Gerektirir"
 },
+"TECH_QUEUE": {
+"en": "Research queue",
+"tr": "Araştırma kuyruğu"
+},
+"TECH_RECOMMEND": {
+"en": "Recommended next",
+"tr": "Önerilen sıradaki"
+},
 "TECH_RESEARCHING": {
 "en": "Researching: {tech}",
 "tr": "Araştırılıyor: {tech}"
+},
+"TECH_SPEC": {
+"en": "Specialisation",
+"tr": "Uzmanlaşma"
 },
 "TECH_START": {
 "en": "Start research",
 "tr": "Araştırmayı başlat"
 },
+"TECH_STATE_ACTIVE": {
+"en": "Researching",
+"tr": "Araştırılıyor"
+},
+"TECH_STATE_READY": {
+"en": "Ready to research",
+"tr": "Araştırmaya hazır"
+},
+"TECH_TAB_OVERVIEW": {
+"en": "Overview",
+"tr": "Genel bakış"
+},
 "TECH_UNLOCKS": {
 "en": "Unlocks",
 "tr": "Açar"
+},
+"TECH_UNLOCK_BUILDINGS": {
+"en": "Buildings",
+"tr": "Binalar"
+},
+"TECH_UNLOCK_DOCTRINES": {
+"en": "Doctrines",
+"tr": "Doktrinler"
+},
+"TECH_UNLOCK_GOVERNMENTS": {
+"en": "Governments",
+"tr": "Hükûmet biçimleri"
+},
+"TECH_UNLOCK_REFORMS": {
+"en": "Reforms",
+"tr": "Reformlar"
+},
+"TECH_UNLOCK_UNITS": {
+"en": "Units",
+"tr": "Birlikler"
+},
+"TECH_WHY_UNLOCK": {
+"en": "Unlocks {name}",
+"tr": "{name} açar"
+},
+"TECH_WHY_VALUE": {
+"en": "Best value for its cost",
+"tr": "Maliyetine göre en verimlisi"
 },
 "TERRAIN_ARCTIC": {
 "en": "Arctic",
@@ -6619,6 +6823,18 @@
 "en": "Defeat",
 "tr": "Yenilgi"
 },
+"UI_DETAILS": {
+"en": "Details",
+"tr": "Ayrıntılar"
+},
+"UI_DETAILS_HIDE": {
+"en": "Hide details",
+"tr": "Ayrıntıları kapat"
+},
+"UI_DETAILS_SHOW": {
+"en": "Show details",
+"tr": "Ayrıntıları aç"
+},
 "UI_END_TURN": {
 "en": "End turn",
 "tr": "Turu bitir"
@@ -6626,6 +6842,10 @@
 "UI_FOCUS": {
 "en": "Show on map",
 "tr": "Haritada göster"
+},
+"UI_LESS": {
+"en": "Less",
+"tr": "Daha az"
 },
 "UI_LOADING": {
 "en": "Loading…",
@@ -6643,6 +6863,10 @@
 "en": "Menu",
 "tr": "Menü"
 },
+"UI_MORE": {
+"en": "More",
+"tr": "Daha fazla"
+},
 "UI_NEXT": {
 "en": "Next",
 "tr": "İleri"
@@ -6650,6 +6874,10 @@
 "UI_NONE": {
 "en": "None",
 "tr": "Yok"
+},
+"UI_NOTE": {
+"en": "Info",
+"tr": "Bilgi"
 },
 "UI_OK": {
 "en": "OK",
@@ -6699,6 +6927,18 @@
 "en": "Save game",
 "tr": "Oyunu kaydet"
 },
+"UI_SHOW_ALL": {
+"en": "Show all ({n})",
+"tr": "Tümünü göster ({n})"
+},
+"UI_SHOW_FEWER": {
+"en": "Show fewer",
+"tr": "Daha az göster"
+},
+"UI_SOURCE": {
+"en": "Source",
+"tr": "Kaynak"
+},
 "UI_TURN": {
 "en": "Turn",
 "tr": "Tur"
@@ -6726,6 +6966,10 @@
 "UNIT_STATS": {
 "en": "Fire {f} · Shock {s} · Defence {d} · Morale {m} · Move {mv} · Upkeep {up}",
 "tr": "Ateş {f} · Şok {s} · Savunma {d} · Moral {m} · Hareket {mv} · Bakım {up}"
+},
+"UNIT_UNTIL": {
+"en": "until {year}",
+"tr": "{year} yılına kadar"
 },
 "UNREST_BUILDINGS": {
 "en": "Courts, offices, temples",

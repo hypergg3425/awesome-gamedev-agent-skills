@@ -53,7 +53,7 @@ static func _budget(b: VBoxContainer, screen: CampaignScreen) -> void:
 		if changed:
 			Game.cmd_set_tax(ts.value / 100.0))
 	pol.add_child(ts)
-	pol.add_child(UI.label(Loc.t("BUD_TAX_HINT"), "Tiny", -1, true))
+	UiDetail.note(pol, "BUD_TAX_HINT", "Tiny")
 	var fl := UI.label("%s: %s" % [Loc.t("BUD_FUNDING"), Util.pct_n(float(c["army_funding"]) * 100.0)], "Value")
 	pol.add_child(fl)
 	var fs := HSlider.new()
@@ -67,7 +67,7 @@ static func _budget(b: VBoxContainer, screen: CampaignScreen) -> void:
 		if changed:
 			Game.cmd_set_funding(fs.value / 100.0))
 	pol.add_child(fs)
-	pol.add_child(UI.label(Loc.t("BUD_FUNDING_HINT"), "Tiny", -1, true))
+	UiDetail.note(pol, "BUD_FUNDING_HINT", "Tiny")
 	var imp := CheckButton.new()
 	imp.text = Loc.t("BUD_IMPORT_FOOD")
 	imp.button_pressed = bool(c["import_food"])
@@ -122,7 +122,7 @@ static func _resources(b: VBoxContainer, screen: CampaignScreen) -> void:
 		var prod := float(bud.get("mats", {}).get(r, 0.0))
 		h.add_child(UI.label("%s   (+%s)   %s %s" % [UI.fmt(float(c["stock"][r])), Util.dec(prod, 1), Loc.t("RES_PRICE"), Util.dec(float(s["market"][r]["price"]), 1)], "Small"))
 		mc.add_child(h)
-	mc.add_child(UI.label(Loc.t("RES_EXPORT_HINT"), "Tiny", -1, true))
+	UiDetail.note(mc, "RES_EXPORT_HINT", "Tiny")
 	var mk := Sheet.card(b)
 	Sheet.header(mk, Loc.t("RES_MARKET"))
 	for r in ["food", "iron", "wood", "stone", "coal", "lux"]:
@@ -158,7 +158,7 @@ static func _trade(b: VBoxContainer, screen: CampaignScreen) -> void:
 		hubs[d["hub"]] = float(hubs.get(d["hub"], 0.0)) + float(d["value"])
 	Sheet.kv(top, Loc.t("TRADE_DOMESTIC"), Util.dec(own, 1))
 	Sheet.kv(top, Loc.t("TRADE_FOREIGN"), Util.dec(foreign, 1))
-	top.add_child(UI.label(Loc.t("TRADE_HINT"), "Tiny", -1, true))
+	UiDetail.note(top, "TRADE_HINT", "Tiny")
 	var hc := Sheet.card(b)
 	Sheet.header(hc, Loc.t("TRADE_HUBS"))
 	var arr: Array = []

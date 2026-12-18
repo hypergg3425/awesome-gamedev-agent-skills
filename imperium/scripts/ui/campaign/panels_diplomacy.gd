@@ -2,6 +2,8 @@ class_name PanelsDiplomacy
 extends RefCounted
 ## Diplomacy sheet: relations list, per-country actions with acceptance previews, proposals.
 
+## Nations listed at Simple interface detail before "Show all".
+const SIMPLE_LIST := 12
 static var focus_cid := ""
 static var _screen: CampaignScreen
 static var _sheet: Sheet
@@ -23,7 +25,7 @@ static func _relations(b: VBoxContainer, screen: CampaignScreen) -> void:
 	if focus_cid != "" and s["countries"].has(focus_cid) and s["countries"][focus_cid].get("alive", false):
 		_country_detail(b, screen, focus_cid)
 		return
-	b.add_child(UI.label(Loc.t("DIPLO_INTRO"), "Small", -1, true))
+	UiDetail.note(b, "DIPLO_INTRO", "Small")
 	var list: Array = []
 	for oid in GS.alive_countries(s):
 		if oid == me:
@@ -45,7 +47,12 @@ static func _relations(b: VBoxContainer, screen: CampaignScreen) -> void:
 			key = 5
 		list.append([key, -FogIntel.safe_power(s, me, oid, FogUI.on(s)), oid])
 	list.sort()
+	var shown_max := list.size() if (UiDetail.level() >= UiDetail.NORMAL or UiDetail.is_open("dipl:all")) else SIMPLE_LIST
+	var n_shown := 0
 	for it in list:
+		if n_shown >= shown_max:
+			break
+		n_shown += 1
 		var oid: String = it[2]
 		var oc: Dictionary = s["countries"][oid]
 		var h := Button.new()
@@ -81,6 +88,14 @@ static func _relations(b: VBoxContainer, screen: CampaignScreen) -> void:
 			focus_cid = oid
 			_sheet.refresh())
 		b.add_child(h)
+	if list.size() > n_shown:   # Simple detail: the list is sorted by relevance (war, allies, neighbours first); the rest is one tap away
+		b.add_child(UI.button(Loc.tf("UI_SHOW_ALL", {"n": list.size()}), func() -> void:
+			UiDetail.set_open("dipl:all", true)
+			_sheet.refresh(), "Flat"))
+	elif UiDetail.level() < UiDetail.NORMAL and list.size() > SIMPLE_LIST:
+		b.add_child(UI.button(Loc.t("UI_SHOW_FEWER"), func() -> void:
+			UiDetail.set_open("dipl:all", false)
+			_sheet.refresh(), "Flat"))
 
 static func _status_icons(s: Dictionary, me: String, oid: String) -> HBoxContainer:
 	var h := HBoxContainer.new()
@@ -125,12 +140,13 @@ static func _country_detail(b: VBoxContainer, screen: CampaignScreen, oid: Strin
 	top.add_child(h)
 	var op := GS.opinion(s, oid, me)
 	top.add_child(UI.progress(op + 200.0, 400.0, Fmt.opinion_color(op), "%s %+d" % [Loc.t("DIPLO_OPINION"), int(op)]))
-	Sheet.kv(top, Loc.t("DIPLO_THEIR_OPINION"), "%+d" % int(GS.opinion(s, me, oid)))
-	Sheet.kv(top, Loc.t("DIPLO_TRUST"), "%d" % int(float(r["trust"])))
 	Sheet.kv(top, Loc.t("C_PROVINCES"), str(GS.owned(s, oid).size()))
 	Sheet.kv(top, Loc.t("C_MILITARY"), FogUI.strength_text(FogIntel.strength(s, me, oid, FogUI.on(s))))
-	Sheet.kv(top, Loc.t("C_RELIGION"), Fmt.religion_name(oc["religion"]))
-	Sheet.kv(top, Loc.t("C_INFAMY"), "%d" % int(float(oc.get("infamy", 0.0))))
+	UiDetail.fold(top, "dipl:more", UiDetail.NORMAL, func(p: Control) -> void:
+		Sheet.kv(p, Loc.t("DIPLO_THEIR_OPINION"), "%+d" % int(GS.opinion(s, me, oid)))
+		Sheet.kv(p, Loc.t("DIPLO_TRUST"), "%d" % int(float(r["trust"])))
+		Sheet.kv(p, Loc.t("C_RELIGION"), Fmt.religion_name(oc["religion"]))
+		Sheet.kv(p, Loc.t("C_INFAMY"), "%d" % int(float(oc.get("infamy", 0.0)))))
 	var ol := GS.overlord_of(s, oid)
 	if ol != "":
 		Sheet.kv(top, Loc.t("DIPLO_OVERLORD"), GS.country_name(s, ol))
@@ -179,7 +195,7 @@ static func _declare_war(screen: CampaignScreen, oid: String) -> void:
 	var cbs := DiplomacySystem.available_cbs(s, me, oid)
 	var dlg := Dialogs.custom(screen.overlay_layer, Loc.tf("WAR_DECLARE_TITLE", {"country": GS.country_name(s, oid)}), 640.0)
 	var box: VBoxContainer = dlg["box"]
-	box.add_child(UI.label(Loc.t("WAR_CB_HINT"), "Small", -1, true))
+	UiDetail.note(box, "WAR_CB_HINT", "Small")
 	for cb in cbs:
 		var cb_s: String = cb
 		var bt := UI.button(Loc.t("CB_" + cb_s.to_upper()), func() -> void:
@@ -260,7 +276,7 @@ static func _transfer_dialog(screen: CampaignScreen, oid: String) -> void:
 	var want: Array = []
 	var dlg := Dialogs.custom(screen.overlay_layer, Loc.t("ACT_TRANSFER"), 700.0)
 	var box: VBoxContainer = dlg["box"]
-	box.add_child(UI.label(Loc.t("TRANSFER_HINT"), "Small", -1, true))
+	UiDetail.note(box, "TRANSFER_HINT", "Small")
 	var summary := UI.label("", "Value", -1, true)
 	var recompute := func() -> void:
 		var ev := DiplomacySystem.evaluate(s, "transfer", me, oid, {"give": give, "want": want})
@@ -298,7 +314,7 @@ static func _coalition_dialog(screen: CampaignScreen, oid: String) -> void:
 	var s: Dictionary = Game.state
 	var dlg := Dialogs.custom(screen.overlay_layer, Loc.t("ACT_COALITION"), 640.0)
 	var box: VBoxContainer = dlg["box"]
-	box.add_child(UI.label(Loc.t("COALITION_HINT"), "Small", -1, true))
+	UiDetail.note(box, "COALITION_HINT", "Small")
 	var list: Array = []
 	for cid in GS.alive_countries(s):
 		if cid != Game.active_player and not str(cid).begins_with("NAT_") and float(s["countries"][cid].get("infamy", 0.0)) > 5.0:

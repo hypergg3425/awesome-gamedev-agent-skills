@@ -42,7 +42,8 @@ static func add_goal(parent: Control, s: Dictionary, cid: String, ob: Dictionary
 	nm.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
 	h.add_child(nm)
 	box.add_child(h)
-	box.add_child(UI.label(Loc.tx(ob.get("desc", {})), "Tiny", -1, true))
+	var detail: Control = UiDetail.group_box(box, "goals") if not compact else box
+	detail.add_child(UI.label(Loc.tx(ob.get("desc", {})), "Tiny", -1, true))
 	if not compact and not done and not failed and s["countries"].has(cid):
 		var p := ObjectivesSystem.progress(s, cid, ob, ctx)
 		var tg := float(p["target"])
@@ -61,7 +62,7 @@ static func add_goal(parent: Control, s: Dictionary, cid: String, ob: Dictionary
 		meta.append(Loc.t("OBJ_VICTORY"))
 	box.add_child(UI.label(" · ".join(meta), "Tiny", -1, true))
 	if not compact and not done and not failed:
-		box.add_child(UI.label(reward_text(ob), "Tiny", -1, true))
+		detail.add_child(UI.label(reward_text(ob), "Tiny", -1, true))
 
 ## The country's goals: active first, then completed, then missed.
 static func add_list(parent: Control, s: Dictionary, cid: String) -> void:
@@ -70,6 +71,7 @@ static func add_list(parent: Control, s: Dictionary, cid: String) -> void:
 		parent.add_child(UI.label(Loc.t("OBJ_NONE_FOR_YOU"), "Small", -1, true))
 		return
 	var ctx := ObjectivesSystem.make_ctx(s)
+	UiDetail.group_toggle(parent, "goals")
 	for phase in 3:
 		for ob in obs:
 			var done: bool = ob.get("done", false)
