@@ -36,6 +36,9 @@ static func _armies(b: VBoxContainer, screen: CampaignScreen) -> void:
 		h.add_child(l)
 		box.add_child(h)
 		box.add_child(UI.label(Fmt.unit_comp(a), "Tiny", -1, true))
+		var ulist: Array = (a["units"] as Dictionary).keys()
+		if not ulist.is_empty():
+			box.add_child(UI.button(Loc.t("UNIT_INFO_ARMY"), func() -> void: UnitCard.show_dialog(screen, ulist), "Tab"))
 		box.add_child(UI.progress(float(a["morale"]), 100.0, UI.GOOD if float(a["morale"]) > 55.0 else UI.WARN, "%s %s" % [Loc.t("MIL_MORALE"), Util.pct_n(float(a["morale"]))]))
 		Sheet.kv(box, Loc.t("MIL_GENERAL"), Fmt.general_text(a["general"]))
 		Sheet.kv(box, Loc.t("MIL_DISCIPLINE"), "%d   %s %d   %s %s" % [int(float(a.get("discipline", 50.0))), Loc.t("MIL_XP"), int(float(a["xp"])), Loc.t("MIL_SUPPLY"), Util.pct_n(float(a.get("supply", 1.0)) * 100.0)])
@@ -101,6 +104,7 @@ static func _recruit(b: VBoxContainer, screen: CampaignScreen) -> void:
 	Sheet.kv(info, Loc.t("MIL_RECRUIT_AT"), Defs.province_name(pid))
 	Sheet.kv(info, Loc.t("MIL_MANPOWER"), "%s / %s" % [UI.fmt(float(c["manpower"])), UI.fmt(float(c["manpower_max"]))])
 	info.add_child(UI.label(Loc.t("MIL_RECRUIT_HINT"), "Tiny", -1, true))
+	UiDetail.group_toggle(info, "unit")
 	if not (c["recruit_queue"] as Array).is_empty():
 		var q := Sheet.card(b)
 		Sheet.header(q, Loc.t("MIL_QUEUE"))
@@ -143,6 +147,7 @@ static func _recruit(b: VBoxContainer, screen: CampaignScreen) -> void:
 			if u.has("year_max"):
 				line += "  ·  " + Loc.tf("UNIT_UNTIL", {"year": int(u["year_max"])})
 			box.add_child(UI.label(line, "Tiny"))
+			UnitCard.add_lines(UiDetail.group_box(box, "unit"), uid)
 		if not any:
 			box.add_child(UI.label(Loc.t("MIL_LOCKED_CLASS"), "Tiny"))
 		if int(older.get(cls, 0)) > 0:

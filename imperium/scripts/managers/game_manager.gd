@@ -75,7 +75,7 @@ func new_game(scenario_id: String, player: String, difficulty: String = "normal"
 			state["countries"][p]["is_player"] = true
 		state["player"] = hotseat[0]
 		ObjectivesSystem.adopt_for_players(state)
-	RegionScope.apply(state, scope if scope == RegionScope.MODE_REGIONAL else RegionScope.MODE_WORLD)
+	RegionScope.apply(state, scope if scope == RegionScope.MODE_REGIONAL else RegionScope.MODE_WORLD, str(Settings.get_value("region_size")))
 	for p in state["players"]:
 		state["countries"][p]["stats"]["start_provinces"] = GS.owned(state, p).size()
 	# first budget snapshot so the UI has numbers on turn zero
@@ -153,6 +153,8 @@ func end_turn() -> Dictionary:
 	turn_busy = false
 	return _finish_turn(summary)
 
+const WEB_SLICE_MS := 120.0   ## web slice length: each slice costs one rendered frame
+
 ## Frame-sliced end turn for the UI: the turn is resolved in slices of about `slice_ms` with one rendered frame between them, so the
 ## game never freezes for a whole turn. `on_progress` receives 0..1. Same result as end_turn (the steps run in the same order).
 func end_turn_sliced(on_progress: Callable, slice_ms: float = 40.0) -> Dictionary:
@@ -162,7 +164,8 @@ func end_turn_sliced(on_progress: Callable, slice_ms: float = 40.0) -> Dictionar
 	turn_busy = true
 	_apply_lod_settings()
 	var run := TurnManager.begin_turn(state)
-	while not run.advance(slice_ms):
+	var slice := maxf(slice_ms, WEB_SLICE_MS) if WebPerf.is_web() else slice_ms   # every slice costs a rendered frame; software / phone GL frames are slow
+	while not run.advance(slice):
 		on_progress.call(run.progress())
 		await get_tree().process_frame
 	turn_busy = false
@@ -170,6 +173,7 @@ func end_turn_sliced(on_progress: Callable, slice_ms: float = 40.0) -> Dictionar
 
 ## SimLod mode from Settings; phones (performance tier below High) get the aggressive level 2.
 func _apply_lod_settings() -> void:
+	WebPerf.apply_to_state(state)
 	state["sim_lod"] = str(Settings.get_value("sim_lod"))
 	if PerfProfile.tier() != PerfProfile.HIGH:
 		state["sim_lod_lvl"] = 2
@@ -185,7 +189,7 @@ func _finish_turn(summary: Dictionary) -> Dictionary:
 	FogIntel.record_all(state)
 	for aid in Achievements.check(state):
 		achievement_unlocked.emit(aid)
-	if bool(Settings.get_value("autosave")) and not bool(state.get("game_over", false)):
+	if bool(Settings.get_value("autosave")) and not bool(state.get("game_over", false)) and int(state["turn"]) % PerfProfile.autosave_every() == 0:
 		Saves.autosave_async(_state_for_save())
 	turn_ended.emit(summary)
 	state_changed.emit()
@@ -319,7 +323,18 @@ func cmd_diplomacy(action: String, to: String, params: Dictionary = {}) -> Dicti
 	return r
 
 func cmd_declare_war(target: String, cb: String) -> Dictionary:
+	if cb not in CasusBelli.types_for(state, active_player, target):
+		return _result({"ok": false, "reason": "CB_ERR_NO_REASON"})
 	return _result(DiplomacySystem.declare_war(state, active_player, target, cb))
+
+func cmd_fabricate_claim(target: String, pid: String) -> Dictionary:
+	return _result(CasusBelli.start_fabrication(state, active_player, target, pid))
+
+func cmd_press_claim(target: String, pid: String) -> Dictionary:
+	return _result(CasusBelli.press_claim(state, active_player, target, pid))
+
+func cmd_demand(target: String) -> Dictionary:
+	return _result(CasusBelli.demand(state, active_player, target))
 
 func cmd_peace(wid: String, other: String, terms: Dictionary) -> Dictionary:
 	var ev := DiplomacySystem.peace_eval(state, wid, active_player, other, terms)

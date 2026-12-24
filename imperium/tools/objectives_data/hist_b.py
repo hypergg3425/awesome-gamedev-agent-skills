@@ -33,7 +33,7 @@ def fall_of_constantinople():
     D['FRA'] = [
         ('guyenne', own(['fra_aquitaine'], 1), ('End of the Hundred Years War', 'Yüzyıl Savaşı’nın Sonu'), ('Charles VII took Guyenne after Castillon (July 1453).', 'VII. Charles Castillon’dan (Temmuz 1453) sonra Guyenne’i aldı.'), 6, 'historical'),
         ('domain', provs(12), ('The Royal Army', 'Kraliyet Ordusu'), ('Rebuild royal power after the war.', 'Savaştan sonra kraliyet gücünü yeniden kurun.'), 80, 'historical'),
-        ('burgundy', stability(60, 12), ('Curb Burgundy', 'Burgundy’yi Sınırlamak'), ('Keep the great vassals in check.', 'Büyük vasalları denetim altında tutun.'), 100, 'challenge')]
+        ('burgundy', stability(60, 12), ('Curb Burgundy', 'Burgonya’yı Sınırlamak'), ('Keep the great vassals in check.', 'Büyük vasalları denetim altında tutun.'), 100, 'challenge')]
     D['ENG'] = [
         ('calais', wars(1), ('Last Foothold in France', 'Fransa’daki Son Dayanak'), ('After Castillon only Calais remained English.', 'Castillon’dan sonra yalnızca Calais İngiliz kaldı.'), 8, 'historical'),
         ('roses', stability(55, 12), ('Wars of the Roses', 'Güller Savaşı'), ('Avoid the civil war that began in 1455.', '1455’te başlayan iç savaştan kaçının.'), 60, 'historical'),
@@ -150,7 +150,7 @@ def westphalia():
         ('denmark', wars(1), ('Charles X’s Wars', 'X. Karl’ın Savaşları'), ('Swedish armies crossed the frozen belts in 1658.', 'İsveç orduları 1658’de donmuş Beltleri geçti.'), 60, 'historical'),
         ('income', income_rank(8), ('Iron and Copper', 'Demir ve Bakır'), ('Raise income from mines.', 'Madenlerden geliri artırın.'), 100, 'challenge')]
     D['FRA'] = [
-        ('fronde', stability(60, 12), ('Survive the Fronde', 'Fronde’u Atlatmak'), ('The Fronde (1648–53) challenged royal power.', 'Fronde (1648–53) kraliyet gücüne meydan okudu.'), 24, 'historical'),
+        ('fronde', stability(60, 12), ('Survive the Fronde', 'Fronde İsyanı’nı Atlatmak'), ('The Fronde (1648–53) challenged royal power.', 'Fronde (1648–53) kraliyet gücüne meydan okudu.'), 24, 'historical'),
         ('spain', wars(1), ('War with Spain', 'İspanya ile Savaş'), ('Win the war ended by the Peace of the Pyrenees (1659).', '1659 Pireneler Barışı ile biten savaşı kazanın.'), 40, 'historical'),
         ('alsace', own(['fra_alsace', 'fra_lorraine'], 1), ('Alsace and Lorraine', 'Alsas ve Loren'), ('France held Alsace after 1648.', 'Fransa 1648’den sonra Alsas’a sahipti.'), 40, 'historical'),
         ('income', income_rank(2), ('Rise of Louis XIV', 'XIV. Louis’nin Yükselişi'), ('Build France into the leading power.', 'Fransa’yı önde gelen güç yapın.'), 120, 'historical')]

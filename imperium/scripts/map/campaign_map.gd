@@ -9,6 +9,8 @@ var borders: MapBorders
 var owners: Array = []
 var ctx: Dictionary = {}
 var selected := ""
+## False on the nation-select preview: no army, fleet, siege or battle marker (and no orders) is drawn, so rivals' forces do not clutter the choice.
+var show_armies := true
 var preview_route: Array = []
 var preview_army := ""
 var _label_cache: Array = []
@@ -63,13 +65,7 @@ func _sync_scope(s: Dictionary) -> PackedByteArray:
 		for i in Defs.province_ids.size():
 			if bool(s["provinces"][Defs.province_ids[i]].get("outer", false)):
 				mask[i] = 1
-	var bounds := Rect2()
-	var first := true
-	for i in mask.size():
-		if mask[i] == 0 and RegionScope.is_regional(s):
-			var bb: Rect2 = view.prov_bbox[i]
-			bounds = bb if first else bounds.merge(bb)
-			first = false
+	var bounds := _theatre_bounds(s, mask) if RegionScope.is_regional(s) else Rect2()
 	if bounds != _scope_bounds:
 		_scope_bounds = bounds
 		view.set_scope(bounds, mask)
@@ -77,6 +73,33 @@ func _sync_scope(s: Dictionary) -> PackedByteArray:
 	else:
 		view.outer_mask = mask
 	return mask
+
+## Camera rectangle of a regional theatre: the 3rd..97th percentile of the province centres (a few overseas holdings must not stretch the
+## camera over half the world) plus a margin of the median province width, and always every province of the players.
+func _theatre_bounds(s: Dictionary, mask: PackedByteArray) -> Rect2:
+	var xs := PackedFloat32Array()
+	var ys := PackedFloat32Array()
+	var widths := PackedFloat32Array()
+	for i in mask.size():
+		if mask[i] == 0:
+			var c: Vector2 = view.prov_center[i]
+			xs.append(c.x)
+			ys.append(c.y)
+			widths.append((view.prov_bbox[i] as Rect2).size.x)
+	if xs.is_empty():
+		return Rect2()
+	xs.sort()
+	ys.sort()
+	widths.sort()
+	var n := xs.size()
+	var lo := int(float(n) * 0.03)
+	var hi := n - 1 - lo
+	var margin := maxf(widths[n / 2], 30.0)
+	var r := Rect2(Vector2(xs[lo], ys[lo]), Vector2(xs[hi] - xs[lo], ys[hi] - ys[lo])).grow(margin)
+	for pl in s["players"]:
+		for pid in GS.owned(s, str(pl)):
+			r = r.merge(Rect2(view.prov_center[Defs.province_index[pid]], Vector2.ZERO).grow(margin))
+	return r
 
 func apply_highlights() -> void:
 	if view == null:
@@ -158,15 +181,15 @@ func _update_overlay(s: Dictionary) -> void:
 	var markers: Array = []
 	var sieges: Array = []
 	var fog := fog_on()
-	if bool(Settings.get_value("army_markers")):
+	if show_armies and bool(Settings.get_value("army_markers")):
 		markers = MapMarkers.army_tokens(s, me, Game.selected_army, view.prov_center, fog)
 	for pid in Defs.province_ids:
 		var sg: Variant = s["provinces"][pid].get("siege")
-		if sg != null and not (fog and not VisionSystem.is_visible(s, me, pid)):
+		if show_armies and sg != null and not (fog and not VisionSystem.is_visible(s, me, pid)):
 			sieges.append({"pos": view.prov_center[Defs.province_index[pid]], "progress": clampf(float(sg["progress"]), 0.0, 1.0)})
 	ov.data["markers"] = markers
 	ov.data["cities"] = MapMarkers.cities(s, view.prov_center)
-	ov.data["battles"] = MapMarkers.battles(s, view.prov_center, me if fog else "")
+	ov.data["battles"] = MapMarkers.battles(s, view.prov_center, me if fog else "") if show_armies else []
 	ov.data["supply"] = MapMarkers.supply_lines(s, me, view.prov_center) if mode in ["supply", "military"] else []
 	ov.data["trade"] = MapMarkers.trade_routes(s, view.prov_center) if mode == "trade" else []
 	ov.data["mode"] = mode
@@ -174,7 +197,7 @@ func _update_overlay(s: Dictionary) -> void:
 	ov.data["sieges"] = sieges
 	var routes: Array = []
 	# orders of the player's armies
-	for aid in GS.armies_of(s, me):
+	for aid in (GS.armies_of(s, me) if show_armies else []):
 		var a2: Dictionary = s["armies"][aid]
 		if not (a2["path"] as Array).is_empty() and a2["loc"] != "":
 			var pts: Array = [view.prov_center[Defs.province_index[a2["loc"]]]]

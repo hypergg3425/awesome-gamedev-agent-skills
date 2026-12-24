@@ -534,7 +534,7 @@
    "era": 1,
    "desc": {
     "en": "Baggage trains carry food and powder with the army.",
-    "tr": "İkmal arabaları orduyla birlikte yiyecek ve barut taşır."
+    "tr": "İkmal arabaları orduyla birlikte gıda ve barut taşır."
    },
    "era_year": 1000
   },
@@ -1571,7 +1571,7 @@
    "era": 1,
    "desc": {
     "en": "Literate clerks keep the ruler's records and accounts.",
-    "tr": "Okur yazar katipler hükümdarın kayıtlarını ve hesaplarını tutar."
+    "tr": "Okur yazar kâtipler hükümdarın kayıtlarını ve hesaplarını tutar."
    },
    "era_year": 1000
   },
@@ -2236,7 +2236,7 @@
    "era": 4,
    "desc": {
     "en": "Schooling becomes compulsory and the state pays for it.",
-    "tr": "Okullaşma zorunlu olur ve masrafını devlet öder."
+    "tr": "Okullaşma zorunlu olur ve giderini devlet karşılar."
    },
    "era_year": 1870
   },
@@ -3858,7 +3858,7 @@
    },
    "desc": {
     "en": "Church schools train clerks and scholars.",
-    "tr": "Kilise okulları katip ve âlim yetiştirir."
+    "tr": "Kilise okulları kâtip ve âlim yetiştirir."
    },
    "line_name": {
     "en": "Education",

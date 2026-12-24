@@ -641,7 +641,7 @@
    "approximate": true,
    "note": {
     "en": "The northern third is administered by the unrecognised \"Turkish Republic of Northern Cyprus\" and a UN buffer zone exists; the single Cyprus region is not divided here. Neutral wording.",
-    "tr": "Kuzey üçte biri tanınmayan \"Kuzey Kıbrıs Türk Cumhuriyeti\" tarafından yönetilir ve BM tampon bölgesi vardır; tek Kıbrıs bölgesi burada bölünmemiştir. Tarafsız anlatım."
+    "tr": "Kuzey üçte biri tanınmayan “Kuzey Kıbrıs Türk Cumhuriyeti” tarafından yönetilir ve BM tampon bölgesi vardır; tek Kıbrıs bölgesi burada bölünmemiştir. Tarafsız anlatım."
    },
    "pop_mult": 1.4439,
    "flag_kind": "historical",
@@ -2112,7 +2112,7 @@
    "approximate": true,
    "note": {
     "en": "Taliban \"Islamic Emirate\" since August 2021; not formally recognised by most states. Mapped to the theocracy form.",
-    "tr": "Ağustos 2021'den beri Taliban \"İslam Emirliği\"; devletlerin çoğunca resmen tanınmaz. Teokrasi biçimine eşlenmiştir."
+    "tr": "Ağustos 2021'den beri Taliban “İslam Emirliği”; devletlerin çoğunca resmen tanınmaz. Teokrasi biçimine eşlenmiştir."
    },
    "pop_mult": 0.0469,
    "flag_kind": "historical",
@@ -3615,7 +3615,7 @@
    "tech_mod": 1,
    "note": {
     "en": "Capital province is \"Judea & Jerusalem\"; the status of Jerusalem, the West Bank and Gaza is disputed and these areas cannot be drawn separately in the 410-region layer (no Palestinian polity appears). The Gaza war (since 2023) is not modelled as a war between two drawn states. Approximate.",
-    "tr": "Başkent eyaleti \"Yahuda ve Kudüs\"tür; Kudüs, Batı Şeria ve Gazze'nin statüsü tartışmalıdır ve 410 bölgeli katmanda ayrı çizilemez (Filistinli bir siyasi birim görünmez). 2023'ten beri süren Gazze savaşı iki çizilmiş devlet arasındaki savaş olarak modellenmemiştir. Yaklaşık."
+    "tr": "Başkent eyaleti “Yahuda ve Kudüs”tür; Kudüs, Batı Şeria ve Gazze'nin statüsü tartışmalıdır ve 410 bölgeli katmanda ayrı çizilemez (Filistinli bir siyasi birim görünmez). 2023'ten beri süren Gazze savaşı iki çizilmiş devlet arasındaki savaş olarak modellenmemiştir. Yaklaşık."
    },
    "pop_mult": 1.8361,
    "flag_kind": "historical",
@@ -5914,7 +5914,7 @@
    "tech_mod": 1,
    "note": {
     "en": "The \"Polynesia Islands\" region is assigned to the United States (Hawaii); other Pacific states are not drawn. The capital lies in the region labelled Michigan in the layer (the layer assigns Washington D.C. to its nearest region seed).",
-    "tr": "\"Polinezya Adaları\" bölgesi ABD'ye (Hawaii) verilmiştir; diğer Pasifik devletleri çizilmemiştir. Başkent, katmanda Michigan etiketli bölgededir (katman Washington D.C.'yi en yakın bölge çekirdeğine atar)."
+    "tr": "“Polinezya Adaları” bölgesi ABD'ye (Hawaii) verilmiştir; diğer Pasifik devletleri çizilmemiştir. Başkent, katmanda Michigan etiketli bölgededir (katman Washington D.C.'yi en yakın bölge çekirdeğine atar)."
    },
    "pop_mult": 1.2931,
    "flag_kind": "historical",
@@ -9010,7 +9010,7 @@
   },
   "aus_new_south_wales": {
    "en": "New South Wales (Australian Capital Territory, Jervis Bay Territory)",
-   "tr": "Yeni Güney Galler (Australian Capital Territory, Jervis Bay Territory)"
+   "tr": "Yeni Güney Galler (Avustralya Başkent Bölgesi, Jervis Körfezi Bölgesi)"
   },
   "aus_northern_territory": {
    "en": "Northern Territory",
@@ -9422,11 +9422,11 @@
   },
   "fin_south_finland": {
    "en": "Southern Finland (North Karelia, Northern Savonia)",
-   "tr": "Güney Finlandiya (North Karelia, Northern Savonia)"
+   "tr": "Güney Finlandiya (Kuzey Karelya, Kuzey Savo)"
   },
   "fin_north_finland": {
    "en": "Northern Finland (Lapland, Northern Ostrobothnia)",
-   "tr": "Kuzey Finlandiya (Lapland, Northern Ostrobothnia)"
+   "tr": "Kuzey Finlandiya (Laponya, Kuzey Pohjanmaa)"
   },
   "fji_fiji": {
    "en": "Fiji",
@@ -9710,7 +9710,7 @@
   },
   "irn_azerbaijan_persia": {
    "en": "Azerbaijan (Tabriz) (East Azarbaijan, West Azarbaijan)",
-   "tr": "Azerbaycan (Tebriz) (East Azarbaijan, West Azarbaijan)"
+   "tr": "Azerbaycan (Tebriz; Doğu Azerbaycan, Batı Azerbaycan)"
   },
   "irn_jibal": {
    "en": "Media (Tehran) (Semnan, Markazi)",
@@ -9726,7 +9726,7 @@
   },
   "irn_khuzestan": {
    "en": "Khuzestan (Lorestan, Ilam)",
-   "tr": "Huzistan (Lorestan, Ilam)"
+   "tr": "Huzistan (Lorestan, İlam)"
   },
   "irn_khorasan": {
    "en": "Khorasan",
@@ -9862,11 +9862,11 @@
   },
   "kor_gangwon": {
    "en": "Gangwon (Gyeonggi, North Chungcheong)",
-   "tr": "Kangvon (Gyeonggi, North Chungcheong)"
+   "tr": "Kangvon (Gyeonggi, Kuzey Chungcheong)"
   },
   "kor_north_gyeongsang": {
    "en": "North Gyeongsang (South Jeolla, South Gyeongsang)",
-   "tr": "Kuzey Gyeongsang (South Jeolla, South Gyeongsang)"
+   "tr": "Kuzey Gyeongsang (Güney Jeolla, Güney Gyeongsang)"
   },
   "kos_kosovo": {
    "en": "Kosovo",
@@ -9970,7 +9970,7 @@
   },
   "mmr_shan": {
    "en": "Shan (Sagaing, Kachin)",
-   "tr": "Shan State (Sagaing, Kachin)"
+   "tr": "Şan Eyaleti (Sagaing, Kaçin)"
   },
   "mmr_tanintharyi": {
    "en": "Tanintharyi (Bago, Ayeyarwady)",
@@ -10098,7 +10098,7 @@
   },
   "pak_k_p": {
    "en": "K.P. (Northern Areas, F.A.T.A.)",
-   "tr": "Kuzeybatı Sınır Eyaleti (Northern Areas, F.A.T.A.)"
+   "tr": "Kuzeybatı Sınır Eyaleti (Kuzey Bölgeler, Federal Yönetilen Kabile Bölgeleri)"
   },
   "pak_punjab": {
    "en": "Punjab",
@@ -10126,15 +10126,15 @@
   },
   "png_western": {
    "en": "Western (East Sepik, Sandaun)",
-   "tr": "Batı (East Sepik, Sandaun)"
+   "tr": "Batı (Doğu Sepik, Sandaun)"
   },
   "png_west_new_britain": {
    "en": "West New Britain (East New Britain, Milne Bay)",
-   "tr": "West New Britaion (East New Britain, Milne Bay)"
+   "tr": "Batı Yeni Britanya (Doğu Yeni Britanya, Milne Bay)"
   },
   "pol_greater_poland": {
    "en": "Greater Poland (West Pomeranian, Lubusz)",
-   "tr": "Büyük Polonya (West Pomeranian, Lubusz)"
+   "tr": "Büyük Polonya (Batı Pomeranya, Lubusz)"
   },
   "pol_silesia": {
    "en": "Silesia (Opole)",
@@ -10238,7 +10238,7 @@
   },
   "rus_sakha_yakutia": {
    "en": "Sakha (Yakutia) (Irkutsk, Chukchi Autonomous Okrug)",
-   "tr": "Yakutistan (Irkutsk, Çukçi Özerk Okrugu)"
+   "tr": "Yakutistan (İrkutsk, Çukçi Özerk Okrugu)"
   },
   "rus_primor_ye": {
    "en": "Primor'ye (Sakhalin, Yevrey)",
@@ -10278,11 +10278,11 @@
   },
   "sdn_northern": {
    "en": "Northern (North Darfur, Red Sea)",
-   "tr": "Kuzey Eyaleti (North Darfur, Red Sea)"
+   "tr": "Kuzey Eyaleti (Kuzey Darfur, Kızıldeniz)"
   },
   "sdn_north_kordufan": {
    "en": "North Kordufan (South Kordufan, Southern Darfur)",
-   "tr": "Kuzey Kordofan Eyaleti (South Kordufan, Southern Darfur)"
+   "tr": "Kuzey Kordofan Eyaleti (Güney Kordofan, Güney Darfur)"
   },
   "sds_s_sudan": {
    "en": "S. Sudan",
@@ -10342,7 +10342,7 @@
   },
   "syr_aleppo": {
    "en": "Aleppo (Hamah, Idlib)",
-   "tr": "Halep (Hamah, Idlib)"
+   "tr": "Halep (Hamah, İdlib)"
   },
   "syr_damascus": {
    "en": "Damascus (Homs (Hims), Rif Dimashq)",
@@ -10506,7 +10506,7 @@
   },
   "usa_south_dakota": {
    "en": "South Dakota (North Dakota, Illinois)",
-   "tr": "Güney Dakota (North Dakota, Illinois)"
+   "tr": "Güney Dakota (Kuzey Dakota, Illinois)"
   },
   "usa_idaho": {
    "en": "Idaho (Washington)",
@@ -10546,7 +10546,7 @@
   },
   "zaf_northern_cape": {
    "en": "Northern Cape (Western Cape)",
-   "tr": "Kuzey Kap (Western Cape)"
+   "tr": "Kuzey Kap (Batı Kap)"
   },
   "zaf_limpopo": {
    "en": "Limpopo (Mpumalanga, Gauteng)",
@@ -10554,7 +10554,7 @@
   },
   "zaf_eastern_cape": {
    "en": "Eastern Cape (Free State, North West)",
-   "tr": "Doğu Kap (Free State, North West)"
+   "tr": "Doğu Kap (Özgür Devlet, Kuzeybatı)"
   },
   "zmb_zambia": {
    "en": "Zambia",
@@ -10574,7 +10574,7 @@
   },
   "isl_caribbean": {
    "en": "Caribbean Islands (Aruba, East End)",
-   "tr": "Karayip Adaları (Aruba, East End)"
+   "tr": "Karayip Adaları (Aruba, Doğu Ucu)"
   },
   "isl_indian_ocean": {
    "en": "Indian Ocean Islands (Moûhîlî, Andjouân)",
@@ -10586,7 +10586,7 @@
   },
   "isl_melanesia": {
    "en": "Melanesia Islands (Coral Sea Islands, Anetan)",
-   "tr": "Melanezya Adaları (Coral Sea Islands, Anetan)"
+   "tr": "Melanezya Adaları (Mercan Denizi Adaları, Anetan)"
   },
   "isl_micronesia": {
    "en": "Micronesia Islands (Kosrae, Pohnpei)",
@@ -10594,7 +10594,7 @@
   },
   "isl_polynesia": {
    "en": "Polynesia Islands (Western, Eastern)",
-   "tr": "Polinezya Adaları (Western, Eastern)"
+   "tr": "Polinezya Adaları (Batı, Doğu)"
   }
  },
  "geo_layer": [

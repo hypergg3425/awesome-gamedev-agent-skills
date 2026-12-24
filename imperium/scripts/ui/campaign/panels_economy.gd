@@ -133,9 +133,7 @@ static func _resources(b: VBoxContainer, screen: CampaignScreen) -> void:
 		nm.size_flags_horizontal = Control.SIZE_EXPAND_FILL
 		h2.add_child(nm)
 		h2.add_child(UI.label(Util.dec(float(m["price"]), 2), "Value"))
-		var ar := UI.label("▲" if ratio > 1.05 else ("▼" if ratio < 0.95 else "■"), "Value")
-		ar.add_theme_color_override("font_color", UI.BAD if ratio > 1.05 else (UI.GOOD if ratio < 0.95 else Color("d8d0b8")))
-		h2.add_child(ar)
+		h2.add_child(UI.icon_rect("chevron_up" if ratio > 1.05 else ("chevron_down" if ratio < 0.95 else "minus"), 24.0, UI.BAD if ratio > 1.05 else (UI.GOOD if ratio < 0.95 else Color("d8d0b8"))))
 		mk.add_child(h2)
 
 static func _trade(b: VBoxContainer, screen: CampaignScreen) -> void:

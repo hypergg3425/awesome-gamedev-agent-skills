@@ -7,6 +7,7 @@ extends RefCounted
 
 const ROUNDS_PER_PHASE := 3
 const K_DAMAGE := 0.06
+const PURSUIT_CAV := 0.25   # extra share of the loser destroyed in pursuit per share of cavalry in the winning army
 const CLASS_MOD := {"cavalry": "cav_atk", "heavy_cavalry": "cav_atk", "artillery": "art_atk", "naval": "naval_atk"}
 
 ## Build the combat profile of a set of armies.
@@ -230,7 +231,7 @@ static func resolve(s: Dictionary, pid: String, side_a: Array, side_d: Array, as
 		att_wins = (ma * cur_na) > (md * cur_nd)
 	# pursuit: cavalry-heavy winners destroy more of the loser
 	var win_prof: Dictionary = pa if att_wins else pdf
-	var pursuit := clampf(float(win_prof["cav_share"]) * 0.25 + 0.04 + float(win_prof["pursuit_mod"]) * 0.1, 0.02, 0.22)
+	var pursuit := clampf(float(win_prof["cav_share"]) * PURSUIT_CAV + 0.04 + float(win_prof["pursuit_mod"]) * 0.1, 0.02, 0.22)
 	var lose_n: float = cur_nd if att_wins else cur_na
 	var pcas := lose_n * pursuit * (1.0 if ended == "rout" else 0.5)
 	if att_wins:

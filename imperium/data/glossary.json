@@ -204,6 +204,21 @@
    "tr_ui_only": false
   },
   {
+   "id": "unrest",
+   "en": "Unrest",
+   "tr": "Huzursuzluk",
+   "banned_en": [
+    "discontent",
+    "unhappiness"
+   ],
+   "banned_tr": [
+    "hoşnutsuzluk\\p{L}*",
+    "memnuniyetsizlik\\p{L}*"
+   ],
+   "note": "provincial / national unrest; one word in every screen",
+   "tr_ui_only": false
+  },
+  {
    "id": "revolt",
    "en": "Revolt",
    "tr": "İsyan",

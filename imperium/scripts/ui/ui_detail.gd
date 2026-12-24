@@ -17,7 +17,7 @@ static func level() -> int:
 	var i := LEVELS.find(str(Settings.get_value("ui_detail")))
 	if i >= 0:
 		return i
-	return SIMPLE if Layout.is_touch_device() else NORMAL
+	return SIMPLE if Layout.is_touch_device() or WebPerf.is_web() else NORMAL
 
 static func is_open(key: String) -> bool:
 	return key in (Settings.get_value("ui_open") as Array)

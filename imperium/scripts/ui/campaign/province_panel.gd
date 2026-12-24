@@ -170,15 +170,15 @@ func _fit_title() -> void:
 				width -= (ch as Control).get_combined_minimum_size().x + float(head.get_theme_constant("separation"))
 	var px := UI.fs(21)
 	var min_px := 14 if _tight() else 15
-	while px > min_px and f.get_string_size(title.text.to_upper(), HORIZONTAL_ALIGNMENT_LEFT, -1, px).x > width:
+	while px > min_px and f.get_string_size(Loc.upper(title.text), HORIZONTAL_ALIGNMENT_LEFT, -1, px).x > width:
 		px -= 1
 	title.add_theme_font_size_override("font_size", px)
 	title.clip_text = false
 	title.text_overrun_behavior = TextServer.OVERRUN_NO_TRIMMING
-	var wraps := f.get_string_size(title.text.to_upper(), HORIZONTAL_ALIGNMENT_LEFT, -1, px).x > width
+	var wraps := f.get_string_size(Loc.upper(title.text), HORIZONTAL_ALIGNMENT_LEFT, -1, px).x > width
 	title.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART if wraps else TextServer.AUTOWRAP_OFF
 	# a wrapped label inside a squeezed header otherwise keeps a one-pixel height and the name vanishes
-	title.custom_minimum_size.y = f.get_multiline_string_size(title.text.to_upper(), HORIZONTAL_ALIGNMENT_LEFT, width, px).y if wraps else 0.0
+	title.custom_minimum_size.y = f.get_multiline_string_size(Loc.upper(title.text), HORIZONTAL_ALIGNMENT_LEFT, width, px).y if wraps else 0.0
 
 func _info(s: Dictionary, p: Dictionary) -> void:
 	var pd: Dictionary = Defs.provinces[pid]
@@ -394,9 +394,11 @@ func _army(s: Dictionary, p: Dictionary) -> void:
 		var h := HBoxContainer.new()
 		var own: bool = a["owner"] == me
 		h.add_child(FlagView.make(s["countries"][a["owner"]].get("flag", {}), Util.color_from(s["countries"][a["owner"]].get("color", "#888")), Vector2(38, 25)))
-		var tl := UI.label("%s  %s" % [GS.country_name(s, a["owner"]), ("⚓" if a.get("naval", false) else "")], "Value")
+		var tl := UI.label(GS.country_name(s, a["owner"]), "Value")
 		tl.size_flags_horizontal = Control.SIZE_EXPAND_FILL
 		h.add_child(tl)
+		if a.get("naval", false):
+			h.add_child(UI.icon_rect("unit_naval", 26.0))
 		h.add_child(UI.label("%s" % UI.fmt(UnitUtil.army_size(a)), "Num"))
 		box.add_child(h)
 		box.add_child(UI.label(Fmt.unit_comp(a), "Tiny", -1, true))

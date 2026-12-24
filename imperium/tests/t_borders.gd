@@ -21,7 +21,7 @@ func test_border_chunks_carry_their_entry_ids() -> void:
 	mv.size = Vector2(1280, 720)
 	mv.setup(geom, Defs.map_meta)
 	var seen := {}
-	for ch in mv.border_lines.get_children():
+	for ch in mv.border_lines._full_chunks:
 		var cols: PackedColorArray = ch.mesh.surface_get_arrays(0)[Mesh.ARRAY_COLOR]
 		for i in range(0, cols.size(), 2):
 			seen[int(round(cols[i].g * 255.0)) * 256 + int(round(cols[i].b * 255.0))] = true
@@ -38,7 +38,7 @@ func test_borders_follow_ownership_without_rebuilding_meshes() -> void:
 	ok(bl != null and bl.get_child_count() > 0, "border chunks exist")
 	ok(bl.vertex_count > 10000, "borders are meshed (%d vertices)" % bl.vertex_count)
 	var meshes_before: Array = []
-	for ch in bl.get_children():
+	for ch in bl._full_chunks:
 		meshes_before.append(ch.mesh)
 	var mb := MapBorders.new(geom)
 	var owners: Array = []
@@ -56,8 +56,8 @@ func test_borders_follow_ownership_without_rebuilding_meshes() -> void:
 			eq(front[k], BorderLines.CLS_PROVINCE, "a border inside one owner is never a front")
 			break
 	mv.set_border_classes(front)
-	for i in bl.get_child_count():
-		ok(bl.get_child(i).mesh == meshes_before[i], "ownership change reuses the mesh")
+	for i in bl._full_chunks.size():
+		ok(bl._full_chunks[i].mesh == meshes_before[i], "ownership change reuses the mesh")
 	mv.free()
 
 func test_map_text_is_shaped_once() -> void:

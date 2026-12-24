@@ -20,7 +20,8 @@
    "discipline": -0.05,
    "supply": -0.05
   },
-  "switch_cost": 0.6
+  "switch_cost": 0.6,
+  "until": 1800
  },
  "fortress_defence": {
   "id": "fortress_defence",
@@ -74,7 +75,8 @@
    "supply": -0.05,
    "river_pen": -0.15
   },
-  "switch_cost": 1.0
+  "switch_cost": 1.0,
+  "until": 1900
  },
  "pike_and_shot": {
   "id": "pike_and_shot",
@@ -101,7 +103,8 @@
    "discipline": 0.04,
    "anti_cav": 0.15
   },
-  "switch_cost": 1.0
+  "switch_cost": 1.0,
+  "until": 1800
  },
  "grand_battery": {
   "id": "grand_battery",
@@ -127,7 +130,8 @@
    "move": -0.06,
    "army_upkeep": 0.05
   },
-  "switch_cost": 1.0
+  "switch_cost": 1.0,
+  "until": 1900
  },
  "linear_firepower": {
   "id": "linear_firepower",
@@ -153,7 +157,8 @@
    "morale": 0.04,
    "cav_atk": -0.04
   },
-  "switch_cost": 1.0
+  "switch_cost": 1.0,
+  "until": 1900
  },
  "corps_system": {
   "id": "corps_system",
@@ -189,7 +194,8 @@
    "supply": 0.08,
    "pursuit": 0.2
   },
-  "switch_cost": 1.0
+  "switch_cost": 1.0,
+  "until": 1945
  },
  "nation_in_arms": {
   "id": "nation_in_arms",
@@ -277,7 +283,8 @@
    "supply": 0.15,
    "art_atk": 0.1
   },
-  "switch_cost": 1.0
+  "switch_cost": 1.0,
+  "until": 1945
  },
  "sea_power": {
   "id": "sea_power",
@@ -333,7 +340,8 @@
    "blockade": -0.1,
    "navy_upkeep": -0.1
   },
-  "switch_cost": 1.0
+  "switch_cost": 1.0,
+  "until": 1945
  },
  "convoy_system": {
   "id": "convoy_system",
@@ -392,6 +400,231 @@
    "naval_morale": 0.05,
    "blockade": 0.25,
    "raid": 0.15
+  },
+  "switch_cost": 1.0,
+  "until": 1945
+ },
+ "combined_arms": {
+  "id": "combined_arms",
+  "slot": "land",
+  "name": {
+   "en": "Combined-Arms Manoeuvre",
+   "tr": "Birleşik Silah Manevrası"
+  },
+  "desc": {
+   "en": "Tanks, mechanised infantry, guns and aircraft strike together: fast breakthroughs and deep pursuit.",
+   "tr": "Tanklar, mekanize piyade, toplar ve uçaklar birlikte vurur: hızlı yarma ve derin takip."
+  },
+  "unlock": [
+   [
+    "cavalry_doctrine",
+    4
+   ],
+   [
+    "infantry_tactics",
+    4
+   ]
+  ],
+  "year_min": 1930,
+  "mods": {
+   "cav_atk": 0.15,
+   "inf_atk": 0.1,
+   "move": 0.1,
+   "supply": 0.05,
+   "pursuit": 0.3,
+   "discipline": 0.05
+  },
+  "switch_cost": 1.0
+ },
+ "network_centric": {
+  "id": "network_centric",
+  "slot": "land",
+  "name": {
+   "en": "Network-Centric Warfare",
+   "tr": "Ağ Merkezli Harp"
+  },
+  "desc": {
+   "en": "Sensors, drones and secure networks link every unit: accurate fire, high discipline and good supply.",
+   "tr": "Sensörler, insansız araçlar ve güvenli ağlar her birliği bağlar: isabetli ateş, yüksek disiplin ve iyi ikmal."
+  },
+  "unlock": [
+   [
+    "infantry_tactics",
+    5
+   ],
+   [
+    "logistics",
+    5
+   ]
+  ],
+  "year_min": 1990,
+  "mods": {
+   "inf_atk": 0.15,
+   "art_atk": 0.15,
+   "discipline": 0.1,
+   "supply": 0.1,
+   "morale": 0.05
+  },
+  "switch_cost": 1.0
+ },
+ "precision_strike": {
+  "id": "precision_strike",
+  "slot": "land",
+  "name": {
+   "en": "Precision Strike",
+   "tr": "Hassas Vuruş"
+  },
+  "desc": {
+   "en": "Guided missiles and rockets destroy key targets from afar: strong artillery and sieges, costly upkeep.",
+   "tr": "Güdümlü füzeler ve roketler kilit hedefleri uzaktan yok eder: güçlü topçu ve kuşatma, pahalı bakım."
+  },
+  "unlock": [
+   [
+    "artillery",
+    5
+   ]
+  ],
+  "year_min": 1990,
+  "mods": {
+   "art_atk": 0.25,
+   "siege": 0.2,
+   "move": -0.03,
+   "army_upkeep": 0.08
+  },
+  "switch_cost": 1.0
+ },
+ "layered_defence": {
+  "id": "layered_defence",
+  "slot": "land",
+  "name": {
+   "en": "Layered Air and Land Defence",
+   "tr": "Katmanlı Hava ve Kara Savunması"
+  },
+  "desc": {
+   "en": "Missile and drone defences cover fortified positions: strong forts and defence, slower manoeuvre.",
+   "tr": "Füze ve insansız araç savunmaları tahkimli mevzileri korur: güçlü kaleler ve savunma, yavaş manevra."
+  },
+  "unlock": [
+   [
+    "fortification",
+    5
+   ]
+  ],
+  "year_min": 1990,
+  "mods": {
+   "fort_def": 0.3,
+   "inf_def": 0.12,
+   "siege_def": 0.15,
+   "attrition": -0.05,
+   "move": -0.03
+  },
+  "switch_cost": 1.0
+ },
+ "expeditionary": {
+  "id": "expeditionary",
+  "slot": "land",
+  "name": {
+   "en": "Expeditionary Warfare",
+   "tr": "Seferî Harekât"
+  },
+  "desc": {
+   "en": "Airlift and containerised supply project force far from home: low attrition, long reach.",
+   "tr": "Hava ikmali ve konteyner lojistiği gücü ülke dışına taşır: düşük yıpranma, uzun menzil."
+  },
+  "unlock": [
+   [
+    "logistics",
+    5
+   ]
+  ],
+  "year_min": 1970,
+  "mods": {
+   "supply": 0.2,
+   "attrition": -0.15,
+   "move": 0.08,
+   "discipline": 0.04
+  },
+  "switch_cost": 1.0
+ },
+ "carrier_strike": {
+  "id": "carrier_strike",
+  "slot": "naval",
+  "name": {
+   "en": "Carrier Strike Group",
+   "tr": "Uçak Gemisi Grubu"
+  },
+  "desc": {
+   "en": "Aircraft carriers with escorts command the sea and strike the coast: strong fleets and blockades, costly navy.",
+   "tr": "Eskortlu uçak gemileri denize hükmeder ve kıyıyı vurur: güçlü filo ve abluka, pahalı donanma."
+  },
+  "unlock": [
+   [
+    "naval_warfare",
+    4
+   ],
+   [
+    "industry",
+    4
+   ]
+  ],
+  "year_min": 1930,
+  "mods": {
+   "naval_atk": 0.3,
+   "blockade": 0.3,
+   "naval_morale": 0.05,
+   "navy_upkeep": 0.1
+  },
+  "switch_cost": 1.0
+ },
+ "missile_fleet": {
+  "id": "missile_fleet",
+  "slot": "naval",
+  "name": {
+   "en": "Missile Fleet",
+   "tr": "Füze Filosu"
+  },
+  "desc": {
+   "en": "Ships and submarines carry long-range missiles: heavy firepower and raiding, weaker convoy cover.",
+   "tr": "Gemiler ve denizaltılar uzun menzilli füzeler taşır: ağır ateş gücü ve baskın, zayıf konvoy koruması."
+  },
+  "unlock": [
+   [
+    "naval_warfare",
+    5
+   ]
+  ],
+  "year_min": 1970,
+  "mods": {
+   "naval_atk": 0.35,
+   "raid": 0.15,
+   "blockade": 0.2,
+   "convoy": -0.05
+  },
+  "switch_cost": 1.0
+ },
+ "sea_denial": {
+  "id": "sea_denial",
+  "slot": "naval",
+  "name": {
+   "en": "Sea Denial and Escort",
+   "tr": "Deniz Yasaklama ve Eskort"
+  },
+  "desc": {
+   "en": "Submarines, mines and escorts keep sea lanes open for friends and closed to enemies: strong convoys and raiding, cheap navy.",
+   "tr": "Denizaltılar, mayınlar ve eskortlar deniz yollarını dostlara açık düşmana kapalı tutar: güçlü konvoy ve baskın, ucuz donanma."
+  },
+  "unlock": [
+   [
+    "naval_warfare",
+    5
+   ]
+  ],
+  "year_min": 1970,
+  "mods": {
+   "raid": 0.4,
+   "convoy": 0.25,
+   "naval_atk": 0.1,
+   "navy_upkeep": -0.1
   },
   "switch_cost": 1.0
  }

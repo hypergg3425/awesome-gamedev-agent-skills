@@ -133,7 +133,7 @@ static func process_turn(s: Dictionary) -> void:
 		if d < 1.0 and rng.chance(chance * st):
 			p["disease"] = 12.0 + rng.randf() * 18.0
 			if owner == s["player"]:
-				GS.note(s, owner, "disaster", "NOTE_OUTBREAK", {}, pid)
+				GS.note(s, owner, "disaster", "NOTE_OUTBREAK", {"province": pid}, pid)
 		if d > 0.5:
 			growth -= d / 100.0 * 0.12 * (1.0 - resist)
 			var keep := 0.82 - resist * 0.2

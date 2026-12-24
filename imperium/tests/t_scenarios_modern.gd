@@ -73,7 +73,9 @@ func test_modern_tech_and_units() -> void:
 	ok(Defs.techs.has("industry_5") and TechSystem.can_research(s, "USA", "industry_5")["ok"], "an era-5 technology is researchable in 2026")
 	ok(UnitUtil.is_available(s, "USA", "main_battle_tank") and UnitUtil.is_available(s, "USA", "mechanized_infantry"), "modern units available to the USA")
 	var poor: Dictionary = s["countries"]["BDI"]
-	ok(TechSystem.avg_level(poor) < TechSystem.avg_level(c), "poorer states start lower")
+	# TechEra.apply_floor gives every country the tiers older than 140 years, so poorer states may now equal (never exceed) the leader
+	ok(TechSystem.avg_level(poor) <= TechSystem.avg_level(c), "poorer states do not start higher")
+	ok(TechSystem.level(poor, "industry") >= 3, "the floor lifts even the poorest state to the old tiers")
 	var s14 := new_state("july_crisis_1914", "GBR")
 	ok(not UnitUtil.is_available(s14, "GBR", "main_battle_tank"), "no tanks in 1914")
 

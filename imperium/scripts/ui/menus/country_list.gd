@@ -9,6 +9,7 @@ signal picked(id: String)
 
 const FLAG_SIZE := Vector2(48.0, 32.0)
 const NAME_MIN_PX := 14   ## smallest name font before the name wraps onto two lines
+const SUB_MIN_PX := 11    ## smallest font of the "government · rank" line before it is shortened
 
 var selected := ""
 var row_h := 60.0
@@ -250,7 +251,13 @@ func _draw() -> void:
 				fit_sz -= 1
 			if name_font.get_string_size(nm, HORIZONTAL_ALIGNMENT_LEFT, -1, fit_sz).x <= avail:
 				draw_string(name_font, Vector2(tx, y + h * 0.5 - 2.0), nm, HORIZONTAL_ALIGNMENT_LEFT, -1, fit_sz, Color("f4ecd6"))
-				draw_string(sub_font, Vector2(tx, y + h * 0.5 + float(sub_sz) + 1.0), _ellipsize(sub_font, str(e["sub"]), sub_sz, avail), HORIZONTAL_ALIGNMENT_LEFT, -1, sub_sz, Color("b9b19a"))
+				var sub_txt := str(e["sub"])
+				var sub_fit := sub_sz
+				while sub_fit > SUB_MIN_PX and sub_font.get_string_size(sub_txt, HORIZONTAL_ALIGNMENT_LEFT, -1, sub_fit).x > avail:
+					sub_fit -= 1
+				if sub_font.get_string_size(sub_txt, HORIZONTAL_ALIGNMENT_LEFT, -1, sub_fit).x > avail and sub_txt.contains(" · "):
+					sub_txt = sub_txt.get_slice(" · ", 0)   # drop the rank part before cutting the government name
+				draw_string(sub_font, Vector2(tx, y + h * 0.5 + float(sub_sz) + 1.0), _ellipsize(sub_font, sub_txt, sub_fit, avail), HORIZONTAL_ALIGNMENT_LEFT, -1, sub_fit, Color("b9b19a"))
 			else:
 				# still too long at the smallest size: two lines, no sub line (the name matters more)
 				var lines := split_two(name_font, nm, NAME_MIN_PX, avail)

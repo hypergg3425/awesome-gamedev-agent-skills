@@ -4,7 +4,7 @@ extends TestCase
 const CONSUMED_MODS := ["manpower", "army_upkeep", "morale", "inf_def", "inf_atk", "cav_atk", "supply", "move", "recruit_cost", "art_atk", "siege", "attrition",
 	"disease", "fort_def", "build_cost", "naval_atk", "trade", "naval_transport", "food", "pop_growth", "tariff", "diplo", "credit", "interest", "prod", "employment",
 	"infra", "admin_cap", "mine", "corruption", "tax", "unrest", "spy_net", "counter_intel", "legit", "heir_quality", "prestige", "happiness", "faction_loyalty",
-	"literacy", "research", "build_speed", "royal_health", "stability"]
+	"literacy", "research", "build_speed", "royal_health", "stability", "siege_def", "reform_cost"]   # siege_def (Mods.get_mod in the siege) and reform_cost come with the contemporary specialisations
 
 func _country(s: Dictionary) -> String:
 	for cid in GS.alive_countries(s):

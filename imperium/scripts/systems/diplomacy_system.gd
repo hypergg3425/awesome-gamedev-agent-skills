@@ -434,6 +434,7 @@ static func perform(s: Dictionary, action: String, from: String, to: String, par
 			GS.add_opinion(s, to, from, -25.0)
 			s["countries"][from]["prestige"] = float(s["countries"][from]["prestige"]) - 8.0
 			GS.history(s, from, "diplomacy", "HIST_ALLIANCE_BROKEN", {"other": to})
+			CasusBelli.on_treaty_broken(s, from, to)
 		"nap":
 			r["nap_until"] = turn + 40
 			GS.add_opinion(s, to, from, 5.0)
@@ -633,24 +634,7 @@ static func can_declare(s: Dictionary, a: String, b: String, cb: String) -> Dict
 	return {"ok": true}
 
 static func available_cbs(s: Dictionary, a: String, b: String) -> Array:
-	var out: Array = []
-	var claims := claims_on(s, a, b)
-	if not claims.is_empty():
-		out.append("claim")
-	var ca: Dictionary = s["countries"][a]
-	var cbd: Dictionary = s["countries"][b]
-	if ca["religion"] != cbd["religion"] and "holy_war" in Defs.governments.get(ca["gov"], {}).get("features", []):
-		out.append("holy_war")
-	if GS.vassals_of(s, b).size() > 0 and false:
-		out.append("liberation")
-	for wid in GS.wars_of(s, a):
-		pass
-	if float(cbd.get("infamy", 0.0)) >= 40.0 and not GS.allied(s, a, b):
-		out.append("containment")
-	if EspionageSystem.has_incident(s, a, b):
-		out.append("incident")
-	out.append("conquest")   # always possible, but infamous
-	return out
+	return CasusBelli.types_for(s, a, b)
 
 static func declare_war(s: Dictionary, a: String, b: String, cb: String, goals: Array = []) -> Dictionary:
 	var chk := can_declare(s, a, b, cb)
@@ -665,21 +649,22 @@ static func declare_war(s: Dictionary, a: String, b: String, cb: String, goals: 
 		for oid in GS.alive_countries(s):
 			if oid != a:
 				GS.add_opinion(s, oid, a, -8.0)
+		CasusBelli.on_treaty_broken(s, a, b)
 	if GS.allied(s, a, b):
 		r["alliance"] = false
 	var wid := start_war(s, [a], [b], cb, goals, false)
-	# infamy for unjustified aggression
-	var infamy: float = {"conquest": 14.0, "claim": 4.0, "holy_war": 3.0, "containment": 2.0, "liberation": 0.0, "reconquest": 1.0, "incident": 1.0}.get(cb, 8.0)
-	if cb == "conquest":
-		infamy += 0.0
+	var cost := CasusBelli.war_cost(cb)
 	var ac: Dictionary = s["countries"][a]
-	ac["infamy"] = minf(100.0, float(ac.get("infamy", 0.0)) + infamy)
-	GS.add_opinion(s, b, a, -60.0)
+	ac["infamy"] = minf(100.0, float(ac.get("infamy", 0.0)) + float(cost["infamy"]))
+	ac["prestige"] = float(ac["prestige"]) - float(cost["prestige"])
+	ac["stability"] = maxf(0.0, float(ac["stability"]) - float(cost["stab"]))
+	GS.add_opinion(s, b, a, -float(cost["opinion_victim"]))
 	for oid in GS.alive_countries(s):
 		if oid != a and oid != b:
-			GS.add_opinion(s, oid, a, -infamy * 0.4)
+			GS.add_opinion(s, oid, a, -float(cost["opinion_others"]))
 			if GS.allied(s, oid, b):
-				GS.add_opinion(s, oid, a, -20.0)
+				GS.add_opinion(s, oid, a, -CbData.OPINION_ALLY_OF_VICTIM)
+	CasusBelli.on_war_declared(s, a, b, cb)
 	GS.history(s, a, "war", "HIST_WAR_DECLARED", {"other": b, "cb": cb})
 	return {"ok": true, "war": wid}
 
@@ -823,11 +808,13 @@ static func score_for(s: Dictionary, wid: String, cid: String) -> float:
 
 static func terms_cost(s: Dictionary, winner: String, loser: String, terms: Dictionary) -> float:
 	var cost := 0.0
+	var wid := war_for_pair(s, winner, loser)
+	var mult := CasusBelli.score_mult(str(s["wars"][wid].get("cb", "conquest"))) if wid != "" else 1.0   # a justified war makes peace terms cheaper
 	for pid in terms.get("provinces", []):
 		var v := prov_value(s, pid) * 0.9
 		if winner in s["provinces"][pid]["claims"] or winner in s["provinces"][pid]["cores"]:
 			v *= 0.7
-		cost += v
+		cost += v * mult
 	cost += float(terms.get("gold", 0.0)) / maxf(economic_power(s, loser) * 4.0, 20.0) * 30.0
 	if terms.get("vassalize", false):
 		cost += 40.0 + float(GS.owned(s, loser).size()) * 2.0
@@ -960,6 +947,7 @@ static func make_peace(s: Dictionary, wid: String, proposer: String, receiver: S
 		GS.history(s, winner, "war", "HIST_PEACE_WON", {"other": loser})
 		GS.history(s, loser, "war", "HIST_PEACE_LOST", {"other": winner})
 		GS.add_opinion(s, loser, winner, -40.0)
+		CasusBelli.on_peace(s, winner, loser, wid, terms)
 	else:
 		GS.history(s, winner, "war", "HIST_PEACE_WHITE", {"other": loser})
 	GS.rebuild_caches(s)

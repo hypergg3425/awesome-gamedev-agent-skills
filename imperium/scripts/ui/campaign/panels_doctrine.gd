@@ -21,7 +21,7 @@ static func build(b: VBoxContainer, _screen: CampaignScreen) -> void:
 			if DoctrineSystem.strength(s, c, slot) < 1.0:
 				card.add_child(UI.label(Loc.t("DOC_RETRAINING"), "Tiny", -1, true))
 		for did in DoctrineSystem.ids_for_slot(slot):
-			if did == cur:
+			if did == cur or DoctrineSystem.is_obsolete(s, did):
 				continue
 			var d: Dictionary = DoctrineSystem.get_def(did)
 			var box := Sheet.card(b)

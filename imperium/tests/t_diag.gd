@@ -106,7 +106,7 @@ func test_auto_tier_uses_cores_and_ram() -> void:
 	eq(PerfProfile.auto_tier_for("Android", 4, 8_000_000_000), PerfProfile.LOW, "few cores is Low")
 	eq(PerfProfile.auto_tier_for("Android", 8, 2_000_000_000), PerfProfile.LOW, "2 GB phone is Low even with 8 cores")
 	eq(PerfProfile.auto_tier_for("Android", 8, -1), PerfProfile.BALANCED, "unknown RAM does not force Low")
-	eq(PerfProfile.auto_tier_for("Web", 8, -1), PerfProfile.BALANCED, "web is Balanced")
+	eq(PerfProfile.auto_tier_for("Web", 8, -1), PerfProfile.LOW, "web is Low")
 	eq(PerfProfile.lowered(PerfProfile.HIGH, 1), PerfProfile.BALANCED, "one step down")
 	eq(PerfProfile.lowered(PerfProfile.BALANCED, 5), PerfProfile.LOW, "never below Low")
 

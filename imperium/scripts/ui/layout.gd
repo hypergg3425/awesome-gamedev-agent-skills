@@ -23,6 +23,8 @@ const CTL_RATIO := 0.87
 const DENSITY := 1.8
 ## Smallest font size (virtual px) used on touch devices (about 10 dp at DENSITY).
 const MIN_TOUCH_FONT := 17
+## Phone browsers lay out on a virtual canvas this many pixels high (a browser tab has less room than an app).
+const WEB_TOUCH_VIRTUAL_H := 563.0
 
 ## Test hooks: force touch metrics (dpi > 0) so desktop runs can exercise the phone code path.
 static var override_dpi := 0.0
@@ -39,11 +41,13 @@ static func install(window: Window) -> void:
 	apply(window)
 
 static func is_touch_device() -> bool:
-	return override_mobile or OS.get_name() in ["Android", "iOS"] or OS.has_feature("mobile")
+	return override_mobile or OS.get_name() in ["Android", "iOS"] or OS.has_feature("mobile") or WebPerf.is_touch_web()
 
 static func dpi() -> float:
 	if override_dpi > 0.0:
 		return override_dpi
+	if OS.has_feature("web"):
+		return 160.0 * WebPerf.render_scale()   # CSS px are dp in a browser; the canvas may be rendered below the device density
 	var d := float(DisplayServer.screen_get_dpi())
 	return d if d > 0.0 else 160.0
 
@@ -55,6 +59,8 @@ static func base_scale(win: Vector2) -> float:
 static func target_scale(win: Vector2) -> float:
 	var sb := maxf(0.01, minf(win.x / DESKTOP_REF.x, win.y / DESKTOP_REF.y))
 	if is_touch_device():
+		if override_dpi <= 0.0 and WebPerf.is_touch_web():
+			return clampf(win.y / WEB_TOUCH_VIRTUAL_H, 0.5, 3.5)
 		var s := clampf(dpi() / 160.0 / DENSITY, MIN_DESKTOP_SCALE, 3.5)
 		s = minf(s, win.y / 360.0)      # never fewer than 360 virtual px of height
 		s = maxf(s, win.y / 960.0)      # never more than 960

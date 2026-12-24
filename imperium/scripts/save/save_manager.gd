@@ -223,6 +223,8 @@ func _load_file(path: String) -> Dictionary:
 	state["version"] = ver
 	state = migrate(state)
 	RegionScope.migrate(state)
+	TechEra.migrate(state)
+	CasusBelli.ensure(state)
 	OrgSystem.ensure(state)   # saves from before blocs existed get the table for their scenario and date
 	Defs.use_map_set(str(state.get("map_set", "classic")))
 	var errs := validate_state(state)

@@ -15,10 +15,11 @@ const OPS := {
 	"sabotage_supply": {"cost": 40.0, "min_lvl": 2, "diff": 0.05, "cool": 2},
 	"sabotage_buildings": {"cost": 60.0, "min_lvl": 2, "diff": 0.10, "cool": 2},
 	"steal_tech": {"cost": 90.0, "min_lvl": 3, "diff": 0.15, "cool": 4},
+	"fabricate_incident": {"cost": 80.0, "min_lvl": 3, "diff": 0.15, "cool": 4},
 }
-const OP_ORDER: Array[String] = ["survey", "influence", "incite_unrest", "sabotage_supply", "sabotage_buildings", "steal_tech"]
+const OP_ORDER: Array[String] = ["survey", "influence", "incite_unrest", "sabotage_supply", "sabotage_buildings", "steal_tech", "fabricate_incident"]
 ## operations that, when exposed, give the victim a casus belli
-const HOSTILE_OPS: Array[String] = ["incite_unrest", "sabotage_supply", "sabotage_buildings"]
+const HOSTILE_OPS: Array[String] = ["incite_unrest", "sabotage_supply", "sabotage_buildings", "fabricate_incident"]
 
 static func new_state() -> Dictionary:
 	return {"net": {}, "ci": 0, "log": [], "cool": {}, "cb": {}, "intel": {}, "ops_done": 0, "caught": 0}
@@ -166,6 +167,10 @@ static func can_op(s: Dictionary, spy: String, target: String, op: String) -> Di
 		return {"ok": false, "reason": "ERR_NO_GOLD", "params": {"need": int(ceil(cost))}}
 	if op == "steal_tech" and steal_candidate(s, spy, target) == "":
 		return {"ok": false, "reason": "ESP_ERR_NO_TECH"}
+	if op == "fabricate_incident":
+		var fchk := _incident_check(s, spy, target)
+		if not fchk["ok"]:
+			return fchk
 	if op == "sabotage_buildings" and sabotage_target(s, target).is_empty():
 		return {"ok": false, "reason": "ESP_ERR_NO_BUILDINGS"}
 	return {"ok": true, "cost": cost, "chance": op_chance(s, spy, target, op)}
@@ -277,6 +282,9 @@ static func _apply_op(s: Dictionary, spy: String, target: String, op: String, rn
 			ConstructionSystem.demolish(s, target, str(tgt["pid"]), str(tgt["bid"]))
 			Mods.invalidate(s)
 			return {"pid": tgt["pid"], "b": tgt["bid"]}
+		"fabricate_incident":
+			CasusBelli.add(s, spy, target, "fabricated", "", "spy")
+			return {"turns": int(CbData.STORED_TURNS["fabricated"])}
 		"steal_tech":
 			var tid := steal_candidate(s, spy, target)
 			if tid != "":
@@ -285,6 +293,14 @@ static func _apply_op(s: Dictionary, spy: String, target: String, op: String, rn
 				sc["research"]["progress"][tid] = float(sc["research"]["progress"].get(tid, 0.0)) + need * (0.35 + 0.05 * float(l))
 				return {"tech": tid}
 	return {}
+
+## An incident can be staged against anyone we are neither allied with nor already fighting, and only once at a time.
+static func _incident_check(s: Dictionary, spy: String, target: String) -> Dictionary:
+	if GS.allied(s, spy, target) or GS.at_war(s, spy, target):
+		return {"ok": false, "reason": "ESP_ERR_NO_INCIDENT"}
+	if CasusBelli.has(s, spy, target, "fabricated"):
+		return {"ok": false, "reason": "CB_ERR_HAVE"}
+	return {"ok": true}
 
 ## the most valuable building of the target that a saboteur could reach
 static func sabotage_target(s: Dictionary, target: String) -> Dictionary:

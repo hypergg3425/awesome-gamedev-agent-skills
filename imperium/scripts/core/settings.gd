@@ -32,7 +32,13 @@ const DEFAULTS := {
 	"hints_seen": [],
 	"ui_detail": "auto",
 	"ui_open": [],
+	"region_size": "medium",
+	"web_defaults_v": 0,
 }
+## Browser build defaults (applied once, see migrate_web): regional scope, no animations, simple UI. Fog stays STANDARD.
+const WEB_DEFAULTS := {"map_scope": "regional", "animations": false, "ui_detail": "simple"}
+## Revision of the browser defaults below: raising it re-applies them once to every saved browser profile.
+const WEB_REV := 2
 
 var values: Dictionary = {}
 
@@ -42,7 +48,21 @@ func _ready() -> void:
 	if str(values["language"]) == "":
 		var os_loc := OS.get_locale_language()
 		values["language"] = "tr" if os_loc == "tr" else "en"
+	if migrate_web(values, WebPerf.is_web()):
+		save_settings()
 	apply_runtime()
+
+## One-time browser migration of `vals`: WEB_DEFAULTS are applied once (version stamp), and fog saved as OFF by old web builds goes back
+## to STANDARD. Returns true when something changed. Pure (tested).
+static func migrate_web(vals: Dictionary, web: bool) -> bool:
+	if not web or int(vals.get("web_defaults_v", 0)) >= WEB_REV:
+		return false
+	for k in WEB_DEFAULTS:
+		vals[k] = WEB_DEFAULTS[k]
+	if str(vals.get("fog_mode", "")) == VisionSystem.OFF:
+		vals["fog_mode"] = VisionSystem.STANDARD
+	vals["web_defaults_v"] = WEB_REV
+	return true
 
 func get_value(key: String) -> Variant:
 	return values.get(key, DEFAULTS.get(key))

@@ -177,13 +177,16 @@ dump('units.json', U)
 # mods use the national modifier keys read by Combat / MilitarySystem / NavalSystem. Every figure is a game-balance
 # abstraction of the historical style it is named after, not a measured value.
 DOC = {}
-def doctrine(did, slot, en, tr, den, dtr, unlock, mods, year_min=None, switch=1.0):
+def doctrine(did, slot, en, tr, den, dtr, unlock, mods, year_min=None, switch=1.0, until=None):
+    # until: last year a country can ADOPT it (archaic doctrines are hidden afterwards; a holder keeps it)
     DOC[did] = dict(id=did, slot=slot, name=N(en, tr), desc=N(den, dtr), unlock=unlock, year_min=year_min,
                     mods=mods, switch_cost=switch)
+    if until is not None:
+        DOC[did]['until'] = until
 doctrine('feudal_levy', 'land', 'Feudal Host', 'Feodal Ordu',
          'Mounted nobles and levied retinues: strong charges and cheap upkeep, poor drill and supply.',
          'Atlı soylular ve derlenen birlikler: güçlü hücum ve ucuz bakım; talim ve ikmal zayıf.',
-         [], {'cav_atk': 0.12, 'morale': 0.04, 'manpower': 0.08, 'army_upkeep': -0.10, 'discipline': -0.05, 'supply': -0.05}, switch=0.6)
+         [], {'cav_atk': 0.12, 'morale': 0.04, 'manpower': 0.08, 'army_upkeep': -0.10, 'discipline': -0.05, 'supply': -0.05}, switch=0.6, until=1800)
 doctrine('fortress_defence', 'land', 'Defence in Depth', 'Derinlemesine Savunma',
          'Fortified lines and patient defence: better forts and defence, slower manoeuvre.',
          'Tahkimli hatlar ve sabırlı savunma: daha iyi kaleler ve savunma, yavaş manevra.',
@@ -191,24 +194,24 @@ doctrine('fortress_defence', 'land', 'Defence in Depth', 'Derinlemesine Savunma'
 doctrine('mounted_manoeuvre', 'land', 'Mounted Manoeuvre', 'Atlı Manevra',
          'Fast columns and relentless pursuit: strong cavalry, speed, river fording; weaker supply.',
          'Hızlı kollar ve amansız takip: güçlü süvari, hız, nehir geçişi; zayıf ikmal.',
-         [['cavalry_doctrine', 1]], {'cav_atk': 0.15, 'move': 0.12, 'pursuit': 0.5, 'supply': -0.05, 'river_pen': -0.15})
+         [['cavalry_doctrine', 1]], {'cav_atk': 0.15, 'move': 0.12, 'pursuit': 0.5, 'supply': -0.05, 'river_pen': -0.15}, until=1900)
 doctrine('pike_and_shot', 'land', 'Pike and Shot', 'Pike ve Ateşli Silah',
          'Pike blocks protecting musketeers: sturdy infantry that resists cavalry.',
          'Tüfekçileri koruyan pike kareleri: süvariye direnen sağlam piyade.',
-         [['infantry_tactics', 2]], {'inf_atk': 0.10, 'inf_def': 0.10, 'morale': 0.03, 'discipline': 0.04, 'anti_cav': 0.15})
+         [['infantry_tactics', 2]], {'inf_atk': 0.10, 'inf_def': 0.10, 'morale': 0.03, 'discipline': 0.04, 'anti_cav': 0.15}, until=1800)
 doctrine('grand_battery', 'land', 'Grand Battery', 'Büyük Batarya',
          'Massed guns decide battles and sieges; the army moves slowly and costs more.',
          'Yığılmış toplar muharebe ve kuşatmaları belirler; ordu yavaş ve pahalıdır.',
-         [['artillery', 2]], {'art_atk': 0.20, 'siege': 0.20, 'move': -0.06, 'army_upkeep': 0.05})
+         [['artillery', 2]], {'art_atk': 0.20, 'siege': 0.20, 'move': -0.06, 'army_upkeep': 0.05}, until=1900)
 doctrine('linear_firepower', 'land', 'Linear Firepower', 'Hat Ateşi',
          'Drilled volley fire in lines: devastating firepower from disciplined troops.',
          'Hatlar halinde talimli yaylım ateşi: disiplinli birliklerden yıkıcı ateş gücü.',
-         [['infantry_tactics', 3]], {'inf_atk': 0.18, 'discipline': 0.08, 'morale': 0.04, 'cav_atk': -0.04})
+         [['infantry_tactics', 3]], {'inf_atk': 0.18, 'discipline': 0.08, 'morale': 0.04, 'cav_atk': -0.04}, until=1900)
 doctrine('corps_system', 'land', 'Corps System', 'Kolordu Sistemi',
          'Self-contained corps living off the land: mobile, balanced and hard to starve.',
          'Araziden beslenen bağımsız kolordular: hareketli, dengeli, aç bırakılması zor.',
          [['infantry_tactics', 3], ['artillery', 3], ['cavalry_doctrine', 2]],
-         {'move': 0.08, 'inf_atk': 0.08, 'art_atk': 0.10, 'cav_atk': 0.08, 'supply': 0.08, 'pursuit': 0.2}, year_min=1790)
+         {'move': 0.08, 'inf_atk': 0.08, 'art_atk': 0.10, 'cav_atk': 0.08, 'supply': 0.08, 'pursuit': 0.2}, year_min=1790, until=1945)
 doctrine('nation_in_arms', 'land', 'Nation in Arms', 'Silahlı Millet',
          'Mass conscription and patriotic fervour: huge reserves, but less drilled troops.',
          'Kitlesel askerlik ve vatansever coşku: devasa yedekler, ama daha az talimli birlikler.',
@@ -220,7 +223,7 @@ doctrine('logistical_warfare', 'land', 'Logistical Warfare', 'İkmal Harbi',
 doctrine('modern_firepower', 'land', 'Rifle and Rail', 'Tüfek ve Ray',
          'Rifled weapons moved and fed by rail: the late-century standard of firepower.',
          'Raylarla taşınan ve beslenen yivli silahlar: yüzyıl sonunun ateş gücü standardı.',
-         [['infantry_tactics', 4], ['logistics', 3]], {'inf_atk': 0.22, 'inf_def': 0.10, 'discipline': 0.10, 'supply': 0.15, 'art_atk': 0.10}, year_min=1840)
+         [['infantry_tactics', 4], ['logistics', 3]], {'inf_atk': 0.22, 'inf_def': 0.10, 'discipline': 0.10, 'supply': 0.15, 'art_atk': 0.10}, year_min=1840, until=1945)
 doctrine('sea_power', 'naval', 'Blue-Water Battle Fleet', 'Açık Deniz Muharebe Filosu',
          'Fleets of heavy ships to win the sea: stronger battle line, blockade and transport.',
          'Denizi kazanmak için ağır gemi filoları: güçlü muharebe hattı, abluka ve nakliye.',
@@ -228,7 +231,7 @@ doctrine('sea_power', 'naval', 'Blue-Water Battle Fleet', 'Açık Deniz Muharebe
 doctrine('commerce_raiding', 'naval', 'Guerre de Course', 'Ticaret Baskını (Guerre de Course)',
          'Fast raiders hunt enemy merchantmen instead of seeking battle: strong raiding, cheap navy.',
          'Hızlı akıncılar savaşı değil düşman tüccar gemilerini arar: güçlü baskın, ucuz donanma.',
-         [['naval_warfare', 1], ['trade', 1]], {'raid': 0.35, 'naval_atk': -0.05, 'blockade': -0.10, 'navy_upkeep': -0.10})
+         [['naval_warfare', 1], ['trade', 1]], {'raid': 0.35, 'naval_atk': -0.05, 'blockade': -0.10, 'navy_upkeep': -0.10}, until=1945)
 doctrine('convoy_system', 'naval', 'Convoy System', 'Konvoy Sistemi',
          'Escorted merchant convoys: trade and transports are protected, raiders are less effective.',
          'Eskortlu ticaret konvoyları: ticaret ve nakliye korunur, akıncılar daha az etkilidir.',
@@ -236,7 +239,40 @@ doctrine('convoy_system', 'naval', 'Convoy System', 'Konvoy Sistemi',
 doctrine('steam_battle_line', 'naval', 'Steam and Armour', 'Buhar ve Zırh',
          'Steam propulsion, armour and rifled naval guns: the industrial battle fleet.',
          'Buhar makinesi, zırh ve yivli deniz topları: sanayi çağı muharebe filosu.',
-         [['naval_warfare', 4], ['industry', 3]], {'naval_atk': 0.25, 'naval_morale': 0.05, 'blockade': 0.25, 'raid': 0.15}, year_min=1850)
+         [['naval_warfare', 4], ['industry', 3]], {'naval_atk': 0.25, 'naval_morale': 0.05, 'blockade': 0.25, 'raid': 0.15}, year_min=1850, until=1945)
+# modern doctrines (1930+; tiers V-VII of the technology lines)
+doctrine('combined_arms', 'land', 'Combined-Arms Manoeuvre', 'Birleşik Silah Manevrası',
+         'Tanks, mechanised infantry, guns and aircraft strike together: fast breakthroughs and deep pursuit.',
+         'Tanklar, mekanize piyade, toplar ve uçaklar birlikte vurur: hızlı yarma ve derin takip.',
+         [['cavalry_doctrine', 4], ['infantry_tactics', 4]], {'cav_atk': 0.15, 'inf_atk': 0.1, 'move': 0.1, 'supply': 0.05, 'pursuit': 0.3, 'discipline': 0.05}, year_min=1930)
+doctrine('network_centric', 'land', 'Network-Centric Warfare', 'Ağ Merkezli Harp',
+         'Sensors, drones and secure networks link every unit: accurate fire, high discipline and good supply.',
+         'Sensörler, insansız araçlar ve güvenli ağlar her birliği bağlar: isabetli ateş, yüksek disiplin ve iyi ikmal.',
+         [['infantry_tactics', 5], ['logistics', 5]], {'inf_atk': 0.15, 'art_atk': 0.15, 'discipline': 0.1, 'supply': 0.1, 'morale': 0.05}, year_min=1990)
+doctrine('precision_strike', 'land', 'Precision Strike', 'Hassas Vuruş',
+         'Guided missiles and rockets destroy key targets from afar: strong artillery and sieges, costly upkeep.',
+         'Güdümlü füzeler ve roketler kilit hedefleri uzaktan yok eder: güçlü topçu ve kuşatma, pahalı bakım.',
+         [['artillery', 5]], {'art_atk': 0.25, 'siege': 0.2, 'move': -0.03, 'army_upkeep': 0.08}, year_min=1990)
+doctrine('layered_defence', 'land', 'Layered Air and Land Defence', 'Katmanlı Hava ve Kara Savunması',
+         'Missile and drone defences cover fortified positions: strong forts and defence, slower manoeuvre.',
+         'Füze ve insansız araç savunmaları tahkimli mevzileri korur: güçlü kaleler ve savunma, yavaş manevra.',
+         [['fortification', 5]], {'fort_def': 0.3, 'inf_def': 0.12, 'siege_def': 0.15, 'attrition': -0.05, 'move': -0.03}, year_min=1990)
+doctrine('expeditionary', 'land', 'Expeditionary Warfare', 'Seferî Harekât',
+         'Airlift and containerised supply project force far from home: low attrition, long reach.',
+         'Hava ikmali ve konteyner lojistiği gücü ülke dışına taşır: düşük yıpranma, uzun menzil.',
+         [['logistics', 5]], {'supply': 0.2, 'attrition': -0.15, 'move': 0.08, 'discipline': 0.04}, year_min=1970)
+doctrine('carrier_strike', 'naval', 'Carrier Strike Group', 'Uçak Gemisi Grubu',
+         'Aircraft carriers with escorts command the sea and strike the coast: strong fleets and blockades, costly navy.',
+         'Eskortlu uçak gemileri denize hükmeder ve kıyıyı vurur: güçlü filo ve abluka, pahalı donanma.',
+         [['naval_warfare', 4], ['industry', 4]], {'naval_atk': 0.3, 'blockade': 0.3, 'naval_morale': 0.05, 'navy_upkeep': 0.1}, year_min=1930)
+doctrine('missile_fleet', 'naval', 'Missile Fleet', 'Füze Filosu',
+         'Ships and submarines carry long-range missiles: heavy firepower and raiding, weaker convoy cover.',
+         'Gemiler ve denizaltılar uzun menzilli füzeler taşır: ağır ateş gücü ve baskın, zayıf konvoy koruması.',
+         [['naval_warfare', 5]], {'naval_atk': 0.35, 'raid': 0.15, 'blockade': 0.2, 'convoy': -0.05}, year_min=1970)
+doctrine('sea_denial', 'naval', 'Sea Denial and Escort', 'Deniz Yasaklama ve Eskort',
+         'Submarines, mines and escorts keep sea lanes open for friends and closed to enemies: strong convoys and raiding, cheap navy.',
+         'Denizaltılar, mayınlar ve eskortlar deniz yollarını dostlara açık düşmana kapalı tutar: güçlü konvoy ve baskın, ucuz donanma.',
+         [['naval_warfare', 5]], {'raid': 0.4, 'convoy': 0.25, 'naval_atk': 0.1, 'navy_upkeep': -0.1}, year_min=1970)
 dump('doctrines.json', DOC)
 
 # ---------------------------------------------------------------- technologies
@@ -380,7 +416,7 @@ SPECS = [
  ('centralization', 'b', 3, N('Court Etiquette', 'Saray Protokolü'), N('Elaborate ritual binds the great families to the court.', 'Ayrıntılı törenler büyük aileleri saraya bağlar.'), 1650, {'faction_loyalty': 0.05, 'prestige': 0.05}, None),
  ('legal_reform', 'a', 1, N('Charters of Liberties', 'Hürriyet Fermanları'), N('Written guarantees calm the privileged orders.', 'Yazılı güvenceler imtiyazlı zümreleri yatıştırır.'), 1100, {'faction_loyalty': 0.05, 'unrest': -0.02}, None),
  ('legal_reform', 'b', 3, N('Diplomatic Law', 'Diplomasi Hukuku'), N('Settled rules for envoys and treaties build trust.', 'Elçiler ve antlaşmalar için yerleşik kurallar güven yaratır.'), 1650, {'diplo': 0.10, 'legit': 0.1}, None),
- ('education', 'a', 1, N('Cathedral Schools', 'Katedral Okulları'), N('Church schools train clerks and scholars.', 'Kilise okulları katip ve âlim yetiştirir.'), 1000, {'literacy': 0.01, 'research': 0.03}, None),
+ ('education', 'a', 1, N('Cathedral Schools', 'Katedral Okulları'), N('Church schools train clerks and scholars.', 'Kilise okulları kâtip ve âlim yetiştirir.'), 1000, {'literacy': 0.01, 'research': 0.03}, None),
  ('education', 'b', 3, N('Technical Schools', 'Teknik Okullar'), N('Practical schooling trains engineers and managers.', 'Uygulamalı eğitim mühendis ve yönetici yetiştirir.'), 1780, {'research': 0.05, 'build_speed': 0.04}, None),
  ('medicine', 'a', 1, N('Herbals and Apothecaries', 'Bitkisel İlaçlar ve Eczacılar'), N('Apothecaries spread proven remedies and tend the royal household.', 'Eczacılar denenmiş ilaçları yayar ve hanedanın sağlığına bakar.'), 1000, {'disease': -0.05, 'royal_health': 0.05}, None),
  ('medicine', 'b', 3, N('Public Sanitation', 'Kamu Sağlığı'), N('Sewers and clean water cut the toll of epidemics.', 'Kanalizasyon ve temiz su salgınların kaybını azaltır.'), 1750, {'disease': -0.10, 'pop_growth': 0.02}, None),

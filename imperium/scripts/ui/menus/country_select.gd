@@ -18,6 +18,7 @@ const PINNED_OPTIONS_BELOW_H := 640.0   ## viewport height (virtual px) under wh
 var title_label: Label   ## the chosen country's name (at most two lines; longer names continue in a small line below)
 var scope_box: HBoxContainer
 var scope_info: Label
+var size_box: HBoxContainer   ## theatre size (small / medium / large), visible in Regional mode
 const RECOMMENDED_COUNT := 4
 
 func _ready() -> void:
@@ -38,6 +39,7 @@ func _ready() -> void:
 	mapview.setup(Defs.load_geometry(), Defs.map_meta)
 	cmap = CampaignMap.new()
 	cmap.attach(mapview, Defs.load_geometry())
+	cmap.show_armies = false
 	var gest := GestureLayer.attach(mapview, self)
 	gest.province_tapped.connect(func(pid: String) -> void:
 		var o: String = state["provinces"][pid]["owner"]
@@ -72,6 +74,7 @@ func _build_ui() -> void:
 	ttl.vertical_alignment = VERTICAL_ALIGNMENT_CENTER
 	ttl.size_flags_horizontal = Control.SIZE_EXPAND_FILL
 	bh.add_child(ttl)
+	_fit_title.call_deferred(ttl)
 	v.add_child(bar)
 	var h := HBoxContainer.new()
 	h.size_flags_vertical = Control.SIZE_EXPAND_FILL
@@ -166,6 +169,26 @@ func _build_ui() -> void:
 			pinned.move_child(scope_box, 0)   # scope first: the bigger decision
 		else:
 			rbody.add_child(scope_box)
+		size_box = HBoxContainer.new()
+		size_box.add_theme_constant_override("separation", 4)
+		size_box.tooltip_text = Loc.t("RSIZE_TITLE")
+		for sz in RegionScope.SIZES:
+			var size_id: String = sz
+			var zb := UI.button(Loc.t("RSIZE_" + size_id.to_upper()), func() -> void:
+				Settings.set_value("region_size", size_id)
+				_apply_scope_preview(), "Tab")
+			zb.custom_minimum_size = Vector2(0, Layout.ctl_px())
+			zb.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+			if pinned != null:
+				zb.add_theme_font_size_override("font_size", 15)
+			zb.set_meta("z", size_id)
+			size_box.add_child(zb)
+		if pinned != null:
+			pinned.add_child(size_box)
+			pinned.move_child(size_box, 1)
+		else:
+			rbody.add_child(UI.label(Loc.t("RSIZE_TITLE"), "Sub"))
+			rbody.add_child(size_box)
 		scope_info = UI.label("", "Tiny", -1, true)
 		rbody.add_child(scope_info)
 	hot_label = UI.label("", "Tiny", -1, true)
@@ -203,6 +226,17 @@ func _fill_list() -> void:
 	list.setup(entries)
 	list.selected = chosen
 	list.ensure_visible(chosen)
+
+## A "<scenario> – Country selection" title that does not fit the bar falls back to the short "Country selection".
+func _fit_title(ttl: Label) -> void:
+	await get_tree().process_frame
+	if not is_instance_valid(ttl) or ttl.size.x < 1.0:
+		return
+	var f := ttl.get_theme_font("font")
+	var fs := ttl.get_theme_font_size("font_size")
+	if f.get_string_size(ttl.text, HORIZONTAL_ALIGNMENT_LEFT, -1, fs).x > ttl.size.x:
+		var short := Loc.t("CS_TITLE")
+		ttl.text = Loc.upper(short) if Loc.lang == "tr" and ttl.theme_type_variation in UI.CAPS_VARIATIONS else short
 
 func _refresh_diff(dh: HBoxContainer) -> void:
 	for b in dh.get_children():
@@ -288,7 +322,8 @@ func _title_overflow(vb: VBoxContainer, tl: Label, full: String) -> void:
 ## Dims the outer world on the preview map for the chosen country and mode, and updates the selector texts.
 func _apply_scope_preview() -> void:
 	if scope_mode == RegionScope.MODE_REGIONAL and chosen != "":
-		RegionScope.mark(state, RegionScope.select(state, [chosen]), [chosen])
+		var size_id := RegionScope.size_or_default(str(Settings.get_value("region_size")))
+		RegionScope.mark(state, RegionScope.select(state, [chosen], size_id), [chosen], size_id)
 	else:
 		RegionScope.clear_flags(state)
 		state["scope"] = {"mode": RegionScope.MODE_WORLD}
@@ -296,6 +331,10 @@ func _apply_scope_preview() -> void:
 		for b in scope_box.get_children():
 			(b as Button).theme_type_variation = "Primary" if b.get_meta("m") == scope_mode else "Tab"
 		var regional := scope_mode == RegionScope.MODE_REGIONAL
+		if size_box != null:
+			size_box.visible = regional
+			for zb in size_box.get_children():
+				(zb as Button).theme_type_variation = "Primary" if zb.get_meta("z") == RegionScope.size_or_default(str(Settings.get_value("region_size"))) else "Tab"
 		var c := RegionScope.counts(state)
 		scope_info.text = Loc.t("SCOPE_FAST" if regional else "SCOPE_SLOW") + ("\n" + Loc.tf("SCOPE_INFO", {"polities": c[0], "provinces": c[2], "all": c[3]}) if regional else "")
 	cmap.refresh()
@@ -312,6 +351,7 @@ func _add_hotseat() -> void:
 	hot_label.text = Loc.t("CS_HOTSEAT") + ": " + ", ".join(names)
 
 func _start() -> void:
+	WebPerf.log_mark("begin_campaign")
 	var players: Array = []
 	if not hotseat.is_empty():
 		players = hotseat.duplicate()

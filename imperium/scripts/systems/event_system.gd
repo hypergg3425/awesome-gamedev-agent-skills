@@ -5,6 +5,8 @@ extends RefCounted
 ## from randomly generated ones.
 
 ## Effect types interpreted by apply_effect (extended ones live in EventExt.NEW_EFFECT_TYPES).
+## Calm (web) games: a player country's random events have this many times the mean time to happen.
+const CALM_MTTH_MULT := 2.0
 const KNOWN_EFFECTS := ["gold", "manpower", "stability", "legitimacy", "prestige", "admin", "inflation", "debt", "stock", "set_flag", "clear_flag", "temp_mod",
 	"class_sat", "pop_pct", "province_unrest", "province_pop_pct", "province_devastation", "province_dev", "add_building", "destroy_building", "ruler_skill",
 	"kill_ruler", "spawn_rebels", "relation", "research_points", "add_claim", "trigger_event", "disband_pct", "add_regiments", "war_exhaustion",
@@ -174,6 +176,7 @@ static func process_turn(s: Dictionary) -> void:
 	for item in q:
 		if Defs.events.has(item["id"]) and s["countries"].get(item["cid"], {}).get("alive", false):
 			_fire(s, item["cid"], Defs.events[item["id"]], rng, "")
+	var calm := bool(s.get("events_calm", false))
 	for cid in GS.alive_countries(s):
 		var c: Dictionary = s["countries"][cid]
 		if c.get("native", false):
@@ -191,6 +194,8 @@ static func process_turn(s: Dictionary) -> void:
 			if not eligible(s, cid, e):
 				continue
 			var mtth := float(e.get("mtth", 60))
+			if calm and not hist and bool(c.get("is_player", false)):
+				mtth *= CALM_MTTH_MULT
 			var p := 1.0 if mtth <= 1.0 else 1.0 - exp(-3.0 / mtth)
 			if rng.chance(p):
 				var pid := ""

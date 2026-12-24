@@ -134,7 +134,7 @@ for k, en, tr in [("SET_LANGUAGE", "Language", "Dil"), ("SET_AUDIO", "Audio", "S
     ("ED_ASSIGN", "Give to brush nation", "Fırça devletine ver"), ("ED_UNASSIGN", "Make unclaimed", "Sahipsiz yap"), ("ED_ASSIGN_REGION", "Give the whole modern country", "Modern ülkenin tamamını ver"),
     ("ED_UNCLAIMED", "Unclaimed (becomes tribal land)", "Sahipsiz (kabile toprağı olur)"), ("ED_OWNED_COUNT", "{n} of {total} provinces assigned", "{total} eyaletin {n} tanesi atandı"),
     ("ED_NEW_COUNTRY", "New country", "Yeni devlet"), ("ED_BRUSH_THIS", "Use as brush", "Fırça yap"), ("ED_BRUSH_ACTIVE", "Active brush", "Etkin fırça"), ("ED_COLOR", "Colour", "Renk"), ("ED_GOV", "Government", "Hükûmet"),
-    ("ED_AI", "AI personality", "Yapay zekâ kişiliği"), ("ED_MILITARY", "Army size", "Ordu büyüklüğü"), ("ED_MIL_LOW", "Small", "Küçük"), ("ED_MIL_MEDIUM", "Medium", "Orta"), ("ED_MIL_HIGH", "Large", "Büyük"),
+    ("ED_AI", "Rival personality", "Rakip kişiliği"), ("ED_MILITARY", "Army size", "Ordu büyüklüğü"), ("ED_MIL_LOW", "Small", "Küçük"), ("ED_MIL_MEDIUM", "Medium", "Orta"), ("ED_MIL_HIGH", "Large", "Büyük"),
     ("ED_CAPITAL", "Capital", "Başkent"), ("ED_TREASURY", "Starting gold", "Başlangıç altını"), ("ED_START_REGIMENTS", "Starting regiments", "Başlangıç alayları"),
     ("ED_DELETE_COUNTRY", "Delete country", "Devleti sil"), ("ED_DELETE_Q", "Its provinces become unclaimed. Delete the country?", "Eyaletleri sahipsiz kalır. Devlet silinsin mi?"),
     ("ED_COUNTRY_A", "Country A", "A devleti"), ("ED_COUNTRY_B", "Country B", "B devleti"), ("ED_VASSAL", "A is overlord of B", "A, B'nin hükümdarı"), ("ED_WAR", "A at war with B", "A, B ile savaşta"),
@@ -198,7 +198,7 @@ TUT = [
 ("TUT_S10_T", "Technology", "Teknoloji"),
 ("TUT_S10_B", "Open the Technology sheet (bulb button). Research is split into four branches; shift the sliders to favour what you need. New technologies unlock units, buildings and bonuses.", "Teknoloji sayfasını açın (ampul düğmesi). Araştırma dört kola ayrılır; ihtiyacınıza göre sürgüleri kaydırın. Yeni teknolojiler birlikler, yapılar ve bonuslar açar."),
 ("TUT_S11_T", "End the turn", "Turu bitirin"),
-("TUT_S11_B", "Press End turn. One turn is three months; the AI countries act, armies move, the economy updates and events may appear.", "Turu bitir'e basın. Bir tur üç aydır; yapay zekâ ülkeleri hamle yapar, ordular hareket eder, ekonomi güncellenir ve olaylar çıkabilir."),
+("TUT_S11_B", "Press End turn. One turn is three months; the rival countries act, armies move, the economy updates and events may appear.", "Turu bitir'e basın. Bir tur üç aydır; rakip ülkeler hamle yapar, ordular hareket eder, ekonomi güncellenir ve olaylar çıkabilir."),
 ("TUT_S12_T", "Save your campaign", "Kampanyanızı kaydedin"),
 ("TUT_S12_B", "Open the menu (top right) and choose Save game. The game also autosaves. You can replay this tutorial from Settings. Good luck!", "Menüyü açın (sağ üst) ve Oyunu kaydet'i seçin. Oyun ayrıca otomatik kaydeder. Bu öğreticiyi Ayarlar'dan yeniden oynayabilirsiniz. Bol şans!"),
 ]

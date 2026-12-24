@@ -2,7 +2,13 @@ extends Control
 ## Main menu: atmospheric background, title treatment and a three-level hierarchy (primary campaign actions, secondary
 ## destinations, utility row). Adapts to compact (phone) windows by moving the secondary grid into a second column.
 
+## Virtual width under which a window is too narrow for two columns (a phone browser still in portrait): the menu stacks into one.
+const NARROW_W := 640.0
+## Side margin kept free of the stacked column.
+const NARROW_MARGIN := 28.0
+
 func _ready() -> void:
+	WebPerf.log_mark("menu_ready")
 	Layout.install(get_window())
 	theme = UI.theme()
 	MenuBackground.attach(self)
@@ -10,10 +16,13 @@ func _ready() -> void:
 	var root := Nav.safe_root(self)
 	var vs := get_viewport_rect().size
 	var compact := Layout.compact(vs)
+	var narrow := vs.x < NARROW_W
 	var h := HBoxContainer.new()
 	h.add_theme_constant_override("separation", 28 if not compact else 18)
 	root.add_child(h)
 	var col_w := clampf(vs.x * 0.34, 330.0, 470.0) if not compact else clampf(vs.x * 0.36, 300.0, 380.0)
+	if narrow:
+		col_w = maxf(vs.x - 2.0 * NARROW_MARGIN, 160.0)
 	var left := VBoxContainer.new()
 	left.add_theme_constant_override("separation", 8)
 	var lscroll := UI.scroll(left)
@@ -28,14 +37,14 @@ func _ready() -> void:
 		animated.append(b)
 	var secondary := _secondary_items()
 	var grid := GridContainer.new()
-	grid.columns = 2
+	grid.columns = 1 if narrow else 2
 	grid.add_theme_constant_override("h_separation", 8)
 	grid.add_theme_constant_override("v_separation", 8)
 	for it in secondary:
 		var b := _small_button(it)
 		grid.add_child(b)
 		animated.append(b)
-	if compact:
+	if compact and not narrow:
 		var right := VBoxContainer.new()
 		right.size_flags_horizontal = Control.SIZE_EXPAND_FILL
 		right.add_theme_constant_override("separation", 8)

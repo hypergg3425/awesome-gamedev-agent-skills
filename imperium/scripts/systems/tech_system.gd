@@ -50,6 +50,8 @@ static func can_research(s: Dictionary, cid: String, tid: String) -> Dictionary:
 	var era := era_check(s, cid, tid)
 	if not era["ok"]:
 		return {"ok": false, "reason": "TECH_ERR_ERA", "params": {"year": int(t["era_year"]), "lead": int(era["lead"])}}
+	if TechEra.is_obsolete(int(s["_c"]["year"]), tid) and not c["research"]["progress"].has(tid):
+		return {"ok": false, "reason": "TECH_ERR_OBSOLETE"}
 	var branch: String = t["branch"]
 	var cur: String = str(c["research"]["current"].get(branch, ""))
 	if cur != "" and cur != tid:
@@ -199,7 +201,7 @@ static func available(s: Dictionary, cid: String) -> Array:
 			if not researched.has(pre):
 				ok = false
 				break
-		if ok and float(int(t.get("era_year", 0)) - year) <= lead:
+		if ok and float(int(t.get("era_year", 0)) - year) <= lead and not TechEra.is_obsolete(year, tid):
 			out.append(tid)
 	out.sort()
 	cache[cid] = {"sig": sig, "out": out.duplicate()}

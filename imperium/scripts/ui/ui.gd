@@ -83,17 +83,27 @@ static func safe_insets(vp: Viewport) -> Dictionary:
 		return insets_override
 	var win := DisplayServer.window_get_size()
 	var vs := vp.get_visible_rect().size
-	var zero := {"left": 0.0, "top": 0.0, "right": 0.0, "bottom": 0.0}
-	if win.x <= 0 or win.y <= 0:
-		return zero
 	var sa := DisplayServer.get_display_safe_area()
-	var screen := DisplayServer.screen_get_size()
-	if sa.size.x <= 0 or screen.x <= 0 or OS.get_name() not in ["Android", "iOS"]:
-		return zero
+	if win.x <= 0 or win.y <= 0 or sa.size.x <= 0 or OS.get_name() not in ["Android", "iOS"]:
+		return {"left": 0.0, "top": 0.0, "right": 0.0, "bottom": 0.0}
+	return insets_from(sa, DisplayServer.window_get_position(), win, vs)
+
+## Insets (viewport px) per axis from the safe area `sa`, the window position `wp` and size `win` (all screen px).
+## Only the part of the unsafe screen border that the window actually overlaps counts: a window the OS has already
+## placed inside the safe area (system-bar insets) needs none, so nothing is applied twice (black bar on the left).
+static func insets_from(sa: Rect2i, wp: Vector2i, win: Vector2i, vs: Vector2) -> Dictionary:
+	var out := {"left": 0.0, "top": 0.0, "right": 0.0, "bottom": 0.0}
+	if win.x <= 0 or win.y <= 0:
+		return out
 	var sx := vs.x / float(win.x)
 	var sy := vs.y / float(win.y)
-	return {"left": maxf(0.0, float(sa.position.x)) * sx, "top": maxf(0.0, float(sa.position.y)) * sy,
-		"right": maxf(0.0, float(screen.x - sa.end.x)) * sx, "bottom": maxf(0.0, float(screen.y - sa.end.y)) * sy}
+	if win.x > sa.size.x + 2:
+		out["left"] = maxf(0.0, float(sa.position.x - wp.x)) * sx
+		out["right"] = maxf(0.0, float(wp.x + win.x - sa.end.x)) * sx
+	if win.y > sa.size.y + 2:
+		out["top"] = maxf(0.0, float(sa.position.y - wp.y)) * sy
+		out["bottom"] = maxf(0.0, float(wp.y + win.y - sa.end.y)) * sy
+	return out
 
 ## --- theme ------------------------------------------------------------------------------------
 static func box(bg: Color, border: Color = Color(0, 0, 0, 0), bw: int = 0, radius: int = 8, margin: int = 10) -> StyleBoxFlat:
@@ -343,6 +353,17 @@ static func button(text: String, cb: Callable = Callable(), variation: String = 
 			cb.call())
 	return b
 
+## "< Back" button: the arrow is the icon (a text arrow as well would draw two) and it keeps its natural width.
+static func back_button(cb: Callable) -> Button:
+	var b := button(Loc.t("UI_BACK"), cb, "Flat", "back")
+	b.size_flags_horizontal = Control.SIZE_SHRINK_BEGIN
+	b.alignment = HORIZONTAL_ALIGNMENT_LEFT
+	b.expand_icon = false
+	b.add_theme_constant_override("icon_max_width", int(fs(20)))
+	for c in ["icon_normal_color", "icon_hover_color", "icon_pressed_color"]:
+		b.add_theme_color_override(c, GOLD_LIGHT)
+	return b
+
 static func icon_button(icon_id: String, cb: Callable = Callable(), tip: String = "", size: float = 0.0, variation: String = "") -> Button:
 	var b := Button.new()
 	b.icon = icon(icon_id)
@@ -438,15 +459,13 @@ static func progress(value: float, max_v: float, color: Color = GOLD, text: Stri
 	p.value = value
 	p.show_percentage = false
 	p.custom_minimum_size = Vector2(0, 26 if text != "" else 18)
-	var fill := box(color, Color(0, 0, 0, 0), 0, 5, 2)
+	var fill := box(color.darkened(0.5) if text != "" else color, Color(0, 0, 0, 0), 0, 5, 2)   # captioned bars: dark fill so the white caption stays readable
 	p.add_theme_stylebox_override("fill", fill)
 	if text != "":
 		p.show_percentage = false
 		var l := label(text, "Small", HORIZONTAL_ALIGNMENT_CENTER)
-		## bright text with a dark outline: readable on the gold / green / red fills and on the dark trough alike
+		## white text on a darkened fill and the dark trough: no outline (it smeared the glyphs on light fills)
 		l.add_theme_color_override("font_color", Color.WHITE)
-		l.add_theme_color_override("font_outline_color", Color(0.03, 0.04, 0.09, 0.95))
-		l.add_theme_constant_override("outline_size", 5)
 		l.clip_text = true
 		l.text_overrun_behavior = TextServer.OVERRUN_TRIM_ELLIPSIS
 		l.set_anchors_preset(Control.PRESET_FULL_RECT)

@@ -19,6 +19,9 @@ const COUNTER := {
 	"art": {"pike": 0.45, "inf": 0.25, "hinf": 0.2, "arch": 0.1, "cav": 0.15, "hcav": 0.2},
 	"eng": {},
 }
+const MOUNTAIN_BONUS := 0.12     # power gain of mountain troops in hills, forests and mountains (per share)
+const ENGINEER_FORT_CUT := 1.5   # share of engineers x this lowers the enemy fort bonus (capped at 0.4)
+const BRIDGING_RIVER_CUT := 0.6  # largest river-penalty cut from bridging units (2.0 x share)
 const RIVER_PENALTY := 0.07      # attacker power loss per river width point (fully crossed)
 const PASS_PROTECT := 0.15       # defender casualty reduction when the attack came through a pass
 const KEYS := ["inf_atk", "inf_def", "cav_atk", "art_atk", "naval_atk", "morale", "fort_def", "discipline", "pursuit", "river_pen", "anti_cav"]
@@ -122,13 +125,13 @@ static func compute(s: Dictionary, pid: String, pa: Dictionary, pd: Dictionary, 
 	var mt_a := 1.0
 	var mt_d := 1.0
 	if terrain in ["mountains", "hills", "forest"]:
-		mt_a += 0.12 * float(pa["mountain_share"])
-		mt_d += 0.12 * float(pd["mountain_share"])
+		mt_a += MOUNTAIN_BONUS * float(pa["mountain_share"])
+		mt_d += MOUNTAIN_BONUS * float(pd["mountain_share"])
 	list.append(entry("FACTOR_TERRAIN", "protect", mt_a, (1.0 - tdef) / mt_d, 0.0, tdef * 100.0))
 	pow_a *= mt_a
 	cas_d *= (1.0 - tdef) / mt_d
 	# fortification (engineers blunt it)
-	var fort_eff := fort * (1.0 - clampf(float(pa["eng_share"]) * 1.5, 0.0, 0.4))
+	var fort_eff := fort * (1.0 - clampf(float(pa["eng_share"]) * ENGINEER_FORT_CUT, 0.0, 0.4))
 	var fort_prot := 1.0 - clampf(fort_eff * 0.06, 0.0, 0.5)
 	list.append(entry("FACTOR_FORT", "protect", 1.0, fort_prot, 0.0, fort_eff))
 	cas_d *= fort_prot
@@ -141,7 +144,7 @@ static func compute(s: Dictionary, pid: String, pa: Dictionary, pd: Dictionary, 
 		var pen := RIVER_PENALTY * float(rw) * rs
 		pen *= maxf(0.0, 1.0 + float(pa["mods"].get("river_pen", 0.0)))
 		pen *= 1.0 - Commanders.bonus(pa["gen"], "river")
-		pen *= 1.0 - clampf(float(pa["bridging_share"]) * 2.0, 0.0, 0.6)
+		pen *= 1.0 - clampf(float(pa["bridging_share"]) * 2.0, 0.0, BRIDGING_RIVER_CUT)
 		if bool(ctx["bridged"]):
 			pen *= 0.5
 		river_a = 1.0 - clampf(pen, 0.0, 0.4)

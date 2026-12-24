@@ -97,6 +97,8 @@ func _build() -> void:
 	_slider(snd, "sfx_volume", "SET_SFX", 0.0, 1.0, 0.05)
 	var disp := _section("SET_DISPLAY")
 	_detail_choice(disp)
+	if OS.has_feature("web"):
+		disp.add_child(UI.button(Loc.t("SET_FULLSCREEN"), func() -> void: WebPerf.toggle_fullscreen(), "", "info"))
 	_toggle(disp, "map_labels", "SET_MAP_LABELS")
 	_toggle(disp, "army_markers", "SET_ARMY_MARKERS")
 	_toggle(disp, "animations", "SET_ANIMATIONS")
@@ -138,6 +140,7 @@ func _build_more(p: Control) -> void:
 	perf.add_child(UI.label(Loc.t("SET_MAP_DETAIL_HINT"), "Tiny", -1, true))
 	_choice(perf, "SET_SCOPE", "map_scope", RegionScope.MODES, "SET_SCOPE_")
 	perf.add_child(UI.label(Loc.t("SET_SCOPE_HINT"), "Tiny", -1, true))
+	_choice(perf, "SET_RSIZE", "region_size", RegionScope.SIZES, "RSIZE_")
 	_choice(perf, "SET_FPS", "fps_cap", PerfProfile.FPS_CHOICES, "SET_FPS_")
 	var dev := _section("SET_DEVELOPER", p)
 	_toggle(dev, "debug_overlay", "SET_DEV_OVERLAY")

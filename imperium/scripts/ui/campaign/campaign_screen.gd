@@ -39,6 +39,7 @@ var _pending_move: Dictionary = {}
 var hud_refs := {}
 
 func _ready() -> void:
+	WebPerf.log_mark("campaign_start")
 	set_anchors_preset(Control.PRESET_FULL_RECT)
 	mouse_filter = Control.MOUSE_FILTER_PASS
 	Layout.install(get_window())
@@ -64,6 +65,7 @@ func _ready() -> void:
 	_refresh_all()
 	_show_pending_events()
 	Tutorial.start(self)
+	WebPerf.log_mark("campaign_ready")
 
 ## --- construction ---------------------------------------------------------------------------------
 func _build() -> void:
@@ -449,34 +451,44 @@ func _on_province_tapped(pid: String) -> void:
 			_cancel_move_preview()
 		toast(Loc.t("SCOPE_OUTER_TAP"), "info")
 		return
+	var tok: Dictionary = gestures.tapped_token if gestures.tapped_token.get("pid", "") == pid else {}
 	var a: Dictionary = Game.state["armies"].get(Game.selected_army, {})
 	var has_sel: bool = not a.is_empty() and a["owner"] == Game.active_player and a["loc"] != ""
-	# 1) tapping the land of the selected unit again: leave unit mode and select the land
-	if has_sel and a["loc"] == pid:
-		if move_bar.visible:
-			_cancel_move_preview()
-		Game.select_army("")
-		select_province(pid)
-		return
-	# 2) a unit is selected and another land is tapped: preview its move there
-	if has_sel and not move_bar.visible:
+	# 1) a unit is selected and another land is tapped: (re)target the move preview there, the unit stays selected
+	if has_sel and a["loc"] != pid:
 		_preview_move(Game.selected_army, pid)
 		return
 	if move_bar.visible:
 		_cancel_move_preview()
-	# 3) first tap on land holding one of your units selects the unit (a second tap selects the land, see 1)
-	var own: Array = []
-	for aid in GS.armies_at(Game.state, pid):
-		if Game.state["armies"][aid]["owner"] == Game.active_player:
-			own.append(aid)
-	if not own.is_empty():
-		own.sort()
-		select_army(str(own[0]))
-		cmap.select(pid)
-		fx.select_burst(pid)
+	# 2) own units on this land: a token tap works on that token's group (land / sea), a plain tap on all of them
+	var stack: Array = _own_forces_at(pid, int(bool(tok["naval"])) if not tok.is_empty() and tok.get("own", false) else -1)
+	if stack.is_empty():
+		Game.select_army("")
+		select_province(pid)
 		return
-	Game.select_army("")
-	select_province(pid)
+	var at := stack.find(Game.selected_army) if has_sel else -1
+	if at >= 0 and at + 1 >= stack.size():   # last unit of the stack was selected: next comes the land itself
+		Game.select_army("")
+		select_province(pid)
+		return
+	select_army(str(stack[at + 1]))
+	cmap.select(pid)
+	fx.select_burst(pid)
+
+## Own armies / fleets on a land in natural id order (A2 before A10), land forces first. `naval`: -1 all, 0 land only, 1 sea only.
+func _own_forces_at(pid: String, naval: int = -1) -> Array:
+	var out: Array = []
+	for aid in GS.armies_at(Game.state, pid):
+		var a: Dictionary = Game.state["armies"][aid]
+		if a["owner"] == Game.active_player and (naval < 0 or int(bool(a.get("naval", false))) == naval):
+			out.append(str(aid))
+	out.sort_custom(func(x: String, y: String) -> bool:
+		var nx := int(bool(Game.state["armies"][x].get("naval", false)))
+		var ny := int(bool(Game.state["armies"][y].get("naval", false)))
+		if nx != ny:
+			return nx < ny
+		return x.naturalnocasecmp_to(y) < 0)
+	return out
 
 func _on_long_pressed(kind: String, pid: String, at: Vector2) -> void:
 	hud.close_detail()
@@ -592,6 +604,7 @@ func _on_end_turn() -> void:
 
 func _run_end_turn() -> void:
 	_busy = true
+	WebPerf.log_mark("end_turn_start")
 	end_btn.disabled = true
 	var spin := _spinner()
 	var spin_label: Label = spin.get_child(0)
@@ -601,6 +614,7 @@ func _run_end_turn() -> void:
 	var res: Dictionary = await Game.end_turn_sliced(func(p: float) -> void: spin_label.text = "%s %s" % [resolving, Util.pct_n(p * 100.0)])
 	spin.queue_free()
 	_busy = false
+	WebPerf.log_mark("end_turn_done")
 	if res.get("passed", false):
 		reset_tap_state()
 		_hotseat_handoff()

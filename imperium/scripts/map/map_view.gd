@@ -11,11 +11,15 @@ signal view_changed()
 const LONG_PRESS_MS := 550
 const GRID := 40.0
 const COAST_CHUNK := 600.0
+const PROVINCE_CELL := 450.0
+const COAST_LO_STEP := 3       ## world-view coast: every n-th vertex
+const COAST_LO_STEP_LOW := 6   ## the Low tier keeps fewer (the shoreline was ~45% of all triangles at the world view)
 
 var geometry: MapGeometry
 var world: Node2D
 var overlay: Control
-var province_mesh: MeshInstance2D
+var province_mesh: Node2D   ## parent of the culled fill chunks (material = the province fill shader)
+var fill_cache: FillCache
 var land_mesh: MeshInstance2D
 var lake_mesh: MeshInstance2D
 var border_layer: Node2D
@@ -47,6 +51,8 @@ var outer_mask := PackedByteArray()
 # colour layers
 var base_colors: PackedColorArray
 var hi_colors: PackedColorArray
+var _pushed_base := PackedColorArray()   ## the colours last uploaded (see _push_colors)
+var _pushed_hi := PackedColorArray()
 
 # touch state
 var touches: Dictionary = {}
@@ -54,6 +60,7 @@ var press_start := Vector2.ZERO
 var press_time := 0
 var press_moved := false
 var pinch_dist := 0.0
+var pinch_mid := Vector2.ZERO
 var velocity := Vector2.ZERO
 ## True while the camera is being dragged, pinched or coasting: the overlay then redraws at a bounded rate and skips its densest pass.
 var moving := false
@@ -67,6 +74,7 @@ var border_colors := {"province": Color(0.12, 0.1, 0.08, 0.35), "country": Color
 	"coast": Color(0.05, 0.1, 0.16, 0.9), "front": Color(0.85, 0.15, 0.1, 0.95)}
 var _last_border_zoom_tier := -99
 var _shader_zoom := -1.0
+var _logged_zoom := -1.0   ## last zoom written to the `?perf` console log
 
 func _ready() -> void:
 	clip_contents = true
@@ -127,7 +135,31 @@ func setup(geom: MapGeometry, meta: Dictionary) -> void:
 		base_colors[i] = Color(0.5, 0.5, 0.5)
 		hi_colors[i] = Color(0, 0, 0, 0)
 	_push_colors()
+	_apply_debug_hide()
 	fit_world()
+
+## `?perf&hide=borders,coast,overlay,fill,land,ocean` switches single layers off (debug aid for measuring what each costs).
+func _apply_debug_hide() -> void:
+	for l in WebPerf.hidden_layers():
+		match l:
+			"borders":
+				border_lines.visible = false
+				if border_lines.frontier_pass() != null:
+					border_lines.frontier_pass().visible = false
+			"coast":
+				water_layer.visible = false
+				border_layer.visible = false
+			"overlay":
+				overlay.visible = false
+			"fill":
+				province_mesh.visible = false
+				if fill_cache != null:
+					fill_cache.visible = false
+			"land":
+				land_mesh.visible = false
+				lake_mesh.visible = false
+			"ocean":
+				world.get_child(0).visible = false
 
 static var _grain_shared: ImageTexture
 
@@ -222,6 +254,7 @@ func apply_quality() -> void:
 ## Coast polylines of every province grouped in chunks (culling): full detail for zoom >= 1, a decimated and smoothed
 ## (Chaikin) copy for the world view. Water bands go under the land, the shoreline over the provinces.
 func _build_coasts(geom: MapGeometry) -> void:
+	var lo_step := COAST_LO_STEP_LOW if PerfProfile.tier() == PerfProfile.LOW else COAST_LO_STEP
 	var chunks := {}
 	for lines in geom.coasts:
 		for l in lines:
@@ -232,7 +265,7 @@ func _build_coasts(geom: MapGeometry) -> void:
 			if not chunks.has(key):
 				chunks[key] = {"hi": [], "lo": []}
 			(chunks[key]["hi"] as Array).append(v)
-			(chunks[key]["lo"] as Array).append(MapLines.chaikin(MapLines.decimate(v, 3)))
+			(chunks[key]["lo"] as Array).append(MapLines.chaikin(MapLines.decimate(v, lo_step)))
 	water_layer.add_chunks(chunks)
 	border_layer.add_coast_outline(chunks)
 
@@ -267,29 +300,58 @@ func _mesh_from_polys(polys: Array, col: Color, uv_index: int) -> MeshInstance2D
 	mi.mesh = mesh
 	return mi
 
+## The province fill is split into culled chunks (one MeshChunk per PROVINCE_CELL square, the shared material is inherited): only the chunks
+## in view are drawn, so zoomed in the GPU sees a fraction of the ~100k fill triangles. On the flat (Low) tier the FillCache replaces the
+## chunks at far zoom.
 func _build_province_mesh() -> void:
-	var verts := PackedVector2Array()
-	var uvs := PackedVector2Array()
-	var idx := PackedInt32Array()
+	var cells := {}
+	var chunk_meshes: Array[ArrayMesh] = []
 	for pi in n_prov:
 		var u := Vector2((pi + 0.5) / float(n_prov), 0.5)
 		for p in geometry.polys[pi]:
-			var base := verts.size()
 			var v: PackedVector2Array = p["v"]
+			if v.is_empty():
+				continue
+			var lo := v[0]
+			var hi := v[0]
+			for q in v:
+				lo = lo.min(q)
+				hi = hi.max(q)
+			var mid := (lo + hi) * 0.5
+			var key := Vector2i(int(floor(mid.x / PROVINCE_CELL)), int(floor(mid.y / PROVINCE_CELL)))
+			if not cells.has(key):
+				cells[key] = {"v": PackedVector2Array(), "uv": PackedVector2Array(), "i": PackedInt32Array()}
+			var c: Dictionary = cells[key]
+			var verts: PackedVector2Array = c["v"]
+			var uvs: PackedVector2Array = c["uv"]
+			var idx: PackedInt32Array = c["i"]
+			var base := verts.size()
 			verts.append_array(v)
-			for k in v.size():
-				uvs.append(u)
+			var uv_run := PackedVector2Array()
+			uv_run.resize(v.size())
+			uv_run.fill(u)
+			uvs.append_array(uv_run)
 			for t in (p["i"] as PackedInt32Array):
 				idx.append(base + t)
-	var arr := []
-	arr.resize(Mesh.ARRAY_MAX)
-	arr[Mesh.ARRAY_VERTEX] = verts
-	arr[Mesh.ARRAY_TEX_UV] = uvs
-	arr[Mesh.ARRAY_INDEX] = idx
-	var mesh := ArrayMesh.new()
-	mesh.add_surface_from_arrays(Mesh.PRIMITIVE_TRIANGLES, arr)
-	province_mesh = MeshInstance2D.new()
-	province_mesh.mesh = mesh
+			c["v"] = verts
+			c["uv"] = uvs
+			c["i"] = idx
+	province_mesh = Node2D.new()
+	for key in cells:
+		var c: Dictionary = cells[key]
+		var arr := []
+		arr.resize(Mesh.ARRAY_MAX)
+		arr[Mesh.ARRAY_VERTEX] = c["v"]
+		arr[Mesh.ARRAY_TEX_UV] = c["uv"]
+		arr[Mesh.ARRAY_INDEX] = c["i"]
+		var mesh := ArrayMesh.new()
+		mesh.add_surface_from_arrays(Mesh.PRIMITIVE_TRIANGLES, arr)
+		chunk_meshes.append(mesh)
+		var chunk := Node2D.new()
+		chunk.set_script(preload("res://scripts/map/mesh_chunk.gd"))
+		chunk.mesh = mesh
+		chunk.use_parent_material = true
+		province_mesh.add_child(chunk)
 	color_img = Image.create(n_prov, 3, false, Image.FORMAT_RGBA8)
 	color_tex = ImageTexture.create_from_image(color_img)
 	var mat := ShaderMaterial.new()
@@ -298,6 +360,10 @@ func _build_province_mesh() -> void:
 	mat.set_shader_parameter("grain", _grain_texture())
 	province_mesh.material = mat
 	world.add_child(province_mesh)
+	if PerfProfile.relief_level() == PerfProfile.RELIEF_FLAT:
+		fill_cache = FillCache.new()
+		fill_cache.setup(chunk_meshes, mat, bounds)
+		world.add_child(fill_cache)
 
 func _build_grid() -> void:
 	prov_bbox.resize(n_prov)
@@ -347,25 +413,40 @@ func clear_highlights() -> void:
 	hi_colors.fill(Color(0, 0, 0, 0))
 
 func _push_colors() -> void:
+	if base_colors == _pushed_base and hi_colors == _pushed_hi:
+		return   # a refresh that changed no colour: no texture upload, no fill-cache re-render, no redraw
+	_pushed_base = base_colors.duplicate()
+	_pushed_hi = hi_colors.duplicate()
 	for i in n_prov:
 		var b := base_colors[i]
 		color_img.set_pixel(i, 0, Color(b.r, b.g, b.b, 1.0))
 		color_img.set_pixel(i, 1, hi_colors[i])
 		color_img.set_pixel(i, 2, Color(relief[i], 0.0, 0.0, 1.0))
 	color_tex.update(color_img)
+	if fill_cache != null:
+		fill_cache.invalidate()
 
 func push_colors() -> void:
 	_push_colors()
 
 ## --- borders ---------------------------------------------------------------------------------
 ## classes: BorderLines.CLS_* per border entry (see MapBorders.classify).
+## Far-zoom fill cache on / off for the current zoom (flat relief only); the live chunks are hidden while the cache serves.
+func _update_fill_cache() -> void:
+	WebPerf.map_zoom = zoom
+	if WebPerf.is_web() and not is_equal_approx(_logged_zoom, zoom):
+		_logged_zoom = zoom
+		WebPerf.log_mark("zoom_%.2f cache=%s" % [zoom, str(fill_cache != null and zoom < FillCache.ZOOM_BELOW)])
+	if fill_cache != null and fill_cache.set_active(zoom < FillCache.ZOOM_BELOW and PerfProfile.relief_level() == PerfProfile.RELIEF_FLAT):
+		province_mesh.visible = not fill_cache.is_active()
+
 func set_border_classes(classes: PackedByteArray) -> void:
 	border_lines.set_classes(classes)
 
 ## --- camera ----------------------------------------------------------------------------------
 ## Limits pan / zoom-out to the theatre of a regional map scope (plus a margin of backdrop); an empty rect restores the whole map.
 func set_scope(theatre: Rect2, outer: PackedByteArray) -> void:
-	cam_bounds = theatre.grow(maxf(theatre.size.x, theatre.size.y) * 0.04) if theatre.size.x > 0.0 else Rect2()
+	cam_bounds = theatre.grow(maxf(theatre.size.x, theatre.size.y) * 0.02) if theatre.size.x > 0.0 else Rect2()
 	outer_mask = outer
 
 func is_outer(i: int) -> bool:
@@ -402,6 +483,7 @@ func _apply_camera() -> void:
 		world.scale = Vector2(zoom, zoom)
 		world.position = size * 0.5 - center * zoom
 	_request_overlay_redraw()
+	_update_fill_cache()
 	var tier := int(floor(log(zoom) / log(1.35)))
 	if tier != _last_border_zoom_tier:
 		_last_border_zoom_tier = tier
@@ -453,6 +535,13 @@ func zoom_at(screen_pos: Vector2, factor: float) -> void:
 	var before := screen_to_world(screen_pos)
 	zoom = clampf(zoom * factor, min_zoom, max_zoom)
 	center += before - screen_to_world(screen_pos)
+	_apply_camera()
+
+## One pinch step: zooms by `factor` (capped to 2x either way) and pans so the world point that was under `prev_mid` ends under `new_mid`.
+func pinch_step(prev_mid: Vector2, new_mid: Vector2, factor: float) -> void:
+	var before := screen_to_world(prev_mid)
+	zoom = clampf(zoom * clampf(factor, 0.5, 2.0), min_zoom, max_zoom)
+	center = before - (new_mid - size * 0.5) / zoom
 	_apply_camera()
 
 func focus_on(world_pos: Vector2, target_zoom: float = -1.0, animate: bool = true) -> void:
@@ -539,6 +628,8 @@ func _gui_input(event: InputEvent) -> void:
 	if event is InputEventScreenTouch:
 		var st := event as InputEventScreenTouch
 		if st.pressed:
+			if touches.size() >= 2:
+				return   # only the first two fingers drive the camera
 			touches[st.index] = st.position
 			if touches.size() == 1:
 				press_start = st.position
@@ -550,12 +641,23 @@ func _gui_input(event: InputEvent) -> void:
 					focus_tween.kill()
 			elif touches.size() == 2:
 				press_moved = true
+				velocity = Vector2.ZERO
 				var ks := touches.keys()
-				pinch_dist = (touches[ks[0]] as Vector2).distance_to(touches[ks[1]])
+				var pa: Vector2 = touches[ks[0]]
+				var pb: Vector2 = touches[ks[1]]
+				pinch_dist = pa.distance_to(pb)
+				pinch_mid = (pa + pb) * 0.5
 		else:
+			if not touches.has(st.index):
+				accept_event()
+				return
 			var was_single := touches.size() == 1
 			touches.erase(st.index)
-			if was_single and not press_moved and not _lp_fired:
+			if not was_single or st.canceled:
+				velocity = Vector2.ZERO
+			if st.canceled:
+				press_moved = true
+			elif was_single and not press_moved and not _lp_fired:
 				var pid := province_id_at_screen(st.position)
 				if pid == "":
 					empty_tapped.emit()
@@ -568,6 +670,9 @@ func _gui_input(event: InputEvent) -> void:
 		accept_event()
 	elif event is InputEventScreenDrag:
 		var sd := event as InputEventScreenDrag
+		if not touches.has(sd.index):
+			accept_event()
+			return
 		touches[sd.index] = sd.position
 		if touches.size() == 1:
 			if not press_moved and sd.position.distance_to(press_start) > TapRecognizer.slop_px():
@@ -582,11 +687,13 @@ func _gui_input(event: InputEvent) -> void:
 			var b: Vector2 = touches[ks[1]]
 			var d := a.distance_to(b)
 			var mid := (a + b) * 0.5
-			if pinch_dist > 1.0 and d > 1.0:
-				zoom_at(mid, d / pinch_dist)
-			pinch_dist = d
-			center -= sd.relative * 0.5 / zoom
-			_apply_camera()
+			var factor := 1.0
+			if d >= 12.0 and pinch_dist >= 12.0:
+				factor = d / pinch_dist
+			if d >= 12.0:
+				pinch_dist = d
+			pinch_step(pinch_mid, mid, factor)
+			pinch_mid = mid
 		accept_event()
 
 func _process(delta: float) -> void:

@@ -92,6 +92,7 @@ static func _overview(b: VBoxContainer, screen: CampaignScreen, sheet: Sheet) ->
 	var s: Dictionary = Game.state
 	var cid: String = Game.active_player
 	var c: Dictionary = Game.pc()
+	var year := TechEra.year_of(s)
 	_points_card(b)
 	_queue_card(b, screen, sheet)
 	_recommend_card(b, screen, sheet, "")
@@ -100,7 +101,7 @@ static func _overview(b: VBoxContainer, screen: CampaignScreen, sheet: Sheet) ->
 		var done := 0
 		for tid in Defs.techs:
 			var t: Dictionary = Defs.techs[tid]
-			if int(t["era"]) != era:
+			if int(t["era"]) != era or TechEra.is_archived(year, c, tid):
 				continue
 			ids.append(tid)
 			if c["researched"].has(tid):
@@ -190,6 +191,7 @@ static func _line_card(b: VBoxContainer, screen: CampaignScreen, sheet: Sheet, l
 	var c: Dictionary = Game.pc()
 	var box := Sheet.card(b)
 	var nxt := TechInfo.line_next(c, lid)
+	var year := TechEra.year_of(s)
 	var head := HBoxContainer.new()
 	var hl := UI.label(Loc.tx(Defs.tech_lines[lid]["name"]), "Sub")
 	hl.size_flags_horizontal = Control.SIZE_EXPAND_FILL
@@ -198,16 +200,23 @@ static func _line_card(b: VBoxContainer, screen: CampaignScreen, sheet: Sheet, l
 	box.add_child(head)
 	var row := HBoxContainer.new()
 	row.add_theme_constant_override("separation", 6)
+	var folded := 0
 	for lv in range(1, TechInfo.LEVEL_MAX + 1):
 		var tid := "%s_%d" % [lid, lv]
-		if Defs.techs.has(tid):
-			row.add_child(_chip(screen, sheet, tid, true))
+		if not Defs.techs.has(tid):
+			continue
+		if TechEra.is_archived(year, c, tid):
+			folded += 1
+			continue
+		row.add_child(_chip(screen, sheet, tid, true))
+	if folded > 0:
+		box.add_child(UI.label(Loc.tf("TECH_ARCHIVED", {"n": folded}), "Tiny", -1, true))
 	box.add_child(row)
-	var specs := HBoxContainer.new()
-	specs.add_theme_constant_override("separation", 6)
-	for key in ["a", "b"]:
-		var sid := "%s_%s" % [lid, key]
-		if Defs.techs.has(sid):
+	var specs := HFlowContainer.new()
+	specs.add_theme_constant_override("h_separation", 6)
+	specs.add_theme_constant_override("v_separation", 6)
+	for sid in TechInfo.specs_of(lid):
+		if not TechEra.is_archived(year, c, sid):
 			specs.add_child(_chip(screen, sheet, sid, false))
 	if specs.get_child_count() > 0:
 		box.add_child(specs)
@@ -231,7 +240,7 @@ static func _chip(screen: CampaignScreen, sheet: Sheet, tid: String, main: bool)
 	var st := TechInfo.state(s, cid, tid)
 	var mark := ""
 	match st:
-		"done": mark = "✓"
+		"done": mark = ""
 		"active":
 			var need := TechSystem.cost_rp(s, cid, tid)
 			mark = "%d%%" % int(100.0 * float(Game.pc()["research"]["progress"].get(tid, 0.0)) / maxf(need, 1.0))
@@ -242,10 +251,18 @@ static func _chip(screen: CampaignScreen, sheet: Sheet, tid: String, main: bool)
 	btn.focus_mode = Control.FOCUS_NONE
 	btn.custom_minimum_size = Vector2(0, Layout.ctl_px() + (16.0 if main else 8.0))
 	btn.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+	if not main:
+		btn.custom_minimum_size.x = 150.0
 	btn.theme_type_variation = "Primary" if st in ["done", "active"] else ("" if st in ["available", "busy"] else "Tab")
 	btn.clip_text = true
 	var top := Fmt.roman(int(t["level"])) if main else Defs.tech_name(tid)
-	btn.text = "%s\n%s" % [top, mark]
+	btn.text = "%s\n%s" % [top, mark] if mark != "" else top
+	if st == "done":   # drawn check icon: the fonts have no check-mark glyph
+		btn.icon = UI.icon("check")
+		btn.expand_icon = true
+		btn.icon_alignment = HORIZONTAL_ALIGNMENT_CENTER
+		btn.vertical_icon_alignment = VERTICAL_ALIGNMENT_BOTTOM
+		btn.add_theme_constant_override("icon_max_width", 18)
 	btn.add_theme_font_size_override("font_size", UI.fs(17 if main else 13))
 	btn.tooltip_text = Defs.tech_name(tid) + "\n" + Fmt.effects_text(t["effects"])
 	if st in ["locked_prereq", "locked_era"]:
@@ -310,9 +327,11 @@ static func _tech_dialog(screen: CampaignScreen, sheet: Sheet, tid: String) -> v
 		for p in t["prereq"]:
 			var pid: String = p
 			var ok: bool = c["researched"].has(pid)
-			var pb := UI.button(("✓ " if ok else "✗ ") + Defs.tech_name(pid), func() -> void:
+			var pb := UI.button(Defs.tech_name(pid), func() -> void:
 				dlg["close"].call()
 				_tech_dialog(screen, sheet, pid), "Tab")
+			pb.icon = UI.icon("check" if ok else "cross")
+			pb.add_theme_constant_override("icon_max_width", 16)
 			pb.add_theme_font_size_override("font_size", UI.fs(14))
 			pf.add_child(pb)
 		box.add_child(pf)

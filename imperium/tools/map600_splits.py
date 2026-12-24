@@ -1228,9 +1228,9 @@ SPLITS.update({
         K('khulna_barisal', 'Khulna & Barisal (Sundarbans)', 'Kulna ve Barisal (Sundarban)', 'Khulna', 'Barisal', tag='mangrove delta'),
     ],
     'lka_sri_lanka': [
-        S(None, 'Colombo & Western Province', 'Kolombo ve Batı Eyaleti', 80.0, 6.9, tag='trade port'),
+        S(None, 'Colombo & Western Province', 'Kolombo ve Batı', 80.0, 6.9, tag='trade port'),
         S('kandy', 'Kandy (Hill Country)', 'Kandi (Dağlık Bölge)', 80.7, 7.3, tag='mountain'),
-        S('jaffna', 'Jaffna & Northern Province', 'Yafna ve Kuzey Eyaleti', 80.1, 9.6, tag='peninsula'),
+        S('jaffna', 'Jaffna & Northern Province', 'Yafna ve Kuzey', 80.1, 9.6, tag='peninsula'),
         S('rajarata', 'Rajarata (Anuradhapura)', 'Racarata (Anuradhapura)', 80.4, 8.3, tag='dry zone'),
         S('ruhuna', 'Ruhuna (Galle & Hambantota)', 'Ruhuna (Galle ve Hambantota)', 80.7, 6.2, tag='south coast'),
         S('east_ceylon', 'East Coast (Trincomalee & Batticaloa)', 'Doğu Kıyısı (Trincomalee ve Batticaloa)', 81.4, 7.9, tag='harbour coast'),

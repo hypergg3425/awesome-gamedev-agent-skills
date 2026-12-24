@@ -33,8 +33,8 @@ func test_scope_selection_modern_world() -> void:
 		print("scope modern_world/%s: polities in %d out %d, provinces %d/%d" % [pl, c[0], c[1], c[2], c[3]])
 		ok(RegionScope.is_regional(s), "regional mode recorded")
 		ok(not RegionScope.is_outer_country(s, pl), "the player is inside its theatre")
-		ok(c[2] >= int(c[3] * RegionScope.MIN_SHARE) - 5, "theatre not tiny")
-		ok(c[2] <= int(c[3] * (RegionScope.MAX_SHARE + 0.15)), "theatre well under the whole map")
+		ok(c[2] >= int(c[3] * float(RegionScope.SHARES[RegionScope.SIZE_MEDIUM][0])) - 5, "theatre not tiny")
+		ok(c[2] <= int(c[3] * (float(RegionScope.SHARES[RegionScope.SIZE_MEDIUM][1]) + 0.15)), "theatre well under the whole map")
 		ok(c[1] > 0, "an outer world exists")
 		for cid in GS.alive_countries(s):
 			ok(not RegionScope.is_outer_country(s, cid), "alive_countries lists theatre polities only")

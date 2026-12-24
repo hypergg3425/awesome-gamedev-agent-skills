@@ -8,7 +8,7 @@ ENTRIES = [
 ("EVT_CAT_DIPLOMATIC", "Diplomacy", "Diplomasi"),
 ("EVT_CAT_RELIGIOUS", "Religion", "Din"),
 ("EVT_CAT_MILITARY", "War", "Savaş"),
-("EVT_CAT_UPRISING", "Unrest", "İsyan"),
+("EVT_CAT_UPRISING", "Uprising", "İsyan"),
 ("EVT_CAT_DISASTER", "Disaster", "Felaket"),
 ("EVT_CAT_TECH", "Learning", "Bilim"),
 ("EVT_CAT_HISTORICAL", "History", "Tarih"),

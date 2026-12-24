@@ -59,7 +59,8 @@ func test_state_eta_next_and_recommend() -> void:
 		break
 	eq(TechInfo.state(s, cid, done), "done", "researched techs are done")
 	eq(TechInfo.next_in_line("infantry_tactics_2"), "infantry_tactics_3", "next on the line")
-	eq(TechInfo.next_in_line("infantry_tactics_5"), "", "end of the line")
+	eq(TechInfo.next_in_line("infantry_tactics_5"), "infantry_tactics_6", "tier V is followed by VI")
+	eq(TechInfo.next_in_line("infantry_tactics_7"), "", "end of the line (tier VII)")
 	ok(TechInfo.state(s, cid, "infantry_tactics_5") in ["locked_prereq", "locked_era"], "a far tech is locked")
 	for era in range(1, 6):
 		var yrs := TechInfo.era_years(era)

@@ -913,9 +913,8 @@ static func _consider_war(s: Dictionary, cid: String, ai: Dictionary, P: Diction
 		var force_ratio := my_force / maxf(seen, 1.0)
 		var need: float = {"aggressive": 1.0, "expansionist": 1.25, "opportunistic": 1.45, "defensive": 2.2, "diplomatic": 2.0, "economic": 2.0, "isolationist": 3.0, "naval_trade": 2.1, "coalition_builder": 2.3}.get(ai["personality"], 1.5) * (1.0 if P["plan"] else 0.85)
 		var claims := DiplomacySystem.claims_on(s, cid, o)
-		var cb := "conquest"
-		if not claims.is_empty():
-			cb = "claim"
+		var cb := CasusBelli.best(s, cid, o)   # the same reasons, in the same order, that a human player is offered
+		if cb != "conquest":
 			need *= 0.75
 		if ratio < need and force_ratio < need:
 			continue
@@ -936,6 +935,10 @@ static func _consider_war(s: Dictionary, cid: String, ai: Dictionary, P: Diction
 			bs = sc
 			best = o
 			best_cb = cb
+	if best != "" and bs > 0.0 and best_cb == "conquest" and ai["personality"] != "aggressive":
+		# a patient ruler builds a case first (same price as for a player) and waits for it
+		if not CasusBelli.pending_fab(s, cid, best).is_empty() or CasusBelli.start_fabrication(s, cid, best)["ok"]:
+			return
 	if best != "" and bs > 0.0:
 		var res := DiplomacySystem.declare_war(s, cid, best, best_cb)
 		if res["ok"]:

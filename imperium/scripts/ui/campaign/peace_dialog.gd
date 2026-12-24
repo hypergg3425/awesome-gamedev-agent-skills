@@ -45,9 +45,9 @@ static func show_peace(screen: CampaignScreen, wid: String, foe: String) -> void
 		var cb := CheckBox.new()
 		var tag := ""
 		if p["controller"] == me:
-			tag = " ✓" + Loc.t("PEACE_OCCUPIED")
+			tag = "  ·  " + Loc.t("PEACE_OCCUPIED")
 		elif p["controller"] == foe:
-			tag = " ✗"
+			tag = "  ·  " + Loc.t("PEACE_ENEMY_HELD")
 		cb.text = "%s  (%.0f)%s" % [Defs.province_name(pid), DiplomacySystem.prov_value(s, pid) * 0.9, tag]
 		cb.toggled.connect(func(on: bool) -> void:
 			if on:

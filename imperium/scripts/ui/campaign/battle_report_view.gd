@@ -41,8 +41,8 @@ static func show_reports(host: Control, s: Dictionary, reports: Array, on_done: 
 	var v: VBoxContainer = fr["box"]
 	var head: VBoxContainer = fr["head"]
 	var foot: VBoxContainer = fr["foot"]
-	var render: Callable
-	render = func() -> void:
+	var render: Array[Callable] = [Callable()]   # holder: a lambda captures locals by value, so it must reach itself through the array
+	render[0] = func() -> void:
 		UI.clear(v)
 		UI.clear(head)
 		UI.clear(foot)
@@ -61,11 +61,11 @@ static func show_reports(host: Control, s: Dictionary, reports: Array, on_done: 
 				on_done.call()
 			else:
 				idx[0] += 1
-				render.call(), "Primary")
+				render[0].call(), "Primary")
 		nb.custom_minimum_size.x = 200.0
 		h.add_child(nb)
 		foot.add_child(h)
-	render.call()
+	render[0].call()
 
 ## Fixed header (title + verdict) goes into `head`, the scrolling body into `v`.
 static func _page(head: VBoxContainer, v: VBoxContainer, s: Dictionary, r: Dictionary) -> void:

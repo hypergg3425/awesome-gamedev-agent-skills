@@ -43,12 +43,14 @@ static func ram_bytes() -> int:
 	return int(OS.get_memory_info().get("physical", -1))
 
 static func auto_tier() -> String:
+	if OS.has_feature("web"):
+		return WebPerf.auto_tier()
 	return auto_tier_for(OS.get_name(), OS.get_processor_count(), ram_bytes())
 
-## Pure form of the automatic choice (tested): web is Balanced, desktop High, a phone is Balanced with six or more cores and enough RAM, else Low.
+## Pure form of the automatic choice (tested): web is Low (a single-threaded WASM build, see WebPerf), desktop High, a phone is Balanced with six or more cores and enough RAM, else Low.
 static func auto_tier_for(os_name: String, cores: int, ram: int) -> String:
 	if os_name == "Web":
-		return BALANCED
+		return LOW
 	if os_name not in ["Android", "iOS"]:
 		return HIGH
 	if cores < 6 or (ram > 0 and ram < LOW_RAM_BYTES):
@@ -121,5 +123,9 @@ static func map_set_default() -> String:
 	return "classic" if tier() == LOW else "extended"
 
 ## True when nothing on the map needs a redraw while idle, so the engine may sleep between input events.
+## Autosave every this many turns: on the web only every 5th (serialising the state is slow in a single-threaded WASM build).
+static func autosave_every() -> int:
+	return 5 if WebPerf.is_web() else 1
+
 static func idle_sleep_allowed() -> bool:
 	return not ocean_animated()

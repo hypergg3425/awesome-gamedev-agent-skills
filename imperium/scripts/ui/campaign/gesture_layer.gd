@@ -13,6 +13,8 @@ signal gesture_started()
 
 const LONG_PRESS_SEC := 0.5
 const FEEDBACK_DELAY := 0.14
+const PINCH_MIN_DIST := 12.0   # finger distances below this are noise (fingers touching): the zoom ratio would explode
+const PINCH_STEP_MAX := 2.0    # one drag event never zooms by more than this factor (either way)
 
 var mapview: MapView
 var enabled := true
@@ -23,8 +25,11 @@ var moved := false
 var _tap := TapRecognizer.new()
 var _foreign: Dictionary = {}      # finger index -> true: landed while another finger was held on UI, never a map gesture
 var long_fired := false
+## The army / fleet token under the last tap ({} when the tap hit a province): valid while `province_tapped` is emitted.
+var tapped_token: Dictionary = {}
 var pinching := false
 var pinch_dist := 0.0
+var pinch_mid := Vector2.ZERO
 var _vel := Vector2.ZERO
 var _ring_alpha := 0.0
 
@@ -92,16 +97,21 @@ func _touch(st: InputEventScreenTouch) -> void:
 			pinching = true
 			moved = true
 			_tap.cancel()
-			var ks := touches.keys()
-			pinch_dist = (touches[ks[0]] as Vector2).distance_to(touches[ks[1]])
+			_vel = Vector2.ZERO
+			_pinch_rebase()
 		set_process(true)
 	else:
 		if _foreign.erase(st.index) or not touches.has(st.index):
 			return
 		var was_single := touches.size() == 1 and not pinching
 		touches.erase(st.index)
+		if st.canceled:
+			_vel = Vector2.ZERO
+			_tap.cancel()
+			was_single = false
 		if was_single and _tap.finish(st.position, LONG_PRESS_SEC) and not moved and not long_fired:
-			var pid := _token_pid_at(_to_map(st.position))   # a finger reliably hits a small (ghost) token ...
+			tapped_token = _token_at(_to_map(st.position))   # a finger reliably hits a small (ghost) token ...
+			var pid := str(tapped_token.get("pid", ""))
 			if pid == "":
 				pid = mapview.province_id_at_screen(_to_map(st.position))   # ... otherwise the province under it
 			if pid == "":
@@ -113,6 +123,9 @@ func _touch(st: InputEventScreenTouch) -> void:
 		if touches.size() == 1:
 			press_pos = touches.values()[0]
 			pinching = false
+			_vel = Vector2.ZERO
+		elif touches.size() >= 2:
+			_pinch_rebase()   # the remaining pair (or a new pair after a finger left) restarts from its current spread
 		if touches.is_empty():
 			pinching = false
 			_ring_alpha = 0.0
@@ -126,14 +139,19 @@ func _drag(sd: InputEventScreenDrag) -> void:
 	touches[sd.index] = sd.position
 	if touches.size() >= 2:
 		var ks := touches.keys()
+		if sd.index != ks[0] and sd.index != ks[1]:
+			return   # only the first two fingers drive the camera
 		var a: Vector2 = touches[ks[0]]
 		var b: Vector2 = touches[ks[1]]
 		var d := a.distance_to(b)
-		if pinch_dist > 1.0 and d > 1.0:
-			mapview.zoom_at(_to_map((a + b) * 0.5), d / pinch_dist)
-		pinch_dist = d
-		mapview.center -= sd.relative * 0.5 / mapview.zoom
-		mapview._apply_camera()
+		var mid := _to_map((a + b) * 0.5)
+		var f := 1.0
+		if pinch_dist >= PINCH_MIN_DIST and d >= PINCH_MIN_DIST:
+			f = clampf(d / pinch_dist, 1.0 / PINCH_STEP_MAX, PINCH_STEP_MAX)
+		mapview.pinch_step(pinch_mid, mid, f)
+		pinch_mid = mid
+		if d >= PINCH_MIN_DIST:
+			pinch_dist = d
 		return
 	if moved:
 		if _ring_alpha != 0.0:
@@ -142,6 +160,14 @@ func _drag(sd: InputEventScreenDrag) -> void:
 		mapview.center -= sd.relative / mapview.zoom
 		_vel = _vel.lerp(sd.relative / mapview.zoom, 0.5)
 		mapview._apply_camera()
+
+## Restart the pinch baseline (spread and midpoint, in map space) from the first two fingers: no jump when a finger lands or lifts.
+func _pinch_rebase() -> void:
+	var ks := touches.keys()
+	var a: Vector2 = touches[ks[0]]
+	var b: Vector2 = touches[ks[1]]
+	pinch_dist = a.distance_to(b)
+	pinch_mid = _to_map((a + b) * 0.5)
 
 func _process(_delta: float) -> void:
 	if touches.size() != 1 or moved or long_fired or pinching:
@@ -174,9 +200,13 @@ func _process(_delta: float) -> void:
 ## Province of the army / fleet token (drawn or last-known) whose invisible touch area, `ArmyTokenPainter.tap_radius` plus the tap slop,
 ## contains the map position; "" when none. The drawn shield stays small, the hit area does not.
 func _token_pid_at(mp: Vector2) -> String:
+	return str(_token_at(mp).get("pid", ""))
+
+## The army / fleet token itself (see `ArmyTokenPainter.hit_token`); {} when none.
+func _token_at(mp: Vector2) -> Dictionary:
 	if mapview.overlay == null:
-		return ""
-	return ArmyTokenPainter.hit_pid(mapview, mapview.overlay.data.get("markers", []), mp, ArmyTokenPainter.tap_radius(mapview.zoom) + TapRecognizer.slop_px())
+		return {}
+	return ArmyTokenPainter.hit_token(mapview, mapview.overlay.data.get("markers", []), mp, ArmyTokenPainter.tap_radius(mapview.zoom) + TapRecognizer.slop_px())
 
 ## Army marker (screen-space shield from the map overlay) under a map position -> its province id.
 func _marker_province_at(mp: Vector2) -> String:

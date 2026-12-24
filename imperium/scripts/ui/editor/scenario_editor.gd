@@ -380,7 +380,7 @@ func _tab_relations(b: VBoxContainer) -> void:
 			var idx := i
 			var kk: String = key
 			var h := HBoxContainer.new()
-			var l := UI.label("%s: %s ↔ %s" % [kk, arr[i][0], arr[i][1]], "Small")
+			var l := UI.label("%s: %s <-> %s" % [kk, arr[i][0], arr[i][1]], "Small")
 			l.size_flags_horizontal = Control.SIZE_EXPAND_FILL
 			h.add_child(l)
 			h.add_child(UI.icon_button("cross", func() -> void:
@@ -391,7 +391,7 @@ func _tab_relations(b: VBoxContainer) -> void:
 	for i in wars.size():
 		var wi := i
 		var h2 := HBoxContainer.new()
-		var l2 := UI.label("war: %s → %s" % [", ".join(wars[i]["attackers"]), ", ".join(wars[i]["defenders"])], "Small")
+		var l2 := UI.label("war: %s -> %s" % [", ".join(wars[i]["attackers"]), ", ".join(wars[i]["defenders"])], "Small")
 		l2.size_flags_horizontal = Control.SIZE_EXPAND_FILL
 		h2.add_child(l2)
 		h2.add_child(UI.icon_button("cross", func() -> void:

@@ -21,7 +21,15 @@ var _has_front := false
 var _has_country := false
 var _has_frontier := false
 var vertex_count := 0
-var _meshes: Array[ArrayMesh] = []
+var _chunk_lines: Array = []   ## per chunk: the polylines / the border entry of each (for the filtered passes)
+var _chunk_ids: Array = []
+var _full_chunks: Array[Node2D] = []
+var _reduced: Node2D          ## country + front lines only: replaces the full chunks at far zoom on the Low tier (province lines are hidden there anyway)
+var _reduced_dirty := true
+var _use_reduced := false
+var _classes := PackedByteArray()
+var _top_sig := PackedInt32Array()
+var _red_sig := PackedInt32Array()
 var _top: Node2D          ## second pass above the rivers: only CLS_FRONTIER lines (see attach_frontier_pass)
 var _top_mat: ShaderMaterial
 
@@ -46,13 +54,25 @@ func setup(v: MapView, geom: MapGeometry) -> void:
 			cell_ids[key] = ids
 	for key in cells:
 		var mesh := LineMesh.build(cells[key], cell_ids[key])
-		_meshes.append(mesh)
 		vertex_count += mesh.surface_get_array_len(0)
 		var chunk := Node2D.new()
 		chunk.set_script(preload("res://scripts/map/mesh_chunk.gd"))
 		chunk.mesh = mesh
 		chunk.use_parent_material = true
 		add_child(chunk)
+		_full_chunks.append(chunk)
+		_chunk_lines.append(cells[key])
+		_chunk_ids.append(cell_ids[key])
+	_reduced = Node2D.new()
+	_reduced.use_parent_material = true
+	_reduced.visible = false
+	for i in _chunk_lines.size():
+		var rc := Node2D.new()
+		rc.set_script(preload("res://scripts/map/mesh_chunk.gd"))
+		rc.mesh = ArrayMesh.new()
+		rc.use_parent_material = true
+		_reduced.add_child(rc)
+	add_child(_reduced)
 	var rows := maxi(1, int(ceil(float(n_entries) / TEX_W)))
 	_img = Image.create(TEX_W, rows, false, Image.FORMAT_R8)
 	_tex = ImageTexture.create_from_image(_img)
@@ -66,19 +86,20 @@ func setup(v: MapView, geom: MapGeometry) -> void:
 
 ## The theatre-edge (frontier) line is drawn again on top of `parent`'s children added so far (the map adds this after the rivers): rivers follow
 ## province borders, so with the river layer above the borders a blue river line hid the amber frontier line wherever the two coincide.
-## The base pass then skips frontier entries and this pass draws nothing else.
+## The base pass then skips frontier entries and this pass draws nothing else (its meshes hold the frontier entries only, see set_classes).
 func attach_frontier_pass(parent: Node2D) -> void:
 	_top_mat = _mat.duplicate() as ShaderMaterial
 	_top_mat.set_shader_parameter("frontier_mode", 2.0)
 	_mat.set_shader_parameter("frontier_mode", 1.0)
 	_top = Node2D.new()
 	_top.material = _top_mat
-	for m in _meshes:
+	for i in _chunk_lines.size():
 		var chunk := Node2D.new()
 		chunk.set_script(preload("res://scripts/map/mesh_chunk.gd"))
-		chunk.mesh = m
+		chunk.mesh = ArrayMesh.new()
 		chunk.use_parent_material = true
 		_top.add_child(chunk)
+	_top.visible = false
 	parent.add_child(_top)
 
 ## The frontier pass node (null before attach_frontier_pass).
@@ -104,7 +125,54 @@ func set_classes(classes: PackedByteArray) -> void:
 	_has_front = classes.count(CLS_FRONT) > 0
 	_has_country = classes.count(CLS_COUNTRY) > 0
 	_has_frontier = classes.count(CLS_FRONTIER) > 0
+	_classes = classes
+	if _top != null:
+		_top.visible = _has_frontier
+		var sig := _entries_of([CLS_FRONTIER])
+		if sig != _top_sig:
+			_top_sig = sig
+			_fill_chunks(_top, [CLS_FRONTIER])
+	var rsig := _entries_of([CLS_COUNTRY, CLS_FRONT])
+	if rsig != _red_sig:
+		_red_sig = rsig
+		_reduced_dirty = true
 	update_zoom(view.zoom)
+
+## Far zoom on the Low tier: draw only the country / front lines (a small fraction of the line triangles) instead of every border.
+func _set_reduced(on: bool) -> void:
+	if on and _reduced_dirty:
+		_reduced_dirty = false
+		_fill_chunks(_reduced, [CLS_COUNTRY, CLS_FRONT])
+	if on != _use_reduced or _reduced.visible != on:
+		_use_reduced = on
+		_reduced.visible = on
+		for c in _full_chunks:
+			c.visible = not on
+
+## Border entry ids whose class is in `wanted` (a change signature: the filtered meshes are rebuilt only when it changes).
+func _entries_of(wanted: Array) -> PackedInt32Array:
+	var out := PackedInt32Array()
+	for i in _classes.size():
+		if int(_classes[i]) in wanted:
+			out.append(i)
+	return out
+
+## Rebuilds the chunk meshes of `group` with only the border entries whose class is in `wanted`.
+func _fill_chunks(group: Node2D, wanted: Array) -> void:
+	for c in _chunk_lines.size():
+		var src: Array = _chunk_lines[c]
+		var sids: PackedInt32Array = _chunk_ids[c]
+		var lines: Array = []
+		var ids := PackedInt32Array()
+		for i in src.size():
+			var id := sids[i]
+			if id < _classes.size() and int(_classes[id]) in wanted:
+				lines.append(src[i])
+				ids.append(id)
+		var node: Node2D = group.get_child(c)
+		node.mesh = LineMesh.build(lines, ids)
+		node.visible = not lines.is_empty()
+		node.queue_redraw()
 
 func apply_colors() -> void:
 	if _mat == null:
@@ -125,7 +193,9 @@ func update_zoom(z: float) -> void:
 	var pc: Color = view.border_colors["province"]
 	var prov_alpha := clampf(0.18 + 0.12 * log(z / 0.45) / log(2.0), 0.18, 0.7)
 	_sp("prov_col", Color(pc.r, pc.g, pc.b, prov_alpha))
-	_sp("prov_visible", 0.0 if (PerfProfile.tier() == PerfProfile.LOW and z < 1.0) else 1.0)
+	var hide_prov := PerfProfile.tier() == PerfProfile.LOW and z < 1.0
+	_sp("prov_visible", 0.0 if hide_prov else 1.0)
+	_set_reduced(hide_prov)
 	_sp("px_to_world", 1.0 / z)
 	var widest := 0.45
 	if _has_country:

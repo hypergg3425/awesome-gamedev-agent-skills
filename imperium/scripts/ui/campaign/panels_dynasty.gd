@@ -13,7 +13,7 @@ static func build(sheet: Sheet, _screen: CampaignScreen) -> void:
 static func _person(parent: Control, r: Dictionary, rel: String, extra: String = "") -> void:
 	var line := "%s  ·  %s  ·  %s %d" % [Loc.person(str(r["name"])), rel, Loc.t("C_AGE"), int(float(r["age"]))]
 	parent.add_child(UI.label(line, "Value", -1, true))
-	parent.add_child(UI.label("%s %d   %s %d   %s %d   ♥ %d%s" % [Loc.t("SKILL_ADM"), int(r["adm"]), Loc.t("SKILL_DIP"), int(r["dip"]), Loc.t("SKILL_MIL"), int(r["mil"]), int(float(r.get("health", 80.0))), extra], "Tiny", -1, true))
+	parent.add_child(UI.label("%s %d   %s %d   %s %d   %s %d%s" % [Loc.t("SKILL_ADM"), int(r["adm"]), Loc.t("SKILL_DIP"), int(r["dip"]), Loc.t("SKILL_MIL"), int(r["mil"]), Loc.t("DYN_HEALTH"), int(float(r.get("health", 80.0))), extra], "Tiny", -1, true))
 
 static func _house(b: VBoxContainer) -> void:
 	var s: Dictionary = Game.state
@@ -28,7 +28,7 @@ static func _house(b: VBoxContainer) -> void:
 		top.add_child(UI.label(Loc.tf("DYN_UNION", {"other": GS.country_name(s, str(c["union_with"]))}), "Warn"))
 	var rc := Sheet.card(b)
 	Sheet.header(rc, Loc.t("C_RULER"))
-	_person(rc, c["ruler"], Loc.t("DYN_REL_RULER"), "   ⚠" if bool(c["ruler"].get("ill", false)) else "")
+	_person(rc, c["ruler"], Loc.t("DYN_REL_RULER"), "   (" + Loc.t("DYN_ILL") + ")" if bool(c["ruler"].get("ill", false)) else "")
 	if d["consort"] is Dictionary:
 		rc.add_child(UI.label("%s: %s (%d)" % [Loc.t("DYN_CONSORT"), Loc.person(str(d["consort"]["name"])), int(float(d["consort"]["age"]))], "Tiny", -1, true))
 	if int(c.get("regency", 0)) > 0 and d["regent"] is Dictionary:

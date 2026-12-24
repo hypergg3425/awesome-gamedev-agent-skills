@@ -25,10 +25,10 @@ func _draw() -> void:
 			var sp: Vector2 = view.world_to_screen(Vector2(s["pos"][0], s["pos"][1]))
 			if not vr.grow(-20).has_point(sp):
 				continue
-			var txt: String = s["name_tr"] if Loc.lang == "tr" else s["name"]
+			var txt: String = Loc.upper(s["name_tr"] if Loc.lang == "tr" else s["name"])
 			var fs := int(clampf(float(s.get("size", 5)) * z * 1.1, 10, 22))
 			var w := MapText.width(font, txt, fs)
-			MapText.draw(self, font, sp - Vector2(w * 0.5, 0), txt.to_upper(), fs, Color(0.7, 0.8, 0.9, 0.35))
+			MapText.draw(self, font, sp - Vector2(w * 0.5, 0), txt, fs, Color(0.7, 0.8, 0.9, 0.35))
 	# country labels
 	if show_country_labels and z < MapZoom.COUNTRY_LABEL_MAX:
 		for c in data.get("country_labels", []):
@@ -60,7 +60,7 @@ func _draw() -> void:
 		placer.block(ArmyTokenPainter.token_rect(view, t))
 	last_city_glyphs = MapMarkerPainter.draw_cities(self, view, font, data.get("cities", []), placer)
 	# province labels: bigger provinces win a contested spot; a label that collides everywhere is hidden
-	if show_province_labels and z > MapZoom.PROVINCE_LABEL_MIN and not view.moving:
+	if show_province_labels and z > (MapZoom.PROVINCE_LABEL_MIN_WEB if WebPerf.is_web() else MapZoom.PROVINCE_LABEL_MIN) and not view.moving:
 		var shown: Array = []
 		for pi in view.n_prov:
 			var wpx: float = (view.prov_bbox[pi] as Rect2).size.x * z

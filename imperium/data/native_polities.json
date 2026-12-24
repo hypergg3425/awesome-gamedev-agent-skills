@@ -32,7 +32,7 @@
     52
    ],
    "en": "Beothuk ancestors (Newfoundland, Recent Indian culture)",
-   "tr": "Beothuk'un ataları (Newfoundland, Yakın Kızılderili kültürü)"
+   "tr": "Beothuk'un ataları (Newfoundland)"
   },
   {
    "id": "beothuk_b",
@@ -256,7 +256,7 @@
     25
    ],
    "en": "Tubu (Teda and Daza) nomads of Tibesti and Borkou",
-   "tr": "Tibesti ve Borku'nun Tubu (Teda ve Daza) göçebeleri"
+   "tr": "Tubu göçebeleri (Teda ve Daza, Tibesti ve Borku)"
   },
   {
    "id": "makuria",
@@ -448,7 +448,7 @@
     26
    ],
    "en": "Songhai towns of the Niger bend (Gao, Timbuktu) and Tuareg",
-   "tr": "Nijer kavsinin Songhay kentleri (Gao, Timbuktu) ve Tuaregler"
+   "tr": "Nijer kavsinin Songhay kentleri (Gao) ve Tuaregler"
   },
   {
    "id": "niger_c",
@@ -576,7 +576,7 @@
     5
    ],
    "en": "Highland Bantu farmers (Kikuyu, Kamba) and Nilotic pastoralists",
-   "tr": "Yayla Bantu çiftçileri (Kikuyu, Kamba) ve Nilotik çobanlar"
+   "tr": "Yayla Bantu çiftçileri (Kikuyu) ve Nilotik çobanlar"
   },
   {
    "id": "kenya_c",
@@ -672,7 +672,7 @@
     33
    ],
    "en": "Local dynasties of southern Iran (Salghurids of Fars, Kerman, Hormuz, Baluch)",
-   "tr": "Güney İran yerel hanedanları (Fars Salgurlular, Kirman, Hürmüz, Belûç)"
+   "tr": "Güney İran yerel hanedanları (Fars Salgurlular, Kirman)"
   },
   {
    "id": "iran_b",
@@ -864,7 +864,7 @@
     29
    ],
    "en": "Kamarupa successor kingdoms and hill tribes (Naga, Khasi, Mizo)",
-   "tr": "Kamarupa halefi krallıkları ve dağ boyları (Naga, Hasi, Mizo)"
+   "tr": "Kamarupa halefi krallıkları ve dağ boyları (Naga, Hasi)"
   },
   {
    "id": "assam_b",
@@ -1360,7 +1360,7 @@
     41.4
    ],
    "en": "Judicates of Sardinia (Cagliari, Torres, Arborea, Gallura)",
-   "tr": "Sardinya yargıç bölgeleri (Cagliari, Torres, Arborea, Gallura)"
+   "tr": "Sardinya yargıç bölgeleri (Cagliari, Torres, Arborea)"
   },
   {
    "id": "yenisei",
@@ -1408,7 +1408,7 @@
     37.5
    ],
    "en": "Kashmir valley and Karakoram principalities (Baltistan, Hunza, Gilgit)",
-   "tr": "Keşmir vadisi ve Karakurum beylikleri (Baltistan, Hunza, Gilgit)"
+   "tr": "Keşmir vadisi ve Karakurum beylikleri (Baltistan, Hunza)"
   },
   {
    "id": "caucasus",
@@ -1904,7 +1904,7 @@
     62
    ],
    "en": "Northwest Coast nations (Tlingit, Haida, Coast Salish)",
-   "tr": "Kuzeybatı Kıyısı ulusları (Tlingit, Haida, Sahil Salişleri)"
+   "tr": "Kuzeybatı Kıyısı ulusları (Tlingit, Haida)"
   },
   {
    "id": "calif",
@@ -3440,7 +3440,7 @@
     25.5
    ],
    "en": "Formosan Austronesian chiefdoms (Siraya, Paiwan, Atayal)",
-   "tr": "Formosa Avustronezya reislikleri (Siraya, Paiwan, Atayal)"
+   "tr": "Formosa Avustronezya reislikleri (Siraya, Paiwan)"
   },
   {
    "id": "taiwan_c",
@@ -3648,7 +3648,7 @@
     -9
    ],
    "en": "Western Desert and Central Australian nations (Pitjantjatjara, Arrernte, Martu)",
-   "tr": "Batı Çölü ve Orta Avustralya ulusları (Pitjantjatjara, Arrernte, Martu)"
+   "tr": "Batı Çölü ve Orta Avustralya ulusları (Pitjantjatjara)"
   },
   {
    "id": "sapmi",

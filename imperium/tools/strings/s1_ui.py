@@ -3,7 +3,7 @@ S = {}
 def E(k, en, tr): S[k] = (en, tr)
 
 # --- general ---------------------------------------------------------------------------------
-E("APP_SUBTITLE", "Age of Crowns", "Tacların Çağı")
+E("APP_SUBTITLE", "Age of Crowns", "Taçların Çağı")
 E("MONTHS", "January,February,March,April,May,June,July,August,September,October,November,December",
   "Ocak,Şubat,Mart,Nisan,Mayıs,Haziran,Temmuz,Ağustos,Eylül,Ekim,Kasım,Aralık")
 E("UI_OK", "OK", "Tamam"); E("UI_CANCEL", "Cancel", "İptal"); E("UI_CONFIRM", "Confirm", "Onayla")
@@ -51,10 +51,10 @@ E("CS_RATING_EASY", "Strong", "Güçlü"); E("CS_RATING_MEDIUM", "Balanced", "De
 E("CS_NEIGHBOURS", "Neighbours", "Komşular"); E("CS_ADD_HOTSEAT", "Add as hot-seat player", "Aynı cihazda oyuncu olarak ekle")
 E("CS_HOTSEAT", "Hot-seat players", "Aynı cihazdaki oyuncular")
 E("DIFF_EASY", "Easy", "Kolay"); E("DIFF_NORMAL", "Normal", "Normal"); E("DIFF_HARD", "Hard", "Zor"); E("DIFF_EXPERT", "Expert", "Uzman")
-E("DIFFD_EASY", "The AI hesitates and plans poorly. No resource bonuses of any kind.", "Yapay zekâ tereddüt eder ve zayıf plan yapar. Hiçbir kaynak bonusu yoktur.")
-E("DIFFD_NORMAL", "A competent AI that plays by the same rules as you.", "Sizinle aynı kurallarla oynayan yetkin bir yapay zekâ.")
+E("DIFFD_EASY", "The rivals hesitate and plan poorly. No resource bonuses of any kind.", "Rakipler tereddüt eder ve zayıf plan yapar. Hiçbir kaynak bonusu yoktur.")
+E("DIFFD_NORMAL", "Competent rivals that play by the same rules as you.", "Sizinle aynı kurallarla oynayan yetkin rakipler.")
 E("DIFFD_HARD", "Sharper planning, bigger armies, better war targets. No resource bonuses.", "Daha keskin planlama, daha büyük ordular, daha iyi savaş hedefleri. Kaynak bonusu yoktur.")
-E("DIFFD_EXPERT", "As Hard, and the AI also knows the exact size of every army (documented information advantage). No resource bonuses.", "Zor'a ek olarak yapay zekâ her ordunun tam büyüklüğünü bilir (belgelenmiş bilgi avantajı). Kaynak bonusu yoktur.")
+E("DIFFD_EXPERT", "As Hard, and the rivals also know the exact size of every army (documented information advantage). No resource bonuses.", "Zor'a ek olarak rakipler her ordunun tam büyüklüğünü bilir (belgelenmiş bilgi avantajı). Kaynak bonusu yoktur.")
 
 # --- HUD tooltips -------------------------------------------------------------------------------------
 E("TIP_GOLD", "Treasury (net income per turn)", "Hazine (tur başına net gelir)")

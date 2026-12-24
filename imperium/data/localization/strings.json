@@ -167,6 +167,14 @@
 "en": "Declare war",
 "tr": "Savaş ilan et"
 },
+"ACT_DECLARE_WAR_NOREASON": {
+"en": "Declare war (no reason)",
+"tr": "Savaş ilan et (gerekçesiz)"
+},
+"ACT_DECLARE_WAR_REASON": {
+"en": "Declare war (reason: {cb})",
+"tr": "Savaş ilan et (gerekçe: {cb})"
+},
 "ACT_DEFENSIVE": {
 "en": "Defensive agreement",
 "tr": "Savunma anlaşması"
@@ -292,8 +300,8 @@
 "tr": "Bu ipucunu birkaç tur gizle"
 },
 "ADV_TAXES": {
-"en": "Taxes are high: expect discontent among peasants and merchants.",
-"tr": "Vergiler yüksek: köylüler ve tüccarlar arasında hoşnutsuzluk bekleyin."
+"en": "Taxes are high: expect unrest among peasants and merchants.",
+"tr": "Vergiler yüksek: köylüler ve tüccarlar arasında huzursuzluk bekleyin."
 },
 "ADV_THREAT_RECRUIT": {
 "en": "Enemy army near {p}: recruit troops in {at}",
@@ -341,7 +349,7 @@
 },
 "APP_SUBTITLE": {
 "en": "Age of Crowns",
-"tr": "Tacların Çağı"
+"tr": "Taçların Çağı"
 },
 "BCAT_ADMINISTRATIVE": {
 "en": "Administrative",
@@ -377,7 +385,7 @@
 },
 "BDESC_FINANCIAL_DISTRICT": {
 "en": "Banks, funds and an exchange floor in one quarter: large revenue and cheap credit, but inequality breeds resentment.",
-"tr": "Bankalar, fonlar ve borsa tek bir mahallede: yüksek gelir ve ucuz kredi; ancak eşitsizlik hoşnutsuzluk doğurur."
+"tr": "Bankalar, fonlar ve borsa tek bir mahallede: yüksek gelir ve ucuz kredi; ancak eşitsizlik huzursuzluk doğurur."
 },
 "BDESC_HIGHWAY": {
 "en": "Paved arterial roads cut transport times and lift trade and taxes.",
@@ -739,6 +747,58 @@
 "en": "Against another faith, as a theocracy.",
 "tr": "Teokrasi olarak başka inanca karşı."
 },
+"CBSRC_ALLY_ATTACKED": {
+"en": "They attacked {other}, who is under our protection.",
+"tr": "Himayemizdeki {other:dat} saldırdılar."
+},
+"CBSRC_BROKEN_TREATY": {
+"en": "They broke a treaty with us.",
+"tr": "Bizimle yaptıkları antlaşmayı bozdular."
+},
+"CBSRC_CLAIM": {
+"en": "We have a claim on {province}.",
+"tr": "{province} üzerinde iddiamız var."
+},
+"CBSRC_CONTAINMENT": {
+"en": "Their infamy alarms the world; a war to stop them is tolerated.",
+"tr": "Kötü şöhretleri dünyayı tedirgin ediyor; onları durdurmak için savaş hoş görülür."
+},
+"CBSRC_CORE": {
+"en": "They hold {province}, a province that is ours by right.",
+"tr": "{province} öz toprağımız, ama onlarda."
+},
+"CBSRC_FABRICATED": {
+"en": "We built a case for {province}.",
+"tr": "{province} için bir dava hazırladık."
+},
+"CBSRC_FABRICATED_SPY": {
+"en": "Our spies staged an incident.",
+"tr": "Casuslarımız bir olay çıkardı."
+},
+"CBSRC_HOLY_WAR": {
+"en": "They follow another faith and our rulers may wage holy war.",
+"tr": "Başka inançtalar ve hükümdarımız kutsal savaş açabilir."
+},
+"CBSRC_HUMILIATION": {
+"en": "They imposed a harsh peace on us.",
+"tr": "Bize ağır bir barış dayattılar."
+},
+"CBSRC_INCIDENT": {
+"en": "Their spies were caught plotting against us.",
+"tr": "Casusları bize karşı komplo kurarken yakalandı."
+},
+"CBSRC_ORG_CALL": {
+"en": "They attacked {other}, a partner in our bloc.",
+"tr": "Blokumuzdaki ortağımız {other:dat} saldırdılar."
+},
+"CB_ALLY_ATTACKED": {
+"en": "Attack on our friend",
+"tr": "Dostumuza saldırı"
+},
+"CB_BROKEN_TREATY": {
+"en": "Broken treaty",
+"tr": "Bozulan antlaşma"
+},
 "CB_CIVIL_WAR": {
 "en": "Civil war",
 "tr": "İç savaş"
@@ -759,9 +819,109 @@
 "en": "Containment of an aggressor",
 "tr": "Saldırganı sınırlama"
 },
+"CB_CORE": {
+"en": "Reclaim our land",
+"tr": "Öz topraklarımızı geri alma"
+},
+"CB_CREATE": {
+"en": "Create a reason",
+"tr": "Gerekçe oluştur"
+},
+"CB_DEMAND": {
+"en": "Demand tribute",
+"tr": "Haraç iste"
+},
+"CB_DEMAND_HINT": {
+"en": "They would owe you {gold} gold. A refusal gives you a reason for war. You can try again in {n} turns.",
+"tr": "Size {gold} altın ödemeleri gerekir. Reddederlerse savaş için gerekçeniz olur. {n} tur sonra yeniden deneyebilirsiniz."
+},
+"CB_DEMAND_PAID": {
+"en": "They paid {gold} gold.",
+"tr": "{gold} altın ödediler."
+},
+"CB_DEMAND_REFUSE": {
+"en": "They are likely to refuse.",
+"tr": "Büyük ihtimalle reddederler."
+},
+"CB_DEMAND_REFUSED": {
+"en": "They refused. You now have a reason for war.",
+"tr": "Reddettiler. Artık savaş için gerekçeniz var."
+},
+"CB_DEMAND_SEND": {
+"en": "Send ultimatum",
+"tr": "Ültimatom gönder"
+},
+"CB_EFFECT": {
+"en": "Infamy +{infamy}, other nations' opinion -{op}, peace terms cost {mult}",
+"tr": "Kötü şöhret +{infamy}, diğer devletlerin görüşü -{op}, barış şartlarının bedeli {mult}"
+},
+"CB_ERR_COOLDOWN": {
+"en": "You made a demand recently; wait {n} turns.",
+"tr": "Yakın zamanda talepte bulundunuz; {n} tur bekleyin."
+},
+"CB_ERR_HAVE": {
+"en": "You already hold a fabricated reason against them.",
+"tr": "Onlara karşı zaten uydurulmuş bir gerekçeniz var."
+},
+"CB_ERR_HUMAN": {
+"en": "Not possible against a human player.",
+"tr": "İnsan oyuncuya karşı mümkün değil."
+},
+"CB_ERR_NO_KIN": {
+"en": "They hold no province of your culture.",
+"tr": "Kültürünüzden bir eyalet onların elinde değil."
+},
+"CB_ERR_NO_PROVINCE": {
+"en": "No border province left to build a case on.",
+"tr": "Dava hazırlanacak sınır eyaleti kalmadı."
+},
+"CB_ERR_NO_REASON": {
+"en": "You have no such reason.",
+"tr": "Böyle bir gerekçeniz yok."
+},
+"CB_ERR_PENDING": {
+"en": "A plot against them is already under way.",
+"tr": "Onlara karşı bir plan zaten sürüyor."
+},
+"CB_EXPIRES": {
+"en": "expires in {n} turns",
+"tr": "{n} tur sonra sona erer"
+},
+"CB_FABRICATE": {
+"en": "Fabricate claim ({cost} gold)",
+"tr": "İddia uydur ({cost} altın)"
+},
+"CB_FABRICATED": {
+"en": "Fabricated claim",
+"tr": "Uydurulmuş iddia"
+},
+"CB_FABRICATE_T": {
+"en": "Fabricate a claim",
+"tr": "İddia uydur"
+},
+"CB_FAB_HINT": {
+"en": "Pick the province. It takes {n} turns and costs {gold} gold and {admin} admin. They may uncover the plot ({risk}%): their opinion of you falls and your infamy rises, and you gain nothing.",
+"tr": "Eyaleti seçin. {n} tur sürer, {gold} altın ve {admin} idari puana mal olur. Entrika ortaya çıkabilir (%{risk}): görüşleri düşer, kötü şöhretiniz artar ve eliniz boş kalır."
+},
+"CB_FAB_PENDING": {
+"en": "A case for {province} is being prepared ({n} turns left).",
+"tr": "{province} için dava hazırlanıyor ({n} tur kaldı)."
+},
+"CB_FAB_PENDING_OVERVIEW": {
+"en": "{country}: case for {province} ({n} turns left)",
+"tr": "{country}: {province} davası ({n} tur kaldı)"
+},
+"CB_FAB_STARTED": {
+"en": "The plot is under way.",
+"tr": "Plan yürürlükte."
+},
 "CB_HOLY_WAR": {
 "en": "Holy war",
 "tr": "Kutsal savaş"
+},
+"CB_HUMILIATION": {
+"en": "Humiliation",
+"tr": "Aşağılanma"
 },
 "CB_INCIDENT": {
 "en": "Espionage incident",
@@ -775,9 +935,49 @@
 "en": "Liberation",
 "tr": "Kurtuluş"
 },
+"CB_NONE": {
+"en": "You have no reason for war against them.",
+"tr": "Onlara karşı savaş gerekçeniz yok."
+},
+"CB_NO_REASON_WARN": {
+"en": "No reason: prestige -{prestige}, stability -{stab}, infamy +{infamy}, other countries' opinion -{op}.",
+"tr": "Gerekçe yok: itibar -{prestige}, istikrar -{stab}, kötü şöhret +{infamy}, diğer ülkelerin görüşü -{op}."
+},
+"CB_ORG_CALL": {
+"en": "Call of the bloc",
+"tr": "Blok çağrısı"
+},
+"CB_PRESS": {
+"en": "Press claim ({cost} admin)",
+"tr": "İddiayı öne sür ({cost} idari puan)"
+},
+"CB_PRESSED": {
+"en": "Claim pressed.",
+"tr": "İddia öne sürüldü."
+},
+"CB_PRESS_HINT": {
+"en": "Provinces of your own culture in their hands. Costs {admin} admin and lowers their opinion by {op}. The claim stays.",
+"tr": "Kendi kültürünüzden olup onların elindeki eyaletler. {admin} idari puana mal olur, görüşlerini {op} düşürür. İddia kalıcıdır."
+},
+"CB_PRESS_T": {
+"en": "Press a claim",
+"tr": "İddiayı öne sür"
+},
 "CB_RECONQUEST": {
 "en": "Reconquest",
 "tr": "Geri alım"
+},
+"CB_SECTION": {
+"en": "War reasons",
+"tr": "Savaş gerekçeleri"
+},
+"CB_STANDING": {
+"en": "Valid as long as the cause stands",
+"tr": "Sebep sürdükçe geçerli"
+},
+"CB_YOURS": {
+"en": "Your war reasons",
+"tr": "Savaş gerekçeleriniz"
 },
 "CLASS_ARTISANS": {
 "en": "Artisans",
@@ -1184,20 +1384,20 @@
 "tr": "Tanılama dışa aktarıldı"
 },
 "DIFFD_EASY": {
-"en": "The AI hesitates and plans poorly. No resource bonuses of any kind.",
-"tr": "Yapay zekâ tereddüt eder ve zayıf plan yapar. Hiçbir kaynak bonusu yoktur."
+"en": "Rival nations hesitate and plan poorly. No resource bonuses of any kind.",
+"tr": "Rakip devletler tereddüt eder ve zayıf plan yapar. Hiçbir kaynak bonusu yoktur."
 },
 "DIFFD_EXPERT": {
-"en": "As Hard, and the AI also knows the exact size of every army (documented information advantage). No resource bonuses.",
-"tr": "Zor'a ek olarak yapay zekâ her ordunun tam büyüklüğünü bilir (belgelenmiş bilgi avantajı). Kaynak bonusu yoktur."
+"en": "As Hard, and rivals also know the exact size of every army (documented information advantage). No resource bonuses.",
+"tr": "Zor'a ek olarak rakipler her ordunun tam büyüklüğünü bilir (belgelenmiş bilgi avantajı). Kaynak bonusu yoktur."
 },
 "DIFFD_HARD": {
 "en": "Sharper planning, bigger armies, better war targets. No resource bonuses.",
 "tr": "Daha keskin planlama, daha büyük ordular, daha iyi savaş hedefleri. Kaynak bonusu yoktur."
 },
 "DIFFD_NORMAL": {
-"en": "A competent AI that plays by the same rules as you.",
-"tr": "Sizinle aynı kurallarla oynayan yetkin bir yapay zekâ."
+"en": "Rivals who are competent and play by the same rules as you.",
+"tr": "Sizinle aynı kurallarla oynayan yetkin rakipler."
 },
 "DIFF_EASY": {
 "en": "Easy",
@@ -1539,6 +1739,14 @@
 "en": "That royal cannot marry (too young or already married).",
 "tr": "Bu hanedan üyesi evlenemez (çok genç veya zaten evli)."
 },
+"DYN_HEALTH": {
+"en": "Health",
+"tr": "Sağlık"
+},
+"DYN_ILL": {
+"en": "ill",
+"tr": "hasta"
+},
 "DYN_LAW_AGNATIC": {
 "en": "Agnatic succession (sons only)",
 "tr": "Agnatik veraset (yalnızca oğullar)"
@@ -1848,8 +2056,8 @@
 "tr": "Seçili ülke için eyalet sayısı hedefi ekle"
 },
 "ED_AI": {
-"en": "AI personality",
-"tr": "Yapay zekâ kişiliği"
+"en": "Rival personality",
+"tr": "Rakip kişiliği"
 },
 "ED_ASSIGN": {
 "en": "Give to brush nation",
@@ -2315,9 +2523,13 @@
 "en": "There is nothing worth sabotaging.",
 "tr": "Sabote edilecek bir şey yok."
 },
+"ESP_ERR_NO_INCIDENT": {
+"en": "No incident can be staged against an ally or an enemy at war.",
+"tr": "Müttefike ya da savaştığınız düşmana karşı olay çıkarılamaz."
+},
 "ESP_ERR_NO_TECH": {
 "en": "They know nothing you could steal.",
-"tr": "Çalabileceğiniz bir bilgileri yok."
+"tr": "Çalabileceğiniz bir teknolojileri yok."
 },
 "ESP_ERR_REACH": {
 "en": "No way to reach this country.",
@@ -2359,6 +2571,10 @@
 "en": "Spy networks give you a view into other countries and the means to act in secret. They cost gold to build and to keep, and an exposed plot has consequences.",
 "tr": "Casus ağları diğer ülkelere göz atmanızı ve gizlice hareket etmenizi sağlar. Kurmak ve sürdürmek altına mal olur; ifşa olan bir komplonun sonuçları vardır."
 },
+"ESP_MAXED": {
+"en": "Max.",
+"tr": "Maks."
+},
 "ESP_MIL_INTEL": {
 "en": "Army (regiments)",
 "tr": "Ordu (alay)"
@@ -2377,11 +2593,15 @@
 },
 "ESP_NO_MATCH": {
 "en": "No country matches your search.",
-"tr": "Aramana uyan ülke yok."
+"tr": "Aramanızla eşleşen ülke yok."
 },
 "ESP_NO_NETWORKS": {
 "en": "You have no networks yet. Build one in the Networks tab.",
 "tr": "Henüz ağınız yok. Ağlar sekmesinde bir tane kurun."
+},
+"ESP_OPD_FABRICATE_INCIDENT": {
+"en": "Stage a border or diplomatic incident: a reason for war against them for a while. If exposed, they get one against you.",
+"tr": "Sınırda ya da diplomaside bir olay çıkarır: bir süre onlara karşı savaş gerekçesi sağlar. Ortaya çıkarsa onlar sizin aleyhinize gerekçe kazanır."
 },
 "ESP_OPD_INCITE_UNREST": {
 "en": "Unrest in the target's largest provinces; rebels from level 4.",
@@ -2414,6 +2634,10 @@
 "ESP_OP_CI": {
 "en": "Counter-intelligence",
 "tr": "Karşı istihbarat"
+},
+"ESP_OP_FABRICATE_INCIDENT": {
+"en": "Fabricate incident",
+"tr": "Olay çıkar"
 },
 "ESP_OP_INCITE_UNREST": {
 "en": "Incite unrest",
@@ -2449,7 +2673,7 @@
 },
 "ESP_PICK_HINT": {
 "en": "Tap any country to choose it, then build a network there.",
-"tr": "Bir ülkeye dokunarak seç, sonra orada ağ kur."
+"tr": "Bir ülkeye dokunarak seçin, sonra orada ağ kurun."
 },
 "ESP_RAISE_CI": {
 "en": "Strengthen counter-intelligence ({cost} gold)",
@@ -3065,7 +3289,7 @@
 },
 "FD_TAX_CAP": {
 "en": "Lower the tax rate to {value}%.",
-"tr": "Vergi oranını %{value}'e indirin."
+"tr": "Vergi oranını %{value} veya altına indirin."
 },
 "FEAT_COUP_RISK": {
 "en": "Generals may seize power.",
@@ -3085,7 +3309,7 @@
 },
 "FEAT_MERCENARIES": {
 "en": "Hires mercenaries cheaply and quickly.",
-"tr": "Paralı askeri ucuza ve hızlıca tutar."
+"tr": "Paralı askerleri ucuza ve hızlıca tutar."
 },
 "FEAT_NO_ADVANCED_BUILDINGS": {
 "en": "Cannot build advanced institutions.",
@@ -3113,7 +3337,7 @@
 },
 "FEAT_SUCCESSION_CRISIS": {
 "en": "Hereditary succession: no heir means crisis.",
-"tr": "Soyaçekim: varissizlik krize yol açar."
+"tr": "Veraset krizi: varissiz kalmak krize yol açar."
 },
 "FEAT_VASSALS": {
 "en": "Powerful vassal lords.",
@@ -3321,7 +3545,7 @@
 },
 "HINT_RESEARCH": {
 "en": "Hint: a research branch is idle. Open Tech and pick a technology so no research points are wasted.",
-"tr": "İpucu: bir araştırma kolu boşta. Bilim'i açıp bir teknoloji seçin ki araştırma puanları boşa gitmesin."
+"tr": "İpucu: bir araştırma kolu boşta. Teknoloji'yi açıp bir teknoloji seçin ki araştırma puanları boşa gitmesin."
 },
 "HINT_UNREST": {
 "en": "Hint: a province is restless. Open it and check unrest; garrisons, lower taxes or a local building can calm it.",
@@ -3346,6 +3570,14 @@
 "HIST_BANKRUPT": {
 "en": "The state went bankrupt.",
 "tr": "Devlet iflas etti."
+},
+"HIST_CB_FAB_FOUND": {
+"en": "A fabricated claim against {other} was uncovered.",
+"tr": "{other:gen} aleyhine uydurulan iddia ortaya çıktı."
+},
+"HIST_CB_PRESSED": {
+"en": "Pressed a claim on {province} against {other}.",
+"tr": "{other:dat} karşı {province} üzerindeki iddia öne sürüldü."
 },
 "HIST_CIVIL_WAR": {
 "en": "Civil war broke out: {other} rose against the crown.",
@@ -3477,7 +3709,7 @@
 },
 "HIST_TECH": {
 "en": "Mastered {tech}.",
-"tr": "{tech} öğrenildi."
+"tr": "{tech} araştırıldı."
 },
 "HIST_UNION": {
 "en": "A personal union with {other} was formed.",
@@ -3753,11 +3985,11 @@
 },
 "LOAD_TIP_1": {
 "en": "Keep stability above zero: unrest, rebels and civil war follow a neglected realm.",
-"tr": "İstikrarı sıfırın üzerinde tutun: ihmal edilen bir devleti isyan, ayaklanma ve iç savaş bekler."
+"tr": "İstikrarı sıfırın üzerinde tutun: ihmal edilen bir devleti huzursuzluk, isyancılar ve iç savaş bekler."
 },
 "LOAD_TIP_10": {
 "en": "Trade routes and ports turn a poor coast into a rich one.",
-"tr": "Ticaret yolları ve limanlar, yoksul bir kıyıyı zengin kıldırır."
+"tr": "Ticaret yolları ve limanlar yoksul bir kıyıyı zenginleştirir."
 },
 "LOAD_TIP_11": {
 "en": "Spies can reveal armies and sow unrest, but a caught spy is a diplomatic incident.",
@@ -3765,7 +3997,7 @@
 },
 "LOAD_TIP_12": {
 "en": "Peace is also a strategy: a rested treasury funds the next campaign.",
-"tr": "Barış da bir stratejidir: dinlenmiş bir hazine bir sonraki seferi finanse eder."
+"tr": "Barış da bir stratejidir: dolu bir hazine bir sonraki seferi finanse eder."
 },
 "LOAD_TIP_2": {
 "en": "Armies eat manpower and gold: disband idle regiments before the treasury runs dry.",
@@ -3909,7 +4141,7 @@
 },
 "MIL_OLDER_UPGRADE": {
 "en": "{n} older regiments in your armies: upgrade them from the army panel.",
-"tr": "Ordularında {n} eski alay var: ordu panelinden yükselt."
+"tr": "Ordularınızda {n} eski alay var: ordu panelinden yükseltin."
 },
 "MIL_ORDERS": {
 "en": "Orders",
@@ -4497,7 +4729,7 @@
 },
 "MOVE_TAP_TARGET": {
 "en": "Unit selected. Tap a destination to move it — or tap its own land again to select the land.",
-"tr": "Birim seçildi. Taşımak için hedefe dokunun — ya da araziyi seçmek için birimin bulunduğu araziye tekrar dokunun."
+"tr": "Birim seçildi. Taşımak için hedefe dokunun; eyaleti seçmek için birimin bulunduğu eyalete yeniden dokunun."
 },
 "MOVE_UNREST": {
 "en": "Unrest",
@@ -4613,7 +4845,7 @@
 },
 "NOTE_ATTRITION": {
 "en": "Attrition in {province}: the army lost {pct}% of its men to hunger and weather.",
-"tr": "{province} bölgesinde yıpranma: ordu açlık ve hava yüzünden adamlarının %{pct}'ini kaybetti."
+"tr": "{province} eyaletinde yıpranma: ordu açlık ve hava yüzünden adam kaybetti (kayıp oranı %{pct})."
 },
 "NOTE_BANKRUPT": {
 "en": "The state is bankrupt! Mercenaries leave, stability collapses.",
@@ -4626,6 +4858,18 @@
 "NOTE_BUILT": {
 "en": "Construction finished: {b} (level {lv}).",
 "tr": "İnşaat tamamlandı: {b} (seviye {lv})."
+},
+"NOTE_CB_FAB_FOUND": {
+"en": "{other} uncovered our plot. Their opinion of us falls.",
+"tr": "{other} planımızı ortaya çıkardı. Bize bakışları kötüleşti."
+},
+"NOTE_CB_FAB_FOUND_THEM": {
+"en": "We uncovered a plot by {other} to invent a claim against us.",
+"tr": "{other:gen} bize karşı iddia uydurma planını ortaya çıkardık."
+},
+"NOTE_CB_GAINED": {
+"en": "New reason for war against {other}: {cb}.",
+"tr": "{other:dat} karşı savaş için yeni gerekçe: {cb}."
 },
 "NOTE_CIVIL_WAR": {
 "en": "Civil war! Part of the realm rises under {other}.",
@@ -4741,7 +4985,7 @@
 },
 "NOTE_FAMINE": {
 "en": "Famine! {pct}% of the people's food needs cannot be met.",
-"tr": "Kıtlık! Halkın gıda ihtiyacının %{pct}'i karşılanamıyor."
+"tr": "Kıtlık! Halkın gıda ihtiyacının önemli bir kısmı karşılanamıyor (eksik oran %{pct})."
 },
 "NOTE_FEMALE_CLAIM": {
 "en": "No male heir remains; {ruler} inherits by the female line and many nobles object.",
@@ -5177,7 +5421,7 @@
 },
 "ORG_TYPE_MILITARY_ALLIANCE": {
 "en": "Military alliance",
-"tr": "Askeri ittifak"
+"tr": "Askerî ittifak"
 },
 "ORG_TYPE_REGIONAL_LEAGUE": {
 "en": "Regional league",
@@ -5262,6 +5506,10 @@
 "PEACE_COST": {
 "en": "cost",
 "tr": "bedel"
+},
+"PEACE_ENEMY_HELD": {
+"en": "held by the enemy",
+"tr": "düşman elinde"
 },
 "PEACE_GOLD": {
 "en": "Demand {gold} gold",
@@ -5671,6 +5919,22 @@
 "en": "Transports",
 "tr": "Nakliye"
 },
+"RSIZE_LARGE": {
+"en": "Large",
+"tr": "Büyük"
+},
+"RSIZE_MEDIUM": {
+"en": "Medium",
+"tr": "Orta"
+},
+"RSIZE_SMALL": {
+"en": "Small",
+"tr": "Küçük"
+},
+"RSIZE_TITLE": {
+"en": "Region size",
+"tr": "Bölge büyüklüğü"
+},
 "SAVE_AUTO": {
 "en": "Autosave",
 "tr": "Otomatik kayıt"
@@ -5913,7 +6177,7 @@
 },
 "SET_ADVISOR_HINT": {
 "en": "A small tip under the top bar suggests the next useful step. Tap it to go there.",
-"tr": "Üst çubuğun altındaki küçük ipucu sıradaki faydalı adımı önerir. Oraya gitmek için dokun."
+"tr": "Üst çubuğun altındaki küçük ipucu sıradaki faydalı adımı önerir. Oraya gitmek için dokunun."
 },
 "SET_ANIMATIONS": {
 "en": "Animations",
@@ -6019,6 +6283,10 @@
 "en": "Auto",
 "tr": "Otomatik"
 },
+"SET_FULLSCREEN": {
+"en": "Full screen",
+"tr": "Tam ekran"
+},
 "SET_GAMEPLAY": {
 "en": "Gameplay",
 "tr": "Oynanış"
@@ -6122,6 +6390,10 @@
 "SET_QUALITY_2": {
 "en": "High (60 fps)",
 "tr": "Yüksek (60 kare/sn)"
+},
+"SET_RSIZE": {
+"en": "Region size (new games)",
+"tr": "Bölge büyüklüğü (yeni oyunlar)"
 },
 "SET_SCOPE": {
 "en": "Map scope (new games)",
@@ -6372,7 +6644,7 @@
 "tr": "Nüfus"
 },
 "TAB_PROPOSALS": {
-"en": "Proposals",
+"en": "Offers",
 "tr": "Teklifler"
 },
 "TAB_RECRUIT": {
@@ -6449,7 +6721,11 @@
 },
 "TB_TECH": {
 "en": "Tech",
-"tr": "Bilim"
+"tr": "Teknoloji"
+},
+"TECH_ARCHIVED": {
+"en": "{n} earlier tiers mastered",
+"tr": "{n} önceki kademe tamamlandı"
 },
 "TECH_CANCEL": {
 "en": "Abandon research",
@@ -6518,6 +6794,10 @@
 "TECH_ERR_ERA": {
 "en": "Too early: this knowledge belongs to around the year {year} (you can look ahead {lead} years).",
 "tr": "Çok erken: bu bilgi yaklaşık {year} yılına aittir (en fazla {lead} yıl ileriyi görebilirsiniz)."
+},
+"TECH_ERR_OBSOLETE": {
+"en": "Obsolete: this knowledge has been superseded in your era.",
+"tr": "Eskidi: bu bilgi çağınızda yerini yenisine bıraktı."
 },
 "TECH_ERR_PREREQ": {
 "en": "Requires {tech} first.",
@@ -6721,7 +7001,7 @@
 },
 "TIP_POP_CAP": {
 "en": "Population as a share of what the land can feed",
-"tr": "Nüfusun, toprağın besleyebileceği orana oranı"
+"tr": "Nüfusun, toprağın besleyebileceği nüfusa oranı"
 },
 "TIP_PRESTIGE": {
 "en": "Prestige: gained from victories and achievements",
@@ -6900,8 +7180,8 @@
 "tr": "Teknoloji"
 },
 "TUT_S11_B": {
-"en": "Press End turn. One turn is three months; the AI countries act, armies move, the economy updates and events may appear.",
-"tr": "Turu bitir'e basın. Bir tur üç aydır; yapay zekâ ülkeleri hamle yapar, ordular hareket eder, ekonomi güncellenir ve olaylar çıkabilir."
+"en": "Press End turn. One turn is three months; rival countries act, armies move, the economy updates and events may appear.",
+"tr": "Turu bitir'e basın. Bir tur üç aydır; rakip devletler hamle yapar, ordular hareket eder, ekonomi güncellenir ve olaylar çıkabilir."
 },
 "TUT_S11_T": {
 "en": "End the turn",
@@ -7037,7 +7317,7 @@
 },
 "UI_ADOPT": {
 "en": "Adopt",
-"tr": "Kabul et"
+"tr": "Benimse"
 },
 "UI_BACK": {
 "en": "Back",
@@ -7215,17 +7495,233 @@
 "en": "Victory",
 "tr": "Zafer"
 },
+"UNIT_FROM": {
+"en": "from {year}",
+"tr": "{year} yılından itibaren"
+},
+"UNIT_GRP_ARCH": {
+"en": "archers and skirmishers",
+"tr": "okçular ve avcı birlikleri"
+},
+"UNIT_GRP_ART": {
+"en": "artillery and fire support",
+"tr": "topçu ve ateş desteği"
+},
+"UNIT_GRP_CAV": {
+"en": "light cavalry",
+"tr": "hafif süvari"
+},
+"UNIT_GRP_CRUISER": {
+"en": "cruisers and escorts",
+"tr": "kruvazörler ve eskortlar"
+},
+"UNIT_GRP_ENG": {
+"en": "engineers",
+"tr": "istihkâm"
+},
+"UNIT_GRP_GALLEY": {
+"en": "oared galleys",
+"tr": "kürekli kadırgalar"
+},
+"UNIT_GRP_HCAV": {
+"en": "heavy cavalry and armour",
+"tr": "ağır süvari ve zırhlılar"
+},
+"UNIT_GRP_HINF": {
+"en": "heavy infantry",
+"tr": "ağır piyade"
+},
+"UNIT_GRP_INF": {
+"en": "line infantry",
+"tr": "hat piyadesi"
+},
+"UNIT_GRP_LINE": {
+"en": "capital ships",
+"tr": "ana muharebe gemileri"
+},
+"UNIT_GRP_PIKE": {
+"en": "pike and spear formations",
+"tr": "pike ve mızraklı kareler"
+},
+"UNIT_GRP_RAIDER": {
+"en": "raiders",
+"tr": "akıncı gemiler"
+},
+"UNIT_GRP_TRANSPORT": {
+"en": "transports",
+"tr": "nakliye gemileri"
+},
+"UNIT_INFO": {
+"en": "Unit info",
+"tr": "Birlik bilgisi"
+},
+"UNIT_INFO_ARMY": {
+"en": "Unit details",
+"tr": "Birlik ayrıntıları"
+},
 "UNIT_LINE": {
 "en": "Upkeep {up} · Move {mv} · Morale {mo}",
 "tr": "Bakım {up} · Hareket {mv} · Moral {mo}"
+},
+"UNIT_ROLE": {
+"en": "Role",
+"tr": "Görev"
+},
+"UNIT_ROLE_AIR": {
+"en": "Air power, modelled as long-range fire support that ignores the front line.",
+"tr": "Hava gücü: cepheyi aşan uzun menzilli ateş desteği olarak modellenir."
+},
+"UNIT_ROLE_ARCH": {
+"en": "Ranged troops that wear down heavy units from a distance; vulnerable to cavalry.",
+"tr": "Ağır birlikleri uzaktan yıpratan menzilli birlikler; süvariye karşı savunmasızdır."
+},
+"UNIT_ROLE_ART": {
+"en": "Guns and long-range fire that break formations and forts; need protection.",
+"tr": "Düzenleri ve kaleleri yıkan toplar ve uzun menzilli ateş; korunmaya muhtaçtır."
+},
+"UNIT_ROLE_CAV": {
+"en": "Fast raiders and pursuers that run down archers and guns; poor in rough ground.",
+"tr": "Okçuları ve topları ezen hızlı akıncı ve takipçiler; engebeli arazide zayıftır."
+},
+"UNIT_ROLE_CRUISER": {
+"en": "Fast ship that hunts transports and raiders; weak against capital ships.",
+"tr": "Nakliye ve akıncı gemileri avlayan hızlı gemi; ana muharebe gemilerine karşı zayıftır."
+},
+"UNIT_ROLE_ENG": {
+"en": "Sappers that weaken forts and help in sieges; weak in a fight.",
+"tr": "Kaleleri zayıflatan ve kuşatmalara yardım eden istihkâm; çatışmada zayıftır."
+},
+"UNIT_ROLE_GALLEY": {
+"en": "Coastal oared ship that hunts transports; weak against sailing capital ships.",
+"tr": "Nakliyeleri avlayan kıyı kadırgası; yelkenli ana gemilere karşı zayıftır."
+},
+"UNIT_ROLE_HCAV": {
+"en": "Heavy shock force that smashes infantry and ranged troops; countered by pikes.",
+"tr": "Piyadeyi ve menzilli birlikleri ezen ağır şok gücü; pike karelerine karşı zayıftır."
+},
+"UNIT_ROLE_HINF": {
+"en": "Elite shock infantry for decisive assaults against ranged troops and infantry.",
+"tr": "Menzilli birliklere ve piyadeye karşı kesin saldırılar için seçkin şok piyadesi."
+},
+"UNIT_ROLE_INF": {
+"en": "Core troops: hold ground and take provinces; good against guns and ranged troops.",
+"tr": "Ana birlik: toprağı tutar ve eyalet alır; toplara ve menzilli birliklere karşı iyidir."
+},
+"UNIT_ROLE_LINE": {
+"en": "Capital ship that wins battles at sea and escorts fleets.",
+"tr": "Denizde muharebe kazanan ve filoları koruyan ana savaş gemisi."
+},
+"UNIT_ROLE_PIKE": {
+"en": "Dense formation that stops cavalry charges but is exposed to ranged fire and guns.",
+"tr": "Süvari hücumunu durduran sık düzen; menzilli ateşe ve toplara açıktır."
+},
+"UNIT_ROLE_RAIDER": {
+"en": "Raider that sinks transports and trade; weak in a fleet battle.",
+"tr": "Nakliye ve ticaret gemilerini batıran akıncı; filo muharebesinde zayıftır."
+},
+"UNIT_ROLE_TRANSPORT": {
+"en": "Carries regiments overseas; nearly defenceless in battle, so escort it.",
+"tr": "Alayları denizaşırı taşır; muharebede savunmasızdır, eskortla korunmalıdır."
 },
 "UNIT_STATS": {
 "en": "Fire {f} · Shock {s} · Defence {d} · Morale {m} · Move {mv} · Upkeep {up}",
 "tr": "Ateş {f} · Şok {s} · Savunma {d} · Moral {m} · Hareket {mv} · Bakım {up}"
 },
+"UNIT_STRENGTHS": {
+"en": "Strengths",
+"tr": "Güçlü yönler"
+},
+"UNIT_STRONG_TERRAIN": {
+"en": "effective on {list}",
+"tr": "{list} arazide etkili"
+},
+"UNIT_STRONG_VS": {
+"en": "strong against {list}",
+"tr": "{list} karşısında güçlü"
+},
+"UNIT_TAG_BRIDGING": {
+"en": "eases river crossings",
+"tr": "nehir geçişini kolaylaştırır"
+},
+"UNIT_TAG_ENGINEER": {
+"en": "reduces the defence bonus of enemy forts",
+"tr": "düşman kalelerinin savunma payını azaltır"
+},
+"UNIT_TAG_MOUNTAIN": {
+"en": "fights better in hills, forests and mountains",
+"tr": "tepelerde, ormanlarda ve dağlarda daha iyi savaşır"
+},
+"UNIT_TAG_PURSUIT": {
+"en": "cuts down routed enemies in pursuit",
+"tr": "bozguna uğrayan düşmanı takipte kırar"
+},
+"UNIT_TAG_TRANSPORT": {
+"en": "carries {n} regiments",
+"tr": "{n} alay taşır"
+},
+"UNIT_TRAIT_S_DEFENSE": {
+"en": "tough: high defence",
+"tr": "dayanıklı: yüksek savunma"
+},
+"UNIT_TRAIT_S_FIRE": {
+"en": "high firepower",
+"tr": "yüksek ateş gücü"
+},
+"UNIT_TRAIT_S_MORALE": {
+"en": "steady morale",
+"tr": "sağlam moral"
+},
+"UNIT_TRAIT_S_MOVE": {
+"en": "fast movement",
+"tr": "hızlı hareket"
+},
+"UNIT_TRAIT_S_SHOCK": {
+"en": "strong in close combat",
+"tr": "yakın dövüşte güçlü"
+},
+"UNIT_TRAIT_S_UPKEEP": {
+"en": "cheap to maintain",
+"tr": "bakımı ucuz"
+},
+"UNIT_TRAIT_W_DEFENSE": {
+"en": "fragile: low defence",
+"tr": "kırılgan: düşük savunma"
+},
+"UNIT_TRAIT_W_FIRE": {
+"en": "low firepower",
+"tr": "düşük ateş gücü"
+},
+"UNIT_TRAIT_W_MORALE": {
+"en": "shaky morale",
+"tr": "sarsak moral"
+},
+"UNIT_TRAIT_W_MOVE": {
+"en": "slow movement",
+"tr": "yavaş hareket"
+},
+"UNIT_TRAIT_W_SHOCK": {
+"en": "weak in close combat",
+"tr": "yakın dövüşte zayıf"
+},
+"UNIT_TRAIT_W_UPKEEP": {
+"en": "costly to maintain",
+"tr": "bakımı pahalı"
+},
 "UNIT_UNTIL": {
 "en": "until {year}",
 "tr": "{year} yılına kadar"
+},
+"UNIT_WEAKNESSES": {
+"en": "Weaknesses",
+"tr": "Zayıf yönler"
+},
+"UNIT_WEAK_TERRAIN": {
+"en": "poor on {list}",
+"tr": "{list} arazide etkisiz"
+},
+"UNIT_WEAK_VS": {
+"en": "weak against {list}",
+"tr": "{list} karşısında zayıf"
 },
 "UNREST_BUILDINGS": {
 "en": "Courts, offices, temples",
@@ -7358,6 +7854,10 @@
 "WAR_CONFIRM": {
 "en": "Declare war on {country} ({cb})? This cannot be undone.",
 "tr": "{country:dat} savaş ilan edilsin mi ({cb})? Bu geri alınamaz."
+},
+"WAR_CONFIRM_NOREASON": {
+"en": "Declare war on {country} without a reason? {warn} This cannot be undone.",
+"tr": "{country:dat} gerekçesiz savaş ilan edilsin mi? {warn} Bu geri alınamaz."
 },
 "WAR_DECLARE_TITLE": {
 "en": "War on {country}",

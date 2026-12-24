@@ -73,6 +73,13 @@ func test_switching_costs_gold_has_cooldown_and_retraining() -> void:
 			other = did
 			break
 	ok(other != "", "another doctrine is available")
+	# the doctrine held first may be archaic by now (it cannot be re-adopted): switch back to a current one instead
+	var back := ""
+	for did in DoctrineSystem.available(s, cid, "land"):
+		if did != cur and did != other:
+			back = did
+			break
+	ok(back != "", "a third, current doctrine exists")
 	c["gold"] = 0.0
 	eq(DoctrineSystem.adopt(s, cid, other)["reason"], "ERR_NO_GOLD", "needs gold")
 	c["gold"] = 5000.0
@@ -86,11 +93,11 @@ func test_switching_costs_gold_has_cooldown_and_retraining() -> void:
 	eq(DoctrineSystem.current(c, "land"), other, "doctrine changed")
 	ok(float(s["armies"][aid]["discipline"]) < 60.0, "troops lose drill while retraining")
 	near(DoctrineSystem.strength(s, c, "land"), 0.5, 0.001, "half effect right after the switch")
-	eq(DoctrineSystem.can_switch(s, cid, cur)["reason"], "DOC_ERR_COOLDOWN", "cool-down before the next switch")
+	eq(DoctrineSystem.can_switch(s, cid, back)["reason"], "DOC_ERR_COOLDOWN", "cool-down before the next switch")
 	s["turn"] = 40 + DoctrineSystem.RETRAIN_TURNS
 	near(DoctrineSystem.strength(s, c, "land"), 1.0, 0.001, "full effect after retraining")
 	s["turn"] = 40 + DoctrineSystem.COOLDOWN_TURNS
-	ok(DoctrineSystem.can_switch(s, cid, cur)["ok"], "switch allowed after the cool-down")
+	ok(DoctrineSystem.can_switch(s, cid, back)["ok"], "switch allowed after the cool-down")
 
 func test_ai_scores_follow_army_and_personality() -> void:
 	var s := new_state()

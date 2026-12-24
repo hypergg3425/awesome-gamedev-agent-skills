@@ -110,6 +110,7 @@ func load_all() -> void:
 	techs = t.get("techs", {})
 	tech_lines = t.get("lines", {})
 	techs.merge(_read_dict("res://data/technologies_modern.json").get("techs", {}))   # era-5 additions (tools/gen_modern_content.py)
+	techs.merge(_read_dict("res://data/technologies_contemporary.json").get("techs", {}))   # tiers VI-VII + modern / industrial / world-war specialisations (tools/gen_contemporary_techs.py)
 	units.merge(_read_dict("res://data/units_modern.json"))
 	buildings.merge(_read_dict("res://data/buildings_modern.json"))   # industrial / modern buildings (tools/gen_modern_buildings.py)
 	governments = _read_dict("res://data/governments.json")

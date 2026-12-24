@@ -11,6 +11,7 @@ static func ensure(s: Dictionary) -> void:
 	for cid in s["countries"]:
 		ensure_country(s, cid)
 	OrgSystem.ensure(s)
+	CasusBelli.ensure(s)
 
 static func ensure_country(s: Dictionary, cid: String) -> void:
 	var c: Dictionary = s["countries"][cid]
@@ -53,6 +54,7 @@ static func economy_phase(s: Dictionary, cid: String) -> void:
 static func world_phase(s: Dictionary) -> void:
 	CivilWar.process_rebel_holds(s, GS.rng_of(s))
 	OrgSystem.process_turn(s)
+	CasusBelli.process(s)
 
 static func ai_turn(s: Dictionary, cid: String, personality: String, rng: GameRng) -> void:
 	EconomyDepth.ai_turn(s, cid)
@@ -62,6 +64,7 @@ static func ai_turn(s: Dictionary, cid: String, personality: String, rng: GameRn
 
 static func validate(s: Dictionary) -> Array:
 	var errs: Array = OrgSystem.validate(s)
+	errs.append_array(CasusBelli.validate(s))
 	for cid in s["countries"]:
 		var c: Dictionary = s["countries"][cid]
 		if cid == "REB" or not c.get("alive", false):

@@ -139,10 +139,10 @@ def hundred_years_war():
     D['FRA'] = [
         ('survive', own(['fra_ile_de_france', 'fra_champagne', 'fra_loire'], 3), ('Defend the Kingdom', 'Krallığı Savunmak'), ('Philip VI faced an English invasion; keep the heartland.', 'VI. Philippe bir İngiliz istilasıyla karşılaştı; çekirdek toprakları koruyun.'), 80, 'historical'),
         ('guyenne', own(['fra_aquitaine', 'fra_poitou'], 2), ('Reconquest of Guyenne', 'Guyenne’in Geri Alınması'), ('Charles V and later kings retook the lost lands.', 'V. Charles ve sonraki krallar kaybedilen toprakları geri aldı.'), 150, 'historical'),
-        ('burgundy', ally('BUR'), ('Alliance with Burgundy', 'Burgundy ile İttifak'), ('Keep the great duchy on the king’s side.', 'Büyük dükalığı kralın yanında tutun.'), 60, 'historical'),
+        ('burgundy', ally('BUR'), ('Alliance with Burgundy', 'Burgonya ile İttifak'), ('Keep the great duchy on the king’s side.', 'Büyük dükalığı kralın yanında tutun.'), 60, 'historical'),
         ('stab', stability(60, 12), ('Order in the Realm', 'Krallıkta Düzen'), ('Avoid the collapse seen after 1356.', '1356 sonrasında görülen çöküşten kaçının.'), 60, 'challenge')]
     D['BUR'] = [
-        ('flanders', own(['bel_flanders', 'nld_brabant'], 2), ('The Burgundian Netherlands', 'Burgundy Hollandası'), ('Philip the Bold acquired Flanders in 1384.', 'Cesur Philippe 1384’te Flandre’ı edindi.'), 120, 'historical'),
+        ('flanders', own(['bel_flanders', 'nld_brabant'], 2), ('The Burgundian Netherlands', 'Burgonya Hollandası'), ('Philip the Bold acquired Flanders in 1384.', 'Cesur Philippe 1384’te Flandre’ı edindi.'), 120, 'historical'),
         ('income', income_rank(8), ('Wealth of the Low Countries', 'Alçak Ülkelerin Serveti'), ('The Low Countries made Burgundy rich.', 'Alçak Ülkeler Burgundy’yi zenginleştirdi.'), 120, 'historical'),
         ('alli', allies(2), ('Between France and England', 'Fransa ile İngiltere Arasında'), ('Play the great powers off one another.', 'Büyük güçleri birbirine karşı kullanın.'), 100, 'historical')]
     D['SCO'] = [

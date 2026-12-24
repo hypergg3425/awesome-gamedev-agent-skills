@@ -348,12 +348,12 @@
   "category": "tech",
   "historical": false,
   "title": {
-   "en": "The Artificial Intelligence Boom",
-   "tr": "Yapay Zekâ Patlaması"
+   "en": "The Machine-Learning Boom",
+   "tr": "Makine Öğrenmesi Patlaması"
   },
   "text": {
-   "en": "Start-ups and laboratories in {country} race to build ever larger AI systems. Investors promise a productivity miracle while unions and regulators ask for limits.",
-   "tr": "{country} girişimleri ve laboratuvarları gitgide büyük yapay zekâ sistemleri kurmak için yarışıyor. Yatırımcılar verimlilik mucizesi vaat ederken sendikalar ve düzenleyiciler sınır istiyor."
+   "en": "Start-ups and laboratories in {country} race to build ever larger machine-learning systems. Investors promise a productivity miracle while unions and regulators ask for limits.",
+   "tr": "{country} girişimleri ve laboratuvarları gitgide büyük makine öğrenmesi sistemleri kurmak için yarışıyor. Yatırımcılar verimlilik mucizesi vaat ederken sendikalar ve düzenleyiciler sınır istiyor."
   },
   "image": "science",
   "trigger": {

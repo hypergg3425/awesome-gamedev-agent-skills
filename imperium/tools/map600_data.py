@@ -140,7 +140,7 @@ SEA_TR_EXTRA = {
     'Bay of Bengal': 'Bengal Körfezi', 'Adriatic Sea': 'Adriyatik Denizi',
     # Natural Earth name_tr (added for correct coastal sea-zone names, tools/gen_sea_zones.py)
     'Bering Sea': 'Bering Denizi', 'Hudson Bay': 'Hudson Körfezi', 'Baffin Bay': 'Baffin Körfezi', 'Beaufort Sea': 'Beaufort Denizi',
-    'Kara Sea': 'Kara Denizi', 'Laptev Sea': 'Laptev Denizi', 'East Siberian Sea': 'Doğu Sibirya Denizi', 'White Sea': 'Beyazdeniz',
+    'Kara Sea': 'Kara Denizi', 'Laptev Sea': 'Laptev Denizi', 'East Siberian Sea': 'Doğu Sibirya Denizi', 'White Sea': 'Beyaz Deniz',
     'Gulf of Alaska': 'Alaska Körfezi', 'Gulf of California': 'California Körfezi', 'Balearic Sea': 'Balear Denizi',
     'Gulf of Carpentaria': 'Carpentaria Körfezi', 'Great Australian Bight': 'Büyük Avustralya Körfezi', 'Chukchi Sea': 'Çukçi Denizi',
     'Greenland Sea': 'Grönland Denizi',

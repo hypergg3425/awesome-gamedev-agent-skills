@@ -3,7 +3,7 @@ extends RefCounted
 ## Read-only questions the research screen asks: state of a technology, what it unlocks, how long it takes, what to research next.
 
 const UNLOCK_KINDS: Array[String] = ["units", "buildings", "reforms", "doctrines", "governments"]
-const LEVEL_MAX := 5
+const LEVEL_MAX := 7
 
 static var _unlocks: Dictionary = {}
 
@@ -60,7 +60,7 @@ static func unlock_name(kind: String, id: String) -> String:
 		_: return Defs.gov_name(id)
 
 ## "done", "active", "available" (can be started now), "busy" (its branch researches something else),
-## "locked_prereq" or "locked_era".
+## "locked_prereq", "locked_era" or "obsolete" (a specialisation retired by TechEra).
 static func state(s: Dictionary, cid: String, tid: String) -> String:
 	var c: Dictionary = s["countries"][cid]
 	if c["researched"].has(tid):
@@ -74,6 +74,7 @@ static func state(s: Dictionary, cid: String, tid: String) -> String:
 	match str(chk["reason"]):
 		"TECH_ERR_BUSY": return "busy"
 		"TECH_ERR_ERA": return "locked_era"
+		"TECH_ERR_OBSOLETE": return "obsolete"
 	return "locked_prereq"
 
 ## Turns until `tid` completes at the present rate (progress counted, branch focus weighted, banked points added). -1 if no points.
@@ -91,6 +92,24 @@ static func eta_turns(s: Dictionary, cid: String, tid: String) -> int:
 		return -1
 	var left := maxf(0.0, TechSystem.cost_rp(s, cid, tid) - float(c["research"]["progress"].get(tid, 0.0)))
 	return maxi(1, int(ceil(left / share)))
+
+static var _specs: Dictionary = {}
+
+## Specialisations of a line, oldest first (cached).
+static func specs_of(line: String) -> Array:
+	if _specs.is_empty():
+		for tid in Defs.techs:
+			if is_spec(tid):
+				var l: String = Defs.techs[tid]["line"]
+				if not _specs.has(l):
+					_specs[l] = []
+				(_specs[l] as Array).append(tid)
+		for l in _specs:
+			(_specs[l] as Array).sort_custom(func(x: String, y: String) -> bool:
+				var ex: int = int(Defs.techs[x]["era_year"])
+				var ey: int = int(Defs.techs[y]["era_year"])
+				return x < y if ex == ey else ex < ey)
+	return _specs.get(line, [])
 
 ## Techs of the same line that follow `tid` (level + 1 of a main technology), "" for the end of the line or specialisations.
 static func next_in_line(tid: String) -> String:

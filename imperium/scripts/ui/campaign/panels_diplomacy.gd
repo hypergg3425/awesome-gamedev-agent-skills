@@ -126,9 +126,9 @@ static func _country_detail(b: VBoxContainer, screen: CampaignScreen, oid: Strin
 	var me: String = Game.active_player
 	var oc: Dictionary = s["countries"][oid]
 	var r := GS.rel(s, me, oid)
-	b.add_child(UI.button("‹ " + Loc.t("UI_BACK"), func() -> void:
+	b.add_child(UI.back_button(func() -> void:
 		focus_cid = ""
-		_sheet.refresh(), "Flat", "back"))
+		_sheet.refresh()))
 	var top := Sheet.card(b)
 	var h := HBoxContainer.new()
 	h.add_theme_constant_override("separation", 12)
@@ -166,8 +166,8 @@ static func _country_detail(b: VBoxContainer, screen: CampaignScreen, oid: Strin
 		var pb := UI.button(Loc.t("ACT_PEACE"), func() -> void: PeaceDialog.show_peace(screen, wid, oid), "Primary", "peace")
 		act.add_child(pb)
 	else:
-		var wb := UI.button(Loc.t("ACT_DECLARE_WAR"), func() -> void: _declare_war(screen, oid), "Primary", "war")
-		act.add_child(wb)
+		var dchk := DiplomacySystem.can_declare(s, me, oid, "conquest")
+		PanelsCasus.action_cell(act, PanelsCasus.declare_button_text(s, me, oid), PanelsCasus.reason_text(dchk), func() -> void: PanelsCasus.declare_dialog(screen, oid, _sheet), "war", "Primary")
 	var grid := GridContainer.new()
 	grid.columns = 2
 	grid.add_theme_constant_override("h_separation", 8)
@@ -183,32 +183,22 @@ static func _country_detail(b: VBoxContainer, screen: CampaignScreen, oid: Strin
 		if not it[2] or (at_war and it[0] not in ["gift"]):
 			continue
 		var action: String = it[0]
-		var btn := UI.button(Loc.t("ACT_" + action.to_upper()), func() -> void: _do_action(screen, action, oid), "", it[1])
-		btn.size_flags_horizontal = Control.SIZE_EXPAND_FILL
-		grid.add_child(btn)
+		PanelsCasus.action_cell(grid, Loc.t("ACT_" + action.to_upper()), _unavailable(s, me, oid, action), func() -> void: _do_action(screen, action, oid), it[1])
+	PanelsCasus.section(b, screen, oid, _sheet)
 
-static func _declare_war(screen: CampaignScreen, oid: String) -> void:
-	var s: Dictionary = Game.state
-	var me: String = Game.active_player
-	var chk := DiplomacySystem.can_declare(s, me, oid, "conquest")
-	if not chk["ok"]:
-		screen.toast(NoteFmt.error_text(str(chk["reason"]), chk.get("params", {})), "warning")
-		return
-	var cbs := DiplomacySystem.available_cbs(s, me, oid)
-	var dlg := Dialogs.custom(screen.overlay_layer, Loc.tf("WAR_DECLARE_TITLE", {"country": GS.country_name(s, oid)}), 640.0)
-	var box: VBoxContainer = dlg["box"]
-	UiDetail.note(box, "WAR_CB_HINT", "Small")
-	for cb in cbs:
-		var cb_s: String = cb
-		var bt := UI.button(Loc.t("CB_" + cb_s.to_upper()), func() -> void:
-			dlg["close"].call()
-			Dialogs.confirm(screen.overlay_layer, Loc.t("ACT_DECLARE_WAR"), Loc.tf("WAR_CONFIRM", {"country": GS.country_name(s, oid), "cb": Loc.t("CB_" + cb_s.to_upper())}), func() -> void:
-				var r := Game.cmd_declare_war(oid, cb_s)
-				if r.get("ok", false):
-					Audio.sfx("war_declared")
-					_sheet.refresh(), Loc.t("ACT_DECLARE_WAR"), true), "Primary" if cb_s != "conquest" else "")
-		box.add_child(bt)
-		box.add_child(UI.label(Loc.t("CBD_" + cb_s.to_upper()), "Tiny", -1, true))
+## One short line saying why an action cannot be used right now ("" when it can).
+static func _unavailable(s: Dictionary, me: String, oid: String, action: String) -> String:
+	var c: Dictionary = s["countries"][me]
+	match action:
+		"gift":
+			return NoteFmt.error_text("ERR_NO_GOLD", {"need": 10}) if float(c["gold"]) < 10.0 else ""
+		"improve":
+			if int(GS.rel(s, me, oid)["improving"].get(me, 0)) > 0:
+				return NoteFmt.error_text("DIPLO_ERR_HAVE")
+			return NoteFmt.error_text("ERR_NO_ADMIN", {"need": 10}) if float(c["admin"]) < 10.0 else ""
+		"transfer", "coalition":
+			return ""
+	return PanelsCasus.reason_text(DiplomacySystem.evaluate(s, action, me, oid, {}))
 
 static func _do_action(screen: CampaignScreen, action: String, oid: String) -> void:
 	var s: Dictionary = Game.state
@@ -336,6 +326,7 @@ static func _proposals(b: VBoxContainer, screen: CampaignScreen) -> void:
 	var s: Dictionary = Game.state
 	var me: String = Game.active_player
 	var any := false
+	PanelsCasus.overview(b)
 	for r in s["pending_requests"]:
 		if r["to"] != me:
 			continue

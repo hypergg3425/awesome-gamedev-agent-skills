@@ -63,17 +63,21 @@ static func tap_radius(z: float) -> float:
 	var r := maxf(Layout.dp_px(22.0), 26.0)
 	return r if z >= DOT_ZOOM else r * 0.55   # far-zoom dots are dense: a smaller area so they do not swallow province taps
 
-## Province id of the token nearest to screen point `mp` within `radius` (the tap slop of the gesture layer is added by the caller), or "".
-static func hit_pid(view: MapView, tokens: Array, mp: Vector2, radius: float) -> String:
+## The token nearest to screen point `mp` within `radius` (the tap slop of the gesture layer is added by the caller); {} when none.
+static func hit_token(view: MapView, tokens: Array, mp: Vector2, radius: float) -> Dictionary:
 	var best := radius
-	var found := ""
+	var found := {}
 	var sc := MapZoom.marker_scale(view.zoom)
 	for t in tokens:
 		var d := _screen_pos(view, t, sc, view.zoom).distance_to(mp)
 		if d < best:
 			best = d
-			found = str(t["pid"])
+			found = t
 	return found
+
+## Province id of the token nearest to screen point `mp` within `radius`, or "".
+static func hit_pid(view: MapView, tokens: Array, mp: Vector2, radius: float) -> String:
+	return str(hit_token(view, tokens, mp, radius).get("pid", ""))
 
 ## Anchor of a token: the province point, fanned out sideways when several tokens share the province.
 static func _screen_pos(view: MapView, t: Dictionary, sc: float, z: float) -> Vector2:

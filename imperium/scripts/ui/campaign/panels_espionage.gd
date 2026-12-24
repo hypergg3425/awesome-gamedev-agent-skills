@@ -29,7 +29,7 @@ static func _entries(s: Dictionary, me: String) -> Array:
 		elif DiplomacySystem.borders(s, me, oid):
 			g = "neigh"
 		var lvl := EspionageSystem.level(s, me, oid)
-		var stars := ("   " + "★".repeat(lvl) + "☆".repeat(EspionageSystem.MAX_LEVEL - lvl)) if lvl > 0 else ""
+		var stars := ("   %d/%d" % [lvl, EspionageSystem.MAX_LEVEL]) if lvl > 0 else ""
 		out.append({"id": oid, "label": GS.country_name(s, oid) + stars, "group": g, "ok": EspionageSystem.can_build(s, me, oid)["ok"]})
 	return out
 
@@ -94,16 +94,24 @@ static func _reveal_detail(sheet: Sheet) -> void:
 	if d != null:
 		sheet.scroller.ensure_control_visible(d)
 
+## "Max." (no price) on a network that cannot grow any more; otherwise the verb and the price.
+static func _build_text(s: Dictionary, me: String, tid: String) -> String:
+	var lvl := EspionageSystem.level(s, me, tid)
+	if lvl >= EspionageSystem.MAX_LEVEL:
+		return Loc.t("ESP_MAXED")
+	return "%s (%d)" % [Loc.t("ESP_BUILD") if lvl == 0 else Loc.t("ESP_GROW"), int(EspionageSystem.build_cost(s, me, tid))]
+
 ## What the chosen country is and, if a network cannot be built there, one line saying why.
 static func _pick_detail(parent: Control, s: Dictionary, me: String, tid: String) -> void:
 	var head := UI.label(Loc.tf("ESP_SELECTED", {"name": GS.country_name(s, tid)}), "Value")
 	head.name = "SpyDetail"
 	parent.add_child(head)
 	var chk := EspionageSystem.can_build(s, me, tid)
-	if not chk["ok"]:
+	if not chk["ok"] and str(chk["reason"]) != "ESP_ERR_MAX":
 		parent.add_child(UI.label(NoteFmt.error_text(str(chk["reason"]), chk.get("params", {})), "Tiny", -1, true))
 	var lvl := EspionageSystem.level(s, me, tid)
-	var bt := UI.button("%s (%d)" % [Loc.t("ESP_BUILD") if lvl == 0 else Loc.t("ESP_GROW"), int(EspionageSystem.build_cost(s, me, tid))], func() -> void:
+	parent.add_child(UI.label("%s %d / %d" % [Loc.t("ESP_NET_LEVEL"), lvl, EspionageSystem.MAX_LEVEL], "Small"))
+	var bt := UI.button(_build_text(s, me, tid), func() -> void:
 		_target = tid
 		Game.cmd_spy_build(tid), "Primary" if chk["ok"] else "")
 	bt.disabled = not chk["ok"]
@@ -113,11 +121,12 @@ static func _network_row(parent: Control, s: Dictionary, me: String, tid: String
 	var lvl := EspionageSystem.level(s, me, tid)
 	var h := HBoxContainer.new()
 	h.add_theme_constant_override("separation", 8)
-	var l := UI.label("%s   %s" % [GS.country_name(s, tid), "★".repeat(lvl) + "☆".repeat(EspionageSystem.MAX_LEVEL - lvl)], "Small", -1, true)
+	var l := UI.label(GS.country_name(s, tid), "Small", -1, true)
 	l.size_flags_horizontal = Control.SIZE_EXPAND_FILL
 	h.add_child(l)
+	h.add_child(PipBar.make(lvl, EspionageSystem.MAX_LEVEL))
 	var chk := EspionageSystem.can_build(s, me, tid)
-	var bt := UI.button("%s (%d)" % [Loc.t("ESP_BUILD") if lvl == 0 else Loc.t("ESP_GROW"), int(EspionageSystem.build_cost(s, me, tid))], func() -> void:
+	var bt := UI.button(_build_text(s, me, tid), func() -> void:
 		Game.cmd_spy_build(tid), "Primary" if chk["ok"] else "")
 	bt.disabled = not chk["ok"]
 	bt.custom_minimum_size = Vector2(150, 44)

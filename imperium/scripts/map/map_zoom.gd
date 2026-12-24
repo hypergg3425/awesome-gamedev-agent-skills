@@ -14,6 +14,7 @@ const MID_ZOOM := 1.25
 const HIGH_ZOOM := 3.0
 const COUNTRY_LABEL_MAX := 2.3       # country names fade out above this zoom, province names appear
 const PROVINCE_LABEL_MIN := 2.3
+const PROVINCE_LABEL_MIN_WEB := 3.2   ## province names appear later in a browser (fewer labels per frame)
 const SEA_LABEL_MAX := 3.0
 const RIVER_BIG_MIN := 1.0           # width-3 rivers
 const RIVER_ALL_MIN := 2.6           # every river

@@ -1,0 +1,2653 @@
+{
+ "techs": {
+  "infantry_tactics_6": {
+   "id": "infantry_tactics_6",
+   "line": "infantry_tactics",
+   "branch": "military",
+   "level": 6,
+   "name": {
+    "en": "Networked Infantry",
+    "tr": "Ağ Destekli Piyade"
+   },
+   "line_name": {
+    "en": "Infantry Tactics",
+    "tr": "Piyade Taktikleri"
+   },
+   "cost_rp": 3400,
+   "cost_gold": 850,
+   "prereq": [
+    "infantry_tactics_5"
+   ],
+   "effects": {
+    "inf_atk": 0.132,
+    "inf_def": 0.099
+   },
+   "era": 5,
+   "era_year": 2008,
+   "approximate": true,
+   "desc": {
+    "en": "Soldiers share maps and targets over secure radio networks.",
+    "tr": "Askerler haritaları ve hedefleri güvenli telsiz ağlarıyla paylaşır."
+   }
+  },
+  "infantry_tactics_7": {
+   "id": "infantry_tactics_7",
+   "line": "infantry_tactics",
+   "branch": "military",
+   "level": 7,
+   "name": {
+    "en": "Special-Operations Integration",
+    "tr": "Özel Harekât Entegrasyonu"
+   },
+   "line_name": {
+    "en": "Infantry Tactics",
+    "tr": "Piyade Taktikleri"
+   },
+   "cost_rp": 4200,
+   "cost_gold": 1050,
+   "prereq": [
+    "infantry_tactics_6"
+   ],
+   "effects": {
+    "inf_atk": 0.15,
+    "inf_def": 0.112
+   },
+   "era": 5,
+   "era_year": 2022,
+   "approximate": true,
+   "desc": {
+    "en": "Special forces and drones scout, mark and strike ahead of the line.",
+    "tr": "Özel kuvvetler ve insansız araçlar hat önünde keşif yapar, hedef işaretler ve vurur."
+   }
+  },
+  "cavalry_doctrine_6": {
+   "id": "cavalry_doctrine_6",
+   "line": "cavalry_doctrine",
+   "branch": "military",
+   "level": 6,
+   "name": {
+    "en": "Digitised Armour",
+    "tr": "Sayısallaştırılmış Zırh"
+   },
+   "line_name": {
+    "en": "Cavalry Doctrine",
+    "tr": "Süvari Doktrini"
+   },
+   "cost_rp": 3400,
+   "cost_gold": 850,
+   "prereq": [
+    "cavalry_doctrine_5",
+    "infantry_tactics_5"
+   ],
+   "effects": {
+    "cav_atk": 0.166,
+    "move": 0.067
+   },
+   "era": 5,
+   "era_year": 2010,
+   "approximate": true,
+   "desc": {
+    "en": "Tanks carry battle computers, thermal sights and active protection.",
+    "tr": "Tanklar muharebe bilgisayarı, termal nişangâh ve aktif koruma taşır."
+   }
+  },
+  "cavalry_doctrine_7": {
+   "id": "cavalry_doctrine_7",
+   "line": "cavalry_doctrine",
+   "branch": "military",
+   "level": 7,
+   "name": {
+    "en": "Drone-Supported Manoeuvre",
+    "tr": "İnsansız Araç Destekli Manevra"
+   },
+   "line_name": {
+    "en": "Cavalry Doctrine",
+    "tr": "Süvari Doktrini"
+   },
+   "cost_rp": 4200,
+   "cost_gold": 1050,
+   "prereq": [
+    "cavalry_doctrine_6"
+   ],
+   "effects": {
+    "cav_atk": 0.187,
+    "move": 0.075
+   },
+   "era": 5,
+   "era_year": 2024,
+   "approximate": true,
+   "desc": {
+    "en": "Reconnaissance and loitering drones guide the armoured columns.",
+    "tr": "Keşif ve bekleme modlu insansız araçlar zırhlı kolları yönlendirir."
+   }
+  },
+  "artillery_6": {
+   "id": "artillery_6",
+   "line": "artillery",
+   "branch": "military",
+   "level": 6,
+   "name": {
+    "en": "Guided Rocket Artillery",
+    "tr": "Güdümlü Roketatar"
+   },
+   "line_name": {
+    "en": "Artillery",
+    "tr": "Topçuluk"
+   },
+   "cost_rp": 3400,
+   "cost_gold": 850,
+   "prereq": [
+    "artillery_5",
+    "fortification_5"
+   ],
+   "effects": {
+    "art_atk": 0.166,
+    "siege": 0.166
+   },
+   "era": 5,
+   "era_year": 2008,
+   "approximate": true,
+   "desc": {
+    "en": "Satellite-guided rockets strike far behind the front.",
+    "tr": "Uydu güdümlü roketler cephenin çok gerisini vurur."
+   }
+  },
+  "artillery_7": {
+   "id": "artillery_7",
+   "line": "artillery",
+   "branch": "military",
+   "level": 7,
+   "name": {
+    "en": "Loitering Munitions",
+    "tr": "Bekleme Modlu Mühimmat"
+   },
+   "line_name": {
+    "en": "Artillery",
+    "tr": "Topçuluk"
+   },
+   "cost_rp": 4200,
+   "cost_gold": 1050,
+   "prereq": [
+    "artillery_6"
+   ],
+   "effects": {
+    "art_atk": 0.187,
+    "siege": 0.187
+   },
+   "era": 5,
+   "era_year": 2022,
+   "approximate": true,
+   "desc": {
+    "en": "Cheap drones circle over the battlefield until a target appears.",
+    "tr": "Ucuz insansız araçlar hedef çıkana kadar savaş alanında dolaşır."
+   }
+  },
+  "logistics_6": {
+   "id": "logistics_6",
+   "line": "logistics",
+   "branch": "military",
+   "level": 6,
+   "name": {
+    "en": "Satellite-Tracked Supply",
+    "tr": "Uydu İzlemeli İkmal"
+   },
+   "line_name": {
+    "en": "Logistics",
+    "tr": "Lojistik"
+   },
+   "cost_rp": 3400,
+   "cost_gold": 850,
+   "prereq": [
+    "logistics_5",
+    "infrastructure_5"
+   ],
+   "effects": {
+    "supply": 0.247,
+    "attrition": -0.166
+   },
+   "era": 5,
+   "era_year": 2008,
+   "approximate": true,
+   "desc": {
+    "en": "Every convoy and depot is tracked from orbit.",
+    "tr": "Her konvoy ve depo yörüngeden izlenir."
+   }
+  },
+  "logistics_7": {
+   "id": "logistics_7",
+   "line": "logistics",
+   "branch": "military",
+   "level": 7,
+   "name": {
+    "en": "Automated Sustainment",
+    "tr": "Otomatik İdame"
+   },
+   "line_name": {
+    "en": "Logistics",
+    "tr": "Lojistik"
+   },
+   "cost_rp": 4200,
+   "cost_gold": 1050,
+   "prereq": [
+    "logistics_6"
+   ],
+   "effects": {
+    "supply": 0.28,
+    "attrition": -0.187
+   },
+   "era": 5,
+   "era_year": 2024,
+   "approximate": true,
+   "desc": {
+    "en": "Software forecasts shortages and reroutes supplies before they bite.",
+    "tr": "Yazılım eksikleri önceden hesaplar, ikmali sorun çıkmadan yönlendirir."
+   }
+  },
+  "fortification_6": {
+   "id": "fortification_6",
+   "line": "fortification",
+   "branch": "military",
+   "level": 6,
+   "name": {
+    "en": "Missile Defence Shield",
+    "tr": "Füze Savunma Kalkanı"
+   },
+   "line_name": {
+    "en": "Fortification",
+    "tr": "Tahkimat"
+   },
+   "cost_rp": 3400,
+   "cost_gold": 850,
+   "prereq": [
+    "fortification_5"
+   ],
+   "effects": {
+    "fort_def": 0.247,
+    "siege_def": 0.166
+   },
+   "era": 5,
+   "era_year": 2010,
+   "approximate": true,
+   "desc": {
+    "en": "Interceptors and radars cover cities and bases against missile strikes.",
+    "tr": "Önleyiciler ve radarlar şehirleri ve üsleri füze saldırısına karşı korur."
+   }
+  },
+  "fortification_7": {
+   "id": "fortification_7",
+   "line": "fortification",
+   "branch": "military",
+   "level": 7,
+   "name": {
+    "en": "Layered Counter-Drone Defence",
+    "tr": "Katmanlı İnsansız Araç Savunması"
+   },
+   "line_name": {
+    "en": "Fortification",
+    "tr": "Tahkimat"
+   },
+   "cost_rp": 4200,
+   "cost_gold": 1050,
+   "prereq": [
+    "fortification_6"
+   ],
+   "effects": {
+    "fort_def": 0.28,
+    "siege_def": 0.187
+   },
+   "era": 5,
+   "era_year": 2024,
+   "approximate": true,
+   "desc": {
+    "en": "Jammers, guns and lasers form layers against swarms of drones.",
+    "tr": "Bozucular, toplar ve lazerler insansız araç sürülerine karşı katmanlar oluşturur."
+   }
+  },
+  "naval_warfare_6": {
+   "id": "naval_warfare_6",
+   "line": "naval_warfare",
+   "branch": "military",
+   "level": 6,
+   "name": {
+    "en": "Low-Observable Warships",
+    "tr": "Düşük Görünürlüklü Savaş Gemileri"
+   },
+   "line_name": {
+    "en": "Naval Warfare",
+    "tr": "Deniz Harbi"
+   },
+   "cost_rp": 3400,
+   "cost_gold": 850,
+   "prereq": [
+    "naval_warfare_5",
+    "logistics_5"
+   ],
+   "effects": {
+    "naval_atk": 0.199,
+    "naval_transport": 0.166
+   },
+   "era": 5,
+   "era_year": 2010,
+   "approximate": true,
+   "desc": {
+    "en": "Hulls and sensors designed to be hard to detect.",
+    "tr": "Yakalanması zor olacak şekilde tasarlanmış gövde ve sensörler."
+   }
+  },
+  "naval_warfare_7": {
+   "id": "naval_warfare_7",
+   "line": "naval_warfare",
+   "branch": "military",
+   "level": 7,
+   "name": {
+    "en": "Unmanned Naval Systems",
+    "tr": "İnsansız Deniz Sistemleri"
+   },
+   "line_name": {
+    "en": "Naval Warfare",
+    "tr": "Deniz Harbi"
+   },
+   "cost_rp": 4200,
+   "cost_gold": 1050,
+   "prereq": [
+    "naval_warfare_6"
+   ],
+   "effects": {
+    "naval_atk": 0.225,
+    "naval_transport": 0.187
+   },
+   "era": 5,
+   "era_year": 2024,
+   "approximate": true,
+   "desc": {
+    "en": "Drone boats and underwater vehicles scout and strike at sea.",
+    "tr": "İnsansız botlar ve su altı araçları denizde keşif yapar ve vurur."
+   }
+  },
+  "agriculture_6": {
+   "id": "agriculture_6",
+   "line": "agriculture",
+   "branch": "economic",
+   "level": 6,
+   "name": {
+    "en": "Precision Agriculture",
+    "tr": "Hassas Tarım"
+   },
+   "line_name": {
+    "en": "Agriculture",
+    "tr": "Tarım"
+   },
+   "cost_rp": 3400,
+   "cost_gold": 850,
+   "prereq": [
+    "agriculture_5"
+   ],
+   "effects": {
+    "food": 0.199,
+    "pop_growth": 0.049
+   },
+   "era": 5,
+   "era_year": 2010,
+   "approximate": true,
+   "desc": {
+    "en": "Satellite maps and sensors feed each field exactly what it needs.",
+    "tr": "Uydu haritaları ve sensörler her tarlaya tam ihtiyacı kadar girdi verir."
+   }
+  },
+  "agriculture_7": {
+   "id": "agriculture_7",
+   "line": "agriculture",
+   "branch": "economic",
+   "level": 7,
+   "name": {
+    "en": "Climate-Smart Farming",
+    "tr": "İklime Duyarlı Tarım"
+   },
+   "line_name": {
+    "en": "Agriculture",
+    "tr": "Tarım"
+   },
+   "cost_rp": 4200,
+   "cost_gold": 1050,
+   "prereq": [
+    "agriculture_6"
+   ],
+   "effects": {
+    "food": 0.225,
+    "pop_growth": 0.056
+   },
+   "era": 5,
+   "era_year": 2024,
+   "approximate": true,
+   "desc": {
+    "en": "Drought-resistant crops and vertical farms steady the harvest.",
+    "tr": "Kuraklığa dayanıklı ürünler ve dikey çiftlikler hasadı istikrarlı kılar."
+   }
+  },
+  "trade_6": {
+   "id": "trade_6",
+   "line": "trade",
+   "branch": "economic",
+   "level": 6,
+   "name": {
+    "en": "E-Commerce Platforms",
+    "tr": "Elektronik Ticaret Platformları"
+   },
+   "line_name": {
+    "en": "Trade",
+    "tr": "Ticaret"
+   },
+   "cost_rp": 3400,
+   "cost_gold": 850,
+   "prereq": [
+    "trade_5",
+    "banking_5"
+   ],
+   "effects": {
+    "trade": 0.199,
+    "tariff": 0.033
+   },
+   "era": 5,
+   "era_year": 2012,
+   "approximate": true,
+   "desc": {
+    "en": "Online marketplaces connect small producers with world buyers.",
+    "tr": "Çevrim içi pazarlar küçük üreticileri dünya alıcılarıyla buluşturur."
+   }
+  },
+  "trade_7": {
+   "id": "trade_7",
+   "line": "trade",
+   "branch": "economic",
+   "level": 7,
+   "name": {
+    "en": "Digital Trade Corridors",
+    "tr": "Dijital Ticaret Koridorları"
+   },
+   "line_name": {
+    "en": "Trade",
+    "tr": "Ticaret"
+   },
+   "cost_rp": 4200,
+   "cost_gold": 1050,
+   "prereq": [
+    "trade_6"
+   ],
+   "effects": {
+    "trade": 0.225,
+    "tariff": 0.038
+   },
+   "era": 5,
+   "era_year": 2024,
+   "approximate": true,
+   "desc": {
+    "en": "Paperless customs and tracked cargo speed up every border.",
+    "tr": "Kâğıtsız gümrük ve izlenen yükler her sınırı hızlandırır."
+   }
+  },
+  "banking_6": {
+   "id": "banking_6",
+   "line": "banking",
+   "branch": "economic",
+   "level": 6,
+   "name": {
+    "en": "Mobile and Instant Payments",
+    "tr": "Mobil ve Anlık Ödemeler"
+   },
+   "line_name": {
+    "en": "Banking",
+    "tr": "Bankacılık"
+   },
+   "cost_rp": 3400,
+   "cost_gold": 850,
+   "prereq": [
+    "banking_5",
+    "trade_5"
+   ],
+   "effects": {
+    "interest": -0.199,
+    "credit": 0.247
+   },
+   "era": 5,
+   "era_year": 2012,
+   "approximate": true,
+   "desc": {
+    "en": "Money moves in seconds between any two accounts.",
+    "tr": "Para iki hesap arasında saniyeler içinde hareket eder."
+   }
+  },
+  "banking_7": {
+   "id": "banking_7",
+   "line": "banking",
+   "branch": "economic",
+   "level": 7,
+   "name": {
+    "en": "Digital Central-Bank Money",
+    "tr": "Dijital Merkez Bankası Parası"
+   },
+   "line_name": {
+    "en": "Banking",
+    "tr": "Bankacılık"
+   },
+   "cost_rp": 4200,
+   "cost_gold": 1050,
+   "prereq": [
+    "banking_6"
+   ],
+   "effects": {
+    "interest": -0.225,
+    "credit": 0.28
+   },
+   "era": 5,
+   "era_year": 2024,
+   "approximate": true,
+   "desc": {
+    "en": "The state issues a digital currency alongside cash.",
+    "tr": "Devlet nakdin yanında dijital bir para birimi çıkarır."
+   }
+  },
+  "industry_6": {
+   "id": "industry_6",
+   "line": "industry",
+   "branch": "economic",
+   "level": 6,
+   "name": {
+    "en": "Additive Manufacturing",
+    "tr": "Eklemeli Üretim"
+   },
+   "line_name": {
+    "en": "Industrial Production",
+    "tr": "Sanayi Üretimi"
+   },
+   "cost_rp": 3400,
+   "cost_gold": 850,
+   "prereq": [
+    "industry_5",
+    "resource_extraction_5"
+   ],
+   "effects": {
+    "prod": 0.166,
+    "build_cost": -0.067
+   },
+   "era": 5,
+   "era_year": 2012,
+   "approximate": true,
+   "desc": {
+    "en": "Three-dimensional printing makes parts where they are needed.",
+    "tr": "Üç boyutlu baskı parçaları ihtiyaç duyulan yerde üretir."
+   }
+  },
+  "industry_7": {
+   "id": "industry_7",
+   "line": "industry",
+   "branch": "economic",
+   "level": 7,
+   "name": {
+    "en": "Smart Factories",
+    "tr": "Akıllı Fabrikalar"
+   },
+   "line_name": {
+    "en": "Industrial Production",
+    "tr": "Sanayi Üretimi"
+   },
+   "cost_rp": 4200,
+   "cost_gold": 1050,
+   "prereq": [
+    "industry_6"
+   ],
+   "effects": {
+    "prod": 0.187,
+    "build_cost": -0.075
+   },
+   "era": 5,
+   "era_year": 2024,
+   "approximate": true,
+   "desc": {
+    "en": "Connected machines and robots adjust production on their own.",
+    "tr": "Birbirine bağlı makineler ve robotlar üretimi kendiliğinden ayarlar."
+   }
+  },
+  "infrastructure_6": {
+   "id": "infrastructure_6",
+   "line": "infrastructure",
+   "branch": "economic",
+   "level": 6,
+   "name": {
+    "en": "Fibre and Mobile Networks",
+    "tr": "Fiber ve Mobil Ağlar"
+   },
+   "line_name": {
+    "en": "Infrastructure",
+    "tr": "Altyapı"
+   },
+   "cost_rp": 3400,
+   "cost_gold": 850,
+   "prereq": [
+    "infrastructure_5"
+   ],
+   "effects": {
+    "infra": 0.247,
+    "build_speed": 0.083
+   },
+   "era": 5,
+   "era_year": 2012,
+   "approximate": true,
+   "desc": {
+    "en": "High-speed data links reach cities and villages alike.",
+    "tr": "Yüksek hızlı veri bağlantıları şehirlere ve köylere ulaşır."
+   }
+  },
+  "infrastructure_7": {
+   "id": "infrastructure_7",
+   "line": "infrastructure",
+   "branch": "economic",
+   "level": 7,
+   "name": {
+    "en": "Smart Grids and Renewable Energy",
+    "tr": "Akıllı Şebekeler ve Yenilenebilir Enerji"
+   },
+   "line_name": {
+    "en": "Infrastructure",
+    "tr": "Altyapı"
+   },
+   "cost_rp": 4200,
+   "cost_gold": 1050,
+   "prereq": [
+    "infrastructure_6"
+   ],
+   "effects": {
+    "infra": 0.28,
+    "build_speed": 0.094
+   },
+   "era": 5,
+   "era_year": 2022,
+   "approximate": true,
+   "desc": {
+    "en": "Wind, solar and storage feed a grid that balances itself.",
+    "tr": "Rüzgâr, güneş ve depolama kendini dengeleyen bir şebekeyi besler."
+   }
+  },
+  "resource_extraction_6": {
+   "id": "resource_extraction_6",
+   "line": "resource_extraction",
+   "branch": "economic",
+   "level": 6,
+   "name": {
+    "en": "Recycling and Rare-Earth Supply",
+    "tr": "Geri Dönüşüm ve Nadir Toprak Tedariki"
+   },
+   "line_name": {
+    "en": "Resource Extraction",
+    "tr": "Kaynak Çıkarımı"
+   },
+   "cost_rp": 3400,
+   "cost_gold": 850,
+   "prereq": [
+    "resource_extraction_5"
+   ],
+   "effects": {
+    "mine": 0.247
+   },
+   "era": 5,
+   "era_year": 2012,
+   "approximate": true,
+   "desc": {
+    "en": "Scrap is recovered and rare minerals are sourced for electronics.",
+    "tr": "Hurda geri kazanılır, elektronik için nadir mineraller temin edilir."
+   }
+  },
+  "resource_extraction_7": {
+   "id": "resource_extraction_7",
+   "line": "resource_extraction",
+   "branch": "economic",
+   "level": 7,
+   "name": {
+    "en": "Offshore Wind and Solar Farms",
+    "tr": "Açık Deniz Rüzgârı ve Güneş Çiftlikleri"
+   },
+   "line_name": {
+    "en": "Resource Extraction",
+    "tr": "Kaynak Çıkarımı"
+   },
+   "cost_rp": 4200,
+   "cost_gold": 1050,
+   "prereq": [
+    "resource_extraction_6"
+   ],
+   "effects": {
+    "mine": 0.28
+   },
+   "era": 5,
+   "era_year": 2024,
+   "approximate": true,
+   "desc": {
+    "en": "Large renewable plants replace coal and gas for power.",
+    "tr": "Büyük yenilenebilir santraller elektrik üretiminde kömür ve gazın yerini alır."
+   }
+  },
+  "bureaucracy_6": {
+   "id": "bureaucracy_6",
+   "line": "bureaucracy",
+   "branch": "administration",
+   "level": 6,
+   "name": {
+    "en": "Digital Identity and Records",
+    "tr": "Dijital Kimlik ve Kayıtlar"
+   },
+   "line_name": {
+    "en": "Bureaucracy",
+    "tr": "Bürokrasi"
+   },
+   "cost_rp": 3400,
+   "cost_gold": 850,
+   "prereq": [
+    "bureaucracy_5"
+   ],
+   "effects": {
+    "admin_cap": 0.247,
+    "corruption": -0.132
+   },
+   "era": 5,
+   "era_year": 2012,
+   "approximate": true,
+   "desc": {
+    "en": "Citizens deal with the state through one secure digital identity.",
+    "tr": "Vatandaşlar devletle tek ve güvenli bir dijital kimlik üzerinden işlem yapar."
+   }
+  },
+  "bureaucracy_7": {
+   "id": "bureaucracy_7",
+   "line": "bureaucracy",
+   "branch": "administration",
+   "level": 7,
+   "name": {
+    "en": "Automated Public Services",
+    "tr": "Otomatik Kamu Hizmetleri"
+   },
+   "line_name": {
+    "en": "Bureaucracy",
+    "tr": "Bürokrasi"
+   },
+   "cost_rp": 4200,
+   "cost_gold": 1050,
+   "prereq": [
+    "bureaucracy_6"
+   ],
+   "effects": {
+    "admin_cap": 0.28,
+    "corruption": -0.15
+   },
+   "era": 5,
+   "era_year": 2024,
+   "approximate": true,
+   "desc": {
+    "en": "Routine permits and payments are handled without queues.",
+    "tr": "Rutin izin ve ödemeler sıra beklemeden halledilir."
+   }
+  },
+  "taxation_6": {
+   "id": "taxation_6",
+   "line": "taxation",
+   "branch": "administration",
+   "level": 6,
+   "name": {
+    "en": "Real-Time Tax Reporting",
+    "tr": "Anlık Vergi Bildirimi"
+   },
+   "line_name": {
+    "en": "Taxation",
+    "tr": "Vergilendirme"
+   },
+   "cost_rp": 3400,
+   "cost_gold": 850,
+   "prereq": [
+    "taxation_5",
+    "bureaucracy_5"
+   ],
+   "effects": {
+    "tax": 0.166
+   },
+   "era": 5,
+   "era_year": 2014,
+   "approximate": true,
+   "desc": {
+    "en": "Sales and payroll reach the revenue service as they happen.",
+    "tr": "Satış ve bordro verileri gerçekleştiği anda gelir idaresine ulaşır."
+   }
+  },
+  "taxation_7": {
+   "id": "taxation_7",
+   "line": "taxation",
+   "branch": "administration",
+   "level": 7,
+   "name": {
+    "en": "Digital Services Taxation",
+    "tr": "Dijital Hizmet Vergilendirmesi"
+   },
+   "line_name": {
+    "en": "Taxation",
+    "tr": "Vergilendirme"
+   },
+   "cost_rp": 4200,
+   "cost_gold": 1050,
+   "prereq": [
+    "taxation_6"
+   ],
+   "effects": {
+    "tax": 0.187
+   },
+   "era": 5,
+   "era_year": 2024,
+   "approximate": true,
+   "desc": {
+    "en": "Online platforms and cross-border services pay their share.",
+    "tr": "Çevrim içi platformlar ve sınır ötesi hizmetler paylarını öder."
+   }
+  },
+  "public_admin_6": {
+   "id": "public_admin_6",
+   "line": "public_admin",
+   "branch": "administration",
+   "level": 6,
+   "name": {
+    "en": "Smart-City Administration",
+    "tr": "Akıllı Şehir İdaresi"
+   },
+   "line_name": {
+    "en": "Public Administration",
+    "tr": "Kamu İdaresi"
+   },
+   "cost_rp": 3400,
+   "cost_gold": 850,
+   "prereq": [
+    "public_admin_5",
+    "bureaucracy_5"
+   ],
+   "effects": {
+    "stability": 1.656,
+    "unrest": -0.132
+   },
+   "era": 5,
+   "era_year": 2014,
+   "approximate": true,
+   "desc": {
+    "en": "Sensors and open data help cities run transport and services.",
+    "tr": "Sensörler ve açık veri şehirlerin ulaşım ve hizmetleri yönetmesine yardım eder."
+   }
+  },
+  "public_admin_7": {
+   "id": "public_admin_7",
+   "line": "public_admin",
+   "branch": "administration",
+   "level": 7,
+   "name": {
+    "en": "Resilient Emergency Services",
+    "tr": "Dirençli Acil Durum Hizmetleri"
+   },
+   "line_name": {
+    "en": "Public Administration",
+    "tr": "Kamu İdaresi"
+   },
+   "cost_rp": 4200,
+   "cost_gold": 1050,
+   "prereq": [
+    "public_admin_6"
+   ],
+   "effects": {
+    "stability": 1.872,
+    "unrest": -0.15
+   },
+   "era": 5,
+   "era_year": 2024,
+   "approximate": true,
+   "desc": {
+    "en": "Early warning and rapid response limit the damage of crises.",
+    "tr": "Erken uyarı ve hızlı müdahale krizlerin zararını sınırlar."
+   }
+  },
+  "centralization_6": {
+   "id": "centralization_6",
+   "line": "centralization",
+   "branch": "administration",
+   "level": 6,
+   "name": {
+    "en": "Crisis Management Centres",
+    "tr": "Kriz Yönetim Merkezleri"
+   },
+   "line_name": {
+    "en": "Centralization",
+    "tr": "Merkezileşme"
+   },
+   "cost_rp": 3400,
+   "cost_gold": 850,
+   "prereq": [
+    "centralization_5",
+    "bureaucracy_5"
+   ],
+   "effects": {
+    "legit": 0.667,
+    "reform_cost": -0.132
+   },
+   "era": 5,
+   "era_year": 2012,
+   "approximate": true,
+   "desc": {
+    "en": "A single operations room coordinates ministries in an emergency.",
+    "tr": "Tek bir harekât odası acil durumda bakanlıkları eşgüdümler."
+   }
+  },
+  "centralization_7": {
+   "id": "centralization_7",
+   "line": "centralization",
+   "branch": "administration",
+   "level": 7,
+   "name": {
+    "en": "Automated Command Systems",
+    "tr": "Otomatik Komuta Sistemleri"
+   },
+   "line_name": {
+    "en": "Centralization",
+    "tr": "Merkezileşme"
+   },
+   "cost_rp": 4200,
+   "cost_gold": 1050,
+   "prereq": [
+    "centralization_6"
+   ],
+   "effects": {
+    "legit": 0.754,
+    "reform_cost": -0.15
+   },
+   "era": 5,
+   "era_year": 2024,
+   "approximate": true,
+   "desc": {
+    "en": "Decision-support software merges reports and proposes orders to the staff.",
+    "tr": "Karar destek yazılımı raporları birleştirir ve kurmaylara emir önerir."
+   }
+  },
+  "legal_reform_6": {
+   "id": "legal_reform_6",
+   "line": "legal_reform",
+   "branch": "administration",
+   "level": 6,
+   "name": {
+    "en": "Cyber and Data Law",
+    "tr": "Siber ve Veri Hukuku"
+   },
+   "line_name": {
+    "en": "Legal Reform",
+    "tr": "Hukuk Reformu"
+   },
+   "cost_rp": 3400,
+   "cost_gold": 850,
+   "prereq": [
+    "legal_reform_5",
+    "public_admin_5"
+   ],
+   "effects": {
+    "stability": 1.656,
+    "diplo": 0.132
+   },
+   "era": 5,
+   "era_year": 2014,
+   "approximate": true,
+   "desc": {
+    "en": "Clear rules for data, networks and online crime.",
+    "tr": "Veri, ağlar ve çevrim içi suçlar için açık kurallar."
+   }
+  },
+  "legal_reform_7": {
+   "id": "legal_reform_7",
+   "line": "legal_reform",
+   "branch": "administration",
+   "level": 7,
+   "name": {
+    "en": "Arms-Control Verification",
+    "tr": "Silah Kontrolü Denetimi"
+   },
+   "line_name": {
+    "en": "Legal Reform",
+    "tr": "Hukuk Reformu"
+   },
+   "cost_rp": 4200,
+   "cost_gold": 1050,
+   "prereq": [
+    "legal_reform_6"
+   ],
+   "effects": {
+    "stability": 1.872,
+    "diplo": 0.15
+   },
+   "era": 5,
+   "era_year": 2024,
+   "approximate": true,
+   "desc": {
+    "en": "Inspections and treaties keep the great powers in check.",
+    "tr": "Denetimler ve antlaşmalar büyük güçleri dengede tutar."
+   }
+  },
+  "education_6": {
+   "id": "education_6",
+   "line": "education",
+   "branch": "society",
+   "level": 6,
+   "name": {
+    "en": "Online Learning",
+    "tr": "Çevrim İçi Öğrenim"
+   },
+   "line_name": {
+    "en": "Education",
+    "tr": "Eğitim"
+   },
+   "cost_rp": 3400,
+   "cost_gold": 850,
+   "prereq": [
+    "education_5"
+   ],
+   "effects": {
+    "research": 0.199,
+    "literacy": 0.049
+   },
+   "era": 5,
+   "era_year": 2012,
+   "approximate": true,
+   "desc": {
+    "en": "Lessons and degrees reach students wherever they live.",
+    "tr": "Dersler ve diplomalar öğrencilere yaşadıkları yerde ulaşır."
+   }
+  },
+  "education_7": {
+   "id": "education_7",
+   "line": "education",
+   "branch": "society",
+   "level": 7,
+   "name": {
+    "en": "Digital Skills Programmes",
+    "tr": "Dijital Beceri Programları"
+   },
+   "line_name": {
+    "en": "Education",
+    "tr": "Eğitim"
+   },
+   "cost_rp": 4200,
+   "cost_gold": 1050,
+   "prereq": [
+    "education_6"
+   ],
+   "effects": {
+    "research": 0.225,
+    "literacy": 0.056
+   },
+   "era": 5,
+   "era_year": 2024,
+   "approximate": true,
+   "desc": {
+    "en": "Every worker can retrain for the connected economy.",
+    "tr": "Her çalışan bağlantılı ekonomi için yeniden eğitim alabilir."
+   }
+  },
+  "medicine_6": {
+   "id": "medicine_6",
+   "line": "medicine",
+   "branch": "society",
+   "level": 6,
+   "name": {
+    "en": "Genomic Medicine",
+    "tr": "Genom Tıbbı"
+   },
+   "line_name": {
+    "en": "Medicine",
+    "tr": "Tıp"
+   },
+   "cost_rp": 3400,
+   "cost_gold": 850,
+   "prereq": [
+    "medicine_5",
+    "education_5"
+   ],
+   "effects": {
+    "disease": -0.247,
+    "pop_growth": 0.033
+   },
+   "era": 5,
+   "era_year": 2012,
+   "approximate": true,
+   "desc": {
+    "en": "Treatments are tailored to the patient's genes.",
+    "tr": "Tedaviler hastanın genlerine göre uyarlanır."
+   }
+  },
+  "medicine_7": {
+   "id": "medicine_7",
+   "line": "medicine",
+   "branch": "society",
+   "level": 7,
+   "name": {
+    "en": "Remote Care and mRNA Vaccines",
+    "tr": "Uzaktan Bakım ve mRNA Aşıları"
+   },
+   "line_name": {
+    "en": "Medicine",
+    "tr": "Tıp"
+   },
+   "cost_rp": 4200,
+   "cost_gold": 1050,
+   "prereq": [
+    "medicine_6"
+   ],
+   "effects": {
+    "disease": -0.28,
+    "pop_growth": 0.038
+   },
+   "era": 5,
+   "era_year": 2022,
+   "approximate": true,
+   "desc": {
+    "en": "Fast-developed vaccines and telemedicine protect the population.",
+    "tr": "Hızla geliştirilen aşılar ve uzaktan sağlık hizmeti nüfusu korur."
+   }
+  },
+  "printing_6": {
+   "id": "printing_6",
+   "line": "printing",
+   "branch": "society",
+   "level": 6,
+   "name": {
+    "en": "Social Media and Streaming",
+    "tr": "Sosyal Medya ve Yayın Akışı"
+   },
+   "line_name": {
+    "en": "Printing",
+    "tr": "Matbaa"
+   },
+   "cost_rp": 3400,
+   "cost_gold": 850,
+   "prereq": [
+    "printing_5",
+    "education_5"
+   ],
+   "effects": {
+    "literacy": 0.067,
+    "prestige": 0.083
+   },
+   "era": 5,
+   "era_year": 2012,
+   "approximate": true,
+   "desc": {
+    "en": "News and entertainment reach every phone at once.",
+    "tr": "Haber ve eğlence aynı anda her telefona ulaşır."
+   }
+  },
+  "printing_7": {
+   "id": "printing_7",
+   "line": "printing",
+   "branch": "society",
+   "level": 7,
+   "name": {
+    "en": "Cyber Defence and Information Integrity",
+    "tr": "Siber Savunma ve Bilgi Bütünlüğü"
+   },
+   "line_name": {
+    "en": "Printing",
+    "tr": "Matbaa"
+   },
+   "cost_rp": 4200,
+   "cost_gold": 1050,
+   "prereq": [
+    "printing_6"
+   ],
+   "effects": {
+    "literacy": 0.075,
+    "prestige": 0.094
+   },
+   "era": 5,
+   "era_year": 2024,
+   "approximate": true,
+   "desc": {
+    "en": "Networks are guarded and false reports are countered.",
+    "tr": "Ağlar korunur, yanlış haberlere karşı önlem alınır."
+   }
+  },
+  "engineering_6": {
+   "id": "engineering_6",
+   "line": "engineering",
+   "branch": "society",
+   "level": 6,
+   "name": {
+    "en": "Satellite Navigation and Mapping",
+    "tr": "Uydu Seyrüseferi ve Haritalama"
+   },
+   "line_name": {
+    "en": "Engineering",
+    "tr": "Mühendislik"
+   },
+   "cost_rp": 3400,
+   "cost_gold": 850,
+   "prereq": [
+    "engineering_5",
+    "education_5"
+   ],
+   "effects": {
+    "build_cost": -0.099,
+    "build_speed": 0.099
+   },
+   "era": 5,
+   "era_year": 2010,
+   "approximate": true,
+   "desc": {
+    "en": "Exact positions guide builders, fleets and farmers.",
+    "tr": "Kesin konumlar inşaatçılara, filolara ve çiftçilere yol gösterir."
+   }
+  },
+  "engineering_7": {
+   "id": "engineering_7",
+   "line": "engineering",
+   "branch": "society",
+   "level": 7,
+   "name": {
+    "en": "Space-Based Reconnaissance",
+    "tr": "Uzay Tabanlı Keşif"
+   },
+   "line_name": {
+    "en": "Engineering",
+    "tr": "Mühendislik"
+   },
+   "cost_rp": 4200,
+   "cost_gold": 1050,
+   "prereq": [
+    "engineering_6"
+   ],
+   "effects": {
+    "build_cost": -0.112,
+    "build_speed": 0.112
+   },
+   "era": 5,
+   "era_year": 2024,
+   "approximate": true,
+   "desc": {
+    "en": "Satellites watch roads, ports and borders from orbit.",
+    "tr": "Uydular yolları, limanları ve sınırları yörüngeden izler."
+   }
+  },
+  "science_6": {
+   "id": "science_6",
+   "line": "science",
+   "branch": "society",
+   "level": 6,
+   "name": {
+    "en": "Quantum and Materials Research",
+    "tr": "Kuantum ve Malzeme Araştırması"
+   },
+   "line_name": {
+    "en": "Scientific Development",
+    "tr": "Bilimsel Gelişme"
+   },
+   "cost_rp": 3400,
+   "cost_gold": 850,
+   "prereq": [
+    "science_5",
+    "printing_5"
+   ],
+   "effects": {
+    "research": 0.247
+   },
+   "era": 5,
+   "era_year": 2016,
+   "approximate": true,
+   "desc": {
+    "en": "New materials and devices come out of advanced laboratories.",
+    "tr": "Gelişmiş laboratuvarlardan yeni malzemeler ve cihazlar çıkar."
+   }
+  },
+  "science_7": {
+   "id": "science_7",
+   "line": "science",
+   "branch": "society",
+   "level": 7,
+   "name": {
+    "en": "Computational Research Clusters",
+    "tr": "Hesaplamalı Araştırma Kümeleri"
+   },
+   "line_name": {
+    "en": "Scientific Development",
+    "tr": "Bilimsel Gelişme"
+   },
+   "cost_rp": 4200,
+   "cost_gold": 1050,
+   "prereq": [
+    "science_6"
+   ],
+   "effects": {
+    "research": 0.28
+   },
+   "era": 5,
+   "era_year": 2024,
+   "approximate": true,
+   "desc": {
+    "en": "Vast computing power simulates experiments before they are built.",
+    "tr": "Büyük işlem gücü deneyleri kurulmadan önce benzetir."
+   }
+  },
+  "culture_6": {
+   "id": "culture_6",
+   "line": "culture",
+   "branch": "society",
+   "level": 6,
+   "name": {
+    "en": "Digital Heritage and Tourism",
+    "tr": "Dijital Miras ve Turizm"
+   },
+   "line_name": {
+    "en": "Cultural Advancement",
+    "tr": "Kültürel Gelişim"
+   },
+   "cost_rp": 3400,
+   "cost_gold": 850,
+   "prereq": [
+    "culture_5",
+    "education_5"
+   ],
+   "effects": {
+    "prestige": 0.132,
+    "happiness": 3.335
+   },
+   "era": 5,
+   "era_year": 2012,
+   "approximate": true,
+   "desc": {
+    "en": "Museums and monuments reach visitors at home and abroad.",
+    "tr": "Müzeler ve anıtlar yurt içi ve yurt dışı ziyaretçilere ulaşır."
+   }
+  },
+  "culture_7": {
+   "id": "culture_7",
+   "line": "culture",
+   "branch": "society",
+   "level": 7,
+   "name": {
+    "en": "Creator Economy",
+    "tr": "İçerik Üreticisi Ekonomisi"
+   },
+   "line_name": {
+    "en": "Cultural Advancement",
+    "tr": "Kültürel Gelişim"
+   },
+   "cost_rp": 4200,
+   "cost_gold": 1050,
+   "prereq": [
+    "culture_6"
+   ],
+   "effects": {
+    "prestige": 0.15,
+    "happiness": 3.77
+   },
+   "era": 5,
+   "era_year": 2024,
+   "approximate": true,
+   "desc": {
+    "en": "Independent artists and studios find world audiences.",
+    "tr": "Bağımsız sanatçılar ve stüdyolar dünya çapında izleyici bulur."
+   }
+  },
+  "infantry_tactics_c": {
+   "id": "infantry_tactics_c",
+   "line": "infantry_tactics",
+   "branch": "military",
+   "level": 5,
+   "name": {
+    "en": "Special Forces",
+    "tr": "Özel Kuvvetler"
+   },
+   "line_name": {
+    "en": "Infantry Tactics",
+    "tr": "Piyade Taktikleri"
+   },
+   "cost_rp": 1900,
+   "cost_gold": 475,
+   "prereq": [
+    "infantry_tactics_5"
+   ],
+   "effects": {
+    "inf_atk": 0.05,
+    "spy_net": 0.05
+   },
+   "era": 5,
+   "era_year": 2000,
+   "spec": true,
+   "approximate": true,
+   "desc": {
+    "en": "Small elite teams raid, scout and sabotage deep in enemy land.",
+    "tr": "Küçük seçkin ekipler düşman topraklarının derininde baskın, keşif ve sabotaj yapar."
+   }
+  },
+  "cavalry_doctrine_c": {
+   "id": "cavalry_doctrine_c",
+   "line": "cavalry_doctrine",
+   "branch": "military",
+   "level": 5,
+   "name": {
+    "en": "Attack Helicopters",
+    "tr": "Taarruz Helikopterleri"
+   },
+   "line_name": {
+    "en": "Cavalry Doctrine",
+    "tr": "Süvari Doktrini"
+   },
+   "cost_rp": 1900,
+   "cost_gold": 475,
+   "prereq": [
+    "cavalry_doctrine_5"
+   ],
+   "effects": {
+    "cav_atk": 0.06,
+    "move": 0.04
+   },
+   "era": 5,
+   "era_year": 1995,
+   "spec": true,
+   "approximate": true,
+   "desc": {
+    "en": "Armed helicopters hunt armour and strike from unexpected angles.",
+    "tr": "Silahlı helikopterler zırhlı araçları avlar ve beklenmedik yönlerden vurur."
+   }
+  },
+  "artillery_c": {
+   "id": "artillery_c",
+   "line": "artillery",
+   "branch": "military",
+   "level": 5,
+   "name": {
+    "en": "Counter-Battery Radar",
+    "tr": "Karşı Batarya Radarı"
+   },
+   "line_name": {
+    "en": "Artillery",
+    "tr": "Topçuluk"
+   },
+   "cost_rp": 1900,
+   "cost_gold": 475,
+   "prereq": [
+    "artillery_5"
+   ],
+   "effects": {
+    "art_atk": 0.05,
+    "siege_def": 0.04
+   },
+   "era": 5,
+   "era_year": 2000,
+   "spec": true,
+   "approximate": true,
+   "desc": {
+    "en": "Radars trace incoming shells back to the guns that fired them.",
+    "tr": "Radarlar gelen mermilerin izini atıldığı toplara kadar sürer."
+   }
+  },
+  "logistics_c": {
+   "id": "logistics_c",
+   "line": "logistics",
+   "branch": "military",
+   "level": 5,
+   "name": {
+    "en": "Strategic Airlift",
+    "tr": "Stratejik Hava Taşımacılığı"
+   },
+   "line_name": {
+    "en": "Logistics",
+    "tr": "Lojistik"
+   },
+   "cost_rp": 1900,
+   "cost_gold": 475,
+   "prereq": [
+    "logistics_5"
+   ],
+   "effects": {
+    "supply": 0.06,
+    "move": 0.04
+   },
+   "era": 5,
+   "era_year": 1990,
+   "spec": true,
+   "approximate": true,
+   "desc": {
+    "en": "Heavy transport aircraft move troops and stores across continents.",
+    "tr": "Ağır nakliye uçakları birlik ve malzemeyi kıtalar arasında taşır."
+   }
+  },
+  "fortification_c": {
+   "id": "fortification_c",
+   "line": "fortification",
+   "branch": "military",
+   "level": 5,
+   "name": {
+    "en": "Electronic Warfare",
+    "tr": "Elektronik Harp"
+   },
+   "line_name": {
+    "en": "Fortification",
+    "tr": "Tahkimat"
+   },
+   "cost_rp": 1900,
+   "cost_gold": 475,
+   "prereq": [
+    "fortification_5"
+   ],
+   "effects": {
+    "fort_def": 0.05,
+    "counter_intel": 0.06
+   },
+   "era": 5,
+   "era_year": 1995,
+   "spec": true,
+   "approximate": true,
+   "desc": {
+    "en": "Jamming and deception blind the enemy's radios and sensors.",
+    "tr": "Karıştırma ve aldatma düşmanın telsiz ve sensörlerini kör eder."
+   }
+  },
+  "naval_warfare_c": {
+   "id": "naval_warfare_c",
+   "line": "naval_warfare",
+   "branch": "military",
+   "level": 5,
+   "name": {
+    "en": "Strategic Deterrence Fleets",
+    "tr": "Stratejik Caydırıcı Filolar"
+   },
+   "line_name": {
+    "en": "Naval Warfare",
+    "tr": "Deniz Harbi"
+   },
+   "cost_rp": 1900,
+   "cost_gold": 475,
+   "prereq": [
+    "naval_warfare_5"
+   ],
+   "effects": {
+    "naval_atk": 0.04,
+    "prestige": 0.08
+   },
+   "era": 5,
+   "era_year": 1990,
+   "spec": true,
+   "approximate": true,
+   "desc": {
+    "en": "Missile submarines give the state weight in every negotiation.",
+    "tr": "Füze denizaltıları devlete her müzakerede ağırlık kazandırır."
+   }
+  },
+  "agriculture_c": {
+   "id": "agriculture_c",
+   "line": "agriculture",
+   "branch": "economic",
+   "level": 5,
+   "name": {
+    "en": "Biotechnology Crops",
+    "tr": "Biyoteknoloji Ürünleri"
+   },
+   "line_name": {
+    "en": "Agriculture",
+    "tr": "Tarım"
+   },
+   "cost_rp": 1900,
+   "cost_gold": 475,
+   "prereq": [
+    "agriculture_5"
+   ],
+   "effects": {
+    "food": 0.05
+   },
+   "era": 5,
+   "era_year": 2000,
+   "spec": true,
+   "approximate": true,
+   "desc": {
+    "en": "Engineered seed strains raise yields and resist pests.",
+    "tr": "Mühendislikle geliştirilen tohumlar verimi artırır ve zararlılara dayanır."
+   }
+  },
+  "trade_c": {
+   "id": "trade_c",
+   "line": "trade",
+   "branch": "economic",
+   "level": 5,
+   "name": {
+    "en": "Just-in-Time Supply Chains",
+    "tr": "Tam Zamanında Tedarik Zincirleri"
+   },
+   "line_name": {
+    "en": "Trade",
+    "tr": "Ticaret"
+   },
+   "cost_rp": 1900,
+   "cost_gold": 475,
+   "prereq": [
+    "trade_5"
+   ],
+   "effects": {
+    "trade": 0.06
+   },
+   "era": 5,
+   "era_year": 1995,
+   "spec": true,
+   "approximate": true,
+   "desc": {
+    "en": "Goods arrive exactly when factories and shops need them.",
+    "tr": "Mallar fabrikaların ve dükkânların tam ihtiyaç duyduğu anda gelir."
+   }
+  },
+  "banking_c": {
+   "id": "banking_c",
+   "line": "banking",
+   "branch": "economic",
+   "level": 5,
+   "name": {
+    "en": "Digital Economy Framework",
+    "tr": "Dijital Ekonomi Çerçevesi"
+   },
+   "line_name": {
+    "en": "Banking",
+    "tr": "Bankacılık"
+   },
+   "cost_rp": 1900,
+   "cost_gold": 475,
+   "prereq": [
+    "banking_5"
+   ],
+   "effects": {
+    "credit": 0.05,
+    "tax": 0.03
+   },
+   "era": 5,
+   "era_year": 2005,
+   "spec": true,
+   "approximate": true,
+   "desc": {
+    "en": "Clear rules let online businesses and payment firms flourish.",
+    "tr": "Açık kurallar çevrim içi işletmelerin ve ödeme şirketlerinin gelişmesini sağlar."
+   }
+  },
+  "industry_c": {
+   "id": "industry_c",
+   "line": "industry",
+   "branch": "economic",
+   "level": 5,
+   "name": {
+    "en": "Industrial Robotics",
+    "tr": "Endüstriyel Robotlar"
+   },
+   "line_name": {
+    "en": "Industrial Production",
+    "tr": "Sanayi Üretimi"
+   },
+   "cost_rp": 1900,
+   "cost_gold": 475,
+   "prereq": [
+    "industry_5"
+   ],
+   "effects": {
+    "prod": 0.05
+   },
+   "era": 5,
+   "era_year": 2000,
+   "spec": true,
+   "approximate": true,
+   "desc": {
+    "en": "Robots take over dangerous and repetitive work in factories.",
+    "tr": "Robotlar fabrikalarda tehlikeli ve tekrarlayan işleri üstlenir."
+   }
+  },
+  "infrastructure_c": {
+   "id": "infrastructure_c",
+   "line": "infrastructure",
+   "branch": "economic",
+   "level": 5,
+   "name": {
+    "en": "Container Ports and Airports",
+    "tr": "Konteyner Limanları ve Havalimanları"
+   },
+   "line_name": {
+    "en": "Infrastructure",
+    "tr": "Altyapı"
+   },
+   "cost_rp": 1900,
+   "cost_gold": 475,
+   "prereq": [
+    "infrastructure_5"
+   ],
+   "effects": {
+    "infra": 0.06
+   },
+   "era": 5,
+   "era_year": 1990,
+   "spec": true,
+   "approximate": true,
+   "desc": {
+    "en": "Large hubs move cargo and passengers around the clock.",
+    "tr": "Büyük merkezler yükü ve yolcuyu gece gündüz taşır."
+   }
+  },
+  "resource_extraction_c": {
+   "id": "resource_extraction_c",
+   "line": "resource_extraction",
+   "branch": "economic",
+   "level": 5,
+   "name": {
+    "en": "Nuclear and Hydro Power",
+    "tr": "Nükleer ve Hidroelektrik Enerji"
+   },
+   "line_name": {
+    "en": "Resource Extraction",
+    "tr": "Kaynak Çıkarımı"
+   },
+   "cost_rp": 1900,
+   "cost_gold": 475,
+   "prereq": [
+    "resource_extraction_5"
+   ],
+   "effects": {
+    "mine": 0.05
+   },
+   "era": 5,
+   "era_year": 2000,
+   "spec": true,
+   "approximate": true,
+   "desc": {
+    "en": "Large power stations supply steady electricity to industry.",
+    "tr": "Büyük santraller sanayiye kesintisiz elektrik sağlar."
+   }
+  },
+  "bureaucracy_c": {
+   "id": "bureaucracy_c",
+   "line": "bureaucracy",
+   "branch": "administration",
+   "level": 5,
+   "name": {
+    "en": "Electronic Procurement",
+    "tr": "Elektronik Satın Alma"
+   },
+   "line_name": {
+    "en": "Bureaucracy",
+    "tr": "Bürokrasi"
+   },
+   "cost_rp": 1900,
+   "cost_gold": 475,
+   "prereq": [
+    "bureaucracy_5"
+   ],
+   "effects": {
+    "corruption": -0.06
+   },
+   "era": 5,
+   "era_year": 2005,
+   "spec": true,
+   "approximate": true,
+   "desc": {
+    "en": "Open online tenders cut waste and favouritism.",
+    "tr": "Açık çevrim içi ihaleler israfı ve kayırmacılığı azaltır."
+   }
+  },
+  "taxation_c": {
+   "id": "taxation_c",
+   "line": "taxation",
+   "branch": "administration",
+   "level": 5,
+   "name": {
+    "en": "Automated Customs",
+    "tr": "Otomatik Gümrük"
+   },
+   "line_name": {
+    "en": "Taxation",
+    "tr": "Vergilendirme"
+   },
+   "cost_rp": 1900,
+   "cost_gold": 475,
+   "prereq": [
+    "taxation_5"
+   ],
+   "effects": {
+    "tariff": 0.03,
+    "tax": 0.03
+   },
+   "era": 5,
+   "era_year": 2000,
+   "spec": true,
+   "approximate": true,
+   "desc": {
+    "en": "Scanners and databases clear cargo quickly and fairly.",
+    "tr": "Tarayıcılar ve veri tabanları yükü hızlı ve adil biçimde işleme alır."
+   }
+  },
+  "public_admin_c": {
+   "id": "public_admin_c",
+   "line": "public_admin",
+   "branch": "administration",
+   "level": 5,
+   "name": {
+    "en": "Social Insurance Systems",
+    "tr": "Sosyal Sigorta Sistemleri"
+   },
+   "line_name": {
+    "en": "Public Administration",
+    "tr": "Kamu İdaresi"
+   },
+   "cost_rp": 1900,
+   "cost_gold": 475,
+   "prereq": [
+    "public_admin_5"
+   ],
+   "effects": {
+    "stability": 0.6,
+    "unrest": -0.05
+   },
+   "era": 5,
+   "era_year": 1990,
+   "spec": true,
+   "approximate": true,
+   "desc": {
+    "en": "Pensions and health cover steady the households of workers.",
+    "tr": "Emeklilik ve sağlık güvencesi çalışan hanelerin geçimini sağlamlaştırır."
+   }
+  },
+  "centralization_c": {
+   "id": "centralization_c",
+   "line": "centralization",
+   "branch": "administration",
+   "level": 5,
+   "name": {
+    "en": "Strategic Planning Offices",
+    "tr": "Stratejik Planlama Ofisleri"
+   },
+   "line_name": {
+    "en": "Centralization",
+    "tr": "Merkezileşme"
+   },
+   "cost_rp": 1900,
+   "cost_gold": 475,
+   "prereq": [
+    "centralization_5"
+   ],
+   "effects": {
+    "reform_cost": -0.06
+   },
+   "era": 5,
+   "era_year": 1995,
+   "spec": true,
+   "approximate": true,
+   "desc": {
+    "en": "Long-term plans are coordinated across all ministries.",
+    "tr": "Uzun vadeli planlar tüm bakanlıklar arasında eşgüdümlenir."
+   }
+  },
+  "legal_reform_c": {
+   "id": "legal_reform_c",
+   "line": "legal_reform",
+   "branch": "administration",
+   "level": 5,
+   "name": {
+    "en": "Human Rights Regime",
+    "tr": "İnsan Hakları Rejimi"
+   },
+   "line_name": {
+    "en": "Legal Reform",
+    "tr": "Hukuk Reformu"
+   },
+   "cost_rp": 1900,
+   "cost_gold": 475,
+   "prereq": [
+    "legal_reform_5"
+   ],
+   "effects": {
+    "legit": 0.3,
+    "diplo": 0.04
+   },
+   "era": 5,
+   "era_year": 1995,
+   "spec": true,
+   "approximate": true,
+   "desc": {
+    "en": "Courts and treaties protect individuals against abuse of power.",
+    "tr": "Mahkemeler ve antlaşmalar bireyleri iktidarın kötüye kullanımına karşı korur."
+   }
+  },
+  "education_c": {
+   "id": "education_c",
+   "line": "education",
+   "branch": "society",
+   "level": 5,
+   "name": {
+    "en": "Research Universities",
+    "tr": "Araştırma Üniversiteleri"
+   },
+   "line_name": {
+    "en": "Education",
+    "tr": "Eğitim"
+   },
+   "cost_rp": 1900,
+   "cost_gold": 475,
+   "prereq": [
+    "education_5"
+   ],
+   "effects": {
+    "research": 0.06
+   },
+   "era": 5,
+   "era_year": 1995,
+   "spec": true,
+   "approximate": true,
+   "desc": {
+    "en": "Universities turn funding into patents and new industries.",
+    "tr": "Üniversiteler kaynağı patentlere ve yeni sanayilere dönüştürür."
+   }
+  },
+  "medicine_c": {
+   "id": "medicine_c",
+   "line": "medicine",
+   "branch": "society",
+   "level": 5,
+   "name": {
+    "en": "Intensive Care and Imaging",
+    "tr": "Yoğun Bakım ve Görüntüleme"
+   },
+   "line_name": {
+    "en": "Medicine",
+    "tr": "Tıp"
+   },
+   "cost_rp": 1900,
+   "cost_gold": 475,
+   "prereq": [
+    "medicine_5"
+   ],
+   "effects": {
+    "disease": -0.08
+   },
+   "era": 5,
+   "era_year": 1990,
+   "spec": true,
+   "approximate": true,
+   "desc": {
+    "en": "Scanners and intensive care save patients once beyond help.",
+    "tr": "Tarayıcılar ve yoğun bakım eskiden kurtarılamayan hastaları kurtarır."
+   }
+  },
+  "printing_c": {
+   "id": "printing_c",
+   "line": "printing",
+   "branch": "society",
+   "level": 5,
+   "name": {
+    "en": "Broadband Internet",
+    "tr": "Geniş Bant İnternet"
+   },
+   "line_name": {
+    "en": "Printing",
+    "tr": "Matbaa"
+   },
+   "cost_rp": 1900,
+   "cost_gold": 475,
+   "prereq": [
+    "printing_5"
+   ],
+   "effects": {
+    "literacy": 0.02,
+    "research": 0.04
+   },
+   "era": 5,
+   "era_year": 2000,
+   "spec": true,
+   "approximate": true,
+   "desc": {
+    "en": "Fast home connections spread knowledge and trade.",
+    "tr": "Hızlı ev bağlantıları bilgiyi ve ticareti yayar."
+   }
+  },
+  "engineering_c": {
+   "id": "engineering_c",
+   "line": "engineering",
+   "branch": "society",
+   "level": 5,
+   "name": {
+    "en": "Satellite Reconnaissance",
+    "tr": "Uydu Keşfi"
+   },
+   "line_name": {
+    "en": "Engineering",
+    "tr": "Mühendislik"
+   },
+   "cost_rp": 1900,
+   "cost_gold": 475,
+   "prereq": [
+    "engineering_5"
+   ],
+   "effects": {
+    "spy_net": 0.06,
+    "build_speed": 0.03
+   },
+   "era": 5,
+   "era_year": 1995,
+   "spec": true,
+   "approximate": true,
+   "desc": {
+    "en": "Imaging satellites reveal the movements of rival armies.",
+    "tr": "Görüntüleme uyduları rakip orduların hareketlerini ortaya çıkarır."
+   }
+  },
+  "science_c": {
+   "id": "science_c",
+   "line": "science",
+   "branch": "society",
+   "level": 5,
+   "name": {
+    "en": "Space Programme",
+    "tr": "Uzay Programı"
+   },
+   "line_name": {
+    "en": "Scientific Development",
+    "tr": "Bilimsel Gelişme"
+   },
+   "cost_rp": 1900,
+   "cost_gold": 475,
+   "prereq": [
+    "science_5"
+   ],
+   "effects": {
+    "research": 0.05,
+    "prestige": 0.06
+   },
+   "era": 5,
+   "era_year": 1995,
+   "spec": true,
+   "approximate": true,
+   "desc": {
+    "en": "Launch vehicles and probes bring prestige and new knowledge.",
+    "tr": "Fırlatma araçları ve uzay sondaları itibar ve yeni bilgi getirir."
+   }
+  },
+  "culture_c": {
+   "id": "culture_c",
+   "line": "culture",
+   "branch": "society",
+   "level": 5,
+   "name": {
+    "en": "Cultural Diplomacy",
+    "tr": "Kültür Diplomasisi"
+   },
+   "line_name": {
+    "en": "Cultural Advancement",
+    "tr": "Kültürel Gelişim"
+   },
+   "cost_rp": 1900,
+   "cost_gold": 475,
+   "prereq": [
+    "culture_5"
+   ],
+   "effects": {
+    "prestige": 0.05,
+    "diplo": 0.04
+   },
+   "era": 5,
+   "era_year": 1995,
+   "spec": true,
+   "approximate": true,
+   "desc": {
+    "en": "Festivals, exchanges and broadcasts build goodwill abroad.",
+    "tr": "Festivaller, değişim programları ve yayınlar yurt dışında iyi niyet kazandırır."
+   }
+  },
+  "infantry_tactics_w": {
+   "id": "infantry_tactics_w",
+   "line": "infantry_tactics",
+   "branch": "military",
+   "level": 4,
+   "name": {
+    "en": "Machine-Gun Tactics",
+    "tr": "Makineli Tüfek Taktikleri"
+   },
+   "line_name": {
+    "en": "Infantry Tactics",
+    "tr": "Piyade Taktikleri"
+   },
+   "cost_rp": 1295,
+   "cost_gold": 323,
+   "prereq": [
+    "infantry_tactics_4"
+   ],
+   "effects": {
+    "inf_def": 0.05,
+    "inf_atk": 0.03
+   },
+   "era": 4,
+   "era_year": 1900,
+   "spec": true,
+   "approximate": true,
+   "desc": {
+    "en": "Rapid-fire guns make open attacks deadly and defence stronger.",
+    "tr": "Seri atışlı silahlar açık arazide saldırıyı ölümcül, savunmayı güçlü kılar."
+   }
+  },
+  "fortification_w": {
+   "id": "fortification_w",
+   "line": "fortification",
+   "branch": "military",
+   "level": 4,
+   "name": {
+    "en": "Trench Systems",
+    "tr": "Siper Sistemleri"
+   },
+   "line_name": {
+    "en": "Fortification",
+    "tr": "Tahkimat"
+   },
+   "cost_rp": 1295,
+   "cost_gold": 323,
+   "prereq": [
+    "fortification_4"
+   ],
+   "effects": {
+    "fort_def": 0.06,
+    "siege_def": 0.05
+   },
+   "era": 4,
+   "era_year": 1914,
+   "spec": true,
+   "approximate": true,
+   "desc": {
+    "en": "Deep trenches and wire shelter the defenders from shellfire.",
+    "tr": "Derin siperler ve dikenli teller savunanları top ateşinden korur."
+   }
+  },
+  "artillery_w": {
+   "id": "artillery_w",
+   "line": "artillery",
+   "branch": "military",
+   "level": 4,
+   "name": {
+    "en": "Indirect Fire and Barrages",
+    "tr": "Dolaylı Ateş ve Baraj Ateşi"
+   },
+   "line_name": {
+    "en": "Artillery",
+    "tr": "Topçuluk"
+   },
+   "cost_rp": 1295,
+   "cost_gold": 323,
+   "prereq": [
+    "artillery_4"
+   ],
+   "effects": {
+    "art_atk": 0.06,
+    "siege": 0.04
+   },
+   "era": 4,
+   "era_year": 1912,
+   "spec": true,
+   "approximate": true,
+   "desc": {
+    "en": "Guns fire on map coordinates, smothering whole sectors.",
+    "tr": "Toplar harita koordinatlarına ateş ederek tüm bölgeleri örter."
+   }
+  },
+  "naval_warfare_w": {
+   "id": "naval_warfare_w",
+   "line": "naval_warfare",
+   "branch": "military",
+   "level": 4,
+   "name": {
+    "en": "Dreadnought Battleships",
+    "tr": "Dretnot Zırhlıları"
+   },
+   "line_name": {
+    "en": "Naval Warfare",
+    "tr": "Deniz Harbi"
+   },
+   "cost_rp": 1295,
+   "cost_gold": 323,
+   "prereq": [
+    "naval_warfare_4"
+   ],
+   "effects": {
+    "naval_atk": 0.07
+   },
+   "era": 4,
+   "era_year": 1906,
+   "spec": true,
+   "approximate": true,
+   "desc": {
+    "en": "All-big-gun battleships dominate the sea lanes.",
+    "tr": "Tamamı ağır toplu zırhlılar deniz yollarına hükmeder."
+   }
+  },
+  "logistics_w": {
+   "id": "logistics_w",
+   "line": "logistics",
+   "branch": "military",
+   "level": 4,
+   "name": {
+    "en": "Motor Transport",
+    "tr": "Motorlu Nakliye"
+   },
+   "line_name": {
+    "en": "Logistics",
+    "tr": "Lojistik"
+   },
+   "cost_rp": 1295,
+   "cost_gold": 323,
+   "prereq": [
+    "logistics_4"
+   ],
+   "effects": {
+    "supply": 0.06,
+    "move": 0.03
+   },
+   "era": 4,
+   "era_year": 1912,
+   "spec": true,
+   "approximate": true,
+   "desc": {
+    "en": "Lorries replace wagons for hauling stores to the front.",
+    "tr": "Kamyonlar cepheye malzeme taşımada arabaların yerini alır."
+   }
+  },
+  "cavalry_doctrine_w": {
+   "id": "cavalry_doctrine_w",
+   "line": "cavalry_doctrine",
+   "branch": "military",
+   "level": 4,
+   "name": {
+    "en": "Armoured Cars and Early Tanks",
+    "tr": "Zırhlı Araçlar ve İlk Tanklar"
+   },
+   "line_name": {
+    "en": "Cavalry Doctrine",
+    "tr": "Süvari Doktrini"
+   },
+   "cost_rp": 1295,
+   "cost_gold": 323,
+   "prereq": [
+    "cavalry_doctrine_4",
+    "industry_4"
+   ],
+   "effects": {
+    "cav_atk": 0.06
+   },
+   "era": 4,
+   "era_year": 1916,
+   "spec": true,
+   "approximate": true,
+   "desc": {
+    "en": "Armoured vehicles cross trenches and wire under fire.",
+    "tr": "Zırhlı araçlar ateş altında siperleri ve tel örgüleri aşar."
+   }
+  },
+  "science_w": {
+   "id": "science_w",
+   "line": "science",
+   "branch": "society",
+   "level": 4,
+   "name": {
+    "en": "Early Aviation",
+    "tr": "İlk Havacılık"
+   },
+   "line_name": {
+    "en": "Scientific Development",
+    "tr": "Bilimsel Gelişme"
+   },
+   "cost_rp": 1295,
+   "cost_gold": 323,
+   "prereq": [
+    "science_4"
+   ],
+   "effects": {
+    "research": 0.04,
+    "prestige": 0.04
+   },
+   "era": 4,
+   "era_year": 1909,
+   "spec": true,
+   "approximate": true,
+   "desc": {
+    "en": "Aeroplanes scout the front and carry the first bombs.",
+    "tr": "Uçaklar cepheyi keşfeder ve ilk bombaları taşır."
+   }
+  },
+  "infrastructure_w": {
+   "id": "infrastructure_w",
+   "line": "infrastructure",
+   "branch": "economic",
+   "level": 4,
+   "name": {
+    "en": "Telegraph and Telephone Networks",
+    "tr": "Telgraf ve Telefon Ağları"
+   },
+   "line_name": {
+    "en": "Infrastructure",
+    "tr": "Altyapı"
+   },
+   "cost_rp": 1295,
+   "cost_gold": 323,
+   "prereq": [
+    "infrastructure_4"
+   ],
+   "effects": {
+    "infra": 0.05
+   },
+   "era": 4,
+   "era_year": 1895,
+   "spec": true,
+   "approximate": true,
+   "desc": {
+    "en": "Orders and news cross the country in minutes.",
+    "tr": "Emirler ve haberler ülkeyi dakikalar içinde aşar."
+   }
+  },
+  "industry_w": {
+   "id": "industry_w",
+   "line": "industry",
+   "branch": "economic",
+   "level": 4,
+   "name": {
+    "en": "Electrification",
+    "tr": "Elektrifikasyon"
+   },
+   "line_name": {
+    "en": "Industrial Production",
+    "tr": "Sanayi Üretimi"
+   },
+   "cost_rp": 1295,
+   "cost_gold": 323,
+   "prereq": [
+    "industry_4"
+   ],
+   "effects": {
+    "prod": 0.05
+   },
+   "era": 4,
+   "era_year": 1900,
+   "spec": true,
+   "approximate": true,
+   "desc": {
+    "en": "Electric motors and lighting reshape every factory.",
+    "tr": "Elektrik motorları ve aydınlatma her fabrikayı baştan şekillendirir."
+   }
+  },
+  "infantry_tactics_x": {
+   "id": "infantry_tactics_x",
+   "line": "infantry_tactics",
+   "branch": "military",
+   "level": 4,
+   "name": {
+    "en": "Combined-Arms Assault Groups",
+    "tr": "Birleşik Silah Taarruz Grupları"
+   },
+   "line_name": {
+    "en": "Infantry Tactics",
+    "tr": "Piyade Taktikleri"
+   },
+   "cost_rp": 1295,
+   "cost_gold": 323,
+   "prereq": [
+    "infantry_tactics_4"
+   ],
+   "effects": {
+    "inf_atk": 0.05,
+    "inf_def": 0.03
+   },
+   "era": 4,
+   "era_year": 1940,
+   "spec": true,
+   "approximate": true,
+   "desc": {
+    "en": "Infantry, engineers and guns attack as small mixed teams.",
+    "tr": "Piyade, istihkâm ve toplar karma küçük ekipler halinde saldırır."
+   }
+  },
+  "cavalry_doctrine_x": {
+   "id": "cavalry_doctrine_x",
+   "line": "cavalry_doctrine",
+   "branch": "military",
+   "level": 4,
+   "name": {
+    "en": "Armoured Divisions",
+    "tr": "Zırhlı Tümenler"
+   },
+   "line_name": {
+    "en": "Cavalry Doctrine",
+    "tr": "Süvari Doktrini"
+   },
+   "cost_rp": 1295,
+   "cost_gold": 323,
+   "prereq": [
+    "cavalry_doctrine_4",
+    "industry_4"
+   ],
+   "effects": {
+    "cav_atk": 0.07,
+    "move": 0.04
+   },
+   "era": 4,
+   "era_year": 1939,
+   "spec": true,
+   "approximate": true,
+   "desc": {
+    "en": "Massed tanks and motorised infantry break through and run deep.",
+    "tr": "Yığılmış tanklar ve motorlu piyade cepheyi yarıp derine iner."
+   }
+  },
+  "artillery_x": {
+   "id": "artillery_x",
+   "line": "artillery",
+   "branch": "military",
+   "level": 4,
+   "name": {
+    "en": "Rocket Artillery and Self-Propelled Guns",
+    "tr": "Roketatar ve Kendinden Tahrikli Toplar"
+   },
+   "line_name": {
+    "en": "Artillery",
+    "tr": "Topçuluk"
+   },
+   "cost_rp": 1295,
+   "cost_gold": 323,
+   "prereq": [
+    "artillery_4"
+   ],
+   "effects": {
+    "art_atk": 0.06,
+    "move": 0.02
+   },
+   "era": 4,
+   "era_year": 1942,
+   "spec": true,
+   "approximate": true,
+   "desc": {
+    "en": "Guns on tracks keep pace with the advancing columns.",
+    "tr": "Paletli toplar ilerleyen kollarla aynı hızda gider."
+   }
+  },
+  "logistics_x": {
+   "id": "logistics_x",
+   "line": "logistics",
+   "branch": "military",
+   "level": 4,
+   "name": {
+    "en": "Mechanised Supply Columns",
+    "tr": "Mekanize İkmal Kolları"
+   },
+   "line_name": {
+    "en": "Logistics",
+    "tr": "Lojistik"
+   },
+   "cost_rp": 1295,
+   "cost_gold": 323,
+   "prereq": [
+    "logistics_4"
+   ],
+   "effects": {
+    "supply": 0.05,
+    "attrition": -0.04
+   },
+   "era": 4,
+   "era_year": 1940,
+   "spec": true,
+   "approximate": true,
+   "desc": {
+    "en": "Trucks and fuel convoys feed fast offensives.",
+    "tr": "Kamyonlar ve akaryakıt konvoyları hızlı taarruzları besler."
+   }
+  },
+  "fortification_x": {
+   "id": "fortification_x",
+   "line": "fortification",
+   "branch": "military",
+   "level": 4,
+   "name": {
+    "en": "Radar and Anti-Aircraft Defence",
+    "tr": "Radar ve Uçaksavar Savunması"
+   },
+   "line_name": {
+    "en": "Fortification",
+    "tr": "Tahkimat"
+   },
+   "cost_rp": 1295,
+   "cost_gold": 323,
+   "prereq": [
+    "fortification_4"
+   ],
+   "effects": {
+    "fort_def": 0.05,
+    "siege_def": 0.04
+   },
+   "era": 4,
+   "era_year": 1940,
+   "spec": true,
+   "approximate": true,
+   "desc": {
+    "en": "Radar warns of raids and guns drive the bombers off.",
+    "tr": "Radar baskınları önceden bildirir, toplar bombardıman uçaklarını püskürtür."
+   }
+  },
+  "naval_warfare_x": {
+   "id": "naval_warfare_x",
+   "line": "naval_warfare",
+   "branch": "military",
+   "level": 4,
+   "name": {
+    "en": "Aircraft Carriers and Sonar",
+    "tr": "Uçak Gemileri ve Sonar"
+   },
+   "line_name": {
+    "en": "Naval Warfare",
+    "tr": "Deniz Harbi"
+   },
+   "cost_rp": 1295,
+   "cost_gold": 323,
+   "prereq": [
+    "naval_warfare_4"
+   ],
+   "effects": {
+    "naval_atk": 0.07,
+    "naval_transport": 0.04
+   },
+   "era": 4,
+   "era_year": 1941,
+   "spec": true,
+   "approximate": true,
+   "desc": {
+    "en": "Carrier air groups and sonar change how fleets fight and escort.",
+    "tr": "Uçak gemisi hava grupları ve sonar filoların savaşma ve koruma biçimini değiştirir."
+   }
+  },
+  "science_x": {
+   "id": "science_x",
+   "line": "science",
+   "branch": "society",
+   "level": 4,
+   "name": {
+    "en": "Radar and Codebreaking",
+    "tr": "Radar ve Şifre Çözme"
+   },
+   "line_name": {
+    "en": "Scientific Development",
+    "tr": "Bilimsel Gelişme"
+   },
+   "cost_rp": 1295,
+   "cost_gold": 323,
+   "prereq": [
+    "science_4"
+   ],
+   "effects": {
+    "research": 0.05,
+    "counter_intel": 0.04
+   },
+   "era": 4,
+   "era_year": 1940,
+   "spec": true,
+   "approximate": true,
+   "desc": {
+    "en": "Electronics and mathematics reveal the enemy's moves.",
+    "tr": "Elektronik ve matematik düşmanın hamlelerini ortaya çıkarır."
+   }
+  },
+  "engineering_x": {
+   "id": "engineering_x",
+   "line": "engineering",
+   "branch": "society",
+   "level": 4,
+   "name": {
+    "en": "Jet Propulsion and Rocketry",
+    "tr": "Jet Tahriki ve Roket Bilimi"
+   },
+   "line_name": {
+    "en": "Engineering",
+    "tr": "Mühendislik"
+   },
+   "cost_rp": 1295,
+   "cost_gold": 323,
+   "prereq": [
+    "engineering_4"
+   ],
+   "effects": {
+    "research": 0.04,
+    "prestige": 0.04
+   },
+   "era": 4,
+   "era_year": 1944,
+   "spec": true,
+   "approximate": true,
+   "desc": {
+    "en": "Jet engines and rockets open a new age of flight.",
+    "tr": "Jet motorları ve roketler yeni bir uçuş çağı açar."
+   }
+  },
+  "industry_x": {
+   "id": "industry_x",
+   "line": "industry",
+   "branch": "economic",
+   "level": 4,
+   "name": {
+    "en": "Wartime Mass Production",
+    "tr": "Savaş Dönemi Seri Üretimi"
+   },
+   "line_name": {
+    "en": "Industrial Production",
+    "tr": "Sanayi Üretimi"
+   },
+   "cost_rp": 1295,
+   "cost_gold": 323,
+   "prereq": [
+    "industry_4"
+   ],
+   "effects": {
+    "prod": 0.06
+   },
+   "era": 4,
+   "era_year": 1940,
+   "spec": true,
+   "approximate": true,
+   "desc": {
+    "en": "Whole economies turn to producing the tools of war.",
+    "tr": "Bütün ekonomiler savaş araç gereci üretimine yönelir."
+   }
+  }
+ }
+}

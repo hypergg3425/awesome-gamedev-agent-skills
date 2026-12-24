@@ -8,6 +8,7 @@ extends Node
 var checks := 0
 var failures: Array = []
 var cs: CampaignScreen
+var only := ""   # `only=<test name>` runs just that test (after the shared setup)
 
 func _ok(cond: bool, msg: String) -> void:
 	checks += 1
@@ -90,6 +91,7 @@ func _ready() -> void:
 		if kv.size() == 2:
 			args[kv[0]] = kv[1]
 	# frame pacing is irrelevant for a test: uncapped frames make the many awaited frames of a large window much cheaper
+	only = str(args.get("only", ""))
 	Engine.max_fps = 0
 	DisplayServer.window_set_vsync_mode(DisplayServer.VSYNC_DISABLED)
 	if args.has("size"):
@@ -117,27 +119,58 @@ func _ready() -> void:
 	get_tree().current_scene = cs
 	await get_tree().create_timer(0.6).timeout
 	await _frames(3)
-	await _test_toolbar_and_sheets()
-	await _test_hud_chips()
-	await _test_select_province()
-	await _test_touch_scroll()   # before the pinch test: a two-finger gesture leaves Godot's mouse-from-touch emulation on finger 1
-	await _test_pan_and_pinch()
-	await _test_long_press()
-	await _test_tap_correctness()
-	await _test_ui_guard()
-	await _test_ghost_token_tap()
-	await _test_map_modes()
-	await _test_back_button()
-	await _test_advisor()
-	await _test_espionage_picker()
-	await _test_dynasty_courts()
-	await _test_orgs_panel()
-	await _test_tutorial()
-	await _test_end_turn()
-	await _test_country_select()
+	if _want("_test_toolbar_and_sheets"):
+		await _test_toolbar_and_sheets()
+	if _want("_test_hud_chips"):
+		await _test_hud_chips()
+	if _want("_test_select_province"):
+		await _test_select_province()
+	if _want("_test_touch_scroll"):
+		await _test_touch_scroll()
+	if _want("_test_pan_and_pinch"):
+		await _test_pan_and_pinch()
+	if _want("_test_long_press"):
+		await _test_long_press()
+	if _want("_test_tap_correctness"):
+		await _test_tap_correctness()
+	if _want("_test_battle_report"):
+		await _test_battle_report()
+	if _want("_test_pinch_stability"):
+		await _test_pinch_stability()
+	if _want("_test_army_selection"):
+		await _test_army_selection()
+	if _want("_test_ui_guard"):
+		await _test_ui_guard()
+	if _want("_test_ghost_token_tap"):
+		await _test_ghost_token_tap()
+	if _want("_test_map_modes"):
+		await _test_map_modes()
+	if _want("_test_back_button"):
+		await _test_back_button()
+	if _want("_test_advisor"):
+		await _test_advisor()
+	if _want("_test_espionage_picker"):
+		await _test_espionage_picker()
+	if _want("_test_espionage_upgrade"):
+		await _test_espionage_upgrade()
+	if _want("_test_war_reasons"):
+		await _test_war_reasons()
+	if _want("_test_dynasty_courts"):
+		await _test_dynasty_courts()
+	if _want("_test_orgs_panel"):
+		await _test_orgs_panel()
+	if _want("_test_tutorial"):
+		await _test_tutorial()
+	if _want("_test_end_turn"):
+		await _test_end_turn()
+	if _want("_test_country_select"):
+		await _test_country_select()
 	print("ui_interaction: %d assertions, %d failures" % [checks, failures.size()])
 	cs.queue_free()
 	get_tree().quit(1 if failures.size() > 0 else 0)
+
+func _want(name: String) -> bool:
+	return only == "" or only == name
 
 ## --- tests ---------------------------------------------------------------------------------------------------------
 func _test_toolbar_and_sheets() -> void:
@@ -951,6 +984,138 @@ func _test_espionage_picker() -> void:
 	cs.close_sheets()
 	await _frames(2)
 
+## A maxed spy network shows a disabled "Max." without a price, a selected country shows its network level, and one upgrade step really
+## costs gold and raises the level shown.
+func _test_espionage_upgrade() -> void:
+	cs.close_sheets()
+	var s: Dictionary = Game.state
+	var me: String = Game.active_player
+	s["countries"][me]["gold"] = 90000.0
+	var tid := PanelsEspionage._recommended(s, me)
+	_ok(tid != "", "a country can receive a spy network")
+	if tid == "":
+		return
+	PanelsEspionage._pick = tid
+	cs.open_sheet("espionage")
+	await _frames(3)
+	var sh: Sheet = cs.sheets["espionage"]
+	var lvl0 := EspionageSystem.level(s, me, tid)
+	var cost := int(EspionageSystem.build_cost(s, me, tid))
+	var lvl_txt := "%s %d / %d" % [Loc.t("ESP_NET_LEVEL"), lvl0, EspionageSystem.MAX_LEVEL]
+	var shown := false
+	for n in sh.body.find_children("*", "Label", true, false):
+		if (n as Label).is_visible_in_tree() and (n as Label).text == lvl_txt:
+			shown = true
+	_ok(shown, "selected country shows its network level ('%s')" % lvl_txt)
+	var build := _find_button(sh, "%s (%d)" % [Loc.t("ESP_BUILD"), cost])
+	_ok(build != null and not build.disabled, "build button with its price")
+	if build != null:
+		await _tap_control(build)
+	_ok(EspionageSystem.level(s, me, tid) == 1, "tap builds level 1")
+	await _frames(3)
+	var grow := _find_button(sh, "%s (%d)" % [Loc.t("ESP_GROW"), int(EspionageSystem.build_cost(s, me, tid))])
+	_ok(grow != null and not grow.disabled, "after the build the button offers the next level with its new price")
+	if grow != null:
+		_ok(grow.get_global_rect().size.y >= 40.0, "upgrade button is finger-sized (%.0f px)" % grow.get_global_rect().size.y)
+		await _tap_control(grow)
+	_ok(EspionageSystem.level(s, me, tid) == 2, "tap on the upgrade raises the level to 2")
+	for i in 3:
+		EspionageSystem.build_network(s, me, tid)
+	_ok(EspionageSystem.level(s, me, tid) == EspionageSystem.MAX_LEVEL, "network at the top level")
+	Game.state_changed.emit()
+	await _frames(4)
+	var maxed := _find_button(sh, Loc.t("ESP_MAXED"))
+	_ok(maxed != null and maxed.disabled, "a maxed network offers a disabled '%s'" % Loc.t("ESP_MAXED"))
+	_ok(_find_button(sh, "%s (%d)" % [Loc.t("ESP_GROW"), int(EspionageSystem.build_cost(s, me, tid))]) == null, "no 'Expand (price)' button remains on the maxed network")
+	var gone := true
+	for n in sh.body.find_children("*", "Label", true, false):
+		if (n as Label).is_visible_in_tree() and (n as Label).text == Loc.t("ESP_ERR_MAX"):
+			gone = false
+	_ok(gone, "no 'already highest' line next to the Max. button")
+	PanelsEspionage._pick = ""
+	cs.close_sheets()
+	await _frames(2)
+
+## Country sheet: the "War reasons" card, the declare button naming the reason (or none), the no-reason dialog with its price list, a disabled
+## action explaining why, and the Offers tab listing held reasons.
+func _test_war_reasons() -> void:
+	cs.close_sheets()
+	var s: Dictionary = Game.state
+	var me: String = Game.active_player
+	var target := ""
+	for o in GS.alive_countries(s):
+		if o != me and not str(o).begins_with("NAT_") and DiplomacySystem.can_declare(s, me, o, "conquest")["ok"] and CasusBelli.best(s, me, o) == "conquest" and DiplomacySystem.borders(s, me, o):
+			target = o
+			break
+	_ok(target != "", "a bordering country without any war reason exists")
+	if target == "":
+		return
+	s["countries"][me]["gold"] = 5000.0
+	cs.open_sheet("diplomacy")
+	await _frames(3)
+	var sh: Sheet = cs.sheets["diplomacy"]
+	PanelsDiplomacy.focus_country(target)
+	await _frames(3)
+	_ok(sh.body.find_child("WarReasons", true, false) != null, "country sheet has a War reasons section")
+	var db := _find_button(sh, Loc.t("ACT_DECLARE_WAR_NOREASON"))
+	_ok(db != null, "declare button says '(no reason)' when there is none")
+	if db != null:
+		_ok(db.get_global_rect().size.y >= 40.0, "declare button is finger-sized (%.0f px)" % db.get_global_rect().size.y)
+		await _tap_control(db)
+		var warn := PanelsCasus.warning_text("conquest")
+		var conquest := _find_button(cs.overlay_layer, Loc.t("ACT_DECLARE_WAR_NOREASON"))
+		_ok(conquest != null, "the dialog offers war without a reason")
+		var warned := false
+		for n in cs.overlay_layer.find_children("*", "Label", true, false):
+			if (n as Label).text == warn:
+				warned = true
+		_ok(warned, "the dialog states prestige, stability, infamy and opinion costs")
+		_ok(warn.contains("10") and warn.contains("14"), "with the real numbers (%s)" % warn)
+		if conquest != null:
+			await _tap_control(conquest)
+			var yes := _find_button(cs.overlay_layer, Loc.t("ACT_DECLARE_WAR"))
+			_ok(yes != null, "it always asks to confirm, even with confirmations switched off")
+			_ok(not GS.at_war(s, me, target), "no war before the confirmation")
+			var no := _find_button(cs.overlay_layer, Loc.t("UI_CANCEL"))
+			if no != null:
+				await _tap_control(no)
+	# a disabled creation action says why (no administrative points: nothing can be fabricated or pressed)
+	var admin0 := float(s["countries"][me]["admin"])
+	s["countries"][me]["admin"] = 0.0
+	Game.state_changed.emit()
+	await _frames(4)
+	var why := sh.body.find_children("WhyNot", "Label", true, false)
+	_ok(why.size() >= 1, "a disabled action shows one short line saying why (%d)" % why.size())
+	for w in why:
+		_ok((w as Label).text.length() > 3 and not (w as Label).text.contains("\n"), "reason line is short: %s" % (w as Label).text)
+	s["countries"][me]["admin"] = admin0
+	Game.state_changed.emit()
+	await _frames(4)
+	# fabricate: a plot is started through the sheet
+	var fab := _find_button(sh, Loc.tf("CB_FABRICATE", {"cost": int(CasusBelli.fab_cost(s, me))}))
+	_ok(fab != null and not fab.disabled, "fabricate is available with the gold")
+	if fab != null:
+		await _tap_control(fab)
+		var pick := _find_button(cs.overlay_layer, Defs.province_name_in(s, str(CasusBelli.fab_candidates(s, me, target)[0])) + "  (%d)" % int(DiplomacySystem.prov_value(s, str(CasusBelli.fab_candidates(s, me, target)[0]))))
+		_ok(pick != null, "province list for the case")
+		if pick != null:
+			await _tap_control(pick)
+		_ok(not CasusBelli.pending_fab(s, me, target).is_empty(), "the plot is under way")
+	# a held reason changes the button
+	CasusBelli.add(s, me, target, "broken_treaty")
+	Game.state_changed.emit()
+	await _frames(4)
+	var rb := _find_button(sh, PanelsCasus.declare_button_text(s, me, target))
+	_ok(rb != null and PanelsCasus.declare_button_text(s, me, target).contains(Loc.t("CB_BROKEN_TREATY")), "declare button names the reason once one is held")
+	# Offers tab lists reasons and pending plots
+	PanelsDiplomacy.focus_cid = ""
+	sh.select_tab("proposals")
+	await _frames(3)
+	_ok(sh.body.find_child("YourReasons", true, false) != null, "Offers tab lists your reasons and plots")
+	PanelsDiplomacy.focus_cid = ""
+	cs.close_sheets()
+	await _frames(2)
+
 ## Organizations tab of the diplomacy sheet: list rows are finger-sized, a tap opens the detail, join / leave buttons obey the rules.
 func _test_orgs_panel() -> void:
 	cs.close_sheets()
@@ -971,7 +1136,7 @@ func _test_orgs_panel() -> void:
 		await _frames(3)
 		var leave := sh.body.find_child("OrgLeave", true, false) as Button
 		_ok(leave != null and leave.get_global_rect().size.y >= 40.0, "a member sees a finger-sized Leave button")
-		var back := _find_button(sh, "‹ " + Loc.t("UI_BACK"))
+		var back := _find_button(sh, Loc.t("UI_BACK"))
 		_ok(back != null, "detail has a back button")
 		if back != null:
 			await _tap_control(back)
@@ -1015,3 +1180,190 @@ func _test_dynasty_courts() -> void:
 	PanelsDynasty._all_courts = false
 	cs.close_sheets()
 	await _frames(2)
+
+## --- battle report: Next / Close by touch ---------------------------------------------------------------------------
+func _test_battle_report() -> void:
+	await _clean_slate()
+	var done: Array = [false]
+	var reps: Array = [UiFixtures.battle_report(Game.state, Game.active_player), UiFixtures.battle_report(Game.state, Game.active_player, true)]
+	BattleReportView.show_reports(cs.overlay_layer, Game.state, reps, func() -> void: done[0] = true)
+	await _frames(4)
+	var next := _find_button(cs.overlay_layer, Loc.t("UI_NEXT"))
+	_ok(next != null and _find_button(cs.overlay_layer, Loc.t("UI_CLOSE")) == null, "page 1/2 shows a Next button and no Close button")
+	if next == null:
+		return
+	await _tap_control(next)
+	var close := _find_button(cs.overlay_layer, Loc.t("UI_CLOSE"))
+	_ok(close != null and _find_button(cs.overlay_layer, Loc.t("UI_NEXT")) == null, "tapping Next shows page 2/2 with Close")
+	_ok(not done[0], "the report stays open after Next")
+	if close == null:
+		return
+	await _tap_control(close)
+	_ok(done[0], "tapping Close finishes the reports")
+	await _clean_slate()
+
+## --- pinch stability -------------------------------------------------------------------------------------------------
+func _drag_to(idx: int, from: Vector2, to: Vector2) -> void:
+	var e := InputEventScreenDrag.new()
+	e.index = idx
+	e.position = to
+	e.relative = to - from
+	await _send(e)
+
+## Two fingers at +-`half0` around `mid` move symmetrically to +-`half1` in `steps` steps, then lift. Returns the zoom after the move.
+func _pinch(mid: Vector2, half0: float, half1: float, steps: int) -> float:
+	var a := mid + Vector2(-half0, 0)
+	var b := mid + Vector2(half0, 0)
+	await _touch(0, a, true)
+	await _touch(1, b, true)
+	for i in steps:
+		var h := lerpf(half0, half1, float(i + 1) / float(steps))
+		var na := mid + Vector2(-h, 0)
+		var nb := mid + Vector2(h, 0)
+		await _drag_to(0, a, na)
+		await _drag_to(1, b, nb)
+		a = na
+		b = nb
+	var z := cs.mapview.zoom
+	await _touch(0, a, false)
+	await _touch(1, b, false)
+	return z
+
+func _check_pinch(label: String, focus: Vector2, zoom0: float) -> void:
+	var mv := cs.mapview
+	for out in [true, false]:
+		mv.focus_on(focus, zoom0, false)
+		await _frames(3)
+		var mid := mv.size * 0.5 + mv.global_position + Vector2(30, 15)
+		var w0 := mv.screen_to_world(mid - mv.global_position)
+		var z0 := mv.zoom
+		var z1 := await _pinch(mid, 40.0 if out else 150.0, 140.0 if out else 40.0, 8)
+		var c1 := mv.center
+		await _frames(8)
+		var drift := (mv.center - c1).length() * mv.zoom
+		_ok(drift < 2.0, "%s: no fling after the pinch lifts (drift %.1f px)" % [label, drift])
+		var wp := mv.world_to_screen(w0) + mv.global_position
+		_ok(wp.distance_to(mid) < 5.0, "%s: the point under the midpoint stays there (off by %.1f px)" % [label, wp.distance_to(mid)])
+		_ok(z1 >= mv.min_zoom - 0.001 and z1 <= mv.max_zoom + 0.001, "%s: zoom stays within limits (%.2f)" % [label, z1])
+		_ok((z1 > z0) if out else (z1 < z0), "%s: pinch %s changes the zoom the right way (%.2f -> %.2f)" % [label, "out" if out else "in", z0, z1])
+	# fingers that land almost on top of each other must not explode the zoom
+	mv.focus_on(focus, zoom0, false)
+	await _frames(3)
+	var m2 := mv.size * 0.5 + mv.global_position
+	var zb := mv.zoom
+	await _touch(0, m2, true)
+	await _touch(1, m2 + Vector2(2, 0), true)
+	await _drag_to(1, m2 + Vector2(2, 0), m2 + Vector2(160, 0))
+	_ok(mv.zoom <= zb * 2.0 + 0.01, "%s: near-zero finger distance does not blow up the zoom (%.2f -> %.2f)" % [label, zb, mv.zoom])
+	# a third finger never moves the camera
+	var cz := mv.zoom
+	var cc := mv.center
+	await _touch(2, m2 + Vector2(0, 90), true)
+	await _drag_to(2, m2 + Vector2(0, 90), m2 + Vector2(0, 200))
+	_ok(is_equal_approx(mv.zoom, cz) and mv.center.is_equal_approx(cc), "%s: a third finger does not pan or zoom" % label)
+	await _touch(2, m2 + Vector2(0, 200), false)
+	await _touch(0, m2, false)
+	await _touch(1, m2 + Vector2(160, 0), false)
+	# a cancelled finger neither taps nor flings
+	Game.selected_province = ""
+	var pos := await _province_pos("fra_normandy")
+	await _touch(0, pos, true)
+	var ce := InputEventScreenTouch.new()
+	ce.index = 0
+	ce.position = pos
+	ce.pressed = false
+	ce.canceled = true
+	await _send(ce)
+	await _frames(3)
+	_ok(Game.selected_province == "", "%s: a cancelled touch is not a tap" % label)
+
+func _test_pinch_stability() -> void:
+	await _clean_slate()
+	var mv := cs.mapview
+	var saved_cam := mv.cam_bounds
+	var saved_outer := mv.outer_mask
+	mv.fit_world()
+	await _check_pinch("full map", mv.bounds.get_center(), 2.0)
+	var i: int = Defs.province_index["fra_normandy"]
+	var c: Vector2 = mv.prov_center[i]
+	mv.set_scope(Rect2(c - Vector2(500, 400), Vector2(1000, 800)), PackedByteArray())
+	mv.fit_world()
+	await _frames(2)
+	await _check_pinch("regional box", c, 3.0)
+	mv.set_scope(Rect2(), PackedByteArray())
+	mv.cam_bounds = saved_cam
+	mv.outer_mask = saved_outer
+	mv.fit_world()
+	await _clean_slate()
+
+## --- army selection by token ---------------------------------------------------------------------------------------
+func _token_screen_pos(pid: String, naval: bool) -> Vector2:
+	for t: Dictionary in cs.mapview.overlay.data.get("markers", []):
+		if t["pid"] == pid and bool(t["naval"]) == naval and bool(t["own"]):
+			var sc := MapZoom.marker_scale(cs.mapview.zoom)
+			return ArmyTokenPainter._screen_pos(cs.mapview, t, sc, cs.mapview.zoom) + cs.mapview.global_position
+	return Vector2(-1, -1)
+
+func _test_army_selection() -> void:
+	await _clean_slate()
+	var s: Dictionary = Game.state
+	var me: String = Game.active_player
+	var base := ""
+	for pid in s["provinces"]:
+		if s["provinces"][pid]["owner"] == me and GS.armies_at(s, pid).is_empty() and not Defs.neighbors(pid).is_empty():
+			base = str(pid)
+			break
+	_ok(base != "", "army selection setup: an own province without armies")
+	if base == "":
+		return
+	var land := ""
+	var ship := ""
+	for uid in Defs.units:
+		if land == "" and not bool(Defs.units[uid]["naval"]):
+			land = str(uid)
+		if ship == "" and bool(Defs.units[uid]["naval"]):
+			ship = str(uid)
+	var next_id: int = int(s["next_army_id"])
+	s["next_army_id"] = 998   # A998, A999, A1000: plain string order would put A1000 first
+	var a9 := MilitarySystem.create_army(s, me, base, {land: 3})
+	var a10 := MilitarySystem.create_army(s, me, base, {land: 2})
+	var f := MilitarySystem.create_army(s, me, base, {ship: 2})
+	cs.reset_tap_state()
+	cs._queue_refresh()
+	await _frames(4)
+	var pos := await _province_pos(base)
+	await _frames(4)
+	var lt := _token_screen_pos(base, false)
+	var st := _token_screen_pos(base, true)
+	_ok(lt.x >= 0.0 and st.x >= 0.0, "land and sea tokens are both on the map")
+	if lt.x < 0.0 or st.x < 0.0:
+		return
+	_ok(lt.distance_to(st) >= 8.0, "the two tokens of one province are fanned apart")
+	await _tap(lt)
+	_ok(Game.selected_army == a9, "first token tap selects the first army in natural order (%s, got '%s')" % [a9, Game.selected_army])
+	await _tap(lt)
+	_ok(Game.selected_army == a10, "second tap selects the next stacked army (%s, got '%s')" % [a10, Game.selected_army])
+	await _tap(lt)
+	_ok(Game.selected_army == "" and Game.selected_province == base, "third tap selects the land after the stack")
+	await _tap(st)
+	_ok(Game.selected_army == f, "tap on the fleet token selects the fleet (%s, got '%s')" % [f, Game.selected_army])
+	# retargeting a move preview keeps the army selected
+	await _tap(lt)
+	_ok(Game.selected_army == a9, "land token selects the army again")
+	var nbs: Array = Defs.neighbors(base)
+	var targets: Array = []
+	for nb in nbs:
+		if not RegionScope.is_outer_province(s, str(nb)) and MilitarySystem.find_path(s, a9, str(nb))["ok"]:
+			targets.append(str(nb))
+	_ok(targets.size() >= 2, "two reachable neighbour lands for the preview test (%d)" % targets.size())
+	for k in mini(targets.size(), 2):
+		cs._on_province_tapped(str(targets[k]))
+		await _frames(2)
+		_ok(cs.move_bar.visible and cs._pending_move.get("target", "") == targets[k] and Game.selected_army == a9,
+			"tap on another land previews the move to %s and keeps the army selected" % targets[k])
+	await _clean_slate()
+	for aid in [a9, a10, f]:
+		MilitarySystem.disband_army(s, aid)
+	s["next_army_id"] = next_id
+	cs._queue_refresh()
+	await _frames(3)

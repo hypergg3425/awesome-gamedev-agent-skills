@@ -29,6 +29,27 @@ static func audit_state(s: Dictionary) -> Array:
 				out.append({"kind": "region", "cid": cid, "uid": uid, "detail": "culture %s" % c.get("culture", "")})
 	return out
 
+## Research anomalies of a built state: obsolete specialisations or finished-long-ago main tiers still on offer, and archaic
+## doctrines still adoptable. Kinds: obsolete_spec, obsolete_tier, obsolete_doctrine.
+static func audit_research(s: Dictionary) -> Array:
+	var out: Array = []
+	var year := TechEra.year_of(s)
+	for cid in s["countries"]:
+		var c: Dictionary = s["countries"][cid]
+		if not c.get("alive", false) or bool(c.get("native", false)) or cid == "REB":
+			continue
+		for tid in TechSystem.available(s, cid):
+			var t: Dictionary = Defs.techs[tid]
+			if TechEra.is_obsolete(year, tid):
+				out.append({"kind": "obsolete_spec", "cid": cid, "uid": tid, "detail": "era_year %d, year %d" % [int(t["era_year"]), year]})
+			elif year >= TechEra.FLOOR_FROM_YEAR and not bool(t.get("spec", false)) and int(t["level"]) <= TechEra.BASE_TIERS and int(t["era_year"]) < year - TechEra.FLOOR_LAG:
+				out.append({"kind": "obsolete_tier", "cid": cid, "uid": tid, "detail": "era_year %d, year %d" % [int(t["era_year"]), year]})
+		for slot in DoctrineSystem.SLOTS:
+			for did in DoctrineSystem.available(s, cid, slot):
+				if DoctrineSystem.is_obsolete(s, did):
+					out.append({"kind": "obsolete_doctrine", "cid": cid, "uid": did, "detail": "year %d" % year})
+	return out
+
 ## Counts per kind and per (kind, unit) for a list of anomalies.
 static func summarize(anoms: Array) -> Dictionary:
 	var by: Dictionary = {}

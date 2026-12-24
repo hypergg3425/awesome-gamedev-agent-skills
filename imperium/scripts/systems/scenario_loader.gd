@@ -418,6 +418,7 @@ static func _finish_country(s: Dictionary, cid: String, cd: Dictionary) -> void:
 		if cd.has("tech"):
 			lv = clampi(int(cd["tech"].get(line, lv)), 0, start_cap)
 		TechSystem.grant_line_to(s, cid, line, lv)
+	TechEra.apply_floor(s, cid)
 	# buildings
 	var civlv := clampi(int(c["tech_level"].get("infrastructure", 0)), 0, 4)
 	for pid in owned:

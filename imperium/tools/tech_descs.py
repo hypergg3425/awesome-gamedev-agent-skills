@@ -26,7 +26,7 @@ DESC = {
   ('Guided missiles and spotting hit targets from far away.', 'Güdümlü füzeler ve gözetleme hedefleri uzaktan vurur.'),
  ],
  'logistics': [
-  ('Baggage trains carry food and powder with the army.', 'İkmal arabaları orduyla birlikte yiyecek ve barut taşır.'),
+  ('Baggage trains carry food and powder with the army.', 'İkmal arabaları orduyla birlikte gıda ve barut taşır.'),
   ('Fixed depots store grain and ammunition near the front.', 'Sabit depolar tahılı ve cephaneyi cepheye yakın saklar.'),
   ('Contracted suppliers feed and clothe the army in the field.', 'Sözleşmeli tedarikçiler orduyu sahada doyurur ve giydirir.'),
   ('Railways move armies and stores far faster than wagons.', 'Demiryolları orduları ve malzemeyi arabalardan çok daha hızlı taşır.'),
@@ -89,7 +89,7 @@ DESC = {
   ('Offshore drilling and shale fields tap new oil and gas.', 'Deniz sondajı ve kaya gazı sahaları yeni petrol ve gaz çıkarır.'),
  ],
  'bureaucracy': [
-  ('Literate clerks keep the ruler\'s records and accounts.', 'Okur yazar katipler hükümdarın kayıtlarını ve hesaplarını tutar.'),
+  ('Literate clerks keep the ruler\'s records and accounts.', 'Okur yazar kâtipler hükümdarın kayıtlarını ve hesaplarını tutar.'),
   ('Permanent offices draft, copy and file official documents.', 'Kalıcı daireler resmî belgeleri hazırlar, çoğaltır ve arşivler.'),
   ('Officials are chosen and promoted for their ability.', 'Memurlar yeteneklerine göre seçilir ve terfi eder.'),
   ('Specialised ministries run finance, war, justice and more.', 'Uzmanlaşmış bakanlıklar maliyeyi, savaşı, adaleti ve fazlasını yönetir.'),
@@ -127,7 +127,7 @@ DESC = {
   ('Monks teach reading, writing and Latin.', 'Keşişler okuma, yazma ve Latince öğretir.'),
   ('Universities teach law, medicine, theology and the arts.', 'Üniversiteler hukuk, tıp, ilahiyat ve sanat öğretir.'),
   ('Schools open to ordinary children, not only to the elite.', 'Okullar yalnızca seçkinlere değil, sıradan çocuklara da açılır.'),
-  ('Schooling becomes compulsory and the state pays for it.', 'Okullaşma zorunlu olur ve masrafını devlet öder.'),
+  ('Schooling becomes compulsory and the state pays for it.', 'Okullaşma zorunlu olur ve giderini devlet karşılar.'),
   ('Most young people reach university or advanced training.', 'Gençlerin çoğu üniversiteye veya ileri eğitime ulaşır.'),
  ],
  'medicine': [

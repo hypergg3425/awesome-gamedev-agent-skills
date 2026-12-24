@@ -39,6 +39,7 @@ func _ready() -> void:
 		if k == "debug_overlay" or k == "performance":
 			_apply_overlay())
 	_apply_overlay()
+	WebPerf.start_fps_log(self)
 
 func log_path() -> String:
 	return "%s/%s" % [log_dir, LOG_NAME]

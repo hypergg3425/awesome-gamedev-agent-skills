@@ -100,9 +100,9 @@ static func _detail(b: VBoxContainer, id: String) -> void:
 	var e := OrgSystem.entry(s, id)
 	var d := OrgData.def(id)
 	var rules := OrgData.rules(id)
-	b.add_child(UI.button("‹ " + Loc.t("UI_BACK"), func() -> void:
+	b.add_child(UI.back_button(func() -> void:
 		focus_org = ""
-		_sheet.refresh(), "Flat", "back"))
+		_sheet.refresh()))
 	var top := Sheet.card(b)
 	top.add_child(UI.label(OrgData.name_of(id), "Heading", -1, true))
 	Sheet.kv(top, Loc.t("ORG_TYPE"), Loc.t("ORG_TYPE_" + OrgData.type_of(id).to_upper()))

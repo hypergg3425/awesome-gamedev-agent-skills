@@ -60,6 +60,9 @@ static func _fleet_card(b: VBoxContainer, screen: CampaignScreen, s: Dictionary,
 	h.add_child(l)
 	box.add_child(h)
 	box.add_child(UI.label(Fmt.unit_comp(a), "Tiny", -1, true))
+	var ulist: Array = (a["units"] as Dictionary).keys()
+	if not ulist.is_empty():
+		box.add_child(UI.button(Loc.t("UNIT_INFO_ARMY"), func() -> void: UnitCard.show_dialog(screen, ulist), "Tab"))
 	var fl := str(a.get("flagship", NavalSystem.flagship(a)))
 	if fl != "":
 		Sheet.kv(box, Loc.t("NAV_FLAGSHIP"), Defs.unit_name(fl))

@@ -11,9 +11,24 @@ extends RefCounted
 const MODE_WORLD := "world"
 const MODE_REGIONAL := "regional"
 const MODES: Array[String] = ["auto", MODE_REGIONAL, MODE_WORLD]
-## Share of all provinces the theatre aims at (lower bound: expand by rings) and may reach with its neighbour ring (upper bound).
-const MIN_SHARE := 0.12
-const MAX_SHARE := 0.30
+## Theatre size (Settings "region_size"): {min, max} share of all provinces. The theatre aims at `min` (expand by rings) and may reach `max`
+## with its neighbour ring. Medium is the default (the web build's complaint was that the old 12-30% theatre was too small).
+const SIZE_SMALL := "small"
+const SIZE_MEDIUM := "medium"
+const SIZE_LARGE := "large"
+const SIZES: Array[String] = [SIZE_SMALL, SIZE_MEDIUM, SIZE_LARGE]
+const SHARES := {
+	SIZE_SMALL: [0.12, 0.30],
+	SIZE_MEDIUM: [0.25, 0.40],
+	SIZE_LARGE: [0.40, 0.60],
+}
+
+## Theatre size recorded in a state (states from before the setting count as Small, their old 12-30% theatre).
+static func size_of(s: Dictionary) -> String:
+	return str((s.get("scope", {}) as Dictionary).get("size", SIZE_SMALL))
+
+static func size_or_default(size: String) -> String:
+	return size if SHARES.has(size) else SIZE_MEDIUM
 ## Scenarios with at least this many authored polities offer the selector at all.
 const OFFER_MIN_POLITIES := 40
 ## Default for "auto": desktop (High tier) goes Regional from this many polities, phones (Balanced / Low) from OFFER_MIN_POLITIES.
@@ -94,11 +109,12 @@ static func _count(s: Dictionary, set: Dictionary) -> int:
 	return n
 
 ## Countries inside the theatre of `anchors` (the human players): same-macro-region polities, expanded by neighbour rings up to
-## MIN_SHARE of the map, plus one neighbour ring while it stays under MAX_SHARE, closed over overlord / vassal links.
-static func select(s: Dictionary, anchors: Array) -> Dictionary:
+## the minimum share of `size` (SHARES), plus one neighbour ring while it stays under the maximum, closed over overlord / vassal links.
+static func select(s: Dictionary, anchors: Array, size: String = SIZE_MEDIUM) -> Dictionary:
 	var total := Defs.province_ids.size()
-	var minp := int(float(total) * MIN_SHARE)
-	var maxp := int(float(total) * MAX_SHARE)
+	var shares: Array = SHARES[size_or_default(size)]
+	var minp := int(float(total) * float(shares[0]))
+	var maxp := int(float(total) * float(shares[1]))
 	var graph := border_graph(s)
 	var subs := {}
 	for a in anchors:
@@ -175,7 +191,7 @@ static func clear_flags(s: Dictionary) -> void:
 		(s["_c"] as Dictionary).erase(k)
 
 ## Sets the outer flags for `in_set` (no other state change). Used for previews and by `apply`.
-static func mark(s: Dictionary, in_set: Dictionary, anchors: Array) -> void:
+static func mark(s: Dictionary, in_set: Dictionary, anchors: Array, size: String = SIZE_MEDIUM) -> void:
 	clear_flags(s)
 	var in_n := 0
 	for cid in s["countries"]:
@@ -206,11 +222,11 @@ static func mark(s: Dictionary, in_set: Dictionary, anchors: Array) -> void:
 	ids.sort()
 	var anc := anchors.duplicate()
 	anc.sort()
-	s["scope"] = {"mode": MODE_REGIONAL, "in": ids, "anchors": anc, "prov_in": in_n}
+	s["scope"] = {"mode": MODE_REGIONAL, "in": ids, "anchors": anc, "prov_in": in_n, "size": size_or_default(size)}
 
 ## Chooses the theatre of the players and freezes everything else. Mode "world" just records the mode. Idempotent per call: the flags are
 ## recomputed, armies / wars of countries that became outer are removed.
-static func apply(s: Dictionary, mode: String) -> void:
+static func apply(s: Dictionary, mode: String, size: String = SIZE_MEDIUM) -> void:
 	if mode != MODE_REGIONAL:
 		clear_flags(s)
 		s["scope"] = {"mode": MODE_WORLD}
@@ -219,7 +235,7 @@ static func apply(s: Dictionary, mode: String) -> void:
 	if anchors.is_empty():
 		anchors = [str(s["player"])]
 	GS.rebuild_caches(s)
-	mark(s, select(s, anchors), anchors)
+	mark(s, select(s, anchors, size), anchors, size)
 	_freeze_world(s)
 	ObjectivesSystem.filter_scope(s)
 	GS.quantize(s)   # the frozen world is stored in its quantised form from the start

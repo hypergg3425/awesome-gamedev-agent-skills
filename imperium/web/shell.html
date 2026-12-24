@@ -1,0 +1,468 @@
+<!DOCTYPE html>
+<html lang="en">
+	<head>
+		<meta charset="utf-8">
+		<meta name="viewport" content="width=device-width, user-scalable=no, initial-scale=1.0">
+		<title>$GODOT_PROJECT_NAME</title>
+		<style>
+html, body, #canvas {
+	margin: 0;
+	padding: 0;
+	border: 0;
+}
+
+body {
+	color: white;
+	background-color: black;
+	overflow: hidden;
+	touch-action: none;
+}
+
+#canvas {
+	display: block;
+}
+
+#canvas:focus {
+	outline: none;
+}
+
+#status, #status-splash, #status-progress {
+	position: absolute;
+	left: 0;
+	right: 0;
+}
+
+#status, #status-splash {
+	top: 0;
+	bottom: 0;
+}
+
+#status {
+	background-color: $GODOT_SPLASH_COLOR;
+	display: flex;
+	flex-direction: column;
+	justify-content: center;
+	align-items: center;
+	visibility: hidden;
+}
+
+#status-splash {
+	max-height: 100%;
+	max-width: 100%;
+	margin: auto;
+}
+
+#status-splash.show-image--false {
+	display: none;
+}
+
+#status-splash.fullsize--true {
+	height: 100%;
+	width: 100%;
+	object-fit: contain;
+}
+
+#status-splash.use-filter--false {
+	image-rendering: pixelated;
+}
+
+#status-progress, #status-notice {
+	display: none;
+}
+
+#status-progress {
+	bottom: 10%;
+	width: 50%;
+	margin: 0 auto;
+}
+
+#status-notice {
+	background-color: #5b3943;
+	border-radius: 0.5rem;
+	border: 1px solid #9b3943;
+	color: #e0e0e0;
+	font-family: 'Noto Sans', 'Droid Sans', Arial, sans-serif;
+	line-height: 1.3;
+	margin: 0 2rem;
+	overflow: hidden;
+	padding: 1rem;
+	text-align: center;
+	z-index: 1;
+}
+
+html, body {
+	width: 100%;
+	height: 100%;
+	position: fixed;
+	left: 0;
+	top: 0;
+	-webkit-user-select: none;
+	user-select: none;
+	-webkit-touch-callout: none;
+	-webkit-tap-highlight-color: transparent;
+}
+
+/* The stage holds the canvas. On a phone held in portrait it is laid out landscape and rotated 90 degrees (see the script). */
+#stage {
+	position: absolute;
+	left: 0;
+	top: 0;
+	width: 100%;
+	height: 100%;
+	transform-origin: 0 0;
+	overflow: hidden;
+	background: #000;
+}
+
+#start {
+	position: fixed;
+	left: 0;
+	top: 0;
+	right: 0;
+	bottom: 0;
+	z-index: 10;
+	display: flex;
+	flex-direction: column;
+	justify-content: center;
+	align-items: center;
+	background: rgba(8, 10, 16, 0.86);
+	color: #f2e6c4;
+	font-family: 'Noto Sans', 'Droid Sans', Arial, sans-serif;
+	text-align: center;
+	cursor: pointer;
+}
+
+#start .title {
+	font-size: 2.2rem;
+	letter-spacing: 0.35em;
+	font-weight: bold;
+	margin-bottom: 0.4em;
+}
+
+#start .tap {
+	font-size: 1.3rem;
+	border: 2px solid #c9a24a;
+	border-radius: 0.6rem;
+	padding: 0.6em 1.6em;
+	background: rgba(201, 162, 74, 0.18);
+}
+
+#start .hint {
+	margin-top: 1em;
+	font-size: 0.85rem;
+	opacity: 0.7;
+}
+
+#start.hidden {
+	display: none;
+}
+		</style>
+		$GODOT_HEAD_INCLUDE
+	</head>
+	<body>
+		<div id="stage">
+			<canvas id="canvas">
+				Your browser does not support the canvas tag.
+			</canvas>
+		</div>
+
+		<div id="start">
+			<div class="title">IMPERIUM</div>
+			<div class="tap" id="start-tap">Tap to start</div>
+			<div class="hint" id="start-hint">Full screen, landscape</div>
+		</div>
+
+		<noscript>
+			Your browser does not support JavaScript.
+		</noscript>
+
+		<div id="status">
+			<img id="status-splash" class="$GODOT_SPLASH_CLASSES" src="$GODOT_SPLASH" alt="">
+			<progress id="status-progress"></progress>
+			<div id="status-notice"></div>
+		</div>
+
+		<script src="$GODOT_URL"></script>
+		<script>
+(function () {
+	'use strict';
+	const canvas = document.getElementById('canvas');
+	const stage = document.getElementById('stage');
+	const startEl = document.getElementById('start');
+	const params = new URLSearchParams(window.location.search);
+	const touch = ('ontouchstart' in window) || (window.matchMedia && window.matchMedia('(pointer: coarse)').matches) || (navigator.maxTouchPoints || 0) > 0;
+	const dpr = window.devicePixelRatio || 1;
+
+	// Localised start overlay.
+	const tr = (navigator.language || '').toLowerCase().indexOf('tr') === 0;
+	document.getElementById('start-tap').textContent = tr ? 'Başlamak için dokun' : 'Tap to start';
+	document.getElementById('start-hint').textContent = tr ? 'Tam ekran, yatay' : 'Full screen, landscape';
+
+	// Render-size cap: the longest canvas side in device pixels. Capable devices render up to 1600, weak ones (<= 4 cores or <= 4 GB) 960;
+	// `?cap=N` overrides. The canvas is CSS-scaled up to the full window, so a lower cap only costs sharpness.
+	function renderCap() {
+		const forced = parseInt(params.get('cap'), 10);
+		if (forced > 0) {
+			return forced;
+		}
+		const nativeLong = Math.max(screen.width, screen.height) * dpr;
+		const cores = navigator.hardwareConcurrency || 4;
+		const mem = navigator.deviceMemory || 8;
+		if (cores <= 4 || mem <= 4) {
+			return 960;
+		}
+		return Math.max(960, Math.min(nativeLong, 1600));
+	}
+
+	const state = { rotated: false, scale: 1, vw: 0, vh: 0, iw: 0, ih: 0, cap: renderCap() };
+	window.__imperium = state;
+
+	function layout() {
+		const vv = window.visualViewport;
+		const iw = Math.round(vv ? vv.width : window.innerWidth);
+		const ih = Math.round(vv ? vv.height : window.innerHeight);
+		const rotated = touch && ih > iw;
+		const vw = rotated ? ih : iw;
+		const vh = rotated ? iw : ih;
+		const scale = Math.min(dpr, state.cap / Math.max(vw, vh));
+		stage.style.width = vw + 'px';
+		stage.style.height = vh + 'px';
+		stage.style.transform = rotated ? 'translate(' + iw + 'px, 0) rotate(90deg)' : 'none';
+		canvas.style.width = vw + 'px';
+		canvas.style.height = vh + 'px';
+		const cw = Math.max(1, Math.round(vw * scale));
+		const ch = Math.max(1, Math.round(vh * scale));
+		if (canvas.width !== cw || canvas.height !== ch) {
+			canvas.width = cw;
+			canvas.height = ch;
+		}
+		state.rotated = rotated;
+		state.scale = scale;
+		state.vw = vw;
+		state.vh = vh;
+		state.iw = iw;
+		state.ih = ih;
+	}
+	window.addEventListener('resize', layout);
+	window.addEventListener('orientationchange', layout);
+	if (window.visualViewport) {
+		window.visualViewport.addEventListener('resize', layout);
+	}
+	layout();
+
+	// The engine computes pointer positions from the canvas rectangle: report the unrotated stage rectangle.
+	canvas.getBoundingClientRect = function () {
+		return new DOMRect(0, 0, state.vw, state.vh);
+	};
+
+	// Screen point -> stage point for a stage rotated 90 deg clockwise (screen = (iw - y, x)).
+	function mx(x, y) { return y; }
+	function my(x, y) { return state.iw - x; }
+
+	function remapMouse(e) {
+		const init = {
+			bubbles: true, cancelable: e.cancelable, composed: true, view: e.view,
+			clientX: mx(e.clientX, e.clientY), clientY: my(e.clientX, e.clientY),
+			screenX: mx(e.screenX, e.screenY), screenY: e.screenX,
+			button: e.button, buttons: e.buttons, detail: e.detail,
+			ctrlKey: e.ctrlKey, shiftKey: e.shiftKey, altKey: e.altKey, metaKey: e.metaKey,
+			movementX: e.movementY, movementY: -e.movementX,
+		};
+		if (e.type === 'wheel') {
+			init.deltaX = e.deltaY;
+			init.deltaY = -e.deltaX;
+			init.deltaMode = e.deltaMode;
+			return new WheelEvent(e.type, init);
+		}
+		if (e.type.indexOf('pointer') === 0) {
+			init.pointerId = e.pointerId;
+			init.pointerType = e.pointerType;
+			init.isPrimary = e.isPrimary;
+			init.pressure = e.pressure;
+			init.width = e.height;
+			init.height = e.width;
+			init.tiltX = e.tiltX;
+			init.tiltY = e.tiltY;
+			return new PointerEvent(e.type, init);
+		}
+		return new MouseEvent(e.type, init);
+	}
+
+	function remapTouchList(list) {
+		const out = [];
+		for (let i = 0; i < list.length; i++) {
+			const t = list[i];
+			out.push(new Touch({
+				identifier: t.identifier, target: t.target,
+				clientX: mx(t.clientX, t.clientY), clientY: my(t.clientX, t.clientY),
+				pageX: mx(t.pageX, t.pageY), pageY: my(t.pageX, t.pageY),
+				screenX: mx(t.screenX, t.screenY), screenY: t.screenX,
+				radiusX: t.radiusY, radiusY: t.radiusX, rotationAngle: t.rotationAngle, force: t.force,
+			}));
+		}
+		return out;
+	}
+
+	function remapTouch(e) {
+		return new TouchEvent(e.type, {
+			bubbles: true, cancelable: e.cancelable, composed: true, view: e.view,
+			touches: remapTouchList(e.touches), targetTouches: remapTouchList(e.targetTouches), changedTouches: remapTouchList(e.changedTouches),
+			ctrlKey: e.ctrlKey, shiftKey: e.shiftKey, altKey: e.altKey, metaKey: e.metaKey,
+		});
+	}
+
+	// Capture phase: when the stage is rotated, swallow the browser's event and re-dispatch a copy with stage coordinates on the same target.
+	// pointerId / touch identifiers are kept so multi-touch (pinch) keeps working.
+	function intercept(e) {
+		if (!state.rotated || e.__imperium || startEl.contains(e.target)) {
+			return;
+		}
+		e.stopImmediatePropagation();
+		if (e.cancelable) {
+			e.preventDefault();
+		}
+		const ev = e.type.indexOf('touch') === 0 ? remapTouch(e) : remapMouse(e);
+		ev.__imperium = true;
+		e.target.dispatchEvent(ev);
+	}
+	['mousedown', 'mouseup', 'mousemove', 'pointerdown', 'pointerup', 'pointermove', 'pointercancel', 'wheel',
+		'touchstart', 'touchmove', 'touchend', 'touchcancel'].forEach(function (t) {
+		window.addEventListener(t, intercept, { capture: true, passive: false });
+	});
+
+	// Fullscreen + landscape lock, from a click (a user gesture).
+	function toggleFullscreen() {
+		const el = document.documentElement;
+		if (document.fullscreenElement) {
+			return Promise.resolve(document.exitFullscreen());
+		}
+		const req = el.requestFullscreen || el.webkitRequestFullscreen;
+		return req ? Promise.resolve(req.call(el, { navigationUI: 'hide' })) : Promise.reject(new Error('no fullscreen'));
+	}
+	window.imperiumToggleFullscreen = function () { toggleFullscreen().catch(function () {}); };
+
+	function lockLandscape() {
+		try {
+			if (screen.orientation && screen.orientation.lock) {
+				return screen.orientation.lock('landscape').catch(function () { layout(); });
+			}
+		} catch (err) { /* the CSS rotation stays */ }
+		return Promise.resolve();
+	}
+
+	startEl.addEventListener('click', function () {
+		startEl.classList.add('hidden');
+		if (touch) {
+			toggleFullscreen().then(lockLandscape, lockLandscape).then(layout, layout);
+		}
+		layout();
+	});
+}());
+		</script>
+		<script>
+const GODOT_CONFIG = $GODOT_CONFIG;
+const GODOT_THREADS_ENABLED = $GODOT_THREADS_ENABLED;
+const engine = new Engine(GODOT_CONFIG);
+
+(function () {
+	const statusOverlay = document.getElementById('status');
+	const statusProgress = document.getElementById('status-progress');
+	const statusNotice = document.getElementById('status-notice');
+
+	let initializing = true;
+	let statusMode = '';
+
+	function setStatusMode(mode) {
+		if (statusMode === mode || !initializing) {
+			return;
+		}
+		if (mode === 'hidden') {
+			statusOverlay.remove();
+			initializing = false;
+			return;
+		}
+		statusOverlay.style.visibility = 'visible';
+		statusProgress.style.display = mode === 'progress' ? 'block' : 'none';
+		statusNotice.style.display = mode === 'notice' ? 'block' : 'none';
+		statusMode = mode;
+	}
+
+	function setStatusNotice(text) {
+		while (statusNotice.lastChild) {
+			statusNotice.removeChild(statusNotice.lastChild);
+		}
+		const lines = text.split('\n');
+		lines.forEach((line) => {
+			statusNotice.appendChild(document.createTextNode(line));
+			statusNotice.appendChild(document.createElement('br'));
+		});
+	}
+
+	function displayFailureNotice(err) {
+		console.error(err);
+		if (err instanceof Error) {
+			setStatusNotice(err.message);
+		} else if (typeof err === 'string') {
+			setStatusNotice(err);
+		} else {
+			setStatusNotice('An unknown error occurred.');
+		}
+		setStatusMode('notice');
+		initializing = false;
+	}
+
+	const missing = Engine.getMissingFeatures({
+		threads: GODOT_THREADS_ENABLED,
+	});
+
+	if (missing.length !== 0) {
+		if (GODOT_CONFIG['serviceWorker'] && GODOT_CONFIG['ensureCrossOriginIsolationHeaders'] && 'serviceWorker' in navigator) {
+			let serviceWorkerRegistrationPromise;
+			try {
+				serviceWorkerRegistrationPromise = navigator.serviceWorker.getRegistration();
+			} catch (err) {
+				serviceWorkerRegistrationPromise = Promise.reject(new Error('Service worker registration failed.'));
+			}
+			// There's a chance that installing the service worker would fix the issue
+			Promise.race([
+				serviceWorkerRegistrationPromise.then((registration) => {
+					if (registration != null) {
+						return Promise.reject(new Error('Service worker already exists.'));
+					}
+					return registration;
+				}).then(() => engine.installServiceWorker()),
+				// For some reason, `getRegistration()` can stall
+				new Promise((resolve) => {
+					setTimeout(() => resolve(), 2000);
+				}),
+			]).then(() => {
+				// Reload if there was no error.
+				window.location.reload();
+			}).catch((err) => {
+				console.error('Error while registering service worker:', err);
+			});
+		} else {
+			// Display the message as usual
+			const missingMsg = 'Error\nThe following features required to run Godot projects on the Web are missing:\n';
+			displayFailureNotice(missingMsg + missing.join('\n'));
+		}
+	} else {
+		setStatusMode('progress');
+		engine.startGame({
+			'onProgress': function (current, total) {
+				if (current > 0 && total > 0) {
+					statusProgress.value = current;
+					statusProgress.max = total;
+				} else {
+					statusProgress.removeAttribute('value');
+					statusProgress.removeAttribute('max');
+				}
+			},
+		}).then(() => {
+			setStatusMode('hidden');
+		}, displayFailureNotice);
+	}
+}());
+		</script>
+	</body>
+</html>
