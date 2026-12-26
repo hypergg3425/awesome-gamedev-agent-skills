@@ -63,17 +63,47 @@ static func tap_radius(z: float) -> float:
 	var r := maxf(Layout.dp_px(22.0), 26.0)
 	return r if z >= DOT_ZOOM else r * 0.55   # far-zoom dots are dense: a smaller area so they do not swallow province taps
 
+## Two tokens whose distances to the finger differ by less than this (dp) cannot be told apart: the caller opens a selector instead of guessing.
+const AMBIGUITY_DP := 4.0
+
+## Every token whose hit area (screen-space, from the real drawn position incl. zoom, fan offset and stacking) contains `mp`, nearest first.
+## Ties are broken by what the token is (own before foreign, land before sea, owner, province), never by array order. [{t, d}]
+static func hit_tokens(view: MapView, tokens: Array, mp: Vector2, radius: float) -> Array:
+	var sc := MapZoom.marker_scale(view.zoom)
+	var out: Array = []
+	for t: Dictionary in tokens:
+		var sp := _screen_pos(view, t, sc, view.zoom)
+		if absf(sp.x - mp.x) > radius or absf(sp.y - mp.y) > radius:
+			continue   # cheap reject: most tokens are far from the finger
+		var d := sp.distance_to(mp)
+		if d < radius:
+			out.append({"t": t, "d": d})
+	out.sort_custom(_nearer)
+	return out
+
+static func _nearer(x: Dictionary, y: Dictionary) -> bool:
+	var dx: float = snappedf(float(x["d"]), 0.01)
+	var dy: float = snappedf(float(y["d"]), 0.01)
+	if dx != dy:
+		return dx < dy
+	var tx: Dictionary = x["t"]
+	var ty: Dictionary = y["t"]
+	if bool(tx.get("own", false)) != bool(ty.get("own", false)):
+		return bool(tx.get("own", false))
+	if bool(tx.get("naval", false)) != bool(ty.get("naval", false)):
+		return not bool(tx.get("naval", false))
+	if str(tx["owner"]) != str(ty["owner"]):
+		return str(tx["owner"]) < str(ty["owner"])
+	return str(tx["pid"]) < str(ty["pid"])
+
+## True when the two nearest hits are too close to call (see AMBIGUITY_DP).
+static func is_ambiguous(hits: Array) -> bool:
+	return hits.size() >= 2 and float(hits[1]["d"]) - float(hits[0]["d"]) < Layout.dp_px(AMBIGUITY_DP)
+
 ## The token nearest to screen point `mp` within `radius` (the tap slop of the gesture layer is added by the caller); {} when none.
 static func hit_token(view: MapView, tokens: Array, mp: Vector2, radius: float) -> Dictionary:
-	var best := radius
-	var found := {}
-	var sc := MapZoom.marker_scale(view.zoom)
-	for t in tokens:
-		var d := _screen_pos(view, t, sc, view.zoom).distance_to(mp)
-		if d < best:
-			best = d
-			found = t
-	return found
+	var hits := hit_tokens(view, tokens, mp, radius)
+	return {} if hits.is_empty() else hits[0]["t"]
 
 ## Province id of the token nearest to screen point `mp` within `radius`, or "".
 static func hit_pid(view: MapView, tokens: Array, mp: Vector2, radius: float) -> String:

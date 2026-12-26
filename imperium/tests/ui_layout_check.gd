@@ -12,6 +12,8 @@ extends Node
 ## Exit code 0 = all assertions passed.
 
 const DEFAULT_SIZES := ["800x360", "854x393", "1024x768", "1280x720", "1600x900", "1920x1080", "1920x864", "2160x1080", "2400x1080"]
+## The full release matrix (phones, tablets, desktop, portrait). Run each for lang=tr and lang=en, touch=1, notch=1, banner=50 and scale=1.3:
+##   sizes=800x360,854x393,1024x768,1280x720,1600x900,1920x1080,2400x1080,1280x800,1920x1200,2560x1600 and only=portrait with sizes=393x851,600x1024
 const TOL := 2.0
 
 var sizes: Array = []
@@ -19,6 +21,7 @@ var only: Array = []
 var touch := false
 var notch := false
 var verbose := false
+var shots := ''   ## shots=<dir>: save a PNG of every army state (selection panel, move preview, stack selector) there (needs a real renderer, not --headless)
 var dump := ''   ## dump=<substring of a screen context>: print every visible text of the matching screens
 var density := false   ## density=1 prints 'DENSITY <ctx> total=<chars of all visible text> inview=<chars on screen>' per screen (text-density audit)
 var failures: Array = []
@@ -41,6 +44,7 @@ func _ready() -> void:
 	verbose = str(args.get("verbose", "0")) == "1"
 	density = str(args.get("density", "0")) == "1"
 	dump = str(args.get("dump", ""))
+	shots = str(args.get("shots", ""))
 	if args.has("detail"):
 		Settings.set_value("ui_detail", args["detail"], false)
 	if args.has("lang"):
@@ -70,7 +74,15 @@ func _ready() -> void:
 	get_tree().quit(1 if failures.size() > 0 else 0)
 
 func _want(group: String) -> bool:
+	if "portrait" in only and _is_portrait():
+		return true   # only=portrait: every group, at the portrait sizes of the list only
+	if "portrait" in only and only.size() == 1:
+		return false
 	return only.is_empty() or group in only
+
+func _is_portrait() -> bool:
+	var p := _cur_size.split("x")
+	return p.size() == 2 and int(p[1]) > int(p[0])
 
 func _frames(n: int = 3) -> void:
 	for i in n:
@@ -147,6 +159,7 @@ func _campaign(cs: CampaignScreen, sz: String) -> void:
 		_check("%s province_%s" % [sz, tab], cs)
 		_check_chrome("%s province_%s" % [sz, tab], cs)
 	cs.province_panel.tab = "info"
+	await _army_states(cs, sz)
 	# HUD detail drop-down and map modes
 	cs.hud.toggle_detail()
 	await _frames(2)
@@ -440,12 +453,14 @@ func _vis(c: Control) -> bool:
 ## Campaign chrome must be disjoint and inside the free area.
 func _check_chrome(ctx: String, cs: CampaignScreen) -> void:
 	var free := _viewport_free()
-	var items := {"hud": cs.hud, "toolbar": cs.toolbar, "end": cs.end_btn, "province": cs.province_panel, "modes": cs.mode_strip, "move": cs.move_bar, "advisor": cs.advisor, "legend": cs.legend}
+	var items := {"hud": cs.hud, "toolbar": cs.toolbar, "end": cs.end_btn, "province": cs.province_panel, "modes": cs.mode_strip, "move": cs.move_bar, "advisor": cs.advisor, "legend": cs.legend, "army": cs.army_panel}
 	if cs.open_sheet_name != "":
 		items["sheet"] = cs.sheets[cs.open_sheet_name]
 	for c in cs.ui_root.get_children():
 		if c is ContextPopup:
 			items["popup"] = c
+		elif c is StackSelector:
+			items["popup"] = c   # a centred modal list: must fit, may sit over the map and chrome
 	var rects := {}
 	for k in items:
 		var c: Control = items[k]
@@ -472,6 +487,76 @@ func _check_chrome(ctx: String, cs: CampaignScreen) -> void:
 		if _vis(b):
 			var bs: Vector2 = (b as Control).size
 			_assert(minf(bs.x, bs.y) >= tb - 0.5, "%s: chrome button %s %s below touch minimum %.0f" % [ctx, b.name, bs, tb])
+
+## Army selection chrome: the selection panel (single army and group), the move preview bar above it and the stack selector with a
+## long list (own land forces, fleets and a foreign force) must stay inside the free area and clear of the other chrome.
+func _army_states(cs: CampaignScreen, sz: String) -> void:
+	var me: String = Game.active_player
+	var land := ""
+	var ship := ""
+	for uid in Defs.units:
+		if land == "" and not bool(Defs.units[uid]["naval"]):
+			land = str(uid)
+		if ship == "" and bool(Defs.units[uid]["naval"]):
+			ship = str(uid)
+	var home := ""
+	var next := ""
+	for pid in Game.state["provinces"]:
+		if Game.state["provinces"][pid]["owner"] != me or not GS.armies_at(Game.state, str(pid)).is_empty():
+			continue
+		for nb in Defs.neighbors(str(pid)):
+			if Game.state["provinces"][nb]["owner"] == me and GS.armies_at(Game.state, str(nb)).is_empty():
+				home = str(pid)
+				next = str(nb)
+				break
+		if home != "":
+			break
+	if home == "":
+		failures.append("%s: no own province pair for the army states" % sz)
+		return
+	var made: Array = []
+	for i in 3:
+		made.append(MilitarySystem.create_army(Game.state, me, home, {land: 12 + i}))
+	made.append(MilitarySystem.create_army(Game.state, me, home, {ship: 4}))
+	GS.armies_dirty(Game.state)
+	cs._refresh_all()
+	cs.select_army(str(made[0]))
+	await _frames(3)
+	await _shot("army_selected", sz)
+	_check("%s army_selected" % sz, cs)
+	_check_chrome("%s army_selected" % sz, cs)
+	cs.select_group(made.slice(0, 3))
+	await _frames(3)
+	_check("%s army_group" % sz, cs)
+	_check_chrome("%s army_group" % sz, cs)
+	cs.select_army(str(made[0]))
+	cs._preview_move(str(made[0]), next)
+	await _frames(3)
+	await _shot("army_move_preview", sz)
+	_check("%s army_move_preview" % sz, cs)
+	_check_chrome("%s army_move_preview" % sz, cs)
+	cs._cancel_move_preview()
+	StackSelector.show_for(cs, TapResolver.armies_of_tokens(Game.state, me, [{"pid": home, "owner": me, "naval": false}, {"pid": home, "owner": me, "naval": true}], false))
+	await _frames(3)
+	await _shot("stack_selector", sz)
+	_check("%s stack_selector" % sz, cs)
+	_check_chrome("%s stack_selector" % sz, cs)
+	StackSelector.close_all(cs)
+	cs.select_army("")
+	Game.selected_army = ""
+	cs.sel.clear()
+	for aid in made:
+		MilitarySystem.disband_army(Game.state, str(aid))
+	GS.armies_dirty(Game.state)
+	cs._refresh_all()
+	await _frames(2)
+
+func _shot(name: String, sz: String) -> void:
+	if shots == "":
+		return
+	await RenderingServer.frame_post_draw
+	DirAccess.make_dir_recursive_absolute(shots)
+	get_viewport().get_texture().get_image().save_png("%s/%s_%s_%s.png" % [shots, name, sz, Loc.lang])
 
 ## Panels must spend their height on content: the scrolling viewport of the province panel / open sheet takes most of it.
 func _check_content_share(ctx: String, cs: CampaignScreen) -> void:

@@ -114,6 +114,8 @@ static func compute(vs: Vector2, ins: Dictionary, banner: float, tool_count: int
 			move.size.x = maxf(280.0, end.position.x - MARGIN - move.position.x)
 	if move.end.x > end.position.x - MARGIN and move.end.y > end.position.y:
 		move.size.x = maxf(240.0, end.position.x - MARGIN - move.position.x)
+	if move.end.x > province.position.x - GAP and move.end.y > province.position.y:
+		move.size.x = maxf(280.0, province.position.x - GAP - move.position.x)   # an open province panel must not run under the move bar
 	if province.intersects(end):   # tiny landscape phones: the province panel yields to the End-turn button
 		province.size.y = maxf(60.0, end.position.y - MARGIN - province.position.y)
 	return {"avail": a, "hud": hud, "toolbar": toolbar, "toolbar_vertical": vertical, "end": end, "province": province, "sheet": sheet,

@@ -230,11 +230,15 @@ func cmd_cancel_move(aid: String) -> Dictionary:
 	return {"ok": true}
 
 func cmd_merge(a: String, b: String) -> Dictionary:
-	return _result({"ok": MilitarySystem.merge_armies(state, a, b), "reason": "ERR_INVALID"})
+	var chk := MilitarySystem.can_merge(state, active_player, a, b)
+	if bool(chk["ok"]):
+		MilitarySystem.merge_armies(state, a, b, active_player)
+	return _result(chk)
 
 func cmd_split(aid: String, units: Dictionary) -> Dictionary:
-	var nid := MilitarySystem.split_army(state, aid, units)
-	return _result({"ok": nid != "", "reason": "ERR_INVALID", "army": nid})
+	var chk := MilitarySystem.can_split(state, active_player, aid, units)
+	var nid := MilitarySystem.split_army(state, aid, units, active_player) if bool(chk["ok"]) else ""
+	return _result({"ok": nid != "", "reason": chk["reason"], "army": nid})
 
 func cmd_disband(aid: String) -> Dictionary:
 	var a: Dictionary = state["armies"].get(aid, {})
@@ -439,5 +443,5 @@ func select_province(pid: String) -> void:
 	selection_changed.emit(pid)
 
 func select_army(aid: String) -> void:
-	selected_army = aid
+	selected_army = SelectionState.sanitize(state, active_player, aid)   # stale / foreign / hidden ids never stay selected
 	state_changed.emit()

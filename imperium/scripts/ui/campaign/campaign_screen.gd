@@ -36,6 +36,8 @@ var open_sheet_name := ""
 var _refresh_queued := false
 var _busy := false
 var _pending_move: Dictionary = {}
+var sel := SelectionState.new()
+var army_panel: ArmyPanel
 var hud_refs := {}
 
 func _ready() -> void:
@@ -96,6 +98,8 @@ func _build() -> void:
 	ui_root.add_child(province_panel)
 	_build_end_turn()
 	_build_move_bar()
+	army_panel = ArmyPanel.new(self)
+	ui_root.add_child(army_panel)
 	advisor = AdvisorChip.new()
 	advisor.go_requested.connect(_on_advisor_go)
 	ui_root.add_child(advisor)
@@ -216,12 +220,16 @@ func _build_move_bar() -> void:
 	move_bar = PanelContainer.new()
 	move_bar.theme_type_variation = "Toast"
 	move_bar.visible = false
+	move_bar.resized.connect(_realign_move_bar)
+	move_bar.minimum_size_changed.connect(_realign_move_bar)
 	var h := HBoxContainer.new()
 	h.add_theme_constant_override("separation", 12)
 	move_bar.add_child(h)
 	move_label = UI.label("", "Value")
 	move_label.size_flags_horizontal = Control.SIZE_EXPAND_FILL
 	move_label.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
+	move_label.max_lines_visible = 3   # a long destination name at a large text scale must not grow the bar up under the top bar
+	move_label.text_overrun_behavior = TextServer.OVERRUN_TRIM_ELLIPSIS
 	h.add_child(move_label)
 	h.add_child(UI.button(Loc.t("UI_CANCEL"), func() -> void: _cancel_move_preview()))
 	h.add_child(UI.button(Loc.t("UI_CONFIRM"), func() -> void: _confirm_move(), "Primary", "check"))
@@ -268,6 +276,8 @@ func _apply_layout() -> void:
 	toast_box.custom_minimum_size = Vector2(drop.size.x, 0)
 	toast_box.size = Vector2(drop.size.x, toast_box.size.y)
 	_place(move_bar, layout["move"])
+	_place_move_bar()
+	_place_army_panel()
 	_place_advisor()
 	for s in sheets.values():
 		_place_sheet(s)
@@ -308,11 +318,15 @@ func _sync_chrome_visibility() -> void:
 	var compact: bool = layout["compact"]
 	toolbar.visible = not (compact and sheet_open)
 	end_btn.visible = not (compact and sheet_open)
-	legend.visible = not sheet_open and not mode_strip.visible   # the legend can be taller than its slot: it must not cover the mode buttons
+	var army_r := army_panel.get_rect() if army_panel != null and army_panel.visible else Rect2()
+	var move_r := move_bar.get_rect() if move_bar != null and move_bar.visible else Rect2()
+	var legend_r := Rect2(legend.position, legend.get_combined_minimum_size().max(legend.size))
+	legend.visible = not sheet_open and not mode_strip.visible and not (army_r.has_area() and legend_r.intersects(army_r)) and not (move_r.has_area() and legend_r.intersects(move_r))   # the legend can be taller than its slot: it must not cover the mode buttons or the selection panel
 	if sheet_open and compact:
 		mode_strip.visible = false
 	# phones: the mode strip spans the screen like a sheet, the province panel steps aside while it is open
-	advisor.suppressed = sheet_open or mode_strip.visible   # the map-mode strip can reach up under the top bar on short screens
+	var advisor_r := Rect2(advisor.position, advisor.get_combined_minimum_size().max(advisor.size))
+	advisor.suppressed = sheet_open or mode_strip.visible or (army_r.has_area() and advisor_r.intersects(army_r)) or (move_r.has_area() and advisor_r.intersects(move_r))   # the map-mode strip can reach up under the top bar on short screens
 	advisor.apply_visibility()
 	province_panel.suppressed = (sheet_open and bool(layout["sheet_hides_province"])) or (compact and mode_strip.visible)
 	province_panel.apply_visibility()
@@ -386,6 +400,7 @@ func _refresh_all() -> void:
 	_refresh_queued = false
 	if not Game.has_state():
 		return
+	_sync_selection()
 	cmap.refresh()
 	legend.show_mode(cmap.mode, Game.state, Game.active_player)
 	fx.track_armies(Game.state)
@@ -393,6 +408,55 @@ func _refresh_all() -> void:
 	update_hud()
 	refresh_open_sheet()
 	province_panel.refresh()
+
+## Drops a selection whose army is gone (disbanded, merged, captured, other hot-seat player) and keeps the panels in step.
+func _sync_selection() -> void:
+	var keep := sel.sync(Game.state, Game.active_player, Game.selected_army)
+	if keep != Game.selected_army:
+		Game.selected_army = ""
+	if move_bar.visible and (_pending_move.is_empty() or str(_pending_move["aid"]) != keep):
+		_cancel_move_preview()
+	if sel.kind == SelectionState.Kind.ARMY_STACK_SELECTION and sel.candidates.is_empty():
+		StackSelector.close_all(self)
+	if army_panel != null:
+		army_panel.refresh(Game.state, keep, sel.group)
+		_place_army_panel()
+
+## The move bar keeps the layout slot's width and bottom edge: when its text wraps the container grows upwards (never over the toolbar).
+func _place_move_bar() -> void:
+	if layout.is_empty():
+		return
+	var r: Rect2 = layout["move"]
+	move_bar.size = Vector2(r.size.x, r.size.y)
+	_realign_move_bar()
+
+func _realign_move_bar() -> void:
+	if layout.is_empty():
+		return
+	var slot: Rect2 = layout["move"]
+	if move_bar.size.y > maxf(slot.size.y, move_bar.get_combined_minimum_size().y) + 1.0:
+		move_bar.size = Vector2(slot.size.x, slot.size.y)   # a size never shrinks by itself: give back the height the wrapped text no longer needs
+		return   # the resize fires this again
+	move_bar.position = Vector2(slot.position.x, slot.end.y - move_bar.size.y)
+	_place_army_panel()
+
+## The selection panel sits right above the move bar (same left edge), growing upwards, and stops before the province panel.
+## Whatever it would cover on a short screen (map legend, advisor chip, the move bar itself) steps aside while it is shown.
+func _place_army_panel() -> void:
+	if layout.is_empty() or army_panel == null or not army_panel.visible:
+		_sync_chrome_visibility()
+		return
+	var r: Rect2 = layout["move"]
+	var prov: Rect2 = layout["province"]
+	var w := minf(minf(r.size.x, 560.0), maxf(300.0, prov.position.x - CampaignLayout.GAP - r.position.x))
+	army_panel.size = Vector2(w, 0.0)
+	var h := army_panel.get_combined_minimum_size().y
+	army_panel.size = Vector2(w, h)
+	var bottom := move_bar.position.y - CampaignLayout.GAP if move_bar.visible else r.end.y
+	army_panel.position = Vector2(r.position.x, bottom - h)
+	if army_panel.position.y < (layout["hud"] as Rect2).end.y + CampaignLayout.MARGIN:
+		army_panel.visible = false   # no room above the move bar on a very short screen: the move bar carries the preview alone
+	_sync_chrome_visibility()
 
 func update_hud() -> void:
 	var c: Dictionary = Game.pc()
@@ -446,49 +510,90 @@ func _on_province_tapped(pid: String) -> void:
 	Audio.sfx("ui_click", -6.0)
 	hud.close_detail()
 	ContextPopup.close_all(self)
+	StackSelector.close_all(self)
 	if RegionScope.is_outer_province(Game.state, pid):   # frozen backdrop of a regional map scope
 		if move_bar.visible:
 			_cancel_move_preview()
 		toast(Loc.t("SCOPE_OUTER_TAP"), "info")
 		return
 	var tok: Dictionary = gestures.tapped_token if gestures.tapped_token.get("pid", "") == pid else {}
-	var a: Dictionary = Game.state["armies"].get(Game.selected_army, {})
-	var has_sel: bool = not a.is_empty() and a["owner"] == Game.active_player and a["loc"] != ""
-	# 1) a unit is selected and another land is tapped: (re)target the move preview there, the unit stays selected
-	if has_sel and a["loc"] != pid:
-		_preview_move(Game.selected_army, pid)
-		return
+	var hits: Array = gestures.tapped_hits if not tok.is_empty() else []
+	var act := TapResolver.resolve(Game.state, Game.active_player, Game.selected_army, pid, tok, hits)
+	match str(act["kind"]):
+		"stack_selector":
+			_open_stack_selector(act["tokens"])
+		"select_group":
+			_select_stack(pid, int(act["naval"]))
+		"inspect":
+			_inspect_province(pid, bool(act["move"]))
+		"preview_move":
+			_preview_move(Game.selected_army, pid)
+		_:
+			if move_bar.visible:
+				_cancel_move_preview()
+			Game.select_army("")
+			sel.select_province(pid)
+			select_province(pid)
+
+## Own units on a land (a token tap works on that token's group, a plain tap on all of them): selects the first one, a further tap
+## on the same group the next one, and after the last one the land itself.
+func _select_stack(pid: String, naval: int) -> void:
 	if move_bar.visible:
 		_cancel_move_preview()
-	# 2) own units on this land: a token tap works on that token's group (land / sea), a plain tap on all of them
-	var stack: Array = _own_forces_at(pid, int(bool(tok["naval"])) if not tok.is_empty() and tok.get("own", false) else -1)
-	if stack.is_empty():
+	var stack := TapResolver.own_forces_at(Game.state, Game.active_player, pid, naval)
+	var nxt := TapResolver.next_in_stack(stack, Game.selected_army)
+	if nxt == "":
 		Game.select_army("")
+		sel.select_province(pid)
 		select_province(pid)
 		return
-	var at := stack.find(Game.selected_army) if has_sel else -1
-	if at >= 0 and at + 1 >= stack.size():   # last unit of the stack was selected: next comes the land itself
-		Game.select_army("")
-		select_province(pid)
-		return
-	select_army(str(stack[at + 1]))
+	select_army(nxt)
 	cmap.select(pid)
 	fx.select_burst(pid)
 
-## Own armies / fleets on a land in natural id order (A2 before A10), land forces first. `naval`: -1 all, 0 land only, 1 sea only.
-func _own_forces_at(pid: String, naval: int = -1) -> Array:
-	var out: Array = []
-	for aid in GS.armies_at(Game.state, pid):
-		var a: Dictionary = Game.state["armies"][aid]
-		if a["owner"] == Game.active_player and (naval < 0 or int(bool(a.get("naval", false))) == naval):
-			out.append(str(aid))
-	out.sort_custom(func(x: String, y: String) -> bool:
-		var nx := int(bool(Game.state["armies"][x].get("naval", false)))
-		var ny := int(bool(Game.state["armies"][y].get("naval", false)))
-		if nx != ny:
-			return nx < ny
-		return x.naturalnocasecmp_to(y) < 0)
-	return out
+## Several tokens too close to tell apart: list their forces in the stack selector (nothing is selected until a row is chosen).
+func _open_stack_selector(tokens: Array) -> void:
+	var secs := TapResolver.armies_of_tokens(Game.state, Game.active_player, tokens, FogUI.on(Game.state))
+	var ids: Array = []
+	for k in secs:
+		ids.append_array(secs[k])
+	if ids.is_empty():
+		return
+	if move_bar.visible:
+		_cancel_move_preview()
+	sel.open_stack(ids)
+	StackSelector.show_for(self, secs)
+
+## A visible foreign force: its land opens in the province panel (armies tab); with an own force selected the land is also the move target.
+func _inspect_province(pid: String, as_target: bool) -> void:
+	sel.inspect_enemy(pid)
+	province_panel.tab = "army"
+	select_province(pid)
+	if as_target:
+		_preview_move(Game.selected_army, pid)
+
+## Foreign row of the stack selector.
+func inspect_force(aid: String) -> void:
+	var a: Dictionary = Game.state["armies"].get(aid, {})
+	if a.is_empty() or str(a["loc"]) == "":
+		return
+	var loc := str(a["loc"])
+	var own: Dictionary = Game.state["armies"].get(Game.selected_army, {})
+	_inspect_province(loc, not own.is_empty() and str(own["loc"]) != loc)
+
+## Several own forces as one selection (only when `SelectionState.can_group_move` accepts them).
+func select_group(ids: Array) -> void:
+	var chk := SelectionState.can_group_move(Game.state, Game.active_player, ids)
+	if not chk["ok"]:
+		toast(NoteFmt.error_text(str(chk["reason"]), {}), "warning")
+		return
+	if move_bar.visible:
+		_cancel_move_preview()
+	Game.select_army(str(ids[0]))
+	sel.select_group(Game.state, Game.active_player, ids)
+	cmap.select(str(Game.state["armies"][ids[0]]["loc"]))
+	toast(Loc.t("MOVE_TAP_TARGET"), "move")
+	_queue_refresh()
 
 func _on_long_pressed(kind: String, pid: String, at: Vector2) -> void:
 	hud.close_detail()
@@ -500,12 +605,13 @@ func _on_long_pressed(kind: String, pid: String, at: Vector2) -> void:
 
 func _on_empty_tapped() -> void:
 	hud.close_detail()
-	if ContextPopup.close_all(self):
+	if ContextPopup.close_all(self) or StackSelector.close_all(self):
 		return
 	if move_bar.visible:
 		_cancel_move_preview()
 		return
 	Game.selected_army = ""
+	sel.clear()
 	province_panel.dismiss()
 	cmap.select("")
 	close_sheets()
@@ -513,21 +619,28 @@ func _on_empty_tapped() -> void:
 
 func select_army(aid: String) -> void:
 	Game.select_army(aid)
-	var a: Dictionary = Game.state["armies"].get(aid, {})
-	if not a.is_empty() and a["loc"] != "":
-		toast(Loc.t("MOVE_TAP_TARGET"), "move")
+	if not sel.select_army(Game.state, Game.active_player, Game.selected_army):
+		return
+	toast(Loc.t("MOVE_TAP_TARGET"), "move")
+	_queue_refresh()
 
 func _preview_move(aid: String, target: String) -> void:
 	var r := MilitarySystem.find_path(Game.state, aid, target)
 	if not r["ok"]:
 		toast(NoteFmt.error_text(str(r.get("reason", "ERR_INVALID")), r.get("params", {})), "warning")
 		return
+	if not sel.start_preview():
+		return
 	var a: Dictionary = Game.state["armies"][aid]
 	var turns := _eta(a, r["path"])
-	_pending_move = {"aid": aid, "target": target}
+	_pending_move = {"aid": aid, "target": target, "group": sel.group.duplicate()}
 	cmap.set_preview(aid, r["path"])
 	move_label.text = Loc.tf("MOVE_PREVIEW", {"to": Defs.province_name(target), "n": turns})
+	if not sel.group.is_empty():
+		move_label.text += "  (" + Loc.tf("SEL_GROUP_N", {"n": sel.group.size() + 1}) + ")"
 	move_bar.visible = true
+	_place_move_bar()
+	_place_army_panel()
 
 func _eta(a: Dictionary, path: Array) -> int:
 	var mp := MilitarySystem.move_points(Game.state, a)
@@ -552,14 +665,18 @@ func _eta(a: Dictionary, path: Array) -> int:
 	return turns
 
 func _cancel_move_preview() -> void:
+	sel.end_preview(Game.state)
 	move_bar.visible = false
 	_pending_move = {}
 	cmap.set_preview("", [])
+	_sync_selection()
 
 func _confirm_move() -> void:
 	if _pending_move.is_empty():
 		return
 	var r := Game.cmd_move(_pending_move["aid"], _pending_move["target"])
+	for g in _pending_move.get("group", []):
+		Game.cmd_move(str(g), _pending_move["target"])
 	_cancel_move_preview()
 	if r.get("ok", false):
 		Audio.sfx("march")
@@ -661,6 +778,8 @@ func reset_tap_state() -> void:
 		_cancel_move_preview()
 	_pending_move = {}
 	Game.select_army("")
+	sel.clear()
+	StackSelector.close_all(self)
 
 func _after_turn(res: Dictionary) -> void:
 	reset_tap_state()
@@ -723,7 +842,7 @@ func on_back_requested() -> void:
 	if overlay_layer.get_child_count() > 0:
 		Dialogs.dismiss_top(overlay_layer)   # explicit-answer modals (events, proposals, battle reports) ignore back
 		return
-	if ContextPopup.close_all(self):
+	if ContextPopup.close_all(self) or StackSelector.close_all(self):
 		return
 	if hud.detail.visible:
 		hud.close_detail()
@@ -734,6 +853,10 @@ func on_back_requested() -> void:
 		_cancel_move_preview()
 	elif open_sheet_name != "":
 		close_sheets()
+	elif Game.selected_army != "":
+		Game.selected_army = ""   # back first drops the army selection (and its panel), then the province panel, then opens the menu
+		sel.clear()
+		_queue_refresh()
 	elif province_panel != null and province_panel.visible:
 		province_panel.dismiss()
 		cmap.select("")

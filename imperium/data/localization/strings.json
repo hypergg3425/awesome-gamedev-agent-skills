@@ -2403,6 +2403,14 @@
 "en": "Invalid action.",
 "tr": "Geçersiz eylem."
 },
+"ERR_MERGE_KIND": {
+"en": "Armies and fleets cannot be merged.",
+"tr": "Ordular ve donanmalar birleştirilemez."
+},
+"ERR_MERGE_PLACE": {
+"en": "The forces must be in the same place.",
+"tr": "Birlikler aynı yerde olmalı."
+},
 "ERR_NOT_YOURS": {
 "en": "That is not yours.",
 "tr": "Bu size ait değil."
@@ -2462,6 +2470,14 @@
 "ERR_SC_REL_UNKNOWN": {
 "en": "Relation refers to unknown country {b}",
 "tr": "İlişki bilinmeyen {b} devletine başvuruyor"
+},
+"ERR_SPLIT_ALL": {
+"en": "Some regiments must stay behind.",
+"tr": "Bazı alaylar geride kalmalı."
+},
+"ERR_SPLIT_NONE": {
+"en": "Choose at least one regiment to split off.",
+"tr": "Ayrılacak en az bir alay seçin."
 },
 "ESP_ACCURACY": {
 "en": "Accuracy of reports",
@@ -4039,6 +4055,38 @@
 "en": "No notifications yet.",
 "tr": "Henüz bildirim yok."
 },
+"LOG_FILTER_ALL": {
+"en": "All",
+"tr": "Tümü"
+},
+"LOG_FILTER_CRISIS": {
+"en": "Crises",
+"tr": "Krizler"
+},
+"LOG_FILTER_DIPLOMACY": {
+"en": "Diplomacy",
+"tr": "Diplomasi"
+},
+"LOG_FILTER_ECONOMY": {
+"en": "Economy",
+"tr": "Ekonomi"
+},
+"LOG_FILTER_POLITICS": {
+"en": "Politics",
+"tr": "Siyaset"
+},
+"LOG_FILTER_WAR": {
+"en": "War",
+"tr": "Savaş"
+},
+"LOG_NO_MATCH": {
+"en": "No notification matches.",
+"tr": "Eşleşen bildirim yok."
+},
+"LOG_SEARCH": {
+"en": "Search country, province or army",
+"tr": "Ülke, eyalet veya ordu ara"
+},
 "MENU_ACHIEVEMENTS": {
 "en": "Achievements",
 "tr": "Başarımlar"
@@ -5463,6 +5511,86 @@
 "en": "Last turn {ms} ms",
 "tr": "Son tur {ms} ms"
 },
+"OVW_CMD": {
+"en": "Commander",
+"tr": "Komutan"
+},
+"OVW_C_ANY": {
+"en": "Any",
+"tr": "Fark etmez"
+},
+"OVW_C_NONE": {
+"en": "No commander",
+"tr": "Komutansız"
+},
+"OVW_C_WITH": {
+"en": "Has commander",
+"tr": "Komutanlı"
+},
+"OVW_KIND": {
+"en": "Type",
+"tr": "Tür"
+},
+"OVW_K_ALL": {
+"en": "All",
+"tr": "Tümü"
+},
+"OVW_K_LAND": {
+"en": "Armies",
+"tr": "Ordular"
+},
+"OVW_K_NAVAL": {
+"en": "Fleets",
+"tr": "Donanmalar"
+},
+"OVW_NONE": {
+"en": "No force matches the filters.",
+"tr": "Filtrelere uyan birlik yok."
+},
+"OVW_SEARCH": {
+"en": "Search place, region, force or commander",
+"tr": "Yer, bölge, birlik veya komutan ara"
+},
+"OVW_SORT_ASC": {
+"en": "Weakest first",
+"tr": "En zayıf önce"
+},
+"OVW_SORT_DESC": {
+"en": "Strongest first",
+"tr": "En güçlü önce"
+},
+"OVW_STATUS": {
+"en": "Status",
+"tr": "Durum"
+},
+"OVW_ST_ALL": {
+"en": "All",
+"tr": "Tümü"
+},
+"OVW_ST_AT_SEA": {
+"en": "At sea",
+"tr": "Denizde"
+},
+"OVW_ST_BESIEGING": {
+"en": "Besieging",
+"tr": "Kuşatmada"
+},
+"OVW_ST_IDLE": {
+"en": "Idle",
+"tr": "Beklemede"
+},
+"OVW_ST_MOVING": {
+"en": "Moving",
+"tr": "Hareket halinde"
+},
+"OVW_ST_TRANSIT": {
+"en": "In transit",
+"tr": "Geçişte"
+},
+"OVW_TOTAL": {
+"en": "{n} of {m} forces shown - {s} strength",
+"tr": "{m} birlikten {n} tanesi gösteriliyor - toplam güç {s}"
+},
 "PANEL_COUNTRY": {
 "en": "Country",
 "tr": "Devlet"
@@ -6155,6 +6283,74 @@
 "en": "Winter",
 "tr": "Kış"
 },
+"SEL_ALL": {
+"en": "Select all ({n})",
+"tr": "Hepsini seç ({n})"
+},
+"SEL_ARMY_N": {
+"en": "Army {id}",
+"tr": "Ordu {id}"
+},
+"SEL_AT": {
+"en": "At {p}",
+"tr": "Konum: {p}"
+},
+"SEL_ERR_MIXED": {
+"en": "Land and sea forces cannot move together.",
+"tr": "Kara ve deniz birlikleri birlikte hareket edemez."
+},
+"SEL_ERR_SPLIT_LOC": {
+"en": "The forces must stand in the same land.",
+"tr": "Birlikler aynı bölgede olmalı."
+},
+"SEL_FLEET_N": {
+"en": "Fleet {id}",
+"tr": "Donanma {id}"
+},
+"SEL_GROUP_N": {
+"en": "group of {n}",
+"tr": "{n} birliklik grup"
+},
+"SEL_INSPECT": {
+"en": "Inspect",
+"tr": "İncele"
+},
+"SEL_LINE": {
+"en": "{commander} | Morale {m} | Supply {s}",
+"tr": "{commander} | Moral {m} | İkmal {s}"
+},
+"SEL_MARCHING": {
+"en": "On the march",
+"tr": "Yolda"
+},
+"SEL_MOVE": {
+"en": "Move",
+"tr": "Hareket"
+},
+"SEL_READY": {
+"en": "Ready to move",
+"tr": "Harekete hazır"
+},
+"SEL_SEC_ALLIED": {
+"en": "Allied forces",
+"tr": "Müttefik birlikler"
+},
+"SEL_SEC_ENEMY": {
+"en": "Foreign forces",
+"tr": "Yabancı birlikler"
+},
+"SEL_SEC_FLEETS": {
+"en": "Fleets",
+"tr": "Donanmalar"
+},
+"SEL_SEC_LAND": {
+"en": "Armies",
+"tr": "Ordular"
+},
+"SEL_STACK_TITLE": {
+"en": "Forces here",
+"tr": "Buradaki birlikler"
+},
 "SET_ABOUT": {
 "en": "About",
 "tr": "Hakkında"
@@ -6479,6 +6675,22 @@
 "en": "Unrest hot spots",
 "tr": "Huzursuzluk odakları"
 },
+"SPLIT_CLEAR": {
+"en": "Clear",
+"tr": "Temizle"
+},
+"SPLIT_HALF": {
+"en": "Half of each",
+"tr": "Her türden yarısı"
+},
+"SPLIT_HINT": {
+"en": "Choose how many regiments of each type leave to form a new force. The commander stays with the original force.",
+"tr": "Her türden kaç alayın yeni bir birlik kurmak üzere ayrılacağını seçin. Komutan asıl birlikte kalır."
+},
+"SPLIT_SUMMARY": {
+"en": "{a} regiments leave, {b} stay.",
+"tr": "{a} alay ayrılıyor, {b} alay kalıyor."
+},
 "STAB_ADVICE": {
 "en": "Advisers say",
 "tr": "Danışmanlar diyor ki"
@@ -6637,7 +6849,7 @@
 },
 "TAB_OVERVIEW": {
 "en": "Overview",
-"tr": "Genel"
+"tr": "Genel bakış"
 },
 "TAB_POPULATION": {
 "en": "Population",

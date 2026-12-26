@@ -27,6 +27,8 @@ var _foreign: Dictionary = {}      # finger index -> true: landed while another 
 var long_fired := false
 ## The army / fleet token under the last tap ({} when the tap hit a province): valid while `province_tapped` is emitted.
 var tapped_token: Dictionary = {}
+## All tokens within reach of the last tap, nearest first ([{t, d}]); `tapped_token` is the nearest. Valid while `province_tapped` is emitted.
+var tapped_hits: Array = []
 var pinching := false
 var pinch_dist := 0.0
 var pinch_mid := Vector2.ZERO
@@ -110,7 +112,8 @@ func _touch(st: InputEventScreenTouch) -> void:
 			_tap.cancel()
 			was_single = false
 		if was_single and _tap.finish(st.position, LONG_PRESS_SEC) and not moved and not long_fired:
-			tapped_token = _token_at(_to_map(st.position))   # a finger reliably hits a small (ghost) token ...
+			tapped_hits = _hits_at(_to_map(st.position))   # a finger reliably hits a small (ghost) token ...
+			tapped_token = {} if tapped_hits.is_empty() else tapped_hits[0]["t"]
 			var pid := str(tapped_token.get("pid", ""))
 			if pid == "":
 				pid = mapview.province_id_at_screen(_to_map(st.position))   # ... otherwise the province under it
@@ -204,9 +207,14 @@ func _token_pid_at(mp: Vector2) -> String:
 
 ## The army / fleet token itself (see `ArmyTokenPainter.hit_token`); {} when none.
 func _token_at(mp: Vector2) -> Dictionary:
+	var hits := _hits_at(mp)
+	return {} if hits.is_empty() else hits[0]["t"]
+
+## Every token whose touch area contains the map position, nearest first (see `ArmyTokenPainter.hit_tokens`).
+func _hits_at(mp: Vector2) -> Array:
 	if mapview.overlay == null:
-		return {}
-	return ArmyTokenPainter.hit_token(mapview, mapview.overlay.data.get("markers", []), mp, ArmyTokenPainter.tap_radius(mapview.zoom) + TapRecognizer.slop_px())
+		return []
+	return ArmyTokenPainter.hit_tokens(mapview, mapview.overlay.data.get("markers", []), mp, ArmyTokenPainter.tap_radius(mapview.zoom) + TapRecognizer.slop_px())
 
 ## Army marker (screen-space shield from the map overlay) under a map position -> its province id.
 func _marker_province_at(mp: Vector2) -> String:

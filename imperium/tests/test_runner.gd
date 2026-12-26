@@ -31,7 +31,7 @@ func _ready() -> void:
 			var mname: String = m["name"]
 			if mname.begins_with("test_"):
 				inst.current = mname
-				inst.call(mname)
+				await inst.call(mname)   # a suite may await frames (UI integration suites)
 		var ms := Time.get_ticks_msec() - t0
 		total_checks += inst.checks
 		total_fail += inst.failures.size()

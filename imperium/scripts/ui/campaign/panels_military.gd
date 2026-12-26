@@ -4,6 +4,7 @@ extends RefCounted
 
 static func build(sheet: Sheet, screen: CampaignScreen) -> void:
 	sheet.add_tab("armies", "TAB_ARMIES", func(b: VBoxContainer) -> void: _armies(b, screen))
+	sheet.add_tab("overview", "TAB_OVERVIEW", func(b: VBoxContainer) -> void: PanelsArmyOverview.build(b, screen))
 	sheet.add_tab("recruit", "TAB_RECRUIT", func(b: VBoxContainer) -> void: _recruit(b, screen))
 	sheet.add_tab("fleets", "TAB_FLEETS", func(b: VBoxContainer) -> void: PanelsNaval.build(b, screen))
 	sheet.add_tab("doctrine", "TAB_DOCTRINE", func(b: VBoxContainer) -> void: PanelsDoctrine.build(b, screen))
@@ -69,31 +70,15 @@ static func _armies(b: VBoxContainer, screen: CampaignScreen) -> void:
 				bh2.add_child(mb)
 				break
 		if UnitUtil.army_size(a) >= 2.0 and a["loc"] != "":
-			var sb := UI.button(Loc.t("MIL_SPLIT"), func() -> void: _split_dialog(screen, aid), "", "split")
+			var sb := UI.button(Loc.t("MIL_SPLIT"), func() -> void: split_dialog(screen, aid), "", "split")
 			sb.size_flags_horizontal = Control.SIZE_EXPAND_FILL
 			bh2.add_child(sb)
 		if bh2.get_child_count() > 0:
 			box.add_child(bh2)
 		PanelsNaval.upgrade_buttons(box, s, aid)
 
-static func _split_dialog(screen: CampaignScreen, aid: String) -> void:
-	var a: Dictionary = Game.state["armies"].get(aid, {})
-	if a.is_empty():
-		return
-	Dialogs.amount(screen.overlay_layer, Loc.t("MIL_SPLIT"), Loc.t("MIL_SPLIT_HINT"), 1.0, floorf(UnitUtil.army_size(a)) - 1.0, 1.0, 1.0, func(v: float) -> void:
-		# move the requested number of regiments, taking proportionally from each unit type
-		var total := UnitUtil.army_size(a)
-		var take := {}
-		var left := v
-		for uid in a["units"]:
-			var n := minf(floorf(float(a["units"][uid]) * v / total + 0.5), left)
-			if n >= 1.0:
-				take[uid] = n
-				left -= n
-		if take.is_empty():
-			var first: String = a["units"].keys()[0]
-			take[first] = 1.0
-		Game.cmd_split(aid, take), "")
+static func split_dialog(screen: CampaignScreen, aid: String) -> void:
+	SplitDialog.open(screen, aid)
 
 static func _recruit(b: VBoxContainer, screen: CampaignScreen) -> void:
 	var s: Dictionary = Game.state

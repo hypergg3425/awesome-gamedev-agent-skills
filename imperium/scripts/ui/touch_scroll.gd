@@ -4,12 +4,14 @@ extends ScrollContainer
 ## Godot only forwards touch drags to the scroll container when every control under the finger has mouse_filter PASS;
 ## the default STOP of buttons and panels swallows them. This subclass switches STOP -> PASS for its whole content (also
 ## for nodes added later). A tap still presses the button: the engine cancels the press once the drag exceeds
-## `scroll_deadzone`. Sliders and text inputs keep STOP because they need the drag themselves.
+## `scroll_deadzone` (see `deadzone()`). Sliders and text inputs keep STOP because they need the drag themselves.
 
-const DEADZONE := 10
+## Drag distance (virtual px) before a finger drag becomes a scroll: the tap slop, i.e. a physical 10 dp, so a scroll and a tap agree on the density of every screen.
+static func deadzone() -> int:
+	return roundi(TapRecognizer.slop_px())
 
 func _init() -> void:
-	scroll_deadzone = DEADZONE
+	scroll_deadzone = TouchScroll.deadzone()
 	child_entered_tree.connect(_adopt)
 
 func _ready() -> void:

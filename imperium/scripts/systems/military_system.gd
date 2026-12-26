@@ -171,56 +171,91 @@ static func process_recruit_queue(s: Dictionary, cid: String) -> void:
 	c["recruit_queue"] = keep
 
 ## --- merge / split ---------------------------------------------------------------------------------
-static func merge_armies(s: Dictionary, a_id: String, b_id: String) -> bool:
+## Validation shared by the commands, the UI and the tests. `actor` = the player issuing the order ("" = no ownership check).
+## Returns {"ok": bool, "reason": ERR key}.
+static func can_merge(s: Dictionary, actor: String, a_id: String, b_id: String) -> Dictionary:
 	var a: Dictionary = s["armies"].get(a_id, {})
 	var b: Dictionary = s["armies"].get(b_id, {})
-	if a.is_empty() or b.is_empty() or a_id == b_id or a["owner"] != b["owner"] or a["loc"] != b["loc"] or a["loc"] == "":
-		return false
+	if a.is_empty() or b.is_empty() or a_id == b_id:
+		return {"ok": false, "reason": "ERR_INVALID"}
+	if a["owner"] != b["owner"] or (actor != "" and a["owner"] != actor):
+		return {"ok": false, "reason": "ERR_NOT_YOURS"}
 	if bool(a.get("naval", false)) != bool(b.get("naval", false)):
+		return {"ok": false, "reason": "ERR_MERGE_KIND"}
+	if a["loc"] != b["loc"] or a["loc"] == "":
+		return {"ok": false, "reason": "ERR_MERGE_PLACE"}
+	return {"ok": true, "reason": ""}
+
+static func merge_armies(s: Dictionary, a_id: String, b_id: String, actor: String = "") -> bool:
+	## B joins A: units and targets add up, morale / xp / discipline / supply are strength-weighted, the better commander (tactics)
+	## stays with the merged force, A keeps its name and orders.
+	if not bool(can_merge(s, actor, a_id, b_id)["ok"]):
 		return false
+	var a: Dictionary = s["armies"][a_id]
+	var b: Dictionary = s["armies"][b_id]
 	var na := UnitUtil.army_size(a)
 	var nb := UnitUtil.army_size(b)
+	var tot := maxf(na + nb, 1.0)
 	for uid in b["units"]:
 		a["units"][uid] = float(a["units"].get(uid, 0.0)) + float(b["units"][uid])
 	for uid in b["target"]:
 		a["target"][uid] = float(a["target"].get(uid, 0.0)) + float(b["target"][uid])
-	a["morale"] = (float(a["morale"]) * na + float(b["morale"]) * nb) / maxf(na + nb, 1.0)
-	a["xp"] = (float(a["xp"]) * na + float(b["xp"]) * nb) / maxf(na + nb, 1.0)
-	a["discipline"] = (float(a.get("discipline", 50.0)) * na + float(b.get("discipline", 50.0)) * nb) / maxf(na + nb, 1.0)
+	a["morale"] = (float(a["morale"]) * na + float(b["morale"]) * nb) / tot
+	a["xp"] = (float(a["xp"]) * na + float(b["xp"]) * nb) / tot
+	a["discipline"] = (float(a.get("discipline", 50.0)) * na + float(b.get("discipline", 50.0)) * nb) / tot
+	a["supply"] = (float(a.get("supply", 1.0)) * na + float(b.get("supply", 1.0)) * nb) / tot
+	a["last_battle"] = maxi(int(a.get("last_battle", -99)), int(b.get("last_battle", -99)))
 	if a["general"] == null or (b["general"] != null and float(b["general"]["tac"]) > float(a["general"]["tac"])):
 		a["general"] = b["general"]
 	disband_army(s, b_id)
 	return true
 
-static func split_army(s: Dictionary, aid: String, units: Dictionary) -> String:
+## Allocation check for a split: `units` = {unit id: regiments to move}. Whole regiments only, never more than present, at least
+## one regiment must move and at least some strength must stay. `take` is the normalised allocation.
+static func can_split(s: Dictionary, actor: String, aid: String, units: Dictionary) -> Dictionary:
 	var a: Dictionary = s["armies"].get(aid, {})
-	if a.is_empty() or a["loc"] == "":
-		return ""
+	if a.is_empty():
+		return {"ok": false, "reason": "ERR_INVALID", "take": {}}
+	if actor != "" and a["owner"] != actor:
+		return {"ok": false, "reason": "ERR_NOT_YOURS", "take": {}}
+	if a["loc"] == "":
+		return {"ok": false, "reason": "ERR_MERGE_PLACE", "take": {}}
 	var take := {}
-	var tgt := {}
 	for uid in units:
-		var have := float(a["units"].get(uid, 0.0))
-		var n := minf(float(units[uid]), have)
-		if n >= 1.0 and have - n >= 0.0:
-			n = floorf(n)
+		var n := floorf(minf(float(units[uid]), float(a["units"].get(uid, 0.0))))
+		if n >= 1.0:
 			take[uid] = n
 	if take.is_empty():
-		return ""
+		return {"ok": false, "reason": "ERR_SPLIT_NONE", "take": take}
 	var left := 0.0
 	for uid in a["units"]:
 		left += float(a["units"][uid]) - float(take.get(uid, 0.0))
 	if left < 0.5:
-		return ""   # cannot take everything
+		return {"ok": false, "reason": "ERR_SPLIT_ALL", "take": take}
+	return {"ok": true, "reason": "", "take": take}
+
+static func split_army(s: Dictionary, aid: String, units: Dictionary, actor: String = "") -> String:
+	## The new force starts idle in the same place and inherits morale, xp, discipline, supply, mission and sea endurance; the
+	## commander stays with the original force.
+	var chk := can_split(s, actor, aid, units)
+	if not bool(chk["ok"]):
+		return ""
+	var a: Dictionary = s["armies"][aid]
+	var take: Dictionary = chk["take"]
 	for uid in take:
 		a["units"][uid] = float(a["units"][uid]) - float(take[uid])
 		a["target"][uid] = maxf(0.0, float(a["target"].get(uid, 0.0)) - float(take[uid]))
-		tgt[uid] = take[uid]
 		if float(a["units"][uid]) <= 0.001:
 			a["units"].erase(uid)
 	var nid := create_army(s, a["owner"], a["loc"], take, null)
-	s["armies"][nid]["morale"] = a["morale"]
-	s["armies"][nid]["xp"] = a["xp"]
-	s["armies"][nid]["discipline"] = a.get("discipline", 50.0)
+	var n: Dictionary = s["armies"][nid]
+	n["morale"] = a["morale"]
+	n["xp"] = a["xp"]
+	n["discipline"] = a.get("discipline", 50.0)
+	n["supply"] = a.get("supply", 1.0)
+	n["mission"] = a.get("mission", "patrol")
+	n["at_sea"] = a.get("at_sea", 0)
+	n["last_battle"] = a.get("last_battle", -99)
 	return nid
 
 ## --- passability & pathfinding --------------------------------------------------------------------

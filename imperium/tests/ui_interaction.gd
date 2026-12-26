@@ -653,6 +653,34 @@ func _test_back_button() -> void:
 	for c in cs.overlay_layer.get_children():
 		c.queue_free()
 	await _frames(2)
+	# a selected army: back drops the selection (and its panel) before anything else; a stack selector closes first
+	var me := Game.active_player
+	var home := ""
+	for pid in Game.state["provinces"]:
+		if Game.state["provinces"][pid]["owner"] == me and GS.armies_at(Game.state, str(pid)).is_empty():
+			home = str(pid)
+			break
+	var uid := ""
+	for u in Defs.units:
+		if not bool(Defs.units[u]["naval"]):
+			uid = str(u)
+			break
+	var aid := MilitarySystem.create_army(Game.state, me, home, {uid: 2})
+	GS.armies_dirty(Game.state)
+	cs._refresh_all()
+	cs.select_army(aid)
+	StackSelector.show_for(cs, TapResolver.armies_of_tokens(Game.state, me, [{"pid": home, "owner": me, "naval": false}], false))
+	await _frames(2)
+	Game.notification(NOTIFICATION_WM_GO_BACK_REQUEST)
+	await _frames(2)
+	_ok(not StackSelector.close_all(cs) and Game.selected_army == aid, "back closes the stack selector and keeps the army")
+	Game.notification(NOTIFICATION_WM_GO_BACK_REQUEST)
+	await _frames(2)
+	_ok(Game.selected_army == "" and not cs.army_panel.visible and cs.overlay_layer.get_child_count() == 0, "back drops the army selection without opening the menu")
+	MilitarySystem.disband_army(Game.state, aid)
+	GS.armies_dirty(Game.state)
+	cs._refresh_all()
+	await _frames(2)
 
 ## The "what to do now" chip: placement clear of the other chrome, touch sizes, tap-to-go, skip, and the Settings switch.
 func _test_advisor() -> void:
@@ -1361,6 +1389,22 @@ func _test_army_selection() -> void:
 		await _frames(2)
 		_ok(cs.move_bar.visible and cs._pending_move.get("target", "") == targets[k] and Game.selected_army == a9,
 			"tap on another land previews the move to %s and keeps the army selected" % targets[k])
+	# the v3 bug: with an army selected, tapping ANOTHER own army's token selects that army (no move preview first)
+	if not targets.is_empty():
+		var other := MilitarySystem.create_army(s, me, str(targets[0]), {land: 2})
+		cs.reset_tap_state()
+		cs._queue_refresh()
+		cs.mapview.focus_on((cs.mapview.prov_center[Defs.province_index[base]] + cs.mapview.prov_center[Defs.province_index[targets[0]]]) * 0.5, 2.0, false)
+		await _frames(4)
+		var bt := _token_screen_pos(base, false)
+		var ot := _token_screen_pos(str(targets[0]), false)
+		var view := Rect2(cs.mapview.global_position, cs.mapview.size)
+		if view.has_point(bt) and view.has_point(ot):
+			await _tap(bt)
+			_ok(Game.selected_army == a9, "own army A selected by its token")
+			await _tap(ot)
+			_ok(Game.selected_army == other and not cs.move_bar.visible, "tapping another own army's token selects it, no move preview (got '%s')" % Game.selected_army)
+		MilitarySystem.disband_army(s, other)
 	await _clean_slate()
 	for aid in [a9, a10, f]:
 		MilitarySystem.disband_army(s, aid)
